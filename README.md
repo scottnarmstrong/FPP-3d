@@ -10,6 +10,7 @@ The [Lean project](lean/README.md) records the [approved interval theorem](lean/
 
 ## Reading guide
 
+- [Sheets](papers/sheets-v1/sheets.pdf) bounds the two exponents by a midpoint test. A common sheet law along every sequence of record distances would give regular variation and convergence of the entire metric. The identification of that law is open.
 - [Fixed](papers/fixed-v1/fixed.pdf) proposes a power lower bound at every large distance on a prescribed lattice ray under two-sided quadratic growth at that direction. It also compares the variance, bias, tails and wandering. There is a version for anisotropic sections.
 - [Ridges](papers/ridges-v1/ridges.pdf) proposes global $C^{1,\alpha}$ regularity of the limit shape on the cubic lattice for useful laws with an exponential moment and a uniform component. This includes exponential weights. No geometric assumption is imposed.
 - [Prism](papers/prism-v1/prism.pdf) proposes a positive power lower bound at every large distance in a smooth isotropic Gaussian model. For lattice laws with a uniform component, including exponential weights, it gives a positive power for the maximum in each large annulus near a ray. The endpoint may vary with the scale.
@@ -24,6 +25,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Sheets v1](papers/sheets-v1/sheets.pdf) | [TeX](papers/sheets-v1/sheets.tex) · [OTS](papers/sheets-v1/sheets.pdf.ots) · [Report](papers/sheets-v1/report.json) | 2026-12-14 18:42:07 | Pending |
 | [Fixed v1](papers/fixed-v1/fixed.pdf) | [TeX](papers/fixed-v1/fixed.tex) · [OTS](papers/fixed-v1/fixed.pdf.ots) · [Report](papers/fixed-v1/report.json) | 2026-12-14 18:13:30 | Pending |
 | [Ridges v1](papers/ridges-v1/ridges.pdf) | [TeX](papers/ridges-v1/ridges.tex) · [OTS](papers/ridges-v1/ridges.pdf.ots) · [Report](papers/ridges-v1/report.json) | 2026-12-14 17:45:20 | Pending |
 | [Prism v1](papers/prism-v1/prism.pdf) | [TeX](papers/prism-v1/prism.tex) · [OTS](papers/prism-v1/prism.pdf.ots) · [Report](papers/prism-v1/report.json) | 2026-12-14 17:23:19 | Pending |
@@ -39,6 +41,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+14181145d21023f107d654cf52a3cf06b3837f8d2dd598eca4f1864a604f56c8  papers/sheets-v1/sheets.pdf
 fd9f41e8a0e4699b877dcf28f95ac7463a067dfc0bd631636a5c6ce75a4e9fa5  papers/fixed-v1/fixed.pdf
 780428a10ccc71b1adb799395f60df68b9577b19dab2bf2973f51940b764ba81  papers/ridges-v1/ridges.pdf
 57abbdb0531cf7ba5cdf5e6204e4318a95f798cf9c01c0da7904841f476d151a  papers/prism-v1/prism.pdf

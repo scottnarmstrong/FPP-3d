@@ -2,6 +2,30 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## The midpoint and the scaling limit
+
+[Sheets v1](papers/sheets-v1/sheets.pdf) · [TeX](papers/sheets-v1/sheets.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps) · [KPZ literature notes](KPZ.md)
+
+The 19-page paper applies to the isotropic Gaussian length density and to the lattice in a direction with two-sided quadratic growth as in Fixed. It uses the continuum power lower bound of Prism or the lattice estimates of Fixed. These prerequisites remain under review.
+
+With unit mean cost above the supporting plane, let $H(z)$ be the cost of a trip from a fixed point to a point on the terminal plane and let $H'$ be an independent copy. Then
+
+$$
+G(H)=\mathbb E\sup_z\{H(0)-H(z)+H'(0)-H'(-z)\}
+$$
+
+is the mean saving over two trips from optimizing the joining point. For a self-similar law of exponent $\chi$ the saving equals $2-2^\chi$. The value corresponding to $7/29$ is between $0.817877692809$ and $0.817877692810$. This is a target. Proving it for FPP remains open.
+
+* Theorem A uses two such profiles, at the selected distance and at half that distance. It bounds both exponents without assuming that they coincide. Lemma 5.1 controls the error of a finite mesh, with unevaluated constants.
+* Theorem B gives a criterion for regular variation of the mean excess using only expected costs of integer concatenations of independent sheets.
+* Theorem C upgrades agreement of the entire unit sheet law at all records to convergence of the full field at all scales. The law of one sheet includes all starting and ending positions. The proofs leave its uniqueness and any identification with a universal fixed point open.
+
+### How to check the proof
+
+In Section 3 distinguish the two rotations at a visit early in a long trip. Section 4 transfers the lattice compactness estimates to records for the **mean on the axis**. Section 6 uses uncountably many ratios inside one limiting field. Restricting that argument to integer times throughout would leave open a periodic modulation on logarithmic scale.
+
+[An exact finite check](checks/sheets_midpoint.py) confirms the reflection in (5.1) on 625 pairs of asymmetric cost matrices. Omitting reflection gives a different result. It also checks the numerical targets by integer powers. Neither calculation proves a statement about an infinite-volume limit. No independent review or Lean verification of the full argument has been performed.
+
 ## A prescribed lattice endpoint
 
 [Fixed v1](papers/fixed-v1/fixed.pdf) · [TeX](papers/fixed-v1/fixed.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)

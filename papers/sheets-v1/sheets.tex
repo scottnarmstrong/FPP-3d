@@ -1,0 +1,738 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={One time interval in three-dimensional first-passage percolation}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small One time interval in three-dimensional first-passage percolation}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\Ll}{\mathcal L}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\bd}{\partial}
+\newcommand{\act}{\mathcal A}
+\newcommand{\Tmin}{\underline T}
+\newcommand{\Tmax}{\overline T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\law}{\overset{\mathrm{law}}=}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\W}{\mathcal W}
+\newcommand{\mj}{m_D}
+\newcommand{\sj}{M_D}
+\newcommand{\rec}{\mathcal R}
+\newcommand{\clim}{C_{\mathrm{loc}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE One time interval in three-dimensional\\[3pt]
+  first-passage percolation\par}
+\end{center}
+\begin{abstract}
+We study two questions about the scaling limit of passage times. Can the fluctuation exponent be estimated from the law of a profile? When does the law of the passage field over one time interval determine the full limit? We measure cost in units of the excess of the mean over the time constant. At selected distances the fields are tight and every limit is a random directed metric in two space dimensions. The mean saving from optimizing a midpoint gives bounds on both fluctuation exponents, even if they differ. If the limiting law of the sheet of costs over the unit interval is unique at the selected distances, then the cost scale varies regularly and the full field converges at all distances. We prove the reductions for isotropic continuum and cubic lattice models, using estimates specified below. Uniqueness of the sheet law remains open.
+\end{abstract}
+\tableofcontents
+
+\section{The cost of prescribing a midpoint}\label{intro}
+
+Take two independent samples of a medium. In the first travel from a fixed point to a plane. In the second travel from that plane to a fixed point. Prescribing the joining point costs something. How much, on average, can be saved by choosing it after seeing both samples?
+
+In a scaling limit, normalize the expected cost above the tangent to the time constant to be one for a unit trip along the axis. Write $H(z)$ for the cost if instead the trip ends at $z\in\R^2$ on the terminal plane. Include the deterministic cost of going sideways. With $H'$ an independent copy, put
+\begin{equation}\label{gain}
+  G(H)=\E\sup_{z\in\R^2}
+       \big\{H(0)-H(z)+H'(0)-H'(-z)\big\}.
+\end{equation}
+The reflection allows different costs for tilts in opposite directions. For independent, stationary time layers with the reversal symmetry below, the mean cost for a trip twice as long is $2-G(H)$. Thus if the limit scales with exponent $\chi$,
+\begin{equation}\label{onegain}
+                    \chi=\log_2(2-G(H)).
+\end{equation}
+Only spatial differences enter~\eqref{gain}. A common random additive constant disappears.
+
+For orientation, the simulations of Kelling, \'Odor and Gemming~\cite[\S4]{KOG} give the growth exponent $0.2414(2)$ in a model of surface growth. Oliveira~\cite{O} proposes $7/29$ in two space dimensions. The roughness estimate $0.3869(4)$ of Pagnani and Parisi~\cite{PP}, converted by $\beta=\alpha/(2-\alpha)$ for growth exponent $\beta$ and roughness exponent $\alpha$, gives about $0.23985$. These numbers suggest looking for a saving close to $0.818$ in~\eqref{gain}. Even an estimate to within $0.01$ would be useful. No numerical estimate on $G$ is assumed or proved here.
+
+We give a version of~\eqref{onegain} before the existence of a scaling limit is known. There is also a converse problem. Given some agreement about the law at \emph{one} duration along selected sequences, what can be recovered about other durations? We show how to recover a continuous power of time from integer concatenations, and how to fill in the distances that the selection procedure skipped.
+
+\subsection{Two settings}
+
+Use longitudinal coordinate in a unit direction $e$ as time, and fix orthonormal coordinates in $e^\perp$. We use either of the following models.
+\begin{itemize}
+\item In the continuum take the length density $\sigma_0(f*\W)$ on $\R^3$, with $\W$ Gaussian white noise and $f$ smooth, nonnegative, radial, supported in the unit ball and of positive integral. The response $\sigma_0$ is bounded, bounded away from zero, twice continuously differentiable with bounded first two derivatives, and has derivative of one strict sign. Let $T$ be minimum integrated density over rectifiable curves. Divide costs by the limiting rate so the time constant is $\mu(v)=|v|$. Put $g(v)=e\cdot v$. Any direction can be used.
+\item On the cubic lattice take independent identically distributed nonnegative passage times on unoriented nearest-neighbor edges and let $T$ be minimum path cost. Assume the law is useful, has an exponential moment and dominates a positive multiple of Lebesgue measure on some nonempty open interval in $(0,\infty)$. Usefulness means that the mass at the infimum of the support lies below the ordinary bond threshold if the infimum is zero and below the oriented bond threshold otherwise. Write $\mu$ for the time constant, extended as a norm. Assume $g$ is a supporting linear form at $e$ and
+\begin{equation}\label{quad}
+  c |z|^2\le\mu(e+z)-g(e+z)\le C|z|^2\qquad (z\in e^\perp,\ |z|\le c).
+\end{equation}
+There is no assumption on neighboring directions and no Hessian is prescribed.
+\end{itemize}
+
+Write $x_n=ne$ in the continuum and use a fixed nearest lattice point to $ne$ on the lattice. Let $T_n=T(0,x_n)$. Our cost scale is the mean excess
+\[
+                        m(n)=\E T_n-g(x_n).
+\]
+On the lattice use this definition at integer $n$ and linear interpolation of $m$ between integers. The resulting difference from the formula at any real $n$ is bounded. In both settings $m$ is nonnegative and continuous. With $n$ tending to infinity through real values write
+\[
+   \chi_-=\liminf_n\frac{\log\svar{T_n}}{\log n},\qquad
+   \chi_+=\limsup_n\frac{\log\svar{T_n}}{\log n}.
+\]
+Throughout the paper $\ps Y=\inf\{a>0:\E\exp(|Y|/a)\le2\}$.
+
+\paragraph{Inputs.}
+We specify the dependence on companion manuscripts, whose proofs are under review. In the continuum the only lower bound needed is
+\begin{equation}\label{powerq}
+    q(n):=\ps{T_n-n}\ge n^\lambda
+        \qquad(n\text{ sufficiently large})
+\end{equation}
+for some $\lambda>0$. This follows, with a possible reduction of $\lambda$, from Theorem~C of~\cite{Pr}. We use the elementary direction and compactness arguments of~\cite[\S2]{F} and~\cite[\S2]{B}. The strict upper bound $\chi_+<1/3$ proposed in~\cite{B} is unnecessary for the reductions. On the lattice we use the scale comparison, the estimate on the mean and the compactness and rigidity results of~\cite{X}. Section~\ref{lattice} details those inputs. In particular we use the polynomial lower bound $Q(n)\ge n^\lambda$ there. Decrease $\lambda$ if necessary to have $\lambda<1/2$. We obtain in either setting
+\begin{equation}\label{same}
+    0<\chi_-\le\chi_+<1,\qquad
+    \log m(n)=\log\svar{T_n}+o(\log n).
+\end{equation}
+The proofs also compare the exponential norm on the axis. The arguments in Sections~\ref{scalar}--\ref{recover} apply to any model with the properties listed in Section~\ref{compact}.
+
+\subsection{Selection by the mean}
+
+Fix $0<\rho<\lambda/4$. For $n\ge1$ put
+\begin{equation}\label{M}
+ M(n)=\max_{1\le r\le n}(n/r)^\rho m(r).
+\end{equation}
+Call $n$ a \emph{record} if $m(n)=M(n)$. This uses only expectations for passage times along the specified ray. The records are unbounded by~\eqref{same} and the power bounds above. For a cost unit $A>0$ put
+\[
+ \Phi(s,x)=nse+\sqrt{n A}\,x,\qquad
+ D^{n,A}_{s,t}(x,y)=
+ \frac{T(\Phi(s,x),\Phi(t,y))-g(\Phi(t,y)-\Phi(s,x))}{A}.
+\]
+On the lattice interpolate the centered costs multilinearly in the physical endpoint coordinates before applying $\Phi$. At a record use $A=m(n)$ and write $D^n=D^{n,m(n)}$. The topology for these fields is local uniform convergence in the two times and four transverse coordinates on $s<t$. All convergence of random fields below is in law. The \emph{sheet} is the restriction $D^n_{0,1}(x,y)$ with both $x,y$ free.
+
+\begin{main}[Bounds from two profiles]\label{bounds}
+At records tending to infinity the laws of $D^n$ are relatively compact. Every limit $D$ is a continuous directed cost with independent time layers and the composition rule
+\begin{equation}\label{compose}
+ D_{s,t}(x,y)=\min_z\big\{D_{s,u}(x,z)+D_{u,t}(z,y)\big\}
+                           \qquad (s<u<t).
+\end{equation}
+For $t>0$ set
+\begin{equation}\label{profile}
+ \mj(t)=\E D_{0,t}(0,0),\qquad
+ H_t(z)=\frac{D_{0,t}(0,\sqrt{t\mj(t)}\,z)}{\mj(t)},\qquad
+ b_t=\log_2\big(2-G(H_t)\big).
+\end{equation}
+Here $\mj(t)>0$ and $\Var D_{0,t}(0,0)>0$ at every $t>0$.
+
+For every $\theta\in[\chi_-,\chi_+]$ at least one such limit satisfies
+\begin{equation}\label{contact}
+             \mj(1)=1,\qquad \mj(t)\le t^\theta\quad(t>0).
+\end{equation}
+For that limit
+\begin{equation}\label{sandwich}
+                       b_1\le\theta\le b_{1/2}.
+\end{equation}
+In particular the infimum of $b_1$ and the supremum of $b_{1/2}$ over record limits bound the entire interval of fluctuation exponents. The gains at both durations can be approximated uniformly by testing a finite set of points.
+\end{main}
+
+For example, to put both exponents in $[0.23,0.25]$ it would suffice to prove
+\[
+ G(H_1)\le 2-2^{0.23}\simeq0.827165,\qquad
+ G(H_{1/2})\ge 2-2^{0.25}\simeq0.810793
+\]
+on the limits in~\eqref{contact}. The two inequalities concern different profiles. Corollary~\ref{doubling} shows that an upper bound on the saving can also imply tightness at all distances. A common value of $G$ for both profiles on all these limits would already prove existence of the exponent.
+
+\subsection{Recovering all times}
+
+For a law of sheets $\KK$ write $K_1,K_2,\ldots$ for independent samples, and put
+\[
+ K^{*j}(x,y)=\min_{z_0=x,\,z_j=y}
+                 \sum_{i=1}^j K_i(z_{i-1},z_i),\qquad
+                   B_j(\KK)=\E K^{*j}(0,0).
+\]
+All the quantities below are well defined by~\eqref{compose}. A function $a$ varies regularly with index $\chi$ if $a(tn)/a(n)\to t^\chi$ for every $t>0$.
+
+\begin{main}[Integer means]\label{integer}
+The following are equivalent.
+\begin{enumerate}
+\item For every positive integer $j$, the number $B_j(\KK)$ is the same for all subsequential sheet laws at records.
+\item The mean $m$ varies regularly.
+\end{enumerate}
+In this case $\chi_-=\chi_+=\chi=\log_2 B_2$, the index of regular variation, and $M(n)/m(n)\to1$.
+\end{main}
+
+\begin{main}[One sheet]\label{sheet}
+If the subsequential sheet law at records is unique, then $D^{n,m(n)}$ converges at all distances to a continuous random directed cost $D$. With $\chi$ as in Theorem~\ref{integer} and $\xi=(1+\chi)/2$, jointly over all arguments,
+\begin{equation}\label{ss}
+      \big(D_{cs,ct}(c^\xi x,c^\xi y)\big)\law
+                 \big(c^\chi D_{s,t}(x,y)\big)\qquad(c>0).
+\end{equation}
+Its law is determined by the common sheet law $\KK$, which satisfies
+\begin{equation}\label{rg}
+   j^{-\chi}K^{*j}(j^\xi\,\cdot,j^\xi\,\cdot)\ \sim\ \KK
+                  \qquad (j=1,2,\ldots).
+\end{equation}
+Moreover $\svar{T_n}/m(n)\to\svar{D_{0,1}(0,0)}\in(0,\infty)$.
+\end{main}
+
+In the continuum the correction $D_{s,t}(x,y)-|x-y|^2/(2(t-s))$ is invariant in law under simultaneous changes $(x,y)\mapsto(x+u(s),y+u(t))$ for affine $u$. This holds already at records. On the lattice Theorem~\ref{sheet} implies existence of a second-order expansion along each transverse ray, as explained in Section~\ref{recover}. We do not obtain the affine symmetry from~\eqref{quad}.
+
+\paragraph{Scope.}
+The proposed limit is of the type expected at large times in the $(2+1)$-dimensional KPZ class. The critical two-dimensional stochastic heat flow~\cite{CSZ} and the associated critical KPZ process~\cite{Ber} arise with the disorder tuned to criticality. The present models have fixed disorder. A universal limit across different media would require agreement of the normalized laws. Even within a single medium we do not prove the hypothesis of Theorem~\ref{sheet}.
+
+In one space dimension the construction of Dauvergne, Ortmann and Vir\'ag~\cite{DOV} uses metric composition of independent Airy sheets. Matetski, Quastel and Remenik~\cite{MQR} identify the KPZ fixed point. Dauvergne and Zhang~\cite{DZ} show how the fixed point determines the joint coupling of profiles in the directed landscape. Here the input to Theorem~\ref{sheet} concerns both endpoints of one time interval. No explicit transition law or exponent is given in advance. The idea of using the change of a height statistic under a change of scale is familiar from real-space renormalization for growth models, for example~\cite{CMMP}. Our statistic in~\eqref{gain} comes from exact composition. For the relation between transverse and cost exponents in first-passage percolation see~\cite{Ch,AD}.
+
+\section{Properties needed at selected distances}\label{compact}
+
+We state together the inputs used by the rest of the proof. Only this section and the next two deal with estimates for the original passage times. In particular there is no assumption of uniform tightness when measuring costs in units of $m(n)$ away from the records.
+
+\begin{proposition}\label{properties}
+The following properties hold in both settings under the inputs of Section~\ref{intro}.
+\begin{enumerate}
+\item Equation~\eqref{same} holds, with $\chi_-\ge\lambda$. We have
+\begin{equation}\label{mineq}
+ m(u+v)\le m(u)+m(v)+C,\quad
+ n^{\lambda/2}\le M(n)\le C n^\gamma
+\end{equation}
+for $u,v\ge1$ and all large $n$, with some $\gamma<1$. The first estimate also holds for shorter arguments on using $m(0)=0$.
+\item The laws of $D^{n,M(n)}$ are relatively compact as $n\to\infty$. At arguments converging to fixed arguments with positive time gap, all fixed positive moments of the absolute cost converge along any converging subsequence. In particular
+\begin{equation}\label{mlim}
+              \frac{m(nt)}{M(n)}\longrightarrow\mj(t)
+        \qquad\text{locally uniformly for }t>0 .
+\end{equation}
+The limit $D$ is stationary under space and time translations. It obeys~\eqref{compose}, has independent restrictions to time intervals with disjoint interiors, and has the symmetry
+\begin{equation}\label{reverse}
+            (D_{s,t}(x,y))\law(D_{-t,-s}(-y,-x)).
+\end{equation}
+If $\mj$ is positive anywhere, then $\mj(t)$ and $\Var D_{0,t}(0,0)$ are positive everywhere on $(0,\infty)$.
+\item There is a nonnegative continuous deterministic $K(l,z)$, for $l>0$, with $c|z|^2/l\le K(l,z)\le C|z|^2/l$. For $L\ge1$, $u,R\ge1$, $0<h\le1$, put $W=u+\log((2+R)/h)$. Except with probability $C_L\exp(-u)$, simultaneously for $|s|,|t|\le L$, $l=t-s\ge h$ and $|x|,|y|\le R$,
+\begin{equation}\label{step}
+ \left|D_{s,t}(x,y)-K(l,y-x)\right|
+ \le C_L\left(l^\rho W+\sqrt{l^\rho W K(l,y-x)}\right).
+\end{equation}
+The constants are uniform in the limits. In the continuum $K(l,z)=|z|^2/(2l)$. On the lattice one can take, after extraction with $A=M(n)$,
+\begin{equation}\label{klimit}
+ K(l,z)=\lim_n\frac{n}{A}\,(\mu-g)(le+\sqrt{A/n}\,z).
+\end{equation}
+These limits hold locally uniformly. In both settings, for a $\beta<1$ and $t\ge1$,
+\begin{equation}\label{long}
+           \E |D_{0,t}(0,tz)-tK(1,z)|\le C_z t^{(1+\beta)/2}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+Here and below local uniform convergence of the deterministic expectations follows from the assertion for convergent arguments. In~\eqref{mlim} interpolation or shifting both endpoints by bounded physical distances changes the mean by $O(1/M(n))$. The first inequality of~\eqref{mineq} follows from the triangle inequality and translation invariance with the same bounded rounding cost before division. Symmetry~\eqref{reverse} follows by central inversion and reversal of trips. The linear term is unchanged by the combination.
+
+We will use the following observation on positivity in both settings. Call the translated costs at duration $t$ mixing if the joint law of $D_{0,t}(0,0)$ and $D_{0,t}(z,z)$ tends to the product as $|z|\to\infty$.
+
+\begin{lemma}\label{positive}
+Suppose the mean on the axis is nonnegative, the translated costs are mixing, and composition, stationarity and independence hold as above. If $D_{0,t}(0,0)$ has positive variance, then $\mj(t)>0$.
+\end{lemma}
+\begin{proof}
+If $\mj(t)=0$, then for each integer $k\ge1$ the trip to $(kt,0)$ along the nodes $(it,0)$ is optimal almost surely, by equality in expectation. Fix $z$. Instead use the nodes $(it,z)$ at all interior times. The first and last steps incur finite extra costs. On each intermediate step the saving has the law of
+\[
+                        D_{0,t}(0,0)-D_{0,t}(z,z).
+\]
+If it has positive probability of exceeding some $\delta>0$, then for large $k$ there is positive probability that every intermediate step saves this much and both end costs change by at most a fixed constant. This uses independence, and contradicts optimality. The difference has mean zero, so it vanishes almost surely. Mixing as $|z|\to\infty$ now forces the variance to vanish.
+\end{proof}
+
+\section{The continuum estimates}\label{continuum}
+
+We first use the exponential norm $q$ from~\eqref{powerq}. Put
+\[
+ R(n)=\max_{1\le r\le n}(n/r)^\rho q(r).
+\]
+A record for $q$ means $R(r)=q(r)$. We distinguish these distances from the records for $m$ in the statements. All constants in the proof may depend on the fixed $\rho$.
+
+\subsection{Tightness and nondegeneracy}
+
+The rough estimate $q(n)\le C n^{3/4}$ follows from the proof of~\cite[Lemma~2.1]{F}. In detail, the exponential tail there around the mean has scale $C\sqrt n$ in the exponential norm, and the bound there on deviations from $n$ gives $m(n)\le C n^{3/4}$ by integration using the deterministic linear bound on costs. We use $A=R(n)$ in this subsection. Thus $n^\lambda\le A\le C n^{3/4}$ at large $n$, and for $1\le s\le n$,
+\begin{equation}\label{hist}
+            q(s)\le A_s:=A(s/n)^\rho,\qquad W_s=\sqrt{s A_s}.
+\end{equation}
+
+We recall the estimates of~\cite[Lemma~2.1 and Proposition~2.2]{B} and detail their use with this choice of units. Use the formulas for $A_s,W_s$ also at $s>n$. At any fixed ratio $s/n>0$ the maximum of $|T(u,v)-|v-u||$ over endpoints in two transverse cubes of side $W_s$ separated by longitudinal distance $s$, with bounded center slope, has exponential moments at every fixed parameter after division by $A_s$, uniformly as $n\to\infty$. The threshold on $n$ can depend on the ratio. For $s/n$ bounded above the bound at a small fixed parameter is uniform in the ratio. At this parameter one can thicken each cube by $s/128$ in the direction of the center chord. For center slope at most one the probability of a minimizing path leaving the tube of radius $H W_s$ about the center line is bounded by $C\exp(-cH^2)$ for $H\ge1$.
+
+The proof there uses the power in~\eqref{hist} in two places. In a dyadic chain to an endpoint the maximum error in generation $j$ has norm at most $C(j+1)2^{-j\rho}A_s$. This is summable for every fixed $\rho>0$. The remaining bounded physical distances cost $O(1)$. To increase the exponential parameter, divide into $k$ steps of length $s/k$ and sum over transverse cells. At a small fixed parameter the moment of the negative total cost, centered at the axial length in the frame of the chord, is bounded by $C^k$ in units of $A_{s/k}$. Indeed each jump of $j$ cells has weight at most $C\exp(-c|j|)$, with independence within a bounded number of residue classes by the deterministic length bound. The upper tail uses a prescribed row. Taking $k$ large works since $A_{s/k}=k^{-\rho}A_s$. These arguments require only~\eqref{hist}, $A/n\to0$ and $A\ge n^\rho$, and give the cited estimates also when $R(n)>q(n)$.
+
+For clarity we describe the uniformity in both endpoint times. On a compact set of scaled arguments with gaps bounded below, the paths stay in a bounded scaled transverse ball with probability arbitrarily close to one, simultaneously. Indeed cover the endpoints by finitely many thickened cells. Extend to fixed axial endpoints so far beyond both ends that the whole deterministic length ball is between them. The two connections have excess bounded in probability in units of $A$ by the thickened cell estimates. A visit at distance $j W_n$ from the axis costs at least $c j^2 A$ in extra Euclidean length. In that row use boxes of length at most $cn/(1+j)$ and width $c W_n$ to keep each box within bounded multiples of $W_n$ of the two relevant chord lines. The two extended legs have lengths comparable to $n$. Summing their exponential bounds over the polynomial number of boxes in each row proves the assertion.
+
+Fix a bound on these positions. To vary a final point, cut both possible paths at a common plane at scaled time between $h$ and $3h$ before the final times. On these short chords the maximum scaled error above or below the Euclidean length is $O_{\PP}(h^\rho\log(2/h))$, uniformly as $n\to\infty$ for fixed small $h$. In fact polynomially many thickened cells in $1/h$ suffice. After subtracting the axial length the deterministic part converges to $|y-x|^2/(2l)$ at gap $l$. Changing the final time and position by at most $h^3$ changes this part by $O(h)+o(1)$ for fixed $h$. Test each crossing in the other problem and repeat at the initial end. This proves tightness in the stated local uniform topology.
+
+The remainder of~\cite[Proposition~2.2]{B} gives independent time layers by subdivision into short steps, composition by cutting and confinement, and the affine symmetry by rotations through angles of order $\sqrt{A/n}$. The thickened cell bound on dyadic durations, or the interpolation estimate there, gives~\eqref{step}. More explicitly, on gaps in $[a,2a]$ slopes tend to zero in physical coordinates on each fixed scaled box. Use cells of time length $ca$ and transverse side $ca^{(1+\rho)/2}$ about each chord. When covering all slopes, shortening the time length by a further factor $c a^{(1+\rho)/2}/(1+R)$ keeps the boxes in the thickened cells. There are polynomially many in $(2+R)/a$. A union bound and passage to the limit give~\eqref{step} even without the square root term. The moment assertion follows from the cell bounds. Mixing follows by taking the costs in separated tubes, which are independent in the original medium for large $n$. First approximate bounded continuous tests in tubes of fixed large width, then send the separation to infinity and finally the tube width to infinity.
+
+Here are two useful facts for any such limit. If one axial cost at duration $t$ is deterministic, affine symmetry and continuity make the entire sheet at that duration equal to its parabola plus a constant. For $0<u<t$ change the frame by a piecewise linear spatial shift that vanishes at $0,t$ and takes the value $v$ at $u$. Shift the corrections above the parabola on the two intervals separately. This preserves the joint law by independence. For an original minimizer through $z$ the shifted trial through $z+v$ changes its cost by
+\[
+          \left(\frac1u+\frac1{t-u}\right)
+                 \left(z\cdot v+\tfrac12|v|^2\right).
+\]
+This is nonnegative simultaneously for rational $v$ because the minimum is deterministic. Thus $z=0$. The two independent axial costs sum to a constant and hence are deterministic. This holds for every $u$, and composition and continuity then give
+\begin{equation}\label{det}
+               D_{0,s}(x,y)=|x-y|^2/(2s)+c_*s
+\end{equation}
+at all times. Here $c_*\ge0$ by nonnegativity of the axial means.
+
+In fact $c_*=0$. To see this, write $Y_j$ for the minimum of $D_{0,1}$ from the unit cube centered at zero to the one centered at $j\in\Z^2$. The argument of~\cite[Proposition~2.2, last assertion]{B} gives, for some fixed integer $b$ and every $\eta>0$,
+\begin{equation}\label{pressure0}
+                       \sum_j(\E\exp(-\eta Y_j))^{1/b}\ge1 .
+\end{equation}
+Indeed, for $k$ original steps of length $n$, cutting at the successive planes and applying H\"older with independence within each of $b$ residue classes bounds the moment of $\exp(\eta(kn-T_{kn})/(bA))$ by the $k$th power of the corresponding sum. For large slopes use the deterministic lower bound to avoid any dependence on distant slabs. Take $k$th roots, send $k$ to infinity using the limiting rate, then send $n$ to infinity using the exponential cell bounds and the summable jump weights. If $c_*>0$ in~\eqref{det}, the sum in~\eqref{pressure0} tends to zero as $\eta\to\infty$.
+
+At a record for $q$ the limiting axial cost at time one satisfies $\E\exp(|D_{0,1}(0,0)|)=2$ by uniform integrability. This excludes~\eqref{det}. By Lemma~\ref{positive}, compactness and the moment bounds we obtain
+\begin{equation}\label{MR}
+          m(r)\ge c q(r) \quad\text{at large records for }q,
+             \qquad cR(n)\le M(n)\le C R(n).
+\end{equation}
+For the comparison take a maximizing $r$ in $R(n)$. Such $r$ tend to infinity by~\eqref{powerq}. Rescaling by the comparable $M(n)$ now gives all the asserted compactness and positivity properties. The bound~\eqref{long} follows from $q(nt)\le C t^\beta R(n)$ for $t\ge1$, proved next, by rotation and the Euclidean expansion.
+
+\subsection{Comparison with longer trips}
+
+For $1/2<\beta<1$ we have
+\begin{equation}\label{qgrowth}
+             R(N)\le C_\beta (N/n)^\beta R(n) \qquad(N\ge n\gg1).
+\end{equation}
+Otherwise maximize $q(u)/u^\beta$ over $[n,N]$. Along a sequence of failures by unbounded factors the maximum exceeds $R(n)/n^\beta$ by an unbounded factor, by the definition of $R$. The maximizing $u$ is a record for $q$, and $u/n\to\infty$ by the bounds at fixed ratios with cost unit $R(n)$. In the limit at $u$ we have
+\[
+                  \ps{D_{0,t}(0,0)}\le t^\beta\qquad (0<t\le1).
+\]
+Indeed $tu\in[n,u]$ eventually for fixed $t$. By affine symmetry the same estimate holds for the correction above the parabola at all endpoints. The chaining argument of~\cite[Lemma~4.1]{B} gives~\eqref{step} with $\beta$ in place of $\rho$ on $[0,1]$ and without the square root term. For this application the cell estimate follows by shifting the two cell centers to zero, chaining at exponents $\beta,(1+\beta)/2$, and using the original continuous extension for the final connection. Only durations at most $1/2$ are needed in this improvement.
+
+Resample one of $k$ successive fields of length $1/k$. With failure probability $O(k^{-10})$ all minimizing nodes of the original unit trip are in a ball of radius $C\log k$. Indeed cut once and use~\eqref{step} with $h=1/k$, $u=C\log k$ on successive dyadic balls, increasing $u$ by twice the logarithm of the radius. The kinetic cost dominates the logarithmic error. On that ball the increase under any of the $k$ replacements is at most $C k^{-\beta}\log k$ with the same probability bound, by testing the old nodes with the improved step estimate. The Efron--Stein bound by the sum of expected squared positive increases tends to zero. On the exceptions use Cauchy--Schwarz and the common fourth moment of the original and replaced totals. This contradicts positive variance and proves~\eqref{qgrowth}.
+
+\subsection{Transferring randomness to a later endpoint}
+
+The next step compares an arbitrary distance $n$ to a much earlier record. In particular it avoids assuming that $R(n)/q(n)$ is bounded.
+
+\begin{lemma}\label{transfer}
+If $r$ is a maximizing distance in $R(n)$, then
+\[
+                            \svar{T_n}\ge c_\rho q(r)
+\]
+for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Put $A=q(r)$, $w=\sqrt{r A}$. We have $A\ge n^{\lambda-\rho}$ and $r\ge n^c$ by~\eqref{powerq} and the rough upper estimate. Suppose along a sequence $\svar{T_n}=o(A)$. The case of bounded $n/r$ is excluded by compactness at $r$ and positivity of the variance at every duration. Pass to $n/r\to\infty$.
+
+We first show that the transverse position $Y$ of a minimizing path at its first visit to depth $r$ satisfies $Y/w\to0$ in probability. Use the rotation argument of~\cite[(3.1)]{F} at this earlier plane. Write $L=\lceil(\log n)^4\rceil$. With probability tending to one every subarc of arclength at least $L/100$ has chord direction within $o(1)$ of $e$, by~\cite[Lemma~2.1]{F}. The path may be chosen measurably by compactness of bounded-speed paths and continuity of the density, as in that reference. On the direction event $|Y|\le C r$.
+
+Fix $\epsilon>0$. If $|Y|\ge\epsilon w$, one of the four signed transverse coordinate vectors $v$ has $v\cdot Y\ge|Y|/\sqrt2$. For this fixed choice rotate the prefix about the origin in the $(e,v)$ plane by
+\[
+   (s,z)\longmapsto (s\cos\alpha+z\sin\alpha,-s\sin\alpha+z\cos\alpha),
+       \qquad \alpha=\delta\sqrt{A/r},
+\]
+and the suffix about $ne$ through the opposite angle of magnitude $\alpha'$ with $(n-r)\sin\alpha'=r\sin\alpha$. Here $\delta$ is positive and sufficiently small in terms of $\epsilon$. Put $B=\alpha|Y|\ge\delta\epsilon A$. The rotated prefix ends at depth at least $r+cB$ since $r(1-\cos\alpha)\le C\delta^2 A$. The rotated suffix starts at depth at most $r$. Indeed the shift is $(n-r)(1-\cos\alpha')-(v\cdot Y)\sin\alpha'$. The first term is at most $C r\sin\alpha\,\alpha'$ and the second has magnitude at least $c\epsilon w\alpha'$. Both depth changes have magnitude at most $C B$, and the transverse mismatch is at most $C\alpha B$ by the choice of $\alpha'$.
+
+Cut the rotated prefix at its first hit of $r-4$, and keep the rotated suffix from its last hit of $r+4$. The removed arclength is at least $c B$ and at most $C B$ since $L=o(B)$ and the direction estimate holds. The retained endpoints differ transversely by $o(B)+O(L)$, so a straight join saves at least $c'B$ in net cost by ellipticity. This comparison uses a field with the original law. Copy the white noise from the old half-space through $r-L$ where its first rotation lands below $r$, and from the complementary old half-space where its second rotation lands above $r$. Fill the uncovered set independently. The initial retained part was below $r-2L$ in the old coordinates by the length removed on its side and the direction bound. The old suffix was above $r-L/2$. Consequently all unit neighborhoods of the retained arcs use copied data. Each of the four possible new times has variance $o(A^2)$ and the same mean as $T_n$. The saving is therefore impossible with probability bounded away from zero. This proves the assertion on $Y$.
+
+Now refresh the noise through $r-L$ with an independent sample. The suffix from the original crossing keeps its cost. In the new medium connect zero to $(r-2L,Y)$ and then to $(r,Y)$. The first connection can be taken from the entirely independent sample, on its direction event. In fact, a minimizing path to $(r-2L,Y)$ does not go past $r-2L+L/2$ since $|Y|/r=o_{\PP}(1)$ and the direction estimate holds simultaneously for the relevant chords. The last connection costs at most $CL$. By tightness at $r$ and $Y/w\to0$, the old cost to $(r,Y)$ is $T_r+o_{\PP}(A)$ and the independent cost to $(r-2L,Y)$ is $T'_r+o_{\PP}(A)$, where the prime denotes the independent sample. Thus the new total minus the original is at most
+\[
+                         T'_r-T_r+o_{\PP}(A).
+\]
+The left side divided by $A$ tends to zero in probability. Along a converging subsequence the right side divided by $A$ tends in law to the difference of two independent copies of a nonconstant variable. This is strictly negative with positive probability, a contradiction.
+\end{proof}
+
+\subsection{The excess of the mean}
+
+We finish~\eqref{same}. Lemma~\ref{transfer} gives
+\[
+ c_\rho n^{-\rho}R(n)\le\svar{T_n}\le C q(n).
+\]
+To compare with $m(n)$ use the two-row argument of~\cite[\S10]{X}. Here are the details in the present model. Put $w_0=\sqrt{nR(n)}(\log n)^3$. Restrict an axial trip of length $n$ to depths in $[-n/4,5n/4]$ and transverse distance at most $w_0$. With probability $1-O_D(n^{-D})$ for each $D$ this leaves its cost unchanged. This follows from the direction bound and the cell confinement estimate at scale $n$, or by using the exponential tail with~\eqref{qgrowth} on a unit mesh of the deterministic length ball. Indeed the extra Euclidean length from reaching distance $w_0$ is at least $c R(n)(\log n)^6$. The restricted costs are bounded deterministically by $C n$.
+
+Form a row sum $Z$ of $k=\lceil n^{8\rho}\rceil$ such restricted costs in series starting at $ne$. Form another, $Z'$, by translating the row transversely by $4w_0$. The rows are independent, and within a row costs of the same parity are independent. All restricted costs are positively associated. This follows by conditioning on successively finer cell averages of the white noise and using the product inequality, as in~\cite[\S3]{B}. Hence
+\[
+ \E (Z-Z')^2\ge c_\rho k n^{-2\rho}R(n)^2,\qquad
+ \E (Z-Z')^4\le C k^2 R(n)^4 .
+\]
+For the latter bound expand centered fourth moments separately for each parity. Interpolation gives $\E|Z-Z'|\ge c_\rho n^\rho R(n)$. Join the cheaper row at both ends to the axis over two more steps of depth $n$. On any of the four possible connections the expected positive excess above $n$ is at most $C R(n)(\log n)^6$ by~\eqref{qgrowth} and the Euclidean length bound. The mean cost to $(k+2)ne$ is at least $(k+2)n$. Thus
+\[
+        k m(n)\ge \tfrac12\E|Z-Z'|-C R(n)(\log n)^6-o(1),
+        \qquad m(n)\ge c_\rho n^{-7\rho} R(n).
+\]
+Together with $m(n)\le C q(n)$ these bounds for arbitrarily small fixed $\rho$ prove~\eqref{same} and the lower exponent bound $\chi_-\ge\lambda$. This finishes the continuum proof of Proposition~\ref{properties}.
+
+\section{The lattice estimates}\label{lattice}
+
+In this section write $b=\mu-g$. For $v\in\Z^3\setminus\{0\}$ define $a(v)$ to be the least $a\ge1$ such that
+\begin{equation}\label{acost}
+      \PP\{|T(0,v)-\mu(v)|>as+\sqrt{as\,b(v)}\}\le\exp(-s)
+                       \qquad(s\ge1).
+\end{equation}
+Set $Q(n)=\max_{0<|v|\le n+2}a(v)$. Theorems B and C of~\cite{X} give $Q(n)\ge n^\lambda$ at all large $n$ and, for every $\eta>0$,
+\begin{equation}\label{xbounds}
+    c_\eta n^{-\eta}Q(n)\le \min\{m(n),\svar{T_n}\}\le\max\{m(n),\svar{T_n}\}\le C Q(n),
+\end{equation}
+for all large $n$. The bounded changes in the definition of $m$ are harmless, by using a smaller $\eta$ first. The same comparison holds for $\ps{T_n-\mu(x_n)}$. The rough upper bound is $a(v)\le C\sqrt{|v|\log(2+|v|)}$ by~\cite[\S2]{X}. This proves~\eqref{same} and~\eqref{mineq}. In applying that paper, positivity of the defect off the ray follows from~\eqref{quad} by convexity. A second zero direction would give a segment of zeros through arbitrarily small nonzero transverse displacements after normalization. The section conditions there follow with both powers equal to two.
+
+The factors $n^\eta$ in~\eqref{xbounds} are too large for passing to a limit. We next remove them in a comparison with $M$.
+
+\begin{lemma}\label{mrecord}
+Fix $1/2<\beta<1$ and let $w(t)=\max(t^\rho,t^\beta)$. At all sufficiently large $n$,
+\begin{equation}\label{envelope}
+                   a(v)\le C M(n) w(|v|/n)
+                   \qquad(v\in\Z^3\setminus\{0\}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For large $S$ take a site maximizing $a(v)/w(|v|/S)$ and put $r=|v|$, $A=a(v)$. The maximum exists by the rough bound. We use the following results about this maximizer from~\cite[\S\S2,5--7]{X}. One has $S^c\le r\le C_0 S$, $A\ge r^\rho$, $b(v)\le C A$ and
+\begin{equation}\label{aw}
+                a(u)\le A w(|u|/r).
+\end{equation}
+The fields at scale $r$ in units of $A$ have continuous subsequential limits, with convergence of point moments, composition and independent stationary layers. Every point cost of each limit has unbounded upper support. The spatial units there are columns in a section of height $A/r$ multiplied by $r$. By~\eqref{quad} these are $\sqrt{rA}$ times matrices with bounded norms and bounded inverses. Passing to converging matrices gives exactly the same assertions in our coordinates.
+
+The mixing hypothesis of Lemma~\ref{positive} holds. For a fixed axial trip the confinement bound of~\cite[Corollary~4.3]{X} allows the costs to be taken in a bounded transverse tube with arbitrarily small probability of change. Its constants are unchanged by translating the entire trip by a lattice vector. For sufficiently distant transverse translations the two restricted problems have disjoint edges. Rounding the translation has vanishing cost after scaling, so the two limiting costs are mixing. Lemma~\ref{positive} now gives, by compactness, $m(r)\ge c A$ at all these maximizers.
+
+Take $S=n/(2C_0)$, increasing $C_0$ if necessary. Since $r\le n$, maximality gives
+\[
+ \frac{a(u)}{w(|u|/n)}
+      \le C\frac{A}{w(r/S)}
+      \le C m(r)(n/r)^\rho\le C M(n).
+\]
+This proves~\eqref{envelope}.
+\end{proof}
+
+We explain precisely how to use the compactness argument a second time. Take now $A=M(n)$ and $\omega=A/n$. By~\eqref{mineq}, $A\ge n^\rho$ and $\omega$ tends to zero at least as a power. In the proof of~\cite[Proposition~6.1]{X}, replace~\eqref{aw} by~\eqref{envelope}, with $n$ in place of $r$. The coarse and fine cell estimates of Section~4 there use the bound for $a(u)$ on chords, $A\ge n^\rho$ to absorb mesh and rounding errors, and the polynomial decay of $\omega$. A fixed multiplicative constant in~\eqref{envelope} only changes their constants. The normalization of the section can again be replaced by $\sqrt{nA}$, by boundedness of the coordinate changes above. The deterministic costs in~\eqref{klimit} are convex and locally bounded, hence precompact locally uniformly for $l>0$, with the stated quadratic bounds by~\eqref{quad}. The simultaneous estimate in that proposition gives~\eqref{step}. Confinement and the short final chord comparison give tightness in the two times as well as both spatial coordinates. This includes the stated multilinear interpolation, since the oscillation due to bounded physical displacements tends to zero in probability on compact sets by the same comparison. Cutting paths at a plane gives~\eqref{compose}. Restriction to slightly enlarged depth intervals gives independence in the limit. The moment assertions and~\eqref{long} follow from~\eqref{acost} and~\eqref{envelope}. At a fixed $t\ge1$ and displacement $tz$ the physical chord length divided by $n$ tends to $t$ and its defect divided by $A$ to $tK(1,z)$.
+
+There is one assertion of~\cite[Proposition~6.1]{X} for which the maximizing site is essential. The limit need not differ from $K$ under the present normalization. When $\mj$ is positive anywhere, it does differ, and we have all the hypotheses used in the proof of~\cite[Proposition~7.1]{X}. In particular the limiting costs are positively associated by the same product inequality, their expectations dominate $K$, and the small-time estimate~\eqref{step} and large-time estimate~\eqref{long} hold. That proposition gives unbounded upper support at every pair. Mixing follows as in Lemma~\ref{mrecord}. This proves positivity by Lemma~\ref{positive} and finishes Proposition~\ref{properties}.
+
+\section{An interval of possible powers}\label{scalar}
+
+We now use only Proposition~\ref{properties}. Fix the same $\rho$ as in the selection. A \emph{record limit} means a subsequential limit of $D^n$ at records for $m$.
+
+\subsection{Touching a power from below}
+
+We show that every $\theta\in[\chi_-,\chi_+]$ occurs in~\eqref{contact}. Suppose first that $\chi_-<\theta<\chi_+$. Take $L_i\to\infty$ with $m(L_i)/L_i^\theta\to0$, and maximize
+\[
+                        \frac{m(r)}{r^\theta},\qquad 1\le r\le L_i .
+\]
+The maxima tend to infinity. The maximizing $r_i$ are records for $m$, since $\rho<\theta$. They go to infinity, and $L_i/r_i\to\infty$. Otherwise along a subsequence $L_i/r_i\to t\in[1,\infty)$ and~\eqref{mlim} at $r_i$ gives
+\[
+              \frac{m(L_i)}{m(r_i)}\to\mj(t)>0,
+\]
+contrary to the choice. Thus every fixed multiple of $r_i$ is eventually in the test interval. Passing to the limit at $r_i$ gives~\eqref{contact}. Both endpoints of the exponent interval follow by taking interior $\theta$ tending to the endpoint and a diagonal subsequence. Indeed record limit laws form a compact set, and their means on compact time intervals vary continuously by the moment assertion of Proposition~\ref{properties}.
+
+If $\chi_-=\chi_+=\theta$, take $0<\epsilon<\theta-\rho$. For a large $s$ maximize over $r\ge1$
+\[
+       m(r)r^{-\theta}\exp(-\epsilon|\log(r/s)|).
+\]
+The maximum is attained by~\eqref{same}, and the maximizer tends to infinity as $s\to\infty$ by comparison with the value at $s$. It is a record for $m$ since the denominator grows at least as fast as $r^{\theta-\epsilon}$. The resulting limit satisfies $\mj(t)\le t^\theta\exp(\epsilon|\log t|)$. Send $\epsilon$ to zero using compactness. This proves~\eqref{contact} also for a single exponent.
+
+\subsection{Two independent profiles}
+
+At time $2t$, split at $t$ and change the midpoint variable to $\sqrt{t\mj(t)}\,z$. By stationarity,~\eqref{reverse} and independence, the second cost as a function of $z$, divided by $\mj(t)$, has the law of $H'_t(-z)$ independently of the first. Thus
+\begin{equation}\label{two}
+               2-G(H_t)=\frac{\mj(2t)}{\mj(t)}.
+\end{equation}
+The minimum is finite and integrable by~\eqref{compose}. In~\eqref{contact} use $t=2$ and $t=1/2$. This gives~\eqref{sandwich} in the indicated directions.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.36cm,y=1.30cm,>=Stealth,font=\small]
+\draw[->,level] (-2.35,0)--(2.42,0) node[below] {$\log_2 t$};
+\draw[->,level] (0,-1.37)--(0,1.08) node[above] {$\log_2\mj(t)$};
+\draw[thick,level,dashed] (-2.23,-.88)--(2.22,.875);
+\draw[thick,outward] (-2.23,-1.2) ..controls (-1.6,-1.09) and (-1.4,-.92)..(-1,-.737)
+ ..controls (-.52,-.517) and (-.32,-.126)..(0,0)
+ ..controls (.28,.11) and (.55,.14)..(1,.154)
+ ..controls (1.55,.17) and (1.9,.37)..(2.22,.527);
+\draw[thick,inward] (-1,-.737)--(0,0)--(1,.154);
+\foreach \x/\y in {-1/-.737,1/.154}{
+ \draw[densely dotted, level] (\x,0)--(\x,\y);
+ \fill[inward] (\x,\y) circle(1.7pt);
+}
+\fill[inward] (0,0) circle(1.7pt);
+\node[above] at (-1,0) {$-1$};
+\node[below] at (1,0) {$1$};
+\node[below right,inward,inner sep=1pt] at (-.73,-.60) {$b_{1/2}$};
+\node[below,inward] at (.53,-.01) {$b_1$};
+\node[above,level] at (1.47,.62) {slope $\theta$};
+\end{tikzpicture}
+\caption{At a contact, the slopes over the two adjacent doublings bound the slope of the supporting line. The curve is schematic. The two slopes used in the test come from independent copies of one profile at a time.}
+\label{contactpic}
+\end{figure}
+
+\subsection{A finite test}
+
+Let $G_{R,\delta}$ denote the same expression as~\eqref{gain} with the supremum taken over $\delta\Z^2\cap[-R,R]^2$. The following bound completes Theorem~\ref{bounds}. The constants are uniform over all record limits for a fixed model, direction and $\rho$. They are not evaluated here.
+
+\begin{lemma}\label{grid}
+For $t=1/2,1$, $R\ge1$ and $0<\delta<1/8$,
+\begin{equation}\label{mesh}
+ 0\le G(H_t)-G_{R,\delta}(H_t)
+    \le C\big(\exp(-cR^2)+\delta^{\rho/2}\log(2/\delta)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The means $\mj(t)$ are bounded above and bounded away from zero by compactness, positivity and convergence of moments. All changes of units in the proof thus have bounded factors. For $h\le1/8$, apply~\eqref{step} to both copies on successive dyadic balls, increasing $u$ by twice the logarithm of the radius. The bounds hold simultaneously with $W$ at most
+\[
+                C\big(V+\log((2+|x|+|y|)/h)\big),
+                \qquad\PP(V>v)\le C\exp(-cv)
+\]
+for a random $V\ge1$. Include also $h=1/4$ at the same cost. The latter bound shows that the saving is at most $CV$ and every optimizing position has $|z|\le C\sqrt V$, by the quadratic lower bound and absorption of the logarithm. This controls the loss on $\{C\sqrt V>R\}$ by $C'\exp(-cR^2)$ in expectation.
+
+On the remaining event round the optimizing $z$ to the grid inside the square, changing it by at most $2\delta$. Consider either cost. Take $h=\delta$ and split a minimizing trip to its old endpoint at time $t-h$. Write $y$ for that endpoint and $x$ for the split position, in the original units of the limiting field. The fixed-gap bound for the full cost is $CV$. For each of the two pieces the lower bound is half its kinetic cost minus $C(V+\log((2+|x|+|y|)/h))$. Adding gives
+\[
+             |x|^2+K(h,y-x)\le C(V+\log(2/h))=:B .
+\]
+The change in $K(h,y-x)$ for a shift of size $C\delta$ is bounded by $C(\delta\sqrt{B/h}+\delta^2/h)$. This follows by convexity and the quadratic bounds, which control the subgradients at $z$ by $C|z|/h$. Using the old split position for the new endpoint and applying~\eqref{step} on both last steps costs at most $Ch^{\rho/2}B$ extra. Integrate and add the two estimates to obtain~\eqref{mesh}.
+\end{proof}
+
+For a fixed grid, even the expectation of the maximum can be replaced by finitely many probabilities. Truncate the nonnegative saving at $L$ and round down to multiples of $\eta$ dividing $L$. By the bound $CV$ in the proof, the additional error is at most $\eta+C\exp(-cL)$. The truncated expectation after rounding is a sum of the probabilities of exceeding grid levels, using weak inequalities and weights $\eta$. Each probability is for two independent vectors of profile increments.
+
+\subsection{One inequality and tightness at all distances}
+
+There is a useful reason to pursue even a rough upper bound for the saving. A strict inequality at duration one already controls how far apart the records can be.
+
+\begin{corollary}\label{doubling}
+Suppose every record limit satisfies $G(H_1)\le 2-2^a$ for some $a>\rho$. Then $\chi_-\ge a$. At \emph{all} large distances,
+\[
+                 \svar{T_n}\asymp m(n)\asymp M(n),
+\]
+and the family $D^{n,m(n)}$ is tight as $n\to\infty$ with positive point variance on the axis at every duration in every limit. For any $\rho<a'<a$, $N\ge n$ and $n$ sufficiently large,
+\begin{equation}\label{lowergrowth}
+                       m(N)\ge c_{a'}(N/n)^{a'}m(n).
+\end{equation}
+If also $G(H_{1/2})\ge 2-2^b$ for every record limit, then for every $b'>b$ one has $m(N)\le C_{b'}(N/n)^{b'}m(n)$ in the same range.
+\end{corollary}
+\begin{proof}
+At every sufficiently large record $r$, $m(2r)\ge2^{a'}m(r)$ by compactness and~\eqref{two}. Testing $2r$ for a maximizer $r$ in $M(n)$ gives $M(2n)\ge 2^{a'}M(n)$. This requires a record in $(n,2n]$ since otherwise the ratio would be $2^\rho$. Take the last record in $[n/2,n]$. In its units the duration lies in $[1,2]$, so compactness and positivity give the comparabilities and tightness asserted. Iteration and monotonicity of $M$ prove~\eqref{lowergrowth}. For the upper bound take a maximizer $r$ in $M(2n)$, which tends to infinity. At this record $m(r)\le 2^{b'}m(r/2)$ by the hypothesis at half duration. Testing $r/2$ in $M(n)$ gives the opposite doubling bound. Iterate as before.
+\end{proof}
+
+\section{Integer concatenations and regular variation}\label{integersec}
+
+Assume $B_j$ has a common value over all record sheet laws, for every integer $j\ge1$. Write $b(j)$ for this number. In particular $b(1)=1$. By compactness, independence and composition, and by~\eqref{mlim},
+\begin{equation}\label{bj}
+      \lim_{\substack{r\to\infty\\r\ {\rm record}}}
+                    \frac{m(jr)}{m(r)}=b(j)>0 .
+\end{equation}
+This step uses the full field along a subsequence to identify the concatenation. There is no continuity assumption on convolution of arbitrary sheets in the local uniform topology.
+
+The proof below uses first the size and then the number of the ratios of record times. Integer concatenations at two different records give information at the ratio of the two records, even if this number is irrational.
+
+\subsection{Record gaps}
+
+\begin{lemma}\label{jump}
+There are an integer $J\ge2$ and $\kappa>0$ such that at all large $n$
+\begin{equation}\label{jumpM}
+                     M(Jn)\ge(1+\kappa)J^\rho M(n).
+\end{equation}
+In particular $(n,Jn]$ contains a record.
+\end{lemma}
+\begin{proof}
+Suppose $b(j)\le j^\rho$ for every $j$. Choose $\rho<\nu<\chi_+$ and take arbitrarily large $N$ maximizing $m(t)/t^\nu$ up to $N$. Fix a large integer $h$ and let $r$ be a maximizer in $M(N/h)$. Thus $r$ is a record and $r\to\infty$. Write $z=N/r\ge h$. By~\eqref{mineq},
+\[
+          z^\nu m(r)\le m(N)\le h m(N/h)+C h
+                          \le h(z/h)^\rho m(r)+C h.
+\]
+It follows that $z$ is bounded for fixed $h$. Pass to a constant integer $j=\lfloor z\rfloor$ along a subsequence. For $0\le s\le r$ we have $m(s)\le m(r)+O(1)$ by the record property. Consequently
+\[
+  z^\nu\le \frac{m(jr)+m(N-jr)+C}{m(r)}
+             \le j^\rho+1+o(1)
+\]
+by~\eqref{bj}. This is impossible for $h$ large. Thus $b(J)>J^\rho$ for some $J$. Taking $r$ maximizing in $M(n)$, test $Jr$ in $M(Jn)$ and use~\eqref{bj}. This gives~\eqref{jumpM}. If there were no new record, $M(n)/n^\rho$ would be constant throughout the interval.
+\end{proof}
+
+By~\eqref{jumpM} a large $n$ has a last record $r\in[n/J,n]$, and $M(n)=(n/r)^\rho m(r)$. Taking limits at $r$ with $n/r$ in this compact interval and using positivity gives
+\begin{equation}\label{nearM}
+                    c M(n)\le m(n)\le M(n).
+\end{equation}
+In particular if $u/n\to1$ then $m(u)/m(n)\to1$, by~\eqref{mlim}. More generally the functions
+\begin{equation}\label{normalcurves}
+                     t\longmapsto m(nt)/m(n)
+\end{equation}
+are relatively compact locally uniformly on $(0,\infty)$ and all their limits are strictly positive. For positivity at other times use~\eqref{nearM} at the normalizing time and Proposition~\ref{properties}.
+
+\subsection{The records visible in a limit}
+
+Take any $n_i\to\infty$. Pass to a subsequence with~\eqref{mlim}, and also so that
+\[
+               M(n_i t)/M(n_i)\longrightarrow \sj(t)
+\]
+locally uniformly on $(0,\infty)$. To justify the latter extraction, for $a\le t\le b$ use
+\[
+ \frac{M(n_i t)}{M(n_i)t^\rho}=
+ \max\left\{\frac{M(n_i a)}{M(n_i)a^\rho},
+         \ \max_{a\le v\le t}\frac{m(n_i v)}{M(n_i)v^\rho}\right\}.
+\]
+The first term stays bounded by~\eqref{nearM} and~\eqref{mlim}. Extract at a sequence of $a$ decreasing to zero. The limiting $\sj$ is positive, $\sj(1)=1$ and $\sj(t)/t^\rho$ is nondecreasing. Inequality~\eqref{jumpM} passes to the limit at every $t>0$.
+
+Pass once more to a subsequence on which the closed sets
+\[
+          \{\log(r/n_i): r\text{ is a record}\}
+\]
+converge on the line in the sense of locally uniform convergence of their distance functions. The functions are $1$-Lipschitz and locally bounded by Lemma~\ref{jump}. Let $E$ consist of the $t>0$ whose logarithms are zeros of the limiting distance. Thus each $t\in E$ is approached by some $r_i/n_i$ with $r_i$ a record. Every compact subinterval of the complement is eventually free of rescaled records. We obtain
+\begin{align}
+  \mj(t)&=\sj(t),\qquad \mj(jt)=b(j)\mj(t)
+                         &&(t\in E,\ j\in\mathbb N,\ j\ge1),\label{inherited}\\
+  \sj(t)/t^\rho&\text{ is constant on each gap of }E. \label{gaps}
+\end{align}
+The first line uses~\eqref{bj}. The set $E$ extends arbitrarily close to zero and arbitrarily far to the right by Lemma~\ref{jump}. It is uncountable. Indeed $\sj(t)/t^\rho$ is continuous and takes different values at $1$ and $J$. Only countably many values can occur in the open gaps.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.07cm,y=.95cm,font=\small,>=Stealth]
+\foreach \Y/\W/\L/\Q/\c in {1.5/1.82/t/u_1/outward,0/1.37/u/u_2/inward}{
+ \foreach \i in {0,1,2,3}{
+   \draw[fill=\c!7,draw=\c!50] (\W*\i,\Y-.34) rectangle ++(\W,.68);
+   \node[\c] at (\W*\i+.5*\W,\Y) {$K_{\the\numexpr\i+1\relax}$};
+ }
+ \node[left=4pt] at (0,\Y) {$\L$};
+ \draw[<->,\c] (0,\Y+.49)--(\W,\Y+.49) node[fill=white,midway,inner sep=1pt] {$\L$};
+ \node[right=5pt] at (7.5,\Y) {$\mj(4\L)=b(4)\mj(\L)$};
+}
+\end{tikzpicture}
+\caption{Concatenation at two inherited records. Each row uses independent sheets in its own units. Only the expected cost after composition must agree in those units. Dividing the two equalities removes the unknown factor $b(4)$. Equation~\eqref{quot} uses the same cancellation for arbitrarily many sheets.}
+\label{intpic}
+\end{figure}
+
+\subsection{A dense set of ratios}
+
+For the particular limit $D$ just obtained, the family
+\[
+                      a\longmapsto \mj(va)/\mj(v)
+                         \qquad(v>0)
+\]
+is locally equicontinuous, locally bounded and locally bounded away from zero. In fact for each fixed $v$ it belongs to the compact set of subsequential limits of~\eqref{normalcurves}, by taking $n=n_i v$. In particular $\mj(v')/\mj(v)\to1$ whenever $v'/v\to1$.
+
+For $t,u\in E$, replace a large real $v$ by $\lfloor v\rfloor$ and use~\eqref{inherited}. The same factor $b(\lfloor v\rfloor)$ cancels at the two times. Hence
+\begin{equation}\label{quot}
+        \lim_{v\to\infty}\frac{\mj(vt)}{\mj(vu)}
+                      =\frac{\mj(t)}{\mj(u)} .
+\end{equation}
+The set of $a>0$ for which $\lim_{v\to\infty}\mj(va)/\mj(v)$ exists is a multiplicative subgroup. By~\eqref{quot} it contains every ratio of two elements of $E$. This is an uncountable subgroup, hence dense, since a nondense additive subgroup of the real line is discrete. By local equicontinuity the limit exists on all of $(0,\infty)$, is continuous, positive and multiplicative. It is $a^\chi$ for some $\chi$. This is the basic characterization of regular variation, see also~\cite[Chapter~1]{BGT}.
+
+Equation~\eqref{quot} gives $\mj(t)=C_*t^\chi$ on $E$. Since $\mj$ and $\sj$ are comparable and~\eqref{jumpM} iterates, $\chi>\rho$ by taking $v=J^k$ and letting $k\to\infty$. There can be no gap $(a,b)$ of $E$. Indeed~\eqref{gaps} and continuity would give
+\[
+                 C_*a^{\chi-\rho}=C_*b^{\chi-\rho}.
+\]
+Both endpoints are positive and finite by the bounded gaps on logarithmic scale. Thus $E=(0,\infty)$, $C_*=1$, and $\mj(t)=\sj(t)=t^\chi$ everywhere. In particular $2^\chi=b(2)$, so the index is independent of every extraction.
+
+This proves regular variation of $m$ and $m(n)/M(n)\to1$. By~\eqref{same}, both fluctuation exponents are $\chi$. For example one can read the exponent of $m$ by telescoping the ratios at powers of two and using compactness on $[1,2]$. Conversely regular variation implies~\eqref{bj} at records with $b(j)=j^\chi$, and the laws of the integer concatenations give these same expectations. This proves Theorem~\ref{integer}. \qed
+
+\section{Recovery of the random metric}\label{recover}
+
+Assume the hypothesis of Theorem~\ref{sheet}. Theorem~\ref{integer} applies. In the proof just given the limiting record set is the entire positive axis along every extracted sequence. At fixed $t>0$ take $r_i$ a record with $r_i/n_i\to t$. In the coordinates based on $n_i$, the sheet over $[0,r_i/n_i]$ has the law of the record sheet multiplied by $m(r_i)/M(n_i)$ and with spatial arguments divided by
+\[
+                     \sqrt{\frac{r_i m(r_i)}{n_i M(n_i)}} .
+\]
+This change of units is exact with the chosen interpolation. The factors tend to $t^\chi$ and $t^\xi$. Continuity, compactness and the assumed uniqueness give, for every limit $D$,
+\begin{equation}\label{sheetlaw}
+           D_{0,t}(x,y)\law t^\chi K_1(t^{-\xi}x,t^{-\xi}y)
+\end{equation}
+as entire sheets, with $K_1\sim\KK$. Stationarity gives the same law at any initial time.
+
+For a finite list of times sample the independent sheets on consecutive intervals. The remaining sheets are their compositions by~\eqref{compose}. Infima here are measurable by continuity and minimization over a countable dense set. This determines all finite-dimensional laws and hence the law of the continuous field. The same argument after dilation gives~\eqref{ss}, and integer times give~\eqref{rg}. The ratio of the two cost normalizations tends to one, so convergence holds for $D^{n,m(n)}$. The assertion on variance follows from moment convergence. This proves Theorem~\ref{sheet}. \qed
+
+\subsection{What the law would imply for the shape}
+
+On the lattice the law also determines the function in~\eqref{klimit}, since~\eqref{long} gives
+\[
+                K(1,z)=\lim_{t\to\infty}t^{-1}\E D_{0,t}(0,tz).
+\]
+In particular every extraction yields the same $K$. The continuous function $\sqrt{M(n)/n}$ tends to zero and takes every sufficiently small positive value. Consequently
+\begin{equation}\label{second}
+         \lim_{\delta\downarrow0}\frac{\mu(e+\delta z)-g(e+\delta z)}{\delta^2}
+                   = K(1,z)
+\end{equation}
+locally uniformly for $z$ in the transverse plane. This function is convex, positively homogeneous of degree two and comparable to $|z|^2$. A positive two-homogeneous convex function need not be a quadratic form. For example $z\mapsto(z_1^4+z_2^4)^{1/2}$ has these properties and fails the parallelogram identity.
+
+\subsection{Profiles and a tail test}
+
+For nonempty compact $F\subset\R^2$ and continuous $f$ on $F$, the evolution
+\[
+         (t,y)\longmapsto\min_{x\in F}\big\{f(x)+D_{0,t}(x,y)\big\}
+\]
+is a continuous function of the sheet field locally uniformly for $t>0$. Indeed on each compact range the change is bounded by the maximum change in that field on the corresponding compact set. Thus the convergence in Theorem~\ref{sheet} holds jointly for every finite list of these evolutions with the same noise. In particular one can compare point targets, line segments and planar regions. The negative of the cost gives a growth convention with maxima.
+
+In the continuum a further consequence is a non-Gaussian tail with a specified power. Write $Z=D_{0,1}(0,0)$. We claim that for $H$ large
+\begin{equation}\label{negative}
+            cH^{1/(1-\chi)}\le -\log\PP(Z\le-H)
+                                    \le C H^{1/(1-\chi)} .
+\end{equation}
+First $\PP(Z\le-a)>p>0$ for some $a,p$. Otherwise by affine symmetry and continuity the unit correction above the parabola is nonnegative simultaneously everywhere. As $\E Z=1$, the correction is strictly positive on a neighborhood of the zero pair with positive probability. Compose $k$ unit fields. For completeness,~\eqref{pressure0} holds also for duration $k$ and cubes of any fixed side, by the same cutting argument. Use a side small enough that the initial cube lies inside the neighborhood on the stated event. A minimum of zero for the $k$ steps would require a constant path at the nodes and zero correction at every step. Only the nine terminal cubes touching the initial one can qualify. For each, the probability of zero is at most $(1-p_0)^k$ for a fixed $p_0>0$, by independence. Send $\eta$ to infinity in~\eqref{pressure0}, using the deterministic quadratic lower bound for domination. This gives $1\le 9(1-p_0)^{k/b}$, a contradiction for large $k$.
+
+With probability at least $p^k$ all $k$ axial steps of length $1/k$ save $a k^{-\chi}$ each, by~\eqref{ss}. This proves the right side of~\eqref{negative} by taking $k=\lceil(H/a)^{1/(1-\chi)}\rceil$. For the other side the unit cell bound~\eqref{step} and affine symmetry give, for small fixed $\eta>0$,
+\[
+              \sum_{j\in\Z^2}\E\exp(-\eta Y_j)<\infty .
+\]
+Here $Y_j$ has the same meaning as in~\eqref{pressure0}. Exponentiating the negative minimum on $k$ unit steps and summing over all lists of cells gives $\E\exp(-\eta k^\chi Z)\le C_0^k$ by independence and~\eqref{ss}. Take $k$ the integer part of a small positive multiple of $H^{1/(1-\chi)}$ and use Markov's inequality. This proves~\eqref{negative}. For $\chi<1/2$ the power is less than two. The link between cost and deviation exponents also appears in the lattice estimates of Lam and Nakajima~\cite{LN} under their hypotheses.
+
+The remaining problems are distinct. A common value of the two gains over the limiting profiles in Theorem~\ref{bounds} would identify an exponent. Agreement of the integer means would give regular variation. Agreement of the sheet laws would give the joint scaling limit. Comparing two microscopic models would still require showing that their limits agree after the choice of spatial and cost units.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\raggedright
+\bibitem{AD} A.~Auffinger and M.~Damron, \emph{A simplified proof of the relation between scaling exponents in first-passage percolation}, \href{https://arxiv.org/abs/1109.0523}{arXiv:1109.0523}.
+\bibitem{Ber} Q.~Berger, F.~Caravenna, J.~Clark, A.~Dunlap, Y.~Gu, Z.~Liu, S.~Nakajima, R.~Sun, L.-C.~Tsai, Z.~Xie and N.~Zygouras, \emph{The critical 2D KPZ process}, \href{https://arxiv.org/abs/2610.31614}{arXiv:2610.31614}.
+\bibitem{BGT} N.~H.~Bingham, C.~M.~Goldie and J.~L.~Teugels, \emph{Regular Variation}, Cambridge University Press, 1987.
+\bibitem{CSZ} F.~Caravenna, R.~Sun and N.~Zygouras, \emph{The critical 2d stochastic heat flow}, \href{https://doi.org/10.1007/s00222-023-01184-7}{Inventiones Mathematicae (2023)}.
+\bibitem{CMMP} C.~Castellano, M.~Marsili, M.~A.~Mu\~noz and L.~Pietronero, \emph{Scale invariant dynamics of surface growth}, \href{https://arxiv.org/abs/cond-mat/9904434}{arXiv:cond-mat/9904434}.
+\bibitem{Ch} S.~Chatterjee, \emph{The universal relation between scaling exponents in first-passage percolation}, \href{https://arxiv.org/abs/1105.4566}{arXiv:1105.4566}.
+\bibitem{DOV} D.~Dauvergne, J.~Ortmann and B.~Vir\'ag, \emph{The directed landscape}, \href{https://arxiv.org/abs/1812.00309}{arXiv:1812.00309}.
+\bibitem{DZ} D.~Dauvergne and L.~Zhang, \emph{Characterization of the directed landscape from the KPZ fixed point}, \href{https://arxiv.org/abs/2412.13032}{arXiv:2412.13032}.
+\bibitem{KOG} J.~Kelling, G.~\'Odor and S.~Gemming, \emph{Dynamical universality classes of simple growth and lattice gas models}, \href{https://arxiv.org/abs/1701.03638}{arXiv:1701.03638}.
+\bibitem{LN} W.-K.~Lam and S.~Nakajima, \emph{Moderate deviations in first-passage percolation for bounded weights}, \href{https://arxiv.org/abs/2502.12797}{arXiv:2502.12797}.
+\bibitem{MQR} K.~Matetski, J.~Quastel and D.~Remenik, \emph{The KPZ fixed point}, \href{https://arxiv.org/abs/1701.00018}{arXiv:1701.00018}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{PP} A.~Pagnani and G.~Parisi, \emph{Numerical estimate of the Kardar Parisi Zhang universality class in $(2+1)$ dimensions}, \href{https://arxiv.org/abs/1611.08445}{arXiv:1611.08445}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{F} \emph{A lower bound for fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/forecasts-v1/forecasts.pdf}{Companion manuscript, version~1}.
+\bibitem{Pr} \emph{A power lower bound for fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/df6092cbd09d2173e9f4f378c96f3b51f147008a/papers/prism-v1/prism.pdf}{Companion manuscript, version~1}.
+\bibitem{X} \emph{Fluctuations at prescribed endpoints on the cubic lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/a8d21fe42b7c0820ec89e7cb47c525ea7606c49a/papers/fixed-v1/fixed.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
