@@ -26,7 +26,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 | [Ridges v1](papers/ridges-v1/ridges.pdf) | [TeX](papers/ridges-v1/ridges.tex) · [OTS](papers/ridges-v1/ridges.pdf.ots) · [Report](papers/ridges-v1/report.json) | 2026-12-14 17:45:20 | Pending |
 | [Prism v1](papers/prism-v1/prism.pdf) | [TeX](papers/prism-v1/prism.tex) · [OTS](papers/prism-v1/prism.pdf.ots) · [Report](papers/prism-v1/report.json) | 2026-12-14 17:23:19 | Pending |
 | [Observations v1](papers/layers-v1/layers.pdf) | [TeX](papers/layers-v1/layers.tex) · [OTS](papers/layers-v1/layers.pdf.ots) · [Report](papers/layers-v1/report.json) | 2026-12-14 16:18:25 | Pending |
-| [Planes v1](papers/planes-v1/planes.pdf) | [TeX](papers/planes-v1/planes.tex) · [OTS](papers/planes-v1/planes.pdf.ots) · [Report](papers/planes-v1/report.json) | 2026-12-14 15:43:10 | Pending |
+| [Planes v1](papers/planes-v1/planes.pdf) | [TeX](papers/planes-v1/planes.tex) · [OTS](papers/planes-v1/planes.pdf.ots) · [Report](papers/planes-v1/report.json) | 2026-12-14 15:43:10 | 980159 |
 | [Forecasts v1](papers/forecasts-v1/forecasts.pdf) | [TeX](papers/forecasts-v1/forecasts.tex) · [OTS](papers/forecasts-v1/forecasts.pdf.ots) · [Report](papers/forecasts-v1/report.json) | 2026-12-14 15:07:53 | 980155 |
 | [Braids v1](papers/braids-v1/braids.pdf) | [TeX](papers/braids-v1/braids.tex) · [OTS](papers/braids-v1/braids.pdf.ots) · [Report](papers/braids-v1/report.json) | 2026-12-14 14:04:33 | 980149 |
 | [Widths v1](papers/widths-v1/widths.pdf) | [TeX](papers/widths-v1/widths.tex) · [OTS](papers/widths-v1/widths.pdf.ots) · [Report](papers/widths-v1/report.json) | 2026-12-14 13:04:44 | 980137, 980138 |
