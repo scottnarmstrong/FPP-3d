@@ -2,6 +2,22 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## A geometric test for the exponent
+
+[Delta v1](papers/delta-v1/delta.pdf) · [TeX](papers/delta-v1/delta.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+Consider a directed limit of the isotropic Gaussian model in Sheets. Take two trips with the same endpoints. Keep the same medium up to a transverse plane and sample two independent futures. Let $P_T(\delta;I)$ be the chance of crossing within distance $\delta$ and of the cut lying in $TI$ when the cut is uniform on $[0,T]$. Here $I$ can be any fixed subinterval of positive length, for example the middle third.
+
+* Theorem A assumes a self-similar limit of exponent $\chi$. It gives $P_1(\delta;I)\asymp\delta^{\Delta}$ with $\Delta=(2-4\chi)/(1+\chi)$. Up to constants independent of the interval, the limiting mass of $I$ after this rescaling is the variance gained in predicting the passage time from the layers revealed during $I$.
+* Theorem B concerns subsequences chosen by the exponential norm of the cost above the time constant. It gives a pair of inequalities without the self-similarity hypothesis. In (1.10) it would suffice to bound the fine-scale collision exponent below by $5/6$ and the long-trip exponent above by $5/6$ to prove $\chi_-=\chi_+=7/29$. Neither numerical bound is proved.
+* Equation (3.10) controls both sides of the fine-scale probability at record durations within a single limit. It loses powers of a logarithm. Sections 4 and 5 remove them under self-similarity.
+
+### How to check the proof
+
+In Lemma 2.3 the product structure belongs to the underlying white noise. The limiting resampling uses conditional laws given all actions outside a ball. In (4.8) only separate independence of old and new inner data from the old exterior is used. The small past and future cylinders are separated from the frozen exterior. In (5.4) the weight is a conditional probability measured just before the test.
+
+An [exact enumeration](checks/delta_prediction.py) checks the prediction increments, replacement bound and cheap-step test in 65,536 finite environments. There are 112,344 conditional replacement comparisons. Replacing the conditional probabilities in the upper bound by those available one layer earlier fails in 4,034 cases. These finite checks provide no evidence for a particular infinite-volume exponent. The proofs rely on companion manuscripts under review. No independent review or Lean verification of the full argument has been performed.
+
 ## The midpoint and the scaling limit
 
 [Sheets v1](papers/sheets-v1/sheets.pdf) · [TeX](papers/sheets-v1/sheets.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps) · [KPZ literature notes](KPZ.md)
