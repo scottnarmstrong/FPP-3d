@@ -1,0 +1,437 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Partial observations and passage times in three dimensions}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Partial observations and passage times in three dimensions}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Lipn}{\mathrm{Lip}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Partial observations and passage times\\[3pt]
+  in three dimensions\par}
+\end{center}
+\begin{abstract}
+We improve the lower bounds in two companion manuscripts to
+$\exp\big(c\sqrt{\log n/\log\log n}\big)$.
+They concern the variance of passage times in two isotropic continuum models and the maximum variance in an annulus on the cubic lattice. We estimate the error of replacing observed weights by fresh ones when the target is chosen by a geodesic. The observations vary in two ways, by distance from the target and by the fraction of local choices left hidden. By conditioning in stages we can sum the errors over both parameters at once.
+\end{abstract}
+
+\section{The bounds}
+
+We keep the settings of~\cite{F,P}. In the continuum, $T$ is the distance on $\R^3$ obtained by minimizing the integral of a positive length density along rectifiable curves, taking the infimum if necessary. We consider either of the following laws.
+\begin{itemize}
+\item The density has one fixed positive value on the union of closed unit balls about the points of a homogeneous Poisson process of positive finite intensity, and a different positive value elsewhere.
+\item The density is $g(f*\mathcal W)$, with $\mathcal W$ white noise, $f$ smooth, nonnegative, radial, supported in the unit ball with positive integral, and $g$ a bounded strictly monotone Borel function with positive infimum.
+\end{itemize}
+Write
+\[
+ B_c(n)=\exp\left(c\sqrt{\frac{\log n}{\log\log n}}\right).
+\]
+\begin{main}\label{continuous}
+For either law and all sufficiently large $n$,
+\[
+ \Var T(0,ne_1)\ge B_c(n)
+\]
+for some $c>0$.
+\end{main}
+
+On the unoriented edges of $\Z^3$ take independent weights of common law $\nu$ on $[0,\infty)$. Write $T_v$ for the least weight of a nearest-neighbor path from $0$ to $v$ and $Y_{\min}$ for the minimum of six independent weights. The law is \emph{useful} if its mass at the infimum of its support is strictly below the bond percolation threshold when the infimum is zero and strictly below the oriented bond percolation threshold otherwise. Both thresholds are for $\Z^3$. Use Euclidean lengths throughout.
+
+\begin{main}\label{lattice}
+If $\nu$ is useful and $\E Y_{\min}^2<\infty$, then for some $c>0$ and all sufficiently large $N$,
+\[
+ \max_{N/10\le |v|\le N}\Var T_v\ge B_c(N).
+\]
+\end{main}
+
+In fact, under $\E Y_{\min}<\infty$ and usefulness, for each $1<\beta<\infty$ we have
+\begin{equation}\label{latticeone}
+ \max_{v\in\mathcal S_N}\|(\E T_v-T_v)_+\|_{L^\beta}\ge B_c(N)
+\end{equation}
+for the same choices of $\mathcal S_N$ as in~\cite[Theorem~B]{P}. To specify them, let $\mu$ be the time constant and suppose a unit vector $\xi$ and a linear form $g$ satisfy $g(\xi)=\mu(\xi)$ and
+\[
+ \mu(v)-g(v)\ge\kappa(|v|-\xi\cdot v)\qquad(v\in\R^3)
+\]
+for some $\kappa>0$. Such a direction exists by minimizing $\mu$ on the unit sphere. Take $\mathcal S_N$ to be the displayed annulus in Theorem~\ref{lattice} with the additional restriction $\mu(v)-g(v)\le C U_N$. Here $C$ is sufficiently large, $U_N=\sqrt N(\log N)^{310}$, and as in~\cite{P} we can take $U_N=N^{1/3}\exp(C_1\sqrt{\log N})$ for laws with an exponential moment or $U_N=N^{1/3}(\log N)^{5/3}$ for bounded weights. These last two refinements use~\cite[Theorem~C]{W}. The maximizing vertex may vary with $N$.
+
+\paragraph{What changes in the proof.}
+The two papers~\cite{F,P} give the respective lower bounds with
+$\exp(c(\log n)^{1/3}/(\log\log n)^{2/3})$.
+We use their crossing estimates and their comparison of predictions along a geodesic. The new estimate is Lemma~\ref{array}. The proof of the lemma concerns a product space and a discrete observation. It uses no geometry beyond a bound on the changes caused by switching individual choices.
+
+At a plane in the middle of a trip, record the position and arrival time of a geodesic. The information this record gives about the medium behind the plane is at most $CL$, where $L$ is essentially the logarithm of the fluctuation size. Reveal the medium going back from the plane. Beyond the distance already explored a fraction of the choices is left hidden, with a parameter $p$. For a fixed $p$ there is a list of $m+1$ distances, where $m$ is of order $L$. The predictions must change appreciably somewhere along this list. Summing the information separately at each offset from the beginning of the lists costs $C Lm$.
+
+We instead reveal the hidden choices in stages, at parameters $p,p/2,p/4,\ldots$. In the first stages the observations over the entire array fit into a few increasing sequences. Farther down the list of parameters more sequences are needed, but each revelation has less effect on the prediction. The chain rule then controls the sum of the errors over both parameters. The last part of the proof still allows the change in a prediction to be distributed over all $m$ distances. This leaves open a positive lower power of $n$.
+
+\section{The estimates at a crossing}\label{inputs}
+
+We state precisely what we use from~\cite{F,P}. In the continuum take $n$ as in Theorem~\ref{continuous}, normalize the time constant to one and set $q=2+\sqrt{\Var T(0,ne_1)}$ in these units. On the lattice take $n\in[N/2,N]$ to be the length of the trip chosen in~\cite[Section~3]{P}, and $q$ to be two plus the left side of~\eqref{latticeone}. Put
+\[
+ L=\log(q\log n),\qquad Q=\exp(D_0 L).
+\]
+Here $D_0$ is a sufficiently large fixed constant as in the two proofs. We may assume $Q\le n^{1/10000}$ in both, since otherwise the conclusions follow for large $n$.
+
+\subsection{Data and predictions}
+
+Let $i$ be uniform on $\cJ=[n/3,n/2]\cap\Z$, independently of the environment. We use $\E_*$ for expectations including this averaging and $\av_i$ for averages over $\cJ$. Write $D_i$ for the discrete position and price record defined in~\cite[Section~3]{F} or~\cite[Section~4]{P}. Use the augmented independent choices in~\cite[Section~4]{F} or~\cite[Section~5]{P}. In the continuum the independent choices are made on disjoint balls from an independently chosen class of centers. Include this class in all data. On the lattice the choices are on individual edges.
+
+The \emph{age} of a choice is $i$ minus the depth of its center or edge midpoint. Only ages at least $-W$ are used, with $W=\lceil(\log n)^4\rceil$ in the continuum and $W=10$ here on the lattice. This $W$ refers to the cutoff on the data in the prediction. The larger lengths used in~\cite{P} to control backtracking are unchanged. We can restrict the choices to a common deterministic ball of radius $Cn$ for the computation of all predictions. Write $\cH_i$ for the full data available up to the cutoff. By the information bounds in~\cite[Proposition~3.1]{F} and~\cite[Proposition~4.1]{P}, and the construction of the auxiliary choices,
+\begin{equation}\label{full}
+ \av_i I(D_i;\cH_i)\le C L.
+\end{equation}
+Mutual information and relative entropy use natural logarithms.
+
+At an active choice, a fair bit selects the more expensive plus option or the cheaper minus option from a given pair. The plus option carries a uniform mark on $[0,1]$. At parameter $p$ the observation gives the mark only if it exists and exceeds $p$. The activity, the pair if active and the full sample if inactive are always known. So is all other noise in $\cH_i$ off these choices. Decreasing $p$ increases the data. Under the ordinary law, given such observations at any prescribed parameters on the different sites, the hidden bits are independent with plus probabilities $p/(1+p)$ at their respective parameters. Full revelation corresponds to parameter zero up to null sets. The marks themselves do not enter the costs.
+
+Write $\cG_i(a,p)$ for full data at ages at most $a$ and parameter $p$ on everything older. At a \emph{fixed} ordinary record $(y,u)$ the prediction is
+\begin{equation}\label{predict}
+ H_i(a;y,u)=-Q\log\E\left[
+    \exp\big(-\max(X'_i(y)-u,-Q)/Q\big)+n^{-100}
+          \ \big|\ \cG_i(a,p)\right].
+\end{equation}
+Here $X'_i(y)$ is the restricted cost in~\cite[Section~4]{F} or~\cite[Section~5]{P}. In particular we use the deterministic restrictions on how much of a path can be in a strip. Evaluate the prediction at $D_i$ after taking this ordinary conditional expectation. Write $H_i(a)$ for the result, using zero for the extra symbol of~\cite{P}. The parameter $p$ in a prediction will always be specified by the array entry. Use
+\[
+ M_i(a,b)=H_i(b)-H_i(a),\qquad
+ R_i(a,s)=H_i(a)-H_{i+s}(a+s).
+\]
+The reference law at $a$ keeps $i,D_i,\cG_i(a,p)$ as in the actual experiment and draws the remaining choices by their ordinary conditional law given $i,\cG_i(a,p)$ alone. Write $\E_a$ for expectation in this experiment.
+
+\subsection{Inputs for the comparison}
+
+We use dyadic integers $r$ with $n^{1/10}\le r/4$, $4r\le n^{2/5}$ and $1\le\lambda=pr\le Q^2$. The following properties are used for lengths in $[r/4,4r]$.
+
+\begin{enumerate}
+\item For $a\le b$, under the reference law at $a$, conditionally on the retained data, $M=M_i(a,b)$ satisfies
+\begin{equation}\label{mgf}
+ 0\le \overline M\le C\lambda/Q,\qquad
+ \log\E_a\exp\big(t(M-\overline M)\big)\le C\lambda t^2
+       \quad(|t|\le c),
+\end{equation}
+where the bar is the conditional mean and the expectation in this display is conditional. This is~\cite[Lemma~5.2]{F} and~\cite[Lemma~6.1]{P}. In fact the exponential of $-M/Q$ is a mean-one martingale in $b$.
+
+\item For $a,a+s$ in range, $s\ge n^{1/10}$, by Lemma~5.1 in both papers,
+\begin{equation}\label{move}
+ \E_* |R_i(a,s)|\le -\E_* M_i(a,a+s)+C\epsilon_n,\qquad
+ \epsilon_n=(\log n)^{-20}+n^{-1/5}.
+\end{equation}
+Also, directly,
+\begin{equation}\label{transport}
+ M_i(a,b)-M_{i+s}(a+s,b+s)=R_i(b,s)-R_i(a,s).
+\end{equation}
+
+\item For
+\[
+ d(r,p)=\av_i I\big(D_i;\cG_i(4r,p)\mid\cG_i(r/4,p)\big),\qquad
+ A(r,p)=\frac{\E_r M_i(r,2r)^2}{pr},
+\]
+there are constants $c_0,d_0>0$ such that
+\begin{equation}\label{base}
+ pr=1,\quad d(r,p)\le d_0\quad\Longrightarrow\quad A(r,p)\ge c_0 .
+\end{equation}
+See~\cite[Proposition~6.1]{F} and~\cite[Proposition~7.1]{P}. This is where a local saving along the actual path is used. Conversely, for any fixed $0<\tau<1$, for $d(r,p)$ sufficiently small depending on $\tau,c_0$ and $n$ large,
+\begin{equation}\label{end}
+ \tau Q^2/2\le pr\le\tau Q^2\quad\Longrightarrow\quad A(r,p)\le c_0/4 .
+\end{equation}
+Indeed (5.8) of~\cite{F} and (6.5) of~\cite{P} bound $\E_* |M_i(r,2r)|/Q$ by $C(\sqrt{d(r,p)}+\sqrt{\epsilon_n/Q})$ for $d(r,p)\le1$. Pinsker's inequality transfers smallness in probability to the reference experiment at $r$ and~\eqref{mgf} bounds the normalized tails there.
+\end{enumerate}
+
+\subsection{Single changes on a shorter interval}\label{occupy}
+
+We need one local version of the argument for~\eqref{mgf}. Let $v$ be the largest power of two at most $n^{1/50}$. Consider the choices of ages in $[-W,t]$ or $(t,2t]$, with $v\le t\le4r$. For a prediction at a fixed record, change hidden minus choices to plus one at a time, keeping fixed their data at parameter $p$. A bit enters~\eqref{predict} as a realized choice only when it is on the fully observed side of that prediction. Write $\Delta_z$ for the individual difference starting at minus, setting it to zero on a plus. Then
+\begin{equation}\label{gradient}
+ |\Delta_z H_i(a;y,u)|\le C,\qquad
+ \sum_z|\Delta_z H_i(a;y,u)|^2\le C t
+\end{equation}
+on these choices in every configuration. Here and below a choice to be changed is hidden at parameter $p$, so its pair, activity and observation at that parameter remain fixed.
+
+For clarity, on the lattice (5.3) of~\cite{P} bounds the length from the first of these edges to the target by $C(t+Q^{40})\le C't$. For the continuum the strip and ball restrictions in~\cite[Section~4]{F} give length at most $Ct$ in the enlarged strip and bounded length in each enlarged ball. The number of balls met in the strip is at most $Ct$, by covering the corresponding part of the curve by unit arcs, enlarging the strip again by a constant. These estimates hold since $v$ exceeds all the cutoffs. For each fixed sample still averaged in~\eqref{predict}, only choices met on a common minimizing path can increase the cost. In the continuum use paths within an arbitrarily small error and let the error tend to zero. This proves~\eqref{gradient} for the cost. The negative logarithm of the integrand times $Q$ is nondecreasing and $1$-Lipschitz in the cost. For the logarithm of the average, Jensen's inequality bounds each increase by the mean increase of that negative logarithm times $Q$, using the common probability weighted by the old integrand. This gives~\eqref{gradient} as in~\cite[(5.5)]{F} and~\cite[(6.2)]{P}.
+
+\section{Comparing the two laws over an array}\label{mainlemma}
+
+Put
+\[
+ \cK=\{k\in\Z:n^{3/20}\le 2^k\le n^{1/4}\},\qquad K=|\cK|.
+\]
+For an integer $m\ge1$ with $2^m\le Q^2$, the array has entries
+\begin{equation}\label{entry}
+ k\in\cK,\quad 0\le j\le m,\qquad
+ p=2^{-k},\quad r=2^{k+j},\quad\lambda=2^j .
+\end{equation}
+In particular all the length restrictions hold. At each entry choose $a\in[r/4,4r]$ and let $F$ be any $1$-Lipschitz function of a bounded number of predictions $H_i(b)$ for $a\le b\le4r$. The lengths are deterministic at the entry. We take functions with finite expectations. The function can depend on the entry, $i$ and the record. The constant in the next lemma can depend on the bound for the number of predictions.
+
+\begin{lemma}\label{array}
+Let $w_j\ge0$, $w_*=\max_{0\le j\le m} w_j$. Then
+\begin{equation}\label{sum}
+ \sum_{k,j}\frac{w_j}{\sqrt{\lambda}}\,
+       |\E_* F-\E_a F|
+ \le C\left[
+ \sqrt{K L\sum_{j=0}^m w_j^2}
+       +w_* L\log(2+K)\right].
+\end{equation}
+\end{lemma}
+
+The maximum weight term includes the cost of the final revelations, when very few choices change along a path. The square root term is the principal estimate. We emphasize that $K$ counts the \emph{lists} and $m+1$ their length. Bounding each column $j$ separately by the corresponding square root bound and adding would lose a factor of order $\sqrt m$ for equal weights.
+
+\subsection{Conditional expectations at a fixed record}
+
+Work first at a single entry. Start with data at parameter $p$ on the whole past up to the cutoff. We use \emph{projections} throughout this section in the following sense. Fix $i$ and the record, take an ordinary conditional expectation of a function of the choices, and evaluate the resulting function at the actual record and data. For functions of the predictions the fixed-record computation is used already in~\eqref{predict}. Let $G$ be $F$ minus its projection on $\cG_i(a,p)$. Its projection on the starting data is zero by the tower property. Its actual mean is
+\begin{equation}\label{center}
+ \E_*G=\E_*F-\E_aF .
+\end{equation}
+At fixed record, $G$ is completely known when the choices of ages through $4r$ have been revealed, keeping parameter $p$ farther back.
+
+The estimate~\eqref{gradient} with absolute differences also holds for $G$ with a changed constant. For $F$ use the Lipschitz bound and sum over the bounded number of predictions. For the projection subtracted in $G$, choices at ages above $a$ are averaged out. At ages through $a$ the differences pass under the common conditional expectation, since changes keep the data at parameter $p$ fixed. Apply Jensen's inequality.
+
+\begin{lemma}\label{step}
+Suppose all data at parameter $p$ are known. Additional data may also be known, specified by smaller parameters at given ages. In one of the intervals $[-W,t]$ or $(t,2t]$ of Section~\ref{occupy}, let the current parameter be $p'$ with $0<p'\le p$. Decrease this parameter on the interval, possibly to zero. Let $J$ be the difference of the projections of $G$ after and before this step. Put
+\[
+ d=\av_i I(D_i;\text{new data}\mid\text{old data}),\qquad u=p't .
+\]
+Then
+\begin{equation}\label{stepcost}
+ |\E_*J|
+ \le C\left[(u^{1/2}+u^{1/4})\sqrt d+
+                    \frac{d}{1+\log^+(1/u)}\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use a reference law keeping $i$, record and old data, with fresh conditional choices in the step. The difference is centered in this law, conditionally on what is kept. For every $z\in\R$ we have conditionally
+\begin{equation}\label{mgfstep}
+ \log\E_{\rm ref}\exp(zJ)\le C u z^2\exp(C|z|).
+\end{equation}
+It suffices by conditional Jensen to reveal the whole interval. In that case the new projection, as a function $U$ of the hidden choices there, satisfies~\eqref{gradient} by averaging over the other choices. The hidden bits are independent with plus probability at most $p'$, and marks have no further role in $U$.
+
+To check~\eqref{mgfstep}, put $\Ent B=\E(B\log B)-\E B\log\E B$ under this conditional product law. Tensorize entropy, bound each term by the conditional covariance with the logarithm and write it with an independent replacement, as in the entropy method of~\cite{BLM}. Pair the choices minus and plus, bounding the exponential at plus by that at minus times $\exp(C|z|)$. This gives
+\[
+ \Ent\exp(zU)\le C p' z^2\exp(C|z|)
+      \E\left[\exp(zU)\sum_f |\Delta_f U|^2\right].
+\]
+We use the minus configuration because the simultaneous estimate counts a single competing path before any choices change. Use~\eqref{gradient} and integrate the derivative of $z^{-1}\log\E\exp(zU)$ on either side of zero. This proves~\eqref{mgfstep}.
+
+The actual relative entropy on the variables used in the step is $d$. For $0<z\le c(1+\log^+(1/u))$ the right side of~\eqref{mgfstep} is at most $C(u+\sqrt u)z^2$ by choosing $c$ small. The entropy inequality applied to both signs now bounds $|\E_*J|$ by $d/z+C(u+\sqrt u)z$. Take $z$ equal to the smaller of $\sqrt{d/(u+\sqrt u)}$ and the indicated upper limit, taking a limit at $d=0$.
+\end{proof}
+
+\subsection{The order of the observations}
+
+At $(k,j)$ put $p_h=2^{-k-h}$ and $b_*=4r$. We start with parameter $p_0$ at every age under consideration. For $h=0,\ldots,j-1$ change the parameter on $[-W,b_*]$ from $p_h$ to $p_{h+1}$. Each change is made from the plane outwards in steps
+\begin{equation}\label{steps}
+ [-W,u_h],\quad(u_h,2u_h],\quad(2u_h,4u_h],\quad\ldots,\quad(b_*/2,b_*],
+ \qquad u_h=2^{k+h}.
+\end{equation}
+The positive endpoints are powers of two. At the end reveal the remaining choices on $[-W,b_*]$ in the same order of intervals with $v$ in place of $u_h$, changing the parameter from $p_j=1/r$ to zero. At ages above $b_*$ the parameter remains $p_0$. The sum of all the changes of projection equals $G$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.63cm,>=Stealth,font=\small]
+\definecolor{known}{RGB}{214,231,239}
+\definecolor{fresh}{RGB}{244,203,174}
+\foreach \x/\lab in {0/{earlier entry},6.6/{next entry}}{
+\begin{scope}[xshift=\x cm]
+\fill[known] (0,0) rectangle (5.5,1.05);
+\fill[known] (0,1.05) rectangle ({3.5+min(1,\x)},2.3);
+\fill[known] (0,2.3) rectangle ({1+min(1,\x)},3.35);
+\fill[fresh] ({1+min(1,\x)},2.3) rectangle ({2+min(1,\x)},3.35);
+\draw[->] (0,0)--(5.85,0) node[below left] {age};
+\draw[->] (0,0)--(0,4.0);
+\draw[outward,thick] (0,3.35)--({1+min(1,\x)},3.35)--({1+min(1,\x)},2.3)--({3.5+min(1,\x)},2.3)--({3.5+min(1,\x)},1.05)--(5.5,1.05);
+\draw[inward,very thick] ({1+min(1,\x)},3.35)--({2+min(1,\x)},3.35)--({2+min(1,\x)},2.3);
+\node[above] at (2.9,4.05) {\lab};
+\end{scope}}
+\node[left] at (0,1.05) {$p_0$};
+\node[left] at (0,2.3) {$p_h$};
+\node[left] at (0,3.35) {$p_{h+1}$};
+\foreach \x/\lab in {1/t,2/{2t},3.5/{4r},7.6/t,8.6/{2t},9.6/{4t},11.1/{8r}}{
+\draw[level,dotted] (\x,0)--(\x,2.3);
+\node[below] at (\x,0) {$\lab$};}
+\end{tikzpicture}
+\caption{At fixed $k,h$, compare the steps at ages $(t,2t]$ and $(2t,4t]$ when $r$ doubles. The diagrams show the observations schematically, with more information upwards. The blue region is already observed and the orange region is added. The new data in the left diagram are included in the old data on the right.}
+\label{fig:array}
+\end{figure}
+
+\begin{proof}[Proof of Lemma~\ref{array}]
+Use~\eqref{center} and sum~\eqref{stepcost} over the steps just specified, multiplying by $w_j2^{-j/2}$. Whenever one step's new data are contained in the next step's old data, the sum of their $d$'s along such a sequence is at most $CL$ by the chain rule and~\eqref{full}. We apply this observation to steps in \emph{different} entries of the array.
+
+\paragraph{Doubling intervals in~\eqref{steps}.}
+For the step $(t,2t]$ at stage $h$, write $t=2^{-l}r$. Then $-1\le l\le j-h$ and $u=p_ht=2^{j-h-l}\ge1$. With $h,l$ fixed, the steps satisfy
+\begin{equation}\label{nested}
+ \sum_{k,j}d_{k,j,h,l}\le C(h+1)L,
+\end{equation}
+where we sum only over entries having this step.
+
+Indeed keep $k$ fixed and increase $j$. Just after the step at $j$, the parameter is $p_{h+1}$ through $2t$, $p_h$ through $4r$ thereafter, and $p_0$ farther back. Before the corresponding step at $j+1$, it is $p_{h+1}$ through $2t$, $p_h$ thereafter through $8r$, and $p_0$ on the rest. This proves inclusion, as in Figure~\ref{fig:array}. Now increase $k$ by $h+1$. The next starting parameter at \emph{all} ages is at most the old $p_{h+1}$. Thus grouping $k$ by its residue modulo $h+1$ proves~\eqref{nested}.
+
+By Cauchy--Schwarz the contribution of the square root terms of~\eqref{stepcost} at these fixed $h,l$ is bounded by
+\[
+ C2^{-(h+l)/2}\left(K\sum_j w_j^2\right)^{1/2}
+                      \sqrt{(h+1)L}.
+\]
+The remaining terms contribute at most $C w_*2^{-(h+l)/2}(h+1)L$ since $j\ge h+l$. Both factors in $h,l$ are summable for $h\ge0,l\ge-1$.
+
+\paragraph{First interval in~\eqref{steps}.}
+For $[-W,u_h]$ we have $u=1$. At fixed $j,h$ increase $k$ by one. The new entry starts stage $h$ with parameter equal to the old $p_{h+1}$ on a doubled region. It also has a smaller parameter on the rest. Hence the sum over $k$ of $d$ is at most $CL$. These steps together cost at most
+\[
+ C\sum_{j=0}^m j w_j2^{-j/2}(\sqrt{K L}+L).
+\]
+
+\paragraph{The final revelations.}
+For $(t,2t]$ with $t=2^{-l}r\ge v$ the last change from $1/r$ to zero has $u=2^{-l}$. At fixed $j,l$ the steps are nested as $k$ increases, since the next starting data already include full revelation through $2t$, and elsewhere the parameters have only decreased. Thus, for fixed $j$, the contribution from these intervals is at most
+\[
+ C w_j2^{-j/2}
+ \sum_{l=-1}^{C\log n}
+ \left(2^{-l/4}\sqrt{K L}+\frac{L}{1+\max(l,0)}\right)
+ \le C w_j2^{-j/2}\big(\sqrt{K L}+L\log(2+K)\big).
+\]
+Here $K$ is comparable to $\log n$. Finally, on $[-W,v]$ use $d\le CL$ separately at each entry. Since $v/r\le n^{-1/10}$,~\eqref{stepcost} gives a bound
+$C(n^{-1/40}\sqrt L+L/\log n)$ per entry before weighting. Sum over $k,j$ and use $\sum_j2^{-j/2}\le C$. Combining the estimates proves~\eqref{sum}.
+\end{proof}
+
+\section{Adding the changes in the prediction}\label{finish}
+
+Take a small fixed $\tau>0$ and $m=\lfloor\log_2(\tau Q^2)\rfloor$. In the array~\eqref{entry}, put $A_{k,j}=A(r,p)$. We compare $A_{k,j}$ with $A_{k,j+1}$. The comparison follows~\cite[Proposition~5.3]{F} and~\cite[Proposition~6.2]{P}, using Lemma~\ref{array} in place of separate error estimates for each entry.
+
+Set $l_*=\log(2+m)$ and choose
+\[
+ T_j=C_2\big(\sqrt{l_*}+2^{-j/2}l_*\big),\qquad
+ \Phi_j(z)=\min(z^2,T_j^2).
+\]
+For a change $M$ covered by~\eqref{mgf}, in its reference experiment,
+\[
+ \PP_{\rm ref}(|M|>z\sqrt\lambda)
+ \le C\exp(-c\min(z^2,z\sqrt\lambda))\qquad (z\ge1)
+\]
+by exponential Markov and $\overline M/\sqrt\lambda\le C$. Thus replacing the square of the normalized change by $\Phi_j$ costs at most $(2+m)^{-3}$ in mean for $C_2$ large, by integration. This applies also to the change from $3r$ to $4r$ in the reference experiment at $2r$, by conditioning through $3r$.
+
+For $u=2,3$ set $s=(u-1)r$. By~\eqref{transport} and the Lipschitz bound $2T_j$, under the actual law the two quantities
+\[
+ \Phi_j\left(\frac{M_i(r,2r)}{\sqrt\lambda}\right),
+ \qquad
+ \Phi_j\left(\frac{M_i(ur,(u+1)r)}{\sqrt\lambda}\right)
+\]
+have expectations differing by at most
+\begin{equation}\label{twocost}
+ \frac{2T_j}{\sqrt\lambda}\sum_{a=r,2r}\E_*|R_i(a,s)|
+       +C T_j^2 r/n .
+\end{equation}
+The last term shifts the average back by $s$. For either $a$, by~\eqref{move} and the sign of the reference mean in~\eqref{mgf},
+\[
+ \E_*|R_i(a,s)|\le
+ \big|\E_* M_i(a,a+s)-\E_a M_i(a,a+s)\big|+C\epsilon_n .
+\]
+Thus Lemma~\ref{array} with weights $T_j$ bounds the sum of the principal errors in~\eqref{twocost}. Apply the lemma also to replace the two expectations of $\Phi_j$ by reference expectations, respectively at $r$ and at $2r$. Indeed, multiplied by $\sqrt\lambda/(4T_j)$ each function is $1$-Lipschitz in the corresponding pair of predictions.
+
+Consequently, for $M_u=M_i(ur,(u+1)r)$, $u=2,3$, we have
+\begin{equation}\label{energy}
+ \E_{2r} M_u^2/\lambda\ge A_{k,j}-e_{k,j},
+\end{equation}
+where $e_{k,j}\ge0$ can be taken common to the two comparisons and
+\begin{equation}\label{e}
+ \sum_{k\in\cK}\sum_{j=0}^{m-1} e_{k,j}
+ \le C\left[\sqrt{K L m\log(2+m)}
+       +L\log(2+m)\log(2+K)\right]+o(K).
+\end{equation}
+We used $\sum_j T_j^2\le C m\log(2+m)$, $\max_j T_j\le C\log(2+m)$. The truncation errors sum to $O(K/m^2)$. The errors from $\epsilon_n$ and the shifts sum to $o(K)$ since $m=O(\log n)$ and $r\le n^{2/5}$.
+
+The two changes in~\eqref{energy} now refer to the same target under a single reference law. Their sum is $M_i(2r,4r)$. Given the observations through $3r$, the reference mean of $M_3$ is between zero and $C\lambda/Q$, so $\E_{2r} M_2 M_3\ge-C\lambda^{3/2}/Q$ by~\eqref{mgf}. Therefore
+\[
+ A_{k,j+1}\ge A_{k,j}-e_{k,j}-C\,2^{j/2}/Q.
+\]
+Choose $\tau$ sufficiently small that the last error sums to at most $c_0/4$ on each list.
+
+\paragraph{The two ends of each list.}
+At either $j=0$ or $j=m$ we have $\sum_{k\in\cK} d(r,p)\le C L$. Indeed, as $k$ increases by four, $r$ increases by a factor of sixteen and $p$ decreases, so the data are nested in each residue class. Thus~\eqref{base} and~\eqref{end} give $A_{k,0}\ge c_0$ and $A_{k,m}\le c_0/4$ except on at most $C L$ lists. On every other list $\sum_{j<m} e_{k,j}\ge c_0/2$. By~\eqref{e} and $m\le C L\le C' K$,
+\[
+ K\le C\big(L\sqrt{K\log(2+K)}+L\log^2(2+K)\big)+o(K).
+\]
+Hence $L\ge c\sqrt{K/\log(2+K)}$. Since $K$ is comparable to $\log n$ and $L=\log q+\log\log n$, this proves Theorem~\ref{continuous} and~\eqref{latticeone}. Taking $\beta=2$ gives Theorem~\ref{lattice}. \qed
+
+\paragraph{The remaining loss.}
+The projections in Section~\ref{mainlemma} use only the information of a single crossing for the whole array. The square root term in~\eqref{e} still allows many changes of size $1/m$ on each list. The factor $\log(2+m)$ inside that square root comes from truncating the squared change to use the absolute first moment of the comparison error in~\eqref{move}.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{BLM} S.~Boucheron, G.~Lugosi and P.~Massart, \emph{Concentration Inequalities}, \href{https://doi.org/10.1093/acprof:oso/9780199535255.001.0001}{Oxford University Press, 2013}.
+
+\bibitem{F} \emph{A lower bound for fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261214T150753Z/forecasts.pdf}{Companion manuscript, version~1}.
+
+\bibitem{P} \emph{Crossings and fluctuations on the cubic lattice}. \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261214T154310Z/planes.pdf}{Companion manuscript, version~1}.
+
+\bibitem{W} \emph{Transverse widths and fluctuations in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261214T130444Z/widths.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

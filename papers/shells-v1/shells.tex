@@ -1,0 +1,355 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={A variance lower bound in three-dimensional first-passage percolation}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Two explorations in three-dimensional first-passage percolation}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE A variance lower bound in three-dimensional\\[3pt]first-passage percolation\par}
+\end{center}
+\begin{abstract}
+For nearest-neighbor first-passage percolation on~$\Z^3$ with independent identically distributed edge weights, we give a lower bound of order~$(\log N)^{2/3}$ for the maximum variance of the passage time from the origin to a vertex in the ball of radius~$N$. The law is useful and the minimum of six independent weights has finite second moment. We make no assumption on the limit shape. Two explorations, one from each end, detect unusually fast portions of a geodesic. A sufficiently long detour forces an early arrival from one end or the other when the total passage time is typical. We can test for this arrival before reading the next edge weight. This permits a variance estimate in terms of the expected number of edges that pass the test.
+\end{abstract}
+
+\section{The lower bound}
+
+Give the unoriented edges of~$\Z^3$ independent weights~$\tau_e$ of common law~$\nu$ on~$[0,\infty)$. Write~$T(u,v)$ for the infimum of the sums of weights along nearest-neighbor paths from~$u$ to~$v$, and put~$T_v=T(0,v)$. Let~$Y_k$ be the minimum of~$k$ independent samples from~$\nu$. We use the Euclidean norm~$|\cdot|$.
+
+Put~$m=\inf\supp\nu$. The law is \emph{useful} if~$\nu(\{m\})$ is strictly less than the critical probability for bond percolation when~$m=0$, and strictly less than the critical probability for oriented bond percolation when~$m>0$. Both thresholds are for~$\Z^3$.
+
+\begin{main}\label{main}
+Suppose that~$\nu$ is useful and~$\E Y_6^2<\infty$. There are~$c>0$ and~$N_0<\infty$ depending only on~$\nu$ such that, for every~$N\ge N_0$,
+\begin{equation}\label{maximum}
+ \max_{|v|\le N}\Var T_v\ge c(\log N)^{2/3}\,.
+\end{equation}
+\end{main}
+
+The maximizing vertex may depend on~$N$. The estimate leaves open the divergence of~$\Var T_{ne_1}$ along the first coordinate axis. Section~\ref{local} gives a version in which the maximum is restricted to a shrinking range of directions.
+
+In the plane, Newman and Piza~\cite{NP} obtained logarithmic variance lower bounds by a martingale argument. Pemantle and Peres~\cite{PP} studied concentration on intervals for exponential weights by growing the passage-time ball. See also Damron, Hanson, Houdr\'e and Xu~\cite{DHHX} for interval bounds with general laws. We combine changes of edge weights along a geodesic with the two orders in which the growing balls from its ends read the weights.
+
+\paragraph{The choice of endpoint.}
+Assume henceforth that~$\nu$ is useful and~$\E Y_6<\infty$. Set~$h(v)=\E T_v$. For~$N\ge 2$ let
+\begin{equation}\label{ratio}
+ \rho_N=\min_{0<|v|\le N}\frac{h(v)}{|v|}\,.
+\end{equation}
+Choose a minimizer~$x$ with~$N/2\le |x|\le N$. Such a choice is possible because~$h(kv)\le k h(v)$ for every positive integer~$k$. Thus one can replace any shorter minimizer by a multiple. If~$|u|,|x-u|\le N$, then
+\begin{equation}\label{detour}
+ h(u)+h(x-u)-h(x)\ge \rho_N\big(|u|+|x-u|-|x|\big)\,.
+\end{equation}
+This finite-distance comparison will take the place of curvature of the limit shape.
+
+\paragraph{The two tests.}
+At distance of order~$s$ from the origin, the right side of~\eqref{detour} is at least a constant times~$r^2/s$, where~$r$ is distance from the line through~$0$ and~$x$. If~$T_x$ is close to its mean and a geodesic goes through~$u$, either the initial or the final portion must account for this difference. Test each edge when its first endpoint is reached, keeping it if the arrival is sufficiently early. In the exploration from~$0$ this detects a fast initial portion. In the exploration from~$x$ it can detect a fast final portion.
+
+Suppose that all the variances in~\eqref{maximum} are at most~$Q^2$, with~$Q\ge1$. For~$s\ge Q$, the part of the shell used below contains at most order~$s^2Q$ edges within distance~$\sqrt{sQ}$ of the line. Outside this tube the probability of passing a test decreases fast enough that the expected number of retained edges is still at most~$Cs^2Q$. A geodesic supplies order~$s$ edges to the two tests together. Their contribution to the variance is therefore at least of order~$s^2/(s^2Q)=1/Q$. We add this bound over geometrically spaced shells.
+
+\paragraph{A stronger statement.}
+For a nonempty finite set~$B\subset\Z^3$ and~$1\le p<\infty$ define
+\begin{equation*}
+ Q_p(B)=1+\max_{v\in B}\big\|(h(v)-T_v)_+\big\|_{L^p}\,,\qquad
+ L_p(N)=
+ \begin{cases}
+  \log N & p>1\,,\\
+  \log\log N & p=1\,.
+ \end{cases}
+\end{equation*}
+Write~$B_N=\{v\in\Z^3:|v|\le N\}$. Only the lower tails occur in~$Q_p$.
+
+\begin{main}\label{quant}
+Suppose that~$\nu$ is useful and~$\E Y_6<\infty$. For each~$1\le p<\infty$ there are~$c_p>0$ and~$N_p<\infty$ depending only on~$p,\nu$ such that the following holds for every~$N\ge N_p$. For any minimizer~$x$ in~\eqref{ratio} with~$|x|\ge N/2$ and every interval~$I$ with~$\PP(T_x\in I)\ge 3/4$,
+\begin{equation}\label{prod}
+ (1+|I|)^2 Q_p(B_N)\ge c_p L_p(N)\,.
+\end{equation}
+In particular,
+\begin{equation}\label{oneway}
+ \max_{|v|\le N}\big\|(h(v)-T_v)_+\big\|_{L^p}
+ \ge c_p L_p(N)^{1/3}\,.
+\end{equation}
+\end{main}
+
+Indeed~$\E|T_x-h(x)|=2\E(h(x)-T_x)_+\le 2Q_p(B_N)$. An interval of length~$16Q_p(B_N)$ centered at~$h(x)$ therefore suffices in~\eqref{prod}. This proves~\eqref{oneway} upon adjusting the constants, and~$p=2$ gives Theorem~\ref{main}.
+
+\section{An edge before its weight is read}\label{edge}
+
+We will use the same covariance calculation for two choices of shells. Constants denoted by~$c,C$ may change from line to line.
+
+\paragraph{Finite passage times and short paths.}
+Adjacent sites have six edge-disjoint connecting paths of bounded length. For~$0,e_1$, take the edge itself, the four three-edge paths through~$\pm e_2,\pm e_3$ and their translates by~$e_1$, and the path obtained by joining in order
+\begin{equation*}
+ 0,\ -e_1,\ -e_1+2e_2,\ 2e_1+2e_2,\ 2e_1,\ e_1
+\end{equation*}
+along coordinate lines. If their lengths are bounded by~$b$, the minimum of their costs exceeds~$t$ with probability at most~$b^6\PP(Y_6>t/b)$. This proves integrability, and square integrability under the hypothesis of Theorem~\ref{main}. Concatenation gives the same moment conclusions for all~$T_v$ and yields~$h(v)\le C|v|$.
+
+We use Kesten's short-path estimate~\cite[Proposition~5.8]{K86} in the form of~\cite[Lemma~A.2]{J}. For some~$a,c,C>0$, for every integer~$j\ge1$,
+\begin{equation}\label{short}
+ \PP\big(\text{some simple path from $0$ has at least $j$ edges and cost below $aj$}\big)
+ \le C\exp(-cj)\,.
+\end{equation}
+The hypothesis is~$\nu(\{0\})<p_c$. It follows that passage-time balls are almost surely finite and that simple geodesics exist for all pairs. Choose a geodesic~$\pi$ from~$0$ to~$x$ by a fixed enumeration of finite simple paths. Also~$h(v)\ge c|v|$ for large~$|v|$, and for the remaining nonzero~$v$ use~$h(v)\ge\E Y_6>0$. Thus~$c\le\rho_N\le C$.
+
+Choose~$0<\delta<1$ so that~$\nu([m+2\delta,\infty))>0$, and call such weights heavy. Put~$b_0=\nu([m,m+\delta])\in(0,1)$. By Jacquet's pattern theorem~\cite[Theorem~1.5]{J}, for all distinct~$u,v$,
+\begin{equation}\label{heavy}
+ \PP\big(\text{some geodesic from $u$ to $v$ uses fewer than $c|u-v|$ heavy edges}\big)
+ \le C\exp(-c|u-v|)\,.
+\end{equation}
+Use the pattern consisting of one edge with heavy weight. The endpoints have distinct outward normals, so the pattern is valid also for bounded laws by~\cite[Definition~1.2]{J}. All weights are finite and the law is useful.
+
+\begin{lemma}[Two explorations]\label{test}
+Let~$x\ne0$, let~$I$ be a bounded interval and let~$E_i$ be finitely many disjoint finite sets of edges. For each~$e\in E_i$ fix a real threshold~$b_e$. Explore from each root~$z\in\{0,x\}$ in order of increasing passage time. Write~$w_z(e)$ for the first endpoint reached, using a fixed rule for ties, and retain~$e$ in this exploration on the event
+\begin{equation}\label{testdef}
+ A_z(e)=\{h(w_z(e)-z)-T(z,w_z(e))\ge b_e\}\,.
+\end{equation}
+Let~$D_i$ be the expected number of retentions in~$E_i$, counting both explorations. Let~$H_i$ be the expected number of heavy edges of~$\pi$ in~$E_i$ retained at least once, with the count set to zero when~$T_x\notin I$. For a constant~$C$ depending only on the law,
+\begin{equation}\label{energy}
+ \sum_{i:D_i>0}\frac{H_i^2}{D_i}\le C(1+|I|)^2\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each root run Dijkstra's algorithm~\cite{Dij}. Finalize a vertex of least tentative cost, with ties among the current candidates resolved by a fixed order. Read its unread incident edges and update the tentative costs. Starting with the root at distance zero, each finalized vertex offers its distance plus the edge weight to its unfinalized neighbors. The first unfinalized vertex of any cheaper path would already have an offer no greater than the cost of that path. Hence the finalized distances are correct, including in the presence of zero weights. Each vertex is eventually finalized by finiteness of the passage-time balls. This specifies the tie rule in~\eqref{testdef}.
+
+Define the centered variable~$Z_e=\one_{\{\tau_e\le m+\delta\}}-b_0$ and the sums
+\begin{equation*}
+ S_i^z=\sum_{e\in E_i}\one_{A_z(e)} Z_e\,.
+\end{equation*}
+In the exploration from~$z$, the event~$A_z(e)$ is decided before~$\tau_e$ is read. The unread weights still have their product law, since the decision which edge to read next uses only previously read weights. Thus for each fixed~$z$ the summands over all the~$E_i$ are orthogonal. One can first stop after a deterministic number of readings and pass to the limit, since only finitely many terms enter the sums. In particular for any real~$\lambda_i$,
+\begin{equation}\label{ortho}
+ \E\left(\sum_i\lambda_i(S_i^0+S_i^x)\right)^2
+ \le 2 b_0(1-b_0)\sum_i\lambda_i^2 D_i\,.
+\end{equation}
+Here we used $(a+b)^2\le 2a^2+2b^2$ for the two roots. They explore the same environment.
+
+Clip~$T_x$ to~$[\inf I-1,\sup I+1]$ and call the result~$F$. Represent each weight as the quantile of an independent uniform variable on~$(0,1)$. Replace that variable for~$e$ by~$b_0$ times itself, obtaining~$F^e$. This lowers the weight weakly and gives its conditional law on~$[m,m+\delta]$. The history up to the reading of~$e$, excluding its value, is unchanged. In particular~$A_z(e)$ is a function of the other weights alone. Consequently
+\begin{equation}\label{change}
+ -\E\big[F\one_{A_z(e)} Z_e\big]
+ = b_0\,\E\big[\one_{A_z(e)}(F-F^e)\big]\,.
+\end{equation}
+The difference is nonnegative. On~$\{T_x\in I\}$ it is at least~$\delta$ if~$e$ is a heavy edge of~$\pi$, by testing with the old geodesic. Thus~$-\E[F(S_i^0+S_i^x)]\ge b_0\delta H_i$. Apply Cauchy--Schwarz with~$F-\E F$ and~\eqref{ortho}, taking~$\lambda_i=H_i/D_i$ when~$D_i>0$ and zero otherwise. The range of~$F$ has length at most~$|I|+2$.
+\end{proof}
+
+\section{Counting the retained edges}\label{count}
+
+The following calculation explains why dimension three gives a logarithm. We use geometric scales~$s$. Fix a unit vector~$\xi$, put~$r(u)=\dist(u,\R_+\xi)$ and write~$r_e$ for the smaller of the two endpoint distances. Suppose the sets~$E_s$ are disjoint and their vertices satisfy~$|u|\le Ks$. We will arrange that for either orientation~$(u,v)$ of every~$e\in E_s$,
+\begin{equation}\label{excess}
+ h(u)+h(x-v)-h(x)\ge a_0\,\frac{r_e^2}{s}-A_0
+\end{equation}
+with fixed~$a_0>0$ and~$A_0\ge1$. The two terms on the left compare the costs before and after the crossing of~$e$ to the full cost.
+
+Fix~$Q\ge1$ and use thresholds
+\begin{equation}\label{threshold}
+ b_e=\frac12\left(a_0\,\frac{r_e^2}{s}-A_0-100Q\right).
+\end{equation}
+Suppose~$T_x\le h(x)+100Q$. Orient a heavy edge of~$\pi$ from~$u$ to~$v$ in path order. Since~$\tau_e>0$, its first endpoint in the exploration from~$0$ is~$u$, and in the exploration from~$x$ it is~$v$. By optimality of the two portions of~$\pi$,
+\begin{align*}
+ \big(h(u)-T(0,u)\big)+\big(h(x-v)-T(x,v)\big)
+ &=h(u)+h(x-v)-T_x+\tau_e\\
+ &\ge 2 b_e\,.
+\end{align*}
+Thus at least one test retains the edge. This implication uses no independence between the two portions.
+
+Suppose for now that~$\|(h(w)-T_w)_+\|_{L^p}\le Q$ for~$w=u,x-u$ at all endpoints~$u$ in~$E_s$. For~$R=A\sqrt{sQ}$ with~$A$ a sufficiently large constant, there are at most~$CsR^2$ edges with~$r_e\le R$. Indeed their endpoints are in a cylinder about the line through~$\xi$ of length~$Cs$ and radius~$R+1$. Enlarge the cylinder by two to count lattice sites by unit cubes. In the range~$2^j R<r_e\le 2^{j+1}R$, $j\ge0$, there are at most~$Cs4^jR^2$ edges. Each is retained at a given root with probability at most~$C_p4^{-jp}$ by Markov's inequality at the two possible endpoints, since~$b_e\ge c4^jQ$. Summing gives
+\begin{equation}\label{number}
+ D_s\le C_p s^2 Q\,\ell_p(s)\,,\qquad
+ \ell_p(s)=
+ \begin{cases}
+ 1 & p>1\,,\\
+ \log(2+s) & p=1\,.
+ \end{cases}
+\end{equation}
+There are at most~$C\log(2+s)$ nonempty ranges because~$r_e\le Ks$. The constants may depend on~$K,a_0,A_0$. Only the moment at a fixed vertex was used, even though the retained edges are selected using the environment.
+
+\section{Shells about the target}\label{radial}
+
+Take~$x$ as in Theorem~\ref{quant} and put~$\xi=x/|x|$, $Q=Q_p(B_N)$. We can assume~$Q\le\log N$, since otherwise~\eqref{prod} holds. Use the depth
+\begin{equation*}
+ d(u)=|x|-|x-u|\,.
+\end{equation*}
+We group the edges by depth to keep~$|x-u|\le N$ in~\eqref{detour}. This leaves a geometric issue. The shell~$s\le d(u)\le 2s$ in Figure~\ref{fig} extends a long way to the sides. We first show that with high probability a geodesic uses only the part near the origin.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.16cm,y=1.16cm,>=Stealth,font=\small]
+\begin{scope}
+ \clip (-.4,-1.05) rectangle (11.4,1.9);
+ \fill[even odd rule,shell] (11,0) circle[radius=9] (11,0) circle[radius=7];
+ \draw[level] (11,0) circle[radius=9] (11,0) circle[radius=7];
+\end{scope}
+\draw[level,densely dashed] (0,0)--(11,0);
+\draw[outward,line width=1.15pt,->] (0,0)--(.55,0)--(.55,.35)--(1.42,.35)--(1.42,.2)--(2.4,.2)--(2.4,1)--(2.95,1);
+\draw[inward,line width=1.15pt,->] (11,0)--(10.3,0)--(10.3,-.4)--(8.7,-.4)--(8.7,.32)--(7.7,.32)--(7.7,.75)--(6.6,.75)--(6.6,.48)--(5.5,.48)--(5.5,1.32)--(4.44,1.32)--(4.44,1)--(3.55,1);
+\draw[line width=2pt] (3,1)--(3.5,1);
+\fill (0,0) circle[radius=1.55pt] node[left] {$0$}
+ (11,0) circle[radius=1.55pt] node[right] {$x$}
+ (3,1) circle[radius=1.55pt] node[above] {$u$}
+ (3.5,1) circle[radius=1.55pt] node[above] {$v$};
+\node at (3.25,.68) {$e$};
+\node[outward] at (1.12,.85) {$T(0,u)$};
+\node[inward] at (7.5,1.24) {$T(x,v)$};
+\node[below] at (2.062,-1.05) {$d=s$};
+\node[below] at (4.079,-1.05) {$d=2s$};
+\end{tikzpicture}
+\caption{A section of the shell, with a schematic geodesic. The arrows point to the endpoints reached first in the two explorations. At a heavy edge~$e$ the indicated distances are known in the respective explorations before the weight of~$e$ is read.}\label{fig}
+\end{figure}
+
+\begin{lemma}\label{shortshell}
+There is~$K\ge 4$ depending only on the law such that, for all sufficiently large~$N$ and each~$(\log N)^2\le s\le N/(4K)$, the following event has probability at most~$1/20$. We have~$T_x\le h(x)+100Q$ and~$\pi$ visits some vertex~$u$ with
+\begin{equation*}
+ s-2\le d(u)\le 2s+2\,,\qquad |u|>Ks\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{short}, except with probability~$C\exp(-cs)$, we have~$T_u\ge c_0|u|$ at every vertex with~$|u|\ge s$. Group the vertices in question into ranges~$t\le |u|<2t$, $t=2^jKs$, $j\ge0$. At an indicated visit, optimality and~$Q\le\log N$ imply
+\begin{equation}\label{far}
+ T(x,u)\le h(x)-c_0t/2\,.
+\end{equation}
+Cover the deterministic set of vertices in this range and depth interval by at most~$C_\alpha$ lattice cubes of radius~$\lfloor\alpha t\rfloor$ in the maximum norm, centered at vertices~$w$ of the set. This follows by taking a maximal separated subset in the ball of radius~$2t$. Each center satisfies
+\begin{equation*}
+ h(x-w)\ge \rho_N |x-w|\ge h(x)-C s
+\end{equation*}
+since~$|x-w|<|x|\le N$. Take~$K$ large enough that~$Cs\le c_0t/8$.
+
+For each cube, stop on first reaching it from~$x$. The first arrival time and a vertex attaining it can be found using only edges with at least one endpoint outside the cube. If~$x$ is inside, take~$x$ itself at time zero. With conditional probability at least~$1/2$, the arrival vertex can be joined to~$w$ inside the cube for cost at most~$c_0t/8$. Indeed first move a bounded number of steps towards the center to obtain a fixed distance from all faces. These steps have uniformly bounded cost with probability at least~$3/4$, since weights are finite. Follow coordinate lines to the center, using the six bounded detours of Section~\ref{edge} for each step. With sufficient distance from the faces all detours fit inside the cube, and the expected sum of the minimum costs is at most~$C\alpha t$. Choose~$\alpha$ small and then~$N$ large, and apply Markov's inequality. No independence between the detours is needed.
+
+If~\eqref{far} occurs somewhere in the cube, its first arrival is at most the right side of~\eqref{far}. By the conditional completion just proved, the probability of this early arrival is at most
+\begin{equation*}
+ 2\PP\big(T(x,w)\le h(x-w)-c_0t/4\big)\le C Q/t\,.
+\end{equation*}
+Summing over the cover and over~$j$ costs at most~$CQ/s=o(1)$, as required.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{quant}]
+Use the scales~$s=4^j$ in Lemma~\ref{shortshell}. Let~$E_s$ consist of edges with both endpoints of depth in~$[s-2,2s+2]$ and norm at most~$Ks$. These sets are disjoint. Both orientations~$(u,v)$ satisfy
+\begin{align*}
+ h(u)+h(x-v)-h(x)
+ &\ge \rho_N \big(|u|+|x-v|-|x|\big)\\
+ &\ge \rho_N\big(|u|-\xi\cdot u-1\big)
+ \ge c\,r_e^2/s-C\,,
+\end{align*}
+where we used~$|u|-\xi\cdot u\ge r(u)^2/(2|u|)$. Also~$u,x-u\in B_N$, so~\eqref{number} applies.
+
+Use~$\PP(T_x>h(x)+100Q)\le1/100$, which follows from equality of the mean positive and negative deviations. Fix one~$s$. Before the first visit to depth at least~$2s$, take the last visit to depth at most~$s$. The subpath between these two visits has endpoints at Euclidean distance at least~$s$, since depth is 1-Lipschitz. Every vertex of the subpath has depth in~$[s-1,2s+1]$. Thus on~$\{T_x\in I,\ T_x\le h(x)+100Q\}$, apart from the event in Lemma~\ref{shortshell}, it lies in the prescribed region. By~\eqref{heavy} and a union bound over the pairs in~$B_{Ks}$, except with probability~$Cs^6\exp(-cs)$, the subpath then has at least~$cs$ heavy edges. Section~\ref{count} retains all of them. As~$\PP(T_x\in I)\ge3/4$, we have~$H_s\ge cs$ for every such scale.
+
+By Lemma~\ref{test} and~\eqref{number},
+\begin{equation}\label{sum}
+ (1+|I|)^2 Q\ge c_p\sum_{(\log N)^2\le 4^j\le N/(4K)}
+ \frac{1}{\ell_p(4^j)}\ge c_p L_p(N)\,.
+\end{equation}
+For~$p=1$ the last sum is comparable to the sum of~$1/j$ from order~$\log\log N$ to order~$\log N$.
+\end{proof}
+
+\section{Restricting the directions}\label{local}
+
+Write~$\mu$ for the time constant, so~$\mu(w)=\lim_{k\to\infty}h(kw)/k$ on~$\Z^3$. In this section assume~$\E Y_3^2<\infty$ in addition to usefulness. Consider a unit vector~$\xi$ and a linear form~$g$ with~$g(\xi)=\mu(\xi)$ such that for some~$\kappa>0$,
+\begin{equation}\label{support}
+ \mu(w)-g(w)\ge\kappa |w|\left|w/|w|-\xi\right|^2\qquad (w\ne0)\,.
+\end{equation}
+This holds at any minimum of~$\mu$ on the unit sphere with~$g(w)=\mu(\xi)\xi\cdot w$ and~$\kappa=\mu(\xi)/2$. For~$D\ge1$ put
+\begin{equation*}
+ \U_N=\left\{w\in B_N:\ \dist(w,\R_+\xi)
+ \le D(1+|w|)^{3/4}\big(\log(2+|w|)\big)^{1/4}\right\}.
+\end{equation*}
+
+\begin{main}\label{directed}
+Under these assumptions there is~$D$ depending only on the law and~$\kappa$ such that, for each~$1\le p<\infty$ and all sufficiently large~$N$,
+\begin{equation*}
+ \max_{w\in\U_N}\big\|(h(w)-T_w)_+\big\|_{L^p}\ge c_p L_p(N)^{1/3}\,.
+\end{equation*}
+Here~$c_p>0$ and the threshold for~$N$ depend only on the law, $\kappa$ and~$p$.
+\end{main}
+
+\begin{proof}
+Damron and Kubota~\cite[Proposition~1.1 and Theorem~2.1]{DK} give, for~$n=|w|\ge1$ and~$t\ge0$,
+\begin{equation}\label{rough}
+ 0\le h(w)-\mu(w)\le C\sqrt{n\log(2+n)}\,,\qquad
+ \PP\big(T_w\le h(w)-t\big)\le\exp(-ct^2/n)\,.
+\end{equation}
+Their moment condition in dimension three is~$\E Y_3^2<\infty$, and usefulness gives their assumption on the mass at zero.
+
+Choose~$x\in B_N$ minimizing
+\begin{equation*}
+ h(v)-g(v)+N^{-1/4}|v-N\xi/2|\,.
+\end{equation*}
+Testing at the nearest lattice point to~$N\xi/2$ bounds the minimum by~$C\sqrt{N\log N}$ by~\eqref{rough}. Since~$h\ge\mu\ge g$ and~$\|g\|$ is bounded in terms of the law, we obtain~$|x-N\xi/2|=o(N)$ and, by~\eqref{support},
+\begin{equation*}
+ \dist(x,\R_+\xi)\le C N^{3/4}(\log N)^{1/4}\,.
+\end{equation*}
+In particular~$x$ and all~$x-v$ with~$|v|\le 3 N^{1/4}$ belong to~$\U_N$ if~$D$ is sufficiently large.
+
+Take~$Q=Q_p(\U_N)\le\log N$, since a larger value suffices. For~$s=4^j$ between~$(\log N)^2$ and~$N^{1/4}$, take~$E_s$ to consist of all edges with endpoint norms in~$[s-2,2s+2]$. For either orientation~$(u,v)$, minimality at~$x$ gives
+\begin{equation*}
+ h(u)+h(x-v)-h(x)\ge \mu(u)-g(v)-N^{-1/4}|v|
+ \ge c\,r_e^2/s-C\,.
+\end{equation*}
+Thus~\eqref{excess} holds again. Use~\eqref{threshold}. In the count~\eqref{number} only the test from~$0$ at a vertex~$u\notin\U_N$ requires a further estimate. There~$r_e\ge r(u)-1\ge cD s^{3/4}(\log s)^{1/4}$. Since~$Q\le\log N\le\sqrt s$, the threshold is at least~$c D^2\sqrt{s\log s}$. By~\eqref{rough}, the probability of passing this test at~$u$ is at most~$s^{-6}$ for large~$D$. All such terms together contribute at most~$Cs^{-3}$.
+
+For any interval~$I$ with~$\PP(T_x\in I)\ge3/4$, the portion between the last visit to radius at most~$s$ before the first visit to radius at least~$2s$ now lies in the shell by construction. Applying~\eqref{heavy} as before gives~$H_s\ge cs$. Hence~\eqref{sum} holds with upper cutoff~$N^{1/4}$ and~$Q=Q_p(\U_N)$. The interval centered at~$h(x)$ of length~$16Q$ completes the proof.
+\end{proof}
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{DHHX} M.~Damron, J.~Hanson, C.~Houdr\'e and C.~Xu, \emph{Lower bounds for fluctuations in first-passage percolation for general distributions}, \href{https://doi.org/10.1214/19-aihp1004}{Ann.\ Inst.\ H.\ Poincar\'e Probab.\ Statist. \textbf{56} (2020), 1336--1357},
+\href{https://arxiv.org/abs/1810.08270v2}{arXiv:1810.08270v2}.
+
+\bibitem{DK} M.~Damron and N.~Kubota, \emph{Rate of convergence in first-passage percolation under low moments}, \href{https://doi.org/10.1016/j.spa.2016.04.001}{Stochastic Process.\ Appl. \textbf{126} (2016), 3065--3076},
+\href{https://arxiv.org/abs/1406.3105v3}{arXiv:1406.3105v3}.
+
+\bibitem{Dij} E.~W.~Dijkstra, \emph{A note on two problems in connexion with graphs}, \href{https://doi.org/10.1007/BF01386390}{Numer.\ Math.\ \textbf{1} (1959), 269--271}.
+\bibitem{J} A.~Jacquet, \emph{Geodesics cross any pattern in first-passage percolation without any moment assumption and with possibly infinite passage times}, \href{https://doi.org/10.1016/j.spa.2024.104496}{Stochastic Process.\ Appl. \textbf{179} (2025), 104496},
+\href{https://arxiv.org/abs/2310.04091v1}{arXiv:2310.04091v1}.
+
+\bibitem{K86} H.~Kesten, \emph{Aspects of first passage percolation}, \href{https://doi.org/10.1007/BFb0074919}{in \'Ecole d'\'Et\'e de Probabilit\'es de Saint-Flour XIV--1984, Lecture Notes in Math.\ \textbf{1180}, Springer, 1986, 125--264}.
+
+\bibitem{NP} C.~M.~Newman and M.~S.~T.~Piza, \emph{Divergence of shape fluctuations in two dimensions}, \href{https://doi.org/10.1214/aop/1176988171}{Ann.\ Probab.\ \textbf{23} (1995), 977--1005}.
+
+\bibitem{PP} R.~Pemantle and Y.~Peres, \emph{Planar first-passage percolation times are not tight}, in Probability and Phase Transition, NATO ASI Ser.\ C \textbf{420}, Kluwer, 1994, 261--264, \href{https://arxiv.org/abs/math/0404050v1}{arXiv:math/0404050v1}.
+\end{thebibliography}
+\endgroup
+\end{document}

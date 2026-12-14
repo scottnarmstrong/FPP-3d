@@ -1,0 +1,621 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={A lower bound for fluctuations in three-dimensional first-passage percolation}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small A lower bound for fluctuations in three dimensions}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Lipn}{\mathrm{Lip}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE A lower bound for fluctuations in\\[3pt]
+  three-dimensional first-passage percolation\par}
+\end{center}
+\begin{abstract}
+We study passage times in an isotropic random length metric in three dimensions. In the Poisson ball model, and for a monotone function of smoothed white noise, we obtain a variance lower bound of order
+$\exp\big(c(\log n)^{1/3}/(\log\log n)^{2/3}\big)$
+at every sufficiently large distance $n$. We record the position and the arrival time of a geodesic at a plane. We bound the information this record gives about the medium behind the plane. To obtain a lower bound on the same information, we vary both the distance to which the medium is observed and the density of local choices left hidden beyond that distance.
+\end{abstract}
+
+\tableofcontents
+
+\section{The result}
+
+Let $T$ be the distance in $\R^3$ obtained from a random length density $\sigma$,
+\[
+ T(x,y)=\inf_{\gamma:x\to y}\int_\gamma \sigma(z)\,\dd s(z).
+\]
+Here the infimum is over rectifiable curves and $s$ denotes Euclidean arclength. Write $e=(1,0,0)$ and $T_n=T(0,ne)$. We consider the following two models.
+\begin{enumerate}
+\item Take a homogeneous Poisson process of positive finite intensity. The density has one fixed positive value on the union of the closed unit balls about the points and a different fixed positive value outside. Either value may be the larger.
+\item Let $\mathcal W$ be white noise and $f$ a smooth, nonnegative, radial function supported in the unit ball with positive integral. Put $\sigma(z)=g((f*\mathcal W)(z))$ with $g$ a bounded strictly monotone Borel function bounded away from zero and taking positive values.
+\end{enumerate}
+
+\begin{main}\label{main}
+In either model, for some $c>0$ and all sufficiently large $n$,
+\begin{equation}\label{result}
+ \Var T_n\ \ge\
+ \exp\left(c\,\frac{(\log n)^{1/3}}{(\log\log n)^{2/3}}\right).
+\end{equation}
+\end{main}
+
+The right side exceeds every fixed power of $\log n$. Its logarithm is $o(\log n)$, so the estimate leaves open a positive lower bound for the fluctuation exponent. Both models belong to the class of isotropic media studied in~\cite{AB}. For an argument for a strict upper exponent below $1/3$ for the square root of the variance, see the companion manuscript~\cite{B}. The proof here is independent of that argument.
+
+\subsection{Plan of the proof}
+
+Write points as $(t,y)\in\R\times\R^2$. At the first visit of a geodesic to the plane at $i$, record its position and passage time to a fine precision, giving a label $D_i$. Throughout, $i$ is averaged over the middle portion $[n/3,n/2]\cap\Z$. Set
+\[
+ q=2+\sqrt{\Var T_n},\qquad L=\log(q\log n).
+\]
+We will show that the average information in $D_i$ about the past is at most $CL$. The dimension enters here. The position is typically within about $\sqrt{nq}$ of the axis, up to logarithmic factors. This gives about $nq$ possible sites. A variance bound implies that even given the past the entropy of the position is at least $\log n-O(L)$. The two terms in $\log n$ cancel. To add the arrival time to the label we splice two samples with the same position.
+
+To see why information must accumulate, suppose the label reveals very little about a newly observed strip of the past. Predict an arrival at the recorded position by integrating over the unobserved noise. We use a logarithm of a conditional expectation, with the recorded time as a threshold. Two facts about this prediction work together.
+\begin{itemize}
+\item Changing the observation length gives a martingale after exponentiation, if the label is held fixed and the new noise is fresh.
+\item Moving along the actual geodesic gives a one-sided comparison if the left end of the observation stays fixed.
+\end{itemize}
+Small information turns the comparison into an approximate equality on average. This allows us to move two observations to the same later point. There the changes can be added in mean square.
+
+There is a second parameter $p$. Beyond the observation length, we leave certain local choices uncertain with conditional probability of order $p$ for the more expensive option. Over a strip of length $r$ the natural upper bound on the squared change is then $Cpr$. At $pr=1$, a single saving on the actual geodesic forces a change of order one. At $pr$ of order $Q^2$, where $Q$ is a fixed large power of $q\log n$, the exponential in the prediction forces the normalized change to be small. Both statements concern strips that give little information. Moving the observations as above transports the lower bound between these two scales, at a loss controlled by the information acquired. Finally, the choices of what to hide are nested across different $p$. This allows the information bound to be used on each diagonal of the array of scales and parameters.
+
+\paragraph{Related arguments.}
+The use of local variance tests goes back to work including Newman and Piza~\cite{NP}. The relation between resampling, overlap and variance is studied in~\cite{ADS}. See also the multiscale use of resampling in~\cite{BSS2} and the geometric estimates for isotropic models in~\cite{BSS}. We use the entropy method for product spaces~\cite{BLM}. The local improvements are related to the construction in~\cite{G}. We build on three earlier project notes~\cite{rot,cuts,ann} on rotations, conditional crossings and moving a martingale observation along a geodesic. The last of those arguments assumes a comparison of moments at successive scales. Here we introduce a sparse observation of the remote past and a truncated exponential prediction to obtain the moment estimates needed in the proof. We give the details from the beginning.
+
+\section{Geometry and local changes}\label{geometry}
+
+By subadditivity $\mu=\lim_{s\to\infty}s^{-1}\E T_s=\inf_{s>0}s^{-1}\E T_s$. Divide the density by $\mu$, retaining the notation for the distance and for $q,L$. Use constants $0<m<M<\infty$ with
+\[
+ m|x-y|\le T(x,y)\le M|x-y|,\qquad \E T_s\ge s .
+\]
+The lower constant $m$ can be taken to be the smaller value in the first model and the infimum of the response in the second. Constants $c,C$ may change from line to line.
+
+\paragraph{Curves.}
+We take a geodesic in the distance $T$. To construct one, take a uniform limit of curves with integral costs tending to the infimum, with a common Lipschitz bound. Length defined by sums of distances over partitions is lower semicontinuous and bounded above by integral cost. The limit therefore realizes the distance in this length, and so does each subarc. In particular a subarc of Euclidean length $v$ has chord length at least $mv/M$. Distance length on a compact arc depends only on the density in an open neighborhood of the arc. Indeed sufficiently short connections between its nearby points can be restricted to the neighborhood by the metric bounds. Refine the partition sums. This observation applies to restricted distances in the interior of a region and to rigid motions as well.
+
+Distances may be taken on the completed probability space. Integral costs on bounded Lipschitz path spaces are Borel, using difference quotients for the speed, and projection gives measurable strict sublevels in the completion. Endpoints in a convex region have a uniform Lipschitz bound on their restricted distance as a function of both endpoints. A geodesic from $0$ to $ne$ can be selected measurably using the original noise only. In the compact space of paths on $[0,1]$ with these endpoints and Lipschitz bound $Mn/m$, require the distances at all rational pairs of times to equal the time differences times $T_n$ in absolute value. These are closed constraints with measurable tests for intersection with any fixed compact set, by testing finite lists and minimizing their continuous discrepancies on that set. One can select by nested closed balls. First visits to levels are measurable by continuity. The same conventions apply to white noise using the smooth version of its convolution.
+
+\subsection{Direction estimates}
+
+Set $W=\lceil(\log n)^4\rceil$. We call a probability \emph{negligible} if it is $O(n^{-D})$ for every fixed $D$. We will use the estimates below throughout a deterministic ball of radius $C_0 n$, for arbitrarily large fixed $C_0$.
+
+\begin{lemma}\label{shape}
+For $s\ge2$ and fixed $A$,
+\[
+ \PP\left(\sup_{x,y\in B(0,As)}
+   \big|T(x,y)-|x-y|\big|>s^{3/4}\right)
+ \le C_A\exp(-c_A\sqrt{s}).
+\]
+The event is determined inside $B(0,C_A s)$. Outside an event of negligible probability, on every geodesic in the deterministic ball, each subarc of Euclidean arclength at least $W/100$ has forward chord direction within $o(1)$ of the direction of the whole chord. The direction assertion also holds for curves with integral cost within one of the unrestricted distance.
+\end{lemma}
+
+\begin{proof}
+For $Y=T_s$ resample each unit cube of noise in a deterministic ball of radius $Cs$, writing $Y^j$ for the result of the $j$th replacement. An increase requires a visit by a chosen geodesic to the closed two-neighborhood of that cube. It is at most $C$ by bypassing between first and last visits. This uses the local length observation above. At most $Cs$ such neighborhoods are visited, by covering the geodesic along unit arclengths.
+
+For a positive variable $Z$, let $\Ent Z=\E(Z\log Z)-\E Z\log\E Z$. Tensorization, the bound of conditional entropy by conditional covariance with the logarithm, and exchangeability give, for $|\lambda|\le1$,
+\[
+ \Ent \exp(\lambda Y)
+ \le\sum_j \E\left[\one_{Y^j>Y}
+    \big(\exp(\lambda Y^j)-\exp(\lambda Y)\big)\lambda(Y^j-Y)\right]
+ \le Cs\lambda^2\E\exp(\lambda Y).
+\]
+Integrating the derivative of $\lambda^{-1}\log\E\exp(\lambda Y)$ on either side of zero gives the tail bound
+$2\exp(-c\min(u^2/s,u))$ for $|Y-\E Y|>u$.
+
+Write $h_0(s)=\E T_s$. A geodesic to $2se$ meets the spheres of radius $s$ about its two endpoints in order, allowing a common visit. The initial and final costs are each at least $h_0(s)-C\sqrt{s\log s}$ except with probability $O(s^{-3})$, by isotropy and the last bound on unit nets. Thus
+\[
+ h_0(2s)\ge 2h_0(s)-C\sqrt{s\log s}.
+\]
+Iteration and the limiting rate bound $h_0(s)-s$ above by $C\sqrt{s\log s}$. The pair estimate follows by another unit net. Locality follows from the length bounds.
+
+Apply the pair estimate at dyadic sizes $v\ge W/400$ on a grid covering the deterministic ball, using fixed enlargements. The union bound costs at most $C n^C\exp(-c\sqrt W)$. Enlarge an arclength interval of length in $[v,2v]$ to one of at most twice its length. The sum of the three chord lengths produced by the smaller interval in the larger exceeds the larger chord by at most $4v^{3/4}+1$, using a sufficiently large enlargement. Projection on the larger chord shows that the smaller chord direction differs by at most $C v^{-1/8}$, since its length is at least $(mv-1)/M$. Double successively until the entire curve is covered and sum the errors.
+\end{proof}
+
+In particular on this event the geodesic to $ne$ spends arclength at most $C(|s-t|+W)$ between any two visits at levels $s,t$ and cannot go back more than $W/100$ in the first coordinate. We will also use this conclusion with a changed constant in the arclength bound when the chord has first component at least a fixed positive fraction of its length.
+
+
+\subsection{Local savings}\label{local}
+
+First $m<1$. In both models some ball of fixed radius $a>0$ has density everywhere at least $m+\epsilon$ with positive probability, for some $\epsilon>0$. This follows in the second model by continuity of the Gaussian field, choosing $a$ small. To give the straight path argument for strictness, fix a large length $D$ and divide a curve of integral cost within one of $T_n$ into successive arclengths $D$, up to a remainder. Record the initial point of each full piece to accuracy $a/10$ on a fixed grid. At each such grid point test the straight segment of length $D$ in direction $e$ for balls as above with centers along it, spaced by $4(a+2)$ and at least $2a$ from its ends. There are at least $cD$ successes except with probability $\exp(-cD)$ by independence.
+
+For a list of $k$ pieces the number of records is at most $(CD)^{3k}$, starting at zero. Retain only lists with distance at least $(m|j-l|D-1)/M-a$ between the $j$th and $l$th points, as required by near optimality. Tests for pieces in any one residue class modulo a fixed integer are independent. Thus the probability that a possible list has more than a quarter of its pieces failing is at most
+\[
+ (CD)^{3k}\, C\,2^k\exp(-c kD).
+\]
+Choose $D$ large and sum over $k$ between $n/D-1$ and $Cn/D$. With probability tending to one the conclusion holds for all the curves in question.
+
+If the length $l$ of such a curve is at most $(1+\delta)n$, then
+$\int_0^l|\gamma'(s)-e|^2\,\dd s=2(l-n)$.
+By Cauchy--Schwarz, except on at most $C\delta nD/a^2$ pieces, the curve stays within $a/2$ of the tested segment at corresponding times. Choose $\delta$ small after $D$. A positive fraction of the full pieces both pass the test and track the straight segment. Each contains at least $cD$ arclength in the slower regions. The longer curves already cost at least $m(1+\delta)n$. This proves $m<1$ on taking expectations.
+
+Fix a large radius $B$. In the ball $B(z,B)$ we couple ordinary noise $\omega^+$ to a faster sample $\omega^-$. We require the following properties.
+\begin{enumerate}
+\item Its law has density $\ell_z$ bounded by a constant depending on $B$ with respect to the ordinary law in the ball.
+\item With every common exterior, the new density is everywhere at most the old one. On $B(z,B-2)$ the new density is at most $1-\kappa$ except on an event of probability at most $\exp(-B)$, with fixed $\kappa>0$.
+\end{enumerate}
+For a faster covered region, take disjoint small grid cubes inside the ball covering $B(z,B-2)$, with diameter less than one. Fill each empty cube by the conditional sample given nonemptiness. For a faster vacant region remove the points in the ball. These operations have the stated bounds. For the Gaussian law change sign if necessary so the response is increasing. Split the white noise in the ball into the coordinate along the normalized constant function and its independent orthogonal part. In the interior this coordinate contributes a fixed positive multiple of a standard normal. If the coordinate is above $-A$, replace it by an independent normal conditioned to be below $-A$. This gives the conditional law in that coordinate. The coefficient outside the interior is nonnegative, and the smoothed residual is bounded on the compact interior almost surely. Choose $A$ sufficiently large depending on $B$.
+
+Call a visit close if the path meets $B(z,B/4)$. If a geodesic makes a close visit with endpoints outside $B(z,B+2)$, the chord between first and last visits to the enlarged ball has length at least $cB$, by the chord bound. The replacement decreases its cost by at least $c_1B$ if the interior test above succeeds and
+\begin{equation}\label{localtest}
+ T(x,x')\ge |x-x'|-\epsilon_0 B
+ \qquad (x,x'\in B(z,B+2))
+\end{equation}
+for sufficiently small fixed $\epsilon_0>0$. Indeed on the straight chord the parts outside $B(z,B-2)$ have total length $O(\sqrt B)$, by the formula for a chord of a ball. Retain the old arcs outside the intervention. We call such visits good. The same saving is available within a longer observed segment containing the intervention.
+
+Use the grid of spacing $B/(10\sqrt3)$ for the centers. We can make all the couplings at once by drawing the faster samples conditionally independently given the original noise. Fix $B$ sufficiently large. With negligible probability of exception, each portion of the geodesic crossing a longitudinal interval of length $s\ge W$ contains close good visits to at least $cs/B$ distinct centers, with first coordinates in that interval. Here one may take the portion between first hits.
+
+Here are the counting details. On the direction event the portion has length at most $Cs$. Use nearest grid points at levels spaced by $4B$ in the middle half of the interval. Centers at which the interior test or~\eqref{localtest} fails have probability tending to zero as $B\to\infty$ by Lemma~\ref{shape}. They are independent within each of a fixed number of grid classes by locality. All the centers met are covered by a connected grid set of size $Cs/B$, allowing diagonal adjacency, by covering the arc in pieces of length $B$. The number of such sets from a given starting point is at most $\exp(Cs/B)$ by a traversal of a spanning tree. For a fixed small $\epsilon_1>0$, the probability that any such set in the deterministic ball has more than $\epsilon_1 s/B$ failures is at most $Cn^C\exp(-s/B)$ for $B$ large. Use a class with at least a fixed proportion of the failures and sum over subsets. Rounding $s/B$ to integers gives the assertion simultaneously in $s$. This argument also bounds the total number of enlarged balls met by $Cs/B$.
+
+\section{Information at a plane}\label{information}
+
+Write $\mathcal J=[n/3,n/2]\cap\Z$ and use a star for the average over $i$ uniform in $\mathcal J$. Let $Y_i$ be the transverse position at the first visit to level $i$ and $X_i=T(0,(i,Y_i))$. With $h=(\log n)^{-20}$ set
+\[
+ y_i=h\lfloor Y_i/h\rfloor,\qquad x_i=h\lfloor X_i/h\rfloor,\qquad D_i=(y_i,x_i),
+\]
+using componentwise floors. Write $\cF_i^-$ for the noise through $i+2W$, and $\cF_i^+$ for the noise from $i-2W$ onwards. Entropies and relative entropies use natural logarithms. For a discrete label $D$, its mutual information with a field $\mathcal F$ is the entropy of $D$ less its mean conditional entropy given $\mathcal F$.
+
+\begin{proposition}\label{budget}
+For either sign,
+\[
+ \frac1{|\cJ|}\sum_{i\in\cJ} I(D_i;\cF_i^\pm)\le C L .
+\]
+\end{proposition}
+
+\subsection{Where is the crossing?}
+
+We first give the estimate
+\begin{equation}\label{rotate}
+ \PP\{|Y_i|>C z\sqrt{nWq}\}\le C z^{-2}\qquad (z\ge1)
+\end{equation}
+uniformly in $i\in\mathcal J$. Use the direction event of Lemma~\ref{shape}. If the displacement is large, one of four signed transverse coordinate vectors $v$ satisfies $Y_i\cdot v\ge |Y_i|/\sqrt 2$. For fixed $i,v$ rotate the initial piece about $0$ in the $e,v$ plane by the map
+\[
+ (s,w)\longmapsto(s\cos\alpha+w\sin\alpha,-s\sin\alpha+w\cos\alpha),
+ \qquad \alpha=\sqrt{Wq/n}.
+\]
+Rotate the final piece about $ne$ with opposite angle $-\beta$ where
+$(n-i)\sin\beta=i\sin\alpha$ and $0\le\beta\le\alpha$. The angles tend to zero by the variance bound in the proof of Lemma~\ref{shape}.
+
+At the visit put $G=\alpha|Y_i|$. By increasing $C$ in~\eqref{rotate}, the initial endpoint after rotation lies past $i+cG$ and the final piece starts at or before $i$, with both longitudinal shifts bounded by $C' G$. Indeed the first shift is $i(\cos\alpha-1)+(Y_i\cdot v)\sin\alpha$, and the second is $(n-i)(1-\cos\beta)-(Y_i\cdot v)\sin\beta$. Their transverse positions differ by at most $C'\alpha G$. We have $G\ge C zWq$.
+
+Stop the rotated initial piece at its first hit of $i-4$ and start the rotated final piece at its last hit of $i+4$. The removed arclength is at least $cG$ and at most $C'G$ by the direction and chord bounds. The two retained endpoints have transverse separation at most $o(1)G+C'W$, by the same direction estimate, so the straight connection costs at most half the cost removed for $C$ large and then $n$ large. To copy the noise use the part of the old half-space through $i-W$ that rotates into the new half-space through $i$, and the part of its complement that rotates into the opposite half-space. Fill the missing regions independently. The new field has the original law, since the two old regions are disjoint and the maps preserve volume. The retained initial arc is entirely below $i-2W$ in old coordinates, since the cut removed at least $cG$ of that arc and the direction bound applies from the visit to every earlier retained point. The final arc stays above $i-W/2$ in old coordinates. Thus the copying is valid in neighborhoods of both retained arcs.
+
+The new time is smaller by at least $cG$. Chebyshev's inequality applied to the two times about their common mean and a sum over $v$ give~\eqref{rotate}. The negligible exception is absorbed since $|Y_i|\le C'n$. Splitting into dyadic ranges in~\eqref{rotate} gives
+\begin{equation}\label{position}
+ \mathsf H(y_i)\le \log n+C L .
+\end{equation}
+In fact the range index has bounded entropy and mean, and the ball of radius $C2^j\sqrt{nWq}$ contains at most $C 4^j nWq/h^2$ labels. Here $\mathsf H$ denotes discrete entropy, as distinct from the entropy functional used in Lemma~\ref{shape}.
+
+
+\subsection{How well can the position be predicted?}
+
+We prove
+\begin{equation}\label{overlap}
+ \sum_{i\in\cJ}\E\sum_y\PP(y_i=y\mid\cF_i^\pm)^2\le C W^2 q^2 .
+\end{equation}
+For the minus sign, group the labels by $k=\lfloor y_i/W\rfloor\in\Z^2$ and let $a_i(k)$ be the conditional probabilities of the groups. Put $A_i=\E\sum_k a_i(k)^2$. For each $k$ use the centers $z$ of Section~\ref{local} with first coordinate in $[i+3W,i+5W]$ and transverse distance at most $C_2 W$ from $Wk$, for a large fixed $C_2$. Denote this set by $\mathcal Z_{ik}$. Form the test
+\[
+ V_i=\sum_k a_i(k)\sum_{z\in\mathcal Z_{ik}}(\ell_z-1).
+\]
+Its conditional mean is zero, it is known through $i+6W$ and $\E V_i^2\le C W^3 A_i$ by bounded overlap and finite dependence. For each center the conditional covariance with $T_n$ equals the mean change in $T_n$ given $\cF_i^-$ under the local replacement. Every change is nonpositive. For the actual group, the set includes at least $c W/B$ good close visits except with negligible probability, by the arclength bound and Section~\ref{local}. Consequently
+\[
+ -\E T_n V_i\ge c W A_i-O(n^{-10}),
+\]
+since the expected weight of the actual group is $A_i$.
+
+Let $N_j$ be the conditional mean of $T_n$ through level $j$. Replacing $T_n$ by $N_{i+6W}-N_{i+2W}$ in this expectation and using Cauchy--Schwarz gives
+\[
+ A_i\le C W \E (N_{i+6W}-N_{i+2W})^2+O(n^{-10}).
+\]
+Sum the orthogonal increments, with multiplicity at most $4W$. Refining the groups only decreases the sum of squares. The same proof in reverse order, with centers between $i-5W$ and $i-3W$, applies to the very same positions since the arclength bound applies between any visits. This proves~\eqref{overlap}.
+
+The entropy of a probability vector dominates the negative logarithm of its sum of squares. By Jensen's inequality,~\eqref{overlap} bounds the average conditional entropy from below by $\log n-C L$. With~\eqref{position} this proves the required information bound for $y_i$.
+
+\subsection{The cost of recording the arrival time}
+
+For each $i$, sample $y_i$ from its law, then take two independent full environments conditional on this same label. Superscripts $1,2$ denote the two samples. Splice the noise of the first through $i$ to that of the second after $i$. The relative entropy of the spliced law with respect to the ordinary law, including the uniform choice of $i$, is at most $C L$. Indeed, keep the label in the comparison and give it its true distribution independently of the noise in the reference law. Given $i,y_i$, the two half-spaces are independent in both laws. The relative entropies add and their averages are bounded by the two information bounds for $y_i$. Dropping the label can only decrease relative entropy.
+
+Write $\widetilde T_n$ for the spliced time. Both original samples have ordinary marginals. Outside a negligible exception,
+\[
+ \widetilde T_n\le X_i^1+T_n^2-X_i^2+C W .
+\]
+Use the initial arc of the first geodesic up to its first hit of $i-3$, and the final arc of the second after its last hit of $i+3$. A straight connection costs at most $CW$ by the arclength bound and the agreement of the rounded positions.
+
+We use the elementary entropy inequality
+\begin{equation}\label{gibbs}
+ \E_P F\le \KL(P\Vert P_0)+\log\E_{P_0}\exp(F),
+\end{equation}
+which follows from Jensen's inequality applied with the likelihood ratio. Apply it to $\log(1+|\widetilde T_n-\E T_n|/q)$ under the spliced law. The exponential moment on the right is at most two under the ordinary law. The preceding comparison, exchangeability of the samples and the deterministic bounds on the exception give
+\[
+ \E_*\log(1+|X_i^1-X_i^2|)\le C L .
+\]
+To bound the conditional entropy of $x_i$ given $y_i$, supply the independent second rounded cost as well. This does not change the conditional entropy. The difference in mesh units has entropy at most $C+2\E\log(1+|x_i^1-x_i^2|/h)$ by comparison with the probability proportional to $(1+|j|)^{-2}$ on $\Z$. Averaging proves the bound $C L$ for the extra entropy, and hence Proposition~\ref{budget}. \qed
+
+\section{Observing a fraction of the distant past}\label{observe}
+
+\subsection{A product representation}
+
+Split the grid of Section~\ref{local} into finitely many classes so that distinct centers in one class are separated by at least $10B$. Choose a class uniformly, independently. We use its disjoint balls throughout the argument. In each ball represent the original noise by the following independent experiment.
+\begin{enumerate}
+\item With probability $\alpha$ make the ball active. Draw the coupled pair $(\omega^-,\omega^+)$ of Section~\ref{local}, then use a fair bit to choose between them. The plus choice is the more expensive one.
+\item Otherwise draw the noise from the remaining distribution, so the marginal is the original law.
+\end{enumerate}
+A fixed $\alpha>0$ is possible since $\ell_z$ is bounded. Conditional on the original noise, the probability of being active and plus is exactly $\alpha/2$. In that case the faster sample has the conditional distribution used in Section~\ref{local}. These conditional experiments are independent across the balls. Equivalently one can draw the potential faster samples at all the centers first given the original field, and use the indicated ones on the active plus event. All the supplementary randomness is excluded from the selection of the geodesic.
+
+For $0<p\le1$ let the partial observation of a ball include its activity, its pair if active and its full noise otherwise. Supply each active plus ball with an independent uniform mark on $[0,1]$. Reveal the mark, and hence the choice, if it exceeds $p$. In the absence of a revealed mark at an active ball, the probability of plus is
+\begin{equation}\label{theta}
+ \theta=\frac{p}{1+p}.
+\end{equation}
+All these choices are conditionally independent. Decreasing $p$ increases the information, since a mark already revealed remains visible.
+
+\subsection{The data and the two laws}
+
+For $i,a$ integers let $\cG_i(a,p)$ comprise the class, the noise off the balls through $i+W$, and the data of the balls with first coordinate of the center through $i+W$. Use full data for centers after $i-a$ and the partial observation for the others. No data are used from the balls with later centers. For $b\ge a$ write
+\[
+ \delta(a,b;p)=\frac{1}{|\cJ|}\sum_{i\in\cJ}
+ I(D_i;\cG_i(b,p)\mid\cG_i(a,p)).
+\]
+For successive disjoint observation intervals $[a_j,b_j]$ ordered from short to long, allowing shared endpoints, and $p_j$ nonincreasing,
+\begin{equation}\label{chain}
+ \sum_j\delta(a_j,b_j;p_j)\le C L .
+\end{equation}
+Indeed, all the observations are nested, even across a decrease of $p$. The full augmented data have information at most that of $\cF_i^-$, by their construction from the noise through $i+2W$ with independent auxiliary randomness. Use the chain rule and Proposition~\ref{budget}.
+
+Write $P$ for the actual law including the choice of $i$. For fixed $p$ the reference law $P_a$ keeps $i,D_i,\cG_i(a,p)$ as under $P$ and draws the unobserved data by their ordinary conditional law given $i,\cG_i(a,p)$ alone. In particular it draws the hidden bits with parameter~\eqref{theta}. On $i,D_i,\cG_i(b,p)$ the relative entropy of $P$ with respect to $P_a$ is $\delta(a,b;p)$. We use $\E_a$ for expectation under $P_a$ and $\E_*$ for expectation under $P$. The total variation distance on these observations is at most $\sqrt{\delta(a,b;p)/2}$ by Pinsker's inequality.
+
+\subsection{A bounded prediction}
+
+We may work under the restriction
+\begin{equation}\label{smallQ}
+ Q=(q\log n)^{D_0}\le n^{1/100}.
+\end{equation}
+Here $D_0$ is a sufficiently large fixed constant chosen in Section~\ref{base}. If the restriction fails,~\eqref{result} holds for large $n$. All constants used to choose $D_0$ will be independent of that choice.
+
+For a fixed label $d=(y,x)$ let $X_i^\circ(y)$ be the distance from zero to $(i,y)$ confined to the half-space through $i+W/2$. We use $n/4\le i\le 3n/4$, $|y|\le C_0 n$, $|x|\le C_0 n$ with $C_0$ large enough for all actual labels. The distance is known from the full data through $i+W$ since $B$ is fixed. Define
+\begin{equation}\label{prediction}
+ \begin{split}
+ V(g)&=\exp\big(-\max(g,-Q)/Q\big)+n^{-100},\\
+ H_i^\circ(a;d)&=-Q\log\E[V(X_i^\circ(y)-x)\mid \cG_i(a,p)].
+ \end{split}
+\end{equation}
+The parameter $p$ is suppressed. Evaluate at $D_i$ only \emph{after} taking the conditional expectation for a fixed label. We drop $d$ from the notation for this evaluation. Thus the label specifies the target and the threshold. In particular, even under $P$ the average in~\eqref{prediction} uses the ordinary hidden bits. Only a deterministic ball of radius $Cn$ is needed for all these computations. The function $-Q\log V$ is nondecreasing and $1$-Lipschitz. All predictions have absolute value at most $C Q\log n$.
+
+For a moment estimate it is convenient to have deterministic bounds on the time a competing path can spend in a strip. Define $X_i'(y)$ by the same confined infimum with the following additional restrictions on arclength, using a sufficiently large fixed $C_3$.
+\begin{itemize}
+\item The total length is at most $C_3n$ and the length within each enlarged intervention ball is at most $C_3 B$.
+\item Within any strip with integer longitudinal ends at distance $l\ge W$ the length is at most $C_3 l$.
+\end{itemize}
+One may impose the ball conditions on the entire deterministic grid. Straight segments are admissible. Every curve with integral cost within one of the unrestricted optimum satisfies the length conditions on the direction event. For the local condition use the first and last visits and near optimality. For the strip condition use the positive lower bound on the longitudinal component of the unit chord to $(i,y)$, and Lemma~\ref{shape}. The same event confines such curves through $i+W/2$. Hence $X_i'(y)=X_i^\circ(y)$ simultaneously outside a negligible event. The additional tests are Borel on bounded Lipschitz path spaces.
+
+Let $H_i(a;d)$ be~\eqref{prediction} with $X_i'$ in place of $X_i^\circ$. We have
+\begin{equation}\label{negligible}
+ \E_* |H_i(a)-H_i^\circ(a)|=O(n^{-20}).
+\end{equation}
+Indeed the floor in $V$ costs at most a factor $Q n^{100}$ in comparing the logarithms. For each fixed label use conditional expectation of the negligible exception, then sum over the polynomially many labels. This also applies to an average shifted by $O(n^{1/2})$ indices.
+
+
+\section{Moving an observation along a geodesic}\label{transport}
+
+For $b\ge a$ and $s\ge0$ put
+\[
+ M_i(a,b)=H_i(b)-H_i(a),\qquad R_i(a,s)=H_i(a)-H_{i+s}(a+s).
+\]
+We use only $n^{1/10}\le a\le b\le n^{2/5}$ and $0\le s\le n^{2/5}$, with the same $p$ in all terms. Put $\epsilon_n=h+n^{-1/3}$.
+
+\begin{lemma}\label{move}
+In the reference experiment at $a$, $\exp(-M_i(a,b)/Q)$ is a mean-one martingale as $b$ increases. In the actual experiment,
+\begin{align}
+ \E_* (R_i(a,s))_- &\le C\epsilon_n,\label{sign}\\
+ \E_*|R_i(a,s)| &\le -\E_* M_i(a,a+s)+C\epsilon_n.\label{drift}
+\end{align}
+Moreover
+\begin{equation}\label{translate}
+ M_i(a,b)-M_{i+s}(a+s,b+s)=R_i(b,s)-R_i(a,s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The martingale assertion follows by conditioning at the fixed label. For the comparison use the same hidden choices up to $i-a$ in the two predictions $H^\circ$. The only extra data to the right in the later prediction are beyond the range of the earlier confined distance. On the direction event the actual path between the visits to $i$ and $i+s$ stays in the later half-space, away from the hidden choices. Its distance length is $X_{i+s}-X_i$. Use this segment after the earlier arrival, with straight connections to correct the rounding. For each hidden sample this gives
+\[
+ X_{i+s}^\circ(y_{i+s})-x_{i+s}
+ \le X_i^\circ(y_i)-x_i+C h .
+\]
+This comparison uses only distance lengths in the observed interior and is valid also when the integral infimum is not attained. Apply the monotone function $-Q\log V$ and integrate in the form~\eqref{prediction}. This proves~\eqref{sign} by~\eqref{negligible}. In the average of $H_{i+s}(a+s)$ shifting the index loses at most $C Qs\log n/n\le C n^{-1/3}$. Now~\eqref{drift} follows. Identity~\eqref{translate} is algebraic.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.38cm,y=1cm,>=Stealth,font=\small]
+\fill[shell] (0,.18) rectangle (1,2.52);
+\foreach \x/\lab in {0/{i-2r},1/{i-r},2/i,3/{i+r},4/{i+2r}}{
+\draw[level,densely dotted] (\x,.02)--(\x,2.66);
+\node[below] at (\x,.02) {$\lab$};}
+\foreach \y/\x/\lab in {2.28/2/{[r,2r]},1.36/3/{[2r,3r]},.44/4/{[3r,4r]}}{
+ \draw[outward,very thick] (0,\y)--(1,\y);
+ \draw[inward,thick,->] (1,\y)--(\x,\y);
+ \fill[outward] (0,\y) circle(1.5pt);
+ \fill[outward] (1,\y) circle(1.5pt);
+ \node[right] at (4.38,\y){$\lab$};}
+\node[outward,above] at (.5,2.65){new data};
+\node[level,above] at (5,2.65){observation lengths};
+\end{tikzpicture}
+\caption{A strip stays fixed in space when the observation point moves to the right. After averaging in $i$, the two lower rows can be read at a common observation point. The corresponding changes then belong to consecutive intervals of one martingale after exponentiation.}
+\label{fig:move}
+\end{figure}
+
+\subsection{Conditional moments}\label{moments}
+
+In the following estimates $n^{1/10}\le r/4$, $4r\le n^{2/5}$, $r/4\le a\le b\le4r$ and
+\[
+ \lambda=pr,\qquad 1\le\lambda\le Q^2.
+\]
+Use $\mathcal A_i(a)$ for the data $i,D_i,\cG_i(a,p)$.
+
+\begin{lemma}\label{mgf}
+Under $P_a$, conditionally on $\mathcal A_i(a)$, the mean $\overline M$ of $M=M_i(a,b)$ satisfies
+\[
+ 0\le \overline M\le C\lambda/Q.
+\]
+For $|t|\le c$,
+\begin{equation}\label{concentration}
+ \log\E_a\big[\exp(t(M-\overline M))\mid\mathcal A_i(a)\big]
+ \le C\lambda t^2 .
+\end{equation}
+In particular $\E_a\exp(c|M|/\sqrt{\lambda})\le C$, also conditionally.
+\end{lemma}
+\begin{proof}
+Given the initial data the new choices affecting $H_i(b)$ are independent bits of plus probability $\theta$ in~\eqref{theta}. The marks do not affect the integral. Write $F=H_i(b)$ as a function of these bits. It is increasing. In any configuration, write $\Delta_j F$ for the increase on changing a minus to a plus at $j$, setting it to zero on a plus. Then
+\begin{equation}\label{costgrad}
+ 0\le\Delta_j F\le C,\qquad \sum_j(\Delta_j F)^2\le C r .
+\end{equation}
+First fix all choices still averaged over. Each increase in $X_i'$ is at most $C$ by the length bound in the enlarged ball. For a common nearly minimizing path only $Cr$ of the relevant balls can be met, by the strip bound in a slightly larger strip and a covering by unit arcs. An increase larger than the error requires such a meeting. Send the error to zero. This proves~\eqref{costgrad} for $X_i'$ and therefore for $-Q\log V(X_i'-x_i)$. For the logarithm of the average, use the probability on the remaining choices with weights proportional to the old $V$. Each increase of $F$ is at most the mean increase of $-Q\log V$ under this common probability, by Jensen's inequality. This proves~\eqref{costgrad}.
+
+Apply entropy tensorization as in Lemma~\ref{shape}. In each paired difference an increase requires the old bit to be minus and the independent bit to be plus. Thus, for $|t|\le c$,
+\[
+ \Ent\exp(t F)\le C\theta t^2 \E\left[\exp(t F)\sum_j(\Delta_j F)^2\right].
+\]
+The expectation here is conditional on the initial data. This proves~\eqref{concentration} by integration. Apply it at $t=-1/Q$ and use the mean-one identity of Lemma~\ref{move} and Jensen's inequality to bound $\overline M$. The final estimate follows since $\lambda/Q\le\sqrt{\lambda}$.
+\end{proof}
+
+There are two uses of small information. Put $\delta=\delta(a,b;p)$. By~\eqref{gibbs} and~\eqref{concentration}, if $\delta\le1$,
+\begin{equation}\label{smallmean}
+ -\E_* M_i(a,b)\le C\sqrt{\lambda\delta}.
+\end{equation}
+Indeed use the negative of the centered change at parameter $c\sqrt{\delta/\lambda}$ and use $\overline M\ge0$. At zero information take a limit. For the second use write $b=a+s$ and tilt $P_a$ on the observations through $b$ by the density $\exp(-M_i(a,b)/Q)$. Denote the resulting probability by $P_a'$. Then
+\begin{equation}\label{tilt}
+ \KL(P\Vert P_a')=\delta+\E_* M_i(a,b)/Q
+ \le\delta+C\epsilon_n/Q
+\end{equation}
+by~\eqref{drift}. All relative entropies here refer to the indicated observations. For any two probabilities $U\ll U_0$,
+\[
+ \E_U\left|\log\frac{\dd U}{\dd U_0}\right|
+ \le\KL(U\Vert U_0)+2\|U-U_0\|_{\rm TV},
+\]
+since the negative part integrates to at most the total variation distance. Subtract the two log likelihoods for $P$ relative to $P_a$ and $P_a'$. By Pinsker's inequality, for $\delta\le1$,
+\begin{equation}\label{terminal}
+ \E_* |M_i(a,b)|/Q\le C\big(\sqrt\delta+\sqrt{\epsilon_n/Q}\big).
+\end{equation}
+
+\subsection{Moving the second moment}
+
+At dyadic integer $r$ in the stated range put
+\[
+ A(r,p)=\frac{1}{pr}\E_r M_i(r,2r)^2,\qquad
+ d(r,p)=\delta(r/4,4r;p).
+\]
+Thus $A$ is a second moment under the reference law, uniformly bounded by Lemma~\ref{mgf}.
+
+\begin{proposition}\label{double}
+For $d=d(r,p)\le1$ and $T\ge1$,
+\begin{equation}\label{transfer}
+ A(2r,p)\ge A(r,p)-C\left[
+ \frac{\sqrt\lambda}{Q}+T(\sqrt d+\epsilon_n)+\exp(-cT)\right].
+\end{equation}
+\end{proposition}
+\begin{proof}
+In~\eqref{translate} take $a=r,b=2r$ and $s=(j-1)r$ for $j=2,3$. By~\eqref{drift} and~\eqref{smallmean}, the mean absolute value of the right side is at most $C(\sqrt{\lambda d}+\epsilon_n)$. Pass to the function $\Phi_T(v)=\min(v^2,T^2)$ of each change divided by $\sqrt\lambda$. Its Lipschitz constant is $2T$. Shifting the later index back to the original averaging interval costs at most $C T^2r/n$. It suffices to prove~\eqref{transfer} for $T\le \log^2 n$, since for larger $T$ one may use the estimate at $\log^2 n$, absorbing its exponential error in $T\epsilon_n$. In this range the shift error is at most $C T\epsilon_n$.
+
+We justify the replacement of the actual laws by the reference laws at $r$ and $2r$, respectively. Under either reference law the normalized change $Z$ has $\E\exp(c|Z|)\le C$ by Lemma~\ref{mgf}, conditioning first at $jr$ for the later changes. For $|u|\le c'/T$,
+\[
+ \log \E\exp\big(u(\Phi_T(Z)-\E\Phi_T(Z))\big)\le C u^2 .
+\]
+Indeed $\Phi_T(Z)\le T|Z|$ and the second-order remainder is bounded in expectation by $C u^2$ using $\Phi_T(Z)^2\le Z^4$. Applying~\eqref{gibbs} at $|u|=c'\sqrt d/T$ costs $CT\sqrt d$ in the mean, since the observations used have relative entropy at most $d$. Removing the cutoff under the reference laws costs at most $C\exp(-cT)$. Consequently, for $M_j=M_i(jr,(j+1)r)$,
+\[
+ \E_{2r} M_j^2/\lambda\ge A(r,p)-C\left[T(\sqrt d+\epsilon_n)+\exp(-cT)\right],
+ \qquad j=2,3 .
+\]
+The two changes are now at the same target in the same experiment. Their sum is $M_i(2r,4r)$. Given the observations through $3r$, the conditional mean of $M_3$ is between zero and $C\lambda/Q$ by Lemma~\ref{mgf}. Hence $\E_{2r} M_2 M_3\ge-C\lambda^{3/2}/Q$. Squaring the sum and dividing by $2\lambda$ proves~\eqref{transfer}.
+\end{proof}
+
+
+\section{One local saving}\label{base}
+
+We show that the predictions fluctuate at the beginning of the iteration.
+\begin{proposition}\label{plant}
+One can fix $D_0$ in~\eqref{smallQ}, $d_0>0$ and $c_0>0$ so that for all large $n$ and all the dyadic $r$ under consideration,
+\begin{equation}\label{baseassert}
+ p=1/r,\qquad d(r,p)\le d_0
+ \quad\Longrightarrow\quad A(r,p)\ge c_0 .
+\end{equation}
+\end{proposition}
+
+\subsection{The lower truncation}
+
+We first control how much weight~\eqref{prediction} puts on samples at the lower truncation. For an index $k$ uniform on a translate of $\mathcal J$ by at most $n^{2/5}$, use the actual label and data at $k$ with observation length $a$ in our range. For a draw of the hidden choices in that prediction let
+\[
+ g=X_k^\circ(y_k)-x_k,\qquad Z=\E_{\rm hid} V(g).
+\]
+Here and below $\E_{\rm hid}$ integrates just the ordinary hidden choices with the specified label held fixed. Given any fixed $\nu>0$ one may choose $C_\nu$ independently of $D_0$ so that for all large $n$,
+\begin{equation}\label{lowerZ}
+ \PP_*\{Z<(q\log n)^{-C_\nu}\}\le\nu .
+\end{equation}
+Here the star includes the indicated shifted average.
+
+Indeed the mean relative entropy between the actual conditional law of the hidden choices given the data and label and the ordinary conditional law given the data is at most $CL$. This follows from Proposition~\ref{budget} and the chain rule, since the whole confined problem uses only full data through $k+W$. Shifting the average costs $O(n^{-3/5}\log n)$ using the polynomial label count. Under the actual law $|g|\le C h$ outside a negligible event by the direction estimate, local length agreement and rounding. Thus, except on a set of label and data pairs of probability at most $\nu$, the actual conditional probability of $|g|\le1$ is at least $1/2$ and the conditional relative entropy is at most $C_\nu L$. For an event of actual probability $u$ and reference probability $v$ the entropy is at least $u\log(1/v)-\log2$. This gives~\eqref{lowerZ} by increasing $C_\nu$.
+
+For any fixed $c_2>0$,
+\begin{equation}\label{lowclip}
+ \E_*\PP_{\rm hid}\{g<-Q+c_2\}\le C q^2/Q^2+O(n^{-10}).
+\end{equation}
+To see this, replace the hidden choices in the original environment, keeping the whole suffix environment fixed. Without conditioning on the label the resulting environment has exactly the original law. On the direction event of the original path, its suffix after the first visit to $k$ stays well beyond the changed region. Hence the new full time is at most $T_n+g+C h$ by joining the recomputed confined prefix to that suffix. Apply Chebyshev's inequality to both full times. The label in this argument is always from the old environment.
+
+Choose $D_0$ sufficiently large after $\nu$ and $C_\nu$. By~\eqref{lowerZ},~\eqref{lowclip} and Markov's inequality, with probability at least $1-2\nu$,
+\begin{equation}\label{unsaturated}
+ \E_{\rm hid}\!\left[\exp(-\max(g,-Q)/Q)\,\one_{\{g\ge -Q+c_2\}}\right]
+ \ge Z/2.
+\end{equation}
+Indeed the exponential is at most $\exp(1)$ and the floor $n^{-100}$ is negligible compared with the lower bound for $Z$ under~\eqref{smallQ}.
+
+\subsection{Resampling the strip}
+
+Take $p=1/r$, $a=r/4$, $s=7r/4$, $k=i-s$, so that $k-a=i-2r$. In the actual experiment refresh the hidden choices of the observation at $i,r$ whose centers have first coordinate in $[i-1.65r,i-1.45r]$. This is a subinterval of $(i-2r,i-r]$ lying strictly after $k+W$. Draw them independently by~\eqref{theta}, including the conditional marks if needed. Denote the new quantities with a hat. In particular the data at length $r$ are unchanged. The label at $i$ is still $D_i$.
+
+With probability at least $\eta>0$ independent of $r,n,D_0$, the cost of the old geodesic segment between $k$ and $i$ in the new medium can be reduced from its old cost by a fixed $c_2>0$. More precisely we can use a new segment with the same endpoints in the observed interior and this saving. We give the count since the ball to be used is determined by the geodesic.
+
+Between levels $i-1.6r$ and $i-1.5r$ the segment has at least $c r$ good close visits except with negligible probability, using the fixed $B$ of Section~\ref{local}. It meets at most $C r$ distinct enlarged balls of the strip. The independently chosen class contains at least $c' r$ good visits with probability bounded below. Conditional on the original noise and potential faster samples, each good center in the class is active plus with probability $\alpha/2$ independently. A positive fraction are active plus with probability bounded below. Each of these changes to minus with probability $p/(1+p)$, including the probability its mark is hidden. At every other visited center the probability of a change is at most $p$, conditional on the original choices but before the marks and refresh. The trials are independent. There is therefore positive probability, bounded below uniformly, of exactly one of the good changes and no other change at a visited center. Modifications away from the segment do not affect it or the short straight replacement, by the separation of the balls. The end levels are far outside the enlarged ball, and the required saving follows.
+
+On this event and the direction event, for every common sample of the choices through $i-2r$,
+\[
+ \widehat X_i^\circ(y_i)-x_i\le X_k^\circ(y_k)-x_k-c_2+C h .
+\]
+This is the same concatenation as in Lemma~\ref{move}. All changes in the strip are strictly later than $k+W$, so the earlier prediction is unaffected. Take $\nu<\eta/20$ in~\eqref{unsaturated}. On the event there, at least half the earlier mean weight gains a factor of $\exp(c_2/(2Q))$, and the other weights do not decrease. Taking the logarithm proves, with probability at least $3\eta/4$ for large $n$,
+\begin{equation}\label{drop}
+ \widehat H_i^\circ(2r)\le H_k^\circ(a)-c_3
+\end{equation}
+for a fixed $c_3>0$.
+
+\begin{proof}[Proof of Proposition~\ref{plant}]
+The joint law of the label and the observations through $2r$ is within $\sqrt{d_0/2}$ in total variation of the reference law at $r$. The same holds after the refresh, because the refresh preserves that reference law. In particular we may replace $\widehat H_i^\circ(2r)$ by $\widehat H_i(2r)$ in~\eqref{drop} at cost at most $c_3/8$ except with probability at most $2\sqrt{d_0/2}+o(1)$, by~\eqref{negligible} and the two comparisons. At $k$ use~\eqref{negligible} directly. Moreover
+\[
+ \E_* |H_k(a)-H_i(2r)|\le C(\sqrt{d_0}+\epsilon_n)
+\]
+by~\eqref{drift},~\eqref{smallmean} and the boundary cost of shifting the average. For $d_0$ sufficiently small, with probability at least $\eta/2$ we thus have
+$\widehat H_i(2r)\le H_i(2r)-c_3/2$.
+Since $H_i(r)$ is unchanged, one of the two changes relative to it has absolute value at least $c_3/4$. Both marginal laws are within $\sqrt{d_0/2}$ of the same reference law. Decreasing $d_0$ once more proves~\eqref{baseassert}.
+\end{proof}
+
+\section{Counting the changes in information}\label{end}
+
+Fix a small $\tau>0$ and set $m_0=\lfloor\log_2(\tau Q^2)\rfloor$. For a dyadic $r_0$ between $n^{3/20}$ and $n^{1/4}$, put
+\[
+ p=1/r_0,\qquad r_j=2^j r_0,\qquad d_j=d(r_j,p),\qquad 0\le j\le m_0 .
+\]
+All the preceding ranges hold for large $n$ by~\eqref{smallQ}. The sum of $\sqrt{pr_j}/Q$ over this list is at most $C\sqrt\tau$. Fix $\tau$ so small that its total contribution to the error in~\eqref{transfer} is at most $c_0/8$.
+
+At the last index, $pr_{m_0}\ge\tau Q^2/2$. By~\eqref{terminal}, if $d_{m_0}$ is sufficiently small depending on $\tau,c_0$, we have
+\[
+ A(r_{m_0},p)\le c_0/4 .
+\]
+Indeed the actual change divided by $\sqrt{pr_{m_0}}$ is small in mean absolute value, and the total variation comparison transfers smallness in probability to the reference experiment. The uniform exponential tail of Lemma~\ref{mgf} then gives the second moment assertion.
+
+We claim
+\begin{equation}\label{perlist}
+ \sum_{j=0}^{m_0}d_j\ge \frac{c}{m_0\log^2(2+m_0)}.
+\end{equation}
+We may assume all $d_j$ smaller than the fixed thresholds at the two ends of the list and at most one. Proposition~\ref{plant} gives $A(r_0,p)\ge c_0$. Apply Proposition~\ref{double} at steps up to $m_0-1$, with $T=C_4\log(2+m_0)$. For $C_4$ large the total exponential error is at most $c_0/8$. The total error from $\epsilon_n$ tends to zero since $m_0=O(\log n)$. The two end bounds now give
+\[
+ c\le \log(2+m_0)\sum_{j=0}^{m_0}\sqrt{d_j}.
+\]
+Cauchy--Schwarz proves~\eqref{perlist}.
+
+Finally fix $j$ and sum $d_j$ over the choices of $r_0$. The intervals $[r_j/4,4r_j]$ have bounded overlap and $p$ decreases as $r_0$ increases. Split the dyadic indices of $r_0$ into four classes modulo four and apply~\eqref{chain} in each class. The sum is at most $CL$. There are at least $c\log n$ choices of $r_0$, so~\eqref{perlist} gives
+\[
+ c\log n\le C L m_0^2\log^2(2+m_0)
+       \le C L^3(\log\log n)^2 .
+\]
+Since $L=\log q+\log\log n$, the last bound proves Theorem~\ref{main}. \qed
+
+\paragraph{The loss in the exponent.}
+The proof forces a change somewhere between $pr=1$ and $pr$ comparable to $Q^2$. The loss in~\eqref{perlist} allows the change to be spread over the entire list. A second loss comes from summing the information bound separately at each offset $j$. For a positive power one would need a stronger way to charge these changes to the information of a single crossing, or a different argument.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{ADS} D.~Ahlberg, M.~Deijfen and M.~Sfragara, \emph{Chaos, concentration and multiple valleys in first-passage percolation}, \href{https://arxiv.org/abs/2302.11367}{arXiv:2302.11367} (2023).
+
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124v1}{arXiv:2610.42124v1} (2026).
+
+\bibitem{BSS} R.~Basu, V.~Sidoravicius and A.~Sly, \emph{Rotationally invariant first passage percolation: Concentration and scaling relations}, \href{https://arxiv.org/abs/2312.14143v1}{arXiv:2312.14143v1} (2023).
+
+\bibitem{BSS2} R.~Basu, V.~Sidoravicius and A.~Sly, \emph{Rotationally invariant first passage percolation: Breaking the~$n/\log n$ variance barrier}, \href{https://arxiv.org/abs/2604.01214v1}{arXiv:2604.01214v1} (2026).
+
+\bibitem{BLM} S.~Boucheron, G.~Lugosi and P.~Massart, \emph{Concentration Inequalities}, \href{https://doi.org/10.1093/acprof:oso/9780199535255.001.0001}{Oxford University Press, 2013}.
+
+\bibitem{NP} C.~M.~Newman and M.~S.~T.~Piza, \emph{Divergence of shape fluctuations in two dimensions}, \href{https://sites.math.duke.edu/~rtd/FPP/Newman_Piza.pdf}{Ann.\ Probab.\ \textbf{23} (1995), 977--1005}.
+
+\bibitem{G} \emph{Two sources and the fluctuation scale in planar first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261214T084948Z/growth.pdf}{Companion manuscript, version~5}.
+
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261214T140433Z/braids.pdf}{Companion manuscript, version~1}.
+
+\bibitem{rot} \emph{Rotation and a lower bound for passage-time fluctuations}. Unpublished project notes, 13 December 2026.
+
+\bibitem{cuts} \emph{What can be predicted at a fixed plane?} Unpublished project notes, 13 December 2026.
+
+\bibitem{ann} \emph{What changes when more of the past is revealed?} Unpublished project notes, 13 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

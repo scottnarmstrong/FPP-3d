@@ -1,0 +1,163 @@
+# Three-dimensional first-passage percolation
+
+The dimension here counts all spatial coordinates in the original undirected passage model. The first note treats both settings. The next two concern continuum metrics and the final three concern the cubic lattice. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
+
+## A stronger lower bound for both settings
+
+[Observations v1](papers/layers-v1/layers.pdf) · [TeX](papers/layers-v1/layers.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+This nine-page companion proposes the lower bound
+
+$$
+\exp\left(c\sqrt{\frac{\log n}{\log\log n}}\right).
+$$
+
+It applies to the variance at every sufficiently large distance in the two continuum models of Forecasts and to the maximum variance in the lattice annuli of Planes. It also improves the one-sided estimate and preserves the restriction on directions in Planes. The bound is still smaller than every fixed positive power of $n$.
+
+### How to check the proof
+
+* Section 2 identifies the inputs from Forecasts and Planes. The new estimate uses their local changes and the information in one crossing.
+* In Lemma 3.1 the prediction is computed at a fixed record before evaluation at the chosen geodesic. This order matters when taking each conditional expectation.
+* Check the observations in Figure 1. At stage $h$, group the indices $k$ modulo $h+1$ to make the data nested. The number of groups increases with $h$, but the effect of a change decreases geometrically.
+* In Section 4 the two changes being added are measured at a common observation point under the same reference law. The proof explains the remaining losses after (4.3).
+
+### Status
+
+This is an AI-written research manuscript under review. The authoring agent checked the proof and rendered pages. [A finite test](checks/layers_nesting.py) checks 26,923 steps in 2,120 nested sequences on a grid of observation lengths and probabilities. Omitting the residue classes causes 180 failed inclusions in a separate test. These are checks on the order of the observations. There is no independent review or Lean verification of the full argument.
+
+## A lower bound faster than every power of the logarithm
+
+[Forecasts v1](papers/forecasts-v1/forecasts.pdf) · [TeX](papers/forecasts-v1/forecasts.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+Theorem A proposes that for all large $n$ in three dimensions,
+
+$$
+\operatorname{Var} T(0,ne_1) \ge \exp\left(c\,\frac{(\log n)^{1/3}}{(\log\log n)^{2/3}}\right).
+$$
+
+This applies to two continuum models. The first takes one positive density on Poisson balls and another outside them. The second uses a uniformly positive bounded strictly monotone function of white noise smoothed by a nonnegative smooth radial kernel of compact support. These are also examples in Braids. The estimates leave the lower endpoint of the interval for a power exponent at zero. The $1/3$ here is a power of $\log n$ inside an exponential.
+
+### How to check the proof
+
+* Section 3 controls the joint information in the position and the arrival time at a plane. The proof splices two samples given the same rounded position.
+* Section 4 hides some local choices. Check that the observations are nested when their length increases and the parameter $p$ decreases.
+* Section 5 compares changes at different planes. The exponential of the negative prediction, with its scale factor, is a martingale under the reference law. The actual law allows the path comparison. The proof has to pass between them.
+* Section 6 refreshes only the interval $[i-1.65r,i-1.45r]$, strictly beyond the earlier prediction. Equations (6.2)–(6.4) control the loss from clipping the exponential.
+* Section 7 counts the changes over lengths and probabilities. Keeping the separate sums in this step accounts for the gap to a positive power.
+
+### Status
+
+This is an AI-written research manuscript under review. The authoring agent checked the proof and rendered pages. [A finite calculation](checks/forecasts_channel.py) checks the conditional expectation and path comparison with exact rational arithmetic in a directed example. At each of three mask parameters it visits 729 states and 73 conditional cases. The reference mean ratio is one. Using the actual selection law changes that value. Refreshing a bit inside the retained prefix changes the earlier prediction in 189 states. These checks cover only the finite example. There is no independent review or Lean verification of the full argument.
+
+## A strict upper exponent for isotropic continuum passage
+
+[Braids v1](papers/braids-v1/braids.pdf) · [TeX](papers/braids-v1/braids.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+Theorem A proposes that some $\varepsilon>0$ satisfies
+
+$$
+\lVert T(0,ne_1)-\mu n\rVert_{\psi_1}\le C n^{1/3-\varepsilon}
+$$
+
+in dimensions $d\ge3$ for a uniformly positive, bounded scalar length density. The model uses a monotone local rule on a homogeneous Poisson process that commutes with translations and rotations. For example, take one positive speed in a union of equal balls and another outside. The paper also treats monotone functions of white noise smoothed with a nonnegative radial kernel of compact support. The norm controls both the standard deviation and the error in the mean.
+
+The gain is qualitative. The argument gives no value near $0.241$ and no matching lower bound. It uses small rotations to obtain shear invariance in a limiting metric. That step requires additional work for the cubic lattice. The dimension enters again in Figure 3. With two transverse coordinates the two incoming trajectories can exchange their order while remaining disjoint.
+
+### How to check the proof
+
+* Sections 2–4 derive the field estimates at scales where the proposed bound would fail. In Lemma 3.2 check how an ordered coupling leaves exterior path costs fixed. Lemma 3.3 retains a relation between two disjoint paths in the comparison to independent metrics.
+* Proposition 5.1 gives a quantitative estimate for two disjoint paths following each other up to an affine offset. The powers in the estimate allow a net over offsets. Lemma 5.3 uses the result to control nearly optimal paths with arbitrary endpoint prices.
+* Equation (6.7) decomposes a covariance derivative into signed terms. The relative delay is recentered at the difference of the two minima. In (6.8), check which profiles determine the sign, the restricted minima and their cap.
+* Section 8 counts possible locations by arranging a first meeting of two paths in a prescribed interval. Equation (8.8) uses the conditional expectation of a **joint** event to count exceptional scales at sites selected by the paths.
+* Sections 9–11 control the cost of each assigned crossing, then use an actual meeting to get exact profile agreement. A symmetric test chooses the first successful swap. A separate conditional resampling estimates the weight where every swap fails.
+* The power saved in (11.7) must be independent of the small loss at the fine scales in (8.4). Only then can (12.1) give the strict improvement.
+
+The arguments draw on the project papers [Growth v5](https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261214T084948Z/growth.pdf), [Shears v2](https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T021053Z/shears.pdf) and [Planar v6](https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261214T084953Z/planar.pdf), the December 13 working notes on isotropic metrics and switching cited in the text, and the published and preprint sources there. The paper gives the arguments it needs from the working notes.
+
+### Status
+
+This is an AI-written research manuscript under review. The authoring agent checked the arguments and rendered pages. [An exact finite check](checks/braids_exchange.py) enumerates 5,832 weighted states of three paired bands. It verifies the first-success involution and the renewal count in that example. The signed sum on success is zero. Removing symmetry produces 128 failures of the involution, and removing the bound protecting earlier decisions changes them in 336 tests. This is a check on the probability calculation only. The analytic arguments have no independent referee report or Lean verification. No priority claim is intended.
+
+## A lower bound in a shrinking cone on the cubic lattice
+
+[Planes v1](papers/planes-v1/planes.pdf) · [TeX](papers/planes-v1/planes.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+For useful i.i.d. nonnegative edge weights on $\mathbb Z^3$, with a finite second moment for the minimum of six weights, Theorem A proposes that for all large $N$,
+
+$$
+\max_{N/10\le |v|\le N}\operatorname{Var} T(0,v)
+\ge \exp\left(c\,\frac{(\log N)^{1/3}}{(\log\log N)^{2/3}}\right).
+$$
+
+Theorem B localizes the maximum near any direction with the quadratic support in (1.2). There is at least one such direction. The theorem also gives a one-sided moment bound when the minimum of six weights is integrable. With an exponential moment for the edge law, Theorem C of Widths reduces the tube radius to $N^{2/3+o(1)}$ and bounds the square root of the variance by $N^{1/3+o(1)}$ throughout the specified set. The endpoint for the lower bound may vary. A positive lower power of $N$ and the corresponding conclusion on a prescribed ray remain open.
+
+### How to check the proof
+
+* Section 2 caps weights and uses paths on cube boundaries. For the expected cost on the exceptional event, check independence after excluding the edges of a local detour.
+* Section 3 chooses a direction from finite-distance means and estimates the fraction of crossings with substantial backtracking.
+* Section 4 uses two orders of observing the medium. In the splice the connecting edges are fresh, which matters for laws with infinite mean.
+* In Sections 5 and 6 check that the suffix bound survives extending a path and erasing loops. Distinguish the conditional law used to compute a prediction from the actual law of the weights at a selected crossing.
+* In Section 7 only the interior of a strip is refreshed. Section 8 uses the information bound separately at each offset on the list of scales.
+
+### Status
+
+This is an AI-written research manuscript under review. The authoring agent checked the proof and rendered pages. [A finite path test](checks/planes_prefix.py) checks 8,647 admissible joins on a small undirected grid, including 2,028 loop erasures. Removing the length inequality for the joining segment yields 112 failures. The test only checks the path restriction in the example. There is no independent review or Lean verification of the full argument.
+
+## An upper bound from one transverse width
+
+[Widths v1](papers/widths-v1/widths.pdf) · [TeX](papers/widths-v1/widths.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+For independent identically distributed nearest-neighbor weights with a useful law and a finite exponential moment, choose any direction $e$ minimizing the time constant $\mu$ on the Euclidean unit sphere. For $x$ a nearest lattice site to $ne$, Theorem A gives
+
+$$
+\sqrt{\operatorname{Var} T_x}+\mathbb E T_x-\mu(x)\le n^{1/3+o(1)}.
+$$
+
+The result applies more generally under (1.1), a quadratic lower bound on the defect from a supporting plane in **one** transverse coordinate. The proof works in every dimension $d\ge 2$. The minimizing direction need not be a coordinate axis. This is an upper bound and does not identify an exponent.
+
+Theorem B treats symmetric sections at a single scale. Write $\sigma$ for any supporting linear form at $e$. In the plane $\ker \sigma$ take all displacements $v$ for which $\mu(e+v)+\mu(e-v)-2\mu(e)\le2t$. If its inner and outer radii are $w_1$ and $w_2$, then in dimension three
+
+$$
+w_1^4w_2\ge c_\varepsilon t^{4+\varepsilon}.
+$$
+
+In particular no point has a three-dimensional normal cone. When $w_2=O(\sqrt{t})$ at all small heights, the defect from the supporting plane is at most $C_\varepsilon |v|^{8/7-\varepsilon}$. The restriction by itself allows ridges and flat sides.
+
+### How to check the proof
+
+* Section 2 derives the geometry from Theorem C. Two nearly supporting forms give (2.4). A tube then contains enough heavy edges for the covariance lower bound (2.6).
+* Lemma 4.2 integrates visits of one selected minimizing path over a delay. Check that lowering the chosen weights preserves that path, leaves the earlier visit visible and rules out any visit past the block. The lemma allows ties within each family.
+* Equations (5.4) and (5.7) compare the cost of a lattice translation with the square of the putative fluctuation size. The grouping in Lemma 5.2 controls transverse motion even when the shape is asymmetric.
+* Section 7 excludes failure at a diverging tail parameter before Section 9 uses compactness. In Proposition 9.1 the initial and final prices are split with opposite signs in the two applications of Proposition 4.3.
+* Section 10 divides a longer path by the Borsuk–Ulam argument in [Tran and Yu, Lemma 2.1](https://arxiv.org/abs/2112.06896). The order of choosing the number of divisions, the gap lengths and the relocation error matters.
+* The translation and endpoint price method draws on [Planar v6](https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261214T084953Z/planar.pdf), Sections 3–8. The argument for a single chosen path and the use of curve division in higher dimensions build on the December 13 working notes cited in the paper. All needed arguments are given here.
+
+### Status
+
+This is an AI-written research note under review. The authoring agent checked the argument, the cited inputs and the rendered pages. [Exact finite tests](checks/widths_translation.py) enumerate 5,120 input cases on a triangular prism and a seven-cycle. They check product measure after copying, the pathwise charge for lost copies, and the inequality in Proposition 4.3. They include zero weights, ties and actual increases in path cost. They do not address convergence or prove the theorem. There is no independent referee report, Lean verification or claim of priority.
+
+
+## A lower bound over a ball
+
+[Shells v1](papers/shells-v1/shells.pdf) · [TeX](papers/shells-v1/shells.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+Let $T_v$ be the time from the origin to $v$ and $h(v)=\mathbb E T_v$. For independent identically distributed nonnegative edge weights of a useful law, with the minimum of six weights in $L^2$, Theorem A gives
+
+$$
+\max_{|v|\le N}\operatorname{Var} T_v \ge c(\log N)^{2/3}.
+$$
+
+The maximum allows the vertex and its direction to vary. The argument leaves open a positive power of $N$ and the divergence of the variance along a prescribed axis.
+
+Theorem B uses only a finite first moment of the minimum of six weights. It compares the length of an interval containing three quarters of the law at one particular endpoint with the largest lower deviation in $L^p$ over the ball. That endpoint minimizes $h(x)/|x|$ and has $N/2\le |x|\le N$. It need not maximize the variance. Theorem C restricts the directions to a narrowing region around a ray with a quadratic supporting inequality, under a second moment condition on the minimum of three weights.
+
+### How to check the proof
+
+* Equation (1.3) uses minimization at finite distance. Section 4 chooses the shells by distance from the target so that the comparison stays inside the ball. In Lemma 4.1 the first arrival at a cube uses no edges internal to the cube.
+* Lemma 2.1 reads an edge when its first endpoint is finalized. At that time the decision to retain the edge is already determined. Orthogonality is used separately in the two orders. The two explorations can be dependent.
+* Section 3 compares the two observed distances on a heavy edge of a minimizing path. The lower tail estimate counts candidate edges in expectation. It does not impose a deterministic tube on every geodesic.
+* [Jacquet, Theorem 1.5 and Lemma A.2](https://arxiv.org/abs/2310.04091v1) supply the heavy edges and a path length bound. The extra directional result uses [Damron and Kubota, Proposition 1.1 and Theorem 2.1](https://arxiv.org/abs/1406.3105v3). No planar exponent or regularity theorem is used.
+
+### Status
+
+This is an AI-written research note under review. The authoring agent checked the argument, cited inputs and rendered pages. As a separate check, [exact enumeration](checks/shells_exploration.py) on two finite graphs with independent weights zero or two tested the covariance identity (2.6) and orthogonality within each exploration. Finite examples do not check the asymptotic argument. The note has no Lean verification, independent referee report or claim of priority.

@@ -1,0 +1,814 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Transverse widths and fluctuations in first-passage percolation}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Transverse widths and fluctuations in first-passage percolation}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Transverse widths and fluctuations\\[3pt]in first-passage percolation\par}
+\end{center}
+\begin{abstract}
+We give a fluctuation bound for lattice first-passage percolation in terms of the shortest width of a section of the time constant. At a direction of quadratic support in even one transverse coordinate, we obtain a variance bound of order $n^{2/3+o(1)}$. Such a direction always exists. Comparing this estimate and its variants with a variance lower bound gives a restriction on the geometry of every section. In dimension three, if the two widths at height~$t$ are $w_1\le w_2$, then $w_1^4w_2\ge c_\varepsilon t^{4+\varepsilon}$. The assumptions are a useful weight law and a finite exponential moment. The proof uses two competing passage-time balls, translations in one direction, and a division of curves into pieces of prescribed total displacement.
+\end{abstract}
+
+\section{Passage times and the shortest width}
+
+On the unoriented nearest-neighbor edges of~$\Z^d$, $d\ge2$, take independent weights with common law~$\nu$ on $[0,\infty)$. Write $T(u,v)$ for the minimum path cost between two vertices, $T_x=T(0,x)$ and
+\[
+  \mu(x)=\lim_{k\to\infty} k^{-1}\E T_{kx}.
+\]
+We use the extension of~$\mu$ to a norm on~$\R^d$. Its unit ball is the limit shape. Write $|\cdot|$ for the Euclidean norm, and $\ce{v}$ for a fixed choice of nearest lattice point to~$v$.
+
+Throughout, $\int\exp(c s)\,\nu(\dd s)<\infty$ for some $c>0$, and $\nu$ is useful. This means that the mass at $m_0=\inf\supp\nu$ is strictly less than the bond percolation threshold when $m_0=0$ and strictly less than the oriented bond percolation threshold when $m_0>0$. Both thresholds are for~$\Z^d$.
+
+\begin{main}\label{ray}
+Suppose $e$ is a Euclidean unit vector, $\sigma$ is linear, $\sigma\le\mu$ and $\sigma(e)=\mu(e)$. If, for a unit vector $l$ and some $\kappa>0$,
+\begin{equation}\label{quad}
+  \mu(v)-\sigma(v)\ge\kappa\,\frac{|l\cdot v|^2}{|v|}\qquad (v\ne0),
+\end{equation}
+then for $x=\ce{ne}$, $n\ge2$,
+\begin{equation}\label{cost}
+  \sqrt{\Var T_x}+\E T_x-\mu(x)\le C n^{1/3}
+  \begin{cases}
+    (\log n)^{2/3} & \text{if $\nu$ has bounded support},\\
+    \exp(C\sqrt{\log n}) & \text{in general}.
+  \end{cases}
+\end{equation}
+The constant depends only on $d,\nu,\kappa$. There is always at least one such~$e$.
+\end{main}
+
+For the last assertion choose $e$ minimizing~$\mu$ on the Euclidean unit sphere. Then $\sigma(v)=\mu(e)e\cdot v$ works, since $|v|-e\cdot v\ge |l\cdot v|^2/(2|v|)$ for every unit $l\perp e$. In general~\eqref{quad} requires a bound in just one coordinate. The proof will translate paths in one direction, although their transverse positions may have $d-1$ very different scales.
+
+\paragraph{Sections.}
+For a unit vector~$e$ and any support~$\sigma$ there, let
+\[
+  E(t)=\{v\in\ker\sigma:\ \mu(e+v)+\mu(e-v)-2\mu(e)\le2t\},
+       \qquad 0<t\le1.
+\]
+Let $w=w(t)$ be the radius of the largest centered Euclidean ball contained in this section and $V=V(t)$ its $(d-1)$-dimensional volume. When $d=3$ we use $w_1=w$ and $w_2=\max_{v\in E(t)}|v|$. Thus widths here are measured from the center. In this case $2w_1w_2\le V\le4w_1w_2$ by convexity and the existence of a supporting strip of half-width~$w_1$.
+
+\begin{main}\label{section}
+For every $\varepsilon>0$, uniformly in $e,\sigma,t$ as above,
+\begin{align}
+ \sqrt{\Var T_x}+\E T_x-\mu(x)
+   &\le C_\varepsilon n^\varepsilon\left(\frac{w}{t}+\sqrt{n w}\right),
+          &&x=\ce{ne},\quad n\ge2,\label{natural}\\
+ w^d V &\ge c_\varepsilon\,t^{2(d-1)+\varepsilon}.\label{volume}
+\end{align}
+\end{main}
+
+In three dimensions this gives
+\begin{equation}\label{width3}
+ w_1^4 w_2\ge c_\varepsilon t^{4+\varepsilon}.
+\end{equation}
+In particular $w_2\ge c_\varepsilon t^{4/5+\varepsilon}$. At no direction can the symmetric second difference on the whole transverse plane be bounded below by $c|v|^\alpha$ near zero for any $\alpha<5/4$. A point with a full-dimensional normal cone would give such a bound with $\alpha=1$ by taking $\sigma$ in the interior, relative to $\{h:h(e)=\mu(e)\}$, of the set of supporting forms. Indeed one can then perturb $\sigma$ by every sufficiently small linear form annihilating~$e$. This excludes polyhedral limit shapes. This leaves open the possibility of a ridge with a two-dimensional normal cone.
+
+If~$w_2\le C\sqrt t$ at a direction for every small~$t$, then $w_1\ge c_\varepsilon t^{7/8+\varepsilon}$. Inverting this estimate gives
+\begin{equation}\label{onepoint}
+ 0\le \mu(e+v)-\sigma(e+v)\le C_\delta |v|^{8/7-\delta}
+         \qquad(v\in\ker\sigma,\ |v|\le1)
+\end{equation}
+for every $0<\delta<1/7$. Indeed the defect on $E(t)$ is at most~$2t$. This applies, in particular, to every minimizing direction of $\mu$ on the sphere. In dimension two~\eqref{volume} gives $w^3\ge c_\varepsilon t^{2+\varepsilon}$ at every direction.
+
+\paragraph{Relation to other work.}
+For the general variance bound of order $n/\log n$ see Benjamini, Kalai and Schramm~\cite{BKS} and Damron, Hanson and Sosoe~\cite{DHS}. Armstrong and Bou-Rabee~\cite{AB,ABI} obtain power improvements for rotationally invariant metrics and in the lattice problem under a hypothesis on the quadratic expansion of the time constant. We use strips with independence within each of a fixed number of classes as in their work. The lower bound argument for~\eqref{volume} uses the influence of edges of a geodesic, as in Newman and Piza~\cite{NP}.
+
+The competing growths, the integration over a relative delay and the differentiation of endpoint prices come from the planar arguments in~\cite{planar}. An earlier set of working notes~\cite{earlier} treats quadratic support in all transverse coordinates by counting contacts on one chosen geodesic, normalizing a symmetric section and relocating pieces of curves. We use those ideas here. We give the whole argument, including a way to control asymmetric sections by grouping displacements with zero transverse sum. We work with a pair of linear forms to treat one narrow direction at a single scale. No planar estimate is used as an input.
+
+\paragraph{The estimate used in both theorems.}
+Let $g$ be linear, $g\le\mu$, and put $b(v)=\mu(v)-g(v)$. Suppose for some $0<\delta\le1/2$, unit vector~$l$ and $L\ge1$ that
+\begin{equation}\label{dual}
+  |l\cdot v|\le L |v|^{1-2\delta} b(v)^{2\delta}\qquad(v\ne0).
+\end{equation}
+Define $\mathcal A(n)$ as follows. In the case $0<\delta<1/2$ take
+\begin{equation}\label{units}
+ \eta=\frac{1-2\delta}{2(1-\delta)},\quad
+ \Lambda(n)=
+ \begin{cases}
+ \Log &\text{bounded},\\
+ \exp(C_0\sqrt{\Log}) &\text{unbounded},
+ \end{cases}
+ \quad
+ \mathcal A(n)=n^\eta (L\Lambda(n))^{1/(2-2\delta)}.
+\end{equation}
+The constant $C_0$ is sufficiently large, depending only on the law and the dimension. In the case $\delta=1/2$ fix any $0<\eta<1/2$ and set $\mathcal A(n)=Ln^\eta$. This last case applies to $g$ the average of two distinct linear forms dominated by~$\mu$, with $l$ parallel to their difference.
+
+\begin{main}\label{tail}
+Under~\eqref{dual}, for all $x\in\Z^d\setminus\{0\}$, $n=|x|$, and $z\ge1$,
+\begin{equation}\label{target}
+ \PP\big\{|T_x-\mu(x)|>D+D^{1-\delta} b(x)^\delta\big\}\le\exp(-z),
+       \qquad D=C \mathcal A(n)z.
+\end{equation}
+The constant depends only on $d,\nu,\delta,\eta$.
+\end{main}
+
+Taking $g=\sigma$, $\delta=1/4$ and $L=\max(1,\kappa^{-1/2})$ proves Theorem~\ref{ray} by integration since $b(\ce{ne})$ is bounded. More generally a lower bound $\kappa |l\cdot v|^\alpha/|v|^{\alpha-1}$ in~\eqref{quad}, $\alpha>1$, gives the exponent $(\alpha-1)/(2\alpha-1)$ in place of $1/3$, up to factors $n^{o(1)}$.
+
+\section{From fluctuations to a bound on the shape}\label{geometry}
+
+We first deduce Theorem~\ref{section} from Theorem~\ref{tail}. Two external estimates used in this deduction will also be useful in the proof of Theorem~\ref{tail}. All constants denoted by $c,C$ are positive and can change between occurrences.
+
+\paragraph{Length and heavy edges.}
+Kesten's path bound, in the form of~\cite[Lemma~A.2]{J}, gives
+\begin{equation}\label{length}
+ \PP\{\text{a simple path from $0$ of length at least $j$ has cost below $cj$}\}
+       \le C\exp(-cj).
+\end{equation}
+This holds uniformly when all weights are capped at any height above a fixed positive number, by applying the estimate at that fixed cap. Passage-time balls are finite and the minima defining passage times are attained almost surely. We use simple geodesics throughout. On a prescribed shortest lattice path the exponential moment gives
+\begin{equation}\label{pres}
+ \PP\{\text{cost from $0$ to $x$ on this path}>C(|x|+s)\}\le\exp(-s)
+      \qquad(s\ge1).
+\end{equation}
+Consequently the probability that a geodesic from $0$ to $x$ has length at least $j$ is at most $C\exp(-cj)$ for $j\ge C|x|$. These estimates and subadditivity give the asserted norm extension of~$\mu$ by rational scaling and continuity, with $c|x|\le\mu(x)\le\E T_x\le C|x|$.
+
+Choose $a_0>0$ with $\nu([m_0+2a_0,\infty))>0$. Call weights in this interval heavy. Jacquet's theorem~\cite[Theorem~1.5]{J} gives
+\begin{equation}\label{heavy}
+ \PP\{\text{some geodesic from $0$ to $x$ uses fewer than $c|x|$ heavy edges}\}
+ \le C\exp(-c|x|).
+\end{equation}
+Indeed, use the pattern consisting of one edge with heavy weight. The endpoints have distinct outward normals, so this is a valid pattern also for bounded laws~\cite[Definition~1.2]{J}.
+
+\paragraph{Two forms.}
+Fix $e,\sigma,t$ from Theorem~\ref{section}. We have $ct\le w\le C$ by the norm bounds. Take $v\in\partial E(t)$ of length~$w$. By convexity and choice of sign we may suppose
+\[
+  \mu(e+2v)-\sigma(e+2v)\ge t.
+\]
+Let $\sigma'$ support $\mu$ at $e+2v$, and put $a=\mu(e)-\sigma'(e)\ge0$. Then $(\sigma'-\sigma)(2v)\ge t+a$. Define
+\[
+ \sigma''=\sigma+\frac{t}{a+t}(\sigma'-\sigma),\qquad
+ g=\tfrac12(\sigma+\sigma''),\qquad p=\tfrac12(\sigma''-\sigma).
+\]
+Both $g\pm p$ are dominated by~$\mu$. Hence
+\begin{equation}\label{two}
+ b(e)\le t,\qquad |p|\ge t/(4w),\qquad b\ge |p(\cdot)|,\qquad
+ \mu-\sigma\le2b.
+\end{equation}
+Here $|p|$ is the Euclidean dual norm. This proves~\eqref{dual} with $\delta=1/2$ and $L=\max(1,1/|p|)\le C w/t$. Since $b(x)\le nt+C$ for $x=\ce{ne}$, Theorem~\ref{tail} and integration give~\eqref{natural}, with $\eta\le\varepsilon$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.83cm,>=Latex,font=\small]
+\draw[->,level] (-2.25,0)--(2.65,0) node[below] {$s$};
+\draw[->,level] (0,-1.15)--(0,3.55);
+\draw[outward,very thick,domain=-1.9:1.75,samples=60] plot (\x,{\x*\x});
+\draw[inward,line width=1.2pt] (.33,-1.08)--(1.86,3.51);
+\draw[inward,dashed,line width=1pt] (-.25,-.6)--(2.5,1.05);
+\draw[level,densely dotted] (1.5,0) node[below] {$2w$}--(1.5,2.25);
+\fill[outward] (1.5,2.25) circle(1.7pt);
+\node[outward,align=center] at (-.96,3.35) {$\mu-\sigma$};
+\node[inward,anchor=west] at (1.92,3.22) {$\sigma'-\sigma$};
+\node[inward,anchor=west] at (2.54,1.05) {$\sigma''-\sigma$};
+\begin{scope}[xshift=8.25cm,yshift=.92cm]
+\fill[shell] (0,0) ellipse[x radius=1.05,y radius=1.95];
+\draw[outward,line width=1pt] (0,0) ellipse[x radius=1.05,y radius=1.95];
+\draw[level,dashed] (-1.05,-2.14)--(-1.05,2.14) (1.05,-2.14)--(1.05,2.14);
+\draw[<->,inward,thick] (0,0)--node[below] {$w_1$}(1.05,0);
+\draw[<->,inward,thick] (0,0)--node[left] {$w_2$}(0,1.95);
+\node[outward] at (0,-1.11) {$E(t)$};
+\end{scope}
+\end{tikzpicture}
+\caption{At left, on $e+s v/w$, a supporting line is mixed with the zero line after subtraction of~$\sigma$. Its height at $s=0$ comes within~$t$ of zero while its slope stays at least $t/(2w)$. At right, in dimension three the shortest width gives the upper bound and both widths enter the count of candidate edges. The sketches illustrate the two steps separately.}\label{pic:forms}
+\end{figure}
+
+Figure~\ref{pic:forms} illustrates how the two forms are chosen.
+
+\paragraph{The volume of a tube.}
+Choose a small $\rho>0$ and take $n=w t^{-2-\rho}$, $x=\ce{ne}$. Work for small~$t$, so $n\to\infty$ and $nt\ge c t^{-\rho}$. Choose $\eta$ so small that $\eta(2+\rho)<\rho$. Theorem~\ref{tail}, with the same pair of forms and $z=C_1\log n$, has $D\le nt$ for all displacements of length at most $K n$ for any fixed $K,C_1$ and sufficiently small~$t$. Indeed $D/(nt)\le C_K n^\eta t^\rho\log n$. Thus, except with probability tending uniformly to zero,
+\begin{equation}\label{tube}
+ |T(u,v)-\mu(v-u)|\le Cnt+\tfrac12 b(v-u)
+\end{equation}
+for every pair in a ball of radius $Kn$, by a union bound and the inequality $\sqrt{D b}\le(D+b)/2$. For fixed sufficiently large $K$, this ball contains every geodesic to~$x$ with high probability. If $u$ lies on one of them, add~\eqref{tube} on the two subpaths and compare with the upper bound on $T_x$. Since $b(x)\le nt+C$, this gives
+\[
+  b(u)+b(x-u)\le Cnt.
+\]
+Write $u/n=r e+y$ with $y\in\ker\sigma$. By~\eqref{two}, bounded rounding errors and $|r|\le C$, the defects $\mu-\sigma$ at $re+y$ and $(1-r)e-y$ are both at most~$Ct$. Adding a positive multiple of~$e$ cannot increase this defect. Replacing both longitudinal coefficients by the same sufficiently large constant, then using homogeneity, gives $y\in C E(t)$.
+
+The resulting deterministic tube contains at most $C n^d V$ edges, counting all edges incident to a vertex there. To see this, enlarge it by unit cubes. The change in transverse position is absorbed by a constant dilation because $n E(t)$ contains the ball of radius~$cnt$. The angle between $e$ and $\ker\sigma$ is bounded below uniformly by the norm bounds.
+
+\paragraph{A covariance.}
+For each tube edge~$i$ put $Z_i=\one_{\{\tau_i\le m_0+a_0\}}-p_0$, where $\tau_i$ is its weight and $p_0=\nu([m_0,m_0+a_0])\in(0,1)$. Choose a geodesic $\pi$ to~$x$ by a fixed priority rule. Then
+\[
+  -\E T_x Z_i\ge p_0a_0\,\PP\{i\in\pi,\ \tau_i\ge m_0+2a_0\}.
+\]
+Indeed replace $\tau_i$ by a sample conditional on $\tau_i\le m_0+a_0$, using the same uniform quantile in the old and new laws. The cost cannot increase and testing the old path saves at least~$a_0$ on the displayed event. The left side is $p_0$ times the expected saving. Summing and using~\eqref{heavy} gives a lower bound $cn$. Cauchy--Schwarz and independence of the $Z_i$ now give
+\begin{equation}\label{vc}
+  \frac{c n^{2-d}}{V}\le\Var T_x\le C (nt)^2,
+\end{equation}
+where the upper bound follows by integration of~\eqref{target} with $D\le nt$ at $z=1$. Substitution gives $w^dV\ge c_\rho t^{2(d-1)+d\rho}$, proving~\eqref{volume} also for $t$ away from zero by adjusting the constant. \qed
+
+\section{Plan of the proof and initial bounds}
+
+We prove Theorem~\ref{tail} by considering a displacement where it fails by a large factor. Write $Q$ for the proposed cost scale there, including this factor. There are three parts to the proof.
+\begin{enumerate}
+\item Compete two families of starts, giving one of them a delay. A one-step translation of one family can disturb the winning path only where the two growths are close. We bound the expected number of these visits integrated over the delay.
+\item Measure transverse distances using a symmetric section at height~$Q$. Bounds at other displacements allow us to join nearby endpoints and to localize geodesics. They also show that a large factor of failure must already be visible at a bounded tail parameter.
+\item Allow both endpoints to move at a smooth price. In at least one lattice direction the transverse scale is small compared with~$Q^2$ after paying for visits. In the limit, translating in this direction leaves the minimum unchanged within a single environment. Independence of distant regions then forces it to be deterministic. We can now divide a long path and relocate the cheaper pieces to make a path of the original displacement.
+\end{enumerate}
+
+We recall the curve division used twice below. This is Burago's lemma in the form of the Borsuk--Ulam argument in~\cite[Lemma~2.1]{TY}.
+
+\begin{lemma}\label{bisect}
+A continuous curve in $\R^d$ can be cut at most $d$ times so that the resulting pieces form two groups each with displacement sum half that of the curve.
+\end{lemma}
+\begin{proof}
+Parametrize on $[0,1]$. For $s\in S^d$ form successive intervals of lengths $s_1^2,\ldots,s_{d+1}^2$. The sum of their displacement vectors with coefficients $\operatorname{sgn}(s_i)$ is odd and continuous, including when intervals vanish. At a zero of this map to $\R^d$, given by Borsuk--Ulam, group the intervals by sign.
+\end{proof}
+
+We give details of the preliminary estimates to specify the tails used below. For the concentration argument see~\cite[Section~3.4.2]{ADH} and~\cite[Appendix~A]{DHSc}. For the bound on the mean see also~\cite[Proposition~1.1]{DK}.
+
+\begin{lemma}\label{rough}
+For $n=|x|\ge1$, $z\ge1$,
+\begin{equation}\label{root}
+ \PP\{|T_x-\mu(x)|>C(\sqrt{n\Log}+\sqrt{nz}+z)\}\le\exp(-z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $h(x)=\E T_x$ and let $Y$ minimize over paths of length at most $\lceil C_1n\rceil$. For large $C_1$ this changes the time only with probability $C\exp(-cn)$ by~\eqref{length} and~\eqref{pres}, and changes its mean by at most $C\exp(-c'n)$ by Cauchy--Schwarz. This is a function of finitely many weights. Write $Y^i$ for its value with weight~$i$ replaced by an independent copy $\tau_i'$. For $W>0$ put $\Ent(W)=\E(W\log W)-(\E W)\log\E W$. Tensorizing entropy, bounding each conditional entropy by the conditional covariance with the logarithm and using exchangeability gives
+\[
+ \Ent(\exp(\lambda Y))\le\sum_i \E\left[
+ \one_{\{Y^i>Y\}}(\exp(\lambda Y^i)-\exp(\lambda Y))\,\lambda(Y^i-Y)\right].
+\]
+Indeed the covariance is half the mean product of the resampling differences. On the indicated event edge~$i$ is on a selected simple minimizing path and $Y^i-Y\le\tau_i'$. Bound the integrand by the indicator that the path uses~$i$, times
+$\exp(\lambda Y)\lambda^2(\tau_i')^2\exp(|\lambda|\tau_i')$. Integrate the fresh weight first and sum over~$i$. For $|\lambda|\le c$ this gives $Cn\lambda^2\E\exp(\lambda Y)$. It follows that $(\lambda^{-1}\log\E\exp(\lambda Y))'\le Cn$. Integration on either side of zero gives $\log\E\exp(\lambda(Y-\E Y))\le Cn\lambda^2$. By Chernoff's bound,
+\[
+ \PP\{|T_x-h(x)|>C(\sqrt{nz}+z)\}\le\exp(-z).
+\]
+Here we absorbed the exceptional event for $z$ below a small multiple of~$n$. For larger~$z$ use~\eqref{pres} and nonnegativity.
+
+Take a geodesic to~$2x$ and distribute cost linearly along its edges. With probability at least $1-C n^{-4}$ it stays in a ball of radius $Cn$ and all passage times in this ball are within $C\sqrt{n\Log}$ of their means, by a union bound. Divide the path using Lemma~\ref{bisect} and keep the cheaper group. Round intervals inwards to vertices, dropping intervals without vertices. The retained displacements sum to within $O_d(1)$ of~$x$, and the retained subpaths are geodesics. Subadditivity on these displacements gives
+\[
+ h(x)\le \tfrac12 T_{2x}+C\sqrt{n\Log}.
+\]
+Take expectations using $h(x)\le Cn$ on the exception. Iterating the resulting bound on $h(x)-h(2x)/2$ at $2^j x$ and summing after division by~$2^j$ proves~\eqref{root}.
+\end{proof}
+
+\section{Counting visits to the other growth}\label{contacts}
+
+We need estimates for all pairs of sites in the Euclidean ball of radius $2n^2$. This large cutoff will let the endpoints move in every coordinate. Cap the weights at $h$ and write $\tc$ for the capped passage times. In the bounded case use a fixed cap above the support. Otherwise take $h=C_2\sqrt{\Log}$ with $C_2$ large. In either case $h>m_0+2a_0$ and $h\ge1$.
+
+\begin{lemma}\label{cap}
+There is an even integer $J$ of order $\Log$ such that, except with probability at most $n^{-30}$ for large $n$, the following hold for every pair of sites in the ball of radius $2n^2$.
+\begin{enumerate}
+\item $0\le T(u,v)-\tc(u,v)\le C\Log$.
+\item On every capped geodesic between these sites, each run of $J/2$ edges costs at least $cJ$ and includes at least $cJ$ heavy edges.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By the length estimate all the paths in question stay in a ball of radius $C n^2$ with exponentially small exception. In a sufficiently large such ball impose three simultaneous conditions. All simple paths starting there of length $j\ge C_3\Log$ cost at least $cj$ in capped weights. For all pairs of sites there a prescribed shortest lattice path costs at most $C(|u-v|+\Log)$ in original weights. Every original geodesic between sites there at distance at least $C_4\Log$ uses at least $c|u-v|$ heavy edges. The three failure probabilities are $O(n^{-34})$ by~\eqref{length}, \eqref{pres}, \eqref{heavy} and union bounds with large constants.
+
+For unbounded weights consider, around each vertex in the ball, the lattice boundaries of cubes of integer radii in $[\gamma h,2\gamma h]$ in the maximum norm. On each boundary there is a prescribed simple path of length at most $C_d\gamma h$ between any two of its vertices since $d\ge2$. For a small fixed $\gamma>0$ all these paths for a single radius have original cost below $h/2$ except with probability $C\exp(-ch)$ by the exponential moment and a union bound. The boundaries use disjoint edges for different radii. Thus the probability that every radius fails at a given vertex is at most $C\exp(-ch^2)$. Take $C_2$ large so that every vertex has a successful radius with exception $O(n^{-34})$.
+
+Center such a cube at an endpoint of an edge on a capped geodesic where the weight changed. If both path ends are outside the cube, the part between the first and last boundary visits costs at least $h$ and can be replaced at cost below $h/2$. Thus the edge lies within distance $Ch$ of a path end. The lower bound on long paths and the upper bound between nearby sites then place this edge among the first or last $C_5\Log$ edges. Replace these end portions by the prescribed paths, using a single path if the portions overlap. This proves the first assertion. In the bounded case it is automatic.
+
+What remains after deleting the end portions is an original geodesic, since its weights did not change and capping could only help its competitors. Each run of $J/2$ edges contains a run of $J/4$ such edges for $J$ a sufficiently large multiple of $\Log$, rounded up to a multiple of four. Its cost is at least $cJ$, so the distance between its ends is at least $c'J$ by the prescribed path bound. Choose the multiple large enough to have $c'J\ge C_4\Log$. The heavy edge condition gives the second assertion.
+\end{proof}
+
+\paragraph{Two families of starts.}
+Let finite nonempty sets $S_1,S_2,E$ be contained in the ball of radius $2n^2$. Attach real costs $G_i$ to the sites of $S_i$ and $F$ to those of $E$. Use a delay $q\in\R$ for the second family. Put
+\begin{align*}
+ D_i(u)&=\min_{s\in S_i}\{G_i(s)+\tc(s,u)\},&
+ D(u)&=\min(D_1(u),D_2(u)+q),\\
+ V_i&=\min_{u\in E}\{D_i(u)+F(u)\},&
+ V&=\min(V_1,V_2+q).
+\end{align*}
+The type of a site is the family attaining $D$ there. For each field we discard at most countably many delays so all types and the winning family at~$V$ are strict. Choose a simple winning path $P=(P_0,\ldots,P_N)$ by fixed priorities independent of the weights and delay. Every prefix realizes $D$ at its last site by concatenation and loop erasure. In particular every vertex of~$P$ has the winning type.
+
+Count a visit at index $j<N$ if some site within lattice distance two of $P_j$ has the other type. Let $\mathcal N(q)$ denote the number of visits. A visit implies
+\begin{equation}\label{lag}
+   |V_1-V_2-q|\le4h.
+\end{equation}
+Indeed, the other arrival at the nearby site costs at most $D(P_j)+2h$, and can return to $P_j$ and use the winning suffix.
+
+\begin{lemma}\label{lagbound}
+For $\Lambda(n)$ in~\eqref{units}, including when we will use $\delta=1/2$,
+\begin{equation}\label{count}
+ h\int_\R \E \mathcal N(q)\,\dd q\le C\Lambda(n)
+\end{equation}
+uniformly in the sites and costs.
+\end{lemma}
+\begin{proof}
+The maximal length of any capped geodesic with ends in the ball has second moment at most $Cn^4$ by a union bound using the length tail for lengths larger than $Cn^2$. By~\eqref{lag} and Cauchy--Schwarz, the exception in Lemma~\ref{cap} costs at most $Ch^2 n^{-13}$. Visits in the last $J$ positions cost at most $8h^2 J$.
+
+For an earlier visit at $j$, the second half of the next $J$ edges contains at least $\lfloor cJ\rfloor$ heavy edges. Choose any
+\[
+   k=\lfloor 4h/a_0\rfloor+1
+\]
+of them and replace their weights by values in $[m_0,m_0+a_0]$. For large~$n$, $k\le cJ/2$. Three facts hold, with delay ties discarded also after the change.
+
+\smallskip
+\noindent\emph{The same path wins.}
+Every simple competitor saves at most the sum of all the decreases. The chosen path saves exactly this amount, so the priority rule still selects it.
+
+\smallskip
+\noindent\emph{The visit at $j$ remains.}
+Each endpoint of every changed edge had old arrival at least $D(P_j)+cJ$ by the cost of the first half block. On first reaching a changed edge a path has already paid at least this much. Thus no new arrival at a site within distance two of $P_j$ can compete with its old arrival of at most $D(P_j)+2h$. The old minimizing prefixes there also avoid the changed edges.
+
+\smallskip
+\noindent\emph{There is no visit at or after $j+J$.}
+A new minimizing arrival of the other type near $P_i$, $i\ge j+J$, would avoid the winning path by prefix optimality. It would therefore use no changed edge and cost at least $D(P_i)-2h$ in terms of the old arrivals. But reaching the site by the new winning prefix and two extra steps costs at most $D(P_i)-ka_0+2h<D(P_i)-2h$.
+
+\smallskip
+Fix a possible selected path including its family, an index $j$, and $k$ offsets in the second half of the block. The edges to change are fixed. Condition on all other weights. Whenever the old event has positive conditional probability, almost every low filling produces this selected path with last visit in $[j,j+J)$. Hence the old probability is at most $p_0^{-k}$ times that of the latter event, where $p_0=\nu([m_0,m_0+a_0])$. Fubini with Lebesgue measure in $q$ discards all ties for the countably many choices.
+
+Sum over paths, indices and offsets. Each old visit occurs at least $\binom{\lfloor cJ\rfloor}{k}$ times. In the new field the path is fixed, its last visit allows at most $J$ indices, and there are at most $\binom{J/2}{k}$ offset sets. The quotient of binomial coefficients is at most $C^k$. Integrating over the delay and using~\eqref{lag} in the new field gives at most $8h^2 J(C/p_0)^k$ after multiplication by~$h$. This proves~\eqref{count} for $C_0$ sufficiently large.
+\end{proof}
+
+\begin{proposition}[A lattice translation]\label{shift}
+Let $v$ be a signed coordinate unit vector. Extend $G_1$ to $S_1\cup(S_1+v)$ and $F$ to $E\cup(E+v)$, keeping all old values. Let $V^+$ be the new minimum with the same second family. If $I$ indicates a win by family one, then for almost every $q$,
+\begin{align}
+ \E(V^+-V)
+ &\le \E\left[I\big(G_1(P_0+v)-G_1(P_0)+F(P_N+v)-F(P_N)\big)\right]
+       +h\E \mathcal N(q).\label{translation}
+\end{align}
+The expression multiplied by $I$ is used only when $I=1$.
+\end{proposition}
+\begin{proof}
+Run Dijkstra's algorithm~\cite{Dij} with the initial offers and the delay. Finalize a vertex of smallest tentative time, breaking ties by fixed rules. Read unread incident edges and update the tentative times. The first unfinalized vertex on any better path would have received an offer no greater than the cost of that path, by nonnegativity. This proves correctness even for zero weights. Each vertex is eventually finalized because arrival sublevels are finite. The type of the first finalized endpoint of an edge is known before the edge is read. Give the edge that type.
+
+An edge of type one proposes as its destination its translate by $v$. An edge of type two proposes itself. Copy the weight to the destination on the first proposal there, discarding later proposals. Fill unused locations independently. The new array has the original product law. To see this, begin instead with an independent array of prospective destination weights. If the proposed destination is unused, take the old weight from there, and otherwise draw a fresh independent weight. Decisions are made before reading those weights, which constructs the old field with its correct law and gives exactly the stated copying rule.
+
+In the new field test with the translate of~$P$ if family one won, and with~$P$ itself otherwise. Every edge of the path has the winning type. A failed copy means an edge displaced by one step with the opposite type proposed the same destination earlier. Its labeling endpoint is within distance two of the initial vertex of the corresponding path edge. Thus each loss costs at most $h$ and is charged to a distinct visit. The endpoint costs give the remaining terms in~\eqref{translation}.
+\end{proof}
+
+\section{Coordinates at a point of failure}\label{coordinates}
+
+Suppose Theorem~\ref{tail} fails with $d,\nu,\delta,\eta$ fixed. We allow $g,l,L$ to vary. For each such choice let $B(u)$ be the infimum of constants $C\ge1$ for which~\eqref{target} holds at $u$ for every $z\ge1$. The bound holds at the infimum by monotone convergence of the events with strict inequality. By Lemma~\ref{rough},
+\[
+  B(u)\le C |u|^{1/2-\eta}\sqrt{\log(2+|u|)}\qquad(u\ne0).
+\]
+With $\gamma=5/8-\eta$, choose parameters and integers $N$ for which the maximum over nonzero sites of $B(u)/\max(1,|u|/N)^\gamma$ tends to infinity. Each maximum is attained by the growth bound. At such a maximizer~$x$, $n=|x|\to\infty$, $B=B(x)\to\infty$ and
+\begin{equation}\label{record}
+ B(u)\le B\max(1,|u|/n)^\gamma.
+\end{equation}
+Choose $z\ge1$ where $B/2$ fails. Use units
+\begin{equation}\label{unitsQ}
+ D=B \mathcal A(n)z,\quad Q=D+D^{1-\delta} b(x)^\delta,\quad H=Q+b(x),\quad
+ R=L n^{1-2\delta} H^{2\delta}.
+\end{equation}
+The failed threshold is at least $Q/2$, so
+\begin{equation}\label{failure}
+ \PP\{|T_x-\mu(x)|>Q/2\}>\exp(-z).
+\end{equation}
+
+\begin{lemma}\label{scales}
+On this sequence $z=o(n)$, $H=o(n)$, $R=o(n)$ and
+\begin{equation}\label{key}
+ R\Lambda(n)/Q^2\longrightarrow0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $Q\le C(\sqrt{n\Log}+\sqrt{nz}+z)$ by~\eqref{root}. Comparing with $D\ge Bn^\eta z$ gives $z=o(n)$ and $Q=o(n)$. Considering $b(x)\le D$ and $b(x)>D$ gives $Q^2\asymp D^{2-2\delta} H^{2\delta}$. By~\eqref{units} this implies
+\[
+  Q^2\ge c B^{2-2\delta} z^{2-2\delta} R\Lambda(n)
+\]
+also for $\delta=1/2$, since $n^\eta\ge c\Lambda(n)$ in that case. Now $Q^2\le C n (\Log+z)$ and $\Lambda(n)\ge c\Log$ for large $n$. Thus $R=o(n)$, which gives $H=o(n)$ since $L\ge1$.
+\end{proof}
+
+\paragraph{The section and its coordinates.}
+Since $g(x)=\mu(x)-b(x)\ge cn$ for large $n$, use the hyperplane $\mathcal H=\ker g$ and the symmetric body
+\[
+ \mathcal E=\{v\in\mathcal H:\ \mu(x+v)+\mu(x-v)-2\mu(x)\le2Q\}.
+\]
+It contains a ball of radius $cQ$ and lies in the ball of radius $Cn$ by the norm bounds. Put $p=d-1$. Choose a linear map $A:\R^p\to\mathcal H$ with columns in~$\mathcal E$ maximizing absolute determinant in orthonormal coordinates. Column replacement and convexity give
+\begin{equation}\label{normal}
+ \{y:|y|_1\le1\}\subset A^{-1}\mathcal E\subset[-1,1]^p,
+ \qquad cQ|y|\le |Ay|\le Cn|y|.
+\end{equation}
+Define
+\begin{equation}\label{coords}
+ \Phi(r,y)=rx+Ay,\qquad \xi(u)=(r(u),y(u))=\Phi^{-1}u,\qquad r(u)=g(u)/g(x).
+\end{equation}
+Rounding a physical point changes $r$ by $O(1/n)$ and $y$ by $O(1/Q)$. A single direction is short in the following sense. Choose a coordinate unit vector $v$ with $|l\cdot v|\ge1/\sqrt d$. Then
+\begin{equation}\label{direction}
+  cQ\le w_*:=1/|\xi(v)|\le CR.
+\end{equation}
+Indeed, for each column $a$ of $A$ we have $0\le b(x\pm a)\le2H$. Apply~\eqref{dual} to $x$ and $x+a$ to get $|l\cdot x|+|l\cdot a|\le CR$. Hence $|l\cdot\Phi(r,y)|\le CR|(r,y)|$, proving the upper bound. The lower bound follows from~\eqref{normal} and~\eqref{coords}.
+
+\paragraph{Centering the cost.}
+Choose a supporting form $\ell$ at $x$. Define
+\begin{equation}\label{center}
+  f(r,y)=\frac{\mu(\Phi(r,y))-\ell(\Phi(r,y))}{Q},\qquad
+  X(u,u')=\frac{T(u,u')-\ell(u'-u)}{Q}.
+\end{equation}
+Use $X^{\mathrm c}$ for the capped version. The same convention for paths gives reduced costs additive under concatenation. The function $f$ is nonnegative, subadditive, positively homogeneous and nonincreasing in $r$. We have
+\begin{align}
+ f(r,y)&\le C|y| &&(r>0,\ |y|\le c r),\label{local}\\
+ b(\Phi(r,y))&\le C H (|r|+|y|)+Q f(r,y). \label{defect}
+\end{align}
+For~\eqref{local} use $f(1,0)=0$ and $f(1,y)\le2$ on the unit $\ell^1$ ball by~\eqref{normal}. For~\eqref{defect} the form $\ell-g$ has size at most $CH$ on $x$ and each column of $A$, by subtraction at $x+a$ and $x$.
+
+\begin{lemma}[Grouping displacements]\label{group}
+For any finite list $(r_i,y_i)$,
+\begin{equation}\label{grouping}
+ \sum_i f(r_i,y_i)\ge c\sum_i |y_i|-C\left(\sum_i(r_i)_+
+                                      +\left|\sum_i y_i\right|\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First suppose the transverse sum is zero. Choose a subset of the list whose transverse sum $Y$ has $|Y|\ge(2p)^{-1}\sum_i|y_i|$. It suffices to take the positive entries in a coordinate with the largest sum of absolute values. With $S=\sum_i(r_i)_+$, subadditivity on the two groups and monotonicity in $r$ bound the left side below by
+\[
+ f(S,Y)+f(S,-Y).
+\]
+For $S>0$ this is at least $c|Y|-CS$ by~\eqref{normal}. Indeed, at $S=1$ the symmetric sum exceeds two outside the ball of radius $2\sqrt p$ and grows at least linearly thereafter by convexity. Use homogeneity and then continuity for $S=0$. For a nonzero transverse sum $y$, append the displacement $(C_1|y|,-y)$, which costs at most $C|y|$ by~\eqref{local}.
+\end{proof}
+
+\section{Estimates between small boxes}\label{cells}
+
+For $s\ge1$ put $t=s/z$ in the estimates below. Define
+\[
+  \zeta=(1-\delta)\eta+\delta,\qquad
+  \Psi_a(t)=a^\eta t+a^\zeta t^{1-\delta},\qquad 0<a\le1.
+\]
+We will use both $\eta>0$ and $\zeta/\delta>1$. Write $\beta=3/4$. The scalar function in~\eqref{units} and the choice~\eqref{record} give
+\begin{equation}\label{growth}
+ \frac{B(u)\mathcal A(|u|)}{B \mathcal A(n)}
+ \le C
+ \begin{cases}
+ (|u|/n)^\eta & 0<|u|\le n,\\
+ (|u|/n)^\beta & |u|>n .
+ \end{cases}
+\end{equation}
+For $l\ge n$, the quotient of the factors involving $\Lambda$ is at most $C(l/n)^{1/8}$, by $\sqrt{\log(2+l)}-\sqrt{\Log}\le\sqrt{\log(l/n)}$ and the analogous logarithmic bound. This proves~\eqref{growth} since $\eta+\gamma=5/8$.
+
+\paragraph{One displacement.}
+Let $na\ge1$ and $|r|\le Ka$, $|\Phi(r,y)|\le Kna$. Allow a bounded physical rounding error in both endpoints $u,u'$ with nominal displacement $\Phi(r,y)$. Except with probability $\exp(-s)$,
+\begin{equation}\label{single}
+ |X(u,u')-f(r,y)|\le C_K\left\{a^\eta t+
+   (a^\eta t)^{1-\delta}\big(a+|y|+f(r,y)\big)^\delta\right\}.
+\end{equation}
+In fact the first term in the trial estimate~\eqref{target} for this pair in physical units is bounded by $C_K D a^\eta t$ by~\eqref{growth}. The support defect is bounded by $C_K H(a+|y|)+Q f(r,y)+C_K$ by~\eqref{defect}. Use $D^{1-\delta}H^\delta\le C Q$ and $D a^\eta t\ge B s$ to absorb the rounding errors in both the defect and the centering. A zero displacement after rounding also satisfies the estimate. In particular for $a/2\le r\le3a$ and $|y|\le C_d\theta a$, $\theta>0$ sufficiently small, the upper bound is
+\begin{equation}\label{close}
+ X(u,u')\le C\theta a+C \Psi_a(t)
+\end{equation}
+by~\eqref{local}.
+
+\begin{lemma}[Connections]\label{connect}
+Take the sites whose scaled coordinates satisfy $|r-r_0|\le\theta a$, $|y-y_0|\le\theta a$. Put $u_-=\ce{\Phi(r_0-2a,y_0)}$ and $u_+=\ce{\Phi(r_0+2a,y_0)}$. For each fixed $a\in(0,1]$, $0<\theta\le\theta_0$, and sufficiently large $n$, with probability at least $1-C\exp(-s)$ all sites $v$ in this box satisfy
+\begin{equation}\label{connection}
+ \max\{X(u_-,v),X(v,u_+)\}\le C\theta a+C \Psi_a(s/z).
+\end{equation}
+The constants are independent of $a,\theta$ and the center.
+\end{lemma}
+\begin{proof}
+Subdivide the coordinate cube of side $2\theta a$ into dyadic subcubes. On the left take the center of each level $j$ cube shifted back by $2a2^{-j}$ in the $r$ coordinate, then round in physical space. From a parent to a child the nominal longitudinal displacement is between $(1-\theta)a2^{-j}$ and $(1+\theta)a2^{-j}$ and the transverse displacement is at most $C_d\theta a2^{-j}$. Apply~\eqref{close} with scale $a2^{-j}$ and parameter $s+C'_d(j+1)$ until the first level with $na2^{-j}\le4$. There are at most $2^{d(j+1)}$ links from level $j$ to the next, so the sum of the failure probabilities is $O(\exp(-s))$. Geometric summation on every chain gives the right side of~\eqref{connection}, since both powers of the scale in $\Psi_a$ are positive. At the final level the remaining physical distances are bounded by~\eqref{normal}. Use~\eqref{pres} for prescribed connections to the at most $C n^d$ sites in the box. The resulting cost $C(s+\Log)/Q$ is absorbed by $C a^\eta s/z$ for large $n$ at each fixed $a$, since $Q\ge n^\eta z$. The right connection shifts centers forward and follows links from children to parents.
+\end{proof}
+
+Consider boxes as in Lemma~\ref{connect} whose centers have displacement $(r,y)$, with $|r|\le Ka$, $|\Phi(r,y)|\le Kna$. Apply~\eqref{single} to the chord between the left auxiliary site of the first box and the right auxiliary site of the second, and subtract the two bounds~\eqref{connection} as in Figure~\ref{pic:box}. For any $\epsilon>0$, with probability at least $1-C\exp(-s)$, simultaneously between all sites of the two boxes,
+\begin{equation}\label{cellsbound}
+ X(u,u')\ge\tfrac12 f(r+4a,y)-\epsilon |y|
+             -C\theta a-C_{K,\epsilon} \Psi_a(s/z).
+\end{equation}
+Here and below the bound is directed from the first to the second box. Indeed with $f=f(r+4a,y)$ the only term to absorb is
+\[
+  C_K(a^\eta t)^{1-\delta}(|y|+f)^\delta
+       \le \epsilon |y|+\tfrac12 f + C_{K,\epsilon} a^\eta t
+\]
+by Young's inequality. We use~\eqref{cellsbound} only at fixed scales with $n$ sufficiently large.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=1cm,>=Latex,font=\small]
+\draw[->,level] (-.35,-.65)--(10.2,-.65) node[right] {$r$};
+\draw[fill=shell,draw=outward] (2.05,-.3) rectangle (2.65,.3);
+\draw[fill=shell,draw=outward] (6.95,1.02) rectangle (7.55,1.62);
+\draw[level,dashed] (0,0)--(2.35,0)--(2.35,-.65) (7.25,-.65)--(7.25,1.32)--(9.6,1.32);
+\draw[outward,very thick,->] (0,0)--(2.24,.15);
+\draw[outward,very thick,->] (7.34,1.18)--(9.6,1.32);
+\draw[inward,line width=1.2pt,->] (2.24,.15) .. controls (3.3,1.29) and (5,.1) .. (7.34,1.18);
+\fill (0,0) circle(1.6pt) node[left] {$u_-$};
+\fill (9.6,1.32) circle(1.6pt) node[right] {$u'_+$};
+\fill (2.24,.15) circle(1.6pt) node[above=4pt] {$u$};
+\fill (7.34,1.18) circle(1.6pt) node[below=4pt] {$u'$};
+\draw[<->] (0,-.97)--node[below] {$2a$}(2.35,-.97);
+\draw[<->] (2.35,-.97)--node[below] {$r$}(7.25,-.97);
+\draw[<->] (7.25,-.97)--node[below] {$2a$}(9.6,-.97);
+\end{tikzpicture}
+\caption{A single lower bound between the outside sites gives a lower bound for all choices of $u,u'$ in the boxes. The two short connections use upper bounds along chains of progressively finer meshes.}\label{pic:box}
+\end{figure}
+
+\section{The parameter of a large deviation}\label{tailparameter}
+
+We rule out~\eqref{failure} along any sequence with $z\to\infty$. The moment estimate below explains the two powers in $\Psi_a$.
+
+\begin{lemma}\label{mgf}
+Suppose $U\ge0$ satisfies $\PP\{U>C \Psi_a(s/z)\}\le C\exp(-s)$ for all $s\ge1$. Given $D_1>0$, for sufficiently small $a$, with constants depending on $D_1,C,\delta,\eta$,
+\begin{equation}\label{exponential}
+  \E\exp(D_1 z U)\le C'\exp(C' z a^{\zeta/\delta}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $u_s=C \Psi_a(s/z)$, Young's inequality gives $D_1 z u_s\le s/2+C' z a^{\zeta/\delta}$ once $a$ is small enough in the linear term. Split at the levels $u_1,u_2,\ldots$ and use the tail estimate on each interval.
+\end{proof}
+
+Fix a large integer $k$ and put $a=1/k$. Cut a geodesic to $x$ at its first visits to $r\ge ia$, $1\le i<k$, with the actual endpoints as outer cuts. The cut positions have $|r-ia|\le C/n$. Except with probability $C_k\exp(-c_k n)$, all pieces have length at most $Kna$ for a constant $K$ independent of $k$.
+
+Indeed with the stated exception the geodesic lies in a fixed ball of radius $Cn$ and every passage time there is within $\epsilon_k n$ of its norm for an arbitrarily small fixed $\epsilon_k>0$, by Lemma~\ref{rough}. On splitting into at most three subpaths, every subpath displacement $u$ therefore satisfies $b(u)\le b(x)+4\epsilon_k n$. For the cut displacements $|g(u)|\le Cna$, so $c|u|\le g(u)+b(u)\le C'na$ on choosing $\epsilon_k\le a$ and $n$ large. The length bound now follows simultaneously from~\eqref{length} and~\eqref{pres}. It holds also for geodesics joining consecutive rounded points $ix/k$.
+
+Thus the $i$th piece, $0\le i<k$, stays in the slab
+\[
+  \mathcal S_i=\{u: |r(u)-ia|\le K' a\}
+\]
+by~\eqref{coords}. Enlarge $K'$ to include the same assertion for the consecutive rounded points. Slabs in each residue class modulo a fixed $b_0>2K'+2$ are disjoint.
+
+\paragraph{The lower tail.}
+Assign the cuts to boxes of Lemma~\ref{connect} centered at $(ia,y_i)$ with $y_i\in\lambda a\Z^p$, $y_0=y_k=0$. Choose a small $\theta>0$, then a mesh factor $\lambda>0$ small enough to cover every cut. With $d_i=y_{i+1}-y_i$, the good event above ensures $|\Phi(a,d_i)|\le K''na$ with $K''$ fixed by~\eqref{normal}. For a deterministic list with these bounds let $Y_i$ be the minimal reduced cost between the corresponding boxes with paths restricted to $\mathcal S_i$ and put $Y_i=+\infty$ for an empty choice.
+
+By~\eqref{grouping}, $\sum_i f(5a,d_i)\ge c\sum_i|d_i|-C$ since $\sum_i d_i=0$. Choose $0<\lambda_1\le1/2$ small and then $\epsilon,\theta$ small so that
+\[
+ \sum_i\big(\lambda_1 f(5a,d_i)-\epsilon|d_i|-C\theta a\big)
+        \ge c_1\sum_i|d_i|-1/8
+\]
+for a fixed $c_1>0$. These choices are independent of $k$. By~\eqref{cellsbound} the positive parts
+\[
+ U_i=\big(\lambda_1 f(5a,d_i)-\epsilon|d_i|-C\theta a-Y_i\big)_+
+\]
+satisfy Lemma~\ref{mgf}, since restricting paths only increases costs. Within each residue class they are independent. H\"older's inequality over the classes and~\eqref{exponential} with $D_1=4b_0$ give
+\[
+ \E\exp\left(4z\sum_i U_i\right)\le C^k\exp(C z k^{1-\zeta/\delta}).
+\]
+If $X(0,x)<-1/2$ on the good event then one such list has $\sum_i U_i>3/8+c_1\sum_i|d_i|$. Summing the exponential bound over the lists gives probability at most
+\begin{equation}\label{sumlists}
+  C^k\exp(-3z/2+Cz k^{1-\zeta/\delta})
+  \left(\sum_{v\in\lambda a\Z^p}\exp(-4c_1z|v|)\right)^k.
+\end{equation}
+For fixed $k$ the sum in parentheses tends to one as $z\to\infty$.
+
+\paragraph{The upper tail.}
+Join the fixed rounded points $ix/k$ by optimal paths restricted to the same slabs. Let $U_i$ now be the positive part of the corresponding reduced cost, truncated at one. For the unrestricted path~\eqref{single} with $y=0$ gives the hypothesis of Lemma~\ref{mgf}. The restricted cost agrees with this cost except with probability $C_k\exp(-c_k n)$. The truncation thus gives~\eqref{exponential} with an extra term $C_k\exp(-c_k n+4b_0z)=o(1)$, as $z=o(n)$. If $X(0,x)>1/2$ then $\sum_i U_i>1/2$ even with truncation. Arguing as before bounds this probability by $C^k\exp(-2z+Cz k^{1-\zeta/\delta})$.
+
+Since $\zeta/\delta>1$, take $k$ sufficiently large first. Both bounds and the exceptional probabilities are $o(\exp(-z))$, contradicting~\eqref{failure}. We may therefore take $1\le z\le Z$ along a subsequence, with $Z$ fixed.
+
+\section{Endpoint prices and localization}\label{loc}
+
+We work from now on with bounded $z$. In the scaled coordinates use a fixed grid of small boxes as in Lemma~\ref{connect} at $a=1$. Assign each site $u$ to a box and denote the center by $\bar\xi(u)=(\bar r(u),\bar y(u))$. Write
+\[
+ m(u,u')=1+|\xi(u)|+|\xi(u')|,\qquad
+ \beta'=(1-\delta)\beta+\delta<1.
+\]
+Choose $\alpha$ with $\beta'<\alpha<1$.
+
+\begin{lemma}\label{global}
+There are nonnegative random variables $Z_n$ with
+$\PP\{Z_n>Cs\}\le C\exp(-s)+n^{-30}$ for $s\ge1$ such that, for all sites $u,u'$ in the physical ball of radius $2n^2$, with $(r,y)=\bar\xi(u')-\bar\xi(u)$,
+\begin{equation}\label{all}
+   X(u,u')\ge X^{\mathrm c}(u,u')\ge
+          \tfrac12 f(r+4,y)-Z_n\,m(u,u')^\alpha.
+\end{equation}
+For fixed $K,D_2$, all simple geodesics of either law with $m(u,u')\le K$ and corresponding reduced cost at most $D_2$ stay in $|\xi|\le K'$ with probability tending to one as $K'\to\infty$ after the limit inferior in~$n$.
+\end{lemma}
+\begin{proof}
+For a pair of centers $\xi_0,\xi_1$ put $j=2+|\xi_0|+|\xi_1|$. Use the extended chord between their auxiliary sites as for~\eqref{cellsbound}. Its physical length between endpoints is at most $C n j$. With parameter $s'=s+C_d\log j$, the analogue of~\eqref{single}, from~\eqref{growth} and~\eqref{defect}, has error at most
+\[
+  C\left(j^\beta s'+(j^\beta s')^{1-\delta}(j+f)^\delta\right)
+        \le \tfrac12 f+C j^{\beta'}s',
+      \qquad f=f(r+4,y).
+\]
+Here $(r,y)=\xi_1-\xi_0$. Subtract the costs of both short connections. The sum of the failure probabilities over all pairs is at most $C\exp(-s)$ by choosing $C_d$ large. Since $j\asymp m(u,u')$ and $\alpha>\beta'$, the errors are at most $Cs\,m(u,u')^\alpha$. Lemma~\ref{cap} and $\Log/Q=o(1)$ prove~\eqref{all}. One may define $Z_n$ by taking the required maximum of the positive deficits divided by $m^\alpha$ on the finite ball.
+
+The endpoints in the second assertion lie in a fixed physical ball of radius $C_K n$. The length estimate confines all the paths to such a ball, after increasing $C_K$, with probability tending to one. In particular $|r|$ stays bounded. Cut at any vertex $u_*$ on one of the paths. Apply~\eqref{all} to both portions. The two transverse displacements of the centers sum to a bounded vector. By Lemma~\ref{group}, the total reduced cost is at least
+\[
+ c|y(u_*)|-C_K-C_K Z_n(1+|y(u_*)|)^\alpha.
+\]
+The bound $D_2$ and $\alpha<1$ give the assertion.
+\end{proof}
+
+\paragraph{Free endpoints.}
+Let $\mathcal B$ be the sites in the ball of physical radius $n^2$. Fix $M\ge1$ and define, for $a,a'\in\R^d$,
+\begin{align}
+  \varphi(y)&=M\sqrt{M^{-4}+|y|^2},\notag\\
+  U_n(a,a')&=\min_{u,u'\in\mathcal B}
+     \{X^{\mathrm c}(u,u')+\varphi(\xi(u)-a)+\varphi(\xi(u')-a')\}.
+      \label{prices}
+\end{align}
+The centers have all $d$ coordinates, including longitudinal position. Prices are Lipschitz with constant $M$ and have bounded Hessian for fixed $M$. The test $u=u'=0$ bounds the minimum above on compact sets of centers. By~\eqref{all} every candidate has value at least
+\begin{equation}\label{coercive}
+ M(m(u,u')-1-|a|-|a'|)-Z_n\,m(u,u')^\alpha.
+\end{equation}
+Thus all minimizing endpoints for centers in a fixed compact set are confined to a bounded scaled region with arbitrarily high probability. The same holds for the paths by Lemma~\ref{global}. The bounds persist under uniformly bounded perturbations of the prices, including taking the minimum of two prices with bounded shifts and additive constants. The functions $U_n$ are tight for local uniform convergence, by the Lipschitz bound in both variables and tightness at the origin.
+
+For centers in a fixed compact set, even if the cutoff radius is enlarged to $2n^2$, all optimizers have physical norms below $n^2/2$ with probability at least $1-O(n^{-16})$. Indeed an endpoint outside this smaller ball has $m(u,u')\ge cn$ by~\eqref{normal}. Use~\eqref{coercive} with $Z_n\le C\Log$, which holds with the stated probability by Lemma~\ref{global}. The estimate applies to the bounded perturbations just described. All these minima in physical cost units are bounded in absolute value by $C_M n^2$ for bounded centers, by nonnegativity, the bounded norm of $\ell$ and the test at zero. In particular enlarging either endpoint set by one lattice step changes the expected physical minimum by $O_M(n^{-14})$.
+
+\section{Deterministic limits of the minima}\label{detsection}
+
+\begin{proposition}\label{det}
+Every subsequential limit in distribution of~$U_n$ for local uniform convergence is deterministic.
+\end{proposition}
+\begin{proof}
+Let $U$ be such a limit. Use the coordinate step $v$ and width $w_*$ of~\eqref{direction}. Pass to a subsequence so that $\omega_n=w_*\xi(v)$ tends to a unit vector $\omega$. By~\eqref{key}, choose $\rho\downarrow0$ sufficiently slowly that
+\begin{equation}\label{small}
+  w_*\Lambda(n)/(\rho Q^2)\longrightarrow0.
+\end{equation}
+
+The limit is Lipschitz. By Rademacher's theorem and Fubini, for almost every $(a,a')$ it is differentiable at this pair almost surely. Fix such a pair and write
+\[
+ P_1=-\partial_{a,\omega}U(a,a'),\qquad
+ P_2=-\partial_{a',\omega}U(a,a').
+\]
+Both are bounded in absolute value by $M$. We show that $P_1+P_2=0$ almost surely.
+
+\paragraph{Selecting a derivative.}
+For independent $t$ uniform on $[-M-1,M+1]$ replace the initial price in~\eqref{prices}, at $Y=\xi(u)$, by
+\begin{equation}\label{split}
+ \min\{\varphi(Y-a+\rho\omega_n),\
+           \varphi(Y-a-\rho\omega_n)+2\rho t\}.
+\end{equation}
+Let $I$ indicate a win by the first offer, and $Y_1,Y_2$ be the selected scaled endpoints. Then jointly with $U_n,t$,
+\begin{equation}\label{gradient}
+ \big(\omega_n\cdot\nabla\varphi(Y_1-a),\
+       \omega_n\cdot\nabla\varphi(Y_2-a'), I\big)
+   \ \Longrightarrow\ (P_1,P_2,\one_{\{P_1<t\}}).
+\end{equation}
+Indeed, the endpoints are within $C_M\rho$ of realizing the unperturbed minimum in cost. For arbitrary increments $h_1,h_2$ they give
+\begin{align*}
+ U_n(a+h_1,a'+h_2)-U_n(a,a')\le{}&
+ -h_1\cdot\nabla\varphi(Y_1-a)-h_2\cdot\nabla\varphi(Y_2-a')\\
+ &+C_M(|h_1|^2+|h_2|^2+\rho).
+\end{align*}
+Take a joint subsequential limit with the two bounded gradient vectors, and use the inequalities for all rational increments. Differentiability forces the two limit vectors to be the negatives of the corresponding gradients of~$U$. Hence they are independent of $t$. Comparing the two offers in~\eqref{split} tests the first directional derivative of the price against $t$ with error $O_M(\rho)$, and equality has probability zero in the limit. This proves~\eqref{gradient}.
+
+\paragraph{The two translations.}
+Use Proposition~\ref{shift} with $S_1=S_2=E=\mathcal B$ and costs in physical units. The initial offers are
+\[
+  \ell(u)+Q\varphi(\xi(u)-a\pm\rho\omega_n),
+\]
+the delay is $q=2\rho Q t$, and the terminal cost at $u'$ is $-\ell(u')+Q\varphi(\xi(u')-a')$. Extend by the same formulas. For a shift $\sigma v$, $\sigma=\pm1$, the linear terms cancel, so on a first-family win the cost change in brackets in~\eqref{translation} is
+\[
+ \frac{\sigma Q}{w_*}\omega_n\cdot
+   \big(\nabla\varphi(Y_1-a+\rho\omega_n)+\nabla\varphi(Y_2-a')\big)
+    +O_M(Q/w_*^2).
+\]
+Average over $t$. By~\eqref{count}, the contribution of the visits is at most $C_M\Lambda(n)/(\rho Q)$. The expected change on the left of~\eqref{translation} is at least $-C_M n^{-14}$ by the cutoff estimate. Divide by $Q/w_*$ and use both signs. The errors vanish since
+\[
+  \frac1{w_*}+\frac{w_*\Lambda(n)}{\rho Q^2}
+                   +\frac{w_* n^{-14}}Q\longrightarrow0
+\]
+by~\eqref{direction} and~\eqref{small}. In view of~\eqref{gradient} and the uniform law of $t$ this proves
+\[
+ \E[(P_1+P_2)(M+1-P_1)]=0.
+\]
+Reverse the paths, interchanging the two linear terms. By symmetry of the metric this gives the same minimum before perturbation. Split the price at the former terminal end, this time using $-\rho\omega_n$ for the first offer and $+\rho\omega_n$ for the second. The first offer now wins in the limit when $-P_2<t$. We obtain
+\[
+  \E[(P_1+P_2)(M+1+P_2)]=0.
+\]
+Subtraction gives $\E(P_1+P_2)^2=0$.
+
+\paragraph{Independence at large separation.}
+By Fubini the common directional derivative vanishes almost everywhere almost surely. Absolute continuity on lines gives invariance on almost every line parallel to $(\omega,\omega)$, and continuity extends this to all such lines. In a single realization,
+\begin{equation}\label{common}
+ U(a+s\omega,a'+s\omega)=U(a,a')\qquad(a,a'\in\R^d,\ s\in\R).
+\end{equation}
+
+Fix centers $a,a'$ and restrict the endpoints and paths to $|\xi|\le K$. The probability of changing the minimum tends to zero as $K\to\infty$ after the limit superior in $n$ by Section~\ref{loc}. Let $j$ be the nearest integer to $4K w_*$. For centers shifted by $j\omega_n/w_*$ use the translated restriction obtained by moving all sites by $jv$. For fixed $K$ these restrictions lie inside $\mathcal B$ for large $n$. The same error probability bound holds for the second restriction by translation invariance and the cutoff estimate, since $|jv|=O_K(n)$ and both cutoff balls contain the ball of radius $n^2/2$ about the translated origin, with a negligible boundary error.
+
+The restricted problems use disjoint edges, hence are independent. Apply $\arctan$ to their values. By~\eqref{common} the limiting covariance for the unrestricted pair is $\Var(\arctan U(a,a'))$ for every fixed $K$, since the shift in scaled coordinates tends to $4K\omega$. Comparison with the bounded independent variables makes this variance zero as $K\to\infty$. This proves determinism at each fixed pair, hence simultaneously at all pairs by continuity.
+\end{proof}
+
+\section{Returning to fixed endpoints}\label{return}
+
+We first move pieces of bounded cost, allowing small errors at both ends. In fact Proposition~\ref{det} implies that two copies of~\eqref{prices} related by any deterministic lattice translation differ by $o(1)$ in probability. Translate the cutoff as well and use coordinates relative to the translate. The two copies have the same law, and every subsequence has a further subsequence on which this law converges to a point mass. The translation may depend on $n$.
+
+\begin{lemma}[Moving a piece]\label{move}
+For fixed $K,D_2$ and $\epsilon>0$ the following holds with probability tending to one. For every pair with $m(u,u')\le K$ and $X(u,u')\le D_2$, and every $h\in\R^d$ with $|h|\le K$, there are sites $v,v'$ such that
+\begin{align*}
+ |\xi(v)-\xi(u)-h|&\le\epsilon,\qquad
+ |\xi(v')-\xi(u')-h|\le\epsilon,\\
+ X(v,v')&\le X(u,u')+\epsilon .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Take $0<\epsilon<1$. Bound $Z_n$ in Lemma~\ref{global} and impose Lemma~\ref{cap} with arbitrarily small limiting exception. For centers and translations of scaled norm at most $K+1$, every candidate in the translated problem has cost at least
+\[
+  M l-C_K(1+l)^\alpha
+\]
+where $l$ is the sum of the two scaled distances to the translated price centers. Indeed all the endpoint sets used here are in the ball of radius $2n^2$ for large $n$. Choose $M$ so large that this bound exceeds $D_2+2$ whenever $l\ge\epsilon/4$ and $2/M<\epsilon/8$.
+
+Use finite meshes for the two centers so fine that the prices at the original sites sum to at most $\epsilon/4$ and each center is within $\epsilon/8$ of its site. Use a mesh of error at most $\epsilon/8$ for $h$, rounding its physical image to a lattice translation, with additional scaled error $o(1)$. The original sites test a minimum at most $X(u,u')+\epsilon/4$ since $\tc\le T$. Simultaneously for these finitely many choices the translated minimum is at most the original plus $\epsilon/4$ with probability tending to one. Its optimizing endpoints thus have $l<\epsilon/4$. Drop the nonnegative prices and use $\Log/Q=o(1)$ in Lemma~\ref{cap} to return to the original passage times. This gives the asserted bounds. The simultaneous conclusions follow on the measurable event given by these finite meshes. The initial exception was arbitrary.
+\end{proof}
+
+\begin{lemma}[Joining pieces]\label{join}
+For fixed $K$ there are $c_0>0$ and $C_K<\infty$ such that, for each fixed $a\in(0,1/2)$ and sufficiently large $n$, with probability at least $1-a$ all pairs $m(u,u')\le K$ with
+\[
+   |\xi(u')-\xi(u)-(a,0)|\le c_0 a
+\]
+satisfy $X(u,u')\le C_K a^\eta\log(2/a)$.
+\end{lemma}
+\begin{proof}
+Approximate the scaled midpoint on a mesh of sufficiently small constant times $a$. For each mesh point take boxes centered at displacements $(-a/2,0)$ and $(a/2,0)$ from it. The two connections of Lemma~\ref{connect} at scale $a/4$ with fixed small $\theta$ join every pair assigned there through the rounded mesh point if $c_0$ and the mesh constant are small enough. Use $s=C'_K\log(2/a)$ and sum over at most $C_K a^{-d}$ mesh points. The reduced costs add and $\zeta\ge\eta$.
+\end{proof}
+
+\paragraph{Dividing a long path.}
+We prove $X(0,x)_+\to0$ in probability. Let $k=2^j$ with $j$ large and fixed, and choose $0<\tau<1/2$ later. Put $x'=\ce{k(1-\tau)x}$. For every $s\ge1$, with probability at least $1-\exp(-s)$,
+\begin{equation}\label{long}
+   |X(0,x')|\le C s k^{\beta'}.
+\end{equation}
+Indeed, by~\eqref{growth} the linear trial term at $x'$ is at most $C D k^\beta s/z$. The defect $b(x')$ is at most $k b(x)+C$, so the other term is bounded by $C Q s k^{(1-\delta)\beta+\delta}$. The error in the shape cost from rounding is $O(1/Q)$. All constants are uniform in $\tau$.
+
+Interpolate a geodesic to $x'$ linearly, distributing the costs along the edges. Divide by Lemma~\ref{bisect} and retain the group with smaller total reduced cost. Its displacement sum is $x'/2$. Concatenate its intervals by translation in their original order, carrying the costs with the intervals, and repeat $j$ times in all. At each division at most $d$ new cuts increase the number of intervals by at most $d$. Thus at most $J_0=dj+1$ oriented subintervals of the original path remain, of displacement sum $x'/k$ and total reduced cost at most $X(0,x')/k$. The procedure uses only additivity of cost on a parametrized curve.
+
+Round each interval inwards to vertices, dropping intervals without vertices. For fixed $k$ this changes the scaled displacement sum by $o(1)$ and increases the total reduced cost by at most $o(1)$ since removed partial edges have nonnegative original cost and the physical change in displacement is $O_d(J_0)$. The pieces are geodesics. On~\eqref{long} we have obtained pairs $(u_i,u_i')$, $1\le i\le l\le J_0$, with
+\begin{equation}\label{pieces}
+ \sum_{i=1}^l (\xi(u_i')-\xi(u_i))=(1-\tau,0)+o(1),\qquad
+ \sum_{i=1}^l X(u_i,u_i')\le C s k^{\beta'-1}+o(1).
+\end{equation}
+
+For fixed $s,k$, with arbitrarily small additional exception, all original vertices are in a fixed scaled ball by~\eqref{long} and Lemma~\ref{global}. Each retained cost is then bounded above by a fixed constant by applying~\eqref{all} to the two complementary portions. These bounds are independent of $\tau$.
+
+\paragraph{Filling the gaps.}
+Plan to place the pieces successively from zero in scaled coordinates, inserting the vector $(a,0)$ before the first, between successive pieces and after the last, where
+\[
+ a=\tau/(l+1).
+\]
+The planned endpoint differs from $(1,0)$ by $o(1)$ by~\eqref{pieces}. All planned positions and translations lie in a fixed scaled ball uniformly in $\tau$. Apply Lemma~\ref{move} with $\epsilon<c_0\tau/(4(J_0+1))$ to make these translations. Join the resulting sites, starting at zero and ending at $x$, by Lemma~\ref{join}. The latter lemma is used at at most $J_0+1$ deterministic choices of $a$ and in one fixed box. Its total exceptional probability is at most $(J_0+1)\tau$. By telescoping the linear terms we get
+\begin{equation*}
+ X(0,x)\le C s k^{\beta'-1}+J_0\epsilon+
+ C_{k,s}(J_0+1)\tau^\eta\log\big(2(J_0+1)/\tau\big)+o(1),
+\end{equation*}
+where the last constant also depends on the localization bounds. For any desired small exception, take $s$ large first. Take $k$ large to make the first cost small, then fix the localization bounds. Finally take $\tau$ small and then $\epsilon$ small. The remaining exceptions tend to zero in $n$. This proves convergence in probability of the positive part.
+
+At $x$, the trial estimate with constant $B$ gives $\PP\{|X(0,x)|>s\}\le\exp(-s)$ for $s\ge1$ since $z\ge1$. Thus the positive parts are uniformly integrable. As $\E T_x\ge\mu(x)=\ell(x)$, also $\E X(0,x)_-\le\E X(0,x)_+\to0$. This contradicts~\eqref{failure} for bounded $z$ and completes the proof of Theorem~\ref{tail}. \qed
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Curvature and variance in lattice first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/CurvatureVariance.pdf}{preprint, 31~October 2026, \texttt{nitromannitol/FPP-variance}}.
+
+\bibitem{ABI} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://arxiv.org/abs/2610.42124v1}{arXiv:2610.42124v1} (2026).
+
+\bibitem{ADH} A.~Auffinger, M.~Damron and J.~Hanson, \emph{50 years of first-passage percolation}, University Lecture Series \textbf{68}, Amer.\ Math.\ Soc., 2017, \href{https://arxiv.org/abs/1511.03262v2}{arXiv:1511.03262v2}.
+
+\bibitem{BKS} I.~Benjamini, G.~Kalai and O.~Schramm, \emph{First passage percolation has sublinear distance variance}, \href{https://doi.org/10.1214/aop/1068646373}{Ann.\ Probab.\ \textbf{31} (2003), 1970--1978}.
+
+\bibitem{DHS} M.~Damron, J.~Hanson and P.~Sosoe, \emph{Sublinear variance in first-passage percolation for general distributions}, \href{https://doi.org/10.1007/s00440-014-0591-7}{Probab.\ Theory Relat.\ Fields \textbf{163} (2015), 223--258}.
+
+\bibitem{DHSc} M.~Damron, J.~Hanson and P.~Sosoe, \emph{Subdiffusive concentration in first-passage percolation}, \href{https://doi.org/10.1214/ejp.v19-3680}{Electron.\ J.\ Probab. \textbf{19} (2014), 1--27},
+\href{https://arxiv.org/abs/1401.0917v2}{arXiv:1401.0917v2}.
+
+\bibitem{DK} M.~Damron and N.~Kubota, \emph{Rate of convergence in first-passage percolation under low moments}, \href{https://doi.org/10.1016/j.spa.2016.04.001}{Stochastic Process.\ Appl. \textbf{126} (2016), 3065--3076},
+\href{https://arxiv.org/abs/1406.3105v3}{arXiv:1406.3105v3}.
+
+\bibitem{Dij} E.~W.~Dijkstra, \emph{A note on two problems in connexion with graphs}, \href{https://doi.org/10.1007/BF01386390}{Numer.\ Math.\ \textbf{1} (1959), 269--271}.
+
+\bibitem{J} A.~Jacquet, \emph{Geodesics cross any pattern in first-passage percolation without any moment assumption and with possibly infinite passage times}, \href{https://doi.org/10.1016/j.spa.2024.104496}{Stochastic Process.\ Appl. \textbf{179} (2025), 104496},
+\href{https://arxiv.org/abs/2310.04091v1}{arXiv:2310.04091v1}.
+
+\bibitem{NP} C.~M.~Newman and M.~S.~T.~Piza, \emph{Divergence of shape fluctuations in two dimensions}, \href{https://doi.org/10.1214/aop/1176988171}{Ann.\ Probab.\ \textbf{23} (1995), 977--1005}.
+
+\bibitem{TY} H.~V.~Tran and Y.~Yu, \emph{Optimal convergence rate for periodic homogenization of convex Hamilton--Jacobi equations}, \href{https://arxiv.org/abs/2112.06896}{arXiv:2112.06896}.
+
+\bibitem{planar} \emph{Fluctuations and curvature in planar first-passage percolation}, companion manuscript, \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/273e5e97c8b6f0c4770f85153d0310c5af2a5463/research/archive/20261214T084953Z/planar.pdf}{14 December 2026 version}, in particular Sections~3--8.
+
+\bibitem{earlier} \emph{Passage times in several transverse dimensions. Contacts on a single path and division of a long geodesic}, working notes, 13 December 2026, unpublished.
+\end{thebibliography}
+\endgroup
+\end{document}

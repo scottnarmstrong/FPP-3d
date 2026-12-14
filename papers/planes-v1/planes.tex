@@ -1,0 +1,710 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Crossings and fluctuations on the cubic lattice}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Crossings and fluctuations on the cubic lattice}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Lipn}{\mathrm{Lip}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cH}{\mathcal H}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Crossings and fluctuations on the cubic lattice\par}
+\end{center}
+\begin{abstract}
+We give a lower bound for the maximum variance of passage times in a fixed-ratio annulus in three dimensions. It grows faster than every power of the logarithm of the radius. The endpoints can be restricted to a shrinking cone. We assume a useful law and a finite second moment for the minimum of six edge weights. We also obtain a bound for one-sided moments under a first moment assumption on the same minimum. We choose a direction by minimizing a function of the mean passage time at finite distances. At a typical plane a crossing in this direction has little backtracking. This allows us to compare the information in the position and arrival time of the crossing with the effects of local improvements along the geodesic.
+\end{abstract}
+
+\tableofcontents
+
+\section{Passage times in an annulus}
+Give the unoriented edges of $\Z^3$ independent weights $\tau_e$ of common law $\nu$ on $[0,\infty)$. Write $T(u,v)$ for the infimum of the sums of weights along nearest-neighbor paths from $u$ to $v$, and $T_v=T(0,v)$. Use the Euclidean norm $|\cdot|$. Let $Y_{\min}$ be the minimum of six independent weights. Put $m=\inf\supp\nu$. The law is \emph{useful} if $\nu(\{m\})$ is strictly less than the bond percolation threshold when $m=0$ and strictly less than the oriented bond percolation threshold when $m>0$. Both thresholds are for $\Z^3$.
+
+\begin{main}\label{main}
+Suppose $\nu$ is useful and $\E Y_{\min}^2<\infty$. For some $c>0$ and all sufficiently large $N$,
+\begin{equation}\label{result}
+ \max_{N/10\le |v|\le N}\Var T_v
+ \ \ge\ \exp\left(c\,\frac{(\log N)^{1/3}}{(\log\log N)^{2/3}}\right).
+\end{equation}
+\end{main}
+
+The exponent on $\log N$ leaves open a positive power of $N$. The maximizing vertex may vary with $N$. The same lower bound holds when the maximum is restricted to a shrinking range of directions.
+
+Assume henceforth that $\nu$ is useful and $\E Y_{\min}<\infty$. Write $h(v)=\E T_v$ and let $\mu$ be the norm on $\R^3$ extending $\mu(v)=\lim_{k\to\infty}h(kv)/k$ on the lattice. Let $\xi$ be a Euclidean unit vector with a linear support $g$ satisfying, for some $\kappa>0$,
+\begin{equation}\label{support}
+ g(\xi)=\mu(\xi),\qquad b(v):=\mu(v)-g(v)\ge2\kappa\big(|v|-\xi\cdot v\big)\qquad (v\in\R^3).
+\end{equation}
+Such a direction always exists. Take a minimizing direction of $\mu$ on the Euclidean unit sphere and $g(v)=\mu(\xi)\xi\cdot v$. Put
+\[
+ U_N=\sqrt N\,(\log N)^{310},\qquad
+ \cS_N=\{v\in\Z^3:N/10\le |v|\le N,\ b(v)\le C_0 U_N\}.
+\]
+Thus every vertex in $\cS_N$ is within $C\sqrt{NU_N}$ of the ray through $\xi$.
+
+\begin{main}\label{oneway}
+For every $\xi,g,\kappa$ as in~\eqref{support} and $1<\beta<\infty$, one can choose $C_0,c>0$ so that for all large $N$,
+\begin{equation}\label{onetail}
+ \max_{v\in\cS_N}\|(h(v)-T_v)_+\|_{L^\beta}
+ \ \ge\ \exp\left(c\,\frac{(\log N)^{1/3}}{(\log\log N)^{2/3}}\right).
+\end{equation}
+\end{main}
+The case $\beta=2$ proves Theorem~\ref{main}. If $\nu$ has an exponential moment, one can use
+\begin{equation}\label{expregion}
+ U_N=N^{1/3}\exp(C_1\sqrt{\log N})
+\end{equation}
+for large fixed $C_1$, or $U_N=N^{1/3}(\log N)^{5/3}$ for bounded weights. This refinement uses the upper bound in~\cite[Theorem~C]{widths} and is proved separately below. Then for every $v\in\cS_N$ we have $\sqrt{\Var T_v}\le C U_N$. In particular the two estimates concern the same set of endpoints. No assertion about a prescribed individual endpoint follows from~\eqref{onetail}.
+
+\subsection{The argument}
+The finite-distance choice of direction comes from~\cite{shells}, where two orders of exploring the weights give a logarithmic lower bound with exponent $2/3$ for the maximum variance in a ball. We use instead the information argument of~\cite{forecasts} for an isotropic random length metric. We give the proof here including the estimates needed to use it on the lattice. The local variance estimates are related to the method of Newman and Piza~\cite{NP}. The two orders in which we reveal strips of the lattice will be important.
+
+Let $q$ be two plus the maximum in~\eqref{onetail}. We choose a vertex $x$, of length $n$ between $N/2$ and $N$, for which the cost in expectation of going through a vertex at transverse distance $r$ in the middle of the trip exceeds $h(x)$ by at least $cr^2/n$. At a plane through this part of the trip, record the position and the arrival time of a geodesic from $0$ to $x$ on first crossing the plane.
+\begin{itemize}
+\item The information in this record about all the weights up to the plane, averaged over the planes, is at most $C\log(q\log n)$. The essential cancellation is between two estimates of order $\log n$. Even given the past, there must be many possible crossing sites. Conversely, far sites require an unusually fast trip from one of the two ends. We bound the probability of choosing such a site by testing the weights \emph{beyond} it in the corresponding order of observation.
+\item To obtain a lower bound for the information, we reveal strips of the past while keeping certain choices hidden farther back. A local change reducing the cost of the geodesic forces a fluctuation in a prediction of the recorded arrival time. We follow the fluctuation as the plane moves. A change of law bounds it when the strip has grown sufficiently long. The loss of fluctuation along the way requires information.
+\end{itemize}
+We need the crossing to control the path on both sides. A direction chosen by the mean cost need not give uniform control of backtracking on short pieces. Instead we estimate the \emph{fraction} of crossings with bad behavior. In constructing the prediction, we impose a length bound on suffixes measured from its target. This restriction survives the extension of a path from one regular crossing to another.
+
+\section{Estimates for the mean and the lower tail}\label{pre}
+
+We use Kesten's short-path estimate~\cite[Proposition~5.8]{K86}, in the form of~\cite[Lemma~A.2]{J}. For some $a>0$,
+\begin{equation}\label{length}
+ \PP\{\text{some simple path from $0$ has at least $j$ edges and cost below $aj$}\}
+ \le C\exp(-cj).
+\end{equation}
+Here and below $c,C>0$ may change from line to line. This estimate holds uniformly for weights capped at any height at least one, by applying it at cap one. Passage-time balls are almost surely finite and we choose simple geodesics by a fixed enumeration of finite paths.
+
+For adjacent vertices there are six edge-disjoint connecting paths of bounded length. For $0,e_1$ use the edge itself, the four paths of length three through $\pm e_2,\pm e_3$ and their translates by $e_1$, and the path obtained by joining in order
+\[
+ 0,\ -e_1,\ -e_1+2e_2,\ 2e_1+2e_2,\ 2e_1,\ e_1
+\]
+along coordinate lines. For a common length bound $l$, the minimum of these costs exceeds $t$ with probability at most $l^6\PP(Y_{\min}>t/l)$. This gives the asserted integrability and square integrability under the corresponding moment hypotheses. Concatenation,~\eqref{length} and subadditivity now give the norm extension by rational scaling and continuity, with $c|v|\le\mu(v)\le h(v)\le C|v|$.
+
+We include the rough rate needed here since individual weights need not be integrable. For rate estimates under low moments see Damron and Kubota~\cite{DK}. We use entropy tensorization as in~\cite{BLM,DHSc} and the curve division of Burago in the form of~\cite[Lemma~2.1]{TY}.
+
+\begin{lemma}\label{rough}
+For $s$ sufficiently large and $|v|\le s$,
+\begin{align}
+ h(v)&\le \mu(v)+C\sqrt s(\log s)^{310},\label{bias}\\
+ \PP\{T_v<\mu(v)-\sqrt s(\log s)^{310}\}
+    &\le C\exp(-c(\log s)^2),\label{lower}\\
+ \PP\{T_v<\mu(v)-s^{3/5}\}
+    &\le C\exp(-cs^{1/10}).\label{lower2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Put $B=(\log s)^{120}$ and use a subscript $B$ for the capped model with weights $\min(\tau_e,B)$. First we claim that
+\begin{equation}\label{cap}
+ 0\le h(v)-h_B(v)\le C(\log s)^8 .
+\end{equation}
+A capped geodesic has cost at most $C B s$, so by~\eqref{length} it stays inside the box $[-s^2,s^2]^3$ except with probability at most $C\exp(-cs^2)$. At every vertex $z$ in this box look for an integer $3\le j\le R=\lceil(\log s)^2\rceil$ for which every edge lying on the boundary of $z+[-j,j]^3$ has weight at most $(\log s)^{60}$. Since $\PP(\tau_e>t)\le C t^{-1/6}$ by the moment hypothesis, a fixed boundary fails with probability at most $CR^2(\log s)^{-10}$. Different radii involve disjoint edges. The probability of any exception in the box is at most $C\exp(-c(\log s)^2)$.
+
+On success a capped geodesic cannot use an edge of original weight above $B$ whose initial vertex is farther than $R$ in the maximum norm from both endpoints. Otherwise replace the part between the first and last hits of a successful boundary about that vertex by a path on the boundary of cost at most $CR^2(\log s)^{60}<B$. For disjoint endpoint boxes of radius $R+1$, discard the path up to its last visit to the first box and from its first subsequent visit to the second box. All remaining edges keep their original cost. The cost of the new connections has expectation bounded by the sum of the mean costs to all sites of the two boxes from the respective endpoints, at most $CR^4$. For overlapping boxes use $h(v)\le C|v|$.
+
+To bound the cost on the exceptional event, majorize $T_v$ by the sum along a shortest lattice path of the neighboring minima constructed above. For each minimum a larger exceptional event independent of its bounded edge set still has probability at most $C\exp(-c(\log s)^2)$. Indeed, in testing for a long cheap path set those weights to zero. This changes the capped cost of any simple path by at most $CB$, so~\eqref{length} still gives the bound. In testing the boundaries ignore the bounded number of radii touched by those edges at each center. Multiply each mean by the new probability and sum. This proves~\eqref{cap}.
+
+For $t\ge s$, $|u|\le t$ let $F$ minimize the capped cost over simple paths to $u$ of length at most $\lceil C_2 B t\rceil$. For large fixed $C_2$, $F$ agrees with the capped passage time except with probability $C\exp(-cBt)$ by~\eqref{length}. Both are at most $CBt$. If $F^j$ denotes resampling one edge, entropy tensorization, the bound of conditional entropy by covariance with the logarithm, and exchangeability give, for $|\lambda|\le B^{-1}$,
+\begin{align*}
+ \Ent\exp(\lambda F)
+ &\le\sum_j \E\left[\one_{F^j>F}
+       (\exp(\lambda F^j)-\exp(\lambda F))\lambda(F^j-F)\right]\\
+ &\le C B^3 t\lambda^2\E\exp(\lambda F),
+\end{align*}
+where $\Ent Z=\E(Z\log Z)-\E Z\log\E Z$. An increase is bounded by $B$ and requires the edge to belong to one selected minimizing path. Integrating the derivative of $\lambda^{-1}\log\E\exp(\lambda F)$ on either side of zero gives the tail bound
+\[
+ \PP\{|F-\E F|>z\}\le 2\exp\big(-c\min(z^2/(B^3t),z/B)\big).
+\]
+Since $h_B(v)\ge\mu(v)-C(\log s)^8$ by~\eqref{cap}, this proves both lower-tail estimates.
+
+For the mean, fix $|v|\le t$ and use a capped geodesic to $2v$. With probability at least $1-Ct^{-4}$ it stays inside a ball of radius $C B t$ and every capped distance between vertices in the ball differs from its mean by at most $C B^2\sqrt t\log t$. Use the last bound with scale $C'Bt$ and a union bound. Divide the interpolated path into at most four intervals in two groups of equal displacement sum. Indeed for a parametrization on $[0,1]$ use successive lengths $z_j^2$, $z\in S^3$. The sum of the displacements with coefficients $\operatorname{sgn}(z_j)$ is continuous and odd in $z$ and hence vanishes somewhere by Borsuk--Ulam. Group by sign. Keep the cheaper group with costs distributed linearly, and round each interval inwards to vertices, dropping intervals without vertices. The retained displacements sum to within a constant of $v$. Subadditivity on them and the distance bounds give
+\[
+ h_B(v)\le \tfrac12 T_{B}(0,2v)+C B^2\sqrt t\log t.
+\]
+Take expectations using $h_B(v)\le C t$ on the exception. Iterate at $2^j v$ with $t=2^j s$, keeping $B$ fixed. The resulting bound is $h_B(v)\le\mu_B(v)+C B^2\sqrt s\log s$. Now use $\mu_B\le\mu$ and~\eqref{cap}.
+\end{proof}
+
+\section{Choosing the trip and controlling backtracking}\label{crossings}
+
+For each of our choices of $U_N$, we use
+\begin{align}
+ h(\ce{N\xi/2})&\le\mu(\ce{N\xi/2})+C U_N,\label{upperdir}\\
+ T(u,v)&\ge g(v-u)+\tfrac12 b(v-u)-C U_N
+ \qquad(|u|,|v|\le C_3 N).\label{lowerdir}
+\end{align}
+Here $\ce{\cdot}$ is a nearest lattice point and $C_3$ is any fixed large constant. The second estimate is simultaneous with failure probability $O(N^{-12})$. For the original choice this follows from Lemma~\ref{rough}. For~\eqref{expregion} or the bounded refinement apply~\cite[Theorem~C]{widths} with $\delta=1/4$. Its hypothesis holds because for any unit $l\perp\xi$, $|l\cdot v|\le \kappa^{-1/2}|v|^{1/2}b(v)^{1/2}$. The theorem bounds the absolute difference from $\mu$ by $D+D^{3/4}b^{1/4}$, with failure probability $\exp(-z)$ for $z\ge1$. Here $D$ is at most $CzU_N/\log N$ at these distances for a suitable $C_1$. Integrate for~\eqref{upperdir} and the claimed variance upper bound, and take $z=C\log N$ and use Young's inequality for~\eqref{lowerdir}. Only these refinements use~\cite{widths}.
+
+\paragraph{Finite-distance support.}
+Set $b_0(v)=g(v)+\kappa(|v|-\xi\cdot v)$. Choose $x$ attaining
+\[
+ \rho=\min_{0<|v|\le N}\frac{h(v)-b_0(v)}{|v|},\qquad
+ n=|x|\in[N/2,N],\quad e=x/n .
+\]
+The length restriction is possible since positive integer multiples can only decrease the quotient while they remain in the ball. We have $0\le \rho\le C U_N/N$ by~\eqref{support},~\eqref{upperdir} and the Lipschitz bounds for the deterministic functions. In particular $b(x)\le 2\rho n$. For $|u|,|x-u|\le N$ we obtain
+\begin{equation}\label{detour}
+ h(u)+h(x-u)-h(x)\ge(\kappa+\rho)(|u|+|x-u|-n).
+\end{equation}
+Use the depth $d(v)=e\cdot v$. Also put $\sigma(v)=g(v)+\kappa(e-\xi)\cdot v$, so that
+\[
+ b_0(v)=\sigma(v)+\kappa(|v|-d(v)),\qquad h(x)=\sigma(x)+\rho n .
+\]
+
+Fix $C_0$ large enough in the definition of $\cS_N$ as specified below. Set
+\[
+ q=2+\max_{v\in\cS_N}\|(h(v)-T_v)_+\|_{L^\beta},
+ \qquad L=\log(q\log n).
+\]
+Throughout the proof we may assume
+\begin{equation}\label{smallQ}
+ Q=(q\log n)^{D_0}\le n^{1/10000}
+\end{equation}
+for a sufficiently large fixed $D_0\ge 10000$ to be chosen later. If the restriction fails,~\eqref{onetail} holds for large $N$. We will use $\E|T_x-h(x)|\le 2q$, since $x\in\cS_N$.
+
+\paragraph{Crossings.}
+Take the selected simple geodesic $\pi=(v_0,\dots,v_l)$ from $0$ to $x$. For $i\in[n/4,3n/5]\cap\Z$, denote the first index with $d(v_j)\ge i$ by $j_i$, and set
+\[
+ Y_i=v_{j_i},\qquad X_i=T_{Y_i}.
+\]
+Thus $i\le d(Y_i)<i+1$. The indices $j_i$ are distinct. With probability at least $1-C q/U_N-Cn^{-10}$ the following hold simultaneously.
+\begin{equation}\label{bulk}
+ l\le C_4 n,\qquad T_x\le h(x)+U_N,\qquad
+ Y_i,\ x-Y_i\in\cS_N\quad\text{for all such }i .
+\end{equation}
+Indeed, use Markov's inequality and~\eqref{length} for the first two bounds, choosing $C_4$ large and then $C_3$ larger. Apply~\eqref{lowerdir} on both pieces at $Y_i$. Their total cost gives $b(Y_i)+b(x-Y_i)\le C U_N$, which fixes $C_0$ independently of $q,D_0$. By~\eqref{support}, for $u=Y_i,x-Y_i$,
+\[
+ |u|\le \xi\cdot u+C U_N\le d(u)+C\sqrt{NU_N},
+\]
+using $|e-\xi|\le C\sqrt{U_N/N}$. The depth range now gives the two radial restrictions.
+
+Choose $\alpha>0$ small and $K<\infty$ so that $[m+2\alpha,K]$ has positive probability and call weights there heavy. Jacquet's theorem~\cite[Theorem~1.5]{J} yields
+\begin{equation}\label{heavy}
+ \PP\{\text{some geodesic from $u$ to $v$ uses fewer than $c|v-u|$ heavy edges}\}
+ \le C\exp(-c|v-u|).
+\end{equation}
+Use the pattern consisting of one edge with weight in this interval. Its two ends have distinct outward normals, so the pattern is valid also for bounded laws by~\cite[Definition~1.2]{J}. In the ball of radius $C_4 n$ we use the conclusion for all pairs at distance at least $(\log n)^2$, at total failure probability $O(n^{-12})$.
+
+\subsection{How many crossings allow backtracking?}
+
+Say that $i$ is regular at length $w$ if for each $0\le j\le l$ with $|j-j_i|\ge w$,
+\begin{equation}\label{regular}
+ \operatorname{sgn}(j-j_i)\,d(v_j-Y_i)\ \ge\ c_5 |j-j_i| .
+\end{equation}
+Here $c_5>0$ will be fixed below. Use
+\[
+ W=\lceil(\log n)^{10000}\rceil,\qquad
+ \cJ=[n/3,n/2]\cap\Z.
+\]
+Write $\PP_*,\E_*$ for probabilities and expectations including an independent uniform index $i\in\cJ$. The next estimate holds also on translates of this interval by at most $n^{2/5}$ indices.
+
+\begin{lemma}\label{back}
+For $W\le w\le n^{1/20}$,
+\[
+ \PP_*\{i\text{ fails to be regular at }w\}\le C w^{-1/6}+Cn^{-1/4}.
+\]
+\end{lemma}
+\begin{proof}
+Work on~\eqref{bulk} and put $a_1=\lfloor\sqrt w\rfloor$. Except with probability $O(n^{-12})$, every portion of $\pi$ of length $a_1$ and displacement $u$ has cost at least
+\[
+ \max\{a a_1,\ \sigma(u)+\kappa(|u|-d(u))-a_1^{3/5}\}.
+\]
+Apply~\eqref{length} and~\eqref{lower2} throughout the ball. Partition $\pi$ into pieces of length $a_1$ with a final remainder. For some fixed $\eta>0$, any full piece with $d(u)<\eta a_1$ has excess over $\sigma(u)$ at least $c a_1$. For chords of length at most $\zeta a_1$ this follows from the first bound for sufficiently small $\zeta$, and otherwise from the second with $\eta<\zeta/2$. Every other full piece has excess at least $-a_1^{3/5}$. Mark the edges in the poorly directed pieces and in the remainder. The latter has excess at least $-C a_1$. Since the sum of excesses is $T_x-\sigma(x)\le C U_N$, the number of marked edges is bounded by
+\[
+ C(U_N+n a_1^{-2/5}+a_1).
+\]
+An index interval of length at least $w$ on which the depth gain is below $\eta/2$ times the length must contain a fixed positive fraction of marked edges. Indeed discard at most $2a_1$ boundary edges and use the lower bound $-1$ for each depth increment. The union of these intervals contains at most a constant times the number of marked edges in indices. Select disjoint intervals greedily in decreasing order of length and cover by their triple enlargements. Since $j_i$ are distinct, this proves the estimate with $c_5=\eta/2$, using~\eqref{smallQ} for the exceptional probability in~\eqref{bulk}.
+\end{proof}
+
+\section{Information in a crossing}\label{information}
+
+Write $\Delta=(\log n)^{-20}$, $x_i=\Delta\lfloor X_i/\Delta\rfloor$. Use the record $D_i=(Y_i,x_i)$ when $|Y_i|\le N$ and $X_i\le C_6 n$, and a single extra symbol otherwise. Choose $C_6$ large enough that~\eqref{bulk} always gives the ordinary record. There are polynomially many records. Assign each edge the depth of its midpoint. Let $\cF_i^-$ be generated by the weights through depth $i+2W$ and $\cF_i^+$ by those from depth $i-2W$ onwards. Write $\HH$ for discrete entropy, $I$ for mutual information and $\KL$ for relative entropy, all with natural logarithms. We use $\operatorname{av}_i$ for the average over $\cJ$.
+
+\begin{proposition}\label{budget}
+We have
+\[
+  \operatorname{av}_i I(D_i;\cF_i^-)\le C L .
+\]
+\end{proposition}
+
+\subsection{Conditional crossing probabilities}
+
+Put $Z=q(\log n)^4$. Let $G_i$ be the event of~\eqref{bulk}, the simultaneous heavy edge conclusion following~\eqref{heavy}, regularity at length $W$, and $|T_x-h(x)|\le Z$. By Lemma~\ref{back} and the absolute first moment bound,
+\begin{equation}\label{bad}
+ \PP_*(G_i^c)\le C(\log n)^{-4}.
+\end{equation}
+Set $P_i=Y_i$ on $G_i$ and $P_i=\partial$ otherwise. We first prove
+\begin{equation}\label{overlap}
+ \sum_{i\in\cJ}\E\sum_{y\ne\partial}
+       \PP(P_i=y\mid\cF_i^\pm)^2\le C W^2 Z^2 .
+\end{equation}
+
+Clip $T_x-h(x)$ to $[-2Z,2Z]$ and denote the result by $F$. For the minus sign, group the ordinary positions by $k=\lfloor Y_i/W\rfloor\in\Z^3$, with componentwise floors, and write $a_i(k)$ for the conditional probabilities of these groups with $G_i$ imposed. Put $A_i=\E\sum_k a_i(k)^2$. For a group use the set $\cE_{ik}$ of edges with midpoint depth in $[i+3W,i+5W]$ and midpoint within $C_7 W$ of $Wk$, for a large fixed $C_7$. Put
+\[
+ \ell_f=\frac{\one_{\{\tau_f\le m+\alpha\}}}{\nu([m,m+\alpha])},
+ \qquad
+ V_i=\sum_k a_i(k)\sum_{f\in\cE_{ik}}(\ell_f-1).
+\]
+The conditional mean of $V_i$ vanishes and $\E V_i^2\le C W^3 A_i$ by independence and bounded overlap.
+
+The conditional covariance with $\ell_f-1$ is the mean change in $F$ when $\tau_f$ is replaced by a sample conditioned to lie in $[m,m+\alpha]$. Couple by keeping the old weight if it is in this interval and otherwise sampling anew there. The change is nonpositive. On $G_i$ the set for the actual group contains at least $c W$ heavy edges of the path. Indeed take the portion crossing from $i+3.5W$ to $i+4.5W$, starting at the last vertex at or below the first level before first reaching the second. Its depth range places its edges in the strip,~\eqref{regular} bounds the distance to $Y_i$ by $C W$, and~\eqref{heavy} gives the count. Changing each such edge separately decreases $F$ by at least $\alpha$ for large $n$. Thus $-\E FV_i\ge c W A_i$ because the expected weight of the actual group on $G_i$ is $A_i$.
+
+For $M_j^*$ the conditional mean of $F$ through depth $j$, the covariance uses only $M_{i+6W}^*-M_{i+2W}^*$. Cauchy--Schwarz gives
+\[
+ A_i\le C W\,\E (M_{i+6W}^*-M_{i+2W}^*)^2 .
+\]
+Sum the orthogonal increments with multiplicity at most $4W$. Refining the groups only decreases the sum of squares. In reverse order use the strip $[i-5W,i-3W]$ and the same regularity at the same vertex. This proves~\eqref{overlap}.
+
+\subsection{How far from the line?}
+
+For $y$ with $i\le d(y)<i+1$ put $r(y)=|y-d(y)e|$. For $D\ge C Z$ restrict to
+\[
+  y,\ x-y\in\cS_N,\qquad \sqrt{nD}\le r(y)<2\sqrt{nD}.
+\]
+There are at most $C nD$ such vertices for each $i$, as is seen by covering each with its unit cube. If $P_i=y$, then by~\eqref{detour} the two mean costs add to at least $h(x)+cD$. Consequently one of the following must occur.
+\begin{enumerate}
+\item Some path from $0$ to $y$ using only edges through depth $i+2W$ has cost at most $h(y)-c'D$.
+\item Some path from $x$ to $y$ using only edges from depth $i-2W$ onwards has cost at most $h(x-y)-c'D$.
+\end{enumerate}
+Use the two pieces of the geodesic. The first is a first crossing and for the second apply~\eqref{regular}. Each event belongs to the corresponding conditioning field in~\eqref{overlap}. Its probability is bounded by $C(q/D)^\beta$ by the choice of $q$, since the unrestricted time is no larger. For each sign multiply its indicator by the conditional probability of $P_i=y$ and sum in $i,y$. By Cauchy--Schwarz and~\eqref{overlap},
+\begin{equation}\label{ring}
+ \PP_*\{G_i,\ \sqrt{nD}\le r(Y_i)<2\sqrt{nD}\}
+ \le C W Z q^{\beta/2}D^{-(\beta-1)/2}.
+\end{equation}
+The number of possible sites is used only after the sum of squares is bounded.
+
+Take $D_*=(q\log n)^{C_8}$ large enough that the right side is at most one at $D_*$. Use the inner disk of radius $\sqrt{nD_*}$ followed by the rings with $D=4^jD_*$. The ring index, including symbols for the inner disk and $\partial$, has bounded mean and entropy under the averaged law by~\eqref{ring}. Counting sites in each ring yields
+\[
+ \operatorname{av}_i\HH(P_i)\le\log n+C L.
+\]
+Conversely,~\eqref{overlap} gives $\operatorname{av}_i\HH(P_i\mid\cF_i^\pm)\ge\log n-C L$. Indeed put $p_*=\PP_*(G_i)$. Apply Jensen's inequality to the negative logarithm of the conditional probability at the actual ordinary position, under the averaged law conditioned on $G_i$. Its entropy contribution is at least
+\[
+ p_*\log\left(\frac{p_*|\cJ|}{C W^2 Z^2}\right)
+ \ge \log n-C L
+\]
+by~\eqref{bad}. Thus $\operatorname{av}_i I(P_i;\cF_i^\pm)\le C L$.
+
+\subsection{Splicing at a crossing}
+
+For each $i$ sample $P_i$ from its law and then draw two independent environments given that same symbol. Superscripts $1,2$ label the two samples. Keep edges with both endpoints of depth at most $i-6$ from sample one, and edges with both endpoints of depth at least $i+6$ from sample two. Fill all remaining edges independently with fresh weights. The relative entropy of the resulting law, including $i$, with respect to the ordinary law with uniform $i$ is at most $CL$. Indeed retain $P_i$ in the comparison, giving it its true distribution independently of the noise given $i$ in the reference experiment. The two retained sets are conditionally independent and the two relative entropies add. Their averages are bounded by the information estimates just proved. Drop the symbol by data processing.
+
+On $P_i\ne\partial$, the spliced time satisfies
+\[
+ \widetilde T_x\le X_i^1+T_x^2-X_i^2+J,
+ \qquad \E_*\left[\one_{P_i\ne\partial}\log(1+J)\right]\le C\log W.
+\]
+To see this, stop the first path just before it first leaves the lower half-space and start the second at its last entry vertex into the upper half-space. These vertices are within $C W$ of the common crossing by~\eqref{regular}. Take the exit and entry edges and connect their inner ends in the open strip. To construct the connection, step along a signed coordinate of largest depth increment towards the middle from either end until within one of $i$. Between the new ends follow a coordinate staircase within distance two of the straight line. Such a staircase is obtained by performing each coordinate step when linear interpolation reaches the next integer, resolving simultaneous steps in fixed order. The connection uses at most $C W$ fresh edges and can be fixed before seeing them. For its cost $J$, use $\E\tau_f^\gamma<\infty$ for $0<\gamma<1/6$ and $(\sum t_j)^\gamma\le\sum t_j^\gamma$ for $t_j\ge0$. This gives the logarithmic estimate by Jensen's inequality.
+
+For probabilities $P\ll P_0$ we use
+\begin{equation}\label{gibbs}
+ \E_P B\le \KL(P\Vert P_0)+\log\E_{P_0}\exp(B),
+\end{equation}
+by Jensen's inequality with the likelihood ratio. Apply this to $\log(1+|\widetilde T_x-h(x)|/q)$. The exponential moment on the right is at most three. On ordinary symbols, $X_i^2-X_i^1\le |\widetilde T_x-h(x)|+Z+J$. By exchangeability,
+\[
+ \E_*\left[\one_{P_i\ne\partial}\log(1+|X_i^1-X_i^2|)\right]\le CL.
+\]
+Given an ordinary $P_i$, the second rounded cost is independent of the first. Subtract it in units of $\Delta$ and compare the distribution of the difference with the probability proportional to $(1+|j|)^{-2}$ on $\Z$. This bounds the additional entropy by the mean of $C+2\log(1+|x_i^1-x_i^2|/\Delta)$ on ordinary symbols. On $\partial$ use the polynomial record count and~\eqref{bad}. Thus $\operatorname{av}_i\HH(D_i\mid P_i)\le CL$, proving Proposition~\ref{budget}. \qed
+
+\section{Predicting the recorded time}\label{observe}
+
+We use the partial observations of~\cite[Sections~4--7]{forecasts}. We give the construction for individual edges, with a different restriction on the competing paths. The conditional estimates and the summation over scales below follow the argument there.
+
+\paragraph{Revealing the weights.}
+Independently on each edge declare it active with a fixed small probability $\gamma_0>0$. If active, sample a pair of weights independently, the minus one with law conditioned on $[m,m+\alpha]$ and the plus one with law conditioned on $[m+2\alpha,K]$. A fair bit chooses which to use. On inactive edges draw from the remainder law so that the marginal is $\nu$. Such a $\gamma_0$ exists since both conditional laws have bounded densities with respect to $\nu$. Given all original weights, each heavy edge is active plus with probability $\gamma_0/(2\nu([m+2\alpha,K]))$ independently. Only the original weights are used to choose $\pi$.
+
+Give each active plus edge an independent uniform mark on $[0,1]$. At parameter $0<p\le1$ the partial observation of an edge gives its activity, the pair if active and the weight otherwise. Also give the mark if there is one above $p$. At active edges without a revealed mark, the conditional choices are independent with plus probability
+\begin{equation}\label{theta}
+ \theta=\frac{p}{1+p}.
+\end{equation}
+Decreasing $p$ increases the information, since previously revealed marks remain visible.
+
+Let $\cG_i(a,p)$ comprise the augmented data through depth $i+10$, with only the partial observation at depths at most $i-a$ and the full observation at later depths up to the cutoff. For $b\ge a$ write
+\[
+ \delta(a,b;p)=\operatorname{av}_i I(D_i;\cG_i(b,p)\mid\cG_i(a,p)).
+\]
+For successive disjoint intervals $[a_j,b_j]$ ordered from short to long observation lengths, allowing shared endpoints, and $p_j$ nonincreasing,
+\begin{equation}\label{chain}
+ \sum_j\delta(a_j,b_j;p_j)\le C L .
+\end{equation}
+All these observations are nested. The full augmented data through $i+10$ can be generated from $\cF_i^-$ with independent extra randomness. Apply the chain rule and Proposition~\ref{budget}.
+
+Write $P$ for the actual law including the choice of $i$. For fixed $p$ the reference law $P_a$ keeps $i,D_i,\cG_i(a,p)$ as under $P$ and draws the unobserved data by their ordinary conditional law given $i,\cG_i(a,p)$ alone. In particular it draws the hidden bits with parameter~\eqref{theta}. On $i,D_i,\cG_i(b,p)$ the relative entropy of $P$ with respect to $P_a$ is $\delta(a,b;p)$. We use $\E_a$ for expectation under $P_a$. The total variation distance on these observations is at most $\sqrt{\delta(a,b;p)/2}$ by Pinsker's inequality.
+
+\subsection{A restriction on suffixes}
+Set $W'=\lceil Q^{40}\rceil$. For the ordinary record $(y,u)$ at $i$, let $X_i'(y)$ be the minimum cost of a simple path from $0$ to $y$ subject to two restrictions.
+\begin{enumerate}
+\item All vertices have depth at most $i+5$.
+\item For every vertex $v$ on the path the number of steps from $v$ to $y$ along it is at most
+\begin{equation}\label{cone}
+ D_1\big(d(y)-d(v)+2W'\big).
+\end{equation}
+\end{enumerate}
+Here $D_1$ is a large fixed constant. A coordinate staircase along the segment is admissible since $d(y)\ge n/4$, $|y|\le N\le2n$. Indeed the remaining length at interpolation parameter $t$ is at most $\sqrt3(1-t)|y|+3$ and the remaining depth is at least $(1-t)d(y)-2$. The set of paths is finite. At a regular crossing at length $W'$ the original prefix to $Y_i$ is admissible when the record is ordinary and $D_1\ge 1/c_5$. For a suffix shorter than $W'$ use the buffer $2W'$.
+
+Two consequences of the restriction will be used. First, for $r\gg W'$ a path uses at most $Cr$ edges with midpoint depth above $i-4r$. Apply~\eqref{cone} at the first such edge. Second, suppose $i$ and $i+s$ are regular at length $W'$ with ordinary records and $s\ge 3W'$. Any admissible prefix to $Y_i$ can be extended along the original segment to $Y_{i+s}$ and then simplified by erasing loops. It stays below the new cutoff by the first crossing property. For old vertices add the length of the segment to~\eqref{cone}. By regularity at $i+s$ this length is at most $D_1 d(Y_{i+s}-Y_i)$, so the bound holds with the new target. For vertices on the segment use regularity at $i+s$ directly. Erasing loops preserves the bound and cannot increase cost.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.18cm,y=.75cm,>=Stealth,font=\small]
+\draw[level,densely dotted] (0,-1.7)--(0,2.1);
+\draw[level,densely dotted] (3,-1.7)--(3,2.1);
+\draw[level,densely dotted] (6,-1.7)--(6,2.1);
+\fill[shell] (0,-1.4) rectangle (3,1.8);
+\draw[outward,very thick] (-2,-.54)--(-1.6,.24)--(-1.1,.12)--(-.6,.62)--(.6,.4)--(1.25,1.1)--(2.42,.65)--(2.27,.14)--(3,.1);
+\draw[level,thick,dashed] (-2,-.54)--(-1.12,-.9)--(-.55,-.11)--(.42,-.45)--(1.22,.3)--(1.72,-.1)--(2.29,-.55)--(3,.1);
+\draw[inward,very thick] (3,.1)--(3.35,-.32)--(3.15,-.88)--(4.34,-.6)--(4.62,.65)--(5.2,.23)--(5.4,.86)--(6,1);
+\draw[level,thick] (6,1)--(6.6,.47)--(7.05,.73);
+\fill (3,.1) circle(1.8pt) node[above right]{$Y_i$};
+\fill (6,1) circle(1.8pt) node[above right]{$Y_{i+s}$};
+\node[below] at (0,-1.69) {$i-a$};
+\node[below] at (3,-1.69) {$i$};
+\node[below] at (6,-1.69) {$i+s$};
+\node[outward,above] at (.8,1.8) {admissible prefix};
+\node[inward,above] at (4.72,1.8) {old segment};
+\end{tikzpicture}
+\caption{At fixed left boundary $i-a$ the same hidden weights can be used to predict two arrivals. A competing prefix in blue can replace the dashed prefix. The suffix bound~\eqref{cone} lets us retain the red segment, even with short backward steps.}
+\label{fig:prefix}
+\end{figure}
+
+\subsection{Comparison along the path}
+
+At a fixed ordinary record $(y,u)$ put
+\begin{equation}\label{prediction}
+ \begin{split}
+ V(g')&=\exp\big(-\max(g',-Q)/Q\big)+n^{-100},\\
+ H_i(a;y,u)&=-Q\log\E[V(X_i'(y)-u)\mid\cG_i(a,p)].
+ \end{split}
+\end{equation}
+For the extra symbol use zero. Evaluate at $D_i$ only after computing the conditional mean for the fixed record, writing $H_i(a)$ for this evaluation. Thus the average in~\eqref{prediction} uses the ordinary hidden bits even under $P$. The function $-Q\log V$ is nondecreasing and $1$-Lipschitz. All predictions have absolute value at most $C Q\log n$.
+
+Write
+\[
+ M_i(a,b)=H_i(b)-H_i(a),\qquad R_i(a,s)=H_i(a)-H_{i+s}(a+s)
+\]
+for the same $p$. We use $n^{1/10}\le a\le b\le n^{2/5}$ and $n^{1/10}\le s\le n^{2/5}$, taking all lengths integral. Put $\epsilon_n=\Delta+n^{-1/5}$.
+
+\begin{lemma}\label{move}
+Under $P_a$ the process $\exp(-M_i(a,b)/Q)$ is a mean-one martingale in $b$ for the observations including $i,D_i$. Under $P$,
+\begin{align}
+ \E_* (R_i(a,s))_- &\le C\epsilon_n,\label{sign}\\
+ \E_*|R_i(a,s)| &\le -\E_* M_i(a,a+s)+C\epsilon_n.\label{drift}
+\end{align}
+Moreover
+\begin{equation}\label{translate}
+ M_i(a,b)-M_{i+s}(a+s,b+s)=R_i(b,s)-R_i(a,s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The martingale assertion follows by conditioning at the fixed record. On~\eqref{bulk} and regularity at both levels at length $W'$, use the same hidden choices through $i-a$ for the two predictions. The actual segment after $Y_i$ stays strictly beyond $i-a$ by regularity at $i$. The additional data to the right in the later prediction are beyond the earlier confined problem. The admissible extension proved above gives, for every common sample,
+\[
+ X_{i+s}'(Y_{i+s})-x_{i+s}
+ \le X_i'(Y_i)-x_i+2\Delta .
+\]
+Indeed the segment costs $X_{i+s}-X_i$. Use this inequality inside~\eqref{prediction}. The exceptional probability by Lemma~\ref{back} and~\eqref{bulk} is at most $C(Q^{-40/6}+n^{-1/4})$, costing at most $C\epsilon_n$ in expectation by~\eqref{smallQ}. This proves~\eqref{sign}. Shifting the average of $H_{i+s}(a+s)$ costs at most $C Qs\log n/n\le C\epsilon_n$. This gives~\eqref{drift}. Identity~\eqref{translate} is algebraic.
+\end{proof}
+
+
+\section{How the prediction changes}\label{transport}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.38cm,y=1cm,>=Stealth,font=\small]
+\fill[shell] (0,.18) rectangle (1,2.52);
+\foreach \x/\lab in {0/{i-2r},1/{i-r},2/i,3/{i+r},4/{i+2r}}{
+\draw[level,densely dotted] (\x,.02)--(\x,2.66);
+\node[below] at (\x,.02) {$\lab$};}
+\foreach \y/\x/\lab in {2.28/2/{[r,2r]},1.36/3/{[2r,3r]},.44/4/{[3r,4r]}}{
+ \draw[outward,very thick] (0,\y)--(1,\y);
+ \draw[inward,thick,->] (1,\y)--(\x,\y);
+ \fill[outward] (0,\y) circle(1.5pt);
+ \fill[outward] (1,\y) circle(1.5pt);
+ \node[right] at (4.38,\y){$\lab$};}
+\node[outward,above] at (.5,2.65){new data};
+\node[level,above] at (5,2.65){observation lengths};
+\end{tikzpicture}
+\caption{A strip stays fixed in space when the observation point moves to the right. After averaging in $i$, the two lower rows can be read at a common observation point. The corresponding changes then belong to consecutive intervals of one martingale after exponentiation.}
+\label{fig:move}
+\end{figure}
+
+\subsection{Conditional moments}\label{moments}
+
+In the following estimates $n^{1/10}\le r/4$, $4r\le n^{2/5}$, $r/4\le a\le b\le4r$ and
+\[
+ \lambda=pr,\qquad 1\le\lambda\le Q^2.
+\]
+Use $\mathcal A_i(a)$ for the data $i,D_i,\cG_i(a,p)$.
+
+\begin{lemma}\label{mgf}
+Under $P_a$, conditionally on $\mathcal A_i(a)$, the mean $\overline M$ of $M=M_i(a,b)$ satisfies
+\[
+ 0\le \overline M\le C\lambda/Q.
+\]
+For $|t|\le c$,
+\begin{equation}\label{concentration}
+ \log\E_a\big[\exp(t(M-\overline M))\mid\mathcal A_i(a)\big]
+ \le C\lambda t^2 .
+\end{equation}
+In particular $\E_a\exp(c|M|/\sqrt{\lambda})\le C$, also conditionally.
+\end{lemma}
+\begin{proof}
+Given the initial data the new choices affecting $H_i(b)$ are independent bits of plus probability $\theta$ in~\eqref{theta}. The marks do not affect the integral. Write $F=H_i(b)$ as a function of these bits. It is increasing. In any configuration, write $\Delta_j F$ for the increase on changing a minus to a plus at $j$, setting it to zero on a plus. Then
+\begin{equation}\label{costgrad}
+ 0\le\Delta_j F\le C,\qquad \sum_j(\Delta_j F)^2\le C r .
+\end{equation}
+First fix all choices still averaged over. Each increase in $X_i'$ is at most $K$ since only one bounded choice changes on a simple path. It requires the edge to belong to a common selected minimizing path, which uses at most $Cr$ of these edges by~\eqref{cone}. This proves~\eqref{costgrad} for $X_i'$ and therefore for $-Q\log V(X_i'-x_i)$. For the logarithm of the average, use the probability on the remaining choices with weights proportional to the old $V$. Each increase of $F$ is at most the mean increase of $-Q\log V$ under this common probability, by Jensen's inequality. This proves~\eqref{costgrad}.
+
+Apply entropy tensorization as in Lemma~\ref{rough}. In each paired difference an increase requires the old bit to be minus and the independent bit to be plus. Thus, for $|t|\le c$,
+\[
+ \Ent\exp(t F)\le C\theta t^2 \E\left[\exp(t F)\sum_j(\Delta_j F)^2\right].
+\]
+The expectation here is conditional on the initial data. This proves~\eqref{concentration} by integration. Apply it at $t=-1/Q$ and use the mean-one identity of Lemma~\ref{move} and Jensen's inequality to bound $\overline M$. The final estimate follows since $\lambda/Q\le\sqrt{\lambda}$.
+\end{proof}
+
+There are two uses of small information. Put $\delta=\delta(a,b;p)$. By~\eqref{gibbs} and~\eqref{concentration}, if $\delta\le1$,
+\begin{equation}\label{smallmean}
+ -\E_* M_i(a,b)\le C\sqrt{\lambda\delta}.
+\end{equation}
+Indeed use the negative of the centered change at parameter $c\sqrt{\delta/\lambda}$ and use $\overline M\ge0$. At zero information take a limit. For the second use take $b=a+s$ with $s\ge n^{1/10}$ and tilt $P_a$ on the observations through $b$ by the density $\exp(-M_i(a,b)/Q)$. Denote the resulting probability by $P_a'$. Then
+\begin{equation}\label{tilt}
+ \KL(P\Vert P_a')=\delta+\E_* M_i(a,b)/Q
+ \le\delta+C\epsilon_n/Q
+\end{equation}
+by~\eqref{drift}. All relative entropies here refer to the indicated observations. For any two probabilities $U\ll U_0$,
+\[
+ \E_U\left|\log\frac{\dd U}{\dd U_0}\right|
+ \le\KL(U\Vert U_0)+2\|U-U_0\|_{\rm TV},
+\]
+since the negative part integrates to at most the total variation distance. Subtract the two log likelihoods for $P$ relative to $P_a$ and $P_a'$. By Pinsker's inequality, for $\delta\le1$,
+\begin{equation}\label{terminal}
+ \E_* |M_i(a,b)|/Q\le C\big(\sqrt\delta+\sqrt{\epsilon_n/Q}\big).
+\end{equation}
+
+\subsection{Moving the second moment}
+
+At dyadic integer $r$ in the stated range put
+\[
+ A(r,p)=\frac{1}{pr}\E_r M_i(r,2r)^2,\qquad
+ \delta_r(p)=\delta(r/4,4r;p).
+\]
+Thus $A$ is a second moment under the reference law, uniformly bounded by Lemma~\ref{mgf}.
+
+\begin{proposition}\label{double}
+For $d=\delta_r(p)\le1$ and $T\ge1$,
+\begin{equation}\label{transfer}
+ A(2r,p)\ge A(r,p)-C\left[
+ \frac{\sqrt\lambda}{Q}+T(\sqrt d+\epsilon_n)+\exp(-cT)\right].
+\end{equation}
+\end{proposition}
+\begin{proof}
+In~\eqref{translate} take $a=r,b=2r$ and $s=(j-1)r$ for $j=2,3$. By~\eqref{drift} and~\eqref{smallmean}, the mean absolute value of the right side is at most $C(\sqrt{\lambda d}+\epsilon_n)$. Pass to the function $\Phi_T(v)=\min(v^2,T^2)$ of each change divided by $\sqrt\lambda$. Its Lipschitz constant is $2T$. Shifting the later index back to the original averaging interval costs at most $C T^2r/n$. It suffices to prove~\eqref{transfer} for $T\le \log^2 n$, since for larger $T$ one may use the estimate at $\log^2 n$, absorbing its exponential error in $T\epsilon_n$. In this range the shift error is at most $C T\epsilon_n$.
+
+We justify the replacement of the actual laws by the reference laws at $r$ and $2r$, respectively. Under either reference law the normalized change $Z$ has $\E\exp(c|Z|)\le C$ by Lemma~\ref{mgf}, conditioning first at $jr$ for the later changes. For $|u|\le c'/T$,
+\[
+ \log \E\exp\big(u(\Phi_T(Z)-\E\Phi_T(Z))\big)\le C u^2 .
+\]
+Indeed $\Phi_T(Z)\le T|Z|$ and the second-order remainder is bounded in expectation by $C u^2$ using $\Phi_T(Z)^2\le Z^4$. Applying~\eqref{gibbs} at $|u|=c'\sqrt d/T$ costs $CT\sqrt d$ in the mean, since the observations used have relative entropy at most $d$. Removing the cutoff under the reference laws costs at most $C\exp(-cT)$. Consequently, for $M_j=M_i(jr,(j+1)r)$,
+\[
+ \E_{2r} M_j^2/\lambda\ge A(r,p)-C\left[T(\sqrt d+\epsilon_n)+\exp(-cT)\right],
+ \qquad j=2,3 .
+\]
+The two changes are now at the same target in the same experiment. Their sum is $M_i(2r,4r)$. Given the observations through $3r$, the conditional mean of $M_3$ is between zero and $C\lambda/Q$ by Lemma~\ref{mgf}. Hence $\E_{2r} M_2 M_3\ge-C\lambda^{3/2}/Q$. Squaring the sum and dividing by $2\lambda$ proves~\eqref{transfer}.
+\end{proof}
+
+
+\section{One local saving}\label{base}
+
+We show that the predictions fluctuate at the beginning of the iteration.
+\begin{proposition}\label{plant}
+One can fix $D_0$ in~\eqref{smallQ}, $d_0>0$ and $c_0>0$ so that for all large $n$ and all the dyadic $r$ under consideration,
+\begin{equation}\label{baseassert}
+ p=1/r,\qquad \delta_r(p)\le d_0
+ \quad\Longrightarrow\quad A(r,p)\ge c_0 .
+\end{equation}
+\end{proposition}
+
+\subsection{The lower truncation}
+
+For $k$ uniform on a translate of $\cJ$ by at most $n^{2/5}$, use the actual record and data at $k$ with observation length $a$ in our range. For a draw of the ordinary hidden choices in that prediction let
+\[
+ G=X_k'(Y_k)-x_k,\qquad Z_k=\E_{\rm hid} V(G)
+\]
+on an ordinary record, taking $G=0$ on the extra symbol. For any fixed $\omega>0$ one may choose $C_\omega$ independently of $D_0$ so that for all large $n$,
+\begin{equation}\label{lowerZ}
+ \PP_*\{Z_k<(q\log n)^{-C_\omega}\}\le\omega .
+\end{equation}
+Here the star includes the indicated shifted average.
+
+Indeed the mean relative entropy between the actual conditional law of the hidden choices given the data and record and the ordinary conditional law given the data is at most $CL$, using only edges through depth $k+10$. This follows from Proposition~\ref{budget} and the chain rule, since the full augmented data are obtained from $\cF_k^-$ with independent extra randomness. Shifting the average costs $O(n^{-3/5}\log n)$ using the polynomial record count. Under the actual law $|G|\le\Delta$ with probability tending to one by~\eqref{bulk} and Lemma~\ref{back} at length $W'$. Thus, except on a set of record and data pairs of probability at most $\omega$, the actual conditional probability of $|G|\le1$ is at least $1/2$ and the conditional relative entropy is at most $C_\omega L$. For an event of actual probability $u$ and reference probability $v$ the entropy is at least $u\log(1/v)-\log2$. This gives~\eqref{lowerZ} by increasing $C_\omega$.
+
+We also have
+\begin{equation}\label{lowclip}
+ \E_*\PP_{\rm hid}\{G<-Q+\alpha\}\le Cq/Q+C Q^{-40/6}+Cn^{-1/4}.
+\end{equation}
+Replace the hidden choices of the original environment using the ordinary conditional law. The resulting environment, without conditioning on the record, has the original law. On~\eqref{bulk} and regularity at length $W'$ the original suffix from $Y_k$ stays strictly beyond the changed region. Hence the new full time is at most $T_x+G+2\Delta$ by concatenation. Apply the absolute first moment bound around $h(x)$ to both full times, and use Lemma~\ref{back} for the original crossing. This argument always uses the record from the old environment.
+
+Choose $D_0$ sufficiently large after $\omega,C_\omega$. By~\eqref{lowerZ},~\eqref{lowclip} and Markov's inequality, with probability at least $1-2\omega$,
+\begin{equation}\label{unsaturated}
+ \E_{\rm hid}\!\left[\exp(-\max(G,-Q)/Q)\,\one_{\{G\ge -Q+\alpha\}}\right]
+ \ge Z_k/2.
+\end{equation}
+Indeed the exponential is at most $\exp(1)$ and the floor $n^{-100}$ is negligible compared with the lower bound for $Z_k$ by~\eqref{smallQ}.
+
+\subsection{Resampling the strip}
+Take $p=1/r$, $a=r/4$, $s=7r/4$, $k=i-s$, so that $k-a=i-2r$. In the actual experiment refresh the hidden choices of the observation at $i,r$ on edges with midpoint depth in
+\[
+ [i-1.65r,i-1.45r]\ \subset\ (i-2r,i-r].
+\]
+Draw them independently by~\eqref{theta}, including the conditional marks. Denote the new quantities with a hat. In particular the data at length $r$ are unchanged and $D_i$ is still the old record. The strip starts strictly after $k+10$, so the earlier prediction at $k,a$ is unaffected.
+
+With probability at least $\eta>0$ independent of $r,n,D_0$, the cost of the old geodesic segment between $Y_k$ and $Y_i$ in the new medium drops by at least $\alpha$. Indeed, off an event of probability tending to zero,~\eqref{bulk} holds with regularity at both levels at length $W'$ and the simultaneous conclusion of~\eqref{heavy}. The segment then has length at most $Cr$. Its portion crossing from $i-1.6r$ to $i-1.5r$, taken as in the proof of~\eqref{overlap}, contains at least $cr$ heavy edges inside the strip. Given the original weights, each heavy edge changes to minus with probability at least $c p$, including the chance of being active plus and of having a hidden mark. Indeed the conditional probability of being active plus is fixed, and the remaining factor is $p/(1+p)$. At every edge the chance of a change is at most $p$, and the trials are independent conditional on the original weights. There is therefore probability bounded below of exactly one such heavy edge changing and no other edge of the segment changing.
+
+On this event and the stated regularity events, for every common sample through $i-2r$ the extension in Section~\ref{observe} gives
+\[
+ \widehat X_i'(Y_i)-x_i\le X_k'(Y_k)-x_k-\alpha+2\Delta .
+\]
+Take $\omega<\eta/20$ in~\eqref{unsaturated}. At least half the earlier mean weight gains a factor of $\exp(\alpha/(2Q))$, and the other exponential weights do not decrease. Taking the logarithm proves, with probability at least $3\eta/4$ for large $n$,
+\[
+ \widehat H_i(2r)\le H_k(a)-c_8
+\]
+for a fixed $c_8>0$.
+
+\begin{proof}[Proof of Proposition~\ref{plant}]
+By~\eqref{drift},~\eqref{smallmean} and the boundary cost of shifting the average,
+\[
+ \E_* |H_k(a)-H_i(2r)|\le C(\sqrt{d_0}+\epsilon_n).
+\]
+For $d_0$ sufficiently small, with probability at least $\eta/2$ we thus have
+$\widehat H_i(2r)\le H_i(2r)-c_8/2$.
+Since $H_i(r)$ is unchanged, one of the two changes relative to it has absolute value at least $c_8/4$. The joint law of the record and observations through $2r$ is within $\sqrt{d_0/2}$ in total variation of the reference law at $r$. The same holds after the refresh since it preserves that reference law. Decreasing $d_0$ once more proves~\eqref{baseassert}.
+\end{proof}
+
+\section{Counting the changes in information}\label{end}
+
+Fix a small $\tau>0$ and set $m_0=\lfloor\log_2(\tau Q^2)\rfloor$. For a dyadic $r_0$ between $n^{3/20}$ and $n^{1/4}$, put
+\[
+ p=1/r_0,\qquad r_j=2^j r_0,\qquad d_j=\delta_{r_j}(p),\qquad 0\le j\le m_0 .
+\]
+All the preceding ranges hold for large $n$ by~\eqref{smallQ}. The sum of $\sqrt{pr_j}/Q$ over this list is at most $C\sqrt\tau$. Fix $\tau$ so small that its total contribution to the error in~\eqref{transfer} is at most $c_0/8$.
+
+At the last index, $pr_{m_0}\ge\tau Q^2/2$. By~\eqref{terminal}, if $d_{m_0}$ is sufficiently small depending on $\tau,c_0$, we have
+\[
+ A(r_{m_0},p)\le c_0/4 .
+\]
+Indeed the actual change divided by $\sqrt{pr_{m_0}}$ is small in mean absolute value, and the total variation comparison transfers smallness in probability to the reference experiment. The uniform exponential tail of Lemma~\ref{mgf} then gives the second moment assertion.
+
+We claim
+\begin{equation}\label{perlist}
+ \sum_{j=0}^{m_0}d_j\ge \frac{c}{m_0\log^2(2+m_0)}.
+\end{equation}
+We may assume all $d_j$ smaller than the fixed thresholds at the two ends of the list and at most one. Proposition~\ref{plant} gives $A(r_0,p)\ge c_0$. Apply Proposition~\ref{double} at steps up to $m_0-1$, with $T=C_9\log(2+m_0)$. For $C_9$ large the total exponential error is at most $c_0/8$. The total error from $\epsilon_n$ tends to zero since $m_0=O(\log n)$. The two end bounds now give
+\[
+ c\le \log(2+m_0)\sum_{j=0}^{m_0}\sqrt{d_j}.
+\]
+Cauchy--Schwarz proves~\eqref{perlist}.
+
+Finally fix $j$ and sum $d_j$ over the choices of $r_0$. The intervals $[r_j/4,4r_j]$ have bounded overlap and $p$ decreases as $r_0$ increases. Split the dyadic indices of $r_0$ into four classes modulo four and apply~\eqref{chain} in each class. The sum is at most $CL$. There are at least $c\log n$ choices of $r_0$, so~\eqref{perlist} gives
+\[
+ c\log n\le C L m_0^2\log^2(2+m_0)
+       \le C L^3(\log\log n)^2 .
+\]
+Since $L=\log q+\log\log n$, the last bound proves Theorem~\ref{oneway}. \qed
+
+\paragraph{Where the lower bound loses power.}
+For a positive power of $N$ one would need a lower bound of order $\log n$ for $L$. Two losses in the last argument concern the length $m_0$ of a list. A change of fixed size can accumulate in many small steps in~\eqref{perlist}. Then~\eqref{chain} pays for the information separately at each offset $j$. Neither loss involves the rough rate in Lemma~\ref{rough}.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{BLM} S.~Boucheron, G.~Lugosi and P.~Massart, \emph{Concentration Inequalities}, \href{https://doi.org/10.1093/acprof:oso/9780199535255.001.0001}{Oxford University Press, 2013}.
+
+\bibitem{DHSc} M.~Damron, J.~Hanson and P.~Sosoe, \emph{Subdiffusive concentration in first-passage percolation}, \href{https://doi.org/10.1214/ejp.v19-3680}{Electron.\ J.\ Probab. \textbf{19} (2014), 1--27},
+\href{https://arxiv.org/abs/1401.0917v2}{arXiv:1401.0917v2}.
+
+\bibitem{DK} M.~Damron and N.~Kubota, \emph{Rate of convergence in first-passage percolation under low moments}, \href{https://doi.org/10.1016/j.spa.2016.04.001}{Stochastic Process.\ Appl. \textbf{126} (2016), 3065--3076},
+\href{https://arxiv.org/abs/1406.3105v3}{arXiv:1406.3105v3}.
+
+\bibitem{J} A.~Jacquet, \emph{Geodesics cross any pattern in first-passage percolation without any moment assumption and with possibly infinite passage times}, \href{https://doi.org/10.1016/j.spa.2024.104496}{Stochastic Process.\ Appl. \textbf{179} (2025), 104496},
+\href{https://arxiv.org/abs/2310.04091v1}{arXiv:2310.04091v1}.
+
+\bibitem{K86} H.~Kesten, \emph{Aspects of first passage percolation}, \href{https://doi.org/10.1007/BFb0074919}{in \'Ecole d'\'Et\'e de Probabilit\'es de Saint-Flour XIV--1984, Lecture Notes in Math.\ \textbf{1180}, Springer, 1986, 125--264}.
+
+\bibitem{NP} C.~M.~Newman and M.~S.~T.~Piza, \emph{Divergence of shape fluctuations in two dimensions}, \href{https://doi.org/10.1214/aop/1176988171}{Ann.\ Probab.\ \textbf{23} (1995), 977--1005}.
+
+\bibitem{TY} H.~V.~Tran and Y.~Yu, \emph{Optimal convergence rate for periodic homogenization of convex Hamilton--Jacobi equations}, \href{https://arxiv.org/abs/2112.06896}{arXiv:2112.06896}.
+
+\bibitem{shells} \emph{A variance lower bound in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261214T124358Z/shells.pdf}{Companion manuscript, version~1}.
+
+\bibitem{widths} \emph{Transverse widths and fluctuations in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261214T130444Z/widths.pdf}{Companion manuscript, version~1}.
+
+\bibitem{forecasts} \emph{A lower bound for fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261214T150753Z/forecasts.pdf}{Companion manuscript, version~1}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

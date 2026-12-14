@@ -1,0 +1,46 @@
+# Three-dimensional first-passage percolation
+
+Private research archive. These are AI-written research manuscripts under review. The authoring agent has checked the arguments and rendered pages. There has been no independent review or Lean verification of the full arguments.
+
+The fluctuation exponent here refers to the square root of the variance of passage time. An exponent near $0.24$ is a numerical target suggested by related growth models, including [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638). Identifying exponents between models would require a universality result.
+
+## Reading guide
+
+- [Braids](papers/braids-v1/braids.pdf) gives a proposed upper exponent strictly below $1/3$ for specific rotationally invariant continuum metrics, including monotone functions of smoothed white noise. The proof uses rotations and two transverse directions.
+- [Widths](papers/widths-v1/widths.pdf) gives a proposed lattice upper bound of order $n^{1/3+o(1)}$ under a quadratic support condition in one transverse direction. There is always at least one such direction.
+- [Observations](papers/layers-v1/layers.pdf) strengthens the lower estimates of [Forecasts](papers/forecasts-v1/forecasts.pdf) and [Planes](papers/planes-v1/planes.pdf). The lower bound grows faster than all powers of the logarithm. In the continuum it applies at every sufficiently large distance. On the lattice it applies to a maximum in each large annulus.
+- [Shells](papers/shells-v1/shells.pdf) gives a shorter argument for a weaker lattice lower bound via exploration from the two ends.
+
+The [detailed guide](THREE.md) explains the scope of each result and what the finite checks test.
+
+## PDFs, sources and timestamps
+
+| Manuscript | Files | Submitted in UTC | Bitcoin block |
+|---|---|---|---|
+| [Observations v1](papers/layers-v1/layers.pdf) | [TeX](papers/layers-v1/layers.tex) · [OTS](papers/layers-v1/layers.pdf.ots) · [Report](papers/layers-v1/report.json) | 2026-12-14 16:18:25 | Pending |
+| [Planes v1](papers/planes-v1/planes.pdf) | [TeX](papers/planes-v1/planes.tex) · [OTS](papers/planes-v1/planes.pdf.ots) · [Report](papers/planes-v1/report.json) | 2026-12-14 15:43:10 | Pending |
+| [Forecasts v1](papers/forecasts-v1/forecasts.pdf) | [TeX](papers/forecasts-v1/forecasts.tex) · [OTS](papers/forecasts-v1/forecasts.pdf.ots) · [Report](papers/forecasts-v1/report.json) | 2026-12-14 15:07:53 | 980155 |
+| [Braids v1](papers/braids-v1/braids.pdf) | [TeX](papers/braids-v1/braids.tex) · [OTS](papers/braids-v1/braids.pdf.ots) · [Report](papers/braids-v1/report.json) | 2026-12-14 14:04:33 | 980149 |
+| [Widths v1](papers/widths-v1/widths.pdf) | [TeX](papers/widths-v1/widths.tex) · [OTS](papers/widths-v1/widths.pdf.ots) · [Report](papers/widths-v1/report.json) | 2026-12-14 13:04:44 | 980137, 980138 |
+| [Shells v1](papers/shells-v1/shells.pdf) | [TeX](papers/shells-v1/shells.tex) · [OTS](papers/shells-v1/shells.pdf.ots) · [Report](papers/shells-v1/report.json) | 2026-12-14 12:43:58 | 980137, 980138 |
+
+### PDF digests
+
+SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
+
+```text
+9124b4ce4ddd4898de47cfc35e15acb3453e02efd0c9f019b437e6fb85132513  papers/layers-v1/layers.pdf
+e1f87bf0522c2e6db70e210530d3f252a7bad679a59db6a44185254698a8ffb4  papers/planes-v1/planes.pdf
+97d9d30d61192c01cdcd1aa43a26a290009941bb00e9ad31bf1e93a21d05e1d6  papers/forecasts-v1/forecasts.pdf
+79f26f11a372e53ec7d7fb51bb3a576c0b5a8153212604ca828c5ce35a26a42a  papers/braids-v1/braids.pdf
+4dec334df7434ebd4e504bcdc6d54c9209d3c43a1fec864dda4cf4a06021117f  papers/widths-v1/widths.pdf
+bc0608a037818ec21d1057dbed58c22613bde953b12b419a311db0b90d621c29  papers/shells-v1/shells.pdf
+```
+
+## Verification
+
+Each directory preserves one version of a PDF, its LaTeX source, a manifest and separate OpenTimestamps receipts for all three files. Submission times record the start of the corresponding timestamp submission. A pending receipt records calendar acknowledgments. A block number indicates that the PDF receipt was replayed against a Bitcoin header. Header hashes and heights were compared through Blockstream and mempool.space. Full-node chain validation is outside this check.
+
+Run `python3 verify.py` for offline file, digest and header checks. With the Python OpenTimestamps client installed, `python3 verify.py --receipts` also replays the receipt operations. The [archive manifest](SHA256SUMS) covers the stored versions, including reports. For independent chain verification use `ots verify` with a local Bitcoin node.
+
+The six original 3D manuscripts are preserved byte for byte. Older links inside them may refer to a former archive. Use the versions listed here by title. The [small calculations](checks/) test specific identities and finite examples. A hash, a timestamp and a finite calculation each serve a different purpose. None establishes a mathematical proof.
