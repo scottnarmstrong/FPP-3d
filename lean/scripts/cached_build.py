@@ -63,7 +63,7 @@ def validate(deps, replay):
             print("Checking", src, flush=True)
             subprocess.run([*lean, "-o", target, src], env=env, check=True)
             exports.extend(re.findall(
-                r"(?m)^(?:noncomputable )?(?:theorem|lemma|def) ([^\s(:]+)", src.read_text()))
+                r"(?m)^(?:noncomputable )?(?:theorem|lemma|def|abbrev) ([^\s(:]+)", src.read_text()))
         if replay:
             subprocess.run(["nice", "-n", "19", binary / "leanchecker", "-v", "FPP3"], env=env,
                            check=True)
