@@ -1,8 +1,42 @@
 # Three-dimensional first-passage percolation
 
-The dimension here counts all spatial coordinates in the original undirected passage model. The first note treats both settings. The next two concern continuum metrics and the final three concern the cubic lattice. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
+The dimension here counts all spatial coordinates in the original undirected passage model. The first two notes treat both settings. The next two concern continuum metrics and the final three concern the cubic lattice. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
-## A stronger lower bound for both settings
+## A positive lower exponent
+
+[Prism v1](papers/prism-v1/prism.pdf) · [TeX](papers/prism-v1/prism.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+This 27-page paper proposes a power lower bound in two settings.
+
+* On the cubic lattice with independent identically distributed edge times, assume a useful law dominating a positive constant times Lebesgue measure on an interval and a finite second moment for the minimum of six weights. This includes exponential weights. Theorem A gives
+
+$$
+\max_{N/10\le |v|\le N}\sqrt{\operatorname{Var} T(0,v)}\ge N^c
+$$
+
+for every sufficiently large $N$ and some $c>0$. The endpoint can vary with $N$. Theorem B restricts the directions and treats the early side of the distribution under a weaker moment assumption. For an exponential moment, one can take a region within $N^{2/3+o(1)}$ of a ray. On this region [Widths](papers/widths-v1/widths.pdf) gives the upper bound $N^{1/3+o(1)}$.
+
+* In a continuum model the density is a smooth bounded function of white noise convolved with a nonnegative smooth radial kernel of compact support. The density is uniformly positive and the response has bounded first two derivatives with its first derivative everywhere positive or everywhere negative. Theorem C together with [Braids](papers/braids-v1/braids.pdf) gives, for some $c,\varepsilon>0$, all sufficiently large $n$ and every unit vector $e$,
+
+$$
+n^c\le\sqrt{\operatorname{Var} T(0,ne)}\le Cn^{1/3-\varepsilon}.
+$$
+
+The exponents in these bounds are qualitative. Their proofs do not give convergence of a fluctuation exponent or a value near $0.24$.
+
+### How to check the proof
+
+* Section 2 uses the geometry and crossing estimates of [Planes](papers/planes-v1/planes.pdf) and [Forecasts](papers/forecasts-v1/forecasts.pdf). Check both the number of likely records and their conditional probabilities in Lemma 2.1.
+* Sections 3 and 4 compare the prediction at two planes. The derivative in Lemma 4.1 is that of the cost of the chosen path with the path held fixed. The displacement can depend on the partial observations.
+* Section 5 reduces the contradiction to three estimates. The two shorter strips have to be evaluated at the same plane to combine their second moments. Convexity of the correction in (5.5) gives a one-sided inequality.
+* Sections 6–8 bound the error from changing planes. Check the entropy sum for the rectangles in Figure 2 and the martingale estimate (8.3) with the strip fixed as the observation varies.
+* Section 9 estimates the part of each increment left after subtracting a linear function of fresh Gaussians. The square sum over the whole array in (9.10) is crucial. Section 10 uses the independence of the auxiliary Brownian bridges from the record to compare the cosine under two laws. In (10.11) the density of the observed Gaussian coordinates enters the second integration by parts.
+
+### Status
+
+This is an AI-written research manuscript under review. The authoring agent checked the proof and rendered pages and compared two builds byte for byte. [A quadrature test](checks/prism_normal.py) checks (10.8), the identity using (10.11) and the exponential normalization (5.2) with two Gaussian coordinates and a record depending on the terminal input. With 24 quadrature points per axis all three errors are below $3\cdot 10^{-16}$. Reversing the sign and omitting the density derivative cause errors of about $0.0093$ and $0.0017$ respectively. This tests those identities in a finite example. There has been no independent review or Lean verification of the full proof.
+
+## A subpower lower bound for both settings
 
 [Observations v1](papers/layers-v1/layers.pdf) · [TeX](papers/layers-v1/layers.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
 
@@ -35,7 +69,7 @@ $$
 \operatorname{Var} T(0,ne_1) \ge \exp\left(c\,\frac{(\log n)^{1/3}}{(\log\log n)^{2/3}}\right).
 $$
 
-This applies to two continuum models. The first takes one positive density on Poisson balls and another outside them. The second uses a uniformly positive bounded strictly monotone function of white noise smoothed by a nonnegative smooth radial kernel of compact support. These are also examples in Braids. The estimates leave the lower endpoint of the interval for a power exponent at zero. The $1/3$ here is a power of $\log n$ inside an exponential.
+This applies to two continuum models. The first takes one positive density on Poisson balls and another outside them. The second uses a uniformly positive bounded strictly monotone function of white noise smoothed by a nonnegative smooth radial kernel of compact support. These are also examples in Braids. This estimate alone leaves the lower endpoint of the interval for a power exponent at zero. The $1/3$ here is a power of $\log n$ inside an exponential.
 
 ### How to check the proof
 
