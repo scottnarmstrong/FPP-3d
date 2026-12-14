@@ -111,7 +111,10 @@ a signed mean and two error terms. The [horizontal comparison](docs/TerminalRow.
 now gives a vanishing terminal square along the hypothetical sequence
 with subpower fluctuations. The [two endpoint estimates](docs/EndpointCharge.md)
 hold on the same sequence. One still needs to control the initial
-regret and the accumulated changes across the rows.
+regret and the accumulated changes across the rows. The [resulting obstruction](docs/Obstruction.md)
+reduces the lower power to two estimates on one sequence. They concern
+total regret and a signed sum of differences between the reference
+squares and bounded cosine tests.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -142,8 +145,8 @@ production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/7
 passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
 modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
-Targeted replay of 104 additional modules and axiom checks of their
-451 public declarations bring the totals to 326 and 1,367.
+Targeted replay of 115 additional modules and axiom checks of their
+480 public declarations bring the totals to 337 and 1,396.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
