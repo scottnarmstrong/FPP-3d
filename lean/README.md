@@ -83,9 +83,12 @@ bounds the probability that a random change lowers the prediction.
 It retains explicit costs for low energy, bad draws, alignment and
 prediction errors. The [average over the middle planes](docs/TripSaving.md)
 has a fixed positive lower bound on the probability of saving, assuming
-the stated variance and numerical inequalities. Showing these conditions
-at the required scales and converting the saving to a second moment of
-the reference predictions are further steps.
+the stated variance and numerical inequalities. The [explicit choices](docs/FirstScales.md) now verify these
+inequalities for the first observation level throughout a band of
+strip lengths and remaining variances, for a sufficiently large
+distance and record budget satisfying the stated bounds. The next
+steps include applying them along the contradiction sequence and
+passing from the saving to a second moment of the reference predictions.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -116,6 +119,8 @@ production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/7
 passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
 modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
+Targeted replay of seven additional modules and axiom checks of their
+33 public declarations bring the totals to 229 and 949.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
