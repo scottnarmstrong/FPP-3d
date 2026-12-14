@@ -2,6 +2,39 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## A prescribed lattice endpoint
+
+[Fixed v1](papers/fixed-v1/fixed.pdf) · [TeX](papers/fixed-v1/fixed.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+The 25-page paper assumes a useful law on the cubic lattice with an exponential moment and a uniform component on an interval. Fix a direction $e$ and a supporting form $g$ at $e$. Under the **additional shape assumption**
+
+$$
+\mu(e+z)-g(e+z)\asymp |z|^2
+\qquad (z\perp e,\ |z|\text{ small}),
+$$
+
+Theorem A proposes that for some $\sigma>0$ the maximal probability of an interval of length $n^\sigma$ tends to zero for the passage time to the nearest lattice point $x_n$ to $ne$. This gives, for some $\alpha>0$,
+
+$$
+n^\alpha\le\sqrt{\operatorname{Var} T(0,x_n)}\le n^{1/3+o(1)} .
+$$
+
+The lower quadratic inequality holds at a minimizing direction of the norm on the Euclidean unit sphere. We do not know the upper quadratic inequality there. [Ridges](papers/ridges-v1/ridges.pdf) addresses differentiability. It leaves this curvature question open.
+
+Theorems B and C compare the square root of the variance, the exponential norm of the error from the time constant and the bias of the mean to within factors $n^\eta$ for every $\eta>0$. They apply more generally under (1.4)–(1.5). For example, the defect can be comparable to $|z_1|^{p_1}+|z_2|^{p_2}$ with $p_i>1$ and $1/p_1+1/p_2\ge 1$. Theorem D relates the upper wandering exponent in coordinate $i$ to the upper passage-time exponent $\chi_+$ by $1-(1-\chi_+)/p_i$. If the fluctuation exponent exists, the corresponding wandering bounds hold for all simple geodesics with probability tending to one. The paper does not prove existence of that exponent.
+
+### How to check the proof
+
+* Section 2 uses Theorem B of [Ridges](papers/ridges-v1/ridges.pdf) for growth and the argument of Sections 5–7 of [Widths](papers/widths-v1/widths.pdf) for the tail parameter. Check how the maximization in (2.3) bounds other displacements.
+* Sections 3–5 exclude an off-axis maximum. Look for uniformity of (5.5) on the random pieces, and the use of the same mesh after dividing the longer path in Figure 1.
+* Section 6 takes a continuous limit with independent time intervals. Section 7 proves that every trip has unbounded upper support. The key is to delete one step, translating the rest of the trip in both time and space. The expected change in Section 7.3 can then be summed over lengths.
+* Sections 8 and 9 localize every nearly optimal crossing. The exterior of the bounded region must be included in the positive association argument. Check that the constants in Lemma 9.2 are independent of the smaller records used after (9.8). The argument also covers finite sets of destinations with deterministic prices.
+* Sections 10 and 11 use translated cylinders. In Section 10 the two rows are independent, with positive association within a row. In Section 11 compare translated trips using both end pieces, so that the linear costs cancel.
+
+### Status
+
+The authoring agent reviewed the proofs and compared two builds byte for byte. An [exact check](checks/fixed_insertion.py) enumerates 4,672 configurations of a directed model on a cycle of three sites. It checks the insertion comparison, the sum of the mean differences and the variance inequality. Omitting the spatial translation causes 1,744 failed comparisons. This tests the finite argument on that example. There has been no independent review or Lean verification of the full proof.
+
 ## Regularity of the limit shape
 
 [Ridges v1](papers/ridges-v1/ridges.pdf) · [TeX](papers/ridges-v1/ridges.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)

@@ -66,8 +66,8 @@ The checks trust the installed toolchain and cached dependencies.
 They do not amount to an independent audit of those packages.
 
 The frozen statement has a single approved provisional body. It is
-quarantined outside the production library. On 2026-12-14 all seven initial
-production modules compiled and passed targeted kernel replay. The 23
+quarantined outside the production library. On 2026-12-14 the first 28
+production modules compiled and passed targeted kernel replay. The 154
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`.
 
