@@ -2,6 +2,20 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Orbits v1
+
+[Paper](papers/orbits-v1/orbits.pdf) · [Source](papers/orbits-v1/orbits.tex) · [Finite checks](checks/orbits_shift.py)
+
+This paper concerns the isotropic Gaussian model. It uses the proposed proofs in Prism, Braids, Sheets and Delta.
+
+Theorem A gives one subsequential limit $D$ whose axial mean, square root of the variance and exponential norm have exponent $\kappa$ at both zero and infinity. To find the law, average over changes of units in logarithmic time and select a single law in the support of an extremizing measure. In Section 2 the upper growth index $\kappa$ of the running maximum bounds the original upper fluctuation exponent from above and is strictly below $1/3$.
+
+* Proposition 4.1 compares two endpoints by forcing a saving near one of them. Proposition 4.2 shifts two quadratic penalties on the same pair of profiles. The estimate for the difference between profile values controls concentration of the crossing position.
+* Theorem B computes the local oscillation of **every** geodesic and of the cost as one endpoint varies. The respective exponents are $(1+\kappa)/2$ for a path, $2\kappa/(1+\kappa)$ for a spatial cost profile and $\kappa$ for time. The lower bounds use many disjoint regions in the last time layer or many independent time steps.
+* Theorem C identifies the collision exponent $(2-4\kappa)/(1+\kappa)$ in this law, without assuming self-similarity. Theorem D gives a condition on growth after a record that would allow the lower growth index to be realized as well. If the two measurements then agreed, the original exponent would exist.
+
+The finite checks use 24,576 pairs of minimization problems with integer costs and verify the necessity of the sign in (4.4). They also illustrate why (7.4) averages a logarithm. They do not address compactness, the probabilistic estimates or uniqueness of the limiting law.
+
 ## A geometric test for the exponent
 
 [Delta v1](papers/delta-v1/delta.pdf) · [TeX](papers/delta-v1/delta.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)

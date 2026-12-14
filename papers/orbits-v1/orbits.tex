@@ -1,0 +1,731 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Exponents in directed limits of first-passage percolation}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Exponents in directed limits of first-passage percolation}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\act}{\mathcal A}
+\newcommand{\law}{\overset{\mathrm{law}}=}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\W}{\mathcal W}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Hit}{\mathsf H}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\col}{\mathsf p}
+\newcommand{\colav}{\mathsf P}
+\newcommand{\qD}{q_D}
+\newcommand{\Varc}[2]{\Var(#1\mid #2)}
+\newcommand{\Fil}{\mathcal F_i}
+\newcommand{\ra}{\mathcal R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\mD}{m_D}
+\newcommand{\VI}{\mathcal V}
+\newcommand{\KK}{\mathsf K}
+\newcommand{\oo}{\operatorname{osc}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\meas}{\mathcal P}
+\newcommand{\kt}{\kappa}
+\newcommand{\diam}{\operatorname{diam}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Exponents in directed limits of\\[2pt] first-passage percolation\par}
+  \vspace{6pt}
+  {\large A choice of scales in three dimensions}
+\end{center}
+\begin{abstract}
+We select a directed limit of isotropic first-passage percolation whose fluctuations have the same exponent $\kt$ at short and long times. We obtain the law by averaging over changes of scale and then selecting an individual limit. Its geodesics have local exponent $(1+\kt)/2$ at every point. Fixing one endpoint, the cost has spatial exponent $2\kt/(1+\kt)$ and time exponent $\kt$, again everywhere. We compute the logarithmic probability of a collision when one resamples the future. The construction uses the power bounds and compactness estimates in companion manuscripts. It leaves open whether the original passage times have a single exponent.
+\end{abstract}
+\tableofcontents
+
+\section{Short trips and long trips}\label{intro}
+
+A limit of rescaled random metrics can still behave differently on different scales. We look for a limit in which one exponent describes both the cost of a long trip and the roughness of a short piece of a path. A helpful feature is that one can change time, space and cost together while fixing the deterministic price of a change of position.
+
+\subsection{The choice of limit}
+
+In $\R\times\R^2$ consider the passage time $\tau$ given by minimizing integrated density over rectifiable curves. Use density $\sigma(f*\W)$ where $\W$ is Gaussian white noise and $f$ is a smooth nonnegative radial function supported in the unit ball with positive integral. The response $\sigma$ is bounded above and bounded away from zero, twice continuously differentiable with bounded first two derivatives, and $\sigma'$ has one strict sign. Normalize the limiting time constant to be the Euclidean norm. Write $\tau_n=\tau((0,0),(n,0))$ and
+\begin{equation}\label{exp}
+ \chi_-=\liminf_{n\to\infty}\frac{\log\svar{\tau_n}}{\log n},
+ \qquad
+ \chi_+=\limsup_{n\to\infty}\frac{\log\svar{\tau_n}}{\log n}.
+\end{equation}
+Use $\ps X=\inf\{a>0:\E\exp(|X|/a)\le2\}$. With a positive $\rho<\chi_-/4$ set
+\begin{equation}\label{r}
+ q(n)=\ps{\tau_n-n},\qquad R(n)=\max_{1\le r\le n}(n/r)^\rho q(r).
+\end{equation}
+The weighted maximum follows Basu, Sidoravicius and Sly~\cite{BSS}. A record is a distance at which $q(n)=R(n)$.
+
+Take subsequential limits in law, locally uniformly for $a<b$, of
+\begin{equation}\label{field}
+ D^n_{a,b}(x,y)=
+ \frac{\tau((na,w_n x),(nb,w_n y))-n(b-a)}{R(n)},
+                  \qquad w_n=\sqrt{nR(n)} .
+\end{equation}
+For such a limit $D$ write
+\[
+ Z_t=D_{0,t}(0,0),\qquad
+ \mD(t)=\E Z_t,\qquad \qD(t)=\ps{Z_t},\qquad
+ S_{a,b}(x,y)=D_{a,b}(x,y)-\frac{|x-y|^2}{2(b-a)} .
+\]
+The cost of a trip from $(0,0)$ to $(T,0)$ is achieved by a continuous path $Y$. At time $t\in(0,T)$ it minimizes
+\begin{equation}\label{cut}
+                    D_{0,t}(0,z)+D_{t,T}(z,0)
+\end{equation}
+over $z\in\R^2$. The minimum is $Z_T$. Existence and almost sure uniqueness for fixed endpoints are recalled below.
+
+\paragraph{Inputs.}
+We use the positive lower power of~\cite{Pr}, the upper bound argument of~\cite{B}, the scale estimates of~\cite{S} and the local and collision estimates of~\cite{D}. All four are companion manuscripts under review. We specify the inputs as they enter the proofs. In particular our application to the given model depends on the proposed proofs in those manuscripts.
+
+Write $V_t=t^{b+o(1)}$ for a positive quantity whose logarithm divided by $\log t$ tends to $b$ at the indicated end. We use $o_{\PP}(1)$ for convergence in probability, with $\log 0=-\infty$ in this convention.
+
+\begin{main}[Selecting one law]\label{A}
+There is a limit $D$ in~\eqref{field} and a number
+\begin{equation}\label{range}
+                  0<\chi_-\le\chi_+\le\kt<1/3
+\end{equation}
+such that, both as $t\downarrow0$ and as $t\to\infty$, each of
+\begin{equation}\label{widths}
+             \mD(t),\qquad \svar{Z_t},\qquad \qD(t)
+\end{equation}
+is $t^{\kt+o(1)}$. Put
+\begin{equation}\label{trio}
+ \xi=\frac{1+\kt}{2},\qquad
+ \alpha=\frac{\kt}{\xi},\qquad
+ \Delta=\frac{1-2\kt}{\xi}=2-3\alpha.
+\end{equation}
+For each $0<a<1$, in both limits,
+\[
+                 |Y_{at}|=t^{\xi+o_{\PP}(1)}
+\]
+on the trip of duration $t$. For any unit vector $e\in\R^2$,
+\[
+       |S_{0,1}(0,re)-S_{0,1}(0,0)|=r^{\alpha+o_{\PP}(1)}
+                                           \qquad(r\downarrow0).
+\]
+The last two exponents also hold for all fixed positive moments, taking the corresponding roots.
+\end{main}
+
+The number in this construction is the upper growth index of $R$, defined in Section~\ref{growth}. In particular the proof concerns an individual law obtained along a subsequence of distances. The averaging used to find the subsequence does not mix the laws of different time layers of that field.
+
+\subsection{Roughness and collisions}
+
+Write $\oo_I g=\sup_{u,v\in I}|g(u)-g(v)|$. We will use the same notation on a spatial segment.
+
+\begin{main}[Local exponents]\label{rough}
+For the law in Theorem~\ref{A} the following hold almost surely.
+\begin{enumerate}
+\item On every geodesic, the oscillation of position on a time interval of length $r$ is $r^{\xi+o(1)}$.
+\item In $D_{a,b}(x,y)$, fix all but one endpoint position. On every straight segment of length $r$ in that variable the oscillation is $r^{\alpha+o(1)}$.
+\item Fix all but one time in the same cost. On every interval of length $r$ in that variable the oscillation is $r^{\kt+o(1)}$.
+\end{enumerate}
+Here $r\downarrow0$. The estimates are uniform on compact sets of endpoint data with positive time gap, including all choices of direction in part~2.
+\end{main}
+
+Thus, for example, no choice of a position after seeing the entire field can give a locally smoother spatial profile at that position. Oscillation over a segment and the difference at its endpoints are distinct tests.
+
+In~\eqref{cut} keep the first field and use an independent copy of the second. Denote the new minimizer by $\widetilde Y_t$. For any interval $I\subset[0,1]$ of positive length set
+\begin{equation}\label{expmt}
+ \colav_T(\delta;I)=\frac{1}{T}\int_{TI}
+                   \PP\{|Y_t-\widetilde Y_t|\le\delta\}\,\dd t.
+\end{equation}
+
+\begin{main}[Two measurements of the same exponent]\label{collision}
+For the same law, for every such $I$,
+\begin{equation}\label{two}
+ \colav_1(\delta;I)=\delta^{\Delta+o(1)}
+       \quad(\delta\downarrow0),\qquad
+ \colav_T(1;I)=T^{-\xi\Delta+o(1)}
+       \quad(T\to\infty).
+\end{equation}
+\end{main}
+
+These equalities extend the logarithmic part of the self-similar calculation in~\cite{D} to a law for which self-similarity is unknown. The value $\Delta=5/6$ would correspond to $\kt=7/29$, $\xi=18/29$ and $\alpha=7/18$, as in the conjecture of Oliveira~\cite{O}. We do not obtain that value. Section~\ref{gap} gives a condition under which the conclusions also hold for a second choice of law with $\kt\le\chi_-$.
+
+\paragraph{Method.}
+The selection argument uses the classical extremal averages of a continuous function under a transformation of a compact space, as in~\cite{J}. The use of a distribution over rescalings is related to the study of magnifications of measures in~\cite{H}. Here the objects being rescaled are probability laws on cost fields, with a second coordinate recording the choice of units. Two estimates make this useful. A change of costs in a small cylinder prevents endpoint differences from concentrating in too short an interval. A family of disjoint cylinders excludes small oscillations simultaneously on an entire compact set. The second estimate allows arbitrary prices at the entrance to each cylinder.
+
+\section{Changing the unit of time}\label{growth}
+
+\subsection{Two growth indices}
+
+Define
+\begin{align}
+ \kt_+&=\inf\{b:R(N)/R(n)\le C_b(N/n)^b
+                         \ \text{for all } N\ge n\gg1\},\label{upper}\\
+ \kt_-&=\sup\{b:R(N)/R(n)\ge c_b(N/n)^b
+                         \ \text{for all } N\ge n\gg1\}.\label{lower}
+\end{align}
+Here $c_b>0$. These are the Matuszewska indices, in the formulation by bounds on quotients~\cite{M}. Throughout this paper $n,N$ may be real. We give a proof of
+\begin{equation}\label{ord}
+          \rho\le\kt_-\le\chi_-\le\chi_+\le\kt_+<1/3 .
+\end{equation}
+
+We recall the precise compactness input. By~\cite[\S3]{S}, using~\cite{Pr},
+\begin{equation}\label{prev}
+ \begin{gathered}
+  0<\chi_-=\liminf_{n\to\infty}\frac{\log q(n)}{\log n}
+         \le\limsup_{n\to\infty}\frac{\log q(n)}{\log n}=\chi_+,\\
+  (N/n)^\rho\le R(N)/R(n)\le C(N/n)^{11/20}.
+ \end{gathered}
+\end{equation}
+The last upper bound holds for $N\ge n\gg1$. The argument in~\cite[\S3]{S} can use any positive lower power strictly larger than $4\rho$, since the logarithmic lower limit for the point norm is now known. At the scale~\eqref{field} there is tightness in the topology indicated there. For point costs the exponential moments of every fixed order are bounded uniformly on compact sets of durations away from zero, along any sequence escaping to infinity. In particular, if $D^n$ converges in law to $D$, then
+\begin{equation}\label{qu}
+                    q(nt)/R(n)\longrightarrow\qD(t)
+\end{equation}
+locally uniformly on $0<t<\infty$. To see uniformity, take $t_n\to t$ in a compact interval and test the exponential moment at every fixed parameter. This also handles a zero norm.
+
+Every limit has independent time layers, composition by minimization at every intermediate time, stationarity in time, symmetry under time reversal with the endpoints exchanged and invariance of $S$ under
+\begin{equation}\label{shear}
+        (x,y)\mapsto (x+v(a),y+v(b))
+                         \quad\text{for any affine }v:\R\to\R^2.
+\end{equation}
+By~\cite[\S\S2--3]{S} either $D$ is the deterministic kinetic cost
+$\KK_{a,b}(x,y)=|x-y|^2/(2(b-a))$ or all axial costs have positive mean and variance. In brief, determinism at one duration forces a trip to pass through its chord at any given intermediate time by applying two affine shifts that agree there. The two independent pieces must both be deterministic. Composition then gives the kinetic cost plus linear drift, and the cutting inequality of~\cite[Proposition~2.2]{B} excludes positive drift. The axial means are nonnegative by the choice of time constant. If one vanishes, a row of independent copies at that duration is optimal at all multiples. A parallel row with cheaper interior steps then contradicts optimality by spatial mixing and independence.
+
+For the comparison $\kt_-\le\chi_-$ in~\eqref{ord}, suppose $\kt_->\rho$. A maximizing $r$ in~\eqref{r} tends to infinity by~\eqref{prev}. Since $R(n)/R(r)=(n/r)^\rho$, a lower bound with exponent above $\rho$ bounds $n/r$. Compactness at $r$ and positivity at every fixed duration in a limit with $\qD(1)=1$ now give $q(n)\ge cR(n)$. This proves the comparison. If $\kt_-=\rho$ it is immediate. The inequality $\chi_+\le\kt_+$ follows from $q\le R$.
+
+\begin{lemma}\label{strict}
+The upper growth index is strictly below $1/3$.
+\end{lemma}
+\begin{proof}
+Suppose $\kt_+\ge1/3$. For $b_j\uparrow1/3$ between $3/10$ and $1/3$, choose $N_j\ge n_j\to\infty$ with
+\[
+             R(N_j)>j(N_j/n_j)^{b_j} R(n_j).
+\]
+Maximize $q(u)/u^{b_j}$ over $[n_j,N_j]$ at $u_j$. The maximum is larger than $jR(n_j)/n_j^{b_j}$ by~\eqref{r}, since $b_j>\rho$. Thus $u_j$ is a record and $u_j/n_j\to\infty$ by~\eqref{prev}. Pass to a limit~\eqref{field} along $u_j$. By~\eqref{qu},
+\begin{equation}\label{bad}
+                  \qD(1)=1,\qquad \qD(t)\le t^{1/3}
+                                         \quad(0<t\le1).
+\end{equation}
+
+We explain the use of the contradiction in~\cite[\S\S3--12]{B} here. There the exponent in the original metric bounds entire intervals of scales. We have that bound with exponent $\rho$ only, and~\eqref{bad} in the limit. The limit has the properties in~\cite[Proposition~2.2]{B} for every $b\in[3/10,1/3)$ in place of its exponent. Indeed the only stronger estimate needed in that proposition is the bound on pairs of cells of side $t^{(1+b)/2}$. Apply the proof of~\cite[Lemma~4.1]{B} directly to~\eqref{bad}, in time units one. The chain to each endpoint sums $C\sum_j(1+j)2^{-jb}$ in units of $t^b$. The original modulus at exponent $\rho$ suffices for the limiting connection. All these estimates are uniform in $b$.
+
+The spatial independence and the comparison of disjoint path tests in~\cite[\S3]{B} concern separated closed sets before taking the limit. Their localization errors at mesh $s$ and separation $\delta>0$ are bounded here by
+\[
+                    C_\delta s^{-C}\exp(-c\delta^2/s^{1+\rho})
+\]
+by the tube estimate used in~\cite[\S3.1]{S}. Only summability as $s$ decreases is required for these two passages to the limit. The monotonicity argument for the underlying Gaussian coordinates is unchanged. The remaining estimates in~\cite[\S\S4--12]{B} are on the limiting field. The contradiction there for $b$ sufficiently close to $1/3$ therefore applies, proving the lemma.
+\end{proof}
+
+\subsection{Keeping the change of units}
+
+Let $\X$ consist of all subsequential limits as $n\to\infty$ of the pairs
+\[
+             \big(\operatorname{Law}(D^n),\, A_n\big),
+                   \qquad A_n(t)=R(nt)/R(n).
+\]
+Take local uniform convergence in the second coordinate. The domains eventually contain every compact subinterval of $(0,\infty)$. We write $(D,A)$ for a pair in $\X$, with the first entry understood as a law. The space $\X$ is nonempty and compact. Indeed~\eqref{qu} and the identity
+\begin{equation}\label{coc}
+ \frac{A_n(t)}{t^\rho}
+   =\max\left\{\frac{A_n(s)}{s^\rho},
+            \max_{s\le v\le t}\frac{q(nv)}{v^\rho R(n)}\right\},
+                   \qquad 1/n\le s\le t,
+\end{equation}
+give subsequential compactness, first at countably many lower endpoints $s\downarrow0$, then uniformly on compact sets by continuity of running maxima. Closedness follows by diagonal selection. In the limit~\eqref{coc} holds with $A,\qD$ replacing $A_n,q(n\,\cdot)/R(n)$. Thus
+\begin{equation}\label{increase}
+ A(1)=1,\quad \qD(t)\le A(t),\quad A(t)/t^\rho
+ \text{ increases only where }\qD(t)=A(t).
+\end{equation}
+In addition $A(t)/A(s)$ has both bounds of~\eqref{prev} with $t/s$.
+
+For $u>0$ the replacement $n\mapsto un$ induces a homeomorphism $\mathcal T_u$ of $\X$. It sends $(D,A)$ to
+\begin{equation}\label{change}
+        \left(\frac{D_{ua,ub}(\sqrt{uA(u)}\,x,\sqrt{uA(u)}\,y)}{A(u)},
+                                  \ \frac{A(u\,\cdot)}{A(u)}\right).
+\end{equation}
+This follows directly from~\eqref{field}, and $\mathcal T_u\mathcal T_v=\mathcal T_{uv}$. With $\mathcal T=\mathcal T_2$ and $f(D,A)=\log_2 A(2)$,
+\begin{equation}\label{add}
+        \log_2 A(2^k)=\sum_{j=0}^{k-1}f(\mathcal T^j(D,A))
+                                            \qquad(k\ge1).
+\end{equation}
+
+\begin{proposition}\label{extreme}
+The largest and smallest integrals of $f$ under $\mathcal T$-invariant probability measures are $\kt_+$ and $\kt_-$. For either extremum $\kt$, almost every pair for a corresponding measure satisfies
+\begin{equation}\label{At}
+          A(t)=t^{\kt+o(1)}
+                \qquad\text{as }t\downarrow0\text{ and as }t\to\infty.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $c_k$ be the maximum in~\eqref{add} over $\X$. It is subadditive and is the upper limit of $\log_2(R(2^kn)/R(n))$ as $n\to\infty$. Hence $\lim c_k/k=\kt_+$. In detail, any exponent in~\eqref{upper} bounds the limit, and if $c_k<kb$ then $R(2^kn)\le 2^{kb}R(n)$ for every sufficiently large $n$. Iterating and bounding the remaining ratio by~\eqref{prev} gives~\eqref{upper} with exponent $b$. The minimum gives the lower index by the reversed argument.
+
+Integrating~\eqref{add} gives the bounds on the integrals of $f$. Average point masses on the first $k$ iterates of a maximizing pair. A subsequential weak limit is invariant and its integral is $\kt_+$. For this measure the forward and backward Birkhoff averages exist almost surely, both have mean $\kt_+$ and neither can exceed $\kt_+$ by the same uniform bound $c_k/k$. Thus both equal $\kt_+$ almost surely. The backward sum is $-\log_2 A(2^{-k})$. Use monotonicity between dyadic times. This proves~\eqref{At}, and minimization works in the same way.
+\end{proof}
+
+\subsection{How far to a record?}\label{logs}
+
+Fix a pair as in~\eqref{At} with $\kt>\rho$. Such a pair exists for $\kt=\kt_+$. From now on all probabilities refer to this one law. A time $h$ with $\qD(h)=A(h)$ will be called a contact. There are contacts arbitrarily close to zero and arbitrarily large, since
+\[
+           \log\big(A(\exp x)/\exp(\rho x)\big)
+                   =(\kt-\rho)x+o(|x|)\qquad (|x|\to\infty).
+\]
+In fact the gaps between consecutive contacts have length $o(|x|)$ on the logarithmic axis at either end. Indeed the function in this display is constant on every component of the complement by~\eqref{increase}. At any contact the pair rescaled by~\eqref{change} belongs to the compact subset of $\X$ with $\qD(1)=1$. On that subset $\mD(1)$ has a positive minimum by~\eqref{qu}, the moment bounds and the exclusion of deterministic axial costs. Hence
+\begin{equation}\label{mq}
+                 \mD(h)\ge c A(h)\qquad\text{at every contact}.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=1cm,>=Stealth,font=\small]
+\draw[->,level] (0,-.3)--(0,3.8) node[above right,black] {$\log(A(t)/t^\rho)$};
+\draw[->,level] (0,0)--(10.25,0) node[below,black] {$\log t$};
+\draw[level,dashed] (.32,.25)--(9.7,3.54);
+\draw[outward,very thick] (.31,.18) .. controls (.7,.21) and (.91,.66).. (1.3,.74) -- (2.1,.74)
+ .. controls (2.55,.97) and (2.75,1.34).. (3.3,1.37) --(5.15,1.37)
+ ..controls (5.45,1.45) and (5.77,2.38)..(6.41,2.42) --(7.21,2.42)
+ ..controls (8.02,2.58) and (8.09,3.25)..(8.65,3.26)--(9.01,3.26)
+ ..controls (9.13,3.26) and (9.56,3.53)..(9.73,3.58);
+\draw[inward,densely dashed,thick] (1.3,.74) ..controls (1.53,.39) and (1.85,.56).. (2.1,.74)
+ (3.3,1.37) ..controls (3.88,.5) and (4.48,.61).. (5.15,1.37)
+ (6.41,2.42) ..controls (6.75,2.1) and (6.83,1.8)..(7.21,2.42)
+ (8.65,3.26) to[bend right=60] (9.01,3.26);
+\foreach \x/\y in {3.3/1.37,5.15/1.37,6.41/2.42} \fill[outward] (\x,\y) circle(2pt);
+\draw[<->,level] (3.3,1.64)--node[above,black]{gap}(5.15,1.64);
+\node[inward] at (5.87,.41) {$\log(q_D(t)/t^\rho)$};
+\draw[inward,->] (4.88,.48)--(4.41,.73);
+\node[level] at (7.2,3.5) {slope $\kt-\rho$};
+\end{tikzpicture}
+\caption{A schematic running maximum in logarithmic coordinates. A positive asymptotic slope allows flat intervals, but none as long as a fixed fraction of the distance from the origin.}
+\end{figure}
+
+For $t$ tending to either end, take a contact $h\ge Ct$ with $\log h/\log t\to1$, for a sufficiently large fixed $C$. Subadditivity gives
+\[
+ c A(h)\le\mD(h)
+              \le \lfloor h/t\rfloor\mD(t)+C_0(t/h)^\rho A(h).
+\]
+We used $\mD(s)\le C_0 A(s)$ and~\eqref{increase} on the remainder, with $\mD(0)=0$. Absorb the last term to see that $\mD(t)=t^{\kt+o(1)}$. This also proves the claim about $\qD(t)$. A lower bound on the variance requires information on the distribution.
+
+\section{Behavior near the end of a path}\label{path}
+
+\subsection{Estimates in smaller units}
+
+We collect the estimates needed in the rest of the proof. Put $\beta=11/20$, fix $0<d<\rho$ and let
+\begin{equation}\label{dr}
+       R_d(t)=\max_{0<s\le t}(t/s)^d\qD(s),\qquad
+       w(t)=\sqrt{tR_d(t)} .
+\end{equation}
+The maximum exists by~\eqref{increase}. Call $h$ a $d$-record if $R_d(h)=\qD(h)$. Every contact is such a record, and $R_d(t)\le A(t)$. In units of a $d$-record we measure time in $h$, position in $w(h)$ and cost in $\qD(h)$. Both the symmetry~\eqref{shear} and the kinetic cost are preserved.
+
+We use~\cite[Lemma~2.2 and \S2.2]{D} with this fixed $D$. Its point cost is nonconstant at every duration since there is a contact. We record the uniformity of the bounds. For $0<s\le t$,
+\begin{equation}\label{DR}
+             (t/s)^d\le R_d(t)/R_d(s)\le C(t/s)^\beta .
+\end{equation}
+On any fixed interval of length $l$ and for all its subintervals,
+\begin{equation}\label{mod}
+ |S_{a,b}(x,y)|\le U R_d(l) v^d
+     \left(1+|\log v|+\log\left(2+\frac{|x|+|y|}{w(l)}\right)\right)^C,
+                       \qquad v=\frac{b-a}{l}.
+\end{equation}
+Here $U\ge1$ has a uniform bound $\PP(U>u)\le C\exp(-cu^c)$ for $u\ge1$. Such factors can change from line to line. Positions may be measured from any fixed center. Indeed in units $l,w(l),R_d(l)$ the point norm is at most $s^d$ on durations $s\le1$, so the cell and interpolation estimates in the cited proof apply directly. This reasoning also applies with $A(l)$ in place of $R_d(l)$ and $\sqrt{l A(l)}$ in place of $w(l)$.
+
+A continuous path has action given by the supremum of its partition sums of costs. The supremum is attained as a limit on refining partitions of vanishing mesh. A geodesic between two points is a path with action equal to their cost. We use the existence for all endpoints, uniqueness for fixed endpoints and locality from~\cite[\S2]{D}. In particular the data of actions on paths in closed spatial sets at positive separation are independent on a given time interval. The data are encoded by closed sublevels on compact path sets on dyadic time intervals, as in~\cite[\S3]{B}. A path with finite action has continuous action in the cut times, and the encoding determines all restricted costs. We use completions for measurable projections. Given the time exterior and all actions outside an open cylinder, we may draw the field again independently conditional on these data. Any event witnessed by actions strictly inside, at positive distance from the lateral boundary, retains its unconditional probability in this draw.
+
+In units of any $d$-record, for each fixed $H$ there is positive probability, bounded below uniformly in the record, that every pair in the ball of radius $H$ can be joined in time one with cost at most $-H$ inside a fixed larger ball. This is the fast connection of~\cite[Lemma~2.2]{D}. It holds also for $d/2$-records.
+
+We will need quantitative information for a single pair. We include the details since the saving will grow with the number of endpoints under consideration.
+
+\begin{lemma}\label{fast}
+In units of any $d$-record, given any two fixed positions, with probability at least $\exp(-C H^C)$ one can join them in time one, within a fixed distance of their chord, with cost at most the kinetic cost minus $H$, for $H\ge1$.
+\end{lemma}
+\begin{proof}
+By~\eqref{shear} we can take both positions zero. Indeed the change of kinetic cost for a common affine shift telescopes on every partition, so the change in action is the same as on the chord. We give all quantities in the chosen units. For $0<v<1$ take a maximizing time $u$ in~\eqref{dr} at $v$ with exponent $d/2$. Then
+\begin{equation}\label{smaller}
+        c v^C\le u\le v,\qquad
+             c u^\beta\le \qD(u)\le u^d .
+\end{equation}
+Indeed time one remains a record at the smaller exponent. Apply~\eqref{DR} for $d/2$ at $u$ and at $v$, and use
+$c v^\beta\le(v/u)^{d/2}\qD(u)\le v^{d/2}u^{d/2}$.
+
+With probability at least $p>0$ per step we can travel from zero to zero in time $u$ at cost at most $-\qD(u)$, staying within a fixed distance, by the fast connection at a $d/2$-record. Use $\lfloor1/u\rfloor$ independent steps, and join the leftover time at cost at most a fixed constant in a fixed ball with probability at least $1/2$. For the last assertion use~\eqref{mod} and the kinetic excess at a point of exit. Take $v=c_0 H^{-1/(1-\beta)}$ with $c_0$ sufficiently small. The saving is at least $H$ by the lower bound on $\qD(u)$, while the number of steps is polynomial in $H$. This proves the lemma.
+\end{proof}
+
+\subsection{The terminal piece}
+
+\begin{lemma}\label{end}
+For the geodesic from $(0,0)$ to $(T,0)$ and $0<l\le T$,
+\begin{equation}\label{terminal}
+   \max_{T-l\le s\le T}|Y_s|\le U w(l),\qquad
+          |D_{T-l,T}(Y_{T-l},0)|\le U R_d(l).
+\end{equation}
+The same holds at the initial end. For general fixed endpoints subtract the chord from the positions and apply the estimate to the field in that frame. In $d$-record units, for $T\ge1$ and any $p>0$,
+\begin{equation}\label{inc}
+ \left(\E|S_{0,T}(0,x)-S_{0,T}(0,y)|^p\right)^{1/p}
+                       \le C_p |x-y|^d \qquad(|x-y|\le1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here is the doubling argument, allowing an irregular choice of units. Write $w_j=w(2^j l)$ for $0\le j\le m$, where $2^m l\le T<2^{m+1}l$. Choose $\gamma\in((1+\beta)/2,1)$. By~\eqref{DR} the numbers
+\[
+            W_j=\max_{j\le i\le m}2^{-\gamma(i-j)}w_i
+\]
+satisfy $w_j\le W_j\le Cw_j$ and $W_{j+1}\le2^\gamma W_j$. For $v\ge1$ use thresholds $v(1+j/j_0)W_j$ at the positions $Y_{T-2^jl}$, taking $2^{\gamma-1}(1+1/j_0)<1$. At the coarsest scale use~\eqref{mod} on the whole trip. The excess at position $z$ is at least $|z|^2/(2T)$, so the probability of exceeding that threshold is at most $C\exp(-c(v(1+m/j_0))^c)$.
+
+If the last violation is at $j<m$, the midpoint on the final interval of length $2^{j+1}l$ deviates from its chord by at least $c v(1+j/j_0)w_j$. The endpoints are within $C v(1+j/j_0)w_j$ of zero. Compare through the midpoint and directly using~\eqref{mod} on that interval. The kinetic excess is quadratic in the deviation and dominates the logarithm of the midpoint position. Thus the same probability bound holds with $j$ in place of $m$. Summing gives $|Y_{T-l}|\le U w(l)$. Apply~\eqref{mod} once more on the final interval, using the excess at any interior point, to get~\eqref{terminal}. Reversal and~\eqref{shear} give the other versions.
+
+For~\eqref{inc} set $l=|x-y|>0$. By~\eqref{shear} take $x=0$. Keep the minimizing position $Y_{T-l}$ for the trip to zero and connect to $y$ instead. Both corrections on the short step are bounded by $U l^d$ by~\eqref{terminal} and~\eqref{mod}. The kinetic costs change by at most
+\[
+            |Y_{T-l}|+l/2\le C U l^{(1+d)/2}+l/2 .
+\]
+When $T=l$ use the fixed starting position. The whole chord cost changes by at most $l/2$. Apply the comparison in reverse after changing frame. Taking moments gives the result.
+\end{proof}
+
+By~\eqref{inc}, for each $0<d'<d$ the H\"older constants of the correction on a fixed ball have uniformly bounded moments of every finite order in these units. Use the continuity theorem of Kolmogorov with arbitrarily large moment orders. The bound is uniform in the center by stationarity of the corrected profile.
+
+\section{Small intervals and small balls}\label{anti}
+
+We work in units of a $d$-record unless another choice is specified. We need bounds uniform for arbitrarily large $T$.
+
+\begin{proposition}\label{small}
+For $T\ge1$ let $V$ be either $D_{0,T}(0,x)$ or
+\[
+                    D_{0,T}(0,x)-D_{0,T}(0,y),\qquad |x-y|\ge1.
+\]
+Then
+\begin{equation}\label{anti1}
+                 \sup_{a\in\R}\PP\{V\in[a,a+\epsilon]\}
+                           \longrightarrow0\qquad(\epsilon\downarrow0)
+\end{equation}
+uniformly over the choices, including the record.
+\end{proposition}
+\begin{proof}
+Use~\eqref{shear} to take $x=0$, absorbing deterministic costs in $a$. Suppose the probability is at least $\delta>0$ and denote this event by $E$. Use a $d/2$-record $u$ from~\eqref{smaller}, with $u$ sufficiently small in terms of $\delta$. Write $v_u=\qD(u)$, $w_u=\sqrt{u v_u}$. By~\eqref{terminal} at exponent $d/2$, except with probability at most $\delta/4$ the final piece of duration $u$ to zero starts in the ball of radius $H w_u$ and costs at least $-H v_u$. Choose $H$ before $u$.
+
+Resample a cylinder of radius $L w_u$ about zero on that final interval conditionally on its exterior. Choose $L$ large enough in terms of $H$ that in the new field there are connections from \emph{every} such start to zero at cost at most $-(H+2)v_u$ inside the concentric cylinder of radius $(L-1)w_u$, with conditional probability at least $p>0$. This uses the fast connection and independence at positive separation. Intersecting with the old events has probability at least $3p\delta/4$. The new optimum to zero is then at least $2v_u$ cheaper.
+
+If the second endpoint is present, both old and new optimizers to $y$ avoid the cylinder except with probability at most $p\delta/8$ for sufficiently small $u$. Indeed on the final piece the chord has distance at least $(1-u/T)|y|$ from zero. Apply~\eqref{terminal} in the frame of that chord to each marginal. Avoidance by both paths gives equality of the two costs to $y$, since each is a competitor in the other field with the same action.
+
+Finally the saving to zero is at most $C_\delta v_u$ except with probability at most $p\delta/8$. Use the new minimizing position at time $T-u$ as the old entrance. The new terminal cost is bounded below and the entrance is bounded in the units of $u$ by~\eqref{terminal}. The old cost from each such entrance is bounded above in the same units by~\eqref{mod}. These estimates use only the two marginals. Thus, for $\epsilon\le v_u$,
+\begin{equation}\label{band}
+       \PP\{V\in[a-C_\delta v_u,a-v_u]\}\ge p\delta/2 ,
+\end{equation}
+since the new field has the original law.
+
+The constants have been chosen independently of $u$. Take more than $2/(p\delta)$ successive choices in~\eqref{smaller}, with $C_\delta v_{u'}<v_u$ for the next choice $u'$. All the $v_u$ have a uniform positive lower bound for this finite list by~\eqref{smaller}. When $\epsilon$ is smaller than that bound, the intervals in~\eqref{band} are disjoint, a contradiction.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=1cm,>=Stealth,font=\small]
+\draw[level] (0,-1.23)--(0,1.98) (9,-1.23)--(9,1.98);
+\draw[level,dashed] (0,0)--(9,0) (0,0)--(9,1.8);
+\fill[shell] (6.7,-.85) rectangle (9,.85);
+\draw[outward,dashed] (6.7,-.85) rectangle (9,.85);
+\draw[line width=1.1pt,outward] (0,0) ..controls (1.3,-.74) and (2,.04)..(3.2,-.18)
+ .. controls (5.0,-.55) and (5.8,-.25)..(6.7,.3);
+\draw[line width=1.1pt,outward,dashed] (6.7,.3) .. controls (7.4,.74) and (8,.34)..(9,0);
+\draw[line width=1.3pt,inward] (6.7,.3) .. controls (7.35,-.3) and (8.2,-.46)..(9,0);
+\draw[line width=1.1pt,level] (0,0) ..controls (1.4,.73) and (2.37,1.29)..(4.01,1.1)
+ ..controls (5.5,.9) and (6.8,1.83)..(7.5,1.56)
+ ..controls (8.1,1.41) and (8.65,1.59)..(9,1.8);
+\foreach \x/\y in {0/0,6.7/.3,9/0,9/1.8} \fill (\x,\y) circle(1.7pt);
+\node[left] at (0,0) {$0$};
+\node[right] at (9,0) {$0$};
+\node[right] at (9,1.8) {$y$};
+\node at (6.7,-1.38) {$T-u$};
+\node at (9,-1.38) {$T$};
+\node[inward] at (7.92,-.62) {saving};
+\node[level] at (3.4,1.69) {trip to $y$};
+\end{tikzpicture}
+\caption{A change in a terminal cylinder offers a saving to one endpoint. If both minimizers to the distant endpoint avoid the cylinder, its cost stays fixed. Different cylinder sizes move the cost difference into disjoint intervals.}
+\end{figure}
+
+\begin{proposition}\label{ball}
+In the same units, uniformly in $t\ge1$, $T-t\ge1$ and the record,
+\begin{equation}\label{noatom}
+               \sup_{b\in\R^2}\PP\{|Y_t-b|\le\epsilon\}
+                              \longrightarrow0\qquad(\epsilon\downarrow0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set
+\[
+  C(z)=S_{0,t}(0,z)+S_{t,T}(z,0),\qquad
+  k=\frac1{2t}+\frac1{2(T-t)}\le1,\qquad
+  L_x(z)=C(z)+k|z-x|^2 .
+\]
+The two summands of $C$ are independent stationary fields, by~\eqref{shear} separately on the two intervals. If~\eqref{noatom} fails with probabilities bounded below by $\delta>0$, then $k|b|$ stays bounded along that sequence. Indeed, apply~\eqref{terminal} from the nearer endpoint at $l=\min(t,T-t)$. We have $k w(l)\le C l^{(\beta-1)/2}$ in these units. By~\eqref{inc} and its modulus consequence, for any fixed $\eta>0$ and all sufficiently small $\epsilon$ in the sequence,
+\[
+           E_x=\{L_x(b+x)\le\inf L_x+\eta\}
+                         \quad\text{satisfies}\quad \PP(E_x)\ge\delta/2
+\]
+for every deterministic $x$. This follows first at $x=0$ from proximity to the minimizer and then at every $x$ by stationarity.
+
+Let $x,x'$ be independent uniform points of a disk of radius $r$, independent of the field. Jensen's inequality conditional on the field gives joint probability at least $\delta^2/4$ for $E_x,E_{x'}$. On their intersection compare the two candidate positions in both objectives to obtain
+\begin{equation}\label{pair}
+ \left|C(b+x)-C(b+x')-2k b\cdot(x'-x)\right|
+                           \le\eta+k|x-x'|^2 .
+\end{equation}
+Take $r=M w_u$ at a $d/2$-record as in~\eqref{smaller}. The probability of $|x-x'|<w_u$ is at most $M^{-2}$. Off this event condition on the two points and the second field. In the units of $u$,~\eqref{pair} puts the first difference in an interval of length at most
+\[
+                         2\eta/v_u+8M^2 u .
+\]
+Apply Proposition~\ref{small} with exponent $d/2$. Choose $M$ so the near-pair probability is below $\delta^2/8$, then the parameter $v$ of~\eqref{smaller} sufficiently small, and finally $\eta$ sufficiently small using the uniform lower bound on $v_u$ at fixed $v$. The remaining probability is below $\delta^2/8$, a contradiction.
+\end{proof}
+
+\subsection{Consequences at a fixed point}
+
+We complete the proof of Theorem~\ref{A}. The preceding contact $h\le t$ can be chosen with $\log h/\log t\to1$ at both ends. In its units Proposition~\ref{small} bounds the probability of every interval of some fixed small length by $1/2$. Hence $\svar{Z_t}\ge c\qD(h)$, while $\svar{Z_t}\le C A(t)$. This proves the remaining estimate in~\eqref{widths}. In fact for every deterministic centering $a_t$, the probability of a window of width $o(\qD(h))$ about $a_t$ tends to zero.
+
+For $Y_{at}$ use a contact $h\le\min(a,1-a)t$ with the same logarithmic comparison. Proposition~\ref{ball} bounds the probability of a ball of radius $o(w(h))$ by $o(1)$. The upper bound with all moments follows from~\eqref{terminal} at length $t$, since $w(t)\le\sqrt{t A(t)}$. Finally, for an endpoint increment at distance $r\downarrow0$ choose contacts $h,h'$ with
+\[
+           w(h)\le r\le w(h'),\qquad
+          \log h\sim\log h'\sim \xi^{-1}\log r .
+\]
+These exist by Section~\ref{logs}, since $\sqrt{tA(t)}$ is continuous, strictly increasing and agrees with $w(t)$ at contacts. Use Proposition~\ref{small} in the units of $h$ for the lower bound and~\eqref{inc} in those of $h'$ for the upper bound. The lower probability bounds also give all claimed lower moment bounds. \qed
+
+\section{Oscillations on every short interval}\label{osc}
+
+\subsection{Uniform upper bounds}
+
+Fix a compact set of endpoint data with positive time gap. Throughout the proof we can enlarge it slightly and exhaust by countably many such sets. On a common event of probability one, all geodesics for these data are confined to a bounded random ball. Indeed compare the excess at any one position to~\eqref{mod} on a fixed time interval containing all the times. The denominators of the direct costs are bounded below. The quadratic excess at a distant point dominates the logarithm.
+
+For any $\epsilon>0$, almost surely on bounded sets of times and positions,
+\begin{equation}\label{speed}
+            |S_{a,b}(x,y)|\le C_\epsilon (b-a)^{\kt-\epsilon}
+                                        \qquad(0<b-a\le1)
+\end{equation}
+with a finite random constant. To check this cover each range of gaps $[l,2l]$ for dyadic $l$ by $O(1/l)$ time intervals of length $4l$. Apply~\eqref{mod} with $A$ in place of $R_d$, and~\eqref{At}. The spatial factor on any fixed ball is at most a power of $1+|\log l|$. The tail of $U$ allows a further such factor simultaneously, by summability. Exhaust the position bounds to include the random ball.
+
+At any cut in a geodesic segment of duration $l$, a deviation $z$ from its chord costs at least $|z|^2/(2l)$ in kinetic excess. Comparing the three corrections using~\eqref{speed} therefore bounds the deviation by $C_\epsilon l^{\xi-\epsilon}$. For a subinterval of length $l$, enlarge successively inside the full domain by doubling, with a possible last shorter enlargement. The change in chord velocity at each enlargement from length $s$ is at most $C_\epsilon s^{\xi-1-\epsilon}$. Summing geometrically, and using the bounded velocity of the full chord, gives
+\begin{equation}\label{pathupper}
+                          |Y_t-Y_s|\le C_\epsilon |t-s|^{\xi-\epsilon}
+\end{equation}
+simultaneously for all the geodesics.
+
+For two final positions at distance $r$ use a common cut $r^{1/\xi}$ before the final time. Test either minimizing position in the other problem. By~\eqref{pathupper} the two short kinetic costs are at most $C_\epsilon l^{2\xi-1-2\epsilon}$ with $l=r^{1/\xi}$, and the short corrections satisfy~\eqref{speed}. Varying the final time by $r$ instead, use a cut $r$ before the earlier time and compare the two steps of lengths $r$ and $2r$. Reversal handles the initial endpoint. Reducing $\epsilon$ in the preceding estimates proves the uniform bound
+\begin{equation}\label{both}
+\begin{split}
+ |D_{a,b}(x,y)-D_{a',b'}(x',y')|\le C_\epsilon\big(
+       |a-a'|^{\kt-\epsilon}+|b-b'|^{\kt-\epsilon}
+           +|x-x'|^{\alpha-\epsilon}+|y-y'|^{\alpha-\epsilon}\big)
+\end{split}
+\end{equation}
+for nearby data. This proves all the upper bounds.
+
+\subsection{A path cannot stay in a narrow tube}
+
+There are constants $\eta,p>0$ such that in the units of any contact, with probability at least $p$ there is no geodesic on $[0,2]$ staying within $\eta$ of zero. Indeed otherwise we can take a converging sequence of contact laws and $\eta_j\downarrow0$ with probability tending to one of such a path. In the limit
+\[
+           D_{0,2}(0,0)=D_{0,1}(0,0)+D_{1,2}(0,0)
+                              \quad\text{almost surely}.
+\]
+This follows by comparing endpoints and midpoint within $\eta_j$ of zero and using tightness of the three sheets. The limiting pair in $\X$ has $\qD(1)=1$ and thus has positive mean and variance at every duration. Its minimizer at the cut is unique and by Proposition~\ref{ball} cannot equal zero almost surely. For this application the limit need not satisfy~\eqref{At}. The proofs of~\eqref{DR} through Proposition~\ref{ball} used only a nonconstant limit in $\X$, with time one a $d$-record here.
+
+Take $r=2^{-j}$ and $\epsilon>0$. Choose a contact $h=r^{1+\epsilon+o(1)}$ using Section~\ref{logs}. In a fixed bounded time window, every interval of length $r$ contains at least $c r/h$ consecutive full blocks of length $2h$ from a deterministic grid. If a geodesic has oscillation less than $\eta w(h)/2$ on that interval in a fixed bounded spatial region, then it stays within $\eta w(h)$ of some one point of a grid of mesh $\eta w(h)/4$. For any given point and run of blocks the probability is at most
+\[
+                            (1-p)^{\lfloor c r/h\rfloor}
+\]
+by translation and independence. This is summable in $j$ even after a union bound over the polynomial number of centers and runs. Exhaust the bounded regions. Since $w(h)=r^{(1+\epsilon)\xi+o(1)}$, letting $\epsilon$ decrease to zero proves the lower bound in part~1 of Theorem~\ref{rough}. For intermediate lengths take a dyadic length within a factor two.
+
+\subsection{One more layer with arbitrary entrance prices}
+
+For a closed ball $B$ let $D^B$ denote the minimum action with path confined to $B$, taking value $+\infty$ if necessary. Work in the units of a $d$-record. For $L\ge2$ and an arbitrary continuous price $g$ on the ball $\overline B(y,L)$ put
+\[
+ M=\min_{|z-y|\le L}\{g(z)+|z-y|^2/2\},\qquad
+ X=\inf_{|z-y|\le L}\{g(z)+D^{\overline B(y,2L)}_{0,1}(z,y)\}.
+\]
+These definitions use a fixed price independent of this time layer. The random variable $X$ is measurable by the path encoding of Section~\ref{path}, minimizing on the bounded sublevels and then exhausting them. In particular it uses only the actions in the indicated ball.
+
+\begin{lemma}\label{disp}
+For all sufficiently large $L$, uniformly in $y$, $g$ and the record,
+\begin{equation}\label{twolevel}
+         \sup_{a\in\R}\PP\{X\in[a,a+1]\}
+                          \le1-\exp\big(-C(\log L)^C\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+With probability at least $1/2$, $X\ge M-H$ with $H=C_1(\log L)^{C_1}$, by~\eqref{mod} for the unrestricted costs. From a deterministic minimizer in $M$, Lemma~\ref{fast} gives a connection with saving $H+2$ at probability at least $\exp(-C(\log L)^C)$. The entire chord is in the smaller ball, so the connection stays in the larger one for large $L$. This gives $X\le M-H-2$. An interval of length one misses at least one of the two ranges.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=1cm,>=Stealth,font=\small]
+\fill[shell] (4.75,-1.79) rectangle (7,-.99);
+\fill[shell] (4.75,-.38) rectangle (7,.42);
+\fill[shell] (4.75,1.03) rectangle (7,1.83);
+\draw[level] (4.75,-2.05)--(4.75,2.1) (7,-2.05)--(7,2.1);
+\draw[level,dashed] (0,-2.05)--(0,2.1);
+\foreach \y/\j in {-1.39/1,.02/2,1.43/3}{
+ \draw[outward,line width=1pt] (0,0) ..controls (1.3,0.42) and (3.2,\y-0.09)..(4.75,\y+.12);
+ \draw[inward,line width=1.15pt] (4.75,\y+.12) ..controls (5.6,\y-.27) and (6.1,\y+.17)..(7,\y);
+ \fill[inward] (7,\y) circle(1.7pt) node[right,black] {$y_{\j}$};
+}
+\fill (0,0) circle(2pt) node[left] {$x$};
+\node[below] at (0,-2.05) {$a$};
+\node[below] at (4.75,-2.05) {$b-h$};
+\node[below] at (7,-2.05) {$b$};
+\node[outward] at (2.12,-1.78) {entrance prices};
+\draw[<->,level] (8,-1.39)--node[right,black] {$>4L w(h)$}(8,.02);
+\end{tikzpicture}
+\caption{Condition on all costs through time $b-h$. The three confined costs in the final layer are then independent. The minimum over entrances can use the entire past.}
+\end{figure}
+
+\subsection{Many chances to see a change}
+
+Consider first the spatial profile at fixed $a,b,x$. At the end of the trip use a final interval of length $h$, a contact tending to zero. Write $L=(\log(1/h))^K$, with $K$ sufficiently large. At any fixed terminal position $y$ in the compact set, the cost divided by $\qD(h)$ agrees with $X$ above except with probability $O(h^N)$ for any prescribed $N$. Here the units are those of $h$ and the price is the scaled cost from the starting point to the entrance at $b-h$. Indeed~\eqref{terminal} gives the required confinement with this error, since the drift of the chord over time $h$ is $O(h)=o(w(h))$. The implicit constants are uniform on the compact set. The same construction applies with $b$ varying. The right side in~\eqref{twolevel} is now $1-p_h$ with
+\begin{equation}\label{ph}
+                  p_h=\exp\big(-C(1+\log\log(1/h))^C\big)
+                          =h^{o(1)} .
+\end{equation}
+
+Fix $\epsilon>0$. For a dyadic segment length $r$ take $h$ a contact with $w(h)=r^{1+\epsilon+o(1)}$. This is possible by Section~\ref{logs}. On the segment take $m\ge r^{-\epsilon/2}$ points at mutual distances greater than $4L w(h)$. Their confined costs are independent given the past through $b-h$, by spatial independence in that final layer. Conditional on the past and the first confined value, each other confined value is within $1/3$ of the first, in cost units $\qD(h)$, with probability at most $1-p_h$. Thus the probability that the true oscillation is at most $\qD(h)/3$ is at most
+\begin{equation}\label{many}
+                       C_N m h^N+(1-p_h)^{m-1}.
+\end{equation}
+One can take $m$ polynomial in $1/r$. This bound is smaller than any prescribed power of $r$ by choice of $N$. Here $\qD(h)=r^{(1+\epsilon)\alpha+o(1)}$.
+
+For a time interval of length $r$ use a contact $h=r^{1+\epsilon+o(1)}$. Take $m=\lfloor r/h\rfloor$ consecutive terminal times spaced by $h$. Each confined value, conditional on the past up to the preceding time, obeys~\eqref{twolevel}. The first one is measurable in the conditioning for all the others. Iteration gives~\eqref{many}, this time with $\qD(h)=r^{(1+\epsilon)\kt+o(1)}$. Only the confined values were used in the conditioning. Agreement of the true and confined values is imposed afterwards by a union bound.
+
+For both arguments take a net of mesh $r^J$ in the endpoint data and, for spatial segments, in the unit directions. Its cardinality is polynomial in $1/r$ for fixed $J$. By~\eqref{both} choose $J$ large enough that the error is almost surely $o(\qD(h))$ uniformly. The sum over the nets and the dyadic lengths in~\eqref{many} is finite, so the resulting lower bounds hold eventually for every segment or interval. Use reversal for the initial end. Take a countable sequence $\epsilon\downarrow0$, pass to arbitrary lengths by inclusion, and exhaust the compact sets. This proves Theorem~\ref{rough}. \qed
+
+\section{The collision exponent}\label{coll}
+
+For completeness we give the passage from one trip to long trips. It is important here that $I$ in~\eqref{two} may stay away from both ends of the trip. A variance estimate based on refreshing only an initial piece would not locate collisions in such an interval.
+
+Let $\cF_s$ be the field on all subintervals of $[0,s]$. Put
+\[
+  F_T(s)=\Var(\E[Z_T\mid\cF_s]),\qquad
+      P_T(s)=\PP\{|Y_s-\widetilde Y_s|\le1\}.
+\]
+The following are the estimates from~\cite[\S3]{D} used in this section. Write $B_T=(\log T)^C$, increasing the exponent in each use if needed. For all sufficiently large $T$,
+\begin{align}
+ F_T(s)-F_T(s-1)&\le B_T P_T(s)+O(T^{-10})
+                                      &&(1\le s\le T),\label{r1}\\
+ P_T(s)&\le B_T(F_T(s+L)-F_T(s))+O(T^{-10})
+                                      &&(0\le s\le T-L),\label{r2}
+\end{align}
+where $L=\lceil(\log T)^{C_1}\rceil$ for fixed large $C_1$. In that reference the unit collision is expressed in cells, which gives the same bounds by subdividing and counting neighbors. These estimates apply to the given law and uniformly in the units of any contact. In fact the required point bound in contact units follows from~\eqref{DR} with powers $d,\beta$. The unit tests for~\eqref{r2} have probabilities bounded below by the fast connection of Section~\ref{path}. In the original law use the bound in~\eqref{prev} inherited by $A$, and the fast connection for fixed time one of~\cite[Lemma~2.2]{D}.
+
+For small radii we use the consequence~\cite[(3.10)]{D}. At contacts $h\downarrow0$ we have
+\[
+ \frac{h}{\qD(h)^2|\log h|^C}\le\colav_1(w(h);I)
+                  \le\frac{h|\log h|^C}{\qD(h)^2}.
+\]
+Thus $\log\colav_1(w(h);I)/\log w(h)\to(1-2\kt)/\xi$. Interpolating by monotonicity between the two nearby contacts as at the end of Section~\ref{anti} gives the first assertion of~\eqref{two}.
+
+For the other assertion integrate~\eqref{r2}, bounding the last $L$ units trivially. This gives
+\[
+                T\colav_T(1;I)\le B_T (1+\Var Z_T)
+                                   \le T^{2\kt+o(1)} .
+\]
+For the lower bound choose $[a,b]$ in the interior of $I$, with $0<a<b<1$. We claim that
+\begin{equation}\label{bulk}
+             F_T(bT)-F_T(aT)\ge T^{2\kt-o(1)} .
+\end{equation}
+Choose a contact $h$ just before $T/\log T$, so that $N=T/h\to\infty$ and $\log N=o(\log T)$. In the units of $h$, at time $aN$ the geodesic of duration $N$ lies in a ball of radius $C N$ with probability at least $1/2$ by~\eqref{terminal} and~\eqref{DR}. Partition the ball into $O(N^2)$ sets of diameter at most one. Conditional on the common past, the two positions are independent with a common distribution. Jensen's inequality for the sum of squared conditional masses gives $P_N(aN)\ge c N^{-2}$ in these units. Apply~\eqref{r2} there, with $aN+L\le bN$. Restoring units gives
+\[
+            F_T(bT)-F_T(aT)\ge c\qD(h)^2 N^{-2}(\log N)^{-C},
+\]
+which is~\eqref{bulk}. Finally integrate~\eqref{r1} over $s\in TI$, $s\ge1$. Each increment of the Stieltjes measure of $F_T$ on $[aT,bT]$ is counted over a full unit of length for large $T$. This proves the matching lower bound and Theorem~\ref{collision}. \qed
+
+\section{What would give an exponent for the original model?}\label{gap}
+
+The upper index always gives a law with the properties above. There is one extra issue at the lower index. In the definition of $R$ an old maximum can determine the cost unit for a long time. The following test concerns only limits of records.
+
+\begin{main}[Two extremal laws]\label{minim}
+The strict inequality $\kt_->\rho$ is equivalent to the following condition. In every subsequential limit of~\eqref{field} along records there is a $t>1$ with
+\begin{equation}\label{test}
+                             \qD(t)>t^\rho .
+\end{equation}
+Under this condition, for each $\kt\in\{\kt_-,\kt_+\}$ there is a law satisfying the conclusions of Theorems~\ref{A}--\ref{collision}, with~\eqref{range} replaced by~\eqref{ord}. In the original model, at all large $n$,
+\begin{equation}\label{all}
+   \svar{\tau_n}\asymp\E\tau_n-n\asymp q(n)\asymp R(n).
+\end{equation}
+If both extremal laws give the same exponent $\Delta$ in the first measurement of~\eqref{two}, then
+\[
+             \lim_{n\to\infty}\frac{\log\svar{\tau_n}}{\log n}
+                             =\frac{2-\Delta}{4+\Delta}.
+\]
+\end{main}
+\begin{proof}
+If~\eqref{test} fails, take a pair in $\X$ along the given records. Then $A(t)=t^\rho$ for $t\ge1$ by~\eqref{coc}. This precludes any uniform lower index above $\rho$. Conversely, if~\eqref{test} holds, there exist $L>1$ and $\delta>0$ such that at every sufficiently large record $r$,
+\[
+                 \frac{R(Lr)}{(Lr)^\rho}\ge
+                            (1+\delta)\frac{R(r)}{r^\rho}.
+\]
+Otherwise use $L\to\infty$ and $\delta\downarrow0$ along a sequence of failures and pass to a limit. Monotonicity then gives $A(t)=t^\rho$ for every $t\ge1$, contrary to~\eqref{test}. For any large $n$ use a maximizing $r$ in~\eqref{r}. Since $R(n)/n^\rho=R(r)/r^\rho$, the same inequality holds with $n$ in place of $r$. Iteration proves $\kt_->\rho$.
+
+The proof of~\eqref{ord} now bounds $n/r$. Compactness at $r$ and positivity of mean and variance in every resulting limit prove~\eqref{all}. Proposition~\ref{extreme} supplies the two laws, since both exponents exceed $\rho$. The rest of the proof from Section~\ref{logs} onwards applies to each of them. The last assertion follows from strict monotonicity of the expression for $\Delta$ in~\eqref{trio} and~\eqref{ord}.
+\end{proof}
+
+There is also a formula involving just one time interval. For a law $D$ with positive mean at time one, write $m=\mD(1)$ and set
+\begin{equation}\label{gamma}
+ H(z)=\frac{D_{0,1}(0,\sqrt m\,z)}m,\qquad
+ G(D)=\E\sup_z\{H(0)-H(z)+H'(0)-H'(z)\},
+\end{equation}
+where $H'$ is an independent copy. The kinetic cost is included in $H$. This is the midpoint gain of~\cite{S}. Composition and time reversal give
+\[
+                       2-G(D)=\mD(2)/\mD(1).
+\]
+For either extremum $\kt>\rho$ and any corresponding invariant measure $\nu$ of Proposition~\ref{extreme},
+\begin{equation}\label{loggain}
+             \kt=\int_{\X}\log_2(2-G(D))\,\dd\nu(D,A).
+\end{equation}
+Indeed, writing $\phi=\log_2\mD(1)$, finite almost surely by~\eqref{At} and~\eqref{mq}, the integrand is $f+\phi\circ\mathcal T-\phi$. The difference $\phi\circ\mathcal T-\phi$ is bounded above since the integrand is at most one by subadditivity and $f\ge\rho$. Truncate $\phi$ to $[-M,M]$. By invariance the positive and negative parts of the truncated difference have equal integrals. These parts increase separately to the parts of the original difference, so both have finite and equal integrals. This proves~\eqref{loggain}.
+
+For example, proving the conjectural value by this route would require excluding the failure of~\eqref{test} for one admissible $\rho$ and determining the extremal averages in~\eqref{loggain}, or equivalently the two fine collision exponents. Agreement of these averages alone need not identify a common random field. The question of convergence to one law is stronger.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{BSS} R.~Basu, V.~Sidoravicius and A.~Sly, \emph{Rotationally invariant first passage percolation: Concentration and scaling relations}, \href{https://arxiv.org/abs/2312.14143v1}{arXiv:2312.14143v1} (2023).
+\bibitem{H} M.~Hochman, \emph{Dynamics on fractals and fractal distributions}, \href{https://arxiv.org/abs/1008.3731}{arXiv:1008.3731}.
+\bibitem{J} O.~Jenkinson, \emph{Ergodic optimization in dynamical systems}, \href{https://arxiv.org/abs/1712.02307}{arXiv:1712.02307}.
+\bibitem{M} J.~Jim\'enez-Garrido, J.~Sanz and G.~Schindl, \emph{Indices of O-regular variation for weight functions and weight sequences}, \href{https://arxiv.org/abs/1806.01605}{arXiv:1806.01605}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{S} \emph{One time interval in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/dc89a810378b896036d919fdcc64d4e83e3afae5/papers/sheets-v1/sheets.pdf}{Companion manuscript, version~1}.
+\bibitem{Pr} \emph{A power lower bound for fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/df6092cbd09d2173e9f4f378c96f3b51f147008a/papers/prism-v1/prism.pdf}{Companion manuscript, version~1}.
+\bibitem{D} \emph{Where two trips cross a plane}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/0c6fa562d6a95608e47fa524fd2e9b1379772716/papers/delta-v1/delta.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
