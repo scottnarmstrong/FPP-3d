@@ -4,8 +4,9 @@ This is a variant of the argument for the display labelled `overlap` in
 [Forecasts](../../papers/forecasts-v1/forecasts.tex), lines 254–277. It uses
 one smooth Cameron–Martin translation per group of candidate positions.
 The result below is a geometric implication in the actual white-noise
-model. Verifying its geometric hypotheses with sufficiently high probability
-is still needed for the crossing records in the paper.
+model. The [occupation estimate](Occupation.md) reduces its hypotheses to a visit
+by a near-minimizing path. Locating the visit relative to the observation
+window is still needed for the records in the paper.
 
 ## The checked statement
 
