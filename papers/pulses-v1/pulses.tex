@@ -1,0 +1,1178 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Uniform growth of fluctuations in three-dimensional first-passage percolation}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Uniform growth of fluctuations}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Lipn}{\mathrm{Lip}}
+
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ga}[1]{\left\langle #1\right\rangle}
+\newcommand{\pstar}{\mathbb P_*}
+\newcommand{\estar}{\mathbb E_*}
+\newcommand{\esum}{\mathfrak E}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\is}{\mathbf 1}
+\newcommand{\wbar}{\widehat W}
+\newcommand{\bmu}{\boldsymbol\mu}
+\newcommand{\gdiv}{\operatorname{div}_{\gamma}^{*}}
+\newcommand{\op}{\mathrm{op}}
+\newtheorem{notation}[lemma]{Notation}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\qD}{q_D}
+\newcommand{\mD}{m_D}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\HL}{H^{[L]}}
+\newcommand{\ey}{\mathfrak e}
+\newcommand{\pp}{\mathbb P_{\rm a}}
+\newcommand{\ee}{\mathbb E_{\rm a}}
+\newcommand{\peq}{\overline{\mathbb P}}
+\newcommand{\eeq}{\overline{\mathbb E}}
+\newcommand{\sumav}{\mathfrak S}
+\newcommand{\poly}{\mathcal L}
+\newcommand{\noise}{\mathsf B}
+\newcommand{\tier}{\mathsf L}
+\newcommand{\ui}{\mathsf u}
+\newcommand{\first}{j_{\min}}
+\newcommand{\last}{j_{\max}}
+\newcommand{\er}{\mathsf e}
+\newcommand{\good}{\mathsf G}
+\newcommand{\bad}{\mathsf B}
+\newcommand{\klo}{\kappa_-}
+\newcommand{\khi}{\kappa_+}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Uniform growth of fluctuations in\\[3pt]
+   three-dimensional first-passage percolation\par}
+\end{center}
+\begin{abstract}
+We compare the fluctuations of a smooth isotropic random metric at two arbitrary large distances. The ratio of the square roots of the variances grows between a positive power and a power strictly below one third of the ratio of the distances, up to fixed factors. The mean error and the exponential norm of the error are comparable with the square root of the variance. In particular every sequence of distances admits a nondegenerate directed scaling limit along a subsequence. We use proposed estimates in companion manuscripts. The new lower bound is obtained inside a directed limit, by representing changes of slope with auxiliary Gaussian variables. To normalize the response to these variables we sample a segment of a much longer geodesic. Marking intervals containing a regular time lets us allow exceptions with no prescribed rate of decay. The powers in the comparison can be chosen independently of the density response and kernel.
+\end{abstract}
+\tableofcontents
+
+\section{Growth between arbitrary distances}\label{intro}
+
+In $\R\times\R^2$ let $\tau$ be the cost of a least expensive path, integrating
+\[
+                         \sigma(f*\W)
+\]
+against Euclidean arclength. Here $\W$ is white noise, $f$ is a smooth nonnegative radial function supported in the unit ball with positive integral, and $\sigma$ is bounded, bounded away from zero and positive. Suppose $\sigma$ is twice continuously differentiable with bounded first two derivatives and its first derivative has one strict sign. Normalize the time constant to be one. Write
+\[
+ \tau_n=\tau((0,0),(n,0)),\quad
+ a(n)=\svar{\tau_n},\quad m(n)=\E\tau_n-n,\quad
+ q(n)=\ps{\tau_n-n},
+\]
+where $\ps X=\inf\{b>0:\E\exp(|X|/b)\le2\}$.
+
+\begin{main}\label{all}
+For some $\epsilon>0$, $C<\infty$ and all $N\ge n$ with $n$ sufficiently large,
+\begin{equation}\label{growth}
+        C^{-1}(N/n)^\epsilon\le \frac{a(N)}{a(n)}
+                  \le C(N/n)^{1/3-\epsilon},\qquad
+                  a(n)\asymp m(n)\asymp q(n).
+\end{equation}
+\end{main}
+
+The comparison between distances is stronger than separate bounds $n^\epsilon\le a(n)\le n^{1/3-\epsilon}$ at each distance. For example, it excludes intervals of arbitrarily large length on the logarithmic scale where $a$ stays within a factor two of a constant. Theorem~\ref{unif} gives a version uniform over the models. It leaves open whether $\log a(n)/\log n$ has a limit.
+
+\subsection{Consequences for the scaling problem}
+
+Put $w_n=\sqrt{na(n)}$ and set
+\begin{equation}\label{field}
+   D^n_{u,v}(x,y)=
+   \frac{\tau((nu,w_n x),(nv,w_n y))-n(v-u)}{a(n)}
+                   \qquad(u<v,\ x,y\in\R^2).
+\end{equation}
+
+\begin{main}\label{limits}
+The laws of~\eqref{field} are tight as $n\to\infty$ in the topology of local uniform convergence. In every subsequential limit $D$ the variance of $Z_1=D_{0,1}(0,0)$ is one. Writing $Z_t=D_{0,t}(0,0)$, the bounds~\eqref{growth} hold also for $D$, at all $0<n\le N<\infty$, with $a(t),m(t),q(t)$ replaced by
+\[
+                \svar{Z_t},\qquad\mD(t)=\E Z_t,\qquad
+                       \qD(t)=\ps{Z_t}.
+\]
+\end{main}
+
+For a positive function $a$ define its lower and upper growth indices by
+\begin{align*}
+ \klo&=\sup\{b:\ a(N)/a(n)\ge c_b(N/n)^b
+                                         \text{ for all } N\ge n\gg1\},\\
+ \khi&=\inf\{b:\ a(N)/a(n)\le C_b(N/n)^b
+                                         \text{ for all } N\ge n\gg1\}.
+\end{align*}
+The constants are positive and finite. For $\kappa$ equal to either index there is a limit in~\eqref{field} such that
+\begin{equation}\label{two}
+     \svar{Z_t}=t^{\kappa+o(1)}
+             \quad(t\downarrow0\ \text{and}\ t\to\infty).
+\end{equation}
+The same holds for the mean and exponential norm. In particular the question whether the two growth indices coincide can now be studied using two nonconstant fields, each having an exponent at both ends.
+
+To state the collision test, take a trip from $(0,0)$ to $(1,0)$ and let $Y_t$ be its minimizing position at time $t$. Keep the field before time $t$ and replace the later field by an independent copy. Use $\widetilde Y_t$ for the resulting position. For each of the two selected laws in~\eqref{two} and each nontrivial interval $I\subset[0,1]$,
+\begin{equation}\label{col}
+       \int_I\PP\{|Y_t-\widetilde Y_t|\le r\}\,\dd t
+       =r^{(2-4\kappa)/(1+\kappa)+o(1)}
+                                        \qquad (r\downarrow0).
+\end{equation}
+Thus a collision exponent of $5/6$ in these two laws would give the fluctuation exponent $7/29$ suggested by the growth conjecture of Oliveira~\cite{O}. We do not know that either law has this collision exponent, or that the law in~\eqref{field} converges without a choice of subsequence.
+
+\paragraph{Dependence on the companion papers.}
+We use the power bounds in~\cite{Pr,B}, compactness at selected distances in~\cite{S}, the local estimates of~\cite{D} and the reduction to limits in~\cite{Orb}. The cited estimates in these manuscripts are proposed proofs. Our new argument treats the condition in Theorem~D of~\cite{Orb}. It uses the two-parameter prediction argument of~\cite{Pr} a second time, inside the directed limit, with different random inputs and a weighted summation. We give the changes to the estimates in detail.
+
+\subsection{A reduction to slow growth in one limit}
+
+Here are the results of~\cite{Orb} we need. For $0<\rho<\liminf\log a(n)/(4\log n)$ put
+\[
+                 R(n)=\max_{1\le s\le n}(n/s)^\rho q(s).
+\]
+The use of a weighted maximum follows Basu, Sidoravicius and Sly~\cite{BSS}. A record has $R(n)=q(n)$. The upper index of $R$ is strictly less than $1/3$. Its lower index is at least $\rho$. Along any record sequence tending to infinity, replace $a(n)$ by $R(n)$ in~\eqref{field}, including in $w_n$. The resulting laws are relatively compact. For every limit $D$,
+\[
+           \qD(1)=1,\qquad \qD(t)\le t^\rho\quad (0<t\le1).
+\]
+If for some $\rho$ the lower index of $R$ exceeds $\rho$, Theorem~D there gives $a(n)\asymp m(n)\asymp q(n)\asymp R(n)$. If it does not, for that $\rho$ there is a limit with
+\begin{equation}\label{slow}
+             \qD(1)=1,\qquad \qD(t)\le t^\rho
+                                         \quad\text{for every }t>0 .
+\end{equation}
+
+We will show that~\eqref{slow} is impossible for a sequence $\rho\downarrow0$ of such limits. This proves Theorem~\ref{all}. Compactness of~\eqref{field} and convergence of point moments, including exponential moments of every fixed order, follow from~\cite[\S2]{Orb} and the bounded change of units. Passing~\eqref{growth} to each fixed pair of time ratios gives Theorem~\ref{limits}. The two growth indices are unchanged by bounded factors in the scale. Theorem~D there gives~\eqref{two}--\eqref{col} with $R$ in the denominator. The change to $a$ in any of the selected laws only divides costs and positions by fixed positive numbers, since $a(n)/R(n)$ converges to the square root of the time-one variance. The exponents are unchanged.
+
+\subsection{The proof in the limit}
+
+A directed limit need have no distinguished Gaussian variables. The symmetry under changing slopes supplies a new family. Split each interval of length two at its midpoint. Translate the midpoint of the two cost functions by the same normal vector, retaining the kinetic cost of the new displacement. The law of the pair is unchanged. For a fixed list of positions in the old coordinates the new cost is quadratic in the normal vector. Its derivative measures the second difference of the positions, which we call the bend.
+
+Two complications enter the proof. The first is that a nonzero bend at a typical time might be very small as $\rho$ decreases. We sample long segments of a much longer path to choose the units of the bend. The ergodic theorem gives upper and lower bounds differing by an absolute factor, at most times. To return to a single trip with independent time layers we condition on the medium outside the segment and bound the number of likely pairs of endpoint cells.
+
+The second complication is the lack of a rate for the exceptional fraction. An error on each pair of scales would be summed about $(\log n)^2$ times, and the proof only has room for $o(\log n)$. We keep an interval of time if it contains even one regular time. The decision stays the same when the point of observation moves. When two intervals are joined, the larger one is kept if either half was kept. This simple rule will let us sum the estimates without an error proportional to the number of pairs of scales.
+
+\section{Trips with a positive density of bends}\label{geometry}
+
+Fix a law satisfying~\eqref{slow} with $\rho<1/10$. Constants denoted by $C_D,c_D$ can depend on this law, on $\rho$ and on choices held fixed as the length tends to infinity. They need have no uniformity as $\rho$ decreases.
+
+\subsection{Estimates for the directed field}
+
+We use Section~2 of~\cite{D}. For clarity we list the properties used. The field is stationary, with independent layers on time intervals of disjoint interiors. The correction
+\[
+ S_{u,v}(x,y)=D_{u,v}(x,y)-\kin_{v-u}(x,y),
+                   \qquad \kin_t(x,y)=\frac{|x-y|^2}{2t}
+\]
+is invariant in law under simultaneous translation of the positions by an affine function of their respective times. There is positive association of the costs. The minimum over intermediate positions of the sum of successive costs equals the cost between the endpoints. Fixed endpoints have an almost surely unique minimizing path. Path costs confined to separated closed spatial regions are independent. In a layer of duration one, with positive probability, a path of cost at most $-H$ exists between every pair of endpoints in a given ball, confined to a fixed larger ball. The radii and $H$ here may be arbitrarily large fixed numbers. Also $\mD(1)>0$ by~\cite[\S3]{S}.
+
+We recall the following bounds, in notation adapted to~\eqref{slow}.
+\begin{enumerate}
+\item On an interval of length $l$, with origin at any given position, simultaneously on its subintervals of length $h>0$,
+\begin{equation}\label{local}
+ |S_{u,u+h}(x,y)|\le U h^\rho
+ \left(1+\log(l/h)+\log\left(2+\frac{|x|+|y|}{l^{(1+\rho)/2}}\right)\right)^{C_D}.
+\end{equation}
+Here $\PP(U>z)\le C_D\exp(-c_D z^{c_D})$ for $z\ge1$. Between any two unit squares in a unit time interval the supremum of $|S|$ has bounded exponential norm, uniformly in the centers. For this last assertion use affine invariance and the cell estimate of~\cite[Lemma~4.1]{B}.
+\item For $0<d<\rho$, times $t$ satisfying
+\begin{equation}\label{record}
+     A=\qD(t)=\max_{0<v\le t}(t/v)^d\qD(v)
+\end{equation}
+will be used with length unit $t$, cost unit $A$ and position unit $w=\sqrt{tA}$. The cell estimate and the fast confined trips just described hold uniformly in these units at durations in $[1/2,1]$. This follows from~\cite[Lemma~2.2]{D}. In the construction of fast trips there, the intervals for the initial and final connections can each have length $1/8$ and the middle portion has length at least $1/4$. The same short record steps give the required saving, with a bounded number of steps. For the cell bound use $\qD(tv)/A\le v^d$ for $v\le1$.
+\end{enumerate}
+
+We write $\poly_T$ for $(\log T)^{C_D}$, allowing the exponent to increase. A statement with overwhelming probability may be required to have failure probability $O_D(T^{-M})$ for any fixed $M$, by increasing these powers. In polynomial position windows and on the time interval $[0,T]$, the bound on corrections at integer durations $l\ge1$ is $\poly_T l^\rho$, by~\eqref{local}. For a minimizing path with endpoints in the window and total displacement at most $\poly_T T^{(1+\rho)/2}$ this gives
+\begin{equation}\label{speed}
+      |Y_{u+l}-Y_u|\le \poly_T l^{(1+\rho)/2}\qquad(1\le l\le T).
+\end{equation}
+Indeed first enlarge the window by a fixed power if necessary. The kinetic excess at a split covers the displacement from the chord squared divided by the duration, and is bounded by the three errors in~\eqref{local}. This first confines the path, since the right side grows at most logarithmically to a fixed power in the position. It then bounds the change of average velocity from an interval of length $l$ to a containing interval of length at most $2l$ by $\poly_T l^{(\rho-1)/2}$. Double until the full interval is reached. The same proof on a single unit step of displacement at most $\poly_T$ gives displacement at most
+$\poly_T h^{(1+\rho)/2}(1+|\log h|)^{C_D}$ over duration $h\le1$.
+
+Consequently changing one endpoint of a unit step by at most $u\le1/2$, for steps of displacement at most $\poly_T$ in the window, costs in absolute value at most
+\begin{equation}\label{holder}
+                \poly_T u^\rho(1+|\log u|)^{C_D}.
+\end{equation}
+Keep the rest of the minimizing path after time $u$ from that end. The corrections on the short segment satisfy this bound and the change of kinetic cost is at most the initial displacement over the segment plus $u/2$. Exchange the two endpoints being compared to get the opposite inequality.
+
+\subsection{Summing over lists}
+
+We give a counting estimate that also holds after the path has been chosen. Suppose a succession of $k$ disjoint time layers has durations between $1/2$ and $1$ in units where the cell estimate holds. For a list $a_0,\ldots,a_k\in\Z^2$ of unit squares, put
+\[
+      J=\sum_{j=1}^k|a_j-a_{j-1}|^2,\qquad
+      V_j=\sup|S|\ \text{between the two squares in step }j .
+\]
+For each $\eta>0$ and each choice of $a_0$, except with probability $C_D\exp(-k)$,
+\begin{equation}\label{lists}
+            \sum_{j=1}^k V_j\le\eta J+C_{D,\eta}k
+                  \qquad\text{for all the lists.}
+\end{equation}
+In fact the exponential Markov bound at a small fixed parameter $\lambda$ costs $C_D^k$ for a fixed list. Sum the weights $\exp(-\lambda\eta|a_j-a_{j-1}|^2)$ successively. On the other hand the kinetic sum of any positions in these squares is at least $J/4-Ck$. In particular, if the total cost is at most $C_D k$, both the sum of squared displacements and the sum of absolute corrections are at most $C_D'k$. This argument for lists of cells is used in~\cite{AB,B,D}.
+
+\begin{lemma}\label{bend}
+Let $Y$ minimize from zero to zero in integer duration $N$. Put $B_j=2Y_j-Y_{j-1}-Y_{j+1}$. With probability tending to one,
+\[
+     \sum_{j=1}^N |Y_j-Y_{j-1}|^2\le C_D N,\qquad
+     \#\{j\in[N/3,2N/3]:|B_j|>c_D\}\ge c_D N .
+\]
+\end{lemma}
+\begin{proof}
+The first estimate follows from~\eqref{lists} and~\eqref{slow}. For the second, take a large fixed integer $l$ and cut into $k=\lfloor N/l\rfloor$ whole pieces. Use squares of side $l$ at the cuts. On the first event the resulting list satisfies $J\le C_D'k$, by Cauchy--Schwarz inside each piece. There are at most $\exp(C_D''k)$ such lists, by summing $\exp(-J)$, and all but $k/100$ steps have label jump at most a fixed $R_D$. These constants are independent of $l$.
+
+In one piece, center the initial square at zero and consider all endpoints in the ball of radius $(R_D+4)l$. With probability tending to one as $l\to\infty$, every chord $x_j=x+j(y-x)/l$ between such endpoints satisfies
+\[
+       \sum_{j=1}^l S_{j-1,j}(x_{j-1},x_j)
+                \ge \tfrac12 l\mD(1),\qquad
+       \sup_{x,y}|S_{0,l}(x,y)|\le \tfrac14 l\mD(1).
+\]
+For the first inequality start with a grid of mesh $l^{-2}$ in the two endpoints. The summands for a fixed chord are independent copies of $Z_1$, so an exponential deviation estimate suffices on this polynomial grid. Apply~\eqref{holder} and the kinetic formula to pass to all chords. The last bound follows from~\eqref{local}. By the same modulus or by continuity on compact sets, for fixed large $l$ the first bound with $1/2$ replaced by $1/3$ holds with arbitrarily small additional failure probability for all lists within some $\delta_l>0$ of their chord. No such list can minimize, since its kinetic sum is at least the kinetic cost of the chord. If all internal bends have size at most $\delta_l/(2l^2)$ the list is within $\delta_l$ of that chord, by summing the differences of successive velocities.
+
+For each fixed list of coarse labels, failures of this test on the pieces are independent. Take $l$ large enough and then $\delta_l$ small enough that the probability of at least $k/100$ failures, even after summing over the $\exp(C_D''k)$ lists, tends to zero. A positive fraction of the pieces wholly in the middle third must therefore contain a bend of the stated size.
+\end{proof}
+
+\section{Sampling a piece of a longer trip}\label{sample}
+
+A \emph{priced trip} of integer duration $T$ has two compact endpoint sets $E_0,E_T$ and nonnegative continuous prices $f_0,f_T$ on them, each of minimum zero. Its value is
+\begin{equation}\label{priced}
+ V=\min_{x\in E_0,\ y\in E_T}
+          \{f_0(x)+D_{0,T}(x,y)+f_T(y)\}.
+\end{equation}
+We use either two singletons or two closed squares. Choose a minimizing list at the integer times measurably from the unit layers. For instance one can minimize successive coordinates on the compact set of minimizing lists. Compactness follows by the kinetic bound in~\eqref{local}, and restricting first to integer boxes gives measurability by continuity.
+
+For even $T$ put $b_j=2Y_{2j+1}-Y_{2j}-Y_{2j+2}$, $0\le j<T/2$. Fix $s_0>0$ and $L_0<\infty$. Call $j$ regular if every interval $I$ of consecutive indices in this range with
+\[
+           T^{1/100}\le |I|\le T^{13/20},
+                  \qquad \dist(j,I)\le L_0 |I|
+\]
+satisfies
+\begin{equation}\label{reg}
+             s_0^2/2<\frac{1}{|I|}\sum_{l\in I}|b_l|^2<4s_0^2 .
+\end{equation}
+Distance and length here count pairs of time steps.
+
+\begin{proposition}\label{pricedprop}
+Suppose there are arbitrarily large records~\eqref{record} for some $d>0$. There is an $s_0>0$ with the following property for any fixed $L_0$. For every sufficiently large such record $t$ one can take $T=2\lfloor t/2\rfloor$ and deterministic data in~\eqref{priced} with $E_0,E_T$ squares of side $w$ in the ball of radius $C_D w$, so that
+\begin{equation}\label{positive}
+     \PP\{\text{at most }\delta_T T\text{ indices are irregular}\}
+                              \ge c_D,\qquad \delta_T\longrightarrow0 .
+\end{equation}
+The radius factor and the probability bound may be fixed before choosing $L_0$. In particular $\ps V\le C_D A$.
+\end{proposition}
+
+\begin{proof}
+\textit{A stationary sequence.}
+Take the zero to zero trip of integer duration $N$. Read its sequence of unit velocities from a uniformly chosen integer origin, extending by zeros outside the trip. The laws are tight in the countable product of copies of $\R^2$. Indeed, on the high probability event in Lemma~\ref{bend} the second moment averaged over origins is bounded for every coordinate. Take a weak limit as $N\to\infty$. Shifting the origin one place costs at most $2/N$ in expectations of tests bounded by one, so the limit is stationary. Truncation gives a finite second moment. By the second conclusion of Lemma~\ref{bend} the difference of adjacent velocities is nonzero with positive probability, using the closed event with threshold $c_D$.
+
+Apply the pointwise ergodic theorem to the squared differences at odd times, for the shift by two. Forward and backward averages converge to the same integrable variable $U$ with positive mean. Fix $s_0$ for which $s_0^2\le U\le2s_0^2$ has probability $p_0>0$. On this invariant event, averages on \emph{all} intervals of $l$ pairs within distance $L_0 l$ of the origin approach $U$ uniformly as $l\to\infty$. Indeed the error of each of the two partial sums, relative to $U$ times its signed length, is $o(l)$ uniformly at distances at most $(L_0+2)l$.
+
+Consequently, conditional on this event, the expected fraction of irregular indices in a block of $T/2$ pairs tends to zero by stationarity under the shift by two. Markov's inequality gives $\delta_T\downarrow0$ for which the event of~\eqref{positive} has probability at least $3p_0/4$ in this limit, for large $T$. For fixed $T$ it is open in the finitely many velocities, by the strict inequalities in~\eqref{reg}. Return along the subsequence of $N$ and sample a length $T$ segment with uniform integer start inside the trip. Its probability of this event is at least $p_0/2$ for all sufficiently large $N$.
+
+\textit{The two endpoint squares.}
+In units $t,w,A$ cut the longer trip into steps of length $T/t$. Use each offset modulo $T$ and omit the two possible partial steps. Formula~\eqref{lists} gives, with probability tending to one as $N\to\infty$ at fixed $T$, for each offset,
+\[
+   \sum_{\text{whole steps}}\left(
+      \frac{|Y_{u+T}-Y_u|^2}{w^2}
+       +\frac{|D_{u,u+T}(Y_u,Y_{u+T})|}{A}\right)\le C_D N/T.
+\]
+To see this, the whole trip has cost $o(N/T)$ in the chosen units in probability by~\eqref{slow} at fixed $T$. The partial steps have cost bounded below by $-\poly_N$ times a constant depending on $T$, by~\eqref{local} on the polynomial position window. The exponential error in~\eqref{lists} allows the polynomial number of initial squares in that window and all $T$ offsets. The constants for the whole steps are uniform in $t$ by~\eqref{record}. Averaging over offsets therefore bounds the probability that the sampled segment has jump of square labels larger than $J_D$ or absolute cost larger than $H_D A$ by $p_0/8$, with suitably chosen fixed $J_D,H_D$.
+
+\textit{Fixing the exterior.}
+For a fixed segment strictly inside the trip, condition on the exterior time layers. They give a price of reaching each entrance point and another price of leaving each exit point. Sort all ordered pairs of squares of jump at most $J_D$ by the sum of the two minimum prices on the respective closed squares. The list is locally finite in price by~\eqref{local} and the kinetic term. Use a fixed rule for ties and a fixed partition convention on edges of squares.
+
+Suppose the segment has cost at least $-H_D A$ and its pair has rank exceeding $m$. In none of the first $m$ pairs can the interior supply a trip between the two price minimizers of cost at most $-(H_D+1)A$. Such a trip would strictly improve the global optimum. Each pair admits a test for such a trip of probability at least $c_D$ using paths confined to a ball of radius $C_D w$ about its entrance square. This follows from the uniform fast trips in Section~\ref{geometry}. Since the jumps are bounded, at least $c_D m$ of these balls can be taken separated, by greedy selection. Their tests are independent given the exterior. Hence the conditional probability of the indicated event is at most $\exp(-c_D' m)$.
+
+Take $m$ fixed so this last bound is less than $p_0/8$. The two end segments have negligible sampling probability. Integrate first over the exterior and sum over the first $m$ pairs. Some segment, exterior and pair therefore give probability at least $p_0/(8m)$ of the required regularity for the restricted optimizer. Indeed when this pair is used, every minimizing list within the closed squares extends to a global minimizer. The latter is unique almost surely for almost every exterior. Subtract the minima from the two prices and translate the entrance square to the origin. The interior law in~\eqref{positive} is the original law of independent layers, with deterministic prices. Finally, the lower bound on $V$ follows by minimizing the unpriced cost over the two squares, and an upper bound by connecting price minimizers. The cell bound proves the last assertion.
+\end{proof}
+
+\subsection{Two cases for the contradiction}\label{cases}
+
+We will exclude both of the following possibilities. The first is for a single law. Its exclusion permits us to use Proposition~\ref{pricedprop} in the second.
+\begin{enumerate}
+\item[(i)] For a fixed $D$ satisfying~\eqref{slow},
+$\limsup_{t\to\infty}\log\qD(t)/\log t\le0$. Use even $T\to\infty$ and a fixed zero to zero trip. In Lemma~\ref{bend} one of the two parities has at least $c_D' T$ bends of size at least $c_D$ in the middle third with probability bounded below. Choose that parity deterministically for each $T$. Pair the steps accordingly, skipping a first and a last step if necessary. Here we may take $s_0=1$.
+\item[(ii)] There is a sequence of laws satisfying~\eqref{slow} with $\rho\downarrow0$ and with the limsup in (i) positive. In each choose $d$ less than both $\rho$ and that limsup. There are arbitrarily large records~\eqref{record} since $\qD(t)t^{-d}$ is unbounded and tends to zero at zero. Use the priced trips of Proposition~\ref{pricedprop}.
+\end{enumerate}
+In (ii) we take lengths to infinity for each law \emph{before} decreasing $\rho$. Write $\PP_{\rm a}$ for the law conditioned on the event in~\eqref{positive} in (ii), and for the original law in (i). The letter $\PP$ always denotes the unconditioned law. Constants with subscript $D$ may absorb the reciprocal conditioning probability. The constants in the final estimates on regular intervals in (ii) must be absolute.
+
+\section{Gaussian changes of slope}\label{gaussian}
+
+\subsection{Blocks and coordinates}
+
+Group the pairs into consecutive blocks of
+\[
+           M=\lceil(\log T)^{C_*}\rceil
+\]
+pairs, leaving a possible remainder at the end. Denote the number of whole blocks by $n$ and their ends by planes $1,\ldots,n$. Choose $C_*$ sufficiently large depending on $D$. With overwhelming probability the chosen list satisfies
+\begin{equation}\label{localenergy}
+                \sum_{j\text{ in a block}} |b_j|^2\le C_D M
+                                      \qquad\text{in every block}.
+\end{equation}
+In fact the displacement and absolute cost of each block are at most $C M$ by~\eqref{local} and~\eqref{speed}, on choosing $C_*$ after the logarithmic powers there. The cost on a piece of the path minimizes for its endpoints even in~\eqref{priced}. Apply~\eqref{lists} in unit layers within each block, allowing all starts in the polynomial window. The same choice works in (ii) independently of $L_0$. The endpoint radius factor there may be fixed first.
+
+Take independent base unit layers of law $D$ and independent standard normal vectors $X_j\in\R^2$, one per pair in the whole blocks. To obtain the actual unit costs, translate the midpoint position of pair $j$ by
+\[
+                            d_0 X_j,\qquad d_0=s_0/\sqrt M ,
+\]
+in the following sense. In the two corrections evaluate at the old positions, obtained by \emph{subtracting} $d_0X_j$ from the new midpoint. Use the actual positions for the kinetic terms. By the affine symmetry in each independent layer the actual unit layers have their original law even given $X$. Leave the unpaired and remaining steps unchanged. The event used to condition in (ii) is computed from the actual layers.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.18cm,y=.9cm,>=Stealth,font=\small]
+\draw[level!65,->] (-.25,0)--(5.45,0) node[right]{time};
+\foreach \x/\lab in {0/0,1.25/1,2.5/2,3.75/3,5/4}{
+ \draw[level!40] (\x,0)--(\x,2.94);
+ \node[below] at (\x,-.03) {$\lab$};}
+\draw[outward,thick] (0,.81)--(1.25,1.7)--(2.5,1.01)--(3.75,2.18)--(5,1.36);
+\draw[inward,thick,dashed] (0,.81)--(1.25,2.57)--(2.5,1.01)--(3.75,1.2)--(5,1.36);
+\foreach \x/\y in {0/.81,1.25/1.7,2.5/1.01,3.75/2.18,5/1.36}
+ \fill[outward] (\x,\y) circle(1.6pt);
+\draw[->,inward,thick] (1.25,1.76)--(1.25,2.52);
+\draw[->,inward,thick] (3.75,2.11)--(3.75,1.25);
+\draw[outward,thick] (6.6,2.21)--(7.23,2.21) node[right,black] {base positions};
+\draw[inward,thick,dashed] (6.6,1.44)--(7.23,1.44) node[right,black] {new positions};
+\end{tikzpicture}
+\caption{The arrows show the independent shifts $d_0X_0$ and $d_0X_1$. The cost correction on each edge is evaluated on the solid line. The dashed line gives the kinetic cost. The positions at even times are unchanged.}
+\label{fig:tilt}
+\end{figure}
+
+From now on divide costs and prices by $s_0^2$. If the positions in the base coordinates are fixed, let $\bar b_j$ denote their bends. The change in the cost of pair $j$ from the base cost, in these units, is
+\begin{equation}\label{quad}
+                 \frac{\bar b_j\cdot X_j}{s_0\sqrt M}
+                            +\frac{|X_j|^2}{M}.
+\end{equation}
+On the actual minimizing list its derivative, holding the base positions fixed, is
+\begin{equation}\label{U}
+                              U_j=\frac{b_j}{s_0\sqrt M}.
+\end{equation}
+
+\subsection{Restrictions on the lists}\label{caps}
+
+We will integrate over new values of some normal coordinates while retaining the base layers. Two deterministic restrictions give derivative bounds at every value of those coordinates.
+\begin{enumerate}
+\item In every whole block require $\sum|\bar b_j|^2\le K_0 s_0^2 M$, with $K_0$ sufficiently large depending on $D$. In~\eqref{quad} replace the sum of the quadratic terms on each block by the same quadratic continued linearly in the radius past radius $3\sqrt M$ in that block. This function is $6/\sqrt M$-Lipschitz with $2/M$-Lipschitz derivative. With overwhelming probability the change is inactive in every block and the actual list satisfies the restriction with a factor four to spare. Use~\eqref{localenergy}, $\bar b_j=b_j-2d_0X_j$ and the Gaussian bound for all the block radii.
+\item The second restriction is used only in (ii). At plane $i$ in both cases let $C_b$ consist of the last $b$ whole blocks and $S(a,b)=C_b\setminus C_a$ for $0\le a<b$. Thus the set with horizon zero is empty. Use the horizons $b$ of the form $r,2r,3r,4r$ with $r$ dyadic and $n^{1/10}\le r\le n^{2/5}$. Activate the horizon $b$ at $i$ if there is a regular pair in $C_{4b}$. For an activated horizon impose
+\begin{equation}\label{cap}
+       \sum_{j\in C_u}|\bar b_j|^2
+                 \le 100 s_0^2 M\sqrt{bu}\qquad(1\le u\le b)
+\end{equation}
+on the lists ending at $i$. We only use planes in the middle half, allowing shifts by $O(n^{2/5})$.
+\end{enumerate}
+Here and below a set of blocks also denotes its pairs or their normal coordinates.
+
+Take $J_0\ge (100+K_0)^2$ and $L_0\ge 10J_0$ in Proposition~\ref{pricedprop}. For $u\ge b/J_0$, the interval $C_u$ in pairs meets the length and distance conditions of~\eqref{reg} at any witnessing regular pair, for large $T$. Thus the left side of~\eqref{cap} for the actual list is at most
+\[
+               8s_0^2 M u+72s_0^2 u
+\]
+on the preceding event. For $u<b/J_0$ use the first restriction and $K_0 u\le\sqrt{bu}$. Thus the actual list has slack in every activated restriction, simultaneously. This is the reason for the geometric mean in~\eqref{cap}.
+
+Call a plane good if its last whole block contains a regular pair, so that all horizons are activated. In (i) call every plane good and omit~\eqref{cap}. For each strip $S$ of length $r$ at ages $[r,2r),[2r,3r)$ or $[3r,4r)$ give it the mark
+\begin{equation}\label{mark}
+          w_S=\one_{\{S\text{ contains a regular pair}\}}
+                 \quad\text{in (ii)},\qquad w_S=1\quad\text{in (i)}.
+\end{equation}
+Include these marks for all dyadic lengths under consideration. A marked strip makes every horizon in $\{r,2r,3r,4r\}$ active in (ii), even if the plane is bad. If $P$ is the union of two consecutive strips $S_1,S_2$, then
+\begin{equation}\label{or}
+                         w_P=\max(w_{S_1},w_{S_2}).
+\end{equation}
+The marks depend only on the physical intervals of pairs, including when a strip is viewed from a different plane.
+
+The fraction of bad planes goes to zero under $\PP_{\rm a}$ for each $D$ in (ii), since their last blocks are disjoint and every pair in them is irregular. The same estimate holds for the fraction of unmarked strips at any given ages, uniformly in those ages. Average the fraction of irregular pairs in the strips over the planes. Each pair is counted at most $r$ times for strips of length $r$ in blocks.
+
+\subsection{Derivative bounds}
+
+A prefix ending at plane $i$ is restricted to the first condition above, and, for horizon $L$, to \emph{all} activated conditions~\eqref{cap} for $b\le L$. Horizon zero gives the first condition alone. There is always an admissible list between any prescribed endpoints by taking zero bends in base coordinates. Use the clipped cost for all these lists. For any fixed list its Hessian in the normal variables is bounded above by $2/M$ in operator norm, in the sense of second differences. Its squared Lipschitz bound in $C_u$ is at most $C_D u$. If $L$ is active and $u\le L$, the squared bound improves to
+\begin{equation}\label{lip}
+                         C\sqrt{Lu}
+\end{equation}
+by~\eqref{cap}. In (i) the estimate~\eqref{lip} holds with $C_D$. We will always allow constants depending on $D$ in (i).
+
+Let $U$ be the vector in~\eqref{U}, set equal to zero everywhere on failure of the simultaneous bounds for the actual list just proved. This convention is independent of the plane and of all later observation parameters. It has the same bounds on its squared norm as the squared Lipschitz bounds, including~\eqref{lip} on the activated sets. Write $\av_i$ for the average over the planes with $n/4\le i\le3n/4$ and $\estar=\av_i\ee$, where $\ee$ is expectation under $\pp$. Uniformly for the dyadic $r$ above and $J=S(5r/4,7r/4)$,
+\begin{equation}\label{saveenergy}
+           \av_i\pp\{|U_J|^2\ge cr,\ w_{S(r,2r)}=1\}\ge c .
+\end{equation}
+In (ii), on a good plane apply~\eqref{reg} to $J$ from a regular pair in the last block and use the estimate for unmarked strips. In (i) the constants are positive for the fixed $D$. Each of the middle-third bends of the chosen parity belongs to $J$ at $r/2$ planes for large $T$. Thus $\estar|U_J|^2\ge c_D r$ by Lemma~\ref{bend} and the parity choice. The upper bound $C_D r$ proves~\eqref{saveenergy}.
+
+\section{How much the record reveals}\label{records}
+
+Put $K=\lfloor\log_2 n\rfloor$. Use the following allowance for the size of the costs,
+\begin{equation}\label{B}
+ B=\begin{cases}
+ (\log T)^{C_1}(1+\sup_{1\le u\le T}\qD(u)), &\text{in (i)},\\
+ T^{2\rho}, &\text{in (ii)} .
+ \end{cases}
+\end{equation}
+Choose $C_1$ sufficiently large depending on $D$. Thus $\log B=o(K)$ in (i) and $\log B\le C\rho K$ for large $T$ in (ii). We may discard finitely many laws in (ii) to assume $\rho$ as small as needed for any fixed absolute constants below.
+
+At plane $i$ record the square $y_i$ containing the position and the arrival price $x_i$, rounded down. Use mesh $\eta=(\lceil(\log T)^{C_2}\rceil)^{-1}$ in both, with a large $C_2$ depending on $D$. The arrival price is the sum of the initial price and the cost up to the plane, in the new cost units. We use the closed square when minimizing over this label. Encode an exceptional pair by a single symbol as specified below. In addition keep the good plane indicator, the horizon activations and the marks at this plane. The entire finite record is denoted by $R_i^*$. No Brownian observations used later enter the record.
+
+The full past $\cP_i$ consists of the base layers and normal coordinates through the plane. Write $A_i$ for the base layers alone, including any initial unpaired step. Let $\pi_i$ be the density of the normal coordinates through the plane conditional on $(A_i,R_i^*)$ under $\pp$, relative to standard Gaussian measure. Put
+\[
+  I=\estar\log\pi_i(X),\qquad I_{\rm bad}=
+                   \estar\big[\one_{\{i\ {\rm bad}\}}\log\pi_i(X)\big].
+\]
+Both are nonnegative, since the indicator is known in the conditioning.
+
+\begin{lemma}\label{info}
+The ordinary position and price labels can be chosen to number at most $n B^{C}$ at each plane. Their exception has probability $O_D(T^{-20})$. With $p_i(y)=\PP(y_i=y\mid\cP_i)$ for ordinary labels of the position, we have
+\begin{equation}\label{pos}
+                    \av_i\E\sum_y p_i(y)^2\le B^C/n .
+\end{equation}
+These two bounds hold also on shifting the averaging interval by $O(n^{2/5})$. The density $\pi_i$ is bounded for each fixed conditioning of positive conditional probability given $A_i$, and
+\begin{equation}\label{ent}
+          I\le C\log B+o_D(K),\qquad I_{\rm bad}=o_D(K).
+\end{equation}
+Here $o_D(K)/K\to0$ for fixed $D$. The exponents of $B$ and the coefficient of $\log B$ are absolute.
+\end{lemma}
+
+\begin{proof}
+For position and price counts in (ii), use~\eqref{local} and~\eqref{speed}. At middle planes the positions lie in a ball of radius $\poly_T T^{(1+\rho)/2}$ and the unpriced prefix and suffix costs are bounded by $\poly_T T^\rho$ in absolute value with overwhelming probability. The initial and final prices are nonnegative and their sum is bounded by the difference of the priced and unpriced costs on the chosen list. Use the competitor between the two price minimizers for the upper bound. In (i) all corrections at integer times on the polynomial window are bounded by
+$\poly_T(1+\sup_{1\le u\le T}\qD(u))$. For this refinement first use a polynomial grid and exponential tails. To pass to all endpoints one can use~\eqref{local} at the two ends of the minimizing path as in~\eqref{holder}, with a sufficiently fine polynomial mesh to absorb polynomial velocities. Explicitly, on a duration $h$ at either end the displacement is at most $T^{C_D}\sqrt h$ by the kinetic excess bound. A perturbation of size $h$ changes the short cost by at most $C T^{C_D}\sqrt h+\poly_T h^\rho(1+|\log h|)^{C_D}$. Choose $h=T^{-C_D'}$. The kinetic excess at a middle plane now bounds the position by $\sqrt T B$ and the absolute price by $B^2$, increasing $C_1$ if necessary. Thus in both cases one may keep all positions in a ball of radius $\sqrt T B^2$ and all prices of absolute value at most $B^3$. Since $T/n$ and $\eta^{-1}$ are logarithmic powers, this gives the count.
+
+For~\eqref{pos} we spell out the application of~\cite[\S3.3]{D} with prices. The conditional law for the path given $\cP_i$ is the one given the actual past unit layers, since the actual future layers are independent, and the selection uses only the actual layers. Refine the partition into unit squares to the chosen mesh and discard exceptions only after bounding the sum of squares. Write $p_z$ for the conditional probabilities in the unit partition and $P=\E\sum_z p_z^2$. If the plane is at physical time $u$, put $F(u)=\Var\E[V\mid\text{actual layers through }u]$, in the new cost units. Then
+\begin{equation}\label{reverseP}
+        P\le\poly_T\big(F(u+l)-F(u)\big)+O_D(T^{-30}),
+                          \qquad l=\lceil(\log T)^{C_3}\rceil
+\end{equation}
+with $C_3$ sufficiently large.
+
+Indeed with overwhelming probability the next $l$ steps lie within $C_D l$ of the crossing and at least half have jump at most $C_D$ and cost at least $-C_D$. Apply~\eqref{speed} and~\eqref{lists} as for~\eqref{localenergy}. For each unit square $z$ sum, in those layers, the centered tests $\PP(E)-\one_E$ for a confined trip of cost at most $-C_D-1$ between every pair of points in two specified neighboring squares. Use all pairs in range $C_D' l$ of $z$ with jump at most $C_D+4$, adjusting constants. The covariance of $V$ with each centered test, conditional on the past, is nonnegative and bounds below a fixed positive multiple of the conditional probability of using that pair at cost at least $-C_D$. This is the offer argument in~\cite[(3.5)]{D}. Offering the indicated extra connection lowers $V$ by at least one on that use, is redundant on $E$, and leaves the modified minimum increasing in the layer. Association applies with the deterministic endpoint prices unchanged.
+
+Weight the sum for $z$ by $p_z$ and add over $z$. The variance is bounded by $C_D l^{C}P$, by independence beyond distance $C_D' l$ and boundedness of each sum by a polynomial in $l$. The covariance with $V$ is at least $c_D l(P-O_D(T^{-40}))$, retaining the tests for the actual crossing square. The test sum has conditional mean zero at $u$ and is known at $u+l$. Cauchy--Schwarz gives~\eqref{reverseP}. Summing uses each increment of $F$ at most $l$ times and $\Var V\le B^C$ by~\eqref{B} and Proposition~\ref{pricedprop}. This proves~\eqref{pos}.
+
+Let $E_*$ be the conditioning event for $\pp$ and put $p_*=\PP(E_*)\ge c_D$. At fixed $A_i$ and realized record $R_i^*=z$, Bayes' formula gives
+\begin{equation}\label{density}
+                 \pi_i(X)=
+          \frac{\PP(E_*, R_i^*=z\mid\cP_i)}
+               {\PP(E_*, R_i^*=z\mid A_i)} .
+\end{equation}
+The negative logarithm of the denominator has averaged expectation at most the entropy of the record under $\pp$ plus $\log(1/p_*)$. Indeed condition on $A_i$ under $\pp$ and use the nonnegativity of the relative entropy of the new marginal of $A_i$. There are $O(K)$ additional bits. The probability of each nondefault value, averaged over planes, tends to zero uniformly in the bit, by Section~\ref{caps}. Subadditivity and concavity of binary entropy bound their contribution by $o_D(K)$. Thus the denominator costs at most $\log n+C\log B+o_D(K)$. The expected numerator, evaluated at the actual record under $\pp$ and averaged over planes, is at most
+\[
+             p_*^{-1}\left(\av_i\E\sum_y p_i(y)^2
+                                         +O_D(T^{-20})\right)
+\]
+by grouping the squared conditional probabilities by position. Jensen's inequality for its logarithm cancels $\log n$.
+
+For the bad part simply bound the numerator by one. If $b_i'$ is the $\pp$-probability of a bad plane, the restricted cost of the negative log denominator is at most $b_i'\log(\#\{z\}/(p_*b_i'))$, by concavity applied to the probabilities in the denominator of~\eqref{density} for bad records. Since the total number of records is at most $\exp(CK)$ and $\av_i b_i'\to0$, this gives the second bound of~\eqref{ent}.
+\end{proof}
+
+\section{Predictions at a fixed record}\label{prediction}
+
+\subsection{The array}
+
+Take $Q=B^{D_0}$ for a sufficiently large absolute $D_0$ specified below. In (ii) take $\rho$ sufficiently small after choosing $D_0$, so $Q\le n^{1/100}$ in both cases. Put
+\[
+  \delta=\begin{cases}
+     ((\log B+I)/K)^{1/4}&\text{in (i)},\\
+     \rho^{1/4}&\text{in (ii)} .
+  \end{cases}
+\]
+Use the array
+\begin{equation}\label{array}
+   p=2^{-k},\quad 3K/20\le k\le K/4,\qquad
+   r=2^{k+j},\quad j_0\le j\le j_1,\qquad
+   \gamma=\sqrt{pr}/Q ,
+\end{equation}
+where $j_0$ is chosen so that $K^{-10}/2<2^{j_0}\le K^{-10}$ and $j_1$ is maximal with $2^{j_1/2}\le\delta Q$. Then $n^{1/10}\le r\le n^{2/5}/4$ for large $T$. We can increase $C_1$ in~\eqref{B} to ensure $j_1>j_0$. Write $\esum F=\sum_{k,j}\estar F$. We use $o(K)$ without a subscript in the following sense. In (i) divide by $K$ and let $T\to\infty$ for the fixed law. In (ii) take the upper limit of the absolute value after division by $K$, first in $T$ at fixed law and then as $\rho\downarrow0$. Thus
+\begin{equation}\label{sumbounds}
+       \esum 1\le CK^2,\qquad \esum\gamma\le C\delta K=o(K),
+                  \qquad I=O(\delta^4 K)+o_D(K),
+\end{equation}
+with no $o_D(K)$ needed in the last bound in (i).
+
+Supply the vector $X$ with independent Brownian bridges to write $X=\noise_1$. With remaining variance $p$ observe $\noise_{1-p}$. Use the same motions at different planes. The reference law for unknown increments always makes them independent centered Gaussians of the indicated variances. It ignores the information in the record and in $E_*$.
+
+For an ordinary fixed record at $i$, let $P_i^L$ be the infimum of the prefix cost, including the initial price, over the lists ending in the square $y_i$, with the restrictions of horizon $L$ in Section~\ref{caps}. These are deterministic closed restrictions in base positions at fixed record. The infimum is finite and measurable. On any compact position window take the minimum of a continuous function on a fixed compact set, then exhaust by windows. The kinetic sum dominates the logarithmic growth of correction errors in~\eqref{local}, and the clipped part differs from the original quadratic by a finite list-independent amount.
+
+For $0\le a\le L$ define
+\begin{align}
+  W(v)&=\exp(-\phi(v/Q))+n^{-100},\nonumber\\
+  H_i^L(a)&=-Q\log\E_{\rm fresh} W(P_i^L-x_i).
+                                                  \label{defH}
+\end{align}
+Here $\phi$ is smooth, convex and nondecreasing, of Lipschitz constant one, equal to the identity above $-1/2$ and constant below $-1$. The coordinates in $C_a$ are fully known. All earlier coordinates through $i$ are integrated with mean $\noise_{1-p}$ and variance $p$, keeping the base layers fixed. At an exceptional label use zero for all predictions. Put
+\[
+        H_i(a)=H_i^a(a),\qquad H_i(0)=H_i^0(0).
+\]
+In particular $H_i(0)$ does not use activations or marks. By nesting,
+\begin{equation}\label{gapH}
+                      H_i^L(a)\ge H_i(a)\quad(L\ge a).
+\end{equation}
+
+The predictions are bounded in absolute value by $C Q\log n$. On a coordinate block where the list costs are $D_1$-Lipschitz the predictions are $D_1$-Lipschitz and semiconcave with constant $C(1+D_1^2/Q)$, in fully observed coordinates or partially observed means. That is, after subtraction of half this constant times the squared norm the function is concave. This follows for each list from~\eqref{quad} and the chain rule, and is preserved by infimum. For integration use the monotonicity and concavity of $F\mapsto -Q\log\E\exp(-F/Q)$ and its behavior under addition of a constant, including the floor as an extra fixed contribution. This is the prediction of~\cite[\S3]{Pr}, with the distinction between the ages $L$ and $a$.
+
+\subsection{Continuing a prefix}
+
+Put $b\in\{r,2r,3r,4r\}$ and
+\begin{equation}\label{R}
+                  R_i(b)=H_{i-b}(0)-H_i(b).
+\end{equation}
+The earlier prefix has no activated restrictions. Every additional restriction on the later prefix lies wholly in the last $b$ blocks.
+
+\begin{lemma}\label{contact}
+There are nonnegative errors $e_i(b),\alpha_i(b)$ with
+\[
+              \estar e_i(b)\le K^{-50},\qquad
+              \estar\alpha_i(b)^2\le K^{-30}
+\]
+such that $R_i(b)\ge-e_i(b)$. If $J\subset C_b$ is a block of coordinates and $D_J$ bounds both the list Lipschitz constant there and $|U_J|$, then for a displacement $v$ supported on $J$, $|v|\le\sqrt p$ and $D_J |v|\le Q/16$,
+\begin{equation}\label{contacteq}
+ H_i(b;X+v)-H_i(b;X)
+ \le R_i(b)+e_i(b)+U_J\cdot v+C|v|^2
+                                    +C\alpha_i(b) D_J |v|.
+\end{equation}
+In this formula the displacement acts on the terminal coordinates only. All records remain fixed.
+\end{lemma}
+
+\begin{proof}
+Let $l=i-b$ and let $Z$ be the fresh expectation in~\eqref{defH} for $H_l(0)$. We first show that for ordinary labels
+\begin{equation}\label{denom}
+              \av_i\pp\{Z<B^{-C_4},\ \text{ordinary at }l\}
+                                      \le B^{-80}
+\end{equation}
+for an absolute $C_4$. By~\eqref{pos} the actual ordinary position has conditional probability at most $B^{C_5}/n$ outside an exception of averaged probability at most $B^{-90}$, for sufficiently large absolute $C_5$. Here the conditioning for the probability of the position is on the full past under $\PP$, and we may multiply exceptional probabilities by $p_*^{-1}$.
+
+Except with overwhelming probability the actual prefix is admissible and unclipped in the base description, so $P_l^0-x_l\le1$ at the original input. For each fixed label the unconditioned probability of this inequality and $Z<B^{-C_4}$ is at most $C B^{-C_4}$, by conditioning on the partial observation and base layers. The two events use only the past and its independent bridges. Requiring in addition that this be the selected ordinary position with conditional probability at most $B^{C_5}/n$ costs that extra factor by conditioning on the full past and bridges. Sum over the $nB^C$ ordinary labels and divide by $p_*$. This proves~\eqref{denom}.
+
+Choose $D_0>C_4+300$ and sufficiently large compared with the exponents in Lemma~\ref{info}. For the same ordinary labels,
+\begin{equation}\label{low}
+        \av_i\ee\big[\one_{\{\text{ordinary at }l\}}
+          \PP_{\rm fresh}(P_l^0-x_l<-Q/4)\big]\le B^{-C_4-100}.
+\end{equation}
+Indeed, resample through $l$ according to the fresh law, ignoring the record. Under $\PP$ this leaves the joint input law unchanged. The clipped quadratics agree with the original ones in both realizations with overwhelming probability. Attach the actual suffix to the new arrival. Its starting position may change by $2\eta$, at cost at most $K^{-80}$ by~\eqref{holder} with $C_2$ sufficiently large. Thus on the event in~\eqref{low} the new whole value is smaller than the original by at least $Q/5$. The two marginal whole values have exponential norms bounded by $B^C$ under $\PP$ by~\eqref{B}. Apply the tail bounds and divide by $p_*$. In~\eqref{denom}--\eqref{low} fixed exceptional powers of $B$ are harmless since $B^{D_0}\le n^{1/100}$, with $D_0$ chosen after $C_4,C_5$.
+
+Let $\alpha_i(b)$ be the fraction of $Z$ due to the floor and to residuals below $-Q/4$, taking it equal to one at an exceptional label. Since $W$ is bounded,~\eqref{denom}--\eqref{low} give the asserted mean square bound. On translating a residual by $z$ with $|z|\le Q/8$ the new logarithmic prediction increases by at most
+\begin{equation}\label{translation}
+                         z+2\alpha_i(b)|z|.
+\end{equation}
+On the complementary fraction the weight changes by the factor $\exp(-z/Q)$ and on the exceptional fraction by at least $\exp(-|z|/Q)$. Use convexity of the exponential. Any further positive cost has effect bounded by that cost.
+
+Use the same fresh input through $l$ on both sides of~\eqref{R}. Every admissible earlier prefix extends along the actual list with the first position of the continuation changed by at most $2\eta$. The first restriction is blockwise and the activated ones concern only the continuation. Its slack there and in the first restriction absorbs the change of a single bend. At the original input the rounding and this change cost at most $C K^{-80}$. Under displacement $v$ the additional cost is at most
+\[
+                 U_J\cdot v+C|v|^2+C_D\eta|v|
+\]
+by~\eqref{quad} and the bound on the derivative of the clipped term. We can make $C_D\eta\le K^{-80}$. Apply~\eqref{translation} to the linear part. The other errors use the Lipschitz bound alone. If regularity of these estimates fails, or a label is exceptional, use $C Q\log n$ for the additive error, enlarged to absorb $|U_J\cdot v|$. The exceptional estimates and the choice of $Q$ give the claimed bound on $e_i(b)$. Taking $v=0$ gives the sign.
+\end{proof}
+
+\subsection{The initial saving}
+
+At $j=j_0$ redraw the terminal coordinates on $J=S(5r/4,7r/4)$ from the partial observation at variance $p$, independently of the old continuation given that observation, ignoring the record. Use a hat for the modified prediction. We claim
+\begin{equation}\label{gain}
+  \av_i\pp\{w_{S(r,2r)}=1,\quad
+      \widehat H_i(2r)\le H_{i-2r}(0)-c\sqrt{pr}\}\ge c .
+\end{equation}
+As before $c$ may depend on $D$ in (i) alone.
+
+In fact, given the original inputs and averaging the bridges, the displacement on $J$ is
+\[
+                        v=-pX_J+\sqrt{2p-p^2}\,\zeta_J
+\]
+with $\zeta_J$ independent standard normal. On the event in~\eqref{saveenergy}, the linear form from the second term has conditional variance at least $cpr$. For the first term it is important to avoid a bound growing with $M$. Before setting $U$ to zero on exceptional inputs, the vector in~\eqref{U} is a function of the \emph{actual} unit layers, hence independent of $X$, even after conditioning on $E_*$. Thus on $|U_J|^2\le C_D r$ the first term in the linear response is $o(\sqrt{pr})$ in probability, also with the zero convention. The quadratic remainder is bounded by $|v|^2/M=O_{\PP}(pr)$, since the dimension is at most $2Mr$. The redraw does not touch the initial step of the continuation. Its base positions still satisfy every imposed restriction. With probability bounded below we can therefore continue with a saving of $c'\sqrt{pr}$. Apply~\eqref{translation} to this fixed saving by monotonicity, losing $o(\sqrt{pr})$ in probability by the fraction estimate and the rounding bound. This proves~\eqref{gain}.
+
+\section{The summed comparison}\label{sumsection}
+
+We now give the analytic estimates. The argument follows Sections~6--10 of~\cite{Pr}. The main changes are the two levels of restriction in~\eqref{gapH}, the weaker derivative estimate~\eqref{lip} on short intervals and the need for constants independent of $D$ in (ii). We specify how to use the estimates at bad planes, whose fraction may go to zero arbitrarily slowly.
+
+\subsection{Information used at different resolutions}
+
+At plane $i$ let $\cF_s$ consist of $(A_i,R_i^*)$ and the Brownian paths through time $1-s$ for all coordinates through $i$. Given these data write $\ga{\cdot}_s$ for ordinary fresh continuation, with $\ga{\cdot}=\ga{\cdot}_p$. Under $\pp$ the drift at Brownian time $1-s$ is
+\[
+             V_s=\nabla\log(P_s\pi_i)(\noise_{1-s}),
+\]
+where $P_s$ is Gaussian convolution of covariance $s\,\mathrm{Id}$. In this section $V_s$ denotes a vector. It is a martingale as $s$ decreases and
+\begin{equation}\label{energy}
+ \int_0^1\estar |V_s|^2\dd s=2I,\qquad
+       \sum_k\alpha p\,\estar |V_{\alpha p}|^2\le C I
+                                      \quad(0<\alpha\le1).
+\end{equation}
+These are the drift identities of F\"ollmer~\cite{Fo,Le}. In our setting apply the heat equation to the conditional density martingale $P_s\pi_i(\noise_{1-s})$ and It\^o's formula to its entropy, as in~\cite[\S6]{Pr}. The density is bounded at fixed conditioning and the added bridges are unaltered. The sum uses monotonicity of the second moment and disjoint intervals $[\alpha p/2,\alpha p]$. Both estimates hold with an indicator of bad planes throughout and $I_{\rm bad}$ on the right, since the indicator belongs to the record.
+
+Partition $C_{4r}$ into the three strips of length $r$ in~\eqref{mark} at level $m=0$ and the blocks with age intervals
+\[
+    [2^{-m}r,2^{1-m}r),\qquad 1\le m\le m_*=\lfloor K/16\rfloor ,
+\]
+extending the last one to age zero. For an age block $J$ at level $m$ set
+\begin{equation}\label{u}
+                  u_m=r2^{-m/2}.
+\end{equation}
+Thus the physical length is of order $r2^{-m}$ while the squared Lipschitz bound in $J$ for $H_i(b)$, $J\subset C_b$, is at most $C u_m$ on good planes and $C_D u_m$ on bad planes. The good bound holds also when $b$ is active. The same applies to $|U_J|^2$. The set of coordinates through level $\ell$ is denoted by $A(\ell)$, with all levels used if $\ell\ge m_*$.
+
+At $s=\alpha p$ expose increments on $A(\ell)$ down to remaining variance $s2^{-d}$, $d$ a positive integer. For the conditional relative entropy $D_{\ell,d}$ of this observation given $\cF_s$, relative to fresh increments,
+\begin{equation}\label{rect}
+                    \esum D_{\ell,d}\le C(1+\ell)d I .
+\end{equation}
+One may take subsets of the observation. At fixed $k$ the dyadic age intervals as $j$ varies split into $O(1+\ell)$ disjoint families. When the last age block is reached use the bound $O(K)\le C(1+\ell)$ on their number. Within a family, fresh independence bounds the sum of marginal entropies by the joint entropy, hence by that of exposing the whole input over that time interval. Within each residue class of $k$ modulo $d$ the time intervals are disjoint, so the chain rule gives~\eqref{rect}. Again one can restrict throughout to bad planes.
+
+For later use put $\Pi_\ell$ equal to fresh projection from $p$ onto this observation on $A(\ell)$ down to remaining variance $p2^{-\ell-1}$. On one fixed row $j$, if $F$ is $C2^{-m/4}$-Lipschitz in the standardized innovations on each block of level $m$, then
+\begin{equation}\label{row}
+                \sum_k|\estar(F-\ga F)|\le C\sqrt{KI}.
+\end{equation}
+Indeed, project successively by $\Pi_\ell$, starting at the fresh mean. The fresh increments are centered and conditionally $C2^{-\ell/4}$-Lipschitz in the new standard normals. Previously exposed blocks have new variance at most $p2^{-\ell}$ and the new block has the stated smaller Lipschitz bound. Gaussian concentration and the entropy inequality give an error bounded by $C2^{-\ell/4}\sqrt{D_{\ell,\ell+1}}$ at each entry. Sum by~\eqref{rect} and Cauchy--Schwarz. Here and below these projection identities remain valid on actual samples by absolute continuity. The same proof allows record indicators. If the Lipschitz constants have an additional factor $C_D$ on bad planes, add $C_D\sqrt{K I_{\rm bad}}$ to the right of~\eqref{row}.
+
+\subsection{The derivative of the actual list}
+
+For $b=r,2r,3r,4r$ write
+\[
+ h_s^b=\ga{H_i(b)}_s,\qquad
+ G_{J,s}^b=\nabla_{\noise_{1-s,J}}h_s^b,\qquad
+ W_{J,s}=\E_{\rm a}(U_J\mid\cF_s),\qquad 0<s\le p .
+\]
+In the heat average and its derivative, coordinates earlier than $C_b$ stay at their means at remaining variance $p$. Define
+\begin{equation}\label{D}
+ \cD_b=\esum\frac{|R_i(b)|+e_i(b)}{\sqrt{pb}},\qquad
+ \cJ_b=\esum\frac{h_p^b-H_i(0)}{\sqrt{pb}} .
+\end{equation}
+The second summand is nonnegative by~\eqref{gapH} and Jensen's inequality, since
+$\ga{\exp(-H_i(b)/Q)}=\exp(-H_i^b(0)/Q)$.
+
+\begin{lemma}\label{gradient}
+Fix $b/r$, a block type $J\subset C_b$ of level $m$ and $\alpha=s/p\in(0,1]$ across the array. On good planes,
+\begin{equation}\label{grad}
+ \esum\one_{\{i\ {\rm good}\}}\frac{|G_{J,s}^b-W_{J,s}|^2}{u_m}
+ \le C\big((1+m)^2 I+2^{m/4}\alpha^{-1/2}\cD_b+K^{-20}\big).
+\end{equation}
+The bound holds with the indicator of activation of $b$ in place of good planes. On bad planes it holds with $C_D$ and $I_{\rm bad}$ in place of $C$ and $I$.
+\end{lemma}
+
+\begin{proof}
+We detail the change to the displacement argument in~\cite[\S7]{Pr}. In each proof restrict the sum to the indicated records. Write $I'$ for the corresponding bound on entropy and $C'$ for the allowed constants. Use a displacement $v$ determined by $\cF_s$ in $J$, with $a_v=|v|/\sqrt s\le1$. Put
+\[
+        F=\frac{H_i(b;X+v)-H_i(b;X)}{\sqrt{u_m s}} .
+\]
+With the restricted sum denoted by $\esum'$ we have
+\begin{equation}\label{diff}
+      \big|\esum'(F-\ga F_s)\big|
+          \le C'\esum' a_v^2+C'(1+m)^2 I'.
+\end{equation}
+To verify this, use successive fresh projections at $s$ on $A(m+\ell)$ down to remaining variance $s2^{-m-\ell-1}$, $\ell\ge0$. If two fresh continuations agree through stage $\ell-1$, $\ell\ge1$, and are independent thereafter, their two predictions, at any fixed translation in $J$, differ in mean absolute value by at most
+\[
+                       C'\sqrt{u_m s}\,2^{-\ell/4}.
+\]
+Indeed use Gaussian Poincar\'e with remaining variance $s2^{-m-\ell}$ on old blocks and squared Lipschitz bound $C'u_m 2^{-\ell/2}$ on the union of younger ones. This last assertion follows directly from~\eqref{lip} or the first restriction in Section~\ref{caps}.
+
+Compare their derivatives along $v$ by a forward difference of step $\lambda=\sqrt s\,2^{-\ell/8}$. For either prediction the mean absolute error in a unit directional derivative is bounded by
+\[
+     C'(1+u_m/Q)\lambda+C'\sqrt{u_m}\lambda/\sqrt s
+                  \le C'\sqrt{u_m}\,2^{-\ell/8}.
+\]
+Semiconcavity bounds the positive error and Gaussian translation bounds the signed mean by integration of the bounded derivative. The last inequality uses $\sqrt{u_m s}/Q\le\delta$ and $u_m\ge1$. The preceding two comparisons and integration along the displacement give mean absolute difference at most $C'a_v2^{-\ell/8}$ for the two values of $F$. Since $|F|\le C'a_v$, the projection increment has fresh second moment at most $C'a_v^2 2^{-\ell/8}$. This also holds at stage zero by boundedness.
+
+Conditionally on the previous stage the centered increment for $\ell\ge1$ has Lipschitz bound $C'2^{-\ell/4}$ in the newly exposed standard normals. For a centered $\sigma$-Lipschitz Gaussian function $Y$, $\E\exp(tY)\le1+C t^2\E Y^2$ for $|t|\le c/\sigma$, by applying Gaussian Poincar\'e to $|Y|^j$ and summing the moments as in~\cite[\S7]{Pr}. Use this conditionally and average back to $\cF_s$. At stage zero use boundedness. The entropy inequality for each sign, with $t_\ell=c'2^{\ell/16}$, bounds the sum of errors by
+\[
+    C'\sum_{\ell\ge0}
+       \big(t_\ell 2^{-\ell/8}\esum' a_v^2+
+                (1+m+\ell)^2 I'/t_\ell\big).
+\]
+Here the entropy is that of the whole projection through the indicated stage, bounded by~\eqref{rect}. This proves~\eqref{diff}.
+
+The fresh average of $F$ is bounded below by
+$G_{J,s}^b\cdot v/\sqrt{u_m s}-C'a_v^2$ by differentiating the heat kernel once and the Lipschitz function once. Use~\eqref{contacteq} for its actual value and replace $U_J$ in the pairing by $W_{J,s}$. Take
+\[
+                  v=\epsilon'\sqrt{s/u_m}\,(G_{J,s}^b-W_{J,s}).
+\]
+Both vectors have norm at most $C'\sqrt{u_m}$ on the chosen records. Thus for sufficiently small $\epsilon'$ this satisfies both displacement restrictions of Lemma~\ref{contact}, even on bad planes where $\epsilon'$ may depend on $D$. Absorb the quadratic errors of~\eqref{diff} and of the heat estimate, and use $\esum\alpha_i(b)^2\le CK^{-28}$. The factor multiplying $\cD_b$ is at most $C'\sqrt{pb/(u_m s)}$. This proves the lemma.
+\end{proof}
+
+\subsection{The signed sum}
+
+\begin{proposition}\label{summed}
+For each of the four choices of $b/r$,
+\begin{equation}\label{Ds}
+          \cD_b+\cJ_b\le C\delta^2 K+o_D(K),
+\end{equation}
+where in (i) we use $C_D\delta^2 K$ alone.
+\end{proposition}
+
+\begin{proof}
+By the sign in Lemma~\ref{contact}, $|R_i(b)|\le R_i(b)+2e_i(b)$. Shift $i-b$ to $i$ in the average of $H_{i-b}(0)$. Errors from the ends are negligible even summed, since $b=O(n^{2/5})$, $|H_i(0)|\le C Q\log n$ and $(pb)^{-1/2}\le C K^5$. Thus by the heat martingale formula under the actual drift,
+\begin{equation}\label{driftcalc}
+ \cD_b+\cJ_b \le -
+ \esum\frac{1}{\sqrt{pb}}\sum_{J\subset C_b}
+        \int_0^p (V_s)_J\cdot G_{J,s}^b\,\dd s+O_D(K^{-15}).
+\end{equation}
+Indeed after the shift the numerator is $h_p^b-H_i(b)$. The heat equation cancels the second derivative in It\^o's formula. One can first stop at positive remaining variance and then use~\eqref{energy} and boundedness. It is important to make the shift before splitting into good and bad planes.
+
+Replace $G_{J,s}^b$ by $W_{J,s}$. In the notation of the last proof, on each of good and bad planes, Cauchy--Schwarz,~\eqref{energy} and~\eqref{grad} bound the absolute error for a block type by
+\[
+ C' 2^{-m/4}\int_0^1\sqrt{I'/\alpha}
+   \left((1+m)\sqrt{I'}+
+        2^{m/8}\alpha^{-1/4}\sqrt{\cD_b}+K^{-10}\right)\dd\alpha .
+\]
+For $m<m_*$ the blocks at fixed $k,m$ have bounded overlap as $j$ varies. At $m=m_*$ allow an extra factor $C\sqrt K$ on this bound, harmless since $m_*=\lfloor K/16\rfloor$. The integral and the sum over $m$ converge.
+
+In the remaining terms replace $W_{J,s}$ by $U_J$ inside the expectation. Fix $r=2^{k+j}$ and a block type. The vector $U_J$ is the same at every $p$ in this group. For the set $\mathcal P$ of these $p$, the martingale property gives
+\[
+ \estar'\left|\sum_{p\in\mathcal P}p^{-1/2}
+                  \int_0^p (V_s)_J\,\dd s\right|^2
+       \le C\int_0^1\estar' |(V_s)_J|^2\,\dd s ,
+\]
+where the prime restricts to good or bad planes without normalizing. In fact the weight of $s$ is at most $C/\sqrt s$ and for $s<t$ the expected inner product is $\estar'|(V_t)_J|^2$. Pair with $U_J/\sqrt b$, of norm at most $C'2^{-m/4}$. Sum over the $O(K)$ values of $r$ using bounded overlap, with the same last-level allowance as above. Summation over $m$ costs at most $C'\sqrt{KI'}$ altogether.
+
+Consequently the right side of~\eqref{driftcalc} is bounded by $O_D(K^{-10})$ plus the sum over good and bad planes of
+\[
+                  C'\left(\sqrt{K I'}+I'+\sqrt{I'\cD_b}\right).
+\]
+Absorb half of $\cD_b$. In (ii) the potentially large constants multiply only terms involving $I_{\rm bad}=o_D(K)$. Use~\eqref{sumbounds} for the rest. In (i) the bad part is absent. This proves~\eqref{Ds}.
+\end{proof}
+
+\subsection{Using the same restrictions at both ends of a strip}\label{match}
+
+The comparison used $H_i(a)$, whose restrictions vary with $a$. To obtain an exponential martingale in $a$ we need $H_i^L(a)$, whose restrictions remain fixed. Let $a,L\in\{r,2r,3r,4r\}$ with $a\le L$ and put
+\[
+  \Delta=\frac{H_i^L(a)-H_i(a)}{\sqrt{pr}}\ge0,\qquad
+  \Delta_s=\ga{\Delta}_s,\qquad 0<s\le p,\qquad \Delta_0=\Delta.
+\]
+Denote by $G_{J,s}^{L,a}$ the derivative of the fresh heat average of $H_i^L(a)$, using the same convention as for $G_{J,s}^a$.
+
+\begin{lemma}\label{matchlemma}
+With the ratios $L/r,a/r$ fixed across the array,
+\begin{equation}\label{Deltasum}
+            \sup_{0\le\alpha\le1}\esum\Delta_{\alpha p}
+                             \le C\delta^2 K+o_D(K),
+\end{equation}
+again with $C_D\delta^2 K$ alone in (i). For $J\subset C_a$ on good planes, or when both $a$ and $L$ are active, pointwise
+\begin{equation}\label{Deltagrad}
+       \frac{|G_{J,s}^{L,a}-G_{J,s}^a|^2}{r}
+               \le C 2^{-m/4}\alpha^{-1/2}\Delta_s,\qquad s=\alpha p>0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At $s=p$, by conditional Jensen between ages $a$ and $L$ in the fixed class $L$,
+\[
+  \sqrt{pr}\,\Delta_p\le h_p^L-H_i(0).
+\]
+Thus $\esum\Delta_p\le 2\cJ_L$. For intermediate times the nonnegative function $\Delta_s$ has a second derivative in any unit direction in $J$ bounded in absolute value by
+\[
+                    C'2^{-m/4}/\sqrt{ps}
+\]
+by the Lipschitz bound in~\eqref{u} and Gaussian convolution. Nonnegativity on the entire line gives a squared first derivative at most twice this bound times $\Delta_s$, by optimizing the quadratic upper bound along the line. This proves~\eqref{Deltagrad}, with $C_D$ elsewhere.
+
+Let $F=\sup_\alpha\esum\Delta_{\alpha p}$, finite by the boundedness of the predictions. Integrate the heat martingale from residual variance $p$ to $\alpha p$ under the actual drift as in~\eqref{driftcalc}. For each block type the absolute error on good or bad planes is bounded by
+\[
+      C'2^{-m/8}\sqrt{I'F}\int_0^1 v^{-3/4}\,\dd v .
+\]
+Indeed use $\esum' p|(V_{vp})_J|^2\le C I'/v$ and
+$p|\nabla_J\Delta_{vp}|^2\le C'2^{-m/4}v^{-1/2}\Delta_{vp}$. The last block again allows a factor $C\sqrt K$. Sum and absorb half of $F$. Apply Proposition~\ref{summed} and~\eqref{ent} to obtain~\eqref{Deltasum}.
+\end{proof}
+
+\section{A second moment on a marked strip}\label{strip}
+
+Use one of the following three triples at plane $i$,
+\begin{equation}\label{triples}
+         (a,b,L)=(r,2r,2r),\quad (2r,3r,4r),\quad (3r,4r,4r).
+\end{equation}
+For $S=S(a,b)$ set
+\begin{equation}\label{M}
+ M_S=\frac{H_i^L(b)-H_i^L(a)}{\sqrt{pr}},\qquad
+ g_S=\frac{\nabla_{\noise_{1-p,S}} H_i^L(0)}{\sqrt r},
+             \qquad v_S=|g_S|^2,\qquad B_S=\ga{M_S^2}.
+\end{equation}
+The derivative is in the means of the partial observations. At fixed coarse data $\cF_p$ the reference expectation satisfies
+\begin{equation}\label{expo}
+             \ga{\exp(-\gamma M_S)\mid C_a}=1
+\end{equation}
+by~\eqref{defH}. Here $C_a$ in the conditioning means its terminal coordinates. Both predictions in the difference use the same path class. On marked strips, under this conditioning the Lipschitz bound in the new standard normals is absolute, and $v_S\le C$. Thus
+\begin{equation}\label{mom}
+ 0\le\ga{M_S\mid C_a}\le C\gamma,\qquad
+                   \ga{\exp(c M_S^2)\mid C_a}\le C .
+\end{equation}
+Use Gaussian concentration about the mean with~\eqref{expo} to bound the mean. As usual the constants in (i) can depend on $D$. On unmarked strips the first inequality still holds with $C_D$, and the nonnegativity needs no bound.
+
+\subsection{The two ends of the array}
+
+\begin{lemma}\label{ends}
+For the first triple $S=S(r,2r)$, for sufficiently small $\rho$ and large $T$ in (ii), or large $T$ in (i),
+\begin{equation}\label{endbounds}
+        \sum_k\estar w_S B_S\big|_{j=j_0}\ge c K,\qquad
+        \sum_k\estar w_S B_S\big|_{j=j_1}=o(K).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the initial row the averaged probability of~\eqref{gain} is bounded below. By~\eqref{Ds} the original $H_i(2r)$ differs from $H_{i-2r}(0)$ by $o(\sqrt{pr})$ in probability in this average over $k,i$. The redraw leaves $H_i^{2r}(r)$ unchanged since the means at variance $p$ are held fixed. Thus $\sum_k\estar w_S(|M_S|+|\widehat M_S|)\ge c K$. Apply~\eqref{row} to the two terms, integrating out the redraw in the second one. Their fresh averages coincide and the marks are known in $\cF_p$. The required Lipschitz bounds follow from~\eqref{lip} since a marked strip activates $2r$. The total error is $o(K)$. Cauchy--Schwarz gives the first assertion.
+
+On the terminal row, use the unmarked as well as the marked terms for the next comparison. By~\eqref{gapH},
+\[
+        \sqrt{pr} M_S\le H_i(2r)-H_i(r)
+             =H_{i-2r}(0)-H_{i-r}(0)-R_i(2r)+R_i(r).
+\]
+Shift the first two averages in $i$ and use~\eqref{Ds} and~\eqref{row}. This gives
+\[
+      \sum_k\estar\ga{M_S}\le C\delta^2 K+o_D(K).
+\]
+Here the bad planes in~\eqref{row} cost $C_D\sqrt{KI_{\rm bad}}$ and in (i) the bound is $C_D\delta^2 K$. The left side only decreases upon inserting the mark. On marked strips, Taylor expansion in~\eqref{expo} and~\eqref{mom} gives
+$\ga{M_S}\ge \gamma B_S/2-C\gamma^2$. Since $\delta/\sqrt2<\gamma\le\delta$, the result follows. In (ii) $\delta$ is fixed when sending $T$ to infinity.
+\end{proof}
+
+\subsection{The nonlinear remainder}
+
+Fix a triple. For this subsection and the next write $\esum_w F=\esum w_S F$. To avoid subscripts write $M'=M_S$, $g=g_S$, $v=v_S$. Use the coordinates
+\[
+  Z=\noise_{1-p}/\sqrt{1-p},\quad
+  \zeta=(X-\noise_{1-p})/\sqrt p,\quad
+  A=g\cdot\zeta_S,\quad N=M'-A,\qquad \tau_p=\sqrt{p/(1-p)} .
+\]
+Here $A$ is a scalar linear form. Derivatives denoted by $\partial$ act on $Z_S$. On each marked entry the two estimates from~\cite[Lemma~9.1]{Pr} give
+\begin{equation}\label{hermite}
+ \left|g-G_{S,p}^{L,b}/\sqrt r\right|\le C\gamma,\qquad
+           \tau_p\|\partial g\|_{\hs}\le C\ga{N^2}^{1/2}+C\gamma .
+\end{equation}
+For their application take $Y=(H_i^L(b)-H_i^L(0))/\sqrt{pr}$. It has bounded fresh exponential square moment and $\ga{\exp(-\gamma Y)}=1$. The first two Gaussian coefficients in $\zeta_S$ of this exponential determine the derivatives of $H_i^L(0)$ since $H_i^L(b)$ uses only terminal values there. In detail, for $F=\exp(-\gamma Y)$,
+\[
+ g=-\gamma^{-1}\ga{\zeta_S F},\qquad
+ \tau_p\partial g=-\gamma^{-1}
+   \big(\ga{(\zeta_S\otimes\zeta_S-\mathrm{Id})F}
+           -\ga{\zeta_S F}\otimes\ga{\zeta_S F}\big).
+\]
+Replacing $F$ by $1-\gamma Y$ costs $O(\gamma^2)$ in fresh $L^2$, hence also in the coefficient norms by orthogonality. In the first coefficient of $Y$ use Gaussian differentiation. In its second coefficient one can subtract the part independent of $\zeta_S$ from age $a$ and the linear form $A$, leaving $N$. This proves~\eqref{hermite}.
+
+\begin{lemma}\label{rem}
+For some $c>0$ the marked remainders satisfy
+\begin{align}
+  \esum_w\ga{N^2}&\le CK,\qquad
+      \esum_w\ga{(N-\Pi_\ell N)^2}\le C2^{-c\ell}K,\label{Nt}\\
+ \lim_{U\to\infty}\limsup\ K^{-1}\esum_w
+            \ga{N^2\min(1,A^2/U^2)}&=0 .\label{UI}
+\end{align}
+The inner upper limit uses the order in~\eqref{sumbounds}.
+\end{lemma}
+\begin{proof}
+Project $N$ under the fresh law onto the observations in $C_b$ down to remaining variance $s\le p$ and denote this by $N_s$. Multiply its gradient in the current Brownian position on a block $J$ by $\sqrt p$, holding all the initial data including $g$ fixed. The resulting vector is
+\[
+ q_{J,s}=\begin{cases}
+ G_{S,s}^{L,b}/\sqrt r-g,& J=S,\\
+ (G_{J,s}^{L,b}-G_{J,s}^{L,a})/\sqrt r,&J\subset C_a .
+ \end{cases}
+\]
+For $2^{-h-1}\le\alpha=s/p\le2^{-h}$ we claim
+\begin{equation}\label{qsum}
+    \esum_w\ga{|q_{J,s}|^2}
+             \le C(1+m+h)^4\, 2^{h/2-m/4}K .
+\end{equation}
+
+First evaluate the vectors at the actual finer observations. A mark ensures all relevant activations in (ii). For $J\subset C_a$ compare both terms with $W_{J,s}/\sqrt r$ by~\eqref{grad},~\eqref{Ds},~\eqref{Deltasum} and~\eqref{Deltagrad}. The factor $u_m/r=2^{-m/2}$ in~\eqref{grad} leaves $2^{-m/4}$ after its loss $2^{m/4}$. For $J=S$ use~\eqref{hermite} and the same comparisons at $s$ and $p$. It remains to bound
+\[
+                    \esum_w |W_{S,s}-W_{S,p}|^2/r\le C(h+1)K .
+\]
+At fixed physical $r$, the mark is fixed in the initial record as $p$ varies. The process $w_S W_{S,s}/\sqrt r$ is a martingale bounded by an absolute constant on this whole range, by~\eqref{lip}. Its observation intervals have overlap at most $h+2$. Apply orthogonality and sum over at most $CK$ different $r$.
+
+For clarity we give the change of law argument with the slower decay in $m$. Keep the actual increments from $p$ to $s$ on $A(m+2h)$ and draw fresh ones on the remaining blocks. The relative entropy against the fully fresh observation, in sum, is at most $C(1+m+2h)(1+h)I$ by~\eqref{rect}. For $0\le f\le B'$ use
+\[
+                \E_{P_0} f\le C(\E_P f+B'\KL(P\Vert P_0))
+\]
+from the entropy inequality applied to $-f/B'$. Apply this conditionally on the coarse data with $P_0$ fully fresh, $P$ this partially fresh law and $f=w_S|q_{J,s}|^2\le C2^{-m/2}$.
+
+To compare the partially fresh and actual laws, expose each further block at level $m+2h+\ell$, $\ell\ge1$. There the Lipschitz bound for $q_{J,s}$ in the standardized observation is at most
+\[
+              C\sqrt{p/s}\,2^{-(m+2h+\ell)/4}
+                                  \le C'2^{-(m+\ell)/4}
+\]
+on marked entries. Use~\eqref{lip} in that block and differentiate the heat kernel in a unit direction of $J$, at cost $C/\sqrt s$. Couple each new true observation to a fresh one with mean squared distance at most twice its conditional relative entropy by Gaussian transportation~\cite{Ta,Le}. The fresh observation has standard Gaussian law given all preceding pairs. One may use the drift coupling in~\cite[\S9]{Pr}. By the chain rule,~\eqref{rect} and Minkowski, the total expected squared change in the vectors is bounded by
+\[
+ C2^{-m/2}
+ \left(\sum_{\ell\ge1} 2^{-\ell/4}
+              \sqrt{(1+m+2h+\ell)(1+h)I}\right)^2 .
+\]
+The two comparisons prove~\eqref{qsum}.
+
+The fresh martingale isometry now gives, at $s=p2^{-h}$,
+\[
+ \esum_w\ga{(N-N_s)^2}
+   =\esum_w\frac1p\int_0^s
+             \sum_{J\subset C_b}\ga{|q_{J,t}|^2}\,\dd t
+       \le C(1+h)^4 2^{-h/2}K .
+\]
+At $h=0$ use $N_p=\ga{M'}=O(\gamma)$ to get the first bound of~\eqref{Nt}. For the second, take $h=\lfloor\ell/4\rfloor$ and project $N_s$ onto the observations through that time on $A(\ell)$. Poincar\'e in the omitted blocks costs at most $CK\sum_{m>\ell}(1+m+h)^4 2^{h/2-m/4}$. Finally, at fixed $h$,
+\[
+     \esum_w\ga{N_s^2 A^2}
+          \le C\esum_w\ga{N_s^2+|\nabla N_s|^2}\le C_h K .
+\]
+The gradient here is in standardized fresh increments. Integrate once along the bounded linear form $A$ and use~\eqref{qsum}. Approximate $N$ by $N_s$ using the isometry estimate and let $U$ and then $h$ tend to infinity. This gives~\eqref{UI}.
+\end{proof}
+
+\subsection{The bounded test}
+
+For $U\ge1$ put
+\[
+  \psi_U(x)=2U^2(1-\cos(x/U)),\qquad
+  G_U(v)=v-2U^2(1-\exp(-v/(2U^2))).
+\]
+The function $G_U$ is convex and $0\le G_U(v)\le\min(v,Cv^2/U^2)$ for $v\ge0$. We need
+\begin{equation}\label{cos}
+ \lim_{U\to\infty}\limsup\ K^{-1}
+       \left|\esum_w\big(B_S-G_U(v_S)-\psi_U(M_S)\big)\right|=0 ,
+\end{equation}
+also with $j=j_1$ omitted. We explain the application of the bounded test argument of~\cite[\S10]{Pr} to our marked sums. A restriction by a mark can be made before every integration by parts because $w_S$ is fixed at given record. The density of the input may depend on the mark.
+
+Given $(A_i,R_i^*)$, the joint density of $Z,\zeta$ against two independent standard normals is $\pi_i(\sqrt{1-p}\,Z+\sqrt p\,\zeta)$. Let $\pi_{i,p}$ be its marginal density in $Z$ and put $\partial^*g=Z_S\cdot g-\operatorname{tr}\partial g$. The estimates needed for that argument are
+\begin{equation}\label{div}
+ \esum_w\tau_p^2\big(\|\partial g\|_{\hs}^2+
+             |\partial^*g|^2+|\partial\log\pi_{i,p}|^2\big)\le CK .
+\end{equation}
+For the derivative use~\eqref{hermite} and~\eqref{Nt}. For the score use $\tau_p\partial\log\pi_{i,p}=\sqrt p\,(V_p)_S$,~\eqref{energy} and bounded overlap at fixed $k$. For the divergence use Gaussian integration by parts twice, giving at fixed record and base layers
+\[
+ \ee|\partial^*g|^2\le C\ee\big(
+       |g|^2+\|\partial g\|_{\hs}^2+|g|^2|\partial\log\pi_{i,p}|^2\big).
+\]
+Indeed $\partial_j\partial^*g=g_j+\partial^*(\partial_jg)$, and each derivative of the density contributes its score. Absorb half the squared divergence by Cauchy--Schwarz. The smooth positive convolution and its finite score integral justify the calculation by cutoff. Use $|g|\le C$ on marked entries and $\sum_{k,j}p\le C$.
+
+First consider the change from actual to fresh expectation for the cosine. For $F=\psi_U(A+N)-\psi_U(A)$,~\eqref{Nt} gives
+\[
+ \esum_w\ga{F^2}\le C_U K,\qquad
+ \esum_w\ga{(F-\Pi_\ell F)^2}\le C_U 2^{-c\ell}K.
+\]
+For the second bound replace $N$ by $\Pi_\ell N$. The remaining function of $A$ has Lipschitz constant $C|\Pi_\ell N|$ and the remaining variance of $A$ is at most $C2^{-\ell}$. As in~\eqref{diff}, apply the entropy inequality to the projection increments. Their conditional Lipschitz bounds are now $C_U2^{-\ell/4}$. Use parameters $\epsilon 2^{c'\ell}$ with $0<c'<\min(c,1/4)$. The summed error is at most $C_U(\epsilon K+I/\epsilon)$ for all sufficiently small $\epsilon>0$. This is $o(K)$ after optimization.
+
+For the leading term use the one-dimensional Gaussian Stein identity with
+\[
+  F_U(x,v)=\int_0^1 \E\psi_U'(t x+\sqrt{v(1-t^2)}\,Z_1')\,\dd t ,
+             \qquad Z_1'\ \text{standard normal}.
+\]
+It gives $x F_U-v\partial_x F_U=\psi_U(x)-\E\psi_U(\sqrt v Z_1')$ by differentiation under the integral. The joint density is unchanged by displacements preserving $\sqrt{1-p}Z+\sqrt p\,\zeta$. Gaussian integration by parts in those directions, with vector test $g F_U(A,v)$, therefore expresses $\esum_w(\psi_U(A)-\ga{\psi_U(A)})$ as the marked sum of
+\[
+ \tau_p(\partial^* g)F_U
+  -\tau_p((\partial g)g\cdot\zeta_S)\partial_x F_U
+  -\tau_p(g\cdot\partial v)\partial_v F_U .
+\]
+Each term is fresh centered by oddness. The three scalar or vector coefficients have squared sum at most $CK$ by~\eqref{div}, and the middle coefficient is bounded pointwise by~\eqref{hermite}. The entropy estimate of~\cite[\S10.2]{Pr} now gives $C_U(\sqrt{KI}+I)$. More explicitly, project in the strip $S$ down to variance $p2^{-\ell-1}$. On removing the coefficient, the fresh centered projection increments have Gaussian concentration at scale $C_U2^{-\ell/2}$ in the first and last terms. In the middle use an exponential moment at that scale, by coupling two independent continuations after the preceding observation. The product of a standard Gaussian projection with the change of a bounded Lipschitz function of $A$ has this bound by Cauchy--Schwarz for the two Gaussian linear forms. For conditional entropy $d_\ell$ the errors are at most $C_U2^{-\ell/2}\sqrt{d_\ell}$ and $C_U2^{-\ell/2}(\sqrt{d_\ell}+d_\ell)$ respectively. Restore the coefficients and use~\eqref{rect} for the strip with $\esum d_\ell\le C(1+\ell)I$. This proves the change of law at fixed $U$.
+
+Finally set $R_U(x)=x^2-\psi_U(x)$. The linear error in recovering the second moment is
+\begin{equation}\label{linear}
+           \left|\esum_w\ga{R_U'(A)N}\right|
+                           \le CK/U^2+o(K).
+\end{equation}
+We include the cancellation used here. The component of $R_U'(x)$ linear in Gaussian $x$ costs $O(\esum\gamma)$ by $\ga{AN}=O(\gamma)$ from~\eqref{hermite}. For the remaining function $f_v(x)=R_U'(x)-x\E R_U''(\sqrt v Z_1')$ use the same Stein integral as above with $f_v$ in place of $\psi_U$, denoting it by $J(x,v)$. It is even in $x$, centered at $A$ under the fresh law, and together with its first derivatives bounded by $C(1+x^2)/U^2$ for bounded $v$. These facts follow by integrating
+\[
+        2\big(\exp(-v/(2U^2))-
+               \exp(-v(1-t^2)/(2U^2))\cos(tx/U)\big)
+\]
+over $0\le t\le1$. By orthogonality one can replace $N$ by $M'$ in $\ga{f_v(A)N}$. Integrate by parts first in $\zeta_S$, using the Stein identity, and then in $Z_S$ under its actual coarse density. The differentiated prediction $H_i^L(b)$ uses only $X_S$ on this strip, so $\nabla_{\zeta_S}H_i^L(b)=\tau_p\partial H_i^L(b)$. This gives the factor $H_i^L(b)/\sqrt{pr}$ times
+\[
+  \tau_p(\partial^* g-g\cdot\partial\log\pi_{i,p})J
+ -\tau_p((\partial g)g\cdot\zeta_S)\partial_x J
+ -\tau_p(g\cdot\partial v)\partial_v J .
+\]
+The coefficient is even and centered in $\zeta_S$ alone, by differentiating the identity $\ga{J(A,v)}=0$. Hence one can subtract $H_i^L(a)/\sqrt{pr}$ and $A$ from the multiplying factor, leaving $N$. The coefficient has total marked fresh second moment bounded by $CK/U^4$ by~\eqref{div}. This gives~\eqref{linear}. All these identities with Lipschitz predictions follow also by smooth approximation in Gaussian coordinates.
+
+The Taylor error beyond~\eqref{linear} is bounded by
+$C N^2\min(1,A^2/U^2)+C N^4/U^2$. The fresh fourth moments sum to at most $CK$ on marked entries by Poincar\'e applied to $N^2$, bounded Lipschitz constants and~\eqref{Nt}. Use~\eqref{UI} for the other term and $\ga{R_U(A)}=G_U(v)$. This proves~\eqref{cos}.
+
+\section{Joining the intervals}\label{finish}
+
+Denote the three strips in~\eqref{triples} by $0,1,2$ and the union of the last two by $P$. The latter is strip $0$ on row $j+1$. Restrict the sum to $j<j_1$. For fixed $U$,
+\begin{equation}\label{move}
+  \esum_{j<j_1}\left(w_0\psi_U(M_0)-
+             \tfrac12 w_1\psi_U(M_1)-\tfrac12 w_2\psi_U(M_2)\right)=o(K).
+\end{equation}
+Indeed move the plane from $i$ to $i+r$ or $i+2r$ while leaving the physical strip fixed. Its mark is unchanged. For all three readings replace the prediction at age $a$ or $b$ by the unrestricted prediction at the corresponding earlier plane, $H_{i-a}(0)$ or $H_{i-b}(0)$ in the original indices. After division by $\sqrt{pr}$ the total absolute error is $o(K)$ by~\eqref{Ds} and~\eqref{Deltasum}. More explicitly the two earlier planes for the first reading are $i-r,i-2r$, and are exactly the same for the shifted readings. Use the Lipschitz bound $2U$ on the test. The shifts at the ends of the averaging interval are negligible by the deterministic bound $C Q K^6$ on the normalized predictions.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.38cm,y=.69cm,>=Stealth,font=\small]
+\foreach \x/\lab in {0/{i-2r},1/{i-r},2/i,3/{i+r},4/{i+2r}}{
+   \draw[level!55,densely dotted] (\x,-.15)--(\x,3);
+   \node[below] at (\x,-.22) {$\lab$};}
+\fill[shell] (0,-.08) rectangle (1,2.77);
+\foreach \x/\y/\l in {2/2.5/0,3/1.41/1,4/.32/2}{
+  \draw[outward,line width=2pt] (0,\y)--(1,\y);
+  \draw[outward,->] (1,\y)--(\x,\y);
+  \node[right] at (\x,\y){$\l$};}
+\node[outward,above] at (.5,2.86){same mark};
+\draw[->,level] (4.72,1.43)--(5.36,1.43);
+\draw[level] (6.06,.34)--(9.74,.34);
+\foreach \x/\l in {6.1/4r,7/3r,7.9/2r,8.8/r,9.7/0}{
+  \draw[level] (\x,.23)--(\x,.48);
+  \node[below] at (\x,.18){$\l$};}
+\node[above] at (9.13,.53){age};
+\draw[inward,line width=2pt] (6.1,1.04)--(7,1.04);
+\draw[outward,line width=2pt] (7,1.04)--(7.9,1.04);
+\node[inward,above] at (6.55,1.14){$2$};
+\node[outward,above] at (7.45,1.14){$1$};
+\draw[|-|] (6.1,2.16)--(7.9,2.16);
+\node[above] at (7,2.28){$P$};
+\end{tikzpicture}
+\caption{On the left, the same strip at three different planes. The mark travels with the strip. On the right, the last two readings after averaging over planes. At the common plane their strips are adjacent. The parent $P$ inherits the mark from either child.}
+\label{fig:marks}
+\end{figure}
+
+Put $\Psi_l=B_l-G_U(v_l)$ for $l=0,1,2,P$. At a marked parent we have
+\[
+    M_P=(M_1+M_2)/\sqrt2,\qquad v_P=(v_1+v_2)/2.
+\]
+Indeed the two children and the parent all use horizon $4r$, even at age zero in the derivative. The first identity also holds for the reference experiment at a common plane. Conditioning on $C_{3r}$ in~\eqref{mom} gives $B_P\ge(B_1+B_2)/2-C\gamma$. All constants here hold for both children when the parent is marked, since the mark activates horizon $4r$. By convexity,
+\[
+                  \Psi_P\ge (\Psi_1+\Psi_2)/2-C\gamma .
+\]
+In addition $\Psi_l\ge-C\gamma$ for both children on this event. In fact $B_l=v_l+2\ga{AN}+\ga{N^2}\ge v_l-C\gamma$ by~\eqref{hermite}, which uses only the bound at horizon $4r$, and $G_U(v_l)\le v_l$. Thus~\eqref{or} gives the one-sided inequality
+\begin{equation}\label{parent}
+               w_P \Psi_P\ge \tfrac12(w_1\Psi_1+w_2 \Psi_2)-C\gamma .
+\end{equation}
+There is no loss proportional to the number of unmarked children.
+
+By~\eqref{cos} replace the three tests in~\eqref{move} by $\Psi_0,\Psi_1,\Psi_2$ with error vanishing after division by $K$ and passage to the indicated limits. Sum~\eqref{parent} and use $\esum\gamma=o(K)$. Telescoping from row $j_0$ to row $j_1$ gives
+\[
+ \lim_{U\to\infty}\limsup\frac1K\sum_k\estar
+    \left(\left.w_0 \Psi_0\right|_{j=j_0}-
+                       \left.w_0 \Psi_0\right|_{j=j_1}\right)\le0 .
+\]
+But on the initial row the marked sum of $G_U(v_0)$ is at most $CK/U^2$, and on the terminal row $\Psi_0\le B_0$. This contradicts Lemma~\ref{ends}.
+
+The contradiction first excludes (i) for each fixed law satisfying~\eqref{slow}. Thus the records needed in (ii) exist. The same contradiction in the successive limits excludes (ii). The reduction in Section~\ref{intro} proves Theorems~\ref{all} and~\ref{limits}. \qed
+
+
+\section{Constants independent of the metric}\label{uniform}
+
+We can allow the density response and the convolution kernel to vary. The order of limits in the proof is essential here.
+
+\begin{main}\label{unif}
+In Theorem~\ref{all}, both $\epsilon$ and $C$ can be chosen independently of $\sigma,f$, including the implicit constants for comparability. The threshold on $n$ may depend on the model. In Theorem~\ref{limits} the same uniformity holds at all positive times.
+\end{main}
+
+\subsection{Closing the collection of limit laws}
+
+Take all directed limits along records from Section~\ref{intro}, over all the models and all the allowed record exponents. Include all their fixed dilations by time $u>0$, cost $A>0$ and space $\sqrt{uA}$, dividing the resulting costs by $A$. Denote the collection by $\mathcal M$. Each member has some positive power bound at short times, possibly with its own exponent. For fixed $0<d<1/4$ take those members for which
+\begin{equation}\label{class}
+                \qD(1)=1,\qquad \qD(v)\le v^d\quad (0<v\le1).
+\end{equation}
+Let $\cR_d$ be their closure for weak convergence on continuous fields locally uniformly at positive gaps.
+
+\begin{lemma}\label{unifclass}
+The space $\cR_d$ is compact. Point norms, means and variances are continuous jointly in the law and the positive duration. Its laws satisfy~\eqref{class} and have positive axial means and variances at all positive times. They retain the properties of directed limits used in Sections~\ref{geometry}--\ref{finish} when~\eqref{slow} holds, and the two disjoint-path comparisons of~\cite[Lemma~3.3]{B}.
+\end{lemma}
+
+\begin{proof}
+A bound uniform in this collection cannot be taken from the microscopic ellipticity constants. Instead begin with~\eqref{class} in the directed field. The proof of~\cite[Lemma~4.1]{B} gives, between any pair of cubes of side $v^{(1+d)/2}$ and at duration $v\le H$, a bound on all fixed exponential moments of the maximum absolute correction divided by $v^d$, depending only on $d,H$ and the parameter. For the first estimate at $v\le1/2$ chain the endpoints using~\eqref{class}. The series of costs in those units is bounded in exponential norm by $C\sum_j(1+j)2^{-jd}$. The last step in the chain tends to zero separately for each law, using its initial modulus. Division into short independent pieces and summation over the successive cells gives the higher exponential moments and the extension to $H$. This step uses no constant from the initial modulus. Dyadic interpolation as in~\cite[Proposition~2.2]{B} gives tightness, including a uniform version of~\eqref{local} on bounded intervals with exponent $d$ and constants depending on $d,H$. These bounds prove the assertions on moments and norms, and preserve composition since the kinetic penalty confines intermediate minimizers. Stationarity, affine symmetry, time independence, association and nonnegative axial means pass by finite evaluations.
+
+There is also a uniform form of the cutting inequality. For fixed duration $v$, side $l$ and $\lambda>0$, let $Y_j^*$ be the least cost from square zero to square $j$ of this mesh. Then
+\begin{equation}\label{cut1}
+                  1\le\sum_{j\in\Z^2}\E\exp(-\lambda Y_j^*).
+\end{equation}
+In each member of $\mathcal M$, $\mD(kv)=o(k)$ as $k\to\infty$ by the growth bound of exponent $11/20$ in~\cite[\S2]{Orb}, with a constant allowed to depend on that law. The $k$th power of the right side bounds $\E\exp(-\lambda Z_{kv})$ from above by composition, summing over the square lists and using time independence. The latter is at least $\exp(-\lambda\mD(kv))$. Take $k$th roots and then close the collection. The exponential bounds just proved and the quadratic jump penalty provide uniform summable domination for fixed $v,l,\lambda$. Thus the exponent $1/b_0$ in the cutting inequality of~\cite{B} may here be taken equal to one, even across models.
+
+For spatial independence take two closed sets at positive distance and restrict to bounded positions. On dyadic steps of length $s$ with endpoint displacements smaller than a tenth of the separation, all minimizing paths stay in the corresponding neighborhoods of radius one third the separation with probability tending to one uniformly as $s\downarrow0$. This follows from the uniform form of~\eqref{local} and the kinetic excess at an exit, using one bound for all short steps on a fixed time interval. Within each approximating field one may then replace the costs by confined costs. For any finite family of sufficiently fine levels the two collections of confined costs are independent by spatial independence in that field. The difference from independence for bounded continuous tests of finite evaluations therefore tends to zero uniformly with the coarsest mesh. Pass to the limit law, then to countably many evaluations and all bounded measurable tests by a monotone class argument. The fine levels alone determine the confined actions by partition sums on paths with bounded position and bounded $1/2$-H\"older seminorm, as in~\cite[\S3.1]{B}. Let the coarsest mesh tend to zero and exhaust the position bounds. This proves spatial independence. Association now gives the ordered coupling of~\cite[Lemma~3.2]{B} by the same proof.
+
+Here are details on retaining the disjoint-path comparisons. In each approximating law the comparisons of~\cite[Lemma~3.3]{B} allow arbitrarily small fixed positive slack in the outer bounds on positions, actions and matching distance. In its proof choose the intermediate open thresholds strictly between the two prescribed values and take the polygonal mesh sufficiently fine. For the first comparison use a strictly smaller saving on the independent side. For the second, the matching condition has the form $\sup|X-Y-g|\le\delta$ with fixed continuous $g$.
+
+In the limit law first require a positive separation $\lambda_0$ of the two space-time graphs. Any witnesses give polygonal lists of positions on fine dyadic time grids, passing strict tests on action sums with a small fraction of the allowed slack, with separation at least $\lambda_0/2$ and arbitrarily small increments. In the first comparison cut the two intervals inwards at mesh times, using continuity of the action along a finite-action path. At a fixed mesh one may take countable dense position lists with strict tests. These are open events in the field. Thus their probabilities are bounded by lower limits of the corresponding probabilities in the approximating laws. Join each step there by a minimizing path. With uniformly vanishing error as the mesh tends to zero, all such paths are arbitrarily close to their segments by the short-step estimate above. The graphs stay disjoint and the witnesses meet the original bounds with at most half the allowed slack. Apply the two comparisons in the approximating fields with a further smaller slack.
+
+For the first independent bound, a prescribed positive saving in the correction cannot occur on intervals of length tending to zero except with uniformly vanishing probability, by the same modulus. The supremum test on durations bounded away from zero passes by closed thresholds on a compact domain. For the second bound, the two independent fields converge jointly. On bounding the two random coefficients in the modulus, paths of bounded upper action and bounded positions have a common square-root modulus by cutting twice and bounding the kinetic cost of the middle piece. On that compact path set the existence test with weak bounds is closed, since each fixed partition sum is continuous. Remove the coefficient cutoff. These arguments give the required upper bounds in the independent limit laws. Taking the mesh to zero and then $\lambda_0\downarrow0$ proves the comparisons.
+
+Finally, the nondegeneracy and positive mean arguments in~\cite[\S3]{S} apply. A deterministic cost at one duration forces a kinetic cost plus linear drift, excluded by~\eqref{class}, nonnegative means and~\eqref{cut1}. If the mean vanishes at one duration, successive independent axial trips are optimal at every multiple, contradicted by a cheaper parallel row with two connections. The proof uses spatial mixing, which follows by confinement and spatial independence. The fast trips and record estimates of~\cite[Lemma~2.2]{D} use only the cell estimates,~\eqref{cut1} and the properties just established. Under~\eqref{slow} this supplies all the inputs listed in Section~\ref{geometry}.
+\end{proof}
+
+\subsection{Growth at a fixed ratio}
+
+It follows from Sections~\ref{geometry}--\ref{finish} that there is an absolute $d_*>0$ such that no law in $\cR_d$, $0<d\le d_*$, satisfies $\qD(t)\le t^d$ for every $t>0$. Otherwise take $d\downarrow0$ in those sections with $\rho=d$. The preceding lemma justifies the inputs for each fixed law. All constants allowed to grow with the law are absorbed before the outer limit. This also shows that $\inf_{\sigma,f}\chi_->0$, where $\chi_-=\liminf_{n\to\infty}\log a(n)/\log n$. Indeed if these positive numbers approached zero, the contact laws of~\cite[Lemma~2.1]{D} at $\theta=\chi_-$ would violate the exclusion, since they are in $\mathcal M$ and satisfy~\eqref{class} at $d=\chi_-$.
+
+Fix a common $0<\rho<\min(d_*,\inf_{\sigma,f}\chi_-/4)$. On $\cR_\rho$ write
+\[
+            R_D(t)=\max\{t^\rho,\ \max_{1\le v\le t}
+                          (t/v)^\rho\qD(v)\}\qquad(t\ge1).
+\]
+By compactness and the exclusion there are absolute $L>1,\eta>0$ such that
+\begin{equation}\label{upstep}
+              R_D(L)>(1+\eta)L^\rho
+                                     \qquad (D\in\cR_\rho).
+\end{equation}
+Indeed the open conditions $\qD(v)>v^\rho$ for $v>1$ cover the compact set. Use a finite subcover and then compactness once more.
+
+At the other end,
+\begin{equation}\label{downstep}
+            \lim_{T\to\infty}\sup_{D\in\cR_\rho} R_D(T)/T^{1/3}=0 .
+\end{equation}
+If this fails, take $T_j\to\infty$ and fields in the defining collection before closure, by continuity at each fixed $T_j$. Choose $b_j\uparrow1/3$ so slowly that $T_j^{1/3-b_j}\to\infty$. Maximize $\qD(u)/u^{b_j}$ over $[1,T_j]$ at $u_j$. The maximum tends to infinity by the failure of~\eqref{downstep}, hence $u_j\to\infty$ by compactness. In units $u_j,\qD(u_j)$ the field still belongs to the defining collection. For shorter times use maximality down to the old time one and~\eqref{class} below it. A limit in $\cR_\rho$ satisfies $\qD(v)\le v^{1/3}$ for $0<v\le1$ with equality at one. This is precisely the contradiction of~\cite[Lemma~2.1]{Orb}. Its application of~\cite[\S\S3--12]{B} uses the directed field properties, the cutting inequality, spatial independence and the two comparisons established above. The cell estimates for every exponent in $[3/10,1/3)$ follow now from the new exponent $1/3$ at short times, as in that proof. This proves~\eqref{downstep}.
+
+\subsection{Back to the original distances}
+
+By passage to limits along records,~\eqref{upstep} holds with $\eta/2$ for $R(Lr)/R(r)$ at every sufficiently large record $r$ in each model. Thus any maximizing $r$ for $R(n)$ has $1\le n/r\le L$ for large $n$. The threshold may depend on the model. Compactness and positivity on $\cR_\rho\times[1,L]$ show that
+\[
+                        a(n)\asymp m(n)\asymp q(n)\asymp R(n)
+\]
+with absolute constants. Indeed along such record subsequences the first three quantities divided by $R(r)$ converge to the corresponding functions of $D$ and $n/r$ at their limit points, while $R(n)/R(r)=(n/r)^\rho$.
+
+Choose $H>1$ so large that $R_D(v)/v^{1/3}<1/(4 L^{1/3})$ for all $v\ge H$ and all $D\in\cR_\rho$. For each model this gives
+\[
+                    R(Hn)/R(n)\le H^{1/3}/2
+\]
+eventually. Otherwise take a subsequence at the maximizing $r$ as above with $n/r\to z\in[1,L]$. The limiting quotient is $R_D(Hz)/z^\rho$, a contradiction. Iteration and monotonicity give a power strictly below $1/3$ with an absolute constant. The lower bound with exponent $\rho$ holds by definition of $R$. These estimates prove Theorem~\ref{unif}, including its assertion on limits by passing to each positive pair of times. \qed
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124v1}{arXiv:2610.42124v1} (2026).
+\bibitem{BSS} R.~Basu, V.~Sidoravicius and A.~Sly, \emph{Rotationally invariant first passage percolation: Concentration and scaling relations}, \href{https://arxiv.org/abs/2312.14143v1}{arXiv:2312.14143v1} (2023).
+\bibitem{Fo} H.~F\"ollmer, \emph{An entropy approach to the time reversal of diffusion processes}, in Stochastic Differential Systems, Lecture Notes in Control and Information Sciences \textbf{69}, Springer, 1985, 156--163. See also \emph{Time reversal on Wiener space}, Lecture Notes in Mathematics \textbf{1158}, Springer, 1986, 119--129.
+\bibitem{Le} J.~Lehec, \emph{Representation formula for the entropy and functional inequalities}, \href{https://doi.org/10.1214/11-AIHP464}{Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{49} (2013), 885--899}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{Ta} M.~Talagrand, \emph{Transportation cost for Gaussian and other product measures}, Geom.\ Funct.\ Anal.\ \textbf{6} (1996), 587--600.
+\bibitem{Pr} \emph{A power lower bound for fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/df6092cbd09d2173e9f4f378c96f3b51f147008a/papers/prism-v1/prism.pdf}{Companion manuscript, version~1}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{S} \emph{One time interval in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/dc89a810378b896036d919fdcc64d4e83e3afae5/papers/sheets-v1/sheets.pdf}{Companion manuscript, version~1}.
+\bibitem{D} \emph{Where two trips cross a plane}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/0c6fa562d6a95608e47fa524fd2e9b1379772716/papers/delta-v1/delta.pdf}{Companion manuscript, version~1}.
+\bibitem{Orb} \emph{Exponents in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/de1c282f8e2eee607123c27ded43975a003179eb/papers/orbits-v1/orbits.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

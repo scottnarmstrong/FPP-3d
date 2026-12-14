@@ -2,6 +2,23 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Pulses v1
+
+[Paper](papers/pulses-v1/pulses.pdf) · [Source](papers/pulses-v1/pulses.tex) · [Exact finite checks](checks/pulses.py)
+
+Theorem A concerns the smooth Gaussian model of [Prism](papers/prism-v1/prism.pdf). Normalize the limiting time constant to one and put $a(n)=\sqrt{\operatorname{Var}T_n}$. The proposed estimate for all sufficiently large $N\ge n$ is
+
+$$
+C^{-1}(N/n)^\epsilon \le a(N)/a(n)\le C(N/n)^{1/3-\epsilon},
+\qquad a(n)\asymp\mathbb E T_n-n\asymp\lVert T_n-n\rVert_{\psi_1}.
+$$
+
+Theorem B gives tightness on every sequence of scales, with a nondegenerate limiting random field along some subsequence. Theorem C makes the exponents and multiplicative constants uniform over the models. The starting scale can depend on the response and kernel. The paper uses the proposed results of [Braids](papers/braids-v1/braids.pdf), Prism, [Sheets](papers/sheets-v1/sheets.pdf), [Delta](papers/delta-v1/delta.pdf) and [Orbits](papers/orbits-v1/orbits.pdf). There is no independent or formal verification of this argument.
+
+The proof treats the extra condition in Theorem D of Orbits. Section 3 fixes deterministic boundary prices for a typical segment of a much longer geodesic. Section 4 expresses the derivative under a Gaussian change of slope as the actual bend of the path. Sections 7–9 control the cost of the restrictions on earlier paths and sum the marked second moments. A physical interval is kept if it contains even one regular pair of steps. A larger interval stays marked if either half was marked. Section 10 passes the path comparisons to limits across models. The finite checks test the derivative and exact displacement, a conditional information estimate, the shifts and the sign of the joining inequality.
+
+The lower and upper growth indices now both have directed limits exhibiting their exponents at short and long times. Equality of the two collision exponents in (1.4) would give a single growth exponent in the original metric. Getting $7/29$ by this method would require both collision exponents to be $5/6$. Neither that value nor convergence to a unique field is established.
+
 ## Boxes v1
 
 [Paper](papers/boxes-v1/boxes.pdf) · [Source](papers/boxes-v1/boxes.tex) · [Finite checks](checks/boxes_geometry.py)
