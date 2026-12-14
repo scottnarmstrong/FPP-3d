@@ -69,8 +69,10 @@ under the hypotheses of
 Fréchet derivative, a quadratic remainder independent of the number of
 coordinates, and an energy lower bound in a strip simultaneously for all
 near minimizers. The proof uses smooth, disjoint test functions in the
-formal white-noise model. Comparisons after a refresh and the multiscale
-summation are still needed.
+formal white-noise model. The [coupling at a cut](docs/Redraw.md) compares the refreshed
+arrivals and integrates the lower-tail exception with the original
+record held fixed. The logarithm of the prediction and the multiscale
+summation still need work.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -100,8 +102,8 @@ quarantined outside the production library. On 2026-12-14 a clean compile of the
 production library at [98f0740](https://github.com/scottnarmstrong/FPP-3d/tree/98f0740e0977965027fcbfa7e772fcf855e94e69/lean)
 passed [full kernel replay](docs/replay-98f0740.txt) of all 118 local
 modules. All 491 public declarations checked used at most `propext`, `Classical.choice`
-and `Quot.sound`. Targeted replay of the next 52 modules and axiom checks
-of their 236 public declarations bring the totals to 170 and 727.
+and `Quot.sound`. Targeted replay of the next 66 modules and axiom checks
+of their 293 public declarations bring the totals to 184 and 784.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
