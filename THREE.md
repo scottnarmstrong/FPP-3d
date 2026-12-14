@@ -2,6 +2,24 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Hinges v1
+
+[Paper](papers/hinges-v1/hinges.pdf) · [Source](papers/hinges-v1/hinges.tex) · [Exact finite checks](checks/hinges.py)
+
+For the smooth Gaussian model of [Pulses](papers/pulses-v1/pulses.pdf) take a trip of length $N$ along the axis. Write $a(N)=\sqrt{\operatorname{Var}\tau_N}$. Condition on $\tau_N\le N-r_N$ for any $a(N)\ll r_N\le N/(\log N)^K$ with $r_N/a(N)\to\infty$ and a sufficiently large fixed $K$. Write $L_N=N-r_N-\tau_N$, let $b_N$ be its conditional upper quantile at probability $\exp(-1)$ and use the physical transverse positions $P_N$ at first hits, linearly interpolated. The proposed limit in Theorem A is
+
+$$
+ \left(\frac{P_N}{\sqrt{N b_N}},\frac{L_N}{b_N}\right)
+ \Longrightarrow (\mathbb B,E),
+$$
+
+where $\mathbb B$ is a standard planar Brownian bridge and $E$ is independent exponential of mean one. The distance and the required saving grow together. In particular at $r_N=\sqrt N$, either of the following asymptotics is equivalent to an ordinary fluctuation exponent of $7/29$.
+
+* The quantile $b_N$ is $N^{7/44+o(1)}$.
+* The conditional median of $|P_N(1/2)|$ is $N^{51/88+o(1)}$.
+
+Neither numerical asymptotic is proved. A stronger sufficient test appears in (9.3). The proof of the limit uses the change of measure in [Bridges](papers/bridges-v1/bridges.pdf) with rotations in the original noise. Theorem B estimates both the probability of early arrival and the Laplace transform uniformly down to the ordinary fluctuation scale. For a related result in the directed landscape and the continuum polymer with one transverse coordinate, see [Ganguly, Hegde and Zhang](https://arxiv.org/abs/2311.12009v2). The exact computations check rotations, the discrete kinetic energy and exponent conversions. The random metric estimates are manuscript arguments.
+
 ## Bridges v1
 
 [Paper](papers/bridges-v1/bridges.pdf) · [Source](papers/bridges-v1/bridges.tex) · [Exact finite checks](checks/bridges.py)

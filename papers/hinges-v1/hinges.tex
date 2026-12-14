@@ -1,0 +1,831 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={An early arrival in a three-dimensional random metric}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small An early arrival in a three-dimensional random metric}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bend}{\mathfrak b}
+\newcommand{\cost}{\mathsf c}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE An early arrival in a three-dimensional\\[2pt] random metric\par}
+\end{center}
+\begin{abstract}
+In a smooth isotropic Gaussian model of first-passage percolation, condition on arrival earlier than the time constant by $\sqrt N$ over distance $N$. The path converges after rescaling to a planar Brownian bridge. The additional time saved converges jointly to an independent exponential variable. A single conditional quantile determines both scales. The same result holds over a range of moderate deviations, starting just above the scale of ordinary fluctuations. We work directly in the undirected metric. We prove a uniform estimate on its Laplace transform, then rotate long portions of the path and reconnect them near a growing number of planes. The argument uses proposed fluctuation estimates in companion manuscripts. The fluctuation exponent is left open.
+\end{abstract}
+\tableofcontents
+
+\section{Conditioning on a fast trip}\label{intro}
+
+In $\R\times\R^2$ consider the random length density $\sigma(f*\W)$, where $\W$ is white noise and $f$ is a smooth nonnegative radial function of positive integral supported in the unit ball. Assume $\sigma$ is positive, bounded and bounded away from zero, with two bounded continuous derivatives and with $\sigma'$ of one strict sign. Normalize the time constant to one. Write $\tau(p,q)$ for the minimum of the integrated density from $p$ to $q$. Put
+\[
+         \tau_N=\tau((0,0),(N,0)),\qquad a(N)=\svar{\tau_N}.
+\]
+Take any measurably chosen minimizing path. Record its transverse positions on first reaching depths $Nj/\lceil N\rceil$, $0\le j\le\lceil N\rceil$, and interpolate linearly in the parameter $j/\lceil N\rceil$. Call the result $P_N\in C([0,1],\R^2)$. No monotonicity of the depth is assumed.
+
+Given a requested saving $r=r_N$ put
+\[
+     B_N=\{\tau_N\le N-r\},\qquad L_N=N-r-\tau_N,\qquad
+     b_N=\inf\{b\ge0:\PP(L_N>b\mid B_N)\le\exp(-1)\}.
+\]
+Write $\BB$ for a standard planar Brownian bridge, with independent coordinates, and $E$ for a mean-one exponential variable independent of $\BB$.
+
+\begin{main}\label{hard}
+There exists $K<\infty$ such that if
+\begin{equation}\label{range}
+          r_N/a(N)\longrightarrow\infty,\qquad
+                              r_N\le N/(\log N)^K ,
+\end{equation}
+then $0<b_N<\infty$ eventually and, conditionally on $B_N$,
+\begin{equation}\label{real}
+        \left(\frac{P_N}{\sqrt{N b_N}},\frac{L_N}{b_N}\right)
+                             \Longrightarrow (\BB,E).
+\end{equation}
+\end{main}
+In particular the result applies to $r_N=\sqrt N$. The two scales in~\eqref{real} are observable from the passage-time distribution, without measuring any path. It is also possible to specify both scales in terms of a rate function.
+
+\subsection{The probability and the two normalizations}
+
+Write
+\begin{equation}\label{ip}
+ I(v)=-\lim_{N\to\infty}\frac1N\log\PP(\tau_N\le N(1-v)),\qquad
+ p(h)=\lim_{N\to\infty}\frac1N\log\E\exp(h(N-\tau_N)).
+\end{equation}
+Use $v$ in a neighborhood of zero and $h\ge0$. Both limits exist. A supporting slope $h\in\partial I(v)$ satisfies $I(u)\ge I(v)+h(u-v)$ throughout the domain of $I$.
+
+\begin{main}\label{rates}
+For all sufficiently small $v,h>0$ and all $N>0$, with $S=NI(v)$,
+\begin{align}
+ 0\le -\log\PP(\tau_N\le N(1-v))-S&\le C\log(2+S),\label{rate}\\
+ \E\exp(h(N-\tau_N))&\asymp\frac{\exp(Np(h))}{1+Np(h)}.\label{pressure}
+\end{align}
+For~\eqref{range} and $v=r_N/N$, $S\to\infty$ and
+\begin{equation}\label{unit}
+            b_N h\longrightarrow1\qquad(h\in\partial I(v)).
+\end{equation}
+The convergence is uniform in the choice of slope. In particular $I'_+(v)/I'_-(v)\to1$ as $v\downarrow0$.
+\end{main}
+
+The comparison constants in~\eqref{pressure} are independent of $N,h$. The error in~\eqref{rate} stays bounded at the fluctuation scale. In the proof we also get a bridge under an exponential change of measure.
+\begin{main}\label{tilt}
+If $Np(h)\to\infty$ and $0<h\le(\log N)^{-K}$, increasing $K$ if necessary, then under the probability with density proportional to $\exp(h(N-\tau_N))$ the paths $\sqrt{h/N}\,P_N$ converge in law to $\BB$.
+\end{main}
+
+\subsection{An exponent test}
+
+Take $r_N=\sqrt N$. Write $\chi_-=\liminf\log a(N)/\log N$ and define $\chi_+$ using the upper limit.
+\begin{corollary}\label{exp}
+One has
+\begin{equation}\label{quantexp}
+ \liminf_{N\to\infty}\frac{\log b_N}{\log N}
+       =\frac{\chi_-}{2(1-\chi_-)},\qquad
+ \limsup_{N\to\infty}\frac{\log b_N}{\log N}
+       =\frac{\chi_+}{2(1-\chi_+)}.
+\end{equation}
+For $d_N$ the conditional median of $|P_N(1/2)|$ given $B_N$,
+\[
+                     \frac{d_N^2}{N b_N}\longrightarrow\frac{\log 2}{2}.
+\]
+Consequently each of $b_N=N^{7/44+o(1)}$ and $d_N=N^{51/88+o(1)}$ is equivalent to $\chi_-=\chi_+=7/29$.
+\end{corollary}
+Here $7/29$ is the value suggested by Oliveira's conjecture for two spatial coordinates and one time coordinate~\cite{O}. We have no proof of either numerical asymptotic. The bridge limit concerns an unusual trip, whereas $\chi_\pm$ describe ordinary fluctuations.
+
+\subsection{Background and proof strategy}
+
+In one transverse dimension Liu~\cite{Liu} proved a Gaussian limit for the location at one time of a geodesic in the directed landscape conditioned on large length. Ganguly, Hegde and Zhang~\cite{GHZ} obtained a Brownian bridge for the full path in the directed landscape and in the continuum directed polymer. Disjoint paths and coalescence play a central role in their argument. See also~\cite{GHBK}. The sign of our costs makes early arrival correspond to an upper tail in a maximization problem. For moderate deviations in lattice first-passage percolation see Lam and Nakajima~\cite{LN}.
+
+Our starting point is the argument for directed limits in~\cite{Br}. In that setting one may shift the positions on successive time intervals by arbitrary affine maps of time, matching at the cuts. After a parabolic correction this preserves the law. This gives the iterated limit of~\cite[Corollary~7.1]{Br}, first sending the distance to infinity, then the required saving in fluctuation units. Theorem~\ref{hard} allows the saving to grow with the distance. Passing to a weak limit of the metric first would lose control of the conditioning.
+
+Two properties of the undirected problem require particular care. First, successive portions of the path are chosen using the same noise. For upper estimates we cut away bounded lengths to separate their witnesses. For lower estimates we force two long portions to remain in disjoint half-spaces. Second, even a small change of slope can alter the cost on a long path. We rotate large regions of the noise, leaving narrow spaces to reconnect the path. On a given mesh the two operations in opposite directions produce nearly inverse changes in cost. A one-sided comparison of densities will let us use good events for both paths even when one environment has been exponentially reweighted.
+
+We use the proposed proofs in~\cite{Pu,D,Br}. Section~\ref{basic} specifies the fluctuation inputs. Sections~\ref{halves}--\ref{close} establish the probability and path estimates. Sections~\ref{geo}--\ref{avg} implement the rotations and pass to the rare event. Section~\ref{end} returns to the original units.
+
+\section{Units and estimates for connections}\label{basic}
+
+\subsection{Fluctuation inputs}
+
+For fixed $0<d<1/10$ sufficiently small we use the following three properties. Throughout, $c,C$ may change from line to line.
+\begin{enumerate}
+\item For $m\ge n$ sufficiently large,
+\begin{equation}\label{pulses}
+       c(m/n)^d\le a(m)/a(n)\le C(m/n)^{1/3},\qquad
+                   \ps{\tau_n-n}\le C a(n),
+\end{equation}
+where $\ps X=\inf\{b>0:\E\exp(|X|/b)\le2\}$.
+\item In the units
+\begin{equation}\label{units}
+                 A=a(n),\qquad W=\sqrt{n A},\qquad\omega=A/n,
+\end{equation}
+the costs
+\[
+           \frac{\tau((ns,Wx),(nt,Wy))-n(t-s)}{A}
+\]
+are tight on compact sets of $s<t$ and $x,y\in\R^2$, in the uniform topology.
+\item For any fixed $H>0$ there is $c_H>0$ such that
+\begin{equation}\label{early}
+                   \PP(\tau_n<n-H a(n))\ge c_H
+\end{equation}
+for all sufficiently large $n$.
+\end{enumerate}
+The first two properties are consequences of~\cite[Theorems~A and B]{Pu}. For the third, in every subsequential limit from the second property the cost at duration one and zero transverse positions has unbounded support below. See~\cite[\S2.1, item~4]{Br} for the derivation from~\cite[Lemma~2.2]{D} and the growth estimates. Apply convergence on an open set to exclude a sequence with probabilities tending to zero. This uses no estimate for a growing threshold. In particular $\inf\sigma<1$.
+
+Coordinates $(s,x)$ in the new units stand for the physical point $(ns,Wx)$. For an oriented arc $\gamma$ with physical depth increment $\Delta s_{\rm phys}$ set
+\[
+     \cost(\gamma)=\frac{\text{integrated density on }\gamma
+                              -\Delta s_{\rm phys}}{A}.
+\]
+This signed cost is additive even on a trip that turns back. Use it also for a least-cost connection between specified points. Put
+\begin{align}
+ Z_t&=(\tau_{nt}-nt)/A,\qquad
+ M_t(\lambda)=\E\exp(-\lambda Z_t),\label{zt}\\
+ J(t,r)&=-\log\PP(Z_t\le-r),\qquad
+ I_n(v)=n I(\omega v),\qquad p_n(\lambda)=n p(\lambda/A).\label{pn}
+\end{align}
+Here $M_0=1$. Unless stated otherwise $\lambda$ ranges over a fixed compact subinterval of $(0,\infty)$. All estimates in these units are uniform in large $n$, with the threshold allowed to depend on such intervals and other fixed constants. We often omit $\lambda$ from $M_t$.
+
+\subsection{Association and disjoint occurrence}\label{occ}
+
+The density lies in $[\alpha,\beta]$ for constants $0<\alpha<\beta$. Minimizers exist by compactness of curves of bounded speed and lower semicontinuity of weighted length, also for compact endpoint sets and restrictions to closed half-spaces. One can choose them measurably. For example, on a fixed bounded range of endpoints use the compact set of curves with a common Lipschitz bound, and successively minimize coordinates at rational parameter values on the compact set of minimizers. Weighted length is lower semicontinuous jointly with locally uniform convergence of the density, by the partition characterization of length. These selections and the path events below can equivalently be taken with completed probability measures using measurable projection. Any two points on a minimizing path at arclength separation $L$ are at Euclidean distance at least $\alpha L/\beta$, by testing with the chord. This argument also applies in a half-space.
+
+We use positive association for tests favoring low costs. It follows by conditioning the white noise on its integrals over small cubes. Given these integrals the residual noise is independent of them, and the term from each integral in the convolution has a nonnegative coefficient. The tests are monotone in a common direction, and one passes to the limit by refinement. This also applies to products of nonnegative weights by truncation. For a test favoring high costs paired with one favoring low costs the inequality reverses.
+
+We recall the van den Berg--Kesten~\cite{BK} comparison of~\cite[Lemma~2.2 and \S3]{H}, following the coordinate proof in~\cite{ABG}. Suppose a finite list of subarcs of a single minimizing path have disjoint parameter interiors. Prescribe windows for their endpoints. For each arc use weight $\exp(-\lambda_i\cost)$, with the $\lambda_i$ in fixed positive compact intervals. On any event requiring these arcs, the expected product, with the indicator of the event, is at most
+\begin{equation}\label{bk}
+         C^m\prod_{i=1}^m\E\exp(-\lambda_i V_i),
+\end{equation}
+where $V_i$ is the minimum signed cost between its two endpoint windows, enlarged by a fixed \emph{physical} radius. A zero connection is allowed at any common point. An outer endpoint which is fixed can be kept fixed provided one does not trim there. In the case of a very short arc the enlarged window at the other end then covers this point. One may also bound the probability of strict upper tests on each signed cost by the product of the probabilities for $V_i$ with the tests relaxed by $C/A$.
+
+To see this, trim a fixed length $R>10\beta/\alpha$ at the cuts so the remaining arcs have mutual distances greater than five. Drop any short piece consumed by trimming, using the zero connection in intersecting enlarged windows. The cost changes are bounded by $C/A$ per arc. When there are choices of dropped pieces, there are at most $2^m$ patterns. The extra factor can be included in~\eqref{bk} or as a factor in the probability bound. Approximate the retained witnesses by polygons from countable lists, allowing a further $1/A$ in each test. Keep tuples with separated closed unit neighborhoods. For finite lists approximate the monotone cost tests by thresholding at $1/2$ their conditional probabilities given the cube integrals. The approximations converge in probability and depend only on cubes meeting the unit neighborhoods. These sets of cubes are disjoint within each tuple on a fine mesh. Splitting each coordinate into independent copies for the several tests can only increase the chance of a successful tuple. Indeed given the other coordinates, the nonconstant tests of tuples were nested tests of a single coordinate before splitting. After splitting drop the separation requirement. Exhaust the lists and integrate the resulting upper tests by the layer-cake formula for each exponential. This proves~\eqref{bk}. The same proof works whenever the retained witnesses are separated, regardless of how the original paths were chosen.
+
+\subsection{Windows for the two endpoints}\label{win}
+
+Take two boxes of bounded size in the units~\eqref{units}, with centers separated by $(l,x)$ in those units. Let $F_l(x;\lambda)$ denote the expectation of the largest exponential weight $\exp(-\lambda\cost)$ on connections between the boxes in the prescribed order. We suppress the fixed box sizes and allow single points. Put $l_+=\max(l,0)$, $l_-=\max(-l,0)$ and
+\begin{equation}\label{bend}
+       \bend_l(x)=\min\left(\frac{|x|^2}{1+l_+},
+                                       \frac{|x|}{\sqrt\omega}\right).
+\end{equation}
+
+For $l$ bounded below by a fixed negative constant choose $b$ sufficiently large and fixed. Extend the initial center backwards and the final one forwards by $b/2$ each in depth. From the first extended point to all starting positions and from all final positions to the last extended point the costs are bounded above by a constant with probability at least $1/2$, by tightness and stationarity. On this event the cost between the extended points is at most the free minimum plus a constant. Positive association with the weight of the free minimum, and rotation invariance, yield
+\begin{equation}\label{extend}
+ F_l(x;\lambda)\le C M_{l+b+u}(\lambda)\exp(-\lambda u/\omega),
+ \qquad u=\sqrt{(l+b)^2+\omega|x|^2}-(l+b).
+\end{equation}
+In particular $u/\omega\asymp\bend_l(x)$. The connectors can be made at one end only if the other endpoint is fixed. They can absorb bounded changes of transverse position. For $l$ sufficiently negative, depending on the sizes of the boxes, the deterministic lower bound on the density gives instead
+\begin{equation}\label{neg}
+                 F_l(x;\lambda)
+         \le C\exp(-c l_-/\omega-c|x|/\sqrt\omega).
+\end{equation}
+For $|x|$ bounded, use part of the backward cost to control the second term.
+
+\subsection{Preliminary bounds on the rates}
+
+Positive association and concatenation give $M_{t+s}\ge M_t M_s$ and $J(t+s,r+u)\le J(t,r)+J(s,u)$. Thus $p_n(\lambda)=\sup_{t>0}t^{-1}\log M_t(\lambda)$ and $I_n(v)=\inf_{t>0}t^{-1}J(t,tv)$ whenever $\omega v<1-\inf\sigma$. For each fixed $n$, boundedness on bounded intervals for the remainder in these arguments follows from deterministic density bounds for $M$ and a favorable density along a fixed segment for $J$. The latter has positive probability by conditioning on the noise integral in a ball containing the segment and its unit neighborhood. Its contribution to the convolution is constant there and can be made as favorable as needed, while the independent continuous residual is bounded with positive probability. The same arguments give~\eqref{ip}. The functions are convex, by H\"older's inequality and by concatenation at two different savings, respectively. The rate $I$ is nondecreasing and zero at and below zero by~\eqref{pulses} and continuity in the interior.
+
+\begin{lemma}\label{pbound}
+Uniformly on compact subintervals of $(0,\infty)$,
+\begin{equation}\label{gap}
+              c\le p_n(\lambda)\le C,\qquad
+                       p_n(\lambda)-2p_n(\lambda/2)\ge c.
+\end{equation}
+Also $p_n(u)\le C u^2$ for $0\le u\le1$.
+\end{lemma}
+\begin{proof}
+First take a small fixed $\lambda_0>0$. For depth gap one and $|x|\le C_0/\sqrt\omega$ in~\eqref{extend}, the length $1+b+u$ is bounded above and below by positive constants. Thus $M_{1+b+u}(\lambda_0)\le2$ by~\eqref{pulses} for sufficiently small $\lambda_0$. For $|x|>C_0/\sqrt\omega$, taking $C_0$ large first, use $\tau\ge\alpha$ times distance. In particular $F_1(x;\lambda_0)\le C\exp(-c|x|)$ for boxes of fixed size. Apply~\eqref{bk} to a trip of integral length $k$ cut at the first hits of consecutive integer depths, using unit transverse squares centered at $j\in\Z^2$. The sum over all label increments gives $M_k(\lambda_0)\le C^k$ and hence $p_n(\lambda_0)\le C$.
+
+For arbitrary fixed $\lambda$ use
+\[
+    p_n(\lambda)=L p_{n/L}(\lambda a(n/L)/A)
+\]
+with a fixed large $L$, so the argument on the right is at most $\lambda_0$ by~\eqref{pulses}. Use convexity and $p_n(0)=0$. For $u\le1$ instead take $L=u^{-2}$ and use $p_n(u)=L^{-1}p_{Ln}(u a(Ln)/A)$ with bounded argument. For a positive lower bound use~\eqref{early} at $Ln$ with $H=1$, obtaining $M_L(\lambda)\ge c_1\exp(c\lambda L^d)$ for a sufficiently large fixed $L$. Finally $p_n(\lambda/2)$ is below the chord from $u$ to $\lambda$ for $0<u<\lambda/2$. Taking $u$ small and fixed and using $p_n(u)\le C u^2$ gives the gap.
+\end{proof}
+
+It follows from~\eqref{extend}--\eqref{gap} that for any fixed $D_0>0$ and all sufficiently large $n$,
+\begin{equation}\label{coarse}
+     F_l(x;\lambda)\le C\exp(p_n(\lambda) l_+
+                                  -D_0 l_--c\bend_l(x)).
+\end{equation}
+The negative linear term costs a fixed factor when $l$ ranges over a bounded negative interval. In sums we will use $\sum_{j\in\Z^2}\exp(-c\bend_l(j-y))\le C(1+l_+)$, uniformly in $y$, by summing the Gaussian and exponential bounds separately.
+
+The functions $I_n$ are uniformly bounded on bounded intervals by~\eqref{early}, hence uniformly Lipschitz there. They are uniformly positive on compact subintervals of $(0,\infty)$ by $I_n(v)\ge u v-p_n(u)$ and Lemma~\ref{pbound}. For $\lambda$ in any fixed positive compact interval,
+\begin{equation}\label{dual}
+           p_n(\lambda)=\max_{v\ge0}\{\lambda v-I_n(v)\},
+\end{equation}
+where it suffices to maximize over a compact subinterval of $(0,\infty)$ independent of $n$. Indeed the lower bound follows from a single threshold. For the upper bound split the expectation at $-Z_t/t=B$ for large fixed $B$. The upper range contributes at most $\exp(t(p_n(2\lambda)-\lambda B))$. The range $-Z_t/t\le0$ contributes at most one. Bound the remainder on a finite mesh by $J(t,tv)\ge t I_n(v)$, let $t\to\infty$ and refine the mesh. Use the positive lower bound in~\eqref{gap} to discard small $v$. In particular for $v$ in a fixed positive compact interval and $\lambda\in\partial I_n(v)$,
+\begin{equation}\label{slope}
+      c\le\lambda\le C,\qquad
+                   p_n(\lambda)=\lambda v-I_n(v).
+\end{equation}
+Use the secants from $0$ and to a point beyond the interval to bound the slopes.
+
+\section{Dividing a fast trip in the new units}\label{halves}
+
+\begin{proposition}\label{halving}
+For any fixed $B<\infty$, uniformly in $T>0$ and $|v|\le B$,
+\begin{equation}\label{uniform}
+            0\le J(T,Tv)-TI_n(v)\le C_B\log(2+T).
+\end{equation}
+Consequently
+\begin{equation}\label{weak}
+              (2+T)^{-C}\exp(Tp_n(\lambda))\le M_T(\lambda)
+                            \le\exp(Tp_n(\lambda)).
+\end{equation}
+\end{proposition}
+The need for uniformity is most evident when $T$ grows much more slowly than $n$. The bound in~\cite[Theorem~B]{H} would give an error of order $\log(2+nT)$. The essential change in the division argument is to subtract the \emph{actual} depth increment before rounding the cost and to leave endpoints free in boxes of dimensions $n,W,W$.
+
+\begin{proof}
+For bounded $T$ the probability in~\eqref{uniform} is bounded below uniformly. When $T\le1$ and $nT$ is large use $T A\le C a(nT)$ from~\eqref{pulses}, then~\eqref{early}. When $nT$ is bounded use the favorable density on a bounded segment. The same estimate for any bounded $T$ follows by concatenation, giving $J(T,Tv)\le C_B(1+T)$ for arbitrary $T$.
+
+Consider a minimizing path of length in depth $2T$ on $Z_{2T}\le-2r$, where $|r|\le BT$. By the deterministic length bound, the scaled depths along it are bounded in absolute value by $C T$. Except on an event of probability at most $\exp(-cT^2)$, each point of the path in this test has transverse coordinate bounded by $C_B T^3$ and cumulative signed cost bounded in absolute value by $C_B T^3$. To see this, for an endpoint in a unit box centered at $(j,z)\in\Z\times\Z^2$ apply~\eqref{coarse} at $\lambda=1$ to the connection from the origin. For $|j|\le CT+1$, the signed cost is bounded below by
+\[
+                  c\min\{|z|^2/T,|z|\}-C T^2
+\]
+simultaneously, except with the stated probability, by Markov's inequality and summation with half the decay reserved. Use the same estimate from the box to the destination. Each portion of the path minimizes and the two costs sum to at most $2BT$. This gives the asserted bounds. The choice of the third power is inessential.
+
+Apply Burago's curve division~\cite{Bu,TY} to the three spatial coordinates and cumulative signed cost. There are at most five consecutive arcs, in two groups each with displacement $(T,0)$ and cost at most $-r$. Indeed on the sphere $S^4$ take parameter lengths $u_i^2$ and add the increments with signs $\operatorname{sgn}u_i$. This continuous odd map to $\R^4$ has a zero. The two signs give the groups.
+
+Record the unit boxes at the ends of each arc, its cost rounded strictly up to an integer and the grouping. The number of lists is polynomial in $2+T$ by the bounds just proved. For one list apply the probability comparison of Section~\ref{occ}. For each resulting individual connection, extend both ends outwards by a fixed amount in depth as in~\eqref{extend}. With probability bounded below all the needed connectors for that connection have cost bounded by a constant. Positive association therefore bounds its probability by a constant times the probability for a \emph{fixed} pair of endpoints with a bounded increase in the allowance. This step works also for an arc of negative depth increment. The connectors have positive increments at both ends.
+
+Translate the resulting displacements in one group to follow one another. The sum differs from $(T,0)$ by a bounded amount in scaled coordinates. Choose a fixed $b_0$ so large that one final connector reaches $(T+b_0,0)$ with depth increment bounded above and bounded away from zero. The cost of this connector is bounded above by a constant with probability at least $1/2$. By positive association of all these translated tests the product for the group is at most
+\[
+                    C\PP(Z_{T+b_0}\le-r+b_1)
+\]
+for a fixed $b_1$. Summing over the lists and absorbing the exceptional probability by $J(2T,2r)\le C_B(1+2T)$ gives
+\[
+        J(T+b_0,r-b_1)\le\tfrac12 J(2T,2r)+C_B\log(2+T)
+\]
+for large $T$.
+
+Use the inequality on a slightly larger range of slopes. Starting at $(T,Tv)$ iterate with $T_{i+1}=2(T_i-b_0)$ and $r_{i+1}=2(r_i+b_1)$. Then $2^{-i}T_i\to T-2b_0$ and $r_i/T_i\to(Tv+2b_1)/(T-2b_0)$. Monotonicity and continuity of the rate give
+\[
+     J(T,Tv)\le (T-2b_0)I_n\left(\frac{Tv+2b_1}{T-2b_0}\right)
+                      + C_B\log(2+T).
+\]
+Here the logarithmic errors sum with weights $2^{-i}$. Uniform local Lipschitz continuity proves~\eqref{uniform}. Taking one threshold at a maximizer in~\eqref{dual} proves~\eqref{weak}.
+\end{proof}
+
+\section{A factor of one inverse length}\label{factor}
+
+\subsection{Shifting an endpoint}
+
+\begin{lemma}\label{shift}
+For $t\ge0$ and $0\le b\le1$, $M_{t+b}\asymp M_t$. For any fixed window sizes and $D_0>0$,
+\begin{equation}\label{window}
+      F_l(x;\lambda)\le C M_{l_+}(\lambda)
+                            \exp(-D_0 l_--c\bend_l(x)).
+\end{equation}
+Moreover
+\begin{equation}\label{lower}
+                    M_t\ge c(1+t)^{-1}\exp(tp_n(\lambda)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Supermultiplicativity and~\eqref{weak} give the lower bound for $M_{t+b}$ and handle bounded $t$. For $t>10$ cut the trip of depth $t+b$ at depth $t-5$ and record a transverse unit square centered at $j\in\Z^2$. Apply~\eqref{bk}, keeping the start and end of the trip fixed. The second piece gives at most $C\exp(-c|j|)$ by~\eqref{coarse}. When $|j|\le\sqrt{t/\omega}$ extend the first connection at its right end to
+\[
+                          \big(\sqrt{t^2-\omega |j|^2},j\big).
+\]
+Its physical distance from the origin is $nt$, and the extension has scaled depth between three and six even after the fixed physical enlargement. As in~\eqref{extend}, the first expectation is at most $C M_t$ by isotropy, since the depth is at most $t$. For the remaining $j$ use $C\exp(t p_n(\lambda))\le C(2+t)^C M_t$ by~\eqref{coarse} and~\eqref{weak}. The sum of the second weights over $|j|>\sqrt{t/\omega}$ absorbs this polynomial.
+
+Iteration gives $M_{t+b}\le C\exp(C b) M_t$ for all $b\ge0$. Use this in~\eqref{extend}, absorbing $\exp(Cu)$ by the penalty there. Together with~\eqref{neg} this gives~\eqref{window}. Finally cut a trip of depth $kt$ at consecutive multiples of $t\ge1$. Apply~\eqref{bk} and sum over square labels. Each step costs at most $C(1+t) M_t$ by~\eqref{window}. Therefore $M_{kt}\le(C(1+t)M_t)^k$. Take $k$th roots and let $k\to\infty$ to prove~\eqref{lower}.
+\end{proof}
+
+\subsection{Two endpoints on a plane}
+
+Let $C_x=x+[-1/2,1/2]^2$ and let $V_t(x)$ be the minimum cost from $(0,0)$ to $\{t\}\times C_x$.
+\begin{lemma}\label{overlap}
+For $t\ge1/2$ and $x,y\in\R^2$,
+\begin{equation}\label{over}
+ \E\exp\left(-\tfrac\lambda2(V_t(x)+V_t(y))\right)
+     \le C M_t(\lambda)
+            \exp(-c|x-y|-c\bend_t(x)-c\bend_t(y)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Cauchy--Schwarz and~\eqref{window} give the bound without the separation term. By taking the geometric mean it suffices to prove a bound with only the separation term.
+
+Take two minimizing paths $X,Y$ for the two costs. On $Y$ take the last point $q$ within physical distance six of $X$, and a corresponding point $q'$ on $X$. Their costs from the origin differ by at most $C/A$ by the triangle inequality. We use the prefix of $X$ to $q'$ with weight parameter $\lambda$, followed by both remaining arcs with parameter $\lambda/2$. This gives the original product up to a bounded factor. The final arc of $Y$ beyond $q$ is at distance greater than six from $X$. Trimming at $q'$ separates the two parts of $X$. Thus the comparison~\eqref{bk} applies, including cases with a short or empty arc.
+
+Assign $q$ to a box centered at $(j,z)\in\Z\times\Z^2$. The box enlarged by a fixed amount also covers $q'$. By~\eqref{window}, summing the products over $z$ gives, with $l=t-j$,
+\begin{equation}\label{summand}
+ C(1+l_+) M_{j_+}(\lambda) M_{l_+}(\lambda/2)^2
+    \exp\big(-D_0(j_-+l_-)-c\bend_l(x-y)\big).
+\end{equation}
+Indeed at least one of $|x-z|,|y-z|$ is at least $|x-y|/2$. Keep half of that penalty and sum with the remaining decay.
+For $0\le j\le t$ the ratio of the product of the three moments to $M_t(\lambda)$ is at most
+\[
+       \frac{M_l(\lambda/2)^2}{M_l(\lambda)}
+                         \le C(1+l)\exp(-c l)
+\]
+by supermultiplicativity,~\eqref{lower} and~\eqref{gap}. For $j<0$ the same comparison at length $l$ costs an extra $M_l(\lambda)/M_t(\lambda)\le C\exp(C j_-)$. For $j>t$ use $M_j/M_t\le C\exp(C l_-)$. Take $D_0$ larger than these growth constants. Since $l_++\bend_l(x-y)\ge c|x-y|-C$, summation in~\eqref{summand} proves the assertion.
+\end{proof}
+
+\subsection{Independent portions of a long trip}
+
+\begin{proposition}\label{sharp}
+For $t\ge0$,
+\begin{equation}\label{sharpM}
+           M_t(\lambda)\asymp(1+t)^{-1}\exp(tp_n(\lambda)).
+\end{equation}
+\end{proposition}
+\begin{proof}
+It remains to prove the upper bound. In a trip of depth $2t$, $t\ge10$, consider a position $x$ with $|x|\le\sqrt t$. Use a connection to $(t-2,x)$ confined to depths at most $t-1$ and one from $(t+2,x)$ to the destination confined to depths at least $t+1$. The two minima are independent because they use noise in disjoint half-spaces. Let $U_x,U'_x$ denote their exponential weights.
+
+We claim $\E U_x\ge c M_t$. For the unrestricted weight the expectation is
+\[
+  \exp(-\lambda u/\omega)M_{t-2+u},\qquad
+             u=\sqrt{(t-2)^2+\omega|x|^2}-(t-2)\le C\omega .
+\]
+This is at least $c M_t$ by Lemma~\ref{shift}. If an unrestricted optimizer hits depth $t-1$, cut it there and apply~\eqref{bk}. The first factor for any square is at most $C M_t$. The second piece goes backwards a full unit. Its windows have depth width only $O(1/n)$ from trimming. With $z$ the label at the cut, the deterministic cost gives a bound
+\[
+       C\exp(-c/\omega-c|z-x|/\sqrt\omega).
+\]
+Summing shows the excluded weight is $o(M_t)$ uniformly in $t$. This proves the claim, and the same bound holds on the right by reversal.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.94cm,>=Latex,font=\small]
+\fill[shell] (0,-1.27) rectangle (4.72,1.53);
+\fill[shell] (5.88,-1.27) rectangle (10.6,1.53);
+\foreach \x in {4.72,5.88} \draw[level,dashed] (\x,-1.28)--(\x,1.56);
+\draw[outward,very thick] (0,0) ..controls (1.3,-.56) and (1.84,.85).. (2.78,.5) ..controls (3.4,.31) and (3.84,.74)..(4.14,.95);
+\draw[outward,very thick] (6.46,.95) .. controls (7.12,.31) and (7.64,1.23)..(8.43,.5)..controls (9.1,-.11) and (10,.44)..(10.6,0);
+\draw[inward,very thick] (4.14,.95) ..controls (4.7,1.28) and (5.4,-.14)..(6.46,.95);
+\draw[level,thin] (0,0)--(10.6,0);
+\foreach \x in {0,10.6} \fill (\x,0) circle(1.7pt);
+\foreach \x in {4.14,6.46} \fill (\x,.95) circle(2pt);
+\node[left] at (0,0) {$0$};
+\node[right] at (10.6,0) {$2t$};
+\node[outward] at (1.95,1.13) {$U_x$};
+\node[outward] at (8.85,1.13) {$U'_x$};
+\node[above] at (4.07,1) {$x$};
+\node[above] at (6.53,1) {$x$};
+\node[below] at (4.69,-1.27) {$t-1$};
+\node[below] at (5.91,-1.27) {$t+1$};
+\node[inward] at (5.3,-.63) {connector};
+\end{tikzpicture}
+\caption{The two outer paths are restricted to the shaded half-spaces. The middle connection has unrestricted range. Its good event is used only for a lower bound.}
+\end{figure}
+
+Let $L_x$ be $U_x U'_x$ times $\exp(-\lambda C_0)$ and the indicator that the unrestricted middle connection costs at most $C_0$. This last event has probability at least $1/2$ for a fixed choice of $C_0$. By positive association $\E L_x\ge c M_t^2$ and $\exp(-\lambda Z_{2t})\ge L_x$. On the other hand
+\[
+        \E\min(L_x,L_y)\le\E\sqrt{L_x L_y}
+                      \le C M_t^2\exp(-c|x-y|).
+\]
+Indeed discard the middle factors, factor the expectation over the two independent half-spaces, then allow unrestricted paths in each separate expectation and apply Lemma~\ref{overlap}.
+
+Take $x\in R\Z^2$ with $|x|\le\sqrt t$. The maximum is at least the sum minus the sum of pairwise minima. With $R$ sufficiently large and fixed, the total pair error per point is at most half the lower bound for its expectation. The number of points is at least $c_R t$. Consequently $M_{2t}\ge c t M_t^2$. The quantity $(c/2)t M_t$ at $2t$ is at least its square at $t$. Iterate and take roots to prove the upper bound, using~\eqref{weak} for bounded $t$.
+\end{proof}
+
+\section{Paths under an exponential weight}\label{close}
+
+On a trip of depth $T$ denote by $\QQ$ the law with density $\exp(-\lambda Z_T)/M_T$. Let $Y$ be the selected minimizer, and for a competing path $X$ with the same endpoints let $e(X)=\cost(X)-Z_T$. Below, transverse positions and depths remain in the units~\eqref{units}.
+
+\subsection{The cost of displacement}
+
+\begin{lemma}\label{near}
+Fix $1\le s\le T-1$. There are $c_*,c>0$ such that with $\QQ$-probability at least $1-C\exp(-c r)$, $r\ge1$, the following holds. For any hits of depth $s$ by $Y$ and $X$ with transverse separation $u\ge r$ one has $e(X)>c_*u$.
+\end{lemma}
+\begin{proof}
+Cut each path at its first hit of depth $s-3/n$ and its last hit of $s+3/n$. The indicated hits of $s$ lie between these cuts. Use unit square labels $a,b$ for the two cuts on $Y$ and $a',b'$ on $X$. Write $L$ for the sum of the two intervening Euclidean arclengths in physical units. The two middle costs sum to at least $(\alpha L-12)/A$. In particular
+\begin{align*}
+   u&\le |a-a'|+C+L/W,\\
+   |a-b|+|a'-b'|&\le C+L/W .
+\end{align*}
+For each label at the earlier cut take the exponential of $-\lambda$ times the minimum cost to its square in the half-space to the left of the cut. For each label at the later cut take the analogous weight from the square to the destination in the right half-space. Denote the weights by $U_a,U_{a'}$ and $U'_b,U'_{b'}$.
+
+On $e(X)\le c_*u$,
+\[
+   \exp(-\lambda Z_T)\le C (U_a U_{a'} U'_b U'_{b'})^{1/2}
+                      \exp(C c_*u-c L/A).
+\]
+The two pairs are independent. Bound each expected square root by dropping the restrictions and applying Lemma~\ref{overlap}. More explicitly, on $u\ge r$ extract $\exp(-c' r)$ by adding $c'u$ in the last exponent. Use the first geometric inequality and $W\ge A$ to leave a bound $C\exp(\delta|a-a'|-c L/(2A))$ with arbitrarily small $\delta$ by choosing $c',c_*$ small enough. Use the second inequality before taking expectations. Thus after division by $M_T$ the bound per tuple is at most
+\[
+  \frac{C\exp(-c r)}{1+\min(s,T-s)}
+   \exp\big(-c(|a-a'|+|a-b|+|a'-b'|+|b-b'|)
+                       -c\bend_s(a)-c\bend_{T-s}(b)\big)
+\]
+by~\eqref{sharpM}. The remaining random quantities in the bound were only the four outer weights, so it applies to the existence of the stated competitor and hits. Sum first on the side with shorter duration using its $\bend$ term to cancel the denominator. The relative labels cost only a constant.
+\end{proof}
+
+\subsection{Interpolation}
+
+Let $2\le k\le T^{1/4}$. Use the transverse positions of $Y$ at its first hits of the interior depths $jT/k$, and use the specified endpoints at $0,T$. Divide the physical positions by $W$ and interpolate in depth to give a polygon $Y^{(k)}$ on $[0,T]$. For any fixed $A_0$, except with $\QQ$-probability at most $C_{A_0} T^{-A_0}$,
+\begin{equation}\label{interp}
+  \sup_{0\le s\le1}\left|
+          \frac{P_{nT}(s)}{W\sqrt T}-\frac{Y^{(k)}(Ts)}{\sqrt T}
+            \right|\le C\frac{\log T}{\sqrt k}.
+\end{equation}
+In fact consider any two points in traversal order on $Y$, of depths in $[0,T]$ differing by at most $T/k+2$ in absolute value. Assign their depths and positions to unit boxes. Apply~\eqref{bk} with three pieces, then~\eqref{coarse}. With the depth labels fixed, write $l_1,l_2,l_3$ for the successive increments of the center depths, using fixed outer endpoints. Their sum is $T$, so choosing $D_0>\sup p_n(\lambda)$ absorbs the growth from any negative increments. After division by $M_T$ this gives a factor $C(1+T)$ times the three transverse penalties. If the two positions differ by at least $\sqrt{T/k}\log T$, up to constants, half the middle penalty gives $\exp(-c\log^2 T)$ by~\eqref{bend}. Summing the remainder over transverse and depth labels costs a polynomial in $T$. Comparing the points on the two meshes that enter the respective linear interpolations proves~\eqref{interp}, even if the first hit of the last plane differs from the destination.
+
+\section{Control near a plane}\label{geo}
+
+From now on take
+\begin{equation}\label{parameters}
+      \eps=d/1000,\quad \rho=\eps/20,\quad
+      2\le T\le\exp(n^\rho),\quad g=n^{9/10},\quad
+      k=\left\lfloor\min(T^{1/4},n^{\eps/2})\right\rfloor .
+\end{equation}
+We will send both $n,T$ to infinity. In particular $k/(\log T)^3\to\infty$. The quantity $g$ is a \emph{physical} length. Work in a physical ball about zero of radius $C_1 nT$, where $C_1$ is fixed large enough to contain all optimizing paths and the short connections used below. Write
+\[
+             D_n(l)=A n^\eps\left(\frac{1+l}{n}\right)^d .
+\]
+
+\begin{lemma}\label{good}
+Outside an event of $\QQ$-probability at most $C\exp(-c n^\eps)$ the following properties hold.
+\begin{enumerate}
+\item All points of $Y$ have depths in $[-1,T+1]$ in the scaled coordinates and transverse positions in physical units bounded by $W\sqrt T n^\eps$.
+\item For points $p,q$ in the ball at physical distance $l\le n$,
+\begin{equation}\label{upper}
+                        \tau(p,q)\le l+C D_n(l).
+\end{equation}
+\item For such points on $Y$ one has also
+\begin{equation}\label{down}
+                        \tau(p,q)\ge l-C D_n(l).
+\end{equation}
+\end{enumerate}
+The upper estimate holds with the same probability if the passage times in~\eqref{upper} are evaluated in another copy made by transporting the noise on deterministic pieces by isometries with disjoint images and taking independent noise on the complement, while the weight defining $\QQ$ uses the original noise.
+\end{lemma}
+\begin{proof}
+Cut at a hit of depth $-1$ or $T+1$. The backward unit costs a factor $C\exp(-c/\omega)$ with summable transverse decay, as in the proof of Proposition~\ref{sharp}. The other piece contributes at most $C M_T$ by~\eqref{window}. This excludes these hits with the desired probability by~\eqref{bk}. Within the indicated depths assign any point of $Y$ to a unit box and apply~\eqref{bk} with two pieces. As for~\eqref{interp}, summation costs a polynomial in $T$ if half the transverse decay is reserved. At transverse distance at least $\sqrt T n^\eps$ in scaled units the remaining penalty is at most $\exp(-c n^{2\eps})$, proving the first assertion.
+
+On a physical grid of mesh one the upper bound follows under the unweighted law by~\eqref{pulses}, isotropy and a union bound, allowing lengths up to $n+4$. Indeed the exponential norm at distance $l$ is at most $C A((1+l)/n)^d$ in this range, using the density bounds for bounded $l$. The number of tests is polynomial in $nT$ and $\log(nT)=o(n^\eps)$. Deterministic Lipschitz continuity in the endpoints extends the assertion off the grid, since $D_n(0)\ge c n^\eps$. The failure event is monotone in the direction opposite to the weight. This gives the estimate under $\QQ$ by association. For the other copy, use the same argument with the old noise and the independent supplement together. Both convolutions use nonnegative functions of the common white noise as integration kernels, so the approximation in Section~\ref{occ} still applies.
+
+For~\eqref{down} fix two grid labels for points in traversal order, at distance at most $n+4$ and within the depth range just established up to rounding. Split $Y$ at these points and retain the test of low passage cost on the middle arc. After trimming as in~\eqref{bk}, that test implies that the cost in physical units between the two grid points is below their distance by at least $c D_n(l)$. Trimming and rounding cost only bounded errors, and $D_n(l)$ changes by at most a fixed factor for a bounded change of $l$. Its probability under the original law is at most $C\exp(-c n^\eps)$.
+
+In the layer-cake comparison~\eqref{bk} impose both this low-cost test and the exponential level on the middle witness. Such a test on the middle witness uses only its own noise, and the two tests are monotone in the same direction. On the independent side the witness implies the low-cost test between grid points by the deterministic cost of joining the rounded ends. Cauchy--Schwarz bounds the middle expectation by the square root of the test probability times the square root of the window bound at $2\lambda$. The latter is bounded since the depth difference is bounded. The two outer pieces contribute at most $C\exp((T+C)p_n(\lambda))$ since the positive parts of their depth increments sum to at most $T+C$. Divide by $M_T$ and sum over the polynomially many pairs of grid labels. This proves~\eqref{down}.
+\end{proof}
+
+\subsection{Turns of the path}
+
+On the event in Lemma~\ref{good}, every subarc of $Y$ of physical arclength $L\ge g/10$ points forward in the following sense. Its chord has positive depth increment at least $cL$. When $L\asymp g$ its transverse displacement is at most
+\begin{equation}\label{err}
+                    C R_g,\qquad
+                   R_g=n^\eps\sqrt{g A (g/n)^d}.
+\end{equation}
+
+Here are details. If $L\le n$, split the arc once. The sum of the two chord lengths exceeds the length of the full chord by at most $C D_n(L)$, by~\eqref{upper}--\eqref{down} and optimality. For $L>n$ the analogous bound is $C A n^\eps L/n$. Use straight subdivisions of the full chord for the upper estimate and subdivisions along the two arcs of arclength at most $n$ for the lower. Both bounds also hold with two splits. Consequently, if a subarc of arclength at least $L/2$ lies in this arc, the angle between their chords is bounded by
+\[
+           C n^{\eps/2}\sqrt{\frac{A}{L}
+                          \max\{(L/n)^d,L/n\}} .
+\]
+Indeed the sum over the pieces of chord length times one minus the cosine of the angle is the excess just bounded. Use the deterministic lower bound on chord length in Section~\ref{occ}. Nest an arc of length $L$ in successively longer arcs doubling in length until reaching the entire trip, taking a smaller last step if needed. Above $n$ the number of terms is $O(1+\log T)$, and below $n$ the bound sums geometrically. Since $\log T\le n^\rho$, the total angle from the forward axis for $L\ge g/10$ is at most $C R_g/g=o(1)$. This proves both conclusions.
+
+In particular no backward excursion exceeds $g/10$ in depth. Two successive hits separated by $2g$ in forward depth are at arclength distance between $2g$ and $Cg$, so~\eqref{err} applies. The same holds for the indicated endpoint of a trip paired with a hit $2g$ away. These observations will keep the path inside the parts of the medium where the noise is copied.
+
+\section{Rotating the medium between cuts}\label{rotation}
+
+\subsection{The mesh and the coupling}
+
+Use physical depths $s_j=j\ell$, $0\le j\le k$, with $\ell=nT/k$. For polygons in the transverse plane with vertices at these depths and zero endpoints use the inner product
+\[
+          \langle U,V\rangle=\frac{\lambda}{A\ell}
+              \sum_{j=1}^k (U_j-U_{j-1})\cdot(V_j-V_{j-1}).
+\]
+Choose orthonormal coordinates in dimension $m=2(k-1)$. Write $U(b)$ for the polygon with vector $b\in\R^m$ and write $x$ for the vector of the polygon from $Y$ with physical positions $X_j=W Y^{(k)}(jT/k)$. In bridge units the polygon map
+\begin{equation}\label{map}
+                  \cL b=\frac{\sqrt\lambda}{W\sqrt T} U(b)
+\end{equation}
+on the parameter interval $[0,1]$ has norm at most one into the uniform norm, by Cauchy--Schwarz. For $G$ standard Gaussian, $\cL G$ has the law of the interpolation of $\BB$ on the $k$ equal intervals, by the density in the vertex positions.
+
+Fix $R_0$ and take $|b|\le R_0\sqrt m$. Put $u_j=U(b)_j$, with
+\[
+         d_j=(u_j-u_{j-1})/\ell,\qquad
+         |u_j|\le C W\sqrt{kT},\qquad
+         |d_j|\le C k\sqrt{A/(nT)} .
+\]
+In each of the following physical regions we copy the noise by an isometry,
+\begin{align*}
+ \cR_j&=[s_{j-1}+g,s_j-g]\times\{|z|\le W\sqrt T n^{2\eps}\},\\
+ F_j(s,z)&=(s_{j-1},u_{j-1})+
+           \begin{pmatrix}
+              q_j&-d_j^{\,t}\\
+              d_j&B_j
+           \end{pmatrix}
+                    \binom{s-s_{j-1}}{z},\\
+ q_j&=\sqrt{1-|d_j|^2},\qquad
+               B_j=\mathrm{Id}-\frac{d_j d_j^{\,t}}{1+q_j}.
+\end{align*}
+The block matrix is a rotation. The depth change on $\cR_j$ is at most
+\begin{equation}\label{depth}
+               C k A n^{2\eps}=o(g)
+\end{equation}
+by~\eqref{pulses}, so the images are disjoint. The same bound holds for the inverse map in the central half of the transverse ball at depths from $s_{j-1}$ to $s_j$. The transverse shift there is bounded by $C W\sqrt{kT}=o(W\sqrt T n^{2\eps})$. Thus in either direction the interior with transverse radius $2 W\sqrt T n^\eps$ and depth at least $3g/2$ from each bounding plane has its unit neighborhood inside the copying region.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.07cm,y=.95cm,font=\small,>=Latex]
+\foreach \x in {0,5.25,10.5} \draw[level,dashed] (\x,-1.7)--(\x,2.4);
+\filldraw[fill=shell,draw=outward!50] (.68,-1.65) rectangle (4.57,-.56);
+\filldraw[fill=shell,draw=outward!50] (5.93,-1.65) rectangle (9.82,-.56);
+\draw[thick,outward] (0,-1.07)..controls (.97,-.74) and (1.51,-1.51)..(2.84,-1.05)..controls (3.85,-.71) and (4.65,-1.2)..(5.25,-1.12)..controls (6.6,-.93) and (8.02,-1.37)..(9.12,-1.17)..controls (9.7,-1.06) and (10,-1.18)..(10.5,-1.07);
+\begin{scope}[shift={(0,.6)},rotate=12]
+\filldraw[fill=shell,draw=outward!50] (.68,-.54) rectangle (4.57,.55);
+\draw[thick,outward] (1.3,-.03)..controls (1.82,-.16) and (2.31,-.17)..(2.84,.02)..controls (3.34,.19) and (3.7,.14)..(4.04,.08);
+\coordinate (a) at (1.3,-.03);
+\coordinate (b) at (4.04,.08);
+\end{scope}
+\begin{scope}[shift={(10.5,.6)},rotate=-12]
+\filldraw[fill=shell,draw=outward!50] (-4.57,-.54) rectangle (-.68,.55);
+\draw[thick,outward] (-4.04,.04)..controls (-2.62,-.13) and (-2.04,-.22)..(-1.3,-.08);
+\coordinate (c) at (-4.04,.04);
+\coordinate (d) at (-1.3,-.08);
+\end{scope}
+\draw[very thick,inward] (0,.6)--(a) (b)--(5.25,1.71)--(c) (d)--(10.5,.6);
+\fill (5.25,1.71) circle (2pt);
+\fill (5.25,-1.12) circle (2pt);
+\draw[->,level] (2.6,-.44)--(2.35,.4) node[midway,left] {$F_j$};
+\draw[->,level] (7.9,-.44)--(8.15,.4) node[midway,right] {$F_{j+1}$};
+\node[above] at (5.25,1.89) {$X_j+u_j$};
+\node[below] at (5.25,-1.71) {$X_j$};
+\end{tikzpicture}
+\caption{Two adjacent regions before and after the rotations, drawn with separate origins. The path in each interior keeps its integrated cost. Short new connections in brown enforce the specified hit at the common plane.}
+\end{figure}
+
+Let $\W'$ be the transported white noise on the images and an independent white noise on the remaining region. Denote the joint law by $\PP_b$. For each fixed $b$ both marginals have the original law, and the reverse conditional construction uses the inverse isometries. These are measurable kernels in $b$. For example, take the transported integrals against a countable dense system of test functions by Gaussian series in a fixed orthonormal basis. The coefficients, obtained by composing with $F_j$ and restricting to the copying sets, are measurable in $b$. Convergence almost surely for each fixed test and parameter suffices for a jointly measurable version, assigning arbitrary values on exceptional sets. For $|b|>R_0\sqrt m$ simply use independent copies. On the interiors just described the densities agree under transport by radiality of $f$, first at a countable dense set and then everywhere by continuity. In particular transported arcs there have exactly the same integrated density.
+
+Write $Z'_T,Y',x'$ for the corresponding quantities in the second metric. Put
+\[
+                           \Delta=\lambda(Z'_T-Z_T).
+\]
+
+\subsection{A competitor with specified hits}
+
+\begin{lemma}\label{forward}
+Assume the conclusions of Lemma~\ref{good} for $Y$ and the upper bound~\eqref{upper} in the second metric. For $|b|\le R_0\sqrt m$ there exists a competitor in the second metric through the points $(s_j,X_j+u_j)$ in order, of signed cost at most
+\begin{equation}\label{forwardcost}
+       Z_T+\lambda^{-1}\left(b\cdot x+\tfrac12|b|^2+n^{-5\eps}\right).
+\end{equation}
+Under the reverse hypotheses one obtains a competitor through the vertices of $Y'$ shifted by $-u_j$, with $Z_T,x,b$ on the right replaced by $Z'_T,x',-b$.
+\end{lemma}
+
+\begin{proof}
+On the $j$th portion of the trip keep the arc between the first hits of depths $s_{j-1}+2g$ and $s_j-2g$. It lies in the copying interior by Section~\ref{geo}. Transport it by $F_j$. From each transported end join to the prescribed vertex on its side by a minimizing connection, directed in the order of the trip. The depth of each join is $2g+o(g)$ by~\eqref{depth}. Its transverse displacement is at most
+\[
+             C\big(R_g+g|d_j|+
+                     |d_j|^2 W\sqrt T n^{2\eps}\big)\le C'R_g .
+\]
+Indeed the old end differs from the original vertex by at most $C R_g$ transversely by~\eqref{err}. The other terms come from the displacement $2g$ along the axis and $\|B_j-\mathrm{Id}\|\le C|d_j|^2$. To check the last inequality, after division by $\sqrt{g A}$ the last two terms are at most
+\[
+      C k\sqrt{g/(nT)}+
+             C k^2(A/n)\sqrt{n/g}\,n^{2\eps}/\sqrt T ,
+\]
+whereas $R_g/\sqrt{g A}=n^{\eps-d/20}$. The same bounds hold for the inverse map by subtracting $u_{j-1}$ before applying the transposed matrix.
+
+The new joins cost in excess of their depths at most $C(R_g^2/g+D_n(3g))$ in physical units. The removed arcs, split at the original vertices, cost in excess of their depths at least $-C D_n(3g)$ each, by~\eqref{down}. The total error after scaling by $\lambda/A$ is $O(k n^{2\eps-d/10})$.
+
+Let $z_j$ denote the transverse increment of the retained arc in original physical coordinates. The change in its integrated cost minus depth is exactly
+\[
+                       (1-q_j)(\ell-4g)+d_j\cdot z_j .
+\]
+Replace this by $|d_j|^2\ell/2+d_j\cdot(X_j-X_{j-1})$. The resulting error after scaling and summing is at most
+\begin{align*}
+      \frac C A\sum_j\big(|d_j|^4\ell+g|d_j|^2+R_g|d_j|\big)
+       &\le C\left(\frac{k^4 A}{nT}+\frac{k^3 g}{nT}
+                         +k^2 n^\eps\sqrt{\frac{g}{nT}}\right).
+\end{align*}
+Together these errors are at most $n^{-5\eps}$ for large $n$. The main terms scaled by $\lambda/A$ sum to $|b|^2/2+b\cdot x$ by the inner product. The inverse has the opposite sign in the linear term. This proves both estimates.
+\end{proof}
+
+\section{Averaging the shifts}\label{avg}
+
+For fixed $b$ write $\QQ_b,\QQ'_b$ for the joint laws obtained from $\PP_b$ by tilting respectively the first and second environment by the weight defining $\QQ$. Thus
+\begin{equation}\label{dens}
+                         \dd\QQ'_b=\exp(-\Delta)\dd\QQ_b .
+\end{equation}
+We adapt the mesh averaging of~\cite[\S\S4--5]{Br}. The essential new issue is to make the two geometric tests hold on a common set of large mass.
+
+\subsection{Comparison of two measures}
+
+Let $\phi_m$ be the standard Gaussian density on $\R^m$. On triples consisting of the two environments and the shift define
+\begin{equation}\label{measures}
+ \dd\nu=\phi_m(x+b)\dd\QQ_b\,\dd b,\qquad
+ \dd\mu=\phi_m(x'-b)\dd\QQ'_b\,\dd b .
+\end{equation}
+Both measures have mass one. Under $\nu$ the original field has law $\QQ$ and $G=x+b$ is a standard Gaussian independent of that field. Under $\mu$ the other field has law $\QQ$ and $x'-b$ is a standard Gaussian independent of that field. These identities use only the two marginals of $\PP_b$.
+
+\begin{lemma}\label{both}
+Fix $A_0>0$. With $R_0$ sufficiently large and
+\[
+                \eta=C_{A_0}\left(k^{3/2}\log T/\sqrt T+n^{-5\eps}\right),
+\]
+outside a common set of measure at most $C T^{-A_0}$ for both $\mu$ and $\nu$,
+\begin{align}
+  |x'-x-b|&\le C_{A_0} k\log T/\sqrt T,\label{match}\\
+  |\Delta-b\cdot x-|b|^2/2|+
+                 |\log(\dd\mu/\dd\nu)|&\le\eta.\label{ratio}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+First, for a sufficiently large constant $R_1$,
+\begin{equation}\label{normtail}
+                    \QQ(|x|>R_1\sqrt m)\le C\exp(-c m).
+\end{equation}
+Use Lemma~\ref{forward} with a fixed $b$ of norm $\sqrt m$. Its hypotheses hold outside a set of $\QQ_b$-probability at most $C\exp(-c n^\eps)$ by Lemma~\ref{good}. On the event of those hypotheses, denoted by $H_b$,
+\begin{equation}\label{one}
+            \Delta\le b\cdot x+|b|^2/2+n^{-5\eps}.
+\end{equation}
+By~\eqref{dens}, $\E_{\QQ_b}\one_{H_b}\exp(-b\cdot x)\le\exp(m/2+n^{-5\eps})$. Use a $1/2$-net on the unit sphere of size at most $5^m$, multiplying the directions by $\sqrt m$. If $|x|>R_1\sqrt m$, some test has $-b\cdot x\ge R_1m/2$. Apply the estimate to each test, allowing its own exceptional probability since the $x$ marginal is fixed. This proves~\eqref{normtail} as $m=o(n^\eps)$.
+
+Consequently $|b|\le R_0\sqrt m$ outside a set of mass at most $C\exp(-cm)$ for both measures, for large fixed $R_0$. Under $\nu$ require $|x|\le R_1\sqrt m$ and the conclusion of Lemma~\ref{near} in the first metric at each interior plane with $r=C_{A_0}\log T$. Under $\mu$ require the corresponding two properties for $x'$ and the second metric. The costs in probability are at most $C T^{-A_0}$ since $m/\log T\to\infty$.
+
+On the indicated ball of shifts, under $\nu$ the event $H_b$ fails with mass at most
+\[
+                  C\exp(Cm-c n^\eps)
+\]
+by integrating the probability bound at fixed $b$ against the maximum Gaussian density. Here the volume of the ball is at most $\exp(Cm)$ by Stirling's bound. On $H_b$ we have by~\eqref{one}
+\begin{equation}\label{transfer}
+  \phi_m(x+b)\dd\QQ_b
+   =\phi_m(x+b)\exp(\Delta)\dd\QQ'_b
+              \le\exp(n^{-5\eps})\phi_m(x)\dd\QQ'_b .
+\end{equation}
+So requiring also the good geometry of the second optimizer under $\nu$ costs at most another $C\exp(Cm-c n^\eps)$ by Lemma~\ref{good} for the second marginal. Thus both directions of Lemma~\ref{forward} apply. The argument under $\mu$ is the reverse, starting from the second path. The last error is smaller than any fixed inverse power of $T$ by~\eqref{parameters}.
+
+Suppose first that both geometric tests hold and that we have the first metric's test of Lemma~\ref{near}. Pull the second optimizer back by Lemma~\ref{forward}. Let $u$ be the largest transverse separation, divided by $W$, of the prescribed hits of this competitor from the original vertices. The inner product on polygons gives
+\[
+                      |x'-b-x|\le 2\sqrt\lambda\, k u/\sqrt T.
+\]
+Using both directions of Lemma~\ref{forward}, the signed excess $e$ of the pulled back competitor satisfies
+\[
+     \lambda e\le 2n^{-5\eps}+ b\cdot(x+b-x')
+                    \le 2n^{-5\eps}+C k^{3/2}u/\sqrt T.
+\]
+Since $k\le T^{1/4}$, this contradicts the test at a maximizing node if $u\ge r$. This proves~\eqref{match}. The same holds with the second metric's test, now using the forward competitor. In either case
+\[
+        b\cdot x'-|b|^2/2-n^{-5\eps}\le\Delta
+                    \le b\cdot x+|b|^2/2+n^{-5\eps},
+\]
+giving the first part of~\eqref{ratio}.
+
+Take the \emph{union} of the good sets obtained under $\nu$ and $\mu$. Both conclusions so far hold throughout the union, with $|x|+|x'|\le C\sqrt m$. Its complement has small measure under both laws. Use~\eqref{match} to replace $\log\phi_m(x'-b)$ by $\log\phi_m(x)$ with error $O(\sqrt m\, k\log T/\sqrt T)$. Then~\eqref{dens} and $\phi_m(x)\exp(-b\cdot x-|b|^2/2)=\phi_m(x+b)$ give the rest of~\eqref{ratio}.
+\end{proof}
+
+Since $\eta\to0$, the lemma gives convergence of the mesh path under $\QQ$ to a Brownian bridge in the normalization~\eqref{map}. Indeed compare $\cL x'$ under $\mu$ to $\cL G$ under $\nu$ in bounded Lipschitz tests. Use~\eqref{interp} for the first interpolation error and continuity of the bridge for the second. We have proved
+\begin{equation}\label{softresult}
+                \frac{\sqrt\lambda}{W\sqrt T}P_{nT}
+                          \Longrightarrow\BB
+                                     \qquad\text{under }\QQ .
+\end{equation}
+
+\subsection{The cost constraint}
+
+Take $v$ in a compact subinterval of $(0,\infty)$ and $\lambda\in\partial I_n(v)$. Put
+\[
+    z=\lambda(Z_T+Tv),\qquad f_0(z)=\exp(z)\one_{\{z\le0\}},
+          \qquad \Pi=\E_\QQ f_0(z).
+\]
+The conditional law given $Z_T\le-Tv$ under the original probability has density $f_0(z)/\Pi$ relative to $\QQ$. By Proposition~\ref{halving} and~\eqref{slope},
+\begin{equation}\label{denom}
+              \Pi=\frac{\PP(Z_T\le-Tv)\exp(\lambda Tv)}{M_T(\lambda)}
+                              \ge (2+T)^{-C}.
+\end{equation}
+Choose $A_0$ in Lemma~\ref{both} larger than this exponent by at least ten. An additive error of order $\eta$ before dividing by $\Pi$ need not be small enough.
+
+Write $a_0=m/2=k-1$ and $H=|x|^2/2-z$. We compare the conditional law of $(x,-z)$ to the law of
+\[
+                      (G,H-|G|^2/2)
+\]
+under the following measure after normalization,
+\begin{equation}\label{ball}
+    \dd\QQ\,(2\pi)^{-a_0}\exp(-H)\one_{\{|G|^2/2\le H\}}\,\dd G .
+\end{equation}
+Here $\QQ$ is on the first field only. To verify the comparison, take a test $\psi$ with values in $[0,1]$ and Lipschitz constant at most one. Before normalization its original integral is
+\[
+ \E_\QQ f_0(z)\psi(x,-z)
+       =\int f_0(z+\Delta)\psi(x',-z-\Delta)\,\dd\mu .
+\]
+On the good set of Lemma~\ref{both},
+\[
+          |x'-G|+|z+\Delta-(|G|^2/2-H)|\le C\eta .
+\]
+Replace $\dd\mu$ by $\dd\nu$ and the exponential by $\exp(|G|^2/2-H)$ with multiplicative errors $\exp(\pm C\eta)$. Bound the indicator by the balls with $H$ changed to $H\pm C\eta$ and the test by the new test plus or minus $C\eta$, clipped to $[0,1]$. The exponential on these balls is bounded by $\exp(C\eta)$, so removing the exceptional sets costs $O(T^{-A_0})$. The resulting exponential cancels the Gaussian factor in $G$ except for $(2\pi)^{-a_0}\exp(-H)$. This gives the two comparisons with~\eqref{ball}.
+
+The mass at fixed $H$ of the ball with $H$ replaced in the indicator by $H+s$ is
+\[
+         \frac{\exp(-H)(H+s)_+^{a_0}}{a_0!}.
+\]
+For $|s|\le C\eta$ this is $O(T^{-A_0})$ outside
+\begin{equation}\label{shell}
+                      |H-a_0|\le C_{A_0}\sqrt{a_0\log T},
+\end{equation}
+by Stirling's bound and the ratio to the maximum at $H=a_0-s$. Here $a_0/(\log T)^3\to\infty$. Inside~\eqref{shell} the mass ratio to the unperturbed ball is $(1+s/H)^{a_0}=1+O(\eta)$. Applying the comparisons first to the constant test one, the mass of~\eqref{ball} is therefore $(1+O(\eta))\Pi+O(T^{-A_0})$. By nesting, the same error bound controls the difference of the two balls. The normalized integrals differ by $O(\eta+T^{-A_0}/\Pi)$, uniformly in the test.
+
+Under normalized~\eqref{ball} choose the first field with its induced marginal. Conditional on it, $G$ is uniform on the ball. Independently of the field take a standard Gaussian vector $U$ and an independent mean-one exponential variable $E$. One can set
+\[
+            G=\frac{U}{|U|}\sqrt{2H}\exp(-E/m),\qquad
+            H-|G|^2/2=H\big(1-\exp(-E/a_0)\big).
+\]
+Since~\eqref{shell} holds with probability tending to one by~\eqref{denom}, we have $H/a_0\to1$ in probability. Also $|U|/\sqrt m\to1$. Thus the second expression tends to $E$ in probability and the first is $U$ multiplied by a scalar tending to one in probability. The polygons $\cL U$ converge to $\BB$ and are independent of $E$. In particular their uniform norms are tight. Apply the normalized comparison to tests composed with the polygon map~\eqref{map}, which is a contraction. By~\eqref{denom}, the exceptional probability in~\eqref{interp} still tends to zero after conditioning. We conclude that under the original law given $Z_T\le-Tv$,
+\begin{equation}\label{hardresult}
+                \left(\frac{\sqrt\lambda}{W\sqrt T}P_{nT},
+                             \lambda(-Z_T-Tv)\right)
+                              \Longrightarrow(\BB,E).
+\end{equation}
+This holds along every sequence satisfying~\eqref{parameters} with $n,T\to\infty$, uniformly in the indicated choices of $v,\lambda$.
+
+\section{Returning to the physical units}\label{end}
+
+\subsection{Choosing the length}
+
+For each sufficiently small $v>0$ choose $n$ sufficiently large with
+\begin{equation}\label{choose}
+                        a(n)/n=v.
+\end{equation}
+Such a choice exists by~\eqref{pulses} and continuity of $a$, which follows from deterministic endpoint Lipschitz continuity. Every such choice on a fixed sufficiently large half-line tends to infinity as $v\downarrow0$. With $T=N/n$,
+\begin{equation}\label{scaleI}
+          nI(v)=I_n(1)\asymp1,\qquad
+                     A h\in\partial I_n(1)\quad(h\in\partial I(v)).
+\end{equation}
+In particular $T\asymp S$ and $h\asymp1/A$ for these slopes. Proposition~\ref{halving} with scaled saving one gives~\eqref{rate}. For~\eqref{pressure} instead choose $n$ large with $a(n)=1/h$, possible for all sufficiently small $h>0$ by continuity and growth. Then $n p(h)=p_n(1)\asymp1$ and Proposition~\ref{sharp} gives~\eqref{pressure} for every $N>0$.
+
+For Theorem~\ref{hard} use $v=r_N/N$ and~\eqref{choose}. The hypothesis $r_N/a(N)\to\infty$ forces $N/n\to\infty$. Indeed $N a(n)/(n a(N))$ stays bounded whenever $N/n$ stays bounded, by both sides of~\eqref{pulses}. Also $n=A/v\ge1/v$, so taking $K>2/\rho$ ensures $\log T\le n^\rho$. Apply~\eqref{hardresult} with scaled saving one and $\lambda=A h$ for \emph{any} supporting slope $h$ at the physical saving $v$. The pair in that result is precisely
+\[
+                          \big(\sqrt{h/N}\,P_N,h L_N\big).
+\]
+The exponential law has a continuous, strictly decreasing survival function on $[0,\infty)$ crossing $\exp(-1)$ at one. Thus $b_N h\to1$, including positivity of the quantile eventually. This proves~\eqref{unit} and Theorem~\ref{hard}. To compare the two one-sided derivatives for arbitrary $v\downarrow0$, take $N=v^{-2}$ so the requested saving is $\sqrt N$ and~\eqref{range} holds. Use the same $b_N$ for either slope. This finishes Theorem~\ref{rates}.
+
+For Theorem~\ref{tilt} take again $a(n)=1/h$. Then $T\asymp Np(h)\to\infty$ and $n\ge c h^{-3}$, so~\eqref{parameters} holds for large $N$. The result follows from~\eqref{softresult} at $\lambda=1$.
+
+\subsection{The exponent in the additional saving}
+
+For $v=N^{-1/2}$ put $J_N=-\log\PP(B_N)$. By~\eqref{scaleI},~\eqref{unit} and~\eqref{rate},
+\[
+               J_N\asymp N/n=\sqrt N/A,\qquad b_N\asymp A.
+\]
+By~\cite[Theorem~D]{H}, the lower and upper logarithmic orders of $J_N$ are $(1/2-\chi_+)/(1-\chi_+)$ and $(1/2-\chi_-)/(1-\chi_-)$ respectively. Subtracting these from $1/2$ proves~\eqref{quantexp}. Equivalently, on allowing real $N$, one can set $N=(n/a(n))^2$ for every large $n$ and use the same comparison. For integer $N$, rounding this value only changes the required $n$ by a bounded factor by~\eqref{pulses}. Finally $|\BB(1/2)|^2$ has the law of $E/2$, proving the median assertion of Corollary~\ref{exp} by~\eqref{real}. \qed
+
+The saving quantile gives a second test which does not take logarithms. Write $h=I'_+(v)$ and $N=v^{-2}$. Then
+\begin{equation}\label{elastic}
+              \frac{J_N b_N}{\sqrt N}
+                    =(1+o(1))\frac{I(v)}{v I'_+(v)} .
+\end{equation}
+If $I$ is regularly varying at zero with index $p_0>1$, the right side tends to $1/p_0$ by convexity, bounding the slope by secants to $(1\pm\delta)v$ and sending $\delta$ to zero. Conversely, if the left side tends to $1/p_0$, integration of the logarithmic derivative on $[v,tv]$ gives $I(tv)/I(v)\to t^{p_0}$ for every $t>0$. Thus a limit of $22/29$ in~\eqref{elastic} would give the exponent $7/29$ and more information than its logarithmic order. The convergence of this ratio is open.
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{Liu} Z.~Liu, \emph{When the geodesic becomes rigid in the directed landscape}, \href{https://arxiv.org/abs/2106.06913}{arXiv:2106.06913}.
+\bibitem{GHZ} S.~Ganguly, M.~Hegde and L.~Zhang, \emph{Brownian bridge limit of path measures in the upper tail of KPZ models}, \href{https://arxiv.org/abs/2311.12009v2}{arXiv:2311.12009v2}.
+\bibitem{GHBK} S.~Ganguly, M.~Hegde and L.~Zhang, \emph{Van den Berg--Kesten--type correlation inequalities for disjoint polymers in the KPZ universality class}, \href{https://arxiv.org/abs/2512.17823v2}{arXiv:2512.17823v2}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{ABG} S.~Armstrong and A.~Bou-Rabee, \emph{Geodesics and the limit shape in planar first-passage percolation}, \href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{preprint, 28~November 2026, \texttt{nitromannitol/FPP-Geodesics}}.
+\bibitem{BK} J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, \href{https://sites.math.northwestern.edu/~auffing/papers/vBK.pdf}{J.\ Appl.\ Probab.\ \textbf{22} (1985), 556--569}.
+\bibitem{Bu} D.~Burago, \emph{Periodic metrics}, Adv.\ Soviet Math.\ \textbf{9} (1992), 205--210.
+\bibitem{LN} W.-K.~Lam and S.~Nakajima, \emph{Moderate deviations in first-passage percolation for bounded weights}, \href{https://arxiv.org/abs/2502.12797}{arXiv:2502.12797}.
+\bibitem{TY} H.~V.~Tran and Y.~Yu, \emph{Optimal convergence rate for periodic homogenization of convex Hamilton--Jacobi equations}, \href{https://arxiv.org/abs/2112.06896}{arXiv:2112.06896}.
+\bibitem{D} \emph{Where two trips cross a plane}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/0c6fa562d6a95608e47fa524fd2e9b1379772716/papers/delta-v1/delta.pdf}{Companion manuscript, version~1}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{H} \emph{How often is passage unusually fast? A logarithmic error in the lower large deviation estimate}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/89277610d6f2b9687539396ee88d0c9e99040963/papers/halves-v1/halves.pdf}{Companion manuscript, version~1}.
+\bibitem{Br} \emph{Brownian bridges for unusually fast trips}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/2644206dadf212aabce676833e4053604f744331/papers/bridges-v1/bridges.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
