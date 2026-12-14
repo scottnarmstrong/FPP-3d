@@ -105,6 +105,10 @@ in half and sums the resulting entropy increments. The [row comparison](docs/Cha
 now applies to the actual and redrawn price changes for the selected
 record, even when the record depends on the future. Both changes
 are compared to the same experiment with independent innovations.
+The [row moments](docs/RowMoments.md) combine this comparison with
+the information bound and control the terminal second moment by
+a signed mean and two error terms. Bounding that mean and summing
+the errors across rows remain open.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -135,8 +139,8 @@ production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/7
 passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
 modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
-Targeted replay of 70 additional modules and axiom checks of their
-340 public declarations bring the totals to 292 and 1,256.
+Targeted replay of 82 additional modules and axiom checks of their
+386 public declarations bring the totals to 304 and 1,302.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
