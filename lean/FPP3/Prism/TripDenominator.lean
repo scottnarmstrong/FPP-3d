@@ -41,7 +41,7 @@ variable {ι : Type*} [Fintype ι] {U : ι → 𝓓((⊤ : Opens (Pt 2)), ℝ)}
   {l r : ℕ → ι → ℝ} {μ : Measure (WhiteNoiseConfig (Pt 2))}
   {f : 𝓓((⊤ : Opens (Pt 2)), ℝ)} {σ : ℝ → ℝ}
 
-theorem trip_denominator (hμ : IsWhiteNoise id μ)
+theorem trip_denominator_uniform (hμ : IsWhiteNoise id μ)
     (hp : ∀ z, 0 ≤ f z) (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y)
     (hs : tsupport ⇑f ⊆ closedBall 0 1) (hI : 0 < ∫ z, f z)
     (hσ : ContDiff ℝ 2 σ) (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
@@ -54,6 +54,8 @@ theorem trip_denominator (hμ : IsWhiteNoise id μ)
       Measurable s → (∀ j, (Γ j).toFun 0 = 0 ∧ (Γ j).toFun 1 = n • e₁) →
       (∀ ν, NearCurve (convolutionDensity f σ ν) ε (Γ (s ν))) →
       2 ≤ Q → B ^ 4 ≤ W → 0 ≤ δ → δ ≤ 1 → ε + (2 * b + 1) * u ≤ 1 →
+      ∀ {ι : Type*} [Fintype ι] {U : ι → 𝓓((⊤ : Opens (Pt 2)), ℝ)}
+        {l r : ℕ → ι → ℝ},
       OrthoTests U → (∀ i ∈ planeIndices n, (∀ j, l i j ^ 2 + r i j ^ 2 = 1) ∧
         ObservedIn U (l i) (r i) (planePast 1 (1 * (planeStart n + i) + 12))) →
       (∑ i ∈ planeIndices n, (μ.prod (normalVector ι)).real {z |
@@ -61,7 +63,7 @@ theorem trip_denominator (hμ : IsWhiteNoise id μ)
           (tripCode f σ n u Γ s i z.1) z < 1 / B ^ 960}) ≤ (planeIndices n).card / B ^ 50 := by
   obtain ⟨C,hC,ht⟩ := typical_records hμ hp hrad hs hI hσ ha hb hd
   refine ⟨max C (max b ((b+1)/a)), hC.trans (le_max_left _ _), ?_⟩
-  intro n B ε u Q W δ Γ s hB hlog hn hv hε he hu hu' hsel hxy hnear hQ hW hδ hδ' herr hU ho
+  intro n B ε u Q W δ Γ s hB hlog hn hv hε he hu hu' hsel hxy hnear hQ hW hδ hδ' herr ι _ U l r hU ho
   obtain ⟨hCB,hbB,haB⟩ := (show C ≤ B ∧ b ≤ B ∧ (b+1)/a ≤ B from by simpa using hB)
   obtain ⟨G,R,hGR,herr'⟩ := ht Γ s hCB hlog hn hv hε he hu hu' hsel hxy hnear
   have hB₀ := hC.trans hCB
@@ -96,5 +98,28 @@ theorem trip_denominator (hμ : IsWhiteNoise id μ)
   rw [← add_div, div_le_div_iff₀ (by positivity) (by positivity), one_mul]
   have hh := (show 1 + 1 ≤ B by linarith).trans (le_self_pow₀ hB₁ (show 10 ≠ 0 by decide))
   simpa only [← pow_add] using mul_le_mul_of_nonneg_right hh (pow_pos hBp 50).le
+
+theorem trip_denominator (hμ : IsWhiteNoise id μ)
+    (hp : ∀ z, 0 ≤ f z) (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y)
+    (hs : tsupport ⇑f ⊆ closedBall 0 1) (hI : 0 < ∫ z, f z)
+    (hσ : ContDiff ℝ 2 σ) (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
+    (hd : (∀ z, 0 < deriv σ z) ∨ (∀ z, deriv σ z < 0)) :
+    ∃ B₀ : ℝ, 100 ≤ B₀ ∧ ∀ {n B ε u Q W δ : ℝ} (Γ : ℕ → RectifiableCurve (Pt 2))
+      (s : WhiteNoiseConfig (Pt 2) → ℕ),
+      B₀ ≤ B → 1 + log (2 + n) ≤ B → B ^ 800 ≤ n →
+      variance (fun ν => passageTime (convolutionDensity f σ ν) 0 (n • e₁)) μ ≤ B ^ 2 →
+      0 ≤ ε → ε ≤ 1 / n → 1 / B ^ 100 ≤ u → u ≤ 1 →
+      Measurable s → (∀ j, (Γ j).toFun 0 = 0 ∧ (Γ j).toFun 1 = n • e₁) →
+      (∀ ν, NearCurve (convolutionDensity f σ ν) ε (Γ (s ν))) →
+      2 ≤ Q → B ^ 4 ≤ W → 0 ≤ δ → δ ≤ 1 → ε + (2 * b + 1) * u ≤ 1 →
+      OrthoTests U → (∀ i ∈ planeIndices n, (∀ j, l i j ^ 2 + r i j ^ 2 = 1) ∧
+        ObservedIn U (l i) (r i) (planePast 1 (1 * (planeStart n + i) + 12))) →
+      (∑ i ∈ planeIndices n, (μ.prod (normalVector ι)).real {z |
+        recordDenominator U (l i) (r i) f σ Q δ W (a / (4 * b)) u (planeStart n + i)
+          (tripCode f σ n u Γ s i z.1) z < 1 / B ^ 960}) ≤ (planeIndices n).card / B ^ 50 := by
+  obtain ⟨C,hC,h⟩ := trip_denominator_uniform hμ hp hrad hs hI hσ ha hb hd
+  refine ⟨C,hC,?_⟩
+  intro n B ε u Q W δ Γ s hB hlog hn hv hε he hu hu' hsel hxy hnear hQ hW hδ hδ' herr
+  exact h Γ s hB hlog hn hv hε he hu hu' hsel hxy hnear hQ hW hδ hδ' herr
 
 end FPP3

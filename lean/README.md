@@ -71,8 +71,12 @@ coordinates, and an energy lower bound in a strip simultaneously for all
 near minimizers. The proof uses smooth, disjoint test functions in the
 formal white-noise model. The [coupling at a cut](docs/Redraw.md) compares the refreshed
 arrivals and integrates the lower-tail exception with the original
-record held fixed. The logarithm of the prediction and the multiscale
-summation still need work.
+record held fixed. The [logarithmic comparison](docs/FreshMean.md)
+bounds the cost of translating a prediction. Under the scale hypotheses,
+the mean square of the exceptional fraction is at most $B^{-40}$,
+averaged over the middle planes. The threshold is uniform over the
+finite observation grids. The saving at the first level and the
+multiscale summation for the passage-time model still need work.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -102,8 +106,8 @@ quarantined outside the production library. On 2026-12-14 a clean compile of the
 production library at [98f0740](https://github.com/scottnarmstrong/FPP-3d/tree/98f0740e0977965027fcbfa7e772fcf855e94e69/lean)
 passed [full kernel replay](docs/replay-98f0740.txt) of all 118 local
 modules. All 491 public declarations checked used at most `propext`, `Classical.choice`
-and `Quot.sound`. Targeted replay of the next 66 modules and axiom checks
-of their 293 public declarations bring the totals to 184 and 784.
+and `Quot.sound`. Targeted replay of the next 77 modules and axiom checks
+of their 338 additional public declarations bring the totals to 195 and 829.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
