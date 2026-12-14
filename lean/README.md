@@ -78,9 +78,11 @@ averaged over the middle planes. The threshold is uniform over the
 finite observation grids. The [comparison along the selected path](docs/Contact.md)
 now gives a one-sided bound on the change in prediction when the
 noise in a strip is displaced. It includes a bound at zero displacement
-and an error estimate uniform in the plane. The proof still has to
-obtain a saving with positive probability at the first level and sum
-the comparisons across scales for the passage-time model.
+and an error estimate uniform in the plane. The [saving estimate at a single plane](docs/RedrawSaving.md)
+bounds the probability that a random change lowers the prediction.
+It retains explicit costs for low energy, bad draws, alignment and
+prediction errors. The next steps include averaging these costs over
+planes and summing the comparisons across scales.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -110,8 +112,8 @@ quarantined outside the production library. On 2026-12-14 a clean compile of the
 production library at [98f0740](https://github.com/scottnarmstrong/FPP-3d/tree/98f0740e0977965027fcbfa7e772fcf855e94e69/lean)
 passed [full kernel replay](docs/replay-98f0740.txt) of all 118 local
 modules. All 491 public declarations checked used at most `propext`, `Classical.choice`
-and `Quot.sound`. Targeted replay of the next 87 modules and axiom checks
-of their 363 additional public declarations bring the totals to 205 and 854.
+and `Quot.sound`. Targeted replay of the next 100 modules and axiom checks
+of their 411 additional public declarations bring the totals to 218 and 902.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
