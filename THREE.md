@@ -2,6 +2,20 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Switches v1
+
+[Paper](papers/switches-v1/switches.pdf) · [Source](papers/switches-v1/switches.tex) · [Finite examples](checks/switches.py)
+
+For the smooth Gaussian metrics of [Prism](papers/prism-v1/prism.pdf), write $a(n)=\sqrt{\operatorname{Var}T_n}$. Theorem A proposes that for each $\gamma<1/48$ there is $c_\gamma>0$, independent of the model, with
+
+$$
+ \frac{a(N)}{a(n)}\ge c_\gamma \left(\frac{N}{n}\right)^\gamma
+$$
+
+for all $N\ge n$ above a model-dependent threshold. Theorem B has a logarithmic loss at $1/48$ in a directed limit normalized at a record. The result uses the starting positive power and compactness at records from earlier manuscripts. It gives a second route to the lower index in [Pulses](papers/pulses-v1/pulses.pdf).
+
+The proof uses two fast crossings to force meetings on both sides of a change to the medium. This lets a short reference trip measure the saving exactly. The argument for counting continuations in [Cuts](papers/cuts-v1/cuts.pdf), building on [fpp-agents](AGENT-PAPERS.md), now applies to the actual law of the limiting field. The finite examples test the exchange identity for several changes on one path. They do not address the probability estimates for a continuous field. The existence and value of a single growth exponent remain open.
+
 ## Cuts v1
 
 [Paper](papers/cuts-v1/cuts.pdf) · [Source](papers/cuts-v1/cuts.tex) · [Exact certificate](checks/cuts.py) · [Finite graph checks](checks/cuts_paths.py)

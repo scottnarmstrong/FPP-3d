@@ -1,0 +1,634 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Local changes in directed limits of first-passage percolation}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Local changes in directed limits}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\bd}{\partial}
+\newcommand{\vtx}{\mathfrak h}
+\newcommand{\rootgrid}[1]{\lfloor #1\rfloor_*}
+\newcommand{\W}{\mathcal W}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\Pol}{\mathcal L}
+\newcommand{\uP}{P_{\rm u}}
+\newcommand{\lP}{P_{\rm l}}
+\newcommand{\Ucost}{R_{\rm u}}
+\newcommand{\Lcost}{R_{\rm l}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\pin}{\mathcal B}
+\newcommand{\clball}[2]{\overline{B}(#1,#2)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Local changes in directed limits\\[4pt]
+          of first-passage percolation\par}
+\end{center}
+\begin{abstract}
+We obtain a lower growth index of at least $1/48$ for the square root of the variance of passage times in a smooth isotropic Gaussian metric in dimension three. The bound compares the fluctuations at two arbitrary large distances. The argument works in a limiting field of directed costs. We construct local changes of that field whose savings add exactly, even when many changes are made. A pair of unusually fast crossings on the two sides of the changed region forces all the required meetings of paths. This makes it possible to count continuations of a path using a discrete label at a cut.
+\end{abstract}
+\tableofcontents
+
+\section{Growth between two distances}
+
+Consider the random metric in $\R\times\R^2$ obtained by integrating $\sigma(f*\W)$ against Euclidean arclength and minimizing over rectifiable paths. Here $\W$ is white noise, $f$ is a smooth nonnegative radial function supported in the unit ball with positive integral, and $\sigma$ is positive, bounded and bounded away from zero. Assume that $\sigma$ has two bounded continuous derivatives and $\sigma'$ has one strict sign. Normalize the time constant to be one. Write
+\[
+  \tau_n=\tau((0,0),(n,0)),\qquad a(n)=\svar{\tau_n},
+     \qquad q_0(n)=\ps{\tau_n-n},
+\]
+where $\ps X=\inf\{b>0:\E\exp(|X|/b)\le2\}$.
+
+\begin{main}\label{main}
+For every $\gamma<1/48$ there is $c_\gamma>0$ such that
+\begin{equation}\label{target}
+                 a(N)\ge c_\gamma (N/n)^\gamma a(n)
+                 \qquad (N\ge n\gg1).
+\end{equation}
+The constant can be chosen independently of $f,\sigma$. The threshold for $n$ may depend on the model.
+\end{main}
+
+The argument is quantitative at the level of the directed limit, where it gives the power $1/48$ with a logarithmic loss. We use a fixed, large ratio of lengths in passing back to the original metric. The estimate \eqref{target} and the upper bound in~\cite{Pu} give
+\[
+       \frac1{48}\le\liminf_{n\to\infty}\frac{\log a(n)}{\log n}
+         \le\limsup_{n\to\infty}\frac{\log a(n)}{\log n}<\frac13 .
+\]
+This leaves open the existence of an exponent.
+
+\subsection{The count in a continuous field}
+
+For a lattice path one can lower the cost of an edge on the path. The path remains optimal, and we know the exact saving. The counting argument in~\cite{U,EL} uses many such changes. For an isotropic metric the continuum construction in~\cite{P} produces changes in the original environment. Here we work instead in a limit of rescaled metrics, where there are no individual edges and the cost of a path is given by its action. The estimate of interest in this field involves the ratio of two scales in the original problem.
+
+We renew part of a time interval in a ball while preserving all actions outside. The difficulty with this change is that another path may use the ball even more effectively. This could invalidate a second change far away. Our construction uses two other intervals, one just before and one just after the renewal. We call them the \emph{guards}. Any two sufficiently fast crossings of one guard in the region of interest meet. We make sure that the old minimizing path crosses both guards fast, and that any new minimizer using the change must do the same. We can then measure the exact saving by comparing two short trips with fixed endpoints.
+
+The other use of a fast guard is to identify the past of the path. At a cut we give the field through the guard and one lattice point locating it. Two completions with this information must use paths that meet in the guard, hence have the same past up to a meeting. This gives a count in terms of the number of possible locations. If $T$ is the duration and $A$ the scale of the cost, the transverse radius is of order $\sqrt{TA}$. The count of~\cite[Proposition~2.1]{C} with the pair $(3,95)$ will give, up to logarithmic factors,
+\[
+                            T^3\le C(TA) A^{95}.
+\]
+This is the source of the exponent in Theorem~\ref{main}.
+
+\paragraph{Dependence on earlier work.}
+We use the proposed proofs in the companion manuscripts. In particular we need the existence and properties of limits at record distances from~\cite{Pr,S,D,Orb}, the local data, estimates at records and meeting argument of~\cite{B}, and the count in~\cite{C}. We also use the compactness argument in~\cite[\S10]{Pu}. We will not need its proof by Gaussian changes of slope of the positive lower growth index. The starting positive power for the original metric is needed to take limits at records. These dependencies are specified below.
+
+\section{Estimates along a minimizing path}\label{est}
+
+\subsection{Units and directed costs}
+
+We recall the setting of~\cite[\S10]{Pu}. Take a model as above and
+\[
+  0<d<\min\left(\tfrac14,\tfrac14\liminf_{n\to\infty}
+                              \frac{\log a(n)}{\log n}\right).
+\]
+The right side is positive by~\cite{Pr}. Use the weighted maximum of Basu, Sidoravicius and Sly~\cite{BSS},
+\[
+         R_0(n)=\max_{1\le v\le n}(n/v)^d q_0(v).
+\]
+Along sequences tending to infinity with $q_0(n)=R_0(n)$, take limits in law of
+\begin{equation}\label{rescale}
+      D^{n}_{s,t}(x,y)=
+      \frac{\tau((ns,w_n x),(nt,w_n y))-n(t-s)}{R_0(n)},
+                  \quad s<t,\quad w_n=\sqrt{nR_0(n)}.
+\end{equation}
+The limits exist along subsequences in the topology of local uniform convergence at positive gaps. The means, variances and exponential norms of the axial costs converge at every positive duration, also for converging durations with positive limit. See~\cite[\S2]{Orb}. Let $\mathcal M$ consist of all these limits for all models and admissible $d$, together with their changes of units by time $h$, cost $B$ and space $\sqrt{hB}$ for positive $h,B$. In such a change one divides costs by $B$.
+
+Write $D$ for a field with one of these laws. Its costs compose by minimization over intermediate positions. Write
+\[
+   Z_t=D_{0,t}(0,0),\qquad q(t)=\ps{Z_t},\qquad
+   \kin_t(x,y)=\frac{|x-y|^2}{2t},\qquad S_{s,t}=D_{s,t}-\kin_{t-s}.
+\]
+Fix $0<\rho<1/48$. We consider the members of $\mathcal M$ satisfying
+\begin{equation}\label{class}
+                q(1)=1,\qquad q(t)\le t^\rho\quad (0<t\le1).
+\end{equation}
+All constants below can be chosen uniformly in this class, with dependence on $\rho$. Set
+\[
+            A(t)=\sup_{0<v\le t}(t/v)^\rho q(v),\qquad
+            w(t)=\sqrt{t A(t)} .
+\]
+In particular $A(1)=1$. For $t\ge1$ the supremum can be taken on $[1,t]$.
+
+\begin{main}\label{dir}
+For every law in~\eqref{class} and all $T\ge1$,
+\begin{equation}\label{ratio}
+         \svar{Z_T}\asymp q(T)\asymp A(T)
+                    \ \ge\ c T^{1/48}(\log(2+T))^{-C}.
+\end{equation}
+\end{main}
+
+We give the field estimates that we will use. They also explain the uniformity in Theorem~\ref{dir}. The field has stationary independent time layers. The correction $S$ is invariant in law under simultaneous shifts of positions by an affine function of their respective times. There is positive association of costs. For a continuous path $X$ on an interval $J$ its action $\act(X;J)$ is the supremum of the sums of successive costs on partitions of $J$. It is additive and continuous in the two cut times on a path of finite action. A minimizing path exists between every pair of endpoints, almost surely unique for each fixed pair. For closed spatial sets at positive distance the data of actions confined to them are independent. We use the countable encoding of these data in~\cite[\S3]{B}, on all subintervals of a time layer. These facts and measurability conventions are recalled in~\cite[\S2]{D}. In particular we can draw the layer conditionally on the actions of all paths avoiding an open ball. All random elements can be taken on standard Borel spaces with null sets discarded.
+
+The estimates of~\cite[Lemma~2.2]{D} and~\cite[Lemma~10.1]{Pu} give
+\begin{equation}\label{grow}
+         (t/s)^\rho\le A(t)/A(s)\le C(t/s)^{11/20}
+                     \qquad (1\le s\le t).
+\end{equation}
+In fact the estimate at $s$ uses the unit cell estimates in units of $s,A(s)$, since $q(sv)\le v^\rho A(s)$ for $0<v\le1$. The variance lower bound is used only at a maximizing time in $[1,t]$, which is a record. Thus one need not have attainment of the supremum below one. For bounds at smaller scales we use the function
+\[
+       B(l)=
+       \begin{cases}
+           l^\rho & (l<1),\\
+           A(l)& (l\ge1)
+       \end{cases}
+       \qquad b(l)=\sqrt{lB(l)} .
+\]
+Then \eqref{grow} holds for $B$ at all positive scales and $q(l)\le B(l)$.
+
+In units $l,B(l),b(l)$, the absolute correction between two unit squares over one time unit has a supremum of bounded exponential norm, uniformly in the squares. Also, on any given bounded time interval in these units, at any fixed spatial origin, all corrections on its subintervals satisfy
+\begin{equation}\label{mod}
+        |S^{[l]}_{u,v}(x,y)|\le U\left(1+\log(2+|x|+|y|)\right)^C,
+          \qquad \PP(U>r)\le C\exp(-c r^c)\quad(r\ge1).
+\end{equation}
+Here $S^{[l]}$ uses the new units. These are the cell and interpolation estimates of~\cite[\S\S2,4]{B}, applied with $q(lv)/B(l)\le v^\rho$ for $v\le1$. The constants may depend on the chosen bound on the time interval. We use absolute positions in the original units from now on unless otherwise indicated.
+
+\subsection{A typical cut}
+
+Take the minimizing path $P$ of duration $T$ from zero to zero. Write $i$ for an independent uniform integer in $[T/3,2T/3]$ and $z_i$ for a nearest point of $\Z^2$ to $P_i$, breaking ties in a fixed order. With $\alpha=2/3$, define the following regularity test at $i,z$, up to a length $W$. At every dyadic $1\le l\le W$, for all $u<v$ in $[i-8l,i+8l]\cap[0,T]$ and all $x,y$ require
+\begin{equation}\label{reg}
+ |S_{u,v}(x,y)|\le K l^\alpha
+       \big(1+\log(2+|x-z|+|y-z|)\big)^{C_0}.
+\end{equation}
+We will use $W$ a dyadic power growing at most as a fixed power of $\log T$, so that these tests use only the indicated time layer. The exponent $C_0$ is fixed sufficiently large.
+
+\begin{lemma}\label{typical}
+For $K$ sufficiently large the test~\eqref{reg} at $i,z_i$ holds with probability at least $9/10$ for all large $T$. On this event
+\begin{equation}\label{short}
+                   |P_{i-5}-z_i|+|P_{i+5}-z_i|\le K
+\end{equation}
+may also be required with the same probability, increasing $K$.
+Moreover, suppose $E(j,z)$ depends only on the layer $[j-5,j+5]$ and has probability at most $\delta$ for each fixed $j,z$. Then
+\begin{equation}\label{rare}
+              \PP(E(i,z_i))\le C/\log(1/\delta)
+                        \qquad(0<\delta<1/2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Divide $[0,T]$ into $k$ pieces of lengths in $[l,2l]$. Use units $l,B(l),b(l)$ and let $a_0,\dots,a_k$ be the labels of the unit squares occupied at the ends, with $a_0=0$. Put $J=\sum_{j=1}^k|a_j-a_{j-1}|^2$. For a deterministic list let $V_j$ bound the absolute correction between the two squares in the $j$th piece. For any fixed $\eta>0$,
+\begin{equation}\label{sum}
+            \sum_{j=1}^k V_j\le\eta J+C_\eta k+Z,\qquad
+                  Z\ge0,\quad\E Z\le C_\eta
+\end{equation}
+simultaneously for all lists starting at zero. Indeed use an exponential Markov bound with small parameter $\lambda$, then sum $\exp(-\lambda\eta|a_j-a_{j-1}|^2)$ successively. This estimate over lists follows~\cite{AB,B}. It works also for any nonnegative $V_j$ with a common exponential norm bound, depending on the indicated labels and the layers within a fixed number of neighboring pieces. For a fixed list use H\"older's inequality over a bounded number of residue classes to recover independence within each class.
+
+On the minimizing list the kinetic cost is at least $cJ-Ck$. Taking $\eta<c$ in~\eqref{sum}, and using $\E Z_T/B(l)\le C k^{11/20}$, we obtain
+\begin{equation}\label{jumps}
+   \E J\le C k,\qquad \E\sum_{j=1}^k|P_{t_j}-P_{t_{j-1}}|^2
+                         \le C k b(l)^2,
+\end{equation}
+where $t_j$ are the cut times, now in the original units. The same second bound holds for the sum of the squared oscillations over the pieces. Indeed bisect all pieces $m$ times. The expected sum of squared new displacements is bounded by
+\[
+             C k2^m b(2^{-m}l)^2
+                  \le C k b(l)^2 2^{-m\rho}.
+\]
+Within each original piece its oscillation is bounded by twice the sum over levels of the largest displacement in that piece at that level. Take the square-sum norm over the pieces and probability, and sum the geometric series. We have used continuity of $P$.
+
+Take the pieces of length $l$ with any remaining fraction joined to the last. For dyadic $l\ge1$ a uniform $i$ as in the lemma samples each piece with probability at most $C/k$. At the label $a_{j-1}$ of a fixed list use the random coefficient in~\eqref{mod} on the piece enlarged by $8l$ on both sides, centered at that label in the new units. A fixed small power of this coefficient has bounded exponential norm. Apply~\eqref{sum} to these powers and use~\eqref{jumps}. At the sampled piece the resulting coefficient has a bounded positive moment even for the minimizing list. The distance in the new units from that label to $z_i$ has bounded second moment by the oscillation estimate. On translating the center in~\eqref{mod} we therefore still have a coefficient with a bounded positive moment, possibly of smaller order, by Cauchy--Schwarz. Since $b(l)\ge1$ and $B(l)\le C l^{11/20}$, Markov's inequality and summation over dyadic $l$ give~\eqref{reg}. The oscillation estimate at a fixed length also gives~\eqref{short}.
+
+Finally take pieces of length one, except possibly the last as above, and squares centered at the integer labels. At each integer $j$ in the middle third use the variable $\log(1/\delta)\one_{E(j,a_j)}$ in~\eqref{sum}, with zero elsewhere. Its exponential moment at parameter one is at most two. This proves~\eqref{rare}.
+\end{proof}
+
+We will also use two global bounds. With probability arbitrarily close to one, uniformly in the class, the following hold for a fixed sufficiently large $C_1$ and all large $T$:
+\begin{align}
+  &\sup_{0\le t\le T}|P_t|\le C_1 w(T),\label{tube}\\
+  &|S_{u,v}(x,y)|\le (\log T)^{C_1}(1+v-u)^{11/20}
+             \big(1+\log(2+|x|+|y|)\big)^{C_0} .\label{global}
+\end{align}
+In~\eqref{global} all $0\le u<v\le T$ and all $x,y$ are allowed. Use~\eqref{mod} at scale $T$ and cut at any position on $P$ for the first bound. In the new units the excess kinetic cost dominates the squared position, which bounds the range since the errors grow only as a logarithm to a power. For the second bound cover the time interval at dyadic sizes $l\ge1$ by overlapping intervals of length $2l$ and use~\eqref{mod}, \eqref{grow} and a union bound. In particular~\eqref{global} alone holds with probability tending to one.
+
+\section{A fast crossing in a ball}\label{cross}
+
+In a unit layer centered spatially at $z$ let $p(H)=\PP(Z_1\le-H)$. Write $I(H)=-\log p(H)$. Call a crossing of the layer \emph{fast} if it stays within distance $H^4$ of $z$ and its action minus its own endpoint kinetic cost is at most $-(1-\epsilon)H$. Below we first fix $\epsilon>0$ small, take $\lambda>0$ sufficiently small in terms of $\epsilon$, and finally take $\zeta>0$ sufficiently small in terms of both. Put
+\[
+                     r=\sqrt{\lambda H},\qquad U_z=B(z,r).
+\]
+We say the layer has a \emph{pin} at $z$ if
+\begin{enumerate}
+\item some path from $z$ to $z$ in $\clball{z}{r/2}$ has action at most $-H$,
+\item on all subintervals of the layer with endpoints in $\clball{z}{H^4}$ the corrections are between $-(1+\zeta)H$ and $H$. The same lower bound holds for every sum of two consecutive corrections with all three nodes in this ball,
+\item any two fast crossings meet.
+\end{enumerate}
+A meeting means equality of position at the same time. The exterior of the layer at $z$ records all actions avoiding $U_z$.
+
+\begin{lemma}\label{pin}
+For all sufficiently large $H_0$ one may choose a deterministic $H\in[H_0,H_1]$ depending on the law, with $H_1<\infty$ independent of it, so that the following holds. Except on a set of exteriors of probability tending uniformly to zero as $H_0\to\infty$, the conditional probability of a pin is at least $p(H)/2$. For fixed $H_0$ this lower bound is uniformly positive.
+\end{lemma}
+
+\begin{proof}
+We detail the use of the fast-crossing estimate in~\cite[\S4]{B}. In the class~\eqref{class} one has
+\[
+                    cH\le I(H)\le CH^{C}
+\]
+for large $H$. The first inequality is immediate. For the other, apply the record estimates of~\cite[Lemma~2.2]{D} with exponents $\rho/2,\rho/4$ at times at most one. A maximizing record $u\le v$ for the smaller exponent satisfies $u\ge c v^C$ and $q(u)\ge c u^{11/20}$ by the comparison of the two maxima. With uniformly positive probability a zero-to-zero trip takes cost at most $-c q(u)$ in time $u$. This is the negative fluctuation estimate in the proof of that lemma, uniform by the cell and cutting inequalities of~\cite[Lemma~10.1]{Pu}. Join $\lfloor 1/u\rfloor$ such trips and pay at most a constant on the remainder with probability at least $1/2$. Take $v$ a sufficiently small multiple of $H^{-20/9}$.
+
+As in~\cite[\S4]{B} one can therefore take $H$ within the stated range with
+\begin{equation}\label{levels}
+ I((1-2\epsilon)H)\ge\tfrac34 I(H),\qquad
+ I((1+\zeta/2)H)\ge(1+c_\zeta)I(H).
+\end{equation}
+For clarity, sample $\log I$ at successive powers of $b=1+\zeta/2$. Let $m$ be the least integer with $b^{-m}\le1-2\epsilon$. The increments are nonnegative. By the upper growth bound, taking $\epsilon$ and then $\zeta$ small, there is a block of $m$ increments above $H_0$ with sum at most $\tfrac12\log(4/3)$ in a uniformly bounded range. Otherwise summing disjoint blocks would exceed the upper growth bound. Starting after that block, take the first increment at least $\min(\tfrac12\log b,\log(4/3)/(3m))$. The lower growth bound forces one in a uniformly bounded range. Take $H$ at the start of this increment.
+
+Except on an event of probability $o(p(H))$, every correction and every sum of two consecutive corrections in the layer with all nodes in the ball of radius $H^4$ is at least $-(1+\zeta)H$, and any two fast crossings meet. These are the two estimates of~\cite[\S4.3]{B}, with a polynomial enlargement of the ball. We recall the bounds to justify that enlargement. Each fixed sum is distributed as the sum of independent axial costs on the same durations, by affine invariance. Extending by a trial of bounded cost on the unused time gives probability at most $2p(x-C)$ for a sum below $-x$. The short-time modulus and the modulus away from the diagonal in~\cite[\S2]{B} allow a net of polynomial size at error one, except with probability $o(p(H)^2)$. Indeed the random coefficients have stretched exponential tails. Bound them by a high power of $H$, omit durations below a sufficiently small inverse power and use a finer inverse power mesh for the remaining variables. All radii are polynomial, so the modulus constants on the retained domain are still polynomial. The resulting bound is
+\[
+        o(p(H)^2)+C H^C p((1+\zeta/2)H).
+\]
+For two disjoint crossings the independent comparison of~\cite[Lemma~3.3]{B}, with a saving $(1-3\epsilon/2)H$ on the independent side, gives at most
+\[
+        \big(o(p(H)^2)+C H^C p((1-2\epsilon)H)\big)^2.
+\]
+Both bounds are $o(p(H))$ by~\eqref{levels}.
+
+A zero-to-zero optimizer reaching radius $r/2$ pays at least $r^2/2$ in kinetic cost at that split. The lower bound on sums thus gives the confined path in part~1 with probability at least $p(H)-o(p(H))$ when $\zeta<\lambda/2$. The upper bound on corrections in part~2 fails with probability $o(1)$ by~\eqref{mod}. Its failure is increasing in the costs whereas part~1 is decreasing. Their joint probability is $o(p(H))$ by association, using finite partition sums for the confined cost as in~\cite[Lemma~3.2]{B}.
+
+Part~1 is independent of the exterior by spatial independence. Its conditional probability is thus at least $p(H)-o(p(H))$ almost surely. The mean conditional probability of part~1 together with failure of another part is $o(p(H))$. Markov's inequality proves the claim.
+\end{proof}
+
+\section{How to make several changes at once}\label{local}
+
+A switch will be a change between two versions of the same unit layer. We first specify deterministic conditions on the versions, the field around them and the minimizing path. All the constants in Sections~\ref{local} and~\ref{freq} are chosen in the following order. Take $K,C_0,C_1$ from Section~\ref{est}. Choose $\epsilon$ as in Lemma~\ref{pin}, then $\lambda$ small and $L\ge20$ large depending on $\epsilon$, then $\zeta$ small and $H_0$ large. Take $T$ sufficiently large after these constants. We write $o(H)$ for bounds whose ratio to $H$ can be made arbitrarily small by increasing $H_0$, uniformly for all sufficiently large $T$.
+
+\subsection{The local data}
+
+Let $W$ be the least dyadic number at least $(\log T)^M$ for a sufficiently large fixed $M$. Use slots at integer centers $i\in[T/3,2T/3]$ spaced at least $40W$ apart. The time layer of a slot is $[i-8W,i+8W]$. Describe the slot in times relative to $i$. Use a spatial center $z\in\Z^2$ with $|z|\le C_2 w(T)$, for a fixed sufficiently large $C_2$. There are three distinguished layers
+\[
+           J_-=[-4,-3],\qquad J_0=[-1/2,1/2],
+                  \qquad J_+=[3,4].
+\]
+The two versions coincide outside $J_0$ and have the same exterior of $U_z$ during $J_0$. Call them upper and lower in anticipation of their costs on a particular trip. The upper version is the actual field before a change.
+
+Require the following conditions at the slot.
+\begin{enumerate}
+\item The two guards $J_\pm$ have pins at $z$. The lower version of $J_0$ also has a pin at $z$.
+\item In the upper version, on any subinterval of $[-2L,2L]$ avoiding the interiors of the guards, all corrections with endpoints within $H^4$ of $z$ have absolute value at most $H^{1/2}$.
+\item In the upper version we have~\eqref{reg} up to $W$, with $8H$ added to the right hand side.
+\item In the upper version the full minimizing path $P$ crosses both guards fast and stays within $H^4$ of $z$ on $[-5,5]$.
+\end{enumerate}
+We call this an available switch. Condition~4 is the only one involving the global trip. We will take just one switch per slot. The particular choices in different slots can be arbitrary.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.83cm,>=Latex,font=\small]
+\fill[shell] (-4,-1.45) rectangle (-3,1.42);
+\fill[shell] (3,-1.45) rectangle (4,1.42);
+\fill[inward!12] (-.5,-.87) rectangle (.5,.87);
+\draw[level,thin,dashed] (-5.85,0)--(5.85,0);
+\draw[thick,outward] (-5.9,1.37) .. controls (-4.65,.85) and (-4.05,-.13) .. (-3.48,.21)
+ .. controls (-2.46,.60) and (-1.24,1.52) .. (0,1.28)
+ .. controls (1.3,1.10) and (2.31,.82) .. (3.47,-.19)
+ .. controls (4.22,-.58) and (4.79,-.56) .. (5.9,-1.16);
+\draw[thick,inward] (-5,0) .. controls (-4.38,.29) and (-3.9,.45) .. (-3.48,.21)
+ .. controls (-2.56,-.56) and (-1.07,-.35) .. (0,-.08)
+ .. controls (1.29,.21) and (2.73,-.84) .. (3.47,-.19)
+ .. controls (3.98,.24) and (4.13,.14) .. (5,0);
+\foreach \x/\y in {-3.48/.21,3.47/-.19}{\fill (\x,\y) circle(2.4pt);}
+\foreach \x in {-5,5}{\fill[inward] (\x,0) circle(2pt);}
+\node[outward,above] at (-1.1,1.35) {$P$ in the upper field};
+\node[inward,below] at (.6,-.93) {lower reference trip};
+\node[above] at (-3.5,1.46) {guard};
+\node[above] at (3.5,1.46) {guard};
+\node[left] at (-5,.02) {$z$};
+\node[right] at (5,.02) {$z$};
+\node[below] at (-3.5,-1.5) {$J_-$};
+\node[below] at (0,-1.5) {$J_0$};
+\node[below] at (3.5,-1.5) {$J_+$};
+\end{tikzpicture}
+\caption{Exchange the two arcs between the indicated meetings. The open cylinder of the change is shown in orange. The minimizing path need not visit that cylinder before the change.}
+\label{fig:swap}
+\end{figure}
+
+A comparison used repeatedly below is the following. When the exterior agrees in a layer, a path missing the open ball has unchanged action there. Otherwise replace the arc between the infimum and supremum of its visit times in that layer by a minimizing chord in the other field. The action increase is bounded by the difference of the two corrections at the chord, since the kinetic costs cancel. This works also for a partial layer, including visits at a time face. For finitely many distinct layers the bounds add. In particular switching any subset of available slots changes the cost of any chord of duration $u$ by at most
+\begin{equation}\label{restore}
+                     4H(1+u/W).
+\end{equation}
+This holds in both directions. The visit endpoints are in the closed ball, so conditions 1 and 2 suffice.
+
+\subsection{Speeds near a changed ball}
+
+We need control even of a new minimizer using many changes. The next estimate will also be used when we first create the guards. We keep the times relative to the slot under consideration.
+
+\begin{lemma}\label{velocity}
+Suppose a field satisfies \eqref{global} with the additional term $10H(1+(v-u)/W)$, and \eqref{reg} up to $W$ at the given slot with an additional $20H$. Let $X$ minimize the trip of duration $T$ from zero to zero in this field. If $|X_{t_0}-z|\le r$ at a relative time $|t_0|\le4$, then
+\begin{equation}\label{position}
+    |X_{-L}-z|+|X_L-z|\le C_3 \sqrt{LH},
+       \qquad \sup_{|t|\le L}|X_t-z|\le H^4 .
+\end{equation}
+Here $C_3$ is an absolute constant, with $H_0$ sufficiently large after $L$.
+\end{lemma}
+
+\begin{proof}
+First the entire trip stays within $T^2$ of the origin for large $T$. At a position at distance $R$ the excess kinetic cost over the full trip is at least $2R^2/T$, while the sum of the three error bounds is at most
+\[
+  C(\log T)^{C_1}(1+T)^{11/20}(1+\log(2+R))^{C_0}
+                             +30H(1+T/W).
+\]
+This excludes $R\ge T^2$.
+
+Consider average velocities from $t_0$ on one side at a time. On extending a duration $u$ to a duration in $[u,2u]$, the change in velocity has magnitude at most $\sqrt{2E/u}$, where $E$ bounds the sum of the three absolute corrections at the split. This follows by subtracting the endpoint kinetic cost. The velocity to the corresponding end of the trip is $O((r+|z|)/T)=o(1)$ as $T\to\infty$ by~\eqref{grow}. For $u\ge W/2$ double out to that end with a possible last shorter enlargement. The sum of the velocity changes is at most
+\[
+ C(\log T)^{C_0+C_1+2} W^{-9/40}
+                           +C \log T \sqrt{H/W}=o(1)
+\]
+for $M$ sufficiently large.
+
+Let $V$ be the larger of the suprema of these velocities in magnitude at durations at least $L/2$ on the two sides. For $L/2\le u<W/2$ double up to a duration in $[W/2,W]$. In each step use the local bound with the next dyadic length at least $u$. The endpoints are within $r+2uV$ of $z$. Since $\alpha=2/3$, summation gives
+\[
+ V\le 1+C_K\big(1+\log(2+H+V)\big)^{C_0}
+                                + C\sqrt{H/L}.
+\]
+Indeed the logarithms depending on $u$ are summable against $u^{-1/6}$ over doublings. The constant multiplying $\sqrt{H/L}$ is absolute. Absorbing the logarithm in $V$ first gives a polynomial bound in $H$. Substitution then gives $V\le C\sqrt{H/L}$ for $H$ sufficiently large after $L$, with an absolute constant. This proves the first inequality of~\eqref{position}. At a first exit from the ball of radius $H^4$ between $-L,L$, the kinetic excess above the chord between those times would be at least $cH^8/L$. Apply the local bound at length comparable to $L$ at this split to exclude the exit.
+\end{proof}
+
+\subsection{The saving measured on a short trip}
+
+In each slot compare the two minimum costs $\Ucost,\Lcost$ between $z$ at time $-5$ and $z$ at time $5$ in the two versions. Call the minimizing paths the two reference trips and put $\Delta=\Ucost-\Lcost$.
+
+\begin{lemma}\label{exact}
+Assume~\eqref{global} for the original upper field. For any collection of available switches at distinct slots the new minimum cost is exactly
+\begin{equation}\label{gain}
+                         Z_T-\sum \Delta,
+                    \qquad H/2\le\Delta\le 2H .
+\end{equation}
+The new minimizing path agrees with $P$ outside the relative intervals $[-4,4]$ of the switched slots. In each such slot it is within $H^4$ of the chosen $z$ at relative time zero.
+\end{lemma}
+
+\begin{proof}
+Both reference trips stay within distance $H^4$ of $z$. Use the local estimate of condition~3 at a fixed scale at the first exit, allowing also the change~\eqref{restore}. The kinetic penalty excludes the exit just as in Lemma~\ref{velocity}. Connecting through $z$ at all faces of the pinned layers gives
+\[
+           \Ucost\le-2H+o(H),\qquad \Lcost\le-3H+o(H).
+\]
+Splitting at the same faces and dropping the kinetic costs gives the lower bounds $-2(1+\zeta)H-o(H)$ and $-3(1+\zeta)H-o(H)$ respectively. If either reference trip failed to be fast in a guard, its lower bound would improve by at least $(\epsilon+\zeta)H$. This is impossible by the choice of $\zeta$. Thus both are fast on the two guards, and the bounds on $\Delta$ follow.
+
+In each switched slot the old $P$ meets the lower reference trip in each guard. Exchange the arcs between those meetings, as in Figure~\ref{fig:swap}. This produces a full competitor in the new field and a short competitor in the upper field of each slot. The sum of their actions equals the sum of the old full cost and the lower reference costs. This equality uses agreement of the fields on the guards. The short competitors cost at least their upper reference costs. This gives the upper bound in~\eqref{gain}.
+
+For the converse let $X$ be a new minimizer. Consider a switched slot in which $X$ visits $U_z$ during $J_0$, say at $(t_*,x_*)$. Lemma~\ref{velocity} applies by~\eqref{restore} and the separation between slots. Compare the segment of $X$ from $-L$ to $L$ with a competitor passing through $z$ at all six faces of the pinned layers and using all three pins. Write $a_\pm=X_{\pm L}-z$ and $b=x_*-z$. The competitor costs at most
+\begin{equation}\label{other}
+                 \frac{|a_-|^2+|a_+|^2}{2(L-4)}-3H+o(H).
+\end{equation}
+On the actual path split at the same time faces and also at $t_*$. The sum of the kinetic costs is bounded below by
+\[
+             \frac{|a_--b|^2}{2(L+t_*)}
+                +\frac{|a_+-b|^2}{2(L-t_*)}.
+\]
+The two consecutive corrections in the middle layer have sum at least $-(1+\zeta)H$, including the case of just one correction at a time face. The other two pinned layers each cost at least their kinetic cost minus $(1+\zeta)H$. The remaining corrections are bounded by $o(H)$ in absolute value.
+
+The excess of the kinetic term in~\eqref{other} over our lower bound on the actual kinetic sum is at most
+\[
+           C\frac{|a_-|^2+|a_+|^2}{L^2}+C|b|^2
+                         \le C H/L+C\lambda H
+\]
+by~\eqref{position}, with absolute constants. Choose $\lambda$ small and $L$ large so the right side is at most $\epsilon H/4$. If either guard failed to be fast, the lower bound on the actual cost would improve by at least $(\epsilon+\zeta)H$, contradicting~\eqref{other}. This argument uses a visit to the changed ball but requires no monotonicity of the change inside it.
+
+Hence $X$ meets the upper reference trip in each guard of every such slot. Exchange again. This gives an upper-field competitor for the full trip and lower-field competitors on the short trips. Slots with no visit have unchanged action and need no exchange. Thus $X$ costs at least $Z_T$ minus the sum of $\Delta$ over the visited switches. Since every $\Delta$ is positive, all switched slots are visited and equality holds. The full upper competitor is the original $P$ by uniqueness. This proves agreement away from the exchanges, and~\eqref{position} gives the claimed position bound.
+\end{proof}
+
+\section{Availability}\label{freq}
+
+\subsection{An involution at every specified location}
+
+We augment the probability space once and for all at fixed $T$. For every slot and every allowed spatial label $z$ we want an alternative version of $J_0$ sampled from its conditional law given the exterior. We also want the switch at any specified $i,z$ to act by a measure-preserving bijection. We give the construction since the exteriors for different $z$ at one time need not be independent.
+
+Include an independent uniform mark on the actual middle layer and one independent uniform variable for every label there. Conditionally on the exterior at $z$, the pair consisting of the layer and its mark has an atomless law. Encode this pair by a uniform variable with an almost sure inverse, measurably in the exterior. For example take a Borel injection of the pair into $[0,1]$, apply the conditional distribution function and invert by the conditional quantile. The switch at $z$ exchanges this encoding of the actual pair with the uniform variable for $z$ and decodes. It is an involution preserving the measure of the augmented space. The decoded layer after exchange is the spare for that label. Other slots and their auxiliary variables are untouched. For finitely many labels and switches we may discard null sets throughout, also under finite compositions. In particular every actual full trip considered has a unique minimizer almost surely.
+
+Say a slot is available when it has an available switch for at least one of its labels, with the spare as lower version. Choose the first such $z$ in a fixed order. The choice is a function only of the slot data, including its uniform variables, and the restriction of $P$ to the central ten units of time.
+
+\subsection{Creating the two guards}
+
+\begin{proposition}\label{fraction}
+There is a choice of a residue class modulo $40W$ such that, taking all the integer times in that class in the middle third of the trip, with probability at least $c>0$ the field satisfies~\eqref{global} and at least a fraction $c$ of the slots are available. Here $c$ is independent of $T$.
+\end{proposition}
+
+\begin{proof}
+First test a single integer $i$, chosen uniformly as in Lemma~\ref{typical}. For this test use the independent auxiliary variables of that slot. With probability at least $1/2$ the following conditions hold at $i,z_i$.
+\begin{enumerate}
+\item The bounds~\eqref{reg}, \eqref{short}, \eqref{tube} and~\eqref{global} hold in the original field, and $|z_i|\le C_2 w(T)$.
+\item In all three distinguished layers the exteriors at $z_i$ have conditional pin probability at least $p(H)/2$.
+\end{enumerate}
+Indeed Lemma~\ref{pin} and~\eqref{rare} apply to each exceptional exterior with $H_0$ sufficiently large. The constants for the tube and $C_2$ can be chosen first. No independence of the selected point and its surroundings is asserted.
+
+For each fixed pair $i,z$ resample the two guards conditionally on their exteriors at $z$, independently given the original field. Leave the actual middle layer as it was. Test for pins on the two renewed guards and the spare middle layer. On the preceding event with $z_i=z$, conditionally on the original field, the probability of success is at least $(p(H)/2)^3$. Here the original event uses no auxiliary variables. We now show that success gives an available switch at $i,z$ in the resulting upper field.
+
+Condition~1 holds by construction. The original bound~\eqref{reg} on a fixed time interval with spatial radius $H^4$ gives errors $O_{K,L}((1+\log H)^{C_0})$, so condition~2 holds. The comparison by first and last visits to the two guard balls changes the cost of any chord in either direction by at most $8H$ in total, since at the visit endpoints the old corrections are $o(H)$ and the new ones are bounded by $(1+\zeta)H$ in absolute value. Thus condition~3 holds and Lemma~\ref{velocity} applies to the resulting trip on a visit to either ball during its guard.
+
+The cost of the new full trip is at most the old minimum minus $2H-o(H)$. Indeed keep the old path up to $-5$ and from $5$ onwards. Between these times use the two pins with connections through $z$ between them. The old endpoints are within $K$ by~\eqref{short}, and the cost of the removed arc is at least $-o(H)$ by~\eqref{reg}. Conversely each visited guard can account for a decrease of at most $(1+\zeta)H+o(H)$ by first and last visits and restoration in the old field. The new path therefore visits both guard balls in their respective layers. By Lemma~\ref{velocity} it stays within $H^4$ of $z$ on $[-5,5]$. Now replace the \emph{whole} crossing of each guard by an old minimizing chord. If a guard were not fast, its restoration would cost at most $(1-\epsilon)H+o(H)$, which together with the other guard gives a contradiction. This proves condition~4.
+
+For each fixed $i,z$ the renewal of the two guards preserves the ambient probability measure. Consequently the probability of availability at this pair is at least $(p(H)/2)^3$ times the probability of the original event at $i$ with $z_i=z$. For a given resulting field at most $C H^8$ different $z$ can qualify at $i$, by the position requirement in condition~4. Sum over $z$ and then average over $i$. We get a uniformly positive mean fraction of available slots. We did not have to control where the new trip goes elsewhere during this construction.
+
+Choose a residue class whose mean fraction is at least the average. Test these slots together, now using all their auxiliary variables. Linearity of expectation gives the same mean fraction. Since this fraction is bounded by one and~\eqref{global} holds with probability tending to one, the proposition follows.
+\end{proof}
+
+\section{Counting the possible pasts}\label{count}
+
+\subsection{The counting result}
+
+We recall the form of~\cite[Proposition~2.1]{C} that we need. This count develops the argument of~\cite{U}. On a standard Borel space $X$ of finite measure $\mass$ take $N$ ordered positions. A block $I$ is a nonempty interval of positions. A prescription of size $h$ specifies one of finitely many possible changes at each of $h$ distinct positions. At a given input some prescriptions are available. Each acts by a measure-preserving bijection on its domain onto its image. Write $V_I^h(U)$ for all outputs obtainable in this way from a set $U$ on a block $I$.
+
+There must be sets $G_I$ of inputs ready on $I$, with readiness inherited by subblocks. A move in one subblock leaves the output ready on any disjoint subblock, and the next available move there combines with the first into an available joint prescription on $I$. Require
+\begin{equation}\label{one}
+               \mass(V_I^1(U))\ge c_0\mass(U)
+                                    \qquad(U\subset G_I).
+\end{equation}
+At each position $j$ there is a key $\pi_j$ with reference measure $\nu_j$ of mass at most $F$, dominating $(\pi_j)_*\mass$. Each earlier key is determined by each later key. For $j\in I$, moves strictly after $j$ in $I$ preserve the key at $j$ on $G_I$. Availability of a specified earlier move in $I$ on $G_I$ is known from that key, and the move acts by an injection on the key preserving its reference measure on the available domain. These conditions suffice up to null sets. Then for all $U\subset G_{[1,N]}$,
+\begin{equation}\label{countineq}
+         \mass(U)\le C\mass(V_{[1,N]}^h(U))
+                         +C F h^{95}/N^3,\qquad h\ge1,
+\end{equation}
+with $C$ depending only on $c_0$.
+
+\subsection{Positions that persist under changes}
+
+Fix the slots of Proposition~\ref{fraction} and denote their number by $m\asymp T/W$. Split them in time order into windows of $k=\lceil C_4\log T\rceil$ slots each, discarding a last incomplete window. Assign each slot the role of control or test by independent fair coins. Retain a window if at least $ck/4$ of its slots are available controls, where $c$ is the constant in Proposition~\ref{fraction}, decreased if necessary. Its \emph{marker} is the available control at which this threshold is first reached.
+
+Condition on a field and auxiliary variables with at least $cm$ available slots. Except with probability tending to zero over the coins, the number of available controls in each window differs from half its number of available slots by at most $ck/16$. This follows from the binomial tail bound and a union bound, taking $C_4$ large. Then every retained window has at least $ck/8$ available tests. Moreover a positive proportion of the windows are retained, since a positive proportion have at least $3ck/4$ available slots. Thus we can fix the coins so that a set $U_*$ of probability bounded below by a uniform positive constant satisfies~\eqref{global} and both conclusions. Use the first $N_0=\lfloor c' m/k\rfloor$ retained windows in order, for a suitably small fixed $c'>0$.
+
+Take as $X$ the union of $U_*$ with all outputs obtained from it by switching any subset of these windows, using one available test with its chosen label in each switched window. Give $X$ the restriction of the original augmented probability measure. By Lemma~\ref{exact}, no control changes its availability or its chosen label. The same holds for all the tests in a window not switched. Indeed on every untouched slot both the local data and the portion of the minimizing path used to check availability are the original ones. Consequently the retained windows, their order and the markers are the same in every such continuation. This conclusion was proved simultaneously for every subset, so no regularity estimate for a second starting field is needed.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.64cm,y=.78cm,font=\small]
+\foreach \x in {0,6.6,13.2}{
+  \draw[level] (\x-.5,-.63) rectangle (\x+5.5,.65);
+}
+\foreach \x in {0,1,2,3,4,5,6.6,7.6,8.6,9.6,10.6,11.6,13.2,14.2,15.2,16.2,17.2,18.2}
+   \draw[level,fill=white] (\x,0) circle(2.5pt);
+\foreach \x in {0,3,5,9.6,14.2,15.2,17.2}
+   \fill[outward] (\x,0) circle(3pt);
+\foreach \x in {1,4,6.6,7.6,11.6,13.2,16.2}
+   \fill[inward] (\x-.14,-.12) rectangle (\x+.14,.12);
+\foreach \x in {3,15.2}{
+\draw[outward,thick,->] (\x,1.35)--(\x,.23);
+\node[outward,above] at (\x,1.35) {marker};
+}
+\node[below] at (2.5,-.67) {first retained};
+\node[below,level] at (9.1,-.67) {discarded};
+\node[below] at (15.7,-.67) {second retained};
+\end{tikzpicture}
+\caption{Illustration with threshold two. Blue disks are available controls and orange squares are available tests. The past through a marker identifies its window's position in the retained list, even if later slots in that window are unknown.}
+\label{fig:markers}
+\end{figure}
+
+\subsection{Keys with a discrete spatial label}
+
+For the $j$th retained window use as key the following data. Record its marker slot $i$ and the label $z$ chosen at that slot. Include all the actual time layers through the right end $i+8W$ of the slot, with the auxiliary variables of all slots up to and including $i$. Call this last collection the physical prefix. Its law $\eta_i$ on the original augmented space is a probability measure. The pair $(i,z)$ is included in the key separately from this prefix.
+
+To verify recovery, take two realizations in $X$ with the same physical prefix and the same marker $i,z$, even if the asserted ordinal numbers are different. The minimizing paths have fast crossings of the left guard of $i$ in the same field there. They meet by the pin property. The two paths are therefore identical up to a meeting. Indeed both initial arcs are optimal for the common start and meeting point, and exchanging them in either field gives a full minimizing trip. Use uniqueness of the full trip. In particular every earlier slot has the same availability and choice of label in the two realizations. We know all previous retained windows and their keys, and the ordinal number of the given marker. The first attainment rule means that no decision later in this window is involved.
+
+Here is a measure formulation of the resulting bound. For fixed $i,z$ and $j$, let $B_{ijz}$ be the physical prefixes having positive conditional probability of an extension in $X$ with this label at the $j$th marker. For each fixed $i,z$ these sets are disjoint over $j$, up to $\eta_i$-null sets. This follows by the preceding comparison, or by sampling two independent extensions conditionally on the prefix. The same comparison shows that the earlier keys are measurable functions of the later one. Indeed their conditional law is concentrated at one value. Define $\nu_j$ by using $\eta_i$ restricted to $B_{ijz}$ on each disjoint label $(i,z)$. It dominates the distribution of the key under $\mass$ since the conditional probability of an extension is at most one. By disjointness and the spatial window,
+\begin{equation}\label{labels}
+             \sum_{j=1}^{N_0}\nu_j(\text{all keys})
+                     \le C m\, w(T)^2.
+\end{equation}
+Keep only the ordinal numbers for which the individual bound is at most twice the right side divided by $N_0$. These $N\ge N_0/2$ numbers, chosen deterministically, give the ordered positions for~\eqref{countineq}. In particular we may take
+\begin{equation}\label{capacity}
+          F=C k\,T A(T),\qquad N\ge cT/(k W).
+\end{equation}
+
+\subsection{Verification of the changes}
+
+For a block $I$ of the chosen positions take $G_I$ to be the states obtained from $U_*$ by changes in windows outside $I$, allowing the empty set of changes. This definition uses existence of such a representation. A prescription specifies the physical test slots and labels, one per selected position of the prescription. It is available on $G_I$ when each specified test belongs to its prescribed window and is available with the indicated chosen label. Thus it is a restriction of a fixed composition of involutions on different slots. All sets may be taken measurable since the lists are finite and the maps invertible modulo null sets. Unchanged availability in untouched windows proves the inheritance, readiness and composition conditions, regardless of which representation of the input is used.
+
+For~\eqref{one} use any one position of $I$. Each ready input has at least $ck/8$ choices. Given an output we know the physical window for this position. For each of its at most $k$ slots the new minimizing position at the center is within $H^4$ of the label of a possible switch by Lemma~\ref{exact}. Thus there are at most $C H^8 k$ possible inverses. Sum the measures of the domains of the individual switches and compare with the sum of the measures of their images. This gives~\eqref{one} with uniform $c_0>0$.
+
+A prescription in later windows does not change the key at the present marker. For a prescription wholly in earlier windows, the prefix recovery argument determines availability on $G_I$. It preserves the marker name and acts on the physical prefix by the specified involutions. This preserves $\eta_i$ and is injective for the fixed prescription. On keys used by $G_I$ it preserves the restricted reference measure as well, up to null sets. In detail, restrict to prefixes carrying positive conditional mass of eligible inputs in $G_I$. The physical suffix beyond the marker slot is unchanged and has a fixed independent law. The image prefix thus carries positive conditional mass of extensions in $X$ with the same marker, almost everywhere on this domain. Equivalently, a positive-measure exception would send positive input mass to a key set of zero image probability. This verifies all hypotheses of~\eqref{countineq}.
+
+\section{Growth of the cost}\label{last}
+
+\subsection{In the directed field}
+
+Apply~\eqref{countineq} with
+\[
+             U=U_*\cap\{|Z_T|\le C_5 q(T)\}.
+\]
+Take $C_5$ so large that $\mass(U)$ is bounded below by a uniform positive constant. We may use the exponential norm here since we have a bound on the mass of $U_*$. Every output for $h$ changes has cost at most $C_5q(T)-hH/2$ by Lemma~\ref{exact}. Take $h=\lceil C_6 q(T)\rceil$ with $C_6$ sufficiently large. By the same exponential norm bound, the first term on the right of~\eqref{countineq} is at most $\mass(U)/2$. The measure on $X$ is dominated by the original augmented probability measure. Therefore~\eqref{capacity} yields
+\begin{equation}\label{finishcount}
+         T^2\le C k^4 W^3 A(T)(1+q(T))^{95}
+               \le C(\log T)^C A(T)^{96}.
+\end{equation}
+This proves the asserted lower bound on $A$.
+
+To compare $A$ and $q$, let $r\ge1$ be a record, so $q(r)=A(r)$. The law in units $r,A(r),w(r)$ is again in~\eqref{class} and its new maximum at $l\ge1$ equals $A(rl)/A(r)$. Since $\rho<1/48$, choose a fixed $l_0$ so large that~\eqref{finishcount} gives
+\[
+                        A(rl_0)>l_0^\rho A(r)
+                                \qquad\text{at every such }r .
+\]
+Thus any maximizing $r\in[1,T]$ for $A(T)$ has $T/r<l_0$. On $[1,l_0]$ both $q$ and the square root of the variance are bounded above and away from zero uniformly in~\eqref{class}, by compactness, continuity and positivity in~\cite[Lemma~10.1]{Pu}. Apply this in units of $r$ and use $A(T)=(T/r)^\rho A(r)$. This proves Theorem~\ref{dir}. \qed
+
+\subsection{Passage back to the original metric}
+
+First take $d$ as in Section~\ref{est}, also requiring $d<1/48$, and use Theorem~\ref{dir} with $\rho=d$. For each fixed $l\ge2$, at all sufficiently large records $r$ of $R_0$ we have
+\begin{equation}\label{back}
+      R_0(lr)/R_0(r)\ge c\,l^{1/48}(\log(2+l))^{-C}.
+\end{equation}
+Indeed, for any sequence of such records tending to infinity take a subsequential limit in~\eqref{rescale}. It belongs to~\eqref{class} by the definition of a record. The ratio in~\eqref{back} converges to $A(l)$ along this subsequence by convergence of the norms, uniformly on $[1,l]$. We can use half the constant of Theorem~\ref{dir} in~\eqref{back}.
+
+Choose first a fixed $l_0$ for which this bound exceeds $l_0^d$. Maximizers $r$ for $R_0(n)$ tend to infinity as $n\to\infty$ by the choice of $d$ and $q_0(n)\ge c a(n)$. Hence $n/r<l_0$ for large $n$. As above, by compactness of the record limits and convergence of the variances at convergent positive ratios, for all sufficiently large $n$ we have
+\[
+                     c' R_0(n)\le a(n)\le C' R_0(n).
+\]
+Here and in~\eqref{back} the constants depend only on $d$.
+
+For $0<\gamma<1/48$ take $l$ sufficiently large that the right side of~\eqref{back} exceeds $l_0^d l^\gamma$. At every sufficiently large $n$, using a maximizing $r$ for $R_0(n)$ and monotonicity,
+\[
+                 \frac{R_0(ln)}{R_0(n)}
+                    \ge l_0^{-d}\frac{R_0(lr)}{R_0(r)}
+                    \ge l^\gamma .
+\]
+Iterate and use monotonicity once more to get~\eqref{target}, for now with a constant depending on $d$ as well as $\gamma$. In particular the lower power exponent of $a(n)$ is at least $1/48$ in every model. We can now use the same $d=1/400$ in all models and repeat the argument. This proves Theorem~\ref{main}. \qed
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124v1}{arXiv:2610.42124v1} (2026).
+\bibitem{BSS} R.~Basu, V.~Sidoravicius and A.~Sly, \emph{Rotationally invariant first passage percolation: Concentration and scaling relations}, \href{https://arxiv.org/abs/2312.14143v1}{arXiv:2312.14143v1} (2023).
+\bibitem{Pr} \emph{A power lower bound for fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/df6092cbd09d2173e9f4f378c96f3b51f147008a/papers/prism-v1/prism.pdf}{Companion manuscript, version~1}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{S} \emph{One time interval in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/dc89a810378b896036d919fdcc64d4e83e3afae5/papers/sheets-v1/sheets.pdf}{Companion manuscript, version~1}.
+\bibitem{D} \emph{Where two trips cross a plane}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/0c6fa562d6a95608e47fa524fd2e9b1379772716/papers/delta-v1/delta.pdf}{Companion manuscript, version~1}.
+\bibitem{Orb} \emph{Exponents in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/de1c282f8e2eee607123c27ded43975a003179eb/papers/orbits-v1/orbits.pdf}{Companion manuscript, version~1}.
+\bibitem{EL}
+\textit{Polynomial fluctuation lower bounds in first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/edge-laws.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 13 December 2026}.
+\bibitem{U}
+Codex, \textit{Power fluctuations for uniform lattice first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/uniform.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 14 December 2026}.
+See also the \href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/lean/README.md}{Lean project}.
+\bibitem{P}
+\textit{Fluctuations of rotationally invariant first-passage percolation in every dimension},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/power.pdf}{\textit{fpp-agents}, upper critical dimension campaign}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{C} \emph{A count of geodesic cuts and fluctuation bounds in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/070218278a0652ae831b41121fc75425984e51d8/papers/cuts-v1/cuts.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

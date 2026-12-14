@@ -12,6 +12,7 @@ The [Lean project](lean/README.md) records the [approved interval theorem](lean/
 
 ## Reading guide
 
+- [Switches](papers/switches-v1/switches.pdf) proposes a lower growth index of $1/48$ in the smooth Gaussian model. It compares two arbitrary large distances. The proof uses local changes of the directed limit whose exact savings add.
 - [Cuts](papers/cuts-v1/cuts.pdf) gives a proposed lower power exponent of at least $3/217$ for the square root of the variance at **every endpoint** in the cubic lattice with useful weights. Its interval estimate needs no moments. With [Widths](papers/widths-v1/widths.pdf) it gives $C^{1,\alpha}$ for $\alpha<2/93$ under an exponential moment assumption. This develops the [counting method in fpp-agents](AGENT-PAPERS.md).
 - [Pulses](papers/pulses-v1/pulses.pdf) proposes power bounds on the **ratio** of the fluctuations at any two large distances, uniformly over the smooth Gaussian models. It gives subsequential directed limits at all scales and reduces the existence of an exponent to a comparison between two limiting fields.
 - [Boxes](papers/boxes-v1/boxes.pdf) finds a polynomial chance of beating the time constant by a positive power on a fixed lattice ray, for almost every supporting normal. The estimate alone leaves the variance open.
@@ -33,6 +34,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Switches v1](papers/switches-v1/switches.pdf) | [TeX](papers/switches-v1/switches.tex) · [OTS](papers/switches-v1/switches.pdf.ots) · [Report](papers/switches-v1/report.json) | 2026-12-14 21:50:31 | Pending |
 | [Cuts v1](papers/cuts-v1/cuts.pdf) | [TeX](papers/cuts-v1/cuts.tex) · [OTS](papers/cuts-v1/cuts.pdf.ots) · [Report](papers/cuts-v1/report.json) | 2026-12-14 21:32:17 | Pending |
 | [Pulses v1](papers/pulses-v1/pulses.pdf) | [TeX](papers/pulses-v1/pulses.tex) · [OTS](papers/pulses-v1/pulses.pdf.ots) · [Report](papers/pulses-v1/report.json) | 2026-12-14 20:52:24 | Pending |
 | [Boxes v1](papers/boxes-v1/boxes.pdf) | [TeX](papers/boxes-v1/boxes.tex) · [OTS](papers/boxes-v1/boxes.pdf.ots) · [Report](papers/boxes-v1/report.json) | 2026-12-14 20:15:47 | 980184 |
@@ -55,6 +57,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+4880f1d0000904e24840e163e099909061cf3fc1a2e23085a7d537fb245fd8c2  papers/switches-v1/switches.pdf
 b432a4e362e6081235a50d439f403673b52ec1f5a931e9e5c333eea8331c14bf  papers/cuts-v1/cuts.pdf
 484b0944badcc86b66b8377aaf2a1a710e85b5799c80ac351bbb1e0e3884d4b2  papers/pulses-v1/pulses.pdf
 9debbd76b0ab7d68499583647e6189808b34df8a21c4821cede34b54ac938838  papers/boxes-v1/boxes.pdf
