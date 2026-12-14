@@ -37,6 +37,11 @@ Passage time is the infimum of arclength costs over rectifiable curves.
 [PassageLaw.lean](FPP3/PassageLaw.lean) proves measurability, moment
 finiteness and equality of laws on arbitrary probability spaces.
 
+[Progress on Prism](docs/Prism.md) includes the reduction to an axial
+sequence, the change in the observation plane and the final argument
+for general arrays. Applying the array estimates to passage times
+remains open.
+
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
 frozen statement.
