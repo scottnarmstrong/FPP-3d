@@ -1,0 +1,521 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={How often is passage unusually fast?}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small How often is passage unusually fast?}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\act}{\mathcal A}
+\newcommand{\law}{\overset{\mathrm{law}}=}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\W}{\mathcal W}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Hit}{\mathsf H}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\col}{\mathsf p}
+\newcommand{\colav}{\mathsf P}
+\newcommand{\qD}{q_D}
+\newcommand{\Varc}[2]{\Var(#1\mid #2)}
+\newcommand{\Fil}{\mathcal F_i}
+\newcommand{\rate}{\mathcal I}
+\newcommand{\psip}{\psi_1}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\sL}{\ell}
+\newcommand{\xlo}{\theta_-}
+\newcommand{\xhi}{\theta_+}
+\newcommand{\ua}{\mathsf a}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE How often is passage unusually fast?\par}
+  \vspace{5pt}
+  {\large A logarithmic error in the lower large deviation estimate}
+\end{center}
+\begin{abstract}
+For lattice first-passage percolation we bound the difference between the negative logarithm of a fast-passage probability and its limiting rate by $C\log n$. The bound is uniform in direction and up to the time constant. It requires no moments of the edge law. We divide one path into two groups of subarcs with equal displacement and cost and compare disjoint witnesses with independent ones. We give continuum and directed versions of the estimate. An application to three-dimensional isotropic passage times relates both extremal fluctuation exponents to a single experiment at threshold $\sqrt n$. The application uses proposed power bounds in companion manuscripts. The lattice probability estimate is independent of those bounds.
+\end{abstract}
+\tableofcontents
+
+\section{A polynomial factor}
+
+Let the edges of $\Z^d$, $d\ge2$, have independent identically distributed nonnegative finite passage times. Assume
+\[
+           \PP\{\text{an edge has time zero}\}<p_c^{\rm bond}(\Z^d).
+\]
+Write $b$ for the essential infimum of one edge time, $T(x,y)$ for the least travel time between two vertices, and $T_x=T(0,x)$. Put
+\begin{equation}\label{JI}
+    J(x,t)=-\log\PP\{T_x\le t\},\qquad
+    \rate(x,t)=\lim_{k\to\infty}\frac{J(kx,kt)}{k}.
+\end{equation}
+For $t>b|x|_1$ the limit exists, is finite, and equals the infimum over positive integers $k$. Indeed one follows a shortest lattice path for finiteness. Concatenation and positive association of decreasing events give subadditivity. In particular $J\ge\rate$.
+
+\begin{main}[Lattice passage]\label{lattice}
+Let $n=|x|_1\ge1$. For every $\delta>0$ and $B>b+\delta$, uniformly over $x$ and $(b+\delta)n\le t\le Bn$,
+\begin{equation}\label{poly}
+       0\le J(x,t)-\rate(x,t)\le C\log(2+n).
+\end{equation}
+The constant can depend on the law, dimension, $\delta$ and $B$.
+\end{main}
+
+Equivalently, on the whole indicated interval,
+\[
+ (2+n)^{-C}\exp(-\rate(x,t))
+                  \le\PP\{T_x\le t\}\le\exp(-\rate(x,t)).
+\]
+For example, if the time constant in a given direction exceeds the minimum possible cost per unit distance, the probability of arriving by the time constant is at least an inverse polynomial. If a sequence of rates grows faster than $\log n$, the rate gives the leading logarithmic probability with relative error tending to zero. The same estimate holds for strict thresholds in the interior, by continuity of the rate and approximation from below.
+
+The main inequality behind Theorem~\ref{lattice} is
+\begin{equation}\label{halfintro}
+         \PP\{T_{2x}\le2t\}
+                      \le (2+n)^C\,\PP\{T_x\le t+C\}^{\,2}.
+\end{equation}
+A path to $2x$ need never visit $x$. Even a passage through a point close to $x$ could spend nearly the entire allowance $2t$ on one side. We use a topological division of a curve in dimension $d+1$, putting the accumulated cost in the last coordinate. The two groups supplied by this division each have the desired displacement and at most half the allowance. Disjoint occurrence is used for the upper bound. In the opposite direction we can join translated pieces by positive association, even when their translated edge sets overlap.
+
+\subsection{Continuum and directed costs}
+
+For the continuum version take a positive density
+\begin{equation}\label{model}
+                        \sigma(f*\W)\quad\text{on }\R^d,
+\end{equation}
+where $\W$ is Gaussian white noise and $f$ is a smooth nonnegative function supported in the unit ball with positive integral. Let $\sigma$ be continuous and monotone, with $0<b=\inf\sigma\le\sup\sigma<\infty$. Use the infimum of integrated density over rectifiable curves. Define $J,\rate$ as in~\eqref{JI} for real $x$, using Euclidean distance $n=|x|$.
+
+\begin{main}[Continuum passage]\label{cont}
+The bound~\eqref{poly} holds in~\eqref{model} for $n\ge1$ and $(b+\delta)n\le t\le Bn$.
+\end{main}
+
+The time constant need not be rotationally invariant in this theorem. We treat the isotropic case separately in the application below.
+
+We also consider directed random costs $D_{s,t}(y,z)$ on $\R\times\R^2$, $s<t$. They compose by minimization and use independent randomness on intervals with disjoint interiors. Precise assumptions appear in Section~\ref{dir}. Write $Z_T=D_{0,T}(0,0)$. A saving $vT$ is the event $Z_T\le-vT$. Put
+\[
+         J_D(T,v)=-\log\PP\{Z_T\le-vT\},\qquad
+            I_D(v)=\lim_{T\to\infty}J_D(T,v)/T .
+\]
+This sign convention will also be convenient for the rates near the time constant.
+
+\begin{main}[Directed passage]\label{directed}
+Under the assumptions in Section~\ref{dir}, $I_D$ is finite and convex, vanishes on $(-\infty,0]$, and is strictly positive on $(0,\infty)$. For every $B<\infty$, uniformly in $T\ge1$ and $|v|\le B$,
+\begin{equation}\label{dpol}
+        0\le J_D(T,v)-T I_D(v)\le C_B\log(2+T).
+\end{equation}
+For a nonconstant isotropic directed limit as in~\cite{D}, we also have
+\begin{equation}\label{far}
+       0\le -\log\PP\{Z_1\le-r\}- I_D(r)\le C\log(2+r)
+                                                  \qquad(r\ge1).
+\end{equation}
+In particular, if $Z_T$ has the law of $T^\chi Z_1$ for every $T>0$, $0<\chi<1$, then
+\begin{equation}\label{ss}
+  -\log\PP\{Z_1\le-r\}
+       = I_D(1)\,r^{1/(1-\chi)}+O(\log r)
+                                  \qquad(r\to\infty).
+\end{equation}
+\end{main}
+
+\subsection{A test for the fluctuation exponent}
+
+In~\eqref{model} now take $d=3$, $f$ radial and $\sigma$ twice continuously differentiable with bounded first two derivatives and $\sigma'$ of one strict sign. Normalize the time constant to one, and write $T_n=T(0,ne_1)$. Put
+\[
+ \chi_-=\liminf_{n\to\infty}\frac{\log\svar{T_n}}{\log n},\qquad
+ \chi_+=\limsup_{n\to\infty}\frac{\log\svar{T_n}}{\log n}.
+\]
+The following application uses the power bounds and scale comparisons of~\cite{Pr,B,S,D}, which are under review. Unlike Theorems~\ref{lattice} and~\ref{cont}, it depends on these inputs. The pure directed estimate~\eqref{dpol} uses only the assumptions explicitly stated in Section~\ref{dir}.
+
+\begin{main}[Two orders of the rate]\label{iso}
+For the stated isotropic model, $0<\chi_-\le\chi_+<1/3$. Put
+\[
+ I(v)=\rate(e_1,1-v),\quad
+ L_a(n)=-\log\PP\{T_n\le n-n^a\}.
+\]
+For $v\downarrow0$ and any $\chi_+<a<1$,
+\begin{align}
+ \liminf_{v\downarrow0}\frac{\log I(v)}{\log v}&=\frac{1}{1-\chi_-},
+ & \limsup_{v\downarrow0}\frac{\log I(v)}{\log v}&=\frac{1}{1-\chi_+},
+                                                   \label{rates}\\
+ \liminf_{n\to\infty}\frac{\log L_a(n)}{\log n}&=\frac{a-\chi_+}{1-\chi_+},
+ & \limsup_{n\to\infty}\frac{\log L_a(n)}{\log n}&=\frac{a-\chi_-}{1-\chi_-}.
+                                                   \label{moderate}
+\end{align}
+\end{main}
+
+For example, the fluctuation exponent exists if and only if $\log L_{1/2}(n)/\log n$ has a limit. The conjectural value $7/29$ from Oliveira's proposed scaling relations~\cite{O} corresponds to
+\begin{equation}\label{conj}
+                   I(v)=v^{29/22+o(1)},\qquad
+                     L_{1/2}(n)=n^{15/44+o(1)} .
+\end{equation}
+Either of these asymptotics would suffice. We do not prove them.
+
+\paragraph{Related work.}
+Kesten~\cite{K86} gives the basic large deviation estimates for passage times. See also the metric large deviation principle of Verges~\cite{V}. Lam and Nakajima~\cite[Theorems~1.6 and~1.7]{LN} obtain the exponents in~\eqref{rates}--\eqref{moderate} for the lower tail in bounded lattice models under fluctuation hypotheses. Our route is to estimate the finite-distance error in the point-to-point probability first. Section~\ref{invert} gives a lattice version of the exponent calculation with a one-sided norm in place of the square root of the variance.
+
+We use Burago's curve division~\cite{Bu} in the form of Tran and Yu~\cite[Lemma~2.1]{TY}. The division in the original spatial coordinates was used for mean bounds in~\cite{W,P}. Our use of the additional coordinate permits splitting a prescribed probability threshold. The disjoint occurrence estimate is a form of the van den Berg--Kesten inequality~\cite{BK,GR}. We give the coordinate argument, following the proof in Armstrong and Bou-Rabee~\cite[Part~I, proof of (6.1)]{ABG} as used in~\cite[\S3]{B}.
+
+\section{Dividing a path}\label{lemsec}
+
+\begin{lemma}[Burago's division]\label{cut}
+Any continuous curve $\gamma$ in $\R^p$ can be cut at most $p$ times and the subarcs assigned to two groups so that the sum of the displacement vectors in each group is half the total displacement.
+\end{lemma}
+\begin{proof}
+Parametrize on $[0,1]$. Given $z\in S^p$ use the consecutive parameter lengths $z_j^2$, $1\le j\le p+1$. Sum the corresponding displacements with coefficients $\operatorname{sgn}(z_j)$. The map to $\R^p$ is continuous, including at a change of sign, since the displacement of the vanishing interval tends to zero. It is odd. At a zero, supplied by Borsuk--Ulam, group the intervals according to sign.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.9cm,>=Stealth,font=\small]
+\draw[->,level] (-.25,0)--(10,0) node[right,black] {position};
+\draw[->,level] (0,-.2)--(0,3.8) node[above,black] {cost};
+\draw[outward,line width=1.7pt] (0,0)--(1.5,.4)--(1.15,.85)--(2.1,1.05);
+\draw[inward,line width=1.7pt] (2.1,1.05)--(4.5,1.22)--(3.9,1.4)--(4.6,1.9);
+\draw[outward,line width=1.7pt] (4.6,1.9)--(5.3,1.94)--(6.6,2.4)--(7,2.55);
+\draw[inward,line width=1.7pt] (7,2.55)--(8.35,2.75)--(9,3.4);
+\draw[densely dotted,level] (0,1.7)--(4.5,1.7)--(4.5,0);
+\draw[densely dotted,level] (0,3.4)--(9,3.4)--(9,0);
+\foreach \x/\y in {0/0,2.1/1.05,4.6/1.9,7/2.55,9/3.4} \fill (\x,\y) circle(1.9pt);
+\node[left] at (0,1.7) {$a$};
+\node[left] at (0,3.4) {$2a$};
+\node[below] at (4.5,0) {$x$};
+\node[below] at (9,0) {$2x$};
+\begin{scope}[xshift=38pt,yshift=-62pt]
+\draw[outward,->,line width=1.4pt] (0,0)--(2.1,1.05);
+\draw[outward,->,line width=1.4pt] (2.1,1.05)--(4.5,1.7);
+\draw[inward,->,line width=1.4pt] (0,0)--(2.5,.85);
+\draw[inward,->,line width=1.4pt] (2.5,.85)--(4.5,1.7);
+\node[left] at (0,0) {$0$};
+\node[right] at (4.5,1.7) {$(x,a)$};
+\end{scope}
+\end{tikzpicture}
+\caption{A projection of a divided path with accumulated cost $2a$. The vectors below are translated copies of the four subarc displacements. Both colors give the same total $(x,a)$, even though no cut occurs there.}
+\end{figure}
+
+\subsection{A comparison for witnesses}
+
+Consider finitely many independent real coordinates. For each of $m$ tasks there is a finite list of events, all decreasing in the coordinates. Each uses only a specified subset. Fix a collection of admissible tuples consisting of one event from each list, with disjoint coordinate sets in every admissible tuple.
+
+\begin{lemma}\label{BK}
+The probability that some admissible tuple occurs is at most the product, over the tasks, of the probabilities that some event in the corresponding list occurs.
+\end{lemma}
+\begin{proof}
+Split the coordinates one at a time, giving each task its own independent copy of the coordinate being split. Condition on all the other values. Each tuple now gives either a constant or a decreasing test of just one of these copies, since the determining sets are disjoint. With the common coordinate the nonconstant tests are nested, so their union has probability equal to the largest of the individual probabilities. With separate copies it has probability at least as large. Once all coordinates are split, drop the admissibility requirement. This proves the inequality.
+\end{proof}
+
+The proof permits increasing tests throughout, and a countable union of witnesses follows by finite exhaustion. In the Gaussian model the same comparison holds for monotone costs on lists of deterministic polygonal paths, provided for each admissible tuple the closed unit neighborhoods of the different paths are at positive separation. For a finite list, condition on white noise integrals over small dyadic cubes in a box containing the neighborhoods. Given the integrals, white noise there is a common independent residual plus the piecewise constant function of cell averages. The convolution is increasing in every integral. Thus the conditional probabilities of the path events, thresholded at $1/2$, are monotone in a common sense. They use only the cubes meeting the unit neighborhoods. For a sufficiently fine mesh these sets of cubes are disjoint for every admissible tuple. The thresholded events converge in probability to the original ones by martingale convergence, since dyadic step functions are dense in $L^2$. Apply the lemma and take the limit. The same approximation proves positive association, including for the passage events by countable approximation. For a continuous density one can approximate each rectifiable path in position and cost by polygons, using chord sums on fine partitions and then small perturbations of their nodes.
+
+\subsection{From one division to all lengths}
+
+We state a useful deterministic observation in terms of a length $n$ and a total cost $t$. Write $j(n,t)$ for the negative logarithm of a probability, nonincreasing in $t$, and suppose
+\[
+  j_\infty(n,t)=\lim_{k\to\infty} j(kn,kt)/k \le j(n,t).
+\]
+The length variable can be restricted to multiples of one length. Suppose on a compact interval of ratios $t/n$ and a slightly larger one that $j_\infty(n,t)$ is uniformly Lipschitz in $t$ and
+\begin{equation}\label{iteration}
+             j(n,t+C_0)\le\tfrac12 j(2n,2t)+C_1\log(2+n).
+\end{equation}
+For $n$ large, set $t_i=2^i(t-2C_0)+2C_0$. Then $t_0=t$ and $t_{i+1}=2(t_i-C_0)$. Iterating~\eqref{iteration}, using monotonicity at the final threshold, gives
+\[
+ \begin{split}
+ j(n,t)&\le j_\infty(n,t-2C_0)
+     +C_1\sum_{i\ge0}2^{-i}\log(2+2^in)\\
+       &\le j_\infty(n,t)+C\log(2+n).
+ \end{split}
+\]
+Indeed all the thresholds used belong to the slightly enlarged interval after normalization by the corresponding lengths.
+
+In the two undirected settings $j(n,t)=J(x,t)$ with $x$ on a fixed ray. The rate is convex in $t$ by subadditivity, first for rational mixing fractions by concatenation and then for real ones by local boundedness. The uniform Lipschitz estimate in the interior follows from $0\le\rate(x,t)\le C_\delta n$ for $t/n\ge b+\delta/2$, by the secant bound across a distance of order $n$. On the lattice one uses $n$ fixed edges each of cost at most $b+\delta/2$ for the upper estimate. In~\eqref{model}, the density stays below $b+\delta/2$ on any prescribed unit segment with a fixed positive probability. Indeed a white noise coordinate constant on a ball containing its unit neighborhood contributes a nonzero constant to the convolution along that segment. The independent residual convolution is continuous, and hence bounded there with arbitrarily high probability for a sufficiently large bound. Use monotonicity of $\sigma$ and take the coordinate sufficiently far in the favorable direction. Concatenate along a straight line using positive association. The same proof works for a last fraction of a segment.
+
+\section{The two undirected estimates}\label{undir}
+
+\subsection{Independent edge weights}
+
+By Kesten's short-time path estimate~\cite[Proposition~5.8]{K86}, the probability that a simple path from zero of length at least $m$ has cost at most $cm$ is bounded by $C\exp(-c'm)$ for suitable $c,c'>0$. This also gives almost sure existence of a simple geodesic by finiteness of the set of paths of bounded length. On $\{T_{2x}\le2t\}$ take such a path, discarding the event of a path longer than $Mn$ with that cost. For $M$ sufficiently large the discarded probability is at most $\PP\{T_x\le t\}^2$, by the fixed path lower bound. We can make this choice uniformly on the enlarged interval used in~\eqref{iteration}.
+
+Interpolate the path linearly on edges, doing the same for its accumulated cost. Apply Lemma~\ref{cut} in $\R^{d+1}$. Each of the two groups has total displacement $x$ and total cost at most $t$. There are at most $d+2$ subarcs altogether. Retain the whole edges in each subarc, discarding a subarc with no whole edge. This changes the two displacement sums by at most $2(d+2)$ each in $\ell^1$ distance. The total costs do not increase. Round each retained cost up to the nearest integer.
+
+Record the ordered pairs of vertices at the ends of the retained pieces, the rounded costs and the assignment to groups. There are at most $(2+n)^C$ possible lists, since all vertices are in the ball of radius $Mn$ and all allowances are at most $2Bn+1$ up to the fixed enlargement. For each list the required connections can be witnessed by paths that use disjoint edges. Lemma~\ref{BK} bounds the probability by the product of the individual passage probabilities.
+
+For one group translate the displacements to follow each other from zero. The end is within $2(d+2)$ edges of $x$. To repair the displacement prescribe a path of this bounded length with edges of bounded cost. Its probability is bounded below by a positive constant. By positive association of all these passage events, the product for the group is at most
+\[
+                            C\PP\{T_x\le t+C\}.
+\]
+This holds also if a group is empty. Multiplying the two bounds and summing over lists proves~\eqref{halfintro}. The iteration of Section~\ref{lemsec} and the fixed path bound for bounded $n$ prove Theorem~\ref{lattice}. \qed
+
+\subsection{Local densities}
+
+Write $b_1=\sup\sigma$. A minimizing curve exists by compactness of bounded-speed curves in a bounded ball and lower semicontinuity of weighted length for a continuous positive density. The latter follows, for example, by using partition sums of chord lengths times the infimum of the density on each subarc and then refining. Parametrize the curve by arclength. Any two points on it at arclength separation $s$ have Euclidean separation at least $bs/b_1$, by comparison with their chord. The total length for a trip to $2x$ is at most $2nb_1/b$.
+
+Apply Lemma~\ref{cut} to position and accumulated cost. From each of the at most $d+2$ subarcs remove a length $R$ at each end, dropping any subarc of length at most $2R$. With $R=10b_1/b$, the retained pieces have mutual distance at least $20$. Their costs did not increase and the displacement errors per group are bounded by $2R(d+2)$.
+
+Use a spatial grid of mesh $1/\sqrt d$, recording a nearest grid point for each remaining end. As cost allowance for each piece use the ceiling of its cost plus one. The list count remains polynomial. For each task take as witnesses all polygons with rational vertices, endpoints within two of the recorded points and cost strictly below the allowance. Keep tuples with mutual distances at least five. A realized list has such witnesses by approximation, with admissibility determined by the polygons alone. The comparison following Lemma~\ref{BK} bounds the probability by the product of the probabilities for the individual tasks.
+
+A witness yields an unrestricted connection between its recorded points for an extra price at most $4b_1$. Translate and concatenate the connections in each group and correct the bounded net displacement by a final straight line. Positive association again bounds the product by $C\PP\{T_x\le t+C\}$ per group. This proves~\eqref{iteration} and hence Theorem~\ref{cont}. \qed
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.95cm,font=\small]
+\draw[line width=10pt,draw=outward!13,line cap=round]
+ (0,0) ..controls (1.25,1.08) and (1.18,1.31)..(2.44,1.2);
+\draw[line width=10pt,draw=inward!14,line cap=round]
+ (3.4,.74) ..controls (4.7,-.6) and (4.48,1.72)..(5.89,1.84);
+\draw[line width=10pt,draw=outward!13,line cap=round]
+ (7.02,1.45) ..controls (8.12,.51) and (8.31,1.27)..(9.49,.47);
+\draw[line width=1.2pt,outward]
+ (0,0) ..controls (1.25,1.08) and (1.18,1.31)..(2.44,1.2)
+ (7.02,1.45) ..controls (8.12,.51) and (8.31,1.27)..(9.49,.47);
+\draw[line width=1.2pt,inward]
+ (3.4,.74) ..controls (4.7,-.6) and (4.48,1.72)..(5.89,1.84);
+\draw[dashed,level,thick] (2.44,1.2) ..controls (3.1,1.18) and (3,.96)..(3.4,.74)
+ (5.89,1.84)..controls (6.6,1.83) and (6.75,1.62)..(7.02,1.45);
+\fill (2.98,1.09) circle (1.5pt) node[above=3pt] {cut};
+\fill (6.46,1.77) circle (1.5pt) node[above=3pt] {cut};
+\node[level] at (4.93,-.33) {separated neighborhoods};
+\end{tikzpicture}
+\caption{Remove a bounded length on both sides of each cut. The comparison with a straight chord separates even pieces that might otherwise return close to a previous part of the curve.}
+\end{figure}
+
+\section{Directed costs with signed increments}\label{dir}
+
+We give the assumptions for~\eqref{dpol}. In the application we use the directed limits described in~\cite[\S2]{D}. The proof of~\eqref{dpol} only requires the following properties, with all constants uniform if a family of laws is used.
+
+\begin{enumerate}
+\item The continuous field $D$ is stationary in time and space. Its restrictions to intervals with disjoint interiors are independent. Costs compose by minimizing over the position at an intermediate time. For a fixed trip from $(0,0)$ to $(T,0)$ there exists a continuous minimizing path $Y$ with continuous cumulative cost $c(t)$, $c(0)=0$, $c(T)=Z_T$, and
+\[
+             D_{s,t}(Y_s,Y_t)=c(t)-c(s)\quad(0\le s<t\le T).
+\]
+\item The correction $S_{s,t}(x,y)=D_{s,t}(x,y)-|y-x|^2/(2(t-s))$ has the same point law as $Z_{t-s}$.
+\item There are $C<\infty$ and $0<d_0\le d_1<1$ such that, writing
+$A(l)=\max(l^{d_0},l^{d_1})$, we have $\ps{Z_l}\le C A(l)$. On any given interval of length $l$, simultaneously for all its subintervals,
+\begin{equation}\label{mod}
+ |S_{a,b}(x,y)|\le U A(l)\,s^{d_0}
+       \big(1+|\log s|+\log(2+(|x|+|y|)/\sqrt{l A(l)})\big)^C,\qquad
+           s=(b-a)/l .
+\end{equation}
+Here $\PP(U>u)\le C\exp(-cu^c)$ for $u\ge1$.
+\item For each $H>0$, $\PP\{Z_1\le-H\}\ge p_H>0$.
+\end{enumerate}
+
+\subsection{The rate and the position window}
+
+The function $J_D(T,v)$ is subadditive in the first variable at fixed $v$, by independent concatenation. For $T\in[1,2]$ and $|v|\le B$ it is bounded by a constant depending on $B$. Indeed use a sufficiently large saving in the first unit and a bounded cost on the remainder by the point bound. Thus $I_D(v)=\inf_{T>0}J_D(T,v)/T$, by concatenating many copies of any fixed duration and leaving a remainder of length between one and that duration plus one. The rate is finite, nondecreasing and convex by time sharing. It vanishes for $v<0$ by the sublinear bound on the point norm, so also at zero by continuity.
+
+For $T$ large, work on the event in~\eqref{mod} on $[0,2T]$ with $U\le T^{C_0}$, choosing $C_0$ so that the exception has probability at most $\exp(-T^2)$. There is an exponent $A_0$, depending only on the stated constants, such that on this event the geodesic to $(2T,0)$ satisfies
+\begin{align}
+  \max |Y_s|+\max |c(s)|&\le T^{A_0},\label{window}\\
+  |Y_s-Y_t|&\le T^{A_0}|t-s|^{1/2},\label{move}\\
+  c(t)-c(s)&\ge-T^{A_0}|t-s|^{d_0/2}
+                                      \qquad(0\le s<t\le2T).\label{neg}
+\end{align}
+In fact cutting once costs at least $|Y_s|^2/(4T)$ in kinetic excess. The two errors grow only as a power of the logarithm of the position, times a polynomial in $T$, giving the position bound. For positions in this ball every correction is at most $T^{C_2}|t-s|^{d_0/2}$ in absolute value, absorbing the logarithm of the gap into half its power. This proves~\eqref{neg}. For the upper bound on the cost of a piece, subtract the lower bounds for the two complementary pieces from the total. The resulting polynomial upper bound, together with the correction estimate, gives~\eqref{move} and the rest of~\eqref{window}. These arguments require no bound on the total variation of the signed cost.
+
+\subsection{Discretizing the cut}
+
+On the event $Z_{2T}\le-2Tv$, apply Lemma~\ref{cut} in four dimensions to
+\[
+                            t\longmapsto (t,Y_t,c(t)).
+\]
+Each group has duration $T$, displacement zero and cost at most $-Tv$. We will bound the probability of such a division on the preceding high probability event by summing over polynomially many deterministic lists.
+
+First round the times of each piece inwards to a grid with step $\delta=T^{-K}$ and drop pieces with fewer than two distinct grid times. By~\eqref{neg}, the cost lost by removing a time interval of length at most $2\delta$ is bounded below by $-1$ for large fixed $K$. Thus the total retained cost per group is at most $-Tv+C$, and its duration is in $[T-C\delta,T]$.
+For each remaining interval $[s,t]$, round the positions $Y_s,Y_t$ to a spatial grid of mesh $T^{-M}$ with $M$ sufficiently large in terms of $K$. This increases the optimum by at most a constant. To verify it, retain the portion between $s+\delta/4$ and $t-\delta/4$ of the old geodesic. On the two outer intervals the old and new corrections are at most one in absolute value by~\eqref{mod} on the slightly enlarged position window. The kinetic changes are at most
+\[
+                       C(T^{A_0}+1)T^{-M}/\delta
+\]
+by~\eqref{window}. Both estimates hold for arbitrary rounded positions there. Finally round the new cost allowance up to an integer, adding this fixed error. Its absolute value is at most a fixed power of $T$, by~\eqref{window}.
+
+For each fixed list, all the individual cost tests are independent since their time intervals have disjoint interiors. For one group their probabilities multiply to at most the probability of a trip at the summed duration $T'$ and summed displacement with cost at most $-Tv+C$, by concatenation and stationarity. By property~2 removing the displacement can only increase the latter probability. Use an independent axial connection of length $T-T'$ at cost at most one, with probability bounded below by the point bound, or omit it if $T'=T$. Allowing all lists and absorbing the exception $\exp(-T^2)$ by the exponential lower bound on the passage probability gives
+\[
+       \PP\{Z_{2T}\le-2Tv\}\le(2+T)^C\,\PP\{Z_T\le-Tv+C\}^{\,2}.
+\]
+Apply~\eqref{iteration} with $j(T,t)=J_D(T,-t/T)$. The limiting expression $T I_D(-t/T)$ is uniformly Lipschitz in $t$ on bounded ratios by convexity and the uniform bound on larger intervals. This proves~\eqref{dpol}. For every $v>0$ the point bound gives $J_D(T,v)\ge c v T^{1-d_1}-\log 2$ for $T\ge1$. It follows that $I_D(v)>0$, uniformly away from zero for a family with uniform inputs.
+
+\subsection{Large savings at time one}
+
+Here are the additional inputs for~\eqref{far}. Take the smooth isotropic setting of Theorem~\ref{iso}. Let
+\begin{equation}\label{q}
+ q(n)=\ps{T_n-n},\qquad R(n)=\max_{1\le r\le n}(n/r)^\rho q(r)
+\end{equation}
+for fixed $0<\rho<\chi_-/4$, with $\ps X=\inf\{a>0:\E\exp(|X|/a)\le2\}$. As in~\cite{D}, a directed limit is a subsequential limit in law of
+\[
+  \frac{T((na,\sqrt{nA_n}\,x),(nb,\sqrt{nA_n}\,y))-n(b-a)}{A_n},
+                \qquad A_n\asymp R(n),
+\]
+locally uniformly on $a<b$. Require $Z_1$ to be nonconstant. By~\cite[\S2]{D} and~\cite[\S3]{S} the four assumptions of this section hold, and we have $\ps{Z_h}\le C h^\rho$ near zero. We need some of these statements after a further change of units. Fix $0<d_0<\rho$ and put
+\[
+    R_D(s)=\max_{0<h\le s}(s/h)^{d_0}\ps{Z_h}.
+\]
+At a maximizing $h$ write $a_h=\ps{Z_h}$. By~\cite[Lemma~2.2]{D},
+\begin{equation}\label{growth}
+  R_D(t)/R_D(s)\le C(t/s)^{11/20}\quad(t\ge s>0),
+   \qquad
+  D^h_{u,v}(x,y)=a_h^{-1} D_{hu,hv}(\sqrt{ha_h}\,x,\sqrt{ha_h}\,y)
+\end{equation}
+satisfies the four assumptions uniformly for all such $h$, with $d_1=11/20$. In particular the fourth assumption in the new units follows from the fast connection of that lemma, and the bound~\eqref{mod} follows by the cell estimate and interpolation there.
+
+For $r$ large take $s=r^{-3}$ and a maximizing $h$ at $s$. We have
+\[
+      c s^{11/20}\le R_D(s)\le C s^{d_0}h^{\rho-d_0},
+              \qquad a_h=R_D(h)\ge c h^{11/20}.
+\]
+Thus $r^{-C}\le h\le r^{-3}$ and $v=rh/a_h\le C$. Apply~\eqref{dpol} to $D^h$ with $T=1/h$ and this $v$. Since
+\[
+          J_{D^h}(1/h,v)=J_D(1,r),\qquad
+                   I_{D^h}(v)=h I_D(r),
+\]
+this gives~\eqref{far}. For bounded $r$ use property~4. Finally, under the one-point scaling in Theorem~\ref{directed}, set $T=r^{1/(1-\chi)}$. Then $J_D(1,r)=J_D(T,1)$, giving~\eqref{ss} directly from~\eqref{dpol}. \qed
+
+The rate also has a description for the selected law in~\cite[Theorem~A]{Orb}, where one knows a logarithmic exponent but no exact scaling. For its exponent $\kappa$,
+\begin{equation}\label{both}
+ I_D(v)=v^{1/(1-\kappa)+o(1)}
+                \qquad\text{as }v\downarrow0\text{ and as }v\to\infty .
+\end{equation}
+Indeed, use the contact times $h$ of~\cite[\S2.3]{Orb}. At both ends these satisfy $a_h=h^{\kappa+o(1)}$ and are dense on the logarithmic scale in the sense that consecutive gaps in $\log h$ are $o(|\log h|)$. They maximize in~\eqref{growth} at $s=h$. By the uniform bounds on $I_{D^h}(1)$,
+\[
+                     c\le h I_D(a_h/h)\le C .
+\]
+For any small fixed $\epsilon>0$, select contacts whose logarithms are asymptotic to $-(1\pm\epsilon)\log v/(1-\kappa)$. The corresponding $a_h/h$ bracket $v$. Monotonicity and passage to $\epsilon\downarrow0$ give~\eqref{both}. In particular the exponent of $-\log\PP\{Z_1\le-r\}$ at infinity is determined by the exponent seen at short times.
+
+\section{Inverting the rate}\label{invert}
+
+We separate the information in a lower tail from the additional question of comparing that tail to variance. Consider a fixed nonzero lattice vector $e$ and distances $n\in\mathbb N$, or a unit vector $e$ in the continuum with real $n\ge1$. Write $T_n=T(0,ne)$. Suppose $T_n/n\to m$ in probability, where
+\[
+      m>b|e|_1\quad\text{on the lattice},\qquad
+      m>b\quad\text{in the continuum}.
+\]
+Put
+\[
+ I(v)=\rate(e,m-v),\quad
+     L_n(v)=-\log\PP\{T_n\le n(m-v)\},\qquad
+     a(n)=1+\ps{(mn-T_n)_+}.
+\]
+We use the convention $x_+=\max(x,0)$. For all $v$ in a neighborhood of zero,
+\begin{equation}\label{ratecompare}
+                  n I(v)\le L_n(v)\le n I(v)+C\log(2+n).
+\end{equation}
+This follows from Theorems~\ref{lattice} and~\ref{cont}. Homogeneity along the ray is immediate on integer multiples. For real lengths use subadditivity with the bounded remainder argument of Section~\ref{dir}. The rate is continuous and convex there and $I(0)=0$, since it vanishes at negative $v$ by convergence in probability.
+
+\begin{proposition}[A one-sided scale]\label{inv}
+Suppose $\xhi<1$, where
+\[
+      \xlo=\liminf_{n\to\infty}\frac{\log a(n)}{\log n},\qquad
+      \xhi=\limsup_{n\to\infty}\frac{\log a(n)}{\log n}.
+\]
+Then $I$ is strictly increasing just to the right of zero. With
+$u_n=I^{-1}((\log n)/n)$ for large $n$,
+\begin{equation}\label{inverse}
+             c\,\frac{n u_n}{\log n}\le a(n)\le C n u_n .
+\end{equation}
+Both~\eqref{rates} and~\eqref{moderate} hold with $\xlo,\xhi$ in place of $\chi_-,\chi_+$ and $L_n(n^{a-1})$ in place of $L_a(n)$ for $\xhi<a<1$.
+\end{proposition}
+\begin{proof}
+For fixed positive $v$ small, $L_n(v)\ge n v/a(n)-\log 2$ grows faster than $\log n$. Thus $I(v)>0$ by~\eqref{ratecompare}. Strict increase follows by convexity. Also $n u_n\ge c\log n$ by local Lipschitz continuity.
+
+With probability at least $n^{-C'}$ the saving is at least $n u_n$ by~\eqref{ratecompare}. This gives the lower bound in~\eqref{inverse}. For $u_n\le v\le v_0$ with $v_0$ fixed sufficiently small, convexity gives
+\[
+     \PP\{mn-T_n\ge n v\}\le\exp\big(-(v/u_n)\log n\big).
+\]
+Above $v_0$ the probability is at most $\exp(-n I(v_0))$ and the saving is at most $mn$. Integrating the tail gives the upper bound in~\eqref{inverse}. For example the contribution from $v\ge v_0$ to the exponential moment at scale $C n u_n$ is bounded by $\exp(m/(C u_n)-n I(v_0))$, which tends to zero.
+
+Now
+\[
+    \frac{\log I(u_n)}{\log u_n}
+        =\frac{1+o(1)}{1-\log a(n)/\log n+o(1)} .
+\]
+For integer $n$ the successive values $u_n$ have ratio tending to one, since $I^{-1}$ is concave, increasing and vanishes at zero. Thus both logarithmic orders follow, including between these values by monotonicity. For real $n$ the inverse is swept out continuously. For $a>\xhi$,
+\[
+        n I(n^{a-1})\ge n^{(a-\xhi)/(1-\xhi)-o(1)} .
+\]
+Consequently the additive error in~\eqref{ratecompare} is negligible. The two orders in~\eqref{moderate} follow on multiplying the orders of $\log I(v)/\log v$ by $a-1$ and adding one. When $n$ is integral, monotonicity of $I$ again suffices, since $(n+1)^{a-1}/n^{a-1}\to1$ and one can bracket each $v$ between consecutive test values. The negative factor interchanges the lower and upper limits.
+\end{proof}
+
+\subsection{Comparison to the fluctuation scale}
+
+We prove Theorem~\ref{iso}. The hypotheses give $0<\chi_-\le\chi_+<1/3$ by the proposed proofs in~\cite{Pr,B}. Use~\eqref{q} with any sufficiently small fixed $\rho>0$. At every sufficiently large record $r$, meaning $R(r)=q(r)$, there is a uniform negative deviation
+\begin{equation}\label{save}
+                  \PP\{T_r\le r-c_\rho q(r)\}\ge p_\rho>0 .
+\end{equation}
+Indeed, by~\cite[\S3]{S} any sequence of records tending to infinity has a subsequence giving a directed limit with $A_r=q(r)$, $\ps{Z_1}=1$ and positive variance at time one. By~\cite[Lemma~2.2]{D} this limit has positive probability of an axial cost strictly below $-1$ at time one. Failure of~\eqref{save} would contradict convergence on this open event. This uses only the fast-connection assertion of that lemma. Its proof uses the cutting inequality of~\cite{B}, independently of the finite-distance estimate of the present paper.
+
+In particular the normalized minimum density $b$ is strictly less than one. By~\eqref{ratecompare} and $I(0)=0$,
+\begin{equation}\label{polyzero}
+                 \PP\{T_s\le s\}\ge c(2+s)^{-C}\qquad(s>0).
+\end{equation}
+For $s$ bounded use the direct path construction of Section~\ref{lemsec}. For any large $n$ take a maximizing $r$ in $R(n)$. Such $r$ tend to infinity by the lower power on $\svar{T_n}$, and $q(r)\ge n^{-\rho} q(n)$. Join the event~\eqref{save} to~\eqref{polyzero} over the remaining length, by positive association, omitting the last event if $r=n$. This gives
+\[
+      \PP\{T_n\le n-c_\rho n^{-\rho}q(n)\}
+                                   \ge c'_\rho (2+n)^{-C}.
+\]
+Thus
+\[
+       c''_\rho \frac{n^{-\rho}q(n)}{\log n}
+                             \le a(n)\le 1+q(n).
+\]
+Since $\rho$ can be arbitrarily small, the logarithmic orders of $a(n)$ agree with those of $q(n)$. The latter agree with~$\chi_-,\chi_+$ by~\cite[\S3]{S}. Proposition~\ref{inv} proves the two claims. \qed
+
+The lattice statement of Proposition~\ref{inv} uses only the one-sided norm about the time constant. Transferring~\eqref{rates}--\eqref{moderate} to the variance on a fixed lattice ray would require a comparison of scales. Even a large deviation below the \emph{mean} need not pass the time constant if the bias of the mean is large.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{ABG} S.~Armstrong and A.~Bou-Rabee, \emph{Geodesics and the limit shape in planar first-passage percolation}, \href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{preprint, 28~November 2026, \texttt{nitromannitol/FPP-Geodesics}}.
+\bibitem{BK} J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, \href{https://sites.math.northwestern.edu/~auffing/papers/vBK.pdf}{J.\ Appl.\ Probab.\ \textbf{22} (1985), 556--569}.
+\bibitem{Bu} D.~Burago, \emph{Periodic metrics}, Adv.\ Soviet Math.\ \textbf{9} (1992), 205--210.
+\bibitem{GR} L.~Goldstein and Y.~Rinott, \emph{Functional van den Berg--Kesten--Reimer inequalities and their duals, with applications}, \href{https://arxiv.org/abs/1508.07267v2}{arXiv:1508.07267v2} (2015), revised version of \href{https://doi.org/10.1007/s10959-007-0068-z}{J.\ Theoret.\ Probab.\ \textbf{20} (2007), 275--293}.
+\bibitem{K86} H.~Kesten, \emph{Aspects of first passage percolation}, \href{https://doi.org/10.1007/BFb0074919}{in \'Ecole d'\'Et\'e de Probabilit\'es de Saint-Flour XIV--1984, Lecture Notes in Math.\ \textbf{1180}, Springer, 1986, 125--264}.
+\bibitem{LN} W.-K.~Lam and S.~Nakajima, \emph{Moderate deviations in first-passage percolation for bounded weights}, \href{https://arxiv.org/abs/2502.12797}{arXiv:2502.12797}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{TY} H.~V.~Tran and Y.~Yu, \emph{Optimal convergence rate for periodic homogenization of convex Hamilton--Jacobi equations}, \href{https://arxiv.org/abs/2112.06896}{arXiv:2112.06896}.
+\bibitem{V} J.~Verges, \emph{Large deviation principle at speed $n$ for the random metric in first-passage percolation}, \href{https://arxiv.org/abs/2412.03320}{arXiv:2412.03320}.
+\bibitem{W} \emph{Transverse widths and fluctuations in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/widths-v1/widths.pdf}{Companion manuscript, version~1}.
+\bibitem{P} \emph{Crossings and fluctuations on the cubic lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/planes-v1/planes.pdf}{Companion manuscript, version~1}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{S} \emph{One time interval in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/dc89a810378b896036d919fdcc64d4e83e3afae5/papers/sheets-v1/sheets.pdf}{Companion manuscript, version~1}.
+\bibitem{Pr} \emph{A power lower bound for fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/df6092cbd09d2173e9f4f378c96f3b51f147008a/papers/prism-v1/prism.pdf}{Companion manuscript, version~1}.
+\bibitem{D} \emph{Where two trips cross a plane}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/0c6fa562d6a95608e47fa524fd2e9b1379772716/papers/delta-v1/delta.pdf}{Companion manuscript, version~1}.
+\bibitem{Orb} \emph{Exponents in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/de1c282f8e2eee607123c27ded43975a003179eb/papers/orbits-v1/orbits.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

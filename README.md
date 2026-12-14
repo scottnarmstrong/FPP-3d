@@ -10,6 +10,7 @@ The [Lean project](lean/README.md) records the [approved interval theorem](lean/
 
 ## Reading guide
 
+- [Halves](papers/halves-v1/halves.pdf) bounds the error in the negative logarithm of a fast-passage probability by $C\log n$. On the lattice this argument is independent of the fluctuation papers. The isotropic application shows how to test the exponent by looking at trips arriving $\sqrt n$ early.
 - [Orbits](papers/orbits-v1/orbits.pdf) selects a directed limit of the isotropic model with one exponent at both temporal ends. It computes the local oscillation exponents of all geodesics and endpoint costs in that limit. The exponent for the full sequence is still open.
 - [Delta](papers/delta-v1/delta.pdf) compares the chance of two nearby crossings with the variance of a conditional prediction. For a self-similar directed limit the conjecture $\chi=7/29$ is equivalent to a collision exponent of $5/6$.
 - [Sheets](papers/sheets-v1/sheets.pdf) bounds the two exponents by a midpoint test. A common sheet law along every sequence of record distances would give regular variation and convergence of the entire metric. The identification of that law is open.
@@ -27,6 +28,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Halves v1](papers/halves-v1/halves.pdf) | [TeX](papers/halves-v1/halves.tex) · [OTS](papers/halves-v1/halves.pdf.ots) · [Report](papers/halves-v1/report.json) | 2026-12-14 19:56:18 | Pending |
 | [Orbits v1](papers/orbits-v1/orbits.pdf) | [TeX](papers/orbits-v1/orbits.tex) · [OTS](papers/orbits-v1/orbits.pdf.ots) · [Report](papers/orbits-v1/report.json) | 2026-12-14 19:37:30 | Pending |
 | [Delta v1](papers/delta-v1/delta.pdf) | [TeX](papers/delta-v1/delta.tex) · [OTS](papers/delta-v1/delta.pdf.ots) · [Report](papers/delta-v1/report.json) | 2026-12-14 19:15:52 | Pending |
 | [Sheets v1](papers/sheets-v1/sheets.pdf) | [TeX](papers/sheets-v1/sheets.tex) · [OTS](papers/sheets-v1/sheets.pdf.ots) · [Report](papers/sheets-v1/report.json) | 2026-12-14 18:42:07 | Pending |
@@ -45,6 +47,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+efb8df6b1d8ead4a6d85875b28d67985687535bc4dd59f578982ccf1baf50ed8  papers/halves-v1/halves.pdf
 e7ed1755326ed67b071eed0a692d39bb78e430a0a9241361f5a1ebf41847ec54  papers/orbits-v1/orbits.pdf
 d560efcffe2c6529ecabe1ec2450f0a8f61c6057997d92cacac61e4bb4199b83  papers/delta-v1/delta.pdf
 14181145d21023f107d654cf52a3cf06b3837f8d2dd598eca4f1864a604f56c8  papers/sheets-v1/sheets.pdf

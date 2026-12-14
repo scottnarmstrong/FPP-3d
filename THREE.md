@@ -2,6 +2,22 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Halves v1
+
+[Paper](papers/halves-v1/halves.pdf) · [Source](papers/halves-v1/halves.tex) · [Exact finite checks](checks/halves_division.py)
+
+Theorem A gives an estimate in every lattice dimension $d\ge2$ for independent finite nonnegative weights with the probability of zero below the bond percolation threshold. No moment or shape condition is used. Put $J(x,t)=-\log\mathbb P(T_x\le t)$ and let $\mathcal I(x,t)$ be the limit of $J(kx,kt)/k$. On compact subintervals of the interior range for $t/|x|_1$ above the minimum edge time,
+
+$$
+0\le J(x,t)-\mathcal I(x,t)\le C\log(2+|x|_1).
+$$
+
+The main step is to divide a path in space with one extra coordinate for its accumulated cost. Disjoint witnesses allow an upper bound by a product of probabilities, and positive association allows the translated pieces to be joined. The finite check uses exact rational arithmetic to divide two paths under 2,880 assignments of edge times and test the rounding error. It includes a path missing the midpoint and assignments with an edge of weight 1,000.
+
+* Theorem B treats monotone finite-range Gaussian convolution densities. It uses a fixed gap on either side of each cut.
+* Theorem C treats directed costs. In a self-similar law it gives a leading constant with logarithmic error in the negative logarithm of the fast tail.
+* Theorem D uses the proposed results for smooth isotropic three-dimensional models. The fluctuation exponent exists if and only if the logarithmic exponent of $-\log\mathbb P(T_n\le n-\sqrt n)$ exists, with limiting rate normalized to one. The candidate $7/29$ corresponds to $15/44$ in this test. Proposition 5.1 gives a lattice version for the one-sided exponential norm of the saving below the time constant. It leaves comparison with the variance open.
+
 ## Orbits v1
 
 [Paper](papers/orbits-v1/orbits.pdf) · [Source](papers/orbits-v1/orbits.tex) · [Finite checks](checks/orbits_shift.py)
