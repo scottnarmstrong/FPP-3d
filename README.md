@@ -35,7 +35,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 |---|---|---|---|
 | [Cuts v1](papers/cuts-v1/cuts.pdf) | [TeX](papers/cuts-v1/cuts.tex) · [OTS](papers/cuts-v1/cuts.pdf.ots) · [Report](papers/cuts-v1/report.json) | 2026-12-14 21:32:17 | Pending |
 | [Pulses v1](papers/pulses-v1/pulses.pdf) | [TeX](papers/pulses-v1/pulses.tex) · [OTS](papers/pulses-v1/pulses.pdf.ots) · [Report](papers/pulses-v1/report.json) | 2026-12-14 20:52:24 | Pending |
-| [Boxes v1](papers/boxes-v1/boxes.pdf) | [TeX](papers/boxes-v1/boxes.tex) · [OTS](papers/boxes-v1/boxes.pdf.ots) · [Report](papers/boxes-v1/report.json) | 2026-12-14 20:15:47 | Pending |
+| [Boxes v1](papers/boxes-v1/boxes.pdf) | [TeX](papers/boxes-v1/boxes.tex) · [OTS](papers/boxes-v1/boxes.pdf.ots) · [Report](papers/boxes-v1/report.json) | 2026-12-14 20:15:47 | 980184 |
 | [Halves v1](papers/halves-v1/halves.pdf) | [TeX](papers/halves-v1/halves.tex) · [OTS](papers/halves-v1/halves.pdf.ots) · [Report](papers/halves-v1/report.json) | 2026-12-14 19:56:18 | 980181 |
 | [Orbits v1](papers/orbits-v1/orbits.pdf) | [TeX](papers/orbits-v1/orbits.tex) · [OTS](papers/orbits-v1/orbits.pdf.ots) · [Report](papers/orbits-v1/report.json) | 2026-12-14 19:37:30 | 980181 |
 | [Delta v1](papers/delta-v1/delta.pdf) | [TeX](papers/delta-v1/delta.tex) · [OTS](papers/delta-v1/delta.pdf.ots) · [Report](papers/delta-v1/report.json) | 2026-12-14 19:15:52 | 980181 |
