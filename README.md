@@ -4,6 +4,8 @@ Private research archive. These are AI-written research manuscripts under review
 
 The fluctuation exponent here refers to the square root of the variance of passage time. An exponent near $0.24$ is a numerical target suggested by related growth models, including [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638). Identifying exponents between models would require a universality result. The [KPZ literature notes](KPZ.md) explain the distinction between growth and roughness exponents and give a test using the mean saving at a midpoint.
 
+The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects the two other research campaigns with the claims and open problems here.
+
 ## Formalization
 
 The [Lean project](lean/README.md) records the [approved interval theorem](lean/Frozen/FluctuationInterval.lean) for the smooth Gaussian model. The theorem is unproved and isolated from the proof library. The [initial bounds](lean/FPP3/Baseline.lean) checked in Lean give a positive constant lower bound and an upper exponent strictly below $1/2$. The [dependency map](lean/docs/Dependencies.md) distinguishes these results from the remaining work.
