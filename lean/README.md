@@ -65,8 +65,12 @@ noise into finitely many independent normal coordinates and an independent
 remainder. At any one observation level the probability of a denominator
 below $B^{-960}$, averaged over the middle planes, is at most $B^{-50}$
 under the hypotheses of
-[trip_denominator](FPP3/Prism/TripDenominator.lean). Coupling the
-observation levels and bounding derivatives along the path remain open.
+[trip_denominator](FPP3/Prism/TripDenominator.lean). The [estimates along a fixed path](docs/PathGradient.md) give the
+Fréchet derivative, a quadratic remainder independent of the number of
+coordinates, and an energy lower bound in a strip simultaneously for all
+near minimizers. The proof uses smooth, disjoint test functions in the
+formal white-noise model. Comparisons after a refresh and the multiscale
+summation are still needed.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -96,8 +100,8 @@ quarantined outside the production library. On 2026-12-14 a clean compile of the
 production library at [98f0740](https://github.com/scottnarmstrong/FPP-3d/tree/98f0740e0977965027fcbfa7e772fcf855e94e69/lean)
 passed [full kernel replay](docs/replay-98f0740.txt) of all 118 local
 modules. All 491 public declarations checked used at most `propext`, `Classical.choice`
-and `Quot.sound`. Targeted replay of the next 32 modules and axiom checks
-of their 157 public declarations bring the totals to 150 and 648.
+and `Quot.sound`. Targeted replay of the next 52 modules and axiom checks
+of their 236 public declarations bring the totals to 170 and 727.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
