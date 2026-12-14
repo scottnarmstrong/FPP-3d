@@ -124,7 +124,9 @@ budget, including the extended final strip. The [nested Gaussian observations](d
 give a transfer bound in terms of the variance revealed at each stage
 and the remaining variance at the stopping level. For the [cone prices](docs/WindowPrice.md)
 the entropy is a term from the rectangle and the residual variance
-decays geometrically in the observation level.
+decays geometrically in the observation level. The [finite slope estimate](docs/FiniteSlope.md)
+compares displacements of the cone price using midpoint concavity and
+an exact Gaussian shift calculation.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -155,8 +157,8 @@ production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/7
 passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
 modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
-Targeted replay of 167 additional modules and axiom checks of their
-718 public declarations bring the totals to 389 and 1,634.
+Targeted replay of 177 additional modules and axiom checks of their
+769 public declarations bring the totals to 399 and 1,685.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
