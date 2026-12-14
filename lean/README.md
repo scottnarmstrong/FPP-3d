@@ -50,7 +50,9 @@ The new [overlap bound](docs/Overlap.md) removes that exception from
 the sum of conditional squares. It holds for either direction of
 observation, down to arbitrarily fine meshes. The [arrival price](docs/Arrival.md) estimate bounds the number of likely
 price labels using two pieces of the path in independent half-spaces.
-The transverse displacement term in that estimate still needs a bound.
+The [rotation estimate](docs/Rotation.md) controls its transverse displacement
+term by the variance of the original passage time. Combining the price,
+displacement and overlap estimates to control the information remains open.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -76,8 +78,8 @@ The checks trust the installed toolchain and cached dependencies.
 They do not amount to an independent audit of those packages.
 
 The frozen statement has a single approved provisional body. It is
-quarantined outside the production library. On 2026-12-14 the first 92
-production modules compiled and passed targeted kernel replay. The 403
+quarantined outside the production library. On 2026-12-14 the first 105
+production modules compiled and passed targeted kernel replay. The 454
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`.
 
