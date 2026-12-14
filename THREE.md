@@ -2,6 +2,21 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Bridges v1
+
+[Paper](papers/bridges-v1/bridges.pdf) · [Source](papers/bridges-v1/bridges.tex) · [Exact finite checks](checks/bridges.py)
+
+Let $D$ be any subsequential directed limit from the smooth Gaussian model of [Pulses](papers/pulses-v1/pulses.pdf). Put $Z_T=D_{0,T}(0,0)$ and let $Y$ minimize on this trip. For the rate $I$ in [Halves](papers/halves-v1/halves.pdf) the manuscript proposes $I\in C^{1,\alpha}_{\mathrm{loc}}(0,\infty)$ for every $\alpha<1/5$. For a fixed $v>0$ put $\lambda=I'(v)$. Under the condition $Z_T\le -vT$, the proposed joint limit as $T\to\infty$ is
+
+$$
+ \left(\sqrt{\lambda/T}\,Y_{T\,\cdot},\ \lambda(-Z_T-vT)\right)
+ \Longrightarrow (\mathbb B,E),
+$$
+
+where $\mathbb B$ is a planar standard Brownian bridge and $E$ an independent exponential variable of mean one. Theorem C gives a version at duration one and a growing threshold. Corollary 7.1 uses only the original metric and an observable quantile. It takes the large-distance limit first and then sends the required saving in fluctuation units to infinity.
+
+The method bounds the weight of competing paths after their last meeting. Shifting the positions on a growing mesh then gives uniform measure on a high-dimensional ball after imposing the cost constraint. The finite computations check covariance, weight identities and radial moments. The estimates for the random fields remain manuscript arguments. In one transverse dimension [Ganguly, Hegde and Zhang](https://arxiv.org/abs/2311.12009v2) prove a Brownian bridge limit for upper-tail paths in the directed landscape and the continuum polymer. The conditioning here is on a low cost in two transverse dimensions. The result does not identify the unconditioned limiting field or its exponent.
+
 ## Switches v1
 
 [Paper](papers/switches-v1/switches.pdf) · [Source](papers/switches-v1/switches.tex) · [Finite examples](checks/switches.py)

@@ -1,0 +1,721 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Brownian bridges for unusually fast trips}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Brownian bridges for unusually fast trips}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\act}{\mathcal A}
+\newcommand{\law}{\overset{\mathrm{law}}=}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\W}{\mathcal W}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Hit}{\mathsf H}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\col}{\mathsf p}
+\newcommand{\colav}{\mathsf P}
+\newcommand{\qD}{q_D}
+\newcommand{\Varc}[2]{\Var(#1\mid #2)}
+\newcommand{\Fil}{\mathcal F_i}
+\newcommand{\rate}{\mathcal I}
+\newcommand{\psip}{\psi_1}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\sL}{\ell}
+\newcommand{\xlo}{\theta_-}
+\newcommand{\xhi}{\theta_+}
+\newcommand{\ua}{\mathsf a}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\geom}{\mathfrak g}
+\newcommand{\equi}{\mathcal E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\test}{\operatorname{BL}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\im}{\mathrm i}
+\newcommand{\scal}{\mathcal Y}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Brownian bridges for unusually fast trips\par}
+  \vspace{5pt}
+  {\large Directed limits in two transverse dimensions}
+\end{center}
+\begin{abstract}
+Consider a subsequential directed limit of a smooth random metric in three dimensions. Condition a trip of duration $T$ to have cost at most $-vT$, for fixed $v>0$. We show that its minimizing path, on the diffusive scale, converges to a planar Brownian bridge. The saving beyond the required amount converges jointly to an independent exponential variable. Both normalizations are given by the derivative of the rate function. In the original metric we obtain an iterated limit with an observable normalization. We prove that this derivative exists and is locally H\"older continuous of every order below $1/5$. The argument uses a bound on two paths after their last meeting and a change of slope on many intervals. It requires no self-similarity of the directed limit.
+\end{abstract}
+\tableofcontents
+
+\section{An early arrival}
+
+Write $D_{s,t}(x,y)$ for the cost from $(s,x)$ to $(t,y)$ in a directed random metric with two transverse coordinates, $x,y\in\R^2$ and $s<t$. We use limits of isotropic first-passage percolation described in Section~\ref{models}. Costs are measured relative to the time constant. Set
+\[
+           Z_T=D_{0,T}(0,0),\qquad
+           I(v)=-\lim_{T\to\infty}\frac1T\log\PP(Z_T\le-vT).
+\]
+Write $Y$ for the transverse position along the minimizing path of this trip. For fixed endpoints it is almost surely unique. We use the uniform topology on continuous paths. Let $\BB$ be the standard planar Brownian bridge on $[0,1]$, with independent coordinates of covariance $\min(s,t)-st$. Let $E$ be an exponential variable of mean one independent of $\BB$.
+
+\begin{main}\label{bridge}
+The function $I$ is finite, positive on $(0,\infty)$ and locally $C^{1,\alpha}$ there for every $\alpha<1/5$. Fix $v>0$ and write $\lambda=I'(v)>0$. Conditionally on $Z_T\le-vT$,
+\begin{equation}\label{BB}
+           \left(\sqrt{\lambda/T}\,Y_{T\,\cdot},
+                  \lambda(-Z_T-vT)\right)
+                     \ \Longrightarrow\ (\BB,E).
+\end{equation}
+The error against functions bounded by one with Lipschitz constant at most one is at most $C T^{-1/8}\log T$ for $T\ge2$. The estimates are uniform for $v$ in compact subintervals of $(0,\infty)$.
+\end{main}
+For the test functions the distance is the uniform distance between paths plus the absolute difference in the second coordinate. The extra saving in~\eqref{BB} is measured on the scale of a constant as $T$ increases. We also obtain a bound on the probability of the conditioning event,
+\begin{equation}\label{tail}
+          \PP(Z_T\le-vT)\le C T^{-7/6}(\log T)^{1/3}\exp(-T I(v))
+                                      \qquad(T\ge2).
+\end{equation}
+
+The exponential change of measure related to this event will be useful in its own right. Set
+\begin{equation}\label{tilt}
+ M_T(\lambda)=\E\exp(-\lambda Z_T),\quad
+ p(\lambda)=\lim_{T\to\infty}\frac1T\log M_T(\lambda),\qquad
+ \frac{\dd\QQ_{T,\lambda}}{\dd\PP}=\frac{\exp(-\lambda Z_T)}{M_T(\lambda)} .
+\end{equation}
+
+\begin{main}\label{tilted}
+For $\lambda>0$,
+\begin{equation}\label{pref}
+             M_T(\lambda)\asymp (1+T)^{-1}\exp(Tp(\lambda)).
+\end{equation}
+Under $\QQ_{T,\lambda}$ the paths $\sqrt{\lambda/T}\,Y_{T\,\cdot}$ converge in law to $\BB$, with the same bound on the error as in Theorem~\ref{bridge}. The estimates are uniform for $\lambda$ in compact subintervals of $(0,\infty)$.
+\end{main}
+
+There is a version with the duration fixed at one. For clarity write $I_D$ for the rate in the given field.
+\begin{main}\label{fixed}
+For a trip from zero to zero in time one, condition on $Z_1\le-R$. As $R\to\infty$,
+\begin{equation}\label{large}
+         \left(\sqrt{I_D'(R)}\,Y,\ I_D'(R)(-Z_1-R)\right)
+                         \ \Longrightarrow\ (\BB,E).
+\end{equation}
+If $D$ is self-similar of exponent $\chi$, then $I_D(R)=I_D(1)R^{1/(1-\chi)}$ for $R>0$.
+\end{main}
+
+Thus, for example, an exponent of $7/29$ as in the conjecture of Oliveira~\cite{O} would give transverse scale $R^{-7/44}$ under the hypotheses of the last sentence. The bridge limit alone does not identify the ordinary fluctuation exponent. Section~\ref{original} gives a version in the original metric, taking the large-distance limit first.
+
+\subsection{Related results and the argument}
+
+In one transverse dimension Liu~\cite{Liu} proved a Gaussian limit for the position of a geodesic in the directed landscape conditioned to have large length. Ganguly, Hegde and Zhang~\cite{GHZ} proved a Brownian bridge limit for the whole path and a corresponding result for the continuum directed polymer. For the upper tail large deviation principle of the directed landscape see Das, Dauvergne and Vir\'ag~\cite{DDV}. In comparing the two settings one should reverse the sign of the cost. The fast event here corresponds to an upper tail for a maximization problem. The use of coalescence and disjoint occurrence in this question is central in~\cite{GHZ}. See also their correlation inequalities~\cite{BK}.
+
+We first prove that after the last meeting of two paths there is an exponential penalty for each unit of time spent apart, when each path has half the exponential weight in~\eqref{tilt}. This leads to~\eqref{pref}, including the power of $T$, and to the estimate that matters for changes of slope. Under $\QQ_{T,\lambda}$, a competitor displaced by a large amount $r$ at a given cut must typically pay at least $cr$ extra. This linear bound will dominate the effect of small changes of slope.
+
+We next shift the positions at a growing number of time cuts. The linear penalty prevents any large change in the minimizing path in the old coordinates. The change in its cost can therefore be expressed with small error by completing a square. Integrating over the shifts makes the new positions Gaussian in coordinates given by the kinetic energy. When we impose the inequality on the cost, the Gaussian weight cancels and leaves uniform measure on a ball. Its dimension grows with $T$. The directions in this ball give the bridge, and the distance to its boundary gives the independent extra saving. To pass to a rare event it is important to keep multiplicative errors in this argument.
+
+\section{The fields and the two rate functions}\label{models}
+
+\subsection{The limit laws}
+
+Let $\tau$ be the cost of a path of least integrated density in $\R\times\R^2$ with density $\sigma(f*\W)$, where $\W$ is white noise and $f$ is a smooth nonnegative radial function of positive integral supported in the unit ball. Assume $\sigma$ is positive, bounded and bounded away from zero, with two bounded continuous derivatives and $\sigma'$ of one strict sign. Normalize the time constant to be one. Set
+\[
+     a(n)=\svar{\tau((0,0),(n,0))},\qquad w_n=\sqrt{na(n)} .
+\]
+Take any subsequential limit $D$ as $n\to\infty$ in law locally uniformly at positive time gaps of
+\begin{equation}\label{model}
+           \frac{\tau((ns,w_n x),(nt,w_n y))-n(t-s)}{a(n)} .
+\end{equation}
+In addition to these limits include, for every $h>0$, their rescalings
+\begin{equation}\label{scale}
+ D^{[h]}_{s,t}(x,y)=\frac{D_{hs,ht}(\sqrt{hA(h)}\,x,\sqrt{hA(h)}\,y)}{A(h)},
+                \qquad A(h)=\ps{Z_h},
+\end{equation}
+where $\ps X=\inf\{b>0:\E\exp(|X|/b)\le2\}$. This is our class of fields. The estimates are uniform under the changes of units in~\eqref{scale}.
+
+We specify the inputs from earlier manuscripts. The application to~\eqref{model} uses their proposed proofs. Theorems~A--C of~\cite{Pu} give tightness in~\eqref{model} and, with fixed $0<d_0\le d_1<1$,
+\begin{equation}\label{growth}
+        A(1)\asymp1,\qquad
+        c(t/s)^{d_0}\le A(t)/A(s)\le C(t/s)^{d_1}
+                                           \qquad(0<s\le t).
+\end{equation}
+We use the following properties from~\cite[\S2]{D} and~\cite[\S\S2--4]{B}.
+\begin{enumerate}
+\item The costs compose by minimizing over intermediate positions. They are stationary in time and invariant under time reversal with endpoints exchanged. Layers of disjoint time interiors are independent. The correction
+\[
+            S_{s,t}(x,y)=D_{s,t}(x,y)-\frac{|y-x|^2}{2(t-s)}
+\]
+is invariant in law under simultaneous translation of the positions by an affine function of their respective times. The costs are positively associated.
+\item The action $\act(X)$ of a path is the supremum of its partition sums of costs. Actions are additive and continuous in the cut times along paths of finite action. A minimizer exists between any two endpoints, almost surely unique for each fixed pair. We can work with measurable selections, using compact sublevels of action on bounded sets of endpoints. Such selections can, for example, be made by successively minimizing coordinates at a countable dense set of times.
+\item On a given time interval of length $l$, with $R(l)=\max(l^{d_0},l^{d_1})$, all corrections on subintervals satisfy
+\begin{equation}\label{mod}
+ |S_{s,t}(x,y)|\le U R(l)\,z^{d_0}
+       \big(1+|\log z|+\log(2+(|x|+|y|)/\sqrt{lR(l)})\big)^C,\qquad
+           z=(t-s)/l ,
+\end{equation}
+where $\PP(U>r)\le C\exp(-cr^c)$ for $r\ge1$. On bounded durations the axial costs have uniformly bounded exponential moments of every fixed order. These estimates follow by the cell bounds and dyadic interpolation using~\eqref{growth}.
+\item For each $H>0$ one has $\PP(Z_1<-H)\ge c_H>0$. To see uniformity, take a record maximizing $(1/u)^\rho A(u)$ over $u\le1$ with $0<\rho<d_0$. By~\eqref{growth} it is bounded below. Use the fast crossing at a record in~\cite[Lemma~2.2]{D}, uniform by~\cite[Lemma~10.1]{Pu}, and join an independent trip on the remainder with bounded cost.
+\end{enumerate}
+We justify the disjoint path comparison used here in Section~\ref{tree}. The other large deviation input, from~\cite[Theorem~C and \S4]{H}, uses precisely the estimates above. It gives the existence of $I$, which is convex and nondecreasing, vanishes on $(-\infty,0]$, is uniformly positive on $[a,\infty)$ for each $a>0$, and satisfies
+\begin{equation}\label{halves}
+          TI(v)\le-\log\PP(Z_T\le-Tv)
+                           \le TI(v)+C_B\log(2+T)
+                      \qquad(T\ge1,\ |v|\le B).
+\end{equation}
+Its values on bounded sets are uniformly bounded, also by the unit-time trials.
+
+\subsection{Exponential moments and a change of endpoints}
+
+For $\lambda$ in a fixed compact subinterval of $(0,\infty)$, composition gives $M_{t+s}\ge M_t M_s$, with the argument $\lambda$ suppressed. Also $M_t\ge c$ on every bounded range of durations by the point estimates. Put $M_0=1$.
+
+Here is a useful estimate allowing both times and positions to vary. Take two windows of times $[a,a+b]$, $[d,d+b]$ with $a\le d$ and $0\le b\le b_0$ fixed. The positions in them are within bounded distance of $x$ and $y$, respectively. Let $V$ be the infimum of all costs between the two windows in increasing time, allowing also the zero cost at an identical point of the two windows. For $l=d-a$,
+\begin{equation}\label{extension}
+       \E\exp(-\lambda V)
+        \le C M_{l+c_*}(\lambda)
+                 \exp\left(-\frac{\lambda |x-y|^2}{2(l+c_*)}\right)
+\end{equation}
+with any fixed $c_*\ge b_0+2$. Constants may depend on the window bounds and $c_*$. Extend from $(a-1,x)$ to the initial points, and from the final points to $(d+c_*-1,y)$. All such connectors have bounded cost with probability at least $1/2$ by~\eqref{mod}. On this event the cost between the two fixed endpoints is at most $V+C$. Both the indicator of the event and $\exp(-\lambda V)$ are decreasing in the costs. Apply positive association, first with truncation, then use affine invariance. The tests use only countably many costs by continuity at positive gaps. The same proof allows either window to be a single point and the time extension to be made entirely at the other end.
+
+For $b$ in any fixed bounded positive range,
+\begin{equation}\label{bounded}
+                 M_{t+b}(\lambda)\asymp M_t(\lambda)
+                           \qquad(t\ge0).
+\end{equation}
+Only the upper bound needs proof. For $t>3$ cut at $t-2$, covering its plane by unit squares centered at $j\in\Z^2$. The exponential of the negative minimum is bounded by the sum over squares of the products of the two free endpoint weights. These weights are independent across the cut. For the first extend by two to time $t$ in~\eqref{extension}. For the second use the bounded duration and~\eqref{extension}, getting a factor $C\exp(-c|j|^2)$. Sum over $j$. For small $t$ use the fixed exponential moments.
+
+Divide a trip of duration $kt$ into $k$ pieces, $t\ge1$. Again sum over square labels at intermediate cuts. By independence and~\eqref{extension}--\eqref{bounded}, each step of the sum costs at most
+\[
+        C M_t(\lambda)\sum_{j\in\Z^2}
+                      \exp(-c|j|^2/t)\le C' t M_t(\lambda).
+\]
+Thus $M_{kt}\le (C'tM_t)^k$. At $t=1$ this gives an exponential upper bound for $M_k$. Supermultiplicativity and the bounded remainder estimate prove existence and finiteness of $p$ in~\eqref{tilt}, with $p(\lambda)=\sup_{t>0}t^{-1}\log M_t(\lambda)$. Taking $k$th roots for arbitrary $t\ge1$ proves one side of Theorem~\ref{tilted},
+\begin{equation}\label{half}
+       \frac{c}{1+t}\exp(tp(\lambda))\le M_t(\lambda)
+                          \le\exp(tp(\lambda))\qquad (t\ge0).
+\end{equation}
+
+\subsection{The cost of separating two paths}
+
+For $\lambda>0$ the two rates are dual,
+\begin{equation}\label{dual}
+                   p(\lambda)=\sup_{v\ge0}\{\lambda v-I(v)\}.
+\end{equation}
+The lower bound follows from a single threshold. For the upper bound, discard $-Z_T/T$ above a sufficiently large constant using~\eqref{half} at $2\lambda$. For the bounded positive range use~\eqref{halves} on a finite mesh and then refine. The nonpositive range contributes at most one to $M_T$. This proves~\eqref{dual}, since $I(0)=0$.
+
+For $\lambda$ in any compact subinterval of $(0,\infty)$ we have
+\begin{equation}\label{gap}
+              p(\lambda)\ge c,\qquad
+              p(\lambda)-2p(\lambda/2)\ge c'>0 .
+\end{equation}
+For the first bound choose $t$ large and fixed. By the unit-time fast trial in the units of $t$, $M_t\ge c_1\exp(\lambda A(t))$. Use the lower growth bound in~\eqref{growth}. Also $p(u)/u\to0$ uniformly as $u\downarrow0$. Indeed in~\eqref{dual} restrict to $v\le\eta$ at a cost of at most $\eta u$ in the supremum, since $I(v)/v\ge I(\eta)/\eta$ for $v\ge\eta>0$. By convexity $p(\lambda/2)$ lies below the chord from $u$ to $\lambda$ for $0<u<\lambda/2$. Fixing a sufficiently small $u$ proves the second bound of~\eqref{gap}.
+
+If $\lambda\in\partial I(v)$ is any supporting slope at $v>0$, then
+\begin{equation}\label{slope}
+      p(\lambda)=\lambda v-I(v),\qquad 0<c\le\lambda\le C
+\end{equation}
+uniformly for $v$ in a compact subinterval of $(0,\infty)$. Use $I(v)/v$ for a lower bound and the secant to a larger point for the upper bound. With
+\begin{equation}\label{weight}
+      g=\lambda(Z_T+Tv),\qquad F(g)=\exp(g)\one_{\{g\le0\}},
+          \qquad \Pi=\E_{\QQ_{T,\lambda}} F(g),
+\end{equation}
+we have the exact identity
+\begin{equation}\label{denom}
+      \PP(Z_T\le-Tv)=M_T(\lambda)\exp(-\lambda T v)\Pi,\qquad
+                              \Pi\ge T^{-C}\quad(T\ge2).
+\end{equation}
+For the inequality use the upper bound in~\eqref{half} and~\eqref{halves}. The polynomial size of $\Pi$ will allow us to tolerate arbitrarily small inverse power errors before conditioning.
+
+\section{Two trips from the same point}\label{tree}
+
+Write $C_x=x+[-1/2,1/2]^2$ for a closed square and put
+\[
+           V_t(x)=\inf_{u\in C_x}D_{0,t}(0,u).
+\]
+Our main estimate in this section is the following.
+\begin{proposition}\label{pair}
+For $t\ge1$ and $x,y\in\R^2$,
+\begin{equation}\label{pairineq}
+  \E\exp\left(-\tfrac\lambda2(V_t(x)+V_t(y))\right)
+     \le C M_t(\lambda)
+       \exp\left(-c|x-y|-\frac{c|x+y|^2}{t}\right).
+\end{equation}
+As before $\lambda$ ranges over a compact subinterval of $(0,\infty)$.
+\end{proposition}
+
+\subsection{The disjoint path comparison}
+
+We need a version of~\cite[Lemma~3.3]{B} for up to three paths. Specify compact endpoint windows in space-time for each of finitely many paths, each to be traversed in increasing time, and a strict upper bound on its action. The probability of finding paths of positive duration passing the tests with disjoint space-time graphs is at most the product of the individual probabilities of passing the tests with arbitrarily small positive slack in the windows and thresholds. Individual tests may use the unrestricted cost between their endpoints.
+
+Here are details. Require first that the graphs lie in a bounded box, with durations and mutual separations at least $\delta>0$. Every witnessing family gives lists of positions on fine time meshes by cutting inwards. Their costs on the grids are bounded by the actions on the shortened intervals, converging to the original actions. Use a small part of the slack for the endpoints and costs, and require separation of the linear interpolations greater than $\delta/2$, with all increments smaller than $c_0\delta$ for a small absolute $c_0$. With strict tests, positions can be chosen from countable dense sets. The union of these list events at a fixed mesh is open in the continuous cost field.
+
+In the approximating metrics~\eqref{model}, restrict each step of such a list to a small neighborhood of its segment, say of radius $\delta/10$ in the scaled coordinates. The probability of changing even one step cost in this test tends to zero as the mesh tends to zero after the limit superior in the original scale. This is the short-step localization argument of~\cite[Lemma~3.1]{B}. It applies here with any fixed short-time exponent from the scale bounds of~\cite{Pu}. More explicitly, on a mesh of size $s$ cover the bounded positions by cells of side $s^{(1+d_0)/2}$. The excess Euclidean cost at transverse distance a fixed fraction of $\delta$ is of order at least $\delta^2/s$ in cost units for small $s$. The cell estimate at this duration has error scale $O(s^{d_0})$. The resulting bound is $C_\delta s^{-C}\exp(-c_\delta/s^{1+d_0})$ by the exit comparison of~\cite[\S2]{B}. Longitudinal excursions are $O(s)$ by the deterministic density bounds, and one may decrease $c_0$ depending on those bounds to cover the extension of each chord over the excursion. Equivalently one can first pass to limits along records as in~\cite[\S10]{Pu} and make a fixed change of units. The constants for localization need only hold for the given limit law.
+
+The restricted tests in any admissible tuple therefore depend on separated noise regions, since the original convolution has bounded range. For a finite number of lists, condition on white noise integrals over small cubes and approximate each event by thresholding its conditional probability at $1/2$. These approximations converge in probability on refinement and are monotone in a common direction in independent real coordinates, with disjoint coordinate sets in every admissible tuple. This uses $f\ge0$ and the monotonicity of $\sigma$. Split each coordinate into separate independent copies for the different paths. With the other coordinates fixed, each admissible tuple tests at most one copy and all nonconstant tests are nested when the coordinate is shared. Thus splitting can only increase the probability of the union. After splitting drop the disjointness requirement. This argument is the comparison in~\cite[Lemma~2.2]{H}, following the coordinate method in~\cite{AB}. Exhaust the countable lists.
+
+Pass the open list test to the lower limit in the original metrics. On the independent side, drop the neighborhood restrictions and use the minimum between the list endpoints. Use closed bounds with a further part of the slack on compact endpoint sets at time gap at least $\delta/2$ to pass to the upper limit. Let the time mesh tend to zero, then remove the box and separation restrictions. Disjoint compact graphs have positive separation. This proves the comparison. The use of a strict threshold permits all tests to be made by this argument, or by projection with completed probability measures.
+
+\subsection{The last meeting}
+
+\begin{proof}[Proof of Proposition~\ref{pair}]
+For $|x-y|\le4$ use Cauchy--Schwarz and~\eqref{extension}--\eqref{bounded}. Otherwise select minimizing paths to the two squares, with a last meeting at time $s<t$. Before that meeting their actions are equal, and we use just one of the initial paths. Let $A_0$ be its action, and $A_1,A_2$ the two actions after the meeting. Assign the meeting to $s\in[k,k+1]$ and a square $C_j$, $j\in\Z^2$, by fixed half-open conventions.
+
+On the event of this assignment we bound the expectation of
+\[
+          \exp(-\lambda A_0-\lambda A_1/2-\lambda A_2/2).
+\]
+For $s>0$ shorten the first path slightly at its end and the last two slightly at their starts. The three graphs are disjoint, and the losses in position, time and action tend to zero. For any strict upper thresholds on the three actions, the probability of this event with the thresholds is bounded by the product of the probabilities for three separate connections. Allow, say, an extra unit in each threshold, and an enlargement by two in time and space in the meeting and outer endpoint windows. The comparison just proved applies. For $s=0$ use just the two final paths with shortened starts and a factor one for the empty initial path of cost zero. At $k=0$ allow the zero connection in the first test whenever the windows include the starting point.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.86cm,font=\small,>=Latex]
+\fill[shell] (4.12,-.64) rectangle (5.16,.65);
+\draw[level,dashed] (4.12,-1.69)--(4.12,1.76);
+\draw[level,dashed] (5.16,-1.69)--(5.16,1.76);
+\draw[level] (10.4,-1.69)--(10.4,1.76);
+\draw[thick] (0,-.28) .. controls (1.4,.6) and (1.6,-1.1)..(2.6,-.46)
+ .. controls (3.2,-.12) and (3.83,.5)..(4.72,.09);
+\draw[thick,outward] (4.72,.09) .. controls (5.75,-.03) and (5.95,1.37)..(7.7,.98)
+ .. controls (8.5,.72) and (9.5,1.59)..(10.4,1.26);
+\draw[thick,inward] (4.72,.09) .. controls (5.38,-.2) and (6.15,.42)..(7.8,-1.02)
+ .. controls (8.42,-1.56) and (9.55,-.58)..(10.4,-1.08);
+\fill (4.72,.09) circle (2.1pt);
+\fill (0,-.28) circle (1.7pt);
+\node[left] at (0,-.28) {$0$};
+\draw[outward,line width=2.8pt] (10.4,.98)--(10.4,1.54);
+\draw[inward,line width=2.8pt] (10.4,-1.36)--(10.4,-.8);
+\node[right] at (10.57,1.26) {$C_x$};
+\node[right] at (10.57,-1.08) {$C_y$};
+\node at (2.1,.42) {weight $\lambda$};
+\node[outward] at (7.23,1.56) {weight $\lambda/2$};
+\node[inward] at (7.23,-1.59) {weight $\lambda/2$};
+\node[below] at (4.12,-1.72) {$k$};
+\node[below] at (5.16,-1.72) {$k+1$};
+\node[below] at (10.4,-1.72) {$t$};
+\node at (4.65,.99) {$C_j$};
+\end{tikzpicture}
+\caption{At the last meeting, two optimizers have paid the same amount to reach the marked point. The initial cost thus receives the full exponential weight. Shortening the three arcs at this point gives disjoint witnesses.}
+\label{fig:tree}
+\end{figure}
+
+Integrate the three bounds in the thresholds by writing each exponential as the integral of the indicator that it exceeds a positive level. Strict inequalities suffice. By~\eqref{extension}, with a fixed sufficiently large $b$, the required expectation on this assignment is at most
+\begin{equation}\label{last}
+ C M_{k+b}(\lambda) M_{t-k+b}(\lambda/2)^2
+ \exp\left(-\frac{\lambda|j|^2}{2(k+b)}
+       -\frac{\lambda(|x-j|^2+|y-j|^2)}{4(t-k+b)}\right).
+\end{equation}
+Here and below the constant absorbs all fixed enlargements. If an endpoint window is one-sided in time, use the larger rectangular window about the nominal time in~\eqref{extension}. The windows used here are all of bounded size. The extension estimate uses the field also at times before zero and after $t$.
+
+Put $l=t-k$. Summing the Gaussian factor over $j$ costs at most
+\[
+ C(1+l)\exp\left(-c\,\frac{|x-y|^2}{1+l}
+                         -c\,\frac{|x+y|^2}{t}\right).
+\]
+Indeed use the parallelogram identity at $(x+y)/2$, retain half of the two remaining squares to control its displacement from zero, and sum the other half of the final square. By supermultiplicativity,~\eqref{bounded},~\eqref{half} and~\eqref{gap},
+\begin{align*}
+ \frac{M_{k+b}(\lambda) M_{l+b}(\lambda/2)^2}{M_t(\lambda)}
+ &\le C\,\frac{M_l(\lambda/2)^2}{M_l(\lambda)}
+       \le C(1+l)\exp(-c l).
+\end{align*}
+Sum over $0\le k\le\lfloor t\rfloor$. Half of the exponential in $l$ together with the separation term gives exponential decay in $|x-y|$. This proves~\eqref{pairineq}.
+\end{proof}
+
+
+\subsection{The factor in the Laplace transform}
+
+Join two independent layers of duration $t$. At the central plane use points $x\in R\Z^2$ with $|x|\le\sqrt t$, where $R$ will be large and fixed. Put
+\[
+        L_x=\exp\big(-\lambda(D_{0,t}(0,x)+D_{t,2t}(x,0))\big).
+\]
+We have $\E L_x\ge c M_t(\lambda)^2$ by affine invariance. By~\eqref{pairineq}, time reversal and independence,
+\[
+       \E\min(L_x,L_y)\le\E\sqrt{L_x L_y}
+                      \le C M_t(\lambda)^2\exp(-c|x-y|).
+\]
+The maximum is at least the sum minus the sum of the pairwise minima. Take $R$ so large that for each $x$ the total pair error against other points is at most half the first bound. We obtain
+\[
+                    M_{2t}(\lambda)\ge c t M_t(\lambda)^2
+                                         \qquad(t\ge1)
+\]
+with a smaller constant. Writing $B_t=(c/2)t M_t$, we get $B_{2t}\ge B_t^2$. Iterate and take roots to obtain $B_t\le\exp(tp(\lambda))$. This proves~\eqref{pref} in view of~\eqref{half}.
+
+\subsection{The price of displacement at a cut}
+
+From now on abbreviate $\QQ_{T,\lambda}$ to $\QQ$. A competing path $X$ on $[0,T]$ has the same two zero endpoints as $Y$. Put $e(X)=\act(X)-Z_T$.
+
+\begin{lemma}\label{close}
+There are $c_*,c>0$ such that at any fixed $1\le t\le T-1$ and $r\ge1$,
+\begin{equation}\label{displace}
+ \QQ\big\{\text{some }X:\ |X_t-Y_t|\ge r,\
+                   e(X)\le c_*|X_t-Y_t|\big\}
+                           \le C\exp(-cr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each $x\in\Z^2$ let $L_x$ now be the exponential of $-\lambda$ times the sum of the two minimum costs to and from $C_x$ at time $t$. We use separate minimizations on the two layers. Let $Y_t\in C_x$ and $X_t\in C_y$. On the event in~\eqref{displace},
+\[
+      \exp(-\lambda Z_T)
+        \le \sqrt{L_x L_y}\exp\left(\tfrac{\lambda}2 c_*(|x-y|+2)\right).
+\]
+Apply~\eqref{pairineq} separately to the two layers. If $b=t(T-t)/T$, the expectation of the square root divided by $M_T$ is at most
+\[
+       \frac{C}{b}\exp(-c|x-y|-c|x+y|^2/b)
+\]
+by~\eqref{pref}. Take $c_*$ small enough, sum over $x$ for given $x-y$ using $b\ge1/2$, and then over $|x-y|\ge r-2$. This proves the lemma.
+\end{proof}
+
+\section{Shifting all the cuts}\label{mesh}
+
+\subsection{Coordinates and an exact inequality}
+
+Choose a partition of $[0,T]$ into $k$ pieces. The vector space of piecewise affine paths on this mesh with zero endpoints has dimension $m=2(k-1)$. Equip it with the inner product
+\[
+                  \lambda\int_0^T \dot X_t\cdot\dot X'_t\,\dd t.
+\]
+Use any orthonormal basis. Denote by $h_b$ the polygon with coordinate vector $b\in\R^m$. For a continuous path $X$ with the same endpoints denote by $x(X)$ the vector of its polygonal interpolation, and put $x=x(Y)$. If $G$ is a standard Gaussian vector in $\R^m$, then $\sqrt{\lambda/T}\,h_G(T\,\cdot)$ has the law of the interpolation of $\BB$ on the scaled mesh. This follows directly by writing the density in the node positions, proportional to the exponential of minus half the sum of squared displacements divided by the successive durations in bridge units. Also
+\begin{equation}\label{emb}
+                  \sup_{t\le T}\sqrt{\lambda/T}\,|h_b(t)|
+                                                    \le |b|.
+\end{equation}
+
+Translate the positions of the correction $S$ separately on each interval by the affine shift $h_b$ and compose to obtain the shifted field $D^b$. By time independence and affine invariance this is a measure-preserving action for $\PP$. In the convention that a path $X$ becomes $X+h_b$, its action obeys
+\begin{equation}\label{shear}
+             \lambda\act^b(X+h_b)=\lambda\act(X)
+                          + b\cdot x(X)+\tfrac12|b|^2.
+\end{equation}
+Indeed, on each piece the linear term in the kinetic energy telescopes, as in~\cite[\S2]{B}. Let $Z_T^b,Y^b,x_b$ be the cost, path and coordinates in this field, and set
+\[
+               \Delta_b=\lambda(Z_T^b-Z_T).
+\]
+Testing with $Y$ and using invariance gives
+\begin{equation}\label{mgf}
+        \Delta_b\le b\cdot x+|b|^2/2,\qquad
+        1=\E_\QQ \exp(-\Delta_b),\qquad
+        \E_\QQ\exp(-b\cdot x)\le\exp(|b|^2/2).
+\end{equation}
+No error occurs in this Gaussian upper bound, for any mesh or parameter. In particular
+\begin{equation}\label{normtail}
+        \E_\QQ\exp(|x|^2/4)\le 2^{m/2}
+\end{equation}
+by integrating~\eqref{mgf} with $b$ a standard Gaussian divided by $\sqrt2$.
+
+Let $\scal(s)=\sqrt{\lambda/T}\,Y_{Ts}$ for $s\in[0,1]$. By choosing a partition including two given times and testing the linear functional of the two positions, \eqref{mgf} gives Gaussian upper tails for every increment, with variance bound the time difference in bridge units. In particular on an equal mesh of $k$ pieces, for $u\ge1$,
+\begin{equation}\label{interp}
+       \QQ\big\{\norm{\scal-\scal^{(k)}}_\infty>C u/\sqrt k\big\}
+                        \le C k\exp(-cu^2),
+\end{equation}
+where $\scal^{(k)}$ is the polygonal interpolation. At the $j$th dyadic subdivision use thresholds $u(1+j)2^{-j/2}/\sqrt k$ on consecutive increments and sum over levels. The same proof applies to $\BB$.
+
+\subsection{Almost equality for many shifts}
+
+Use equal pieces, with $2\le k\le T^{1/3}$ and $T$ large. Fix $R_0>0$ large and an arbitrarily large constant $A_0$. Put $r=C_{A_0}\log T$. By Lemma~\ref{close} and a union bound, with $\QQ$-probability at least $1-T^{-A_0}$ every competitor displaced by $u\ge r$ at any interior node pays more than $c_* u$ in excess action. Simultaneously for $|b|\le R_0\sqrt m$, every shifted optimizer pulled back to the original coordinates,
+\[
+                              X=Y^b-h_b,
+\]
+is within $r$ of $Y$ at every node. In fact if their largest node displacement is $u$, then
+\[
+       |x(X)-x|\le 2\sqrt\lambda\, k u/\sqrt T,\qquad
+         \lambda e(X)\le b\cdot(x-x(X))
+                  \le C k^{3/2}u/\sqrt T .
+\]
+The first bound follows by summing squared increments on the mesh. The second uses~\eqref{shear}. We henceforth require $k^{3/2}/\sqrt T$ sufficiently small in terms of $R_0$ and the constants in Lemma~\ref{close}. If $u\ge r$ there is a contradiction at a maximizing node.
+
+It follows that, with
+\begin{equation}\label{errors}
+                 d=C k\log T/\sqrt T,\qquad
+                 \eta=C k^{3/2}\log T/\sqrt T ,
+\end{equation}
+one has
+\begin{equation}\label{both}
+       |x_b-x-b|\le d,\qquad
+       |\Delta_b-b\cdot x-|b|^2/2|\le\eta .
+\end{equation}
+Indeed the error in the minimum in~\eqref{shear} is bounded by $|b|\,|x(X)-x|$. These same estimates hold if the shifted field, in place of the old one, has the conclusion excluding competitors. Apply the argument there with shift $-b$ and use the first estimate to rewrite the linear term, increasing the constant in $\eta$. This second use is important since the law after the shift is weighted differently.
+
+
+\subsection{An averaging identity}
+
+Write $\phi_m$ for the standard Gaussian density in dimension $m$. Let
+\[
+           g=\lambda(Z_T+Tv),\qquad H=|x|^2/2-g.
+\]
+We do not yet need $\lambda$ to be a supporting slope. On pairs consisting of a field and a shift $b$, consider the two probability measures
+\begin{align}
+  \dd\mu &=\exp(-\Delta_b)\phi_m(x_b-b)\,\dd b\,\dd\QQ,\label{lhs}\\
+  \dd\nu &=\phi_m(x+b)\,\dd b\,\dd\QQ .\label{rhs}
+\end{align}
+Under $\mu$, $(x_b,g+\Delta_b)$ has the law of $(x,g)$ under $\QQ$. Indeed, for each fixed $b$, transforming the field in $\exp(-\Delta_b)\dd\QQ$ gives $\dd\QQ$, and the Gaussian factor then integrates to one in $b$. Under $\nu$, $G=x+b$ is standard Gaussian independent of the original field. The identity
+\[
+        \phi_m(x)\exp(-b\cdot x-|b|^2/2)=\phi_m(x+b)
+\]
+suggests comparing the measures directly.
+
+\begin{lemma}\label{gaussian}
+Fix $A_0$ and take $k\ge(\log T)^2$ with $k\le T^{1/3}$ and $\eta$ as in~\eqref{errors} sufficiently small. Outside a common set of measure at most $C T^{-A_0}$ for both $\mu$ and $\nu$,
+\begin{align}
+       &\exp(-C\eta)\le\dd\mu/\dd\nu\le \exp(C\eta),\label{compare}\\
+       &|x_b-G|\le d,\qquad
+           \big|g+\Delta_b-(|G|^2/2-H)\big|\le\eta .
+                                                        \label{pairg}
+\end{align}
+All constants can be fixed before choosing $k,T$.
+\end{lemma}
+
+\begin{proof}
+Under $\nu$ the original field has law $\QQ$ and $b$ is a standard Gaussian minus $x$. Under $\mu$ the shifted field has law $\QQ$ and $b$ is $x_b$ minus a standard Gaussian independent of that field. Thus for sufficiently large fixed $R_0$, the event $|b|>R_0\sqrt m$ has measure at most $C\exp(-cm)$ under both laws by~\eqref{normtail}. Under $\nu$ we may require $|x|\le R_0\sqrt m$ and the successful test for the original field above~\eqref{errors}. Under $\mu$ we may instead require $|x_b|\le R_0\sqrt m$ and the successful test for the shifted field. Take the union of these two good sets inside the bound on $b$. On this union~\eqref{both} holds and $|x|\le 3R_0\sqrt m$. The log density ratio from~\eqref{lhs}--\eqref{rhs} is bounded in absolute value by
+\[
+                    \eta+C \sqrt m\,d+C d^2\le C'\eta .
+\]
+This proves~\eqref{compare}. Equation~\eqref{pairg} is~\eqref{both} with the square completed.
+\end{proof}
+
+Taking $k=\lfloor T^{1/4}\rfloor$, the lemma and~\eqref{emb} imply the conclusion for the path under $\QQ$ in Theorem~\ref{tilted}. Indeed the mesh path differs in bounded Lipschitz tests from the interpolation of a Brownian bridge by at most $C(d+\eta+T^{-A_0})$. The errors of interpolation for both are $O(\sqrt{\log T/k})$ by~\eqref{interp}. This proves Theorem~\ref{tilted}. \qed
+
+\section{Conditioning on the arrival time}\label{hard}
+
+Fix a supporting slope $\lambda$ as in~\eqref{slope}. Continue to take $k=\lfloor T^{1/4}\rfloor$ at first. All polynomial error bounds before conditioning will use $A_0$ larger by at least ten than the exponent in the lower bound on $\Pi$ in~\eqref{denom}.
+
+\subsection{Uniform measure on a ball}
+
+Let $a=m/2=k-1$ and define
+\begin{equation}\label{volume}
+              w_a(h)=\frac{\exp(-h)h_+^a}{a!}.
+\end{equation}
+Consider the unnormalized measure on the original field and a vector $G$ given by
+\begin{equation}\label{ideal}
+      \dd\QQ\,(2\pi)^{-a}\exp(-H)\one_{\{|G|^2/2\le H\}}\,\dd G .
+\end{equation}
+Its mass is $\E_\QQ w_a(H)$ by the ball volume formula. Under this measure given the field the vector $G$ is uniform on the ball, wherever the conditional mass is positive.
+
+In fact the law of $(x,-g)$ under the conditioning of Theorem~\ref{bridge} is close to the law of $(G,H-|G|^2/2)$ under~\eqref{ideal} after normalization. We give the error estimate carefully. Write
+\[
+       B_\psi=\E_\QQ\big[F(g)\,\psi(x,-g)\big],
+\]
+where $\psi$ takes values in $[0,1]$ and is one-Lipschitz in the sum of the Euclidean and absolute distances. By~\eqref{lhs} this is the integral of $F(g+\Delta_b)\psi(x_b,-g-\Delta_b)$ against $\mu$. On the good set of Lemma~\ref{gaussian}, replacing $\mu$ by $\nu$ and the exponential factor $\exp(g+\Delta_b)$ by $\exp(|G|^2/2-H)$ costs a multiplicative factor between $\exp(-C\eta)$ and $\exp(C\eta)$. We can bound the indicator from above by the ball $|G|^2/2\le H+\eta$ and from below by the ball $|G|^2/2\le H-\eta$. In each integral the change in $\psi$ is at most $d+\eta$. Removing the exceptional set in both comparisons costs at most $C T^{-A_0}$ in absolute value since the exponential is at most $\exp(\eta)$ on the enlarged ball. After cancellation with the Gaussian density we have exactly the weight in~\eqref{ideal}, with these two possible changes in the ball.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.08cm,y=1cm,font=\small,>=Latex]
+\begin{scope}[xshift=-3.65cm]
+\draw[level,->] (-2.25,0)--(2.28,0) node[right] {$u$};
+\draw[level,->] (0,-.12)--(0,2.52);
+\fill[shell] (-1.72,0) --plot[domain=-1.72:1.72,samples=60] (\x,{2*exp(-.5*\x*\x)})--(1.72,0)--cycle;
+\draw[outward,thick] plot[domain=-2.1:2.1,samples=60] (\x,{2*exp(-.5*\x*\x)});
+\foreach \x in {-1.72,1.72} \draw[level,dashed] (\x,0)--(\x,2.17);
+\node at (0,-.46) {Gaussian density};
+\end{scope}
+\draw[->,thick] (-1.02,1.1)--(1.02,1.1);
+
+\node[above] at (0,1.17) {$\times\exp(|u|^2/2-H)$};
+\begin{scope}[xshift=3.65cm]
+\fill[inward!12] (-1.72,0) rectangle (1.72,1.18);
+\draw[level,->] (-2.25,0)--(2.28,0) node[right] {$u$};
+\draw[level,->] (0,-.12)--(0,2.52);
+\draw[inward,thick] (-1.72,0)--(-1.72,1.18)--(1.72,1.18)--(1.72,0);
+\foreach \x in {-1.72,1.72} \draw[level,dashed] (\x,1.18)--(\x,2.17);
+\node at (0,-.46) {constant density in the ball};
+\end{scope}
+\end{tikzpicture}
+\caption{A section through the origin, with vertical scales chosen separately. The dashed lines indicate the constraint $|u|^2/2\le H$. Its radius depends on the original field.}
+\label{fig:ball}
+\end{figure}
+
+The two bounding masses are $\exp(\pm\eta)\E_\QQ w_a(H\pm\eta)$. We use the elementary estimates
+\begin{equation}\label{stirling}
+      \sup_h w_a(h)\le C/\sqrt a,\qquad
+      \sup_{|h-a|\ge u}w_a(h)
+           \le (C/\sqrt a)\exp\big(-c\min(u^2/a,u)\big)
+                                      \qquad (u\ge0).
+\end{equation}
+These follow by Stirling's bounds at $a$ and the ratio to that value. Thus, outside
+\begin{equation}\label{shell}
+                     |H-a|\le C_{A_0}\sqrt{a\log T},
+\end{equation}
+the two masses and that of~\eqref{ideal} are $O(T^{-A_0})$. On~\eqref{shell} the ratio of either bounding weight to $w_a(H)$ is $(1\pm\eta/H)^a=1+O(\eta)$. Comparing first with $\psi=1$ gives
+\[
+                   \Pi=(1+O(\eta))\E_\QQ w_a(H)+O(T^{-A_0}).
+\]
+Since the balls are nested, the same relative mass bound controls the entire shell between them. Dividing by $\Pi$ now proves the claimed comparison in bounded Lipschitz tests with error $O(d+\eta+T^{-A_0}/\Pi)$. General tests bounded by one follow by rescaling their range.
+
+
+\subsection{The direction and the extra saving}
+
+Under normalized~\eqref{ideal},~\eqref{shell} holds except on an event of probability $O(T^{-A_0}/\Pi)$. Independently of $H$ take a standard Gaussian vector $N$ in $\R^m$ and the mean-one exponential variable $E$, independently of each other. We can realize the uniform point by
+\begin{equation}\label{ball}
+           G=\frac{N}{|N|}\sqrt{2H}\exp(-E/m),\qquad
+           H-|G|^2/2=H\big(1-\exp(-E/a)\big).
+\end{equation}
+The first identity is the radial distribution of uniform volume in dimension $m$. On~\eqref{shell} the mean absolute difference of the second expression from $E$, conditionally on $H$, is at most $C\sqrt{\log T/k}$ by the first two moments of $E$. In the first expression the random factor multiplying $N$ differs from one in mean square by at most $C\log T/k$. For example, for $R=|N|/\sqrt m$, use $\E(R^2-1)^2=2/m$ and $\E(R^{-2})=m/(m-2)$, or directly
+$\E(R^{-1}-1)^2\le\E((R^2-1)^2/R^2)=2/(m-2)$.
+
+The polygon associated to $N$ in bridge units has bounded second moment of its supremum, by the Gaussian bridge law. Cauchy--Schwarz therefore bounds the expected uniform distance between the polygons of $G,N$ by $C\sqrt{\log T/k}$ on~\eqref{shell}. Complete the Brownian interpolation independently of $E$. The error in doing so is of the same order. For the actual path use~\eqref{interp} with $u=C'\sqrt{\log T}$. The error probability after conditioning is bounded by the error there divided by $\Pi$, since $F\le1$. Finally~\eqref{emb} permits the bounded Lipschitz comparison of the last subsection to be applied to the mesh paths and extra savings. With $k=\lfloor T^{1/4}\rfloor$, the combined error is at most
+\[
+           C\big(\eta+d+\sqrt{\log T/k}+T^{-2}\big)
+                                \le C' T^{-1/8}\log T .
+\]
+This proves~\eqref{BB} with any supporting slope, without assuming differentiability. In particular two distinct positive slopes at the same $v$ would give different limits for the unscaled extra saving. Consequently $I$ is differentiable at every $v>0$.
+
+\section{Regularity of the rate}\label{regular}
+
+We now take more cuts, allowing a bounded factor of error in the volume calculation. Take
+\begin{equation}\label{more}
+            k=\lfloor c_0 T^{1/3}(\log T)^{-2/3}\rfloor
+\end{equation}
+with a sufficiently small fixed $c_0>0$. This makes $\eta$ in~\eqref{errors} as small a constant as needed. As above $\Pi\asymp\E_\QQ w_a(H)$, and~\eqref{stirling} gives $\Pi\le C/\sqrt a$. The upper bound~\eqref{tail} follows from~\eqref{denom} and~\eqref{pref}.
+
+\subsection{A larger change in the deadline}
+
+For $0\le r\le\sqrt{a\log T}$ put
+\[
+                 \Pi_r=\E_\QQ\big[\exp(g)\one_{\{g\le-r\}}\big].
+\]
+We claim
+\begin{equation}\label{larger}
+                \Pi_r\ge c \exp(-r-C\log T)\Pi .
+\end{equation}
+Use the lower comparison in Lemma~\ref{gaussian} and keep the field values satisfying~\eqref{shell}. On these values restrict the ball to $|G|^2/2\le H-r-\eta$. Its mass relative to that in~\eqref{ideal} is
+\[
+     \left(1-\frac{r+\eta}{H}\right)^a
+       \ge\exp\left(-r-C\left(1+r\sqrt{\frac{\log T}{a}}
+                                           +\frac{r^2}{a}\right)\right)
+       \ge\exp(-r-C'\log T).
+\]
+Here the constant defining~\eqref{shell} is fixed first, using only the lower power bound on $\Pi$ in~\eqref{denom}. Choose it large enough that the expected mass of~\eqref{ideal} on this set is at least $c\Pi$. This follows from the upper comparison for $\Pi$ and~\eqref{stirling}. In the lower comparison for $\Pi_r$ the absolute error for the exceptional set is at most $C\exp(-r)T^{-A_0}$ since the weight on the smaller ball is at most $\exp(-r)$. Choose $A_0$ larger than $C'$ plus the exponent in~\eqref{denom} and a fixed margin. Then choose $c_0$ in~\eqref{more} after $A_0$. This proves~\eqref{larger} with no dependence of the width in~\eqref{shell} on this last choice.
+
+\subsection{Estimating the derivative}
+
+The ratio $\Pi_r/\Pi$ equals the ratio of the two original probabilities at $v+r/(\lambda T)$ and $v$. Apply~\eqref{halves} and~\eqref{larger}. For all $v$ in a fixed compact subinterval of $(0,\infty)$ and $u\ge0$ with $\lambda Tu\le\sqrt{a\log T}$ we obtain
+\begin{equation}\label{smooth}
+           0\le I(v+u)-I(v)-I'(v)u\le C\log T/T .
+\end{equation}
+Use the upper bound in~\eqref{slope} and take $u=c T^{-5/6}$ with a suitable fixed $c>0$. By convexity at $v+u/2$,
+\[
+            0\le I'(v+u/2)-I'(v)
+                 \le 2C\log T/(Tu)
+                 \le C' u^{1/5}\log(2/u).
+\]
+All sufficiently small positive $u$ are swept out, since $T$ ranges over the reals. This proves the claimed local H\"older estimates and completes Theorem~\ref{bridge}. \qed
+
+\subsection{Changing the time unit}
+
+By~\eqref{growth} and continuity there exists $h\in(0,1)$ for each sufficiently large $R$ such that $A(h)/h=R$. Every such choice tends to zero as $R$ increases. In the field~\eqref{scale} take $T=1/h$ and $v=1$. The rates are related by
+\[
+       I_{D^{[h]}}(v)=h I_D\big(v A(h)/h\big),\qquad
+       I_{D^{[h]}}'(1)=A(h) I_D'(R).
+\]
+This gives exactly~\eqref{large} by the uniformity of Theorem~\ref{bridge}. In the self-similar case changing units by time $h$, cost $h^\chi$ and space $h^{(1+\chi)/2}$ preserves the law. Hence $I_D(v)=h I_D(vh^{\chi-1})$. This proves the last assertion of Theorem~\ref{fixed}. \qed
+
+
+\section{An observation in the original metric}\label{original}
+
+One can state an iterated limit in terms of the distribution of ordinary passage times, with no choice of limiting field in its formulation. Let $\tau_n=\tau((0,0),(n,0))$. Choose a minimizing path measurably and use the transverse positions at its first hits of the planes at depths $n j/\lceil n\rceil$, starting at the origin. Write $P_n$ for their linear interpolation on $[0,1]$ in the parameter $j/\lceil n\rceil$. Use unscaled transverse positions.
+
+For a fixed $R>0$ the early arrival event and the extra time saved on this event are
+\[
+           B_{n,R}=\{\tau_n\le n-Ra(n)\},\qquad
+           L_{n,R}=n-Ra(n)-\tau_n.
+\]
+Use the conditional quantile
+\[
+           b_{n,R}=\inf\{b\ge0:
+                  \PP(L_{n,R}>b\mid B_{n,R})\le\exp(-1)\}.
+\]
+It is positive and finite for all sufficiently large $n$ at each fixed $R$.
+
+\begin{corollary}\label{real}
+For every bounded Lipschitz function $\psi$ of a continuous path and a real number,
+\begin{equation}\label{iterated}
+ \lim_{R\to\infty}\limsup_{n\to\infty}
+ \left|\E\left[\left.
+       \psi\left(\frac{P_n}{\sqrt{n b_{n,R}}},\frac{L_{n,R}}{b_{n,R}}\right)
+                           \right| B_{n,R}\right]-\E\psi(\BB,E)\right|=0 .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+We first record that $Z_1$ has no atoms in each limiting field. Fix $s\in(0,1)$, a coordinate direction and a triangular shift with that direction at $s$ and zero endpoints. Vary its amplitude $\theta$. By~\eqref{shear} the minimum cost as a function of $\theta$ is concave after subtraction of a fixed quadratic. At a differentiability point its derivative is the corresponding coordinate of the shifted minimizing position at $s$, multiplied by $1/s+1/(1-s)$. This follows by testing the same minimizing path in the two nearby problems. The derivative vanishes almost everywhere on any given level set. By invariance in law and Fubini, on $\{Z_1=b\}$ for fixed $b$ the position at $s$ is zero almost surely. Applying this to a countable dense set of $s$ would force the entire path to be zero. But the sum of the $k$ axial costs on equal pieces tends to infinity in probability. Its mean is comparable to $k A(1/k)$ by~\cite[Theorem~B]{Pu} and its variance is bounded by $C k A(1/k)^2$ by independence. Use~\eqref{growth}. A zero minimizing path would have finite cost at least these sums, so its probability is zero.
+
+Along any subsequence on which~\eqref{model} converges to $D$, the pair consisting of $P_n/w_n$ and $(\tau_n-n)/a(n)$ converges jointly to $(Y,Z_1)$ for duration one. Here are details accounting for possible backtracking in the original metric. Keep the compact set of all points of the chosen path at longitudinal coordinates in $[0,n]$, scaling the longitudinal coordinate by $n$ and the transverse positions by $w_n$. The supremum of the scaled transverse positions is tight by the confinement argument of~\cite[\S3.1]{S}, since the record maximum is comparable to $a(n)$ by~\cite{Pu}. Use joint subsequential convergence of the fields and compact sets with the Hausdorff distance, and an almost sure representation. Each point $(s,x)$ in the limiting set at $0<s<1$ satisfies
+\[
+                    D_{0,s}(0,x)+D_{s,1}(x,0)=Z_1,
+\]
+by optimality at the corresponding points before passage to the limit. Thus $x=Y_s$ by uniqueness of the full path.
+
+At $s=0$, extend the first part of the trip backward by a chord of scaled duration $h>0$ to the original starting point along the axis. The triangle inequality and convergence at positive gaps give
+\[
+           Z_1\ge D_{-h,0}(0,x)-D_{-h,0}(0,0)+D_{0,1}(x,0).
+\]
+Use this at dyadic $h\downarrow0$. The kinetic cost of the first term diverges for $x\ne0$, while the two short-time corrections vanish by~\eqref{mod}. At $s=1$ use the same argument at the other end. The projection of the compact set covers $[0,1]$, so the limiting set is exactly the graph of $Y$. Uniform continuity of $Y$ gives the asserted convergence of the interpolations.
+
+For fixed $R$, the probability of $Z_1\le-R$ is positive, and the threshold has zero mass. Thus conditioning passes to the limit along each such subsequence. In particular $B_{n,R}$ has positive probability eventually. The positive conditional quantile is bounded above and away from zero in units $a(n)$ for fixed $R$ and all large $n$. Otherwise pass to a limiting field as above and use finiteness of $Z_1$ and absence of an atom at the threshold. On a further subsequence where $b_{n,R}/a(n)$ converges, its limit is an $\exp(-1)$ upper quantile of $-Z_1-R$ given $Z_1\le-R$, by continuity of this distribution.
+
+By Theorem~\ref{fixed} all such limiting quantiles times $I_D'(R)$ tend to one as $R\to\infty$, uniformly over the limiting fields. Indeed the limit exponential distribution crosses the required probability strictly, and the bound in Theorem~\ref{bridge} applies after~\eqref{scale} with $1/h$ tending uniformly to infinity by~\eqref{growth}. The same uniform convergence applies to the joint law. Substitution in the two normalizations proves~\eqref{iterated}.
+\end{proof}
+
+The order of limits in~\eqref{iterated} matters. A simultaneous assertion for prescribed $R=R(n)\to\infty$ would require control of rare paths in the original environment on a growing range of scales.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{Liu} Z.~Liu, \emph{When the geodesic becomes rigid in the directed landscape}, \href{https://arxiv.org/abs/2106.06913}{arXiv:2106.06913}.
+\bibitem{GHZ} S.~Ganguly, M.~Hegde and L.~Zhang, \emph{Brownian bridge limit of path measures in the upper tail of KPZ models}, \href{https://arxiv.org/abs/2311.12009v2}{arXiv:2311.12009v2}.
+\bibitem{BK} S.~Ganguly, M.~Hegde and L.~Zhang, \emph{Van den Berg--Kesten--type correlation inequalities for disjoint polymers in the KPZ universality class}, \href{https://arxiv.org/abs/2512.17823v2}{arXiv:2512.17823v2}.
+\bibitem{DDV} S.~Das, D.~Dauvergne and B.~Vir\'ag, \emph{Upper tail large deviations of the directed landscape}, \href{https://arxiv.org/abs/2405.14924}{arXiv:2405.14924}.
+
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124v1}{arXiv:2610.42124v1} (2026).
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{S} \emph{One time interval in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/dc89a810378b896036d919fdcc64d4e83e3afae5/papers/sheets-v1/sheets.pdf}{Companion manuscript, version~1}.
+\bibitem{D} \emph{Where two trips cross a plane}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/0c6fa562d6a95608e47fa524fd2e9b1379772716/papers/delta-v1/delta.pdf}{Companion manuscript, version~1}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{H} \emph{How often is passage unusually fast? A logarithmic error in the lower large deviation estimate}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/89277610d6f2b9687539396ee88d0c9e99040963/papers/halves-v1/halves.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
