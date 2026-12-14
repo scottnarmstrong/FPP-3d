@@ -126,7 +126,7 @@ and the remaining variance at the stopping level. For the [cone prices](docs/Win
 the entropy is a term from the rectangle and the residual variance
 decays geometrically in the observation level. The [finite slope estimate](docs/FiniteSlope.md)
 compares displacements of the cone price using midpoint concavity and
-an exact Gaussian shift calculation. The [displacement variance estimate](docs/DisplacementDecay.md) gives geometric decay for the actual window price under arbitrary shifts of the tested block. The finite Gibbs sum is bounded uniformly in its length.
+an exact Gaussian shift calculation. The [displacement variance estimate](docs/DisplacementDecay.md) gives geometric decay for the actual window price under arbitrary shifts of the tested block. The finite Gibbs sum is bounded uniformly in its length. The [infinite sum](docs/DisplacementGap.md) now controls the entropy cost of displacements chosen from observed data and sums this cost over the planes of the actual trip.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -157,8 +157,8 @@ production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/7
 passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
 modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
-Targeted replay of 187 additional modules and axiom checks of their
-812 public declarations bring the totals to 409 and 1,728.
+Targeted replay of 197 additional modules and axiom checks of their
+859 public declarations bring the totals to 419 and 1,775.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
