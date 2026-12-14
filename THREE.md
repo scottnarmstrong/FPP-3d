@@ -2,6 +2,22 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Boxes v1
+
+[Paper](papers/boxes-v1/boxes.pdf) · [Source](papers/boxes-v1/boxes.tex) · [Finite checks](checks/boxes_geometry.py)
+
+Theorem A concerns useful independent identically distributed edge times on the cubic lattice with an exponential moment and a uniform component on an interval. Let $e$ be the direction from the origin to a point where a plane of outward normal $\omega$ supports the limit shape. Outside a set of **normals** of Hausdorff dimension strictly below two, the proposed estimate is
+
+$$
+\mathbb P\big(T_{\lfloor Ne\rceil}\le N\mu(e)-N^c\big)\ge N^{-C}
+$$
+
+for every sufficiently large real $N$. The exponents are uniform. The threshold may depend on the normal. This leaves open a particular axis and a power lower bound on the variance under these hypotheses. For almost every normal the one-sided exponential norm of the saving has lower exponent strictly positive and upper exponent at most $1/3$.
+
+Theorem B requires no moment hypothesis. It uses the convex function $F_n$ giving the cost at large deviation rate $100\log n$. For every $|x|=n$, either $F_n(x)\le\mu(x)-n^\lambda$ or there is a planar set of area at least $n^{1+\lambda}$ on which both $F_n(x+z)$ and $F_n(x-z)$ are at most $F_n(x)+1$. With quadratic support from below, Corollary 1.1 locates a fast lattice endpoint within $n^{1/2+\delta}$ of the requested endpoint, with a saving of $n^\delta$ relative to its own time constant.
+
+The proof of Theorem B divides a very long trip into crossings between deterministic boxes. It applies the prediction argument of [Prism](papers/prism-v1/prism.pdf) under conditioning on a cheap crossing, keeping the original Gaussian law for the fresh observations. The covering in Section 3 converts opposite trips into an exceptional set estimate. The fixed endpoint conclusion also uses [Ridges](papers/ridges-v1/ridges.pdf) to control the cost of the remainder and [Halves](papers/halves-v1/halves.pdf) to convert rates into probabilities. The finite checks exercise the planar coordinate bounds and normal tilt identities with exact arithmetic, including nonsmooth support functions.
+
 ## Halves v1
 
 [Paper](papers/halves-v1/halves.pdf) · [Source](papers/halves-v1/halves.tex) · [Exact finite checks](checks/halves_division.py)

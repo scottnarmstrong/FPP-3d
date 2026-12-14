@@ -1,0 +1,673 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Fast passage in a prescribed direction on the cubic lattice}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Fast passage on the cubic lattice}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Lipn}{\mathrm{Lip}}
+
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ga}[1]{\left\langle #1\right\rangle}
+\newcommand{\pstar}{\mathbb P_*}
+\newcommand{\estar}{\mathbb E_*}
+\newcommand{\esum}{\mathfrak E}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\is}{\mathbf 1}
+\newcommand{\wbar}{\widehat W}
+\newcommand{\bmu}{\boldsymbol\mu}
+\newcommand{\gdiv}{\operatorname{div}_{\gamma}^{*}}
+\newcommand{\op}{\mathrm{op}}
+\newtheorem{notation}[lemma]{Notation}
+\newcommand{\rate}{\mathcal I}
+\newcommand{\bd}{\partial}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\prob}{\mathbb P_E}
+\newcommand{\ep}{\mathbb E_E}
+\newcommand{\proj}{\operatorname{pr}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Fast passage in a prescribed direction\\[3pt]
+          on the cubic lattice\par}
+\end{center}
+\begin{abstract}
+Let a supporting plane to the limit shape of first-passage percolation on $\Z^3$ have prescribed normal. For almost every normal, passage over distance $N$ in a contact direction beats the time constant by at least $N^c$ with probability at least $N^{-C}$. The exceptional normals have Hausdorff dimension strictly less than two. We assume a useful law with an exponential moment and a uniform component on an interval. An estimate with moving endpoints needs no moment assumption. Either a prescribed trip can be made unusually quickly or there is a large two-dimensional set of transverse perturbations for which both opposite trips are cheap. To prove this we use geodesics with both ends free, under a conditioning which allows us to study just the fast trips.
+\end{abstract}
+\tableofcontents
+
+\section{Passage below the time constant}
+
+Give the edges of $\Z^3$ independent identically distributed nonnegative finite weights with law $\nu$. Let $T(u,v)$ be the least cost of a path from $u$ to $v$ and write $T_v=T(0,v)$. Call $\nu$ useful if the mass at $m=\inf\supp\nu$ is strictly less than the bond percolation threshold when $m=0$ and strictly less than the oriented bond percolation threshold when $m>0$. We assume throughout that $\nu$ is useful and
+\begin{equation}\label{component}
+        \nu(\dd t)\ge a\one_{[b_0,b_1]}(t)\,\dd t
+            \qquad(a>0,\quad 0<b_0<b_1<\infty).
+\end{equation}
+The law may have atoms. We specify moment assumptions separately.
+
+Write $\mu$ for the time constant, so that for a Euclidean unit vector $e$ and any choice of nearest lattice point $\ce{Ne}$,
+\[
+                 N^{-1}T_{\ce{Ne}}\longrightarrow\mu(e)
+                    \quad\text{in probability}.
+\]
+It is a norm on $\R^3$. For $\omega\in S^2$ put
+\[
+  \mu^*(\omega)=\max_{\mu(x)\le1}\omega\cdot x,\qquad
+  h_\omega(v)=\frac{\omega\cdot v}{\mu^*(\omega)} .
+\]
+A contact direction is a unit vector $e$ with $h_\omega(e)=\mu(e)$.
+
+\begin{main}[A fixed endpoint]\label{fixed}
+Suppose $\nu$ has an exponential moment. There are $c,C,\eta>0$ and a set $\mathcal N\subset S^2$ of Hausdorff dimension at most $2-\eta$ such that for every $\omega\notin\mathcal N$, every contact direction $e$ and all sufficiently large real $N$,
+\begin{equation}\label{fixedprob}
+      \PP\{T_{\ce{Ne}}\le N\mu(e)-N^c\}\ge N^{-C}.
+\end{equation}
+The threshold in $N$ can depend on $\omega$.
+\end{main}
+
+The parameter in the exceptional set is the normal to the supporting plane. The direction of travel is the radius through the contact point. These parameters need not have comparable surface measures. No assertion for any particular symmetry axis follows from the dimension bound.
+
+For $Z$ a random variable write $\ps{Z}=\inf\{s>0:\E\exp(|Z|/s)\le2\}$. An implication of Theorem~\ref{fixed} and the upper estimate of~\cite{W} is that for surface-almost every normal and each contact direction,
+\begin{equation}\label{orders}
+   N^{c'}\le\ps{(N\mu(e)-T_{\ce{Ne}})_+}
+                \le\ps{T_{\ce{Ne}}-N\mu(e)}\le N^{1/3+o(1)}
+\end{equation}
+for some $c'>0$. A probability as small as $N^{-C}$ does not by itself give a power lower bound for the variance. In~\cite{Pr} we gave a power lower bound for the maximum variance over an annulus and in~\cite{Fx} a pointwise one under additional hypotheses on the shape. A bound for deviations below the mean leaves open whether the passage time ever gets substantially below the time constant at polynomial probability.
+
+\subsection{Two alternatives at one distance}
+
+We give the geometric estimate from which Theorem~\ref{fixed} follows. We use the lower large deviation rate of~\cite{H}. Its normalization includes the length of the trip. For lattice vectors $v$ and $t>m|v|_1$ it is
+\begin{equation}\label{rate}
+       \rate(v,t)=\lim_{k\to\infty}-\frac1k
+                     \log\PP\{T_{kv}\le kt\}.
+\end{equation}
+Use its continuous, positively homogeneous extension to real $v$ and the same open domain, justified in Section~\ref{prelim}. Define for $n\ge2$
+\begin{equation}\label{f}
+    F_n(v)=\inf\{t>m|v|_1:\rate(v,t)\le 100\log n\}.
+\end{equation}
+This convex function lies below $\mu$ and is Lipschitz with respect to $\mu$. It need not be homogeneous. At distance of order $n$ near the time constant the condition on the rate amounts, up to changing the power, to a lower bound on the probability by an inverse polynomial.
+
+\begin{main}[A section of the fast passage region]\label{fast}
+No moment assumption is needed. There is $\lambda>0$ such that for every sufficiently large real $n$, every $x$ with $|x|=n$ and every subgradient $g$ of $F_n$ at $x$, either
+\begin{equation}\label{one}
+                  F_n(x)\le\mu(x)-n^\lambda
+\end{equation}
+or $g\ne0$ and
+\begin{equation}\label{two}
+   \vol\{z\in\ker g:\ F_n(x+z),F_n(x-z)\le F_n(x)+1\}
+                                      \ge n^{1+\lambda}.
+\end{equation}
+Area is Euclidean area in the plane.
+\end{main}
+
+An immediate version concerns an ordinary quadratic support. Suppose $h\le\mu$ is a linear form with $h(e)=\mu(e)$ and
+\begin{equation}\label{quad}
+   \mu(v)-h(v)\ge\kappa\,|\proj_{e^\perp}v|^2/|v|\qquad(v\ne0)
+\end{equation}
+for some $\kappa>0$. There is always such a pair, by minimizing $\mu$ on the unit sphere.
+
+\begin{corollary}\label{near}
+Under~\eqref{quad}, without a moment assumption, there are constants $\delta,C>0$ such that for every sufficiently large $n$ there is $v\in\Z^3$ with
+\[
+ |v-ne|\le n^{1/2+\delta},\qquad
+       \PP\{T_v\le\mu(v)-n^\delta\}\ge n^{-C}.
+\]
+\end{corollary}
+
+\begin{proof}
+Take $x=ne$ and $\delta<\min(\lambda/4,1/8)$. In~\eqref{one} take $v=\ce x$. Otherwise $g\le\mu$ and $g(x)\ge F_n(x)$ since $F_n(0)=0$. Thus $g(e)\ge c$ after decreasing $\lambda$ if necessary, and $|\proj_{e^\perp}z|\ge c|z|$ on $\ker g$. The symmetric convex set in~\eqref{two} contains a vector of length $\frac12 n^{1/2+\delta}$. Choose its sign so $h(z)\ge0$. Then $\mu(x+z)\ge\mu(x)+c_\kappa n^{2\delta}$ while $F_n(x+z)\le\mu(x)+1$. Take $v=\ce{x+z}$. In both cases use the Lipschitz bound and Lemma~\ref{convert} below.
+\end{proof}
+
+\paragraph{Structure of the proof.}
+We first show how a long pair of opposite displacements in~\eqref{two} excludes a cone of nearby normals from the exceptional set. This argument uses only elementary estimates for convex functions. The passage back to one specified endpoint uses the proposed shape regularity theorem of~\cite{R}.
+
+The rest of the paper proves Theorem~\ref{fast}. Suppose both the saving and the section are small. Follow a geodesic much longer than $n$. After grouping visits to successive planes into boxes, the number of possible lists is only exponential in the number of planes, with fixed base. We find two deterministic boxes with positive probability of a cheap crossing. On this event the small section permits very few intermediate positions. The change in a prediction of the arrival time upon revealing strips of weights then leads to the contradiction of~\cite{Pr}. We detail the modifications needed for the conditioning and the two free ends. This last step relies on the multiscale argument in that manuscript, which remains under review.
+
+\section{Preliminaries}\label{prelim}
+
+\subsection{A rough estimate with no moments}
+
+For convergence in probability without moments see the results of Cox--Durrett and Kesten discussed in~\cite[Remark~4]{CT}. We include a quantitative argument for the estimates used here. Throughout the proof $c,C$ may change from line to line. Write $\ell_s=\log(2+s)$.
+
+\begin{lemma}\label{rough}
+For some fixed $D$ and all $|v|\le s$, $s\ge2$,
+\begin{align}
+  \PP\{T_v<\mu(v)-\sqrt s\,\ell_s^D\}
+     &\le C\exp(-c\ell_s^2),\label{low}\\
+  \PP\{T_v>\mu(v)+\sqrt s\,\ell_s^D\}
+     &=o(1)\qquad(s\to\infty)\label{up}
+\end{align}
+uniformly in $v$. Moreover $\mu(v)\ge m|v|_1+c|v|$.
+\end{lemma}
+
+\begin{proof}
+Cap the weights at $U\ge1$, writing $T^U,h_U,\mu_U$ for the resulting cost, mean and time constant. We will take $U=\ell_s^4$. Kesten's short-time path bound~\cite[Proposition~5.8]{K86} gives
+\begin{equation}\label{length}
+  \PP\{\text{some simple path from $0$ of length at least $j$
+                    costs less than $cj$}\}\le C\exp(-cj)
+\end{equation}
+uniformly by using the cap one. In particular simple geodesics exist almost surely for capped and original weights. By subadditivity $\mu_U$ is a norm and $c|v|\le\mu_U(v)\le C U|v|$.
+
+We recall the bounded-weight estimates of~\cite[\S2]{P} with the cap explicit. For $r\ge s$, $|v|\le r$,
+\begin{align}
+  \PP\{|T^U_v-h_U(v)|>z\}
+       &\le C\exp\big(-c\min(z^2/(U^3r),z/U)\big)
+                                      \quad(z\ge0),\label{capdev}\\
+  h_U(v)&\le\mu_U(v)+C U^2\sqrt r\,\ell_r .\label{capmean}
+\end{align}
+For~\eqref{capdev} minimize first over paths of length at most $C_0Ur$. This changes the time with probability at most $C\exp(-cUr)$ by~\eqref{length}, and both times are at most $CUr$. Increasing one coordinate changes this minimum $Z$ by at most $U$ and only on a selected path. Entropy tensorization as in~\cite[\S2]{P} gives
+$\Ent\exp(tZ)\le C U^3 r t^2\E\exp(tZ)$
+for $|t|\le1/U$, where $\Ent X=\E(X\log X)-\E X\log\E X$. Integration and the exponential Markov inequality give~\eqref{capdev}. For~\eqref{capmean} divide a geodesic to $2v$ into two groups of subarcs of equal total displacement using at most three cuts~\cite[Lemma~2.1]{TY}. Retain the cheaper group and round inwards to vertices. Except with probability $O(r^{-5})$ the path stays in a ball of radius $C U r$ and all distances there are within $C U^2\sqrt r\,\ell_r$ of their means by~\eqref{capdev} at the enlarged radius. Subadditivity on the retained displacements and an $O(U)$ rounding cost give
+$h_U(v)\le T^U_{2v}/2+C U^2\sqrt r\,\ell_r$
+on this event. Take expectations and sum over doublings with the cap unchanged.
+
+Here is the comparison between caps. Fix a large constant $M$. A vertex is bad if some edge with an endpoint within maximum distance three has weight above $M$. The size of the nearest-neighbor bad cluster of a specified vertex has exponential tail. Indeed the number of connected sets of $k$ vertices containing that vertex is at most $C^k$ by a traversal of a spanning tree. From each set one can extract $ck$ vertices with disjoint edge tests. Their failure probabilities can be made arbitrarily small. Thus except with probability $C\exp(-c\ell_s^2)$ all bad clusters meeting the ball of radius $s^2$ have at most $\ell_s^2$ sites. The cap-$U$ geodesic stays in this ball with at least the same probability for large $s$ by~\eqref{length}.
+
+For each such cluster the exterior vertex boundary consists of good vertices and is connected by steps of maximum norm one~\cite[Theorem~3]{Ti}. Here the exterior is the infinite nearest-neighbor component of the complement. The boundary has at most six times the cluster size in vertices. Each step on it can be replaced by at most three lattice edges of original weight at most $M$. For a changed edge of the geodesic take the cluster containing that edge. Suppose both trip endpoints are exterior. The portion between the last exterior vertex before entering the cluster for the first time and the first exterior vertex after leaving it for the last time costs at least $U$. The boundary route costs at most $18M\ell_s^2<U$ for large $s$, a contradiction.
+
+Consequently any changed edge on the path is within $C\ell_s^2$ of an endpoint, since a finite hole lies inside the coordinate box of its cluster. Patch the two ends in cubes of this radius, discarding the initial part up to the last visit to the first cube and the final part from the first subsequent visit to the second cube. If the cubes meet, use a prescribed shortest path. Using cap $16U$ on the patches and the deterministic bound $CsU$ on the exception gives
+\[
+            h_{16U}(v)\le h_U(v)+C U\ell_s^2\qquad (|v|\le s).
+\]
+Testing at the nearest lattice point to $(s/2)e$ for a unit vector $e$ and applying~\eqref{capmean} yields
+\[
+     0\le \mu_{16U}(e)-\mu_U(e)\le C s^{-1/2}\ell_s^9.
+\]
+We may use $U=(\log s)^4$ in this argument for large $s$, so $16U$ is the cap for $s^2$. Iterating over successive squares shows that $\mu=\sup_U\mu_U$ is finite and that $\mu(e)-\mu_U(e)\le C s^{-1/2}\ell_s^9$ for the original choice $U=\ell_s^4$ as well. This proves~\eqref{low} by~\eqref{capdev}.
+
+For the upper bound, given $\epsilon>0$, outside an event of probability at most $\epsilon$ every cluster containing or enclosing either endpoint has size at most $R_\epsilon$. Indeed a cluster of size $j$ doing this meets the ball of radius $Cj$ about the endpoint. Sum the exponential estimate over these sites and sizes. On this additional event the patches can use fixed radii $C R_\epsilon$. Their original costs are tight uniformly in the endpoints, since only a bounded number of finite weights is involved. Apply~\eqref{capdev} and~\eqref{capmean}, then let $\epsilon$ tend to zero. This proves~\eqref{up} and identifies the limit in probability.
+
+Finally Jacquet's pattern theorem~\cite[Theorem~1.5]{J} gives, with probability at least $1-C\exp(-c|v|)$, at least $c|v|$ edges above $m+2a_0$ on every geodesic to $v$, for some $a_0>0$. Use the one-edge pattern of positive probability as in~\cite[\S3]{P}. Since each path uses at least $|v|_1$ edges, the last assertion follows by taking multiples.
+\end{proof}
+
+\subsection{The cost at a prescribed rate}
+
+Concatenation and positive association of decreasing events give subadditivity of $J(v,t)=-\log\PP\{T_v\le t\}$ in the pair of arguments. This gives~\eqref{rate} and $\rate\le J$. Extend by positive rational homogeneity to rational $v$. The function on rational pairs in its open domain is convex for rational mixtures and locally bounded, since the cost of a shortest lattice path is controlled by imposing a fixed upper bound on each of its edges. It extends uniquely as a continuous convex function. Indeed on a smaller ball the secant slopes on rational lines are bounded by the oscillation on the larger ball divided by a fixed fraction of its radius. Monotonicity in $t$ gives agreement also for real $t$ at lattice $v$. The extension is positively homogeneous, subadditive and nonnegative. By Lemma~\ref{rough} it vanishes on $t\ge\mu(v)$ in its domain.
+
+Convexity of~\eqref{f} follows by taking convex combinations of admissible pairs. Adding a displacement $w$ at cost $\mu(w)$ incurs zero rate, so
+\begin{equation}\label{lip}
+ F_n(0)=0,\qquad 0\le F_n(v)\le\mu(v),\qquad
+                   F_n(v+w)\le F_n(v)+\mu(w).
+\end{equation}
+Moreover~\eqref{length} gives $F_n(v)\ge c|v|-C\log n$. Indeed $\rate(v,t)\ge c|v|$ if $t<c|v|$, first at lattice sites by taking multiples, then by continuity.
+
+\begin{lemma}\label{convert}
+For every lattice vector $v$,
+\begin{equation}\label{below}
+             \PP\{T_v<F_n(v)\}\le n^{-100}.
+\end{equation}
+For $c_1 n\le |v|\le C_1n$ and $t\ge F_n(v)$ with $|t-\mu(v)|\le c_2n$,
+\begin{equation}\label{above}
+            \PP\{T_v\le t\}\ge n^{-C_2}
+\end{equation}
+for fixed $0<c_1<C_1<\infty$, sufficiently small $c_2>0$ and large $n$. The constants are uniform in the indicated range.
+\end{lemma}
+\begin{proof}
+For~\eqref{below}, use $\rate\le J$ for $m|v|_1<t<F_n(v)$ and take increasing limits. If the interval is empty the strict event is impossible. In~\eqref{above} the margin of Lemma~\ref{rough} keeps the ratio $t/|v|_1$ in a compact subinterval of $(m,\infty)$. Thus $\rate(v,t)\le100\log n$ by continuity, and the lattice estimate~\cite[Theorem~A]{H} gives $J(v,t)\le\rate(v,t)+C\log n$.
+\end{proof}
+
+\section{Which normals allow a saving?}\label{normal}
+
+We deduce Theorem~\ref{fixed} from Theorem~\ref{fast}. The first conclusion still holds without moments.
+
+\begin{proposition}\label{tilt}
+For some $\sigma,\eta>0$ there is a set $\mathcal N\subset S^2$ of Hausdorff dimension at most $2-\eta$ such that for every $\omega\notin\mathcal N$ and all sufficiently large dyadic $n$,
+\begin{equation}\label{tiltsave}
+    \max_{n/2\le |w|\le 2n}\big(h_\omega(w)-F_n(w)\big)\ge n^\sigma .
+\end{equation}
+The maximum is over real $w$.
+\end{proposition}
+
+\begin{proof}
+Reduce $\lambda$ in Theorem~\ref{fast} so $0<\lambda<1/10$ and take $\sigma=\lambda/10$. Call a normal bad at $n$ if~\eqref{tiltsave} fails. We work in a bounded chart
+\[
+  p(q)=(q,1),\quad a(q)=\mu^*(p(q)),\quad h_q=p(q)/a(q),
+  \qquad q\in[-1,1]^2 ,
+\]
+where $h_q$ is regarded as a linear form. The unit normal is $p(q)/|p(q)|$. Finitely many such charts with sign changes and permutations suffice. The function $a$ is convex and Lipschitz, bounded above and bounded away from zero even on a slightly enlarged square.
+
+Put $\tau=n^{-1/2}$. Divide the chart into squares of side $\tau$ on the grid $\tau\Z^2$, keeping all squares meeting the chart. Except for at most $Cn^{1-\sigma}$ squares we have, throughout the square, for every contact point $y$ with $\mu(y)=1$ and $p(q)\cdot y=a(q)$,
+\begin{equation}\label{tangent}
+  0\le a(q+u)-a(q)-y_{12}\cdot u\le C n^{-1+\sigma}
+                           \qquad(|u|\le\tau).
+\end{equation}
+Here $y_{12}$ consists of the first two coordinates. In fact, for the center $b$ of the square add the second differences
+\[
+  a(b+v)+a(b-v)-2a(b),\qquad v=4\tau(1,\pm1).
+\]
+Their sum over the centers is bounded by a constant. Along each grid line of either step the first differences telescope, leaving boundary terms $O(\tau)$ on $O(1/\tau)$ lines. Discard squares where the sum of the two second differences exceeds $n^{-1+\sigma}$. On the remaining ones subtract a supporting affine function at $b$. The remainder is nonnegative, bounded by $n^{-1+\sigma}$ at the four indicated corners and hence throughout the large square. Its subgradients at $q$ have size at most $C n^{-1+\sigma}/\tau$ by secants. Since $y_{12}$ supports $a$ at $q$, this proves~\eqref{tangent}.
+
+Consider a bad $q$ in a remaining square. Take $e=y/|y|$ and $x=ne$. Since $h_q(x)=\mu(x)$,~\eqref{one} is impossible. By~\eqref{two} take $z\in\ker g$ of length $n^{1/2+3\sigma}$ such that
+\begin{equation}\label{opposite}
+        F_n(x\pm z)\le F_n(x)+1\le\mu(x)+1.
+\end{equation}
+Indeed the section is convex, contains zero and has area larger than the disk of this radius. Also $g(e)\ge F_n(x)/n\ge c$, so the distance of $z$ to $\R e$ is at least $c|z|$. Put
+\[
+             b_z=z-h_q(z)y,\qquad v=(b_z)_{12}.
+\]
+Then $p(q)\cdot b_z=0$ and $|v|\ge c|z|$, since $q$ is bounded. Writing $d(u)$ for the middle expression in~\eqref{tangent}, we have
+\begin{align*}
+ h_{q+u}(x)&=\mu(x)-\mu(x)d(u)/a(q+u),\\
+ h_{q+u}(z)&=h_q(z)+\big(u\cdot v-h_q(z)d(u)\big)/a(q+u).
+\end{align*}
+Choose the sign of $z$ so that $h_q(z)\ge0$. If
+\begin{equation}\label{cone}
+       \tau n^{-\sigma}\le |u|\le\tau,\qquad
+                  u\cdot v\ge\tfrac12 |u|\,|v|,
+\end{equation}
+then
+\[
+      h_{q+u}(x+z)\ge\mu(x)+c n^{2\sigma}-C n^\sigma .
+\]
+Thus all the normals in this sector satisfy~\eqref{tiltsave}, by~\eqref{opposite} and $|z|=o(n)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.92cm,font=\small,>=Stealth]
+\begin{scope}
+\draw[level,->] (-.15,0)--(5.2,0);
+\draw[level,->] (.1,-.12)--(.1,2.4) node[above] {cost};
+\draw[level,dashed] (.25,1.52)--(5.05,1.52);
+\draw[outward,thick] (.42,.49)--(5.04,2.25);
+\draw[inward,line width=1.25pt] (.45,1.78) .. controls (1.55,1.03) and (3.92,1.03) .. (5,1.78);
+\foreach \x/\lab in {1.03/{x-z},2.74/x,4.44/{x+z}}{
+ \draw[level,densely dotted] (\x,0)--(\x,1.52);
+ \node[below] at (\x,0){$\lab$};}
+\node[outward,above,rotate=18] at (4.12,1.94){$h_{q+u}$};
+\node[inward,below] at (3.5,1.1){$F_n$};
+\node[above,fill=white,inner sep=1pt] at (1.82,1.52){$\mu(x)+1$};
+\end{scope}
+\begin{scope}[xshift=8.85cm,yshift=1.15cm]
+\fill[shell] (28:.35)--(28:1.75) arc (28:148:1.75)--(148:.35) arc (148:28:.35);
+\draw[level,dotted] (0,0) circle (1.75) (0,0) circle (.35);
+\draw[outward,thick] (28:.35)--(28:1.75) arc (28:148:1.75)--(148:.35) arc (148:28:.35);
+\draw[inward,->,thick] (0,0)--(88:1.12) node[right] {$v$};
+\fill (0,0) circle(1.7pt) node[below left] {$q$};
+\draw[level,->] (0,0)--(0:1.72) node[midway,below] {$\tau$};
+\node[align=center] at (0,-1.05) {normal coordinates};
+\end{scope}
+\end{tikzpicture}
+\caption{A tilt in the shaded sector raises the supporting form above the cost of one of the opposite displacements. The loss at $x$ is controlled by the error in the tangent approximation to the dual norm.}
+\label{sector}
+\end{figure}
+
+For clarity we give the covering count. In a square of side $l$ with
+$16\tau n^{-\sigma}\le l\le\tau$, either the central half has no bad point satisfying~\eqref{tangent}, or one can use~\eqref{cone} from such a point at radii between $l/8$ and $l/4$. In both cases a subsquare of side $c_0l$ avoids all bad points satisfying~\eqref{tangent}, with absolute $c_0>0$. Divide each side into $L$ equal parts for a fixed sufficiently large integer $L$. At least one of the $L^2$ children can be discarded. Iterate in the retained squares until the side $r$ is comparable to $\tau n^{-\sigma}$. The number of divisions is at least $c\log n$. Even retaining every child in the originally discarded $O(n^{1-\sigma})$ squares, the total number needed is at most
+\[
+                C r^{-2}\big(n^{-\sigma}+(1-L^{-2})^{c\log n}\big).
+\]
+For small enough $\eta>0$ the sum of the $(2-\eta)$-powers of the diameters is summable over dyadic $n$. The charts are Lipschitz, so the set of normals bad infinitely often has the asserted dimension.
+\end{proof}
+
+\subsection{Returning to the given endpoint}
+
+\begin{proof}[Proof of Theorem~\ref{fixed}]
+The regularity estimate~\cite[Theorem~A]{R} gives, for some $\alpha>0$, all unit $e$, all supports $h$ there and $|w|\le N/2$,
+\begin{equation}\label{return}
+       \mu(Ne-w)\le N\mu(e)-h(w)+C N^{-\alpha}|w|^{1+\alpha}.
+\end{equation}
+Take $h=h_\omega$ and $n$ the largest dyadic number at most $N^{\alpha/(1+\alpha)}$. For $w$ from Proposition~\ref{tilt}, $F_N(w)\le F_n(w)$ since the rate budget increases. Hence by~\eqref{lip},
+\[
+  F_N(Ne)\le F_n(w)+\mu(Ne-w)\le N\mu(e)-n^\sigma+C.
+\]
+Use~\eqref{lip} once more for rounding and Lemma~\ref{convert} with $n$ there replaced by $N$. This proves~\eqref{fixedprob} for any $0<c<\sigma\alpha/(1+\alpha)$. Only the local estimate~\eqref{return} was needed at this step.
+\end{proof}
+
+To obtain~\eqref{orders}, the lower bound follows from~\eqref{fixedprob} and the definition of the norm. For the upper bound we give the shape argument to clarify the parameter on which the exceptional set is measured. For almost every $q$ the estimate~\eqref{tangent} holds eventually for dyadic $n$ with any fixed positive rational exponent $\epsilon<1/4$ in place of $\sigma$. Indeed the discarded squares have summable areas. Thus at such a $q$,
+\[
+           a(q+u)\le a(q)+y_{12}\cdot u+C_{q,\epsilon}|u|^{2-2\epsilon}
+\]
+for small $u$, by bracketing its length between successive values of $\tau$. Write $b(w)=\mu(w)-h_q(w)$ and $v=(w-h_q(w)y)_{12}$. From $\mu(w)\ge h_{q+u}(w)$ we have
+\[
+       a(q+u)b(w)\ge u\cdot v-C_{q,\epsilon}|w|\,|u|^{2-2\epsilon}.
+\]
+Choosing $u$ parallel to $v$ of length a small constant times $(|v|/|w|)^{1/(1-2\epsilon)}$ gives
+\[
+  b(w)\ge c_{q,\epsilon}|w|\left(\frac{|\proj_{e^\perp}w|}{|w|}\right)^p,
+  \qquad p=\frac{2-2\epsilon}{1-2\epsilon}.
+\]
+Here we used $|v|\ge c|\proj_{e^\perp}w|$. Apply~\cite[Theorem~C]{W} with $\delta=1/(2p)$ and a unit vector orthogonal to $e$. Since $b(\ce{Ne})$ is bounded, the exponent in that estimate for the exponential norm is $(p-1)/(2p-1)+o(1)$. Send $\epsilon$ to zero along rationals. This proves~\eqref{orders}.
+
+\section{Finding a cheap crossing between two boxes}\label{boxsec}
+
+It remains to prove Theorem~\ref{fast}. Suppose it fails. Since $g(x)\ge F_n(x)$, we may take a sequence $n\to\infty$ with $x,g$ varying, $g\ne0$, along which
+\begin{equation}\label{failure}
+ B=\ell_n^{10}+\mu(x)-F_n(x)+\frac{\vol S}{n}=n^{o(1)},
+ \quad S=\{z\in\ker g:\ F_n(x\pm z)\le F_n(x)+1\}.
+\end{equation}
+The notation $x\pm z$ in a condition requires both signs. Indeed take failures for successively smaller $\lambda>0$. Write $F=F_n$. We have $g\le\mu$ by~\eqref{lip} and $g(x)\ge cn$. Put
+\[
+  d(w)=g(w)/|g|,\qquad l=d(x)\asymp n,\qquad
+  z(w)=w-\frac{d(w)}l x.
+\]
+We use $d$ for depth, so a lattice step changes depth by at most one. The coordinates $d(w),z(w)$ and their inverse have bounded operator norms.
+
+\subsection{The cost of a transverse displacement}
+
+Define the generally asymmetric planar set
+\[
+                  K=\{z\in\ker g:F(x+z)\le F(x)+1\}.
+\]
+It contains a disk around zero of fixed radius by~\eqref{lip} and is contained in a disk of radius $Cn$ by $F(u)\ge c|u|-C\log n$. Its symmetric part is $S=K\cap(-K)$. Choose $p_1,p_2$ in the polar $K^\circ$ maximizing the absolute determinant in orthonormal coordinates of the plane. Thus $p_j(z)\le1$ on $K$. Write
+\[
+                    Pz=(p_1(z),p_2(z)),\qquad Y(w)=Pz(w).
+\]
+Replacing a row shows every element of $K^\circ$ is a linear combination of the two rows with coefficients bounded by one in absolute value. The separating hyperplane theorem gives
+\begin{equation}\label{rect}
+   [-1/2,1/2]^2\subset P S\subset [-1,1]^2,\qquad
+   |\det P|^{-1}\le\vol S,\quad \|P\|\le C,\quad \|P^{-1}\|\le Cn .
+\end{equation}
+
+For $-2\le d(w)\le l+6$ put $U(w)=F(w)-g(w)$. The supporting inequality at $x$ gives $U(w)\ge-B$ for all $w$. We claim
+\begin{equation}\label{positive}
+     \max_{j=1,2}Y_j(w)\le C\big(B+U(w)_+\big)
+                              \qquad(-2\le d(w)\le l+6).
+\end{equation}
+Indeed, writing $t=d(w)/l$ and $x+z(w)=w+(1-t)x$ gives
+\[
+ F(x+z(w))-F(x)
+       \le U(w)+t g(x)+|1-t|\mu(x)-F(x)\le U(w)+CB
+\]
+by~\eqref{lip}. If the right side is at most one, $z(w)\in K$. Otherwise divide $z(w)$ by the right side and use convexity. This proves~\eqref{positive}. It bounds only positive excursions. We will apply it to a list whose transverse sum is known, as in the grouping argument of~\cite[\S5]{W}.
+
+\subsection{A long geodesic}
+
+Set $k=\lceil n^3\rceil$. Use a simple geodesic from $0$ to $\ce{kx}$ selected by a fixed enumeration. With probability tending to one it stays in the ball of radius $n^5$ and has cost at most $g(\ce{kx})+CkB$. For the cost use~\eqref{up} at radius $2kn$, $0\le\mu(x)-g(x)\le B$ and $\sqrt{kn}\,\ell_{2kn}^D=o(k)$. Then use~\eqref{length}. Also, simultaneously in that ball, with failure probability $O(n^{-70})$,
+\begin{equation}\label{allpairs}
+                        T(u,v)\ge F(v-u)
+\end{equation}
+by~\eqref{below} and the count of pairs.
+
+Cut this path at the first crossings of levels $jl$, $1\le j<k$, using the two endpoints for $j=0,k$. Denote the vertices by $v_j$, the displacements by $w_j=v_j-v_{j-1}$, and the reduced costs by
+\[
+            A_j=T(v_{j-1},v_j)-g(w_j).
+\]
+The increments in depth are between $l-2$ and $l+2$. On the events above,
+\[
+   A_j\ge U(w_j)\ge-B,\qquad
+       \sum_j(A_j)_+\le CkB,\qquad
+       \sum_j|Y(w_j)|\le CkB .
+\]
+For the last inequality use~\eqref{positive} and then $\sum_jY(w_j)=Y(\ce{kx})=O(1)$ to bound both signs.
+
+At each plane $jl$ record the square of side $B$ containing $Y(v_j)$, taking half-open squares with indices in $\Z^2$. The total $\ell^1$ length of the jumps of indices is at most $Ck$. Since the initial square is fixed the number of lists is at most $C^k$, by counting compositions of an integer and signs. At least $k/2$ steps have both a bounded jump of indices and $A_j\le H$, where $H=C_0B$ and the jump bound and $C_0$ are fixed sufficiently large constants.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.28cm,y=.66cm,font=\small,>=Stealth]
+\foreach \x in {0,1,2,3,4,5,6,7,8}{
+ \draw[level!60] (\x,-1.7)--(\x,2.7);
+ \foreach \y in {-1,0,1,2}{\draw[level!80] (\x-.06,\y)--(\x+.06,\y);}
+}
+\foreach \x/\y in {0/0,1/1,2/1,3/0,4/-1,5/1,6/0,7/-1,8/0}{
+  \draw[line width=3pt,outward!55] (\x,\y+.03)--(\x,\y+.97);}
+\draw[inward,line width=1.1pt] (0,.05)--(.53,.43)--(.44,.67)--(1,1.12)--(1.38,1.62)--(1.71,1.3)--(2,1.58)--(2.44,1.42)--(2.9,.68)--(3,.8)--(3.41,.4)--(3.77,-.32)--(4,-.54)--(4.29,-.46)--(4.16,.33)--(4.7,1.65)--(5,1.82)--(5.41,1.32)--(5.62,1.51)--(6,.48)--(6.39,.6)--(6.81,-.56)--(7,-.39)--(7.5,.25)--(8,.05);
+\foreach \x/\y in {0/.05,1/1.12,2/1.58,3/.8,4/-.54,5/1.82,6/.48,7/-.39,8/.05}
+ \fill[inward] (\x,\y) circle(1.65pt);
+\draw[<->,level] (2,-1.8)--(3,-1.8) node[midway,below] {$l$};
+\node[below] at (0,-1.67) {$0$};
+\node[below] at (8,-1.67) {$kl$};
+\draw[<->,outward] (.24,1)--(.24,2) node[midway,right,fill=white,inner sep=1pt] {$B$};
+\end{tikzpicture}
+\caption{One of the two transverse coordinates. The reduced costs control the positive jumps. The net transverse displacement controls the negative ones. The path may backtrack, but the selected crossings occur in order along the path.}
+\label{longpic}
+\end{figure}
+
+\begin{lemma}\label{twoends}
+There are deterministic, nonempty finite sets $A_0,A_1$ of vertices with
+\begin{equation}\label{location}
+ |d(a)-j l|\le 3,\qquad |Y(a)|\le C B,\qquad |a|\le C n B
+                          \quad(a\in A_j,\ j=0,1)
+\end{equation}
+for which
+\begin{equation}\label{cheap}
+   V=\min_{\substack{a\in A_0\\b\in A_1}}
+           \big(T(a,b)-g(b-a)\big),\qquad
+   E=\{V\le H\},\qquad \PP(E)\ge c>0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each fixed pair of successive plane indices and squares with bounded jump, use as endpoints all vertices of the indicated squares within depth one of their planes. Ask for a path of reduced cost at most $H$. This event is decreasing in the edge weights and is witnessed by the edges of a single path. Let $p$ be the largest probability over choices in the permitted lists. On a realized list at least $k/2$ of these tests have disjoint witnesses, the successive pieces of the simple path. For each fixed subset of tests the probability of disjoint occurrence is at most the product by the van den Berg--Kesten inequality~\cite{BK,GR}. One can use the coordinate splitting proof in~\cite[\S2]{H}, with finite exhaustion of the path lists. Summing over the lists and subsets gives
+\[
+                        1-o(1)\le C^k 2^k p^{k/2}.
+\]
+Thus $p$ is bounded below. Translate the winning pair by a lattice vector putting the center of the first square on its plane within one of the origin. This gives the first two bounds of~\eqref{location}. The last one follows from~\eqref{rect}. We keep the factor $B$ in this radius. The path length on $E$ will be $O(n)$ with overwhelming probability, even if an endpoint box is longer than $n$.
+\end{proof}
+\section{Position and cost under the conditioning}\label{cross}
+
+Use the original product law $\PP$ and the law $\prob=\PP(\,\cdot\mid E)$, with expectation $\ep$. Select a simple minimizing path $\pi$ for $V$ by enumeration, using only the original weights. Its endpoints are denoted by $a,b$. Each subpath is a geodesic between its endpoints. At every vertex $y$ on the path its prefix realizes
+\begin{equation}\label{arr}
+             \min_{a'\in A_0}\{T(a',y)-g(y-a')\}.
+\end{equation}
+Indeed a cheaper prefix would give a cheaper trip to $b$. This comparison includes paths with intersections, since deleting loops cannot increase the cost.
+
+We use integer planes $i\in[l/4,3l/5]$, with averages over $\cJ=[l/3,l/2]\cap\Z$. The first vertex of $\pi$ with depth at least $i$ is $y_i$, reached after $t_i$ edges. Let $X_i$ be the reduced cost of the prefix to this vertex. The record $D_i$ consists of $y_i$ and $x_i$, the rounding down of $X_i$ to mesh $\delta_0=(\log l)^{-100}$. Use one extra symbol if $|y_i|>C n B$ or $|X_i|>C n$ with sufficiently large constants. There are polynomially many symbols. The star on a law or expectation includes the uniform independent choice of $i\in\cJ$.
+
+\subsection{The list of likely records}
+
+Let $\mathcal G$ consist of $E$,~\eqref{allpairs}, $|\pi|\le Cn$ and two simultaneous properties in the ball of radius $n^5$.
+\begin{enumerate}
+\item Every simple path of length at least $\ell_n^2$ starting there costs at least a constant times its length.
+\item Between any two vertices at distance at least $\ell_n^2$, every geodesic has at least $c$ times that distance in edges with weight above $m+2a_0$.
+\end{enumerate}
+By~\eqref{length} and Jacquet's theorem the additional failure probabilities decay faster than every power of $n^{-1}$. On $E$ the cost is at most $H+g(b-a)\le Cn$ by~\eqref{location}, so the first property gives the length bound. Thus
+\[
+                  \PP(E\setminus\mathcal G)\le C n^{-70}.
+\]
+On $\mathcal G$ each subpath has reduced cost between $-B$ and $H+2B$. The lower bound follows from~\eqref{allpairs} and $F(w)\ge g(w)-B$ everywhere, and the upper bound by applying the lower one to the two complementary pieces. In particular every subpath of length $j\ge C B$ advances in depth by at least $c j$. This follows from the raw cost lower bound and $d=g/|g|$.
+
+Apply~\eqref{positive} to $y_i-a$ and $b-y_i$. The sum of their $Y$ coordinates is bounded by $CB$ by~\eqref{location}, so $|Y(y_i)|\le C B$. Since $d(y_i)\in[i,i+1)$, there are at most $C B^2\vol S$ possible sites. To see this, thicken each site by its unit cube. Both $d$ and $Y$ change by $O(1)$ and the inverse Jacobian of $(d,Y)$ is at most $C\vol S$ by~\eqref{rect}. Also $|X_i|\le CB$. Thus on $\mathcal G$ all records are ordinary and lie in deterministic lists satisfying
+\begin{equation}\label{list}
+                        D_i\in\cD_i,\qquad |\cD_i|\le n B^C .
+\end{equation}
+Here one uses $\vol S\le n B$, the small area hypothesis in~\eqref{failure}.
+
+\subsection{A bound given the original past}
+
+Write $\cP_i$ for the weights through depth $i+12$, using the midpoints of edges. For
+\[
+                  p_i(y)=\PP(\mathcal G,y_i=y\mid\cP_i)
+\]
+we claim
+\begin{equation}\label{cap}
+                 \sum_{i\in\cJ}\E\sum_y p_i(y)^2\le B^C.
+\end{equation}
+Both probabilities here use the original law. We give the clipped variance argument of~\cite[\S4]{P}, which uses one-edge tests related to those of Newman and Piza~\cite{NP}.
+
+Clip $V$ to $[-2(H+B+10+a_0),2(H+B+10+a_0)]$, writing $V_0$ for the result. Take $w=\lceil B^2\rceil$ and group the sites in disjoint cubes of side $w$. For cube $j$ write $r_{ij}$ for the sum of $p_i(y)$ therein and $L_i=\E\sum_j r_{ij}^2$. Test against
+\[
+  Z_i=\sum_j r_{ij}\sum_{f\in A_{ij}}
+       \left(\frac{\one_{\{\tau_f\le m+a_0\}}}{\nu([m,m+a_0])}-1\right),
+\]
+where $\tau_f$ is the edge weight. Use edges with midpoints within $C_1w$ of the cube and at depths in $[i+3w,i+6w]$. These sets $A_{ij}$ have bounded overlap and size at most $Cw^3$, whence $\E(Z_i\mid\cP_i)=0$ and $\E Z_i^2\le Cw^3 L_i$.
+
+Each unweighted covariance with $V_0$, conditionally on $\cP_i$, is its mean change upon replacing one weight by a draw conditioned to be at most $m+a_0$. Couple to decrease the weight. The change is nonpositive, and on $\mathcal G$ at most $-a_0$ for an edge of the selected path with old weight above $m+2a_0$. Indeed the same endpoints can still be used and $-B\le V\le H$ leaves the necessary room after clipping. For the actual cube at least $cw$ such edges are tested. Take the path from the last vertex at or below $i+4w$ before first reaching $i+5w$, up to this first arrival. Its edges are within $C_1w$ of the cube for large $C_1$ by the depth advance, and the heavy edge assertion gives the count. The expected weight $r_{ij}$ of the actual cube on $\mathcal G$ is $L_i$. Thus $-\E V_0 Z_i\ge c w L_i$.
+
+In the last covariance replace $V_0$ by the difference of its conditional means through $i+6w$ and $i+12$. By Cauchy--Schwarz the squared norm of this increment is at least $c L_i/w$. Split $i$ into residue classes modulo $7w$ and sum orthogonal increments on each class to get $\sum_i L_i\le C w^2 B^2$. Refining the cubes proves~\eqref{cap}.
+
+It follows that there are events $G_i\subset\mathcal G$ on which
+\begin{equation}\label{small}
+  \PP(G_i,y_i=y\mid\cP_i)\big|_{y=y_i}\le B^{C_2}/n,
+       \qquad  (\prob)_*(G_i^c)\le B^{-80}.
+\end{equation}
+Indeed impose $p_i(y_i)\le B^{C_2}/n$ on $\mathcal G$. By~\eqref{cap} the original probability lost, averaged over $i$, is at most $C B^{C-C_2}$. Choose $C_2$ large, using $\PP(E)\ge c$.
+
+\subsection{The information cost of a conditioned record}
+
+Realize~\eqref{component} by an independent flag at each edge, using weight $b_0+(b_1-b_0)\Phi(X_f)$ on an active edge with $X_f$ standard normal and $\Phi$ the normal distribution function. On the other edges use an independent draw from the remaining law. Keep unused normal coordinates as well. Call the flags and remaining draws the additional data. One may sample this representation conditionally on the weights independently on the edges. Thus~\eqref{small} holds also upon including the representation in the past.
+
+Use a ball of radius $C n B$ containing the paths to be considered below. Write $U_i$ for the additional data and normal coordinates in the ball through depth $i+10$. Its law $\pi_i$ before conditioning is a product. In the actual experiment with law $\prob$, we have
+\begin{equation}\label{kl}
+     \av_{i\in\cJ}\ep\,
+       \KL\big(\mathcal L_E(U_i\mid D_i)\,\Vert\,\pi_i\big)\le C\log B .
+\end{equation}
+To verify this let $J_i=(D_i,\one_{G_i})$. Its entropy under $\prob$ is at most $\log n+C\log B$ on average by~\eqref{list},~\eqref{small} and the polynomial total count. For fixed $j$, the joint density of $J_i=j$ and $U_i$ relative to $\pi_i$ is
+\[
+                 r(j,U_i)=\frac{\PP(E,J_i=j\mid U_i)}{\PP(E)} .
+\]
+This is at most $1/\PP(E)$, and for $j$ with last component one it is at most $B^{C_2}/(n\PP(E))$ by~\eqref{small} and conditional expectation. The mean entropy of the conditional law given $J_i$, relative to $\pi_i$, equals
+\[
+              \operatorname{Ent}_{\rm disc,E}(J_i)
+                         +\ep\log r(J_i,U_i),
+\]
+where the first term is ordinary discrete entropy. The second term is at most $-\log n+C\log B$ on average. Forgetting the indicator proves~\eqref{kl} by convexity.
+
+By the chain rule,~\eqref{kl} bounds by $C\log B$ the averaged relative entropy of the terminal normal coordinates given the record and additional data under $\prob$, relative to the original standard Gaussian. Their conditional density is bounded for each such conditioning of positive conditional probability. In fact one divides a likelihood bounded by one by the original conditional probability of $E$ and the specified record given the additional data.
+
+\section{Prediction from a free starting set}\label{prediction}
+
+We finish by applying the proof in~\cite[\S\S3--10]{Pr}. We spell out the inputs to its analytic argument. In particular, refreshing the medium must use the original Gaussian law even though the path under study is sampled conditionally on a cheap trip.
+
+\subsection{The paths used in the prediction}
+
+Take $Q=B^{D_0}$ for a sufficiently large fixed $D_0$, $\widehat W=\lceil Q^{300}\rceil$. Given a position $y$ at level $i$, let $P_i(y)$ minimize the reduced cost from any site in $A_0$ to $y$ over simple paths staying through depth $i+4$. Require that at each visited vertex $v$ the remaining length be at most
+\begin{equation}\label{restrict}
+                    D_1(d(y)-d(v)+2\widehat W).
+\end{equation}
+Use a sufficiently large fixed $D_1$. This gives length at most $Cn$ and confines all these paths to the ball used for $U_i$, increasing its constant if needed. If the class is empty set the prediction for that record identically zero, as for the extra symbol. This convention is a deterministic function of the position. It does not change $D_i$ or~\eqref{kl}.
+
+On $\mathcal G$ the actual prefix satisfies the restrictions by first crossing and depth advance. Thus $|P_i(y_i)-x_i|\le\delta_0$ by~\eqref{arr}. For $j<i$ with $i-j\gg\widehat W$, every admissible path to $y_j$ continues to $y_i$ along $\pi$. The length of the continuation is at most $D_1d(y_i-y_j)$, verifying~\eqref{restrict} on the old part, and the actual path gives the condition on the continuation. Erase loops if needed. The starting site is unchanged, and the additional reduced cost is $X_i-X_j$ up to any decrease upon erasure. In particular the prices cancel in the comparison to accuracy $2\delta_0$, exactly as for a fixed origin.
+
+Use age $i$ minus midpoint depth. Put $C_b=\{\text{ages in }[-10,b)\}$ for $b>0$, $C_0=\varnothing$, $S(a,b)=C_b\setminus C_a$. Only the coordinates of the input at $i$ are used. In $C_u$, $\widehat W\ll u\le l/10$, each admissible path uses at most $Cu$ edges by~\eqref{restrict} at the first visit. This gives bounds $C\sqrt u,C$ for the gradient norm and Hessian operator norm in these coordinates of the cost on a fixed path. Indeed the active edge function has bounded first two derivatives and the path is simple. Subtracting $g$ costs no derivatives.
+
+Denote the corresponding gradient on the actual prefix by $U$, set to zero off $\mathcal G$. For $l^{1/10}\le r\le l^{2/5}$, $J=S(5r/4,7r/4)$, we have
+\begin{equation}\label{gradient}
+                   (\prob)_*\{|U_J|^2\ge cr\}=1-o(1)
+\end{equation}
+uniformly. As in~\cite[(3.3)]{Pr}, use a positive measure subset of the middle half of $(b_0,b_1)$ disjoint from a null support of the singular part and with the density of the absolutely continuous part bounded above. On this set the conditional chance of activation is bounded below. Jacquet's theorem gives at least $cr$ such edges on the portion crossing the interior third of the strip, with vanishing exception even after summing over all possible pairs of ends in the ball. Use the last visit to the lower boundary before the first crossing of the upper one, with unit allowances. Conditioning on $E$ multiplies the exceptional probability by at most $1/\PP(E)$. Given the weights the activation flags are still independent and the path is fixed. Each activation on that set gives a derivative bounded below by a positive constant. This proves~\eqref{gradient}.
+
+\subsection{Actual and fresh laws}
+
+Adjoin independent Brownian bridges from zero to the terminal Gaussian inputs, one per coordinate in the ball. Under $\PP$ these give a vector Brownian motion. Use the same bridges under $\prob$. Write $p=2^{-k'}$ for remaining variance, where $K_0=\lfloor\log_2 l\rfloor$ and $3K_0/20\le k'\le K_0/4$. For a prediction at age $b$, observe the terminal coordinates in $C_b$ and the others at Brownian time $1-p$. Use all the additional data in the input. In the fresh law add independent centered Gaussian increments of variance $p$ on the partially observed coordinates. For a fixed ordinary record $(y,z)$ put
+\[
+  W(t)=\exp(-\phi(t/Q))+l^{-100},\qquad
+  H_i(b)=-Q\log\E_{\rm fresh} W(P_i(y)-z)
+\]
+with $\phi$ as in~\cite[\S3]{Pr}, convex nondecreasing, smooth, constant below $-1$ and equal to the identity above $-1/2$. Apply the convention for empty classes above. Evaluate at the actual record after integration. These are functions with $|H_i|\le C Q\log l$. The Lipschitz and semiconcavity constants in blocks of age at most $u$ are $C\sqrt u$ and $C(1+u/Q)$ respectively, as there. This uses the fixed-path bounds, preservation of semiconcavity under minima, and the monotone concave functional $f\mapsto-Q\log\E\exp(-f/Q)$.
+
+Two estimates in the comparison concern unusually small costs or weights. We verify both. At level $j$ write $P'$ for the fresh arrival from the observation for $H_j(0)$ and $Z'=\E_{\rm fresh}W(P'-x_j)$ on nonempty ordinary records. We have, for sufficiently large $C_3$ independent of $D_0$,
+\begin{align}
+ (\prob)_*\{Z'<B^{-C_3}\}&\le B^{-50}, \label{den}\\
+ (\ep)_* \PP_{\rm fresh}\{P'-x_j<-Q/4\}&\le C Q^{-20}.\label{sat}
+\end{align}
+In both formulas omit empty classes and extra symbols. The star averages over $j\in\cJ$ or a translate by at most $4l^{2/5}$. Moving this interval changes averages of probabilities by $O(l^{-3/5})$.
+
+For~\eqref{den} work first under $\PP$. For each fixed record $(y,z)$ the event that the fresh denominator is below $B^{-C_3}$ is measurable from the partial observation and additional data. The probability of that event and $|P_j(y)-z|\le1$ is at most $C B^{-C_3}$, since this last condition gives original weight at least $1/2$. Now require $G_j$ and $y_j=y$. This costs a further factor $B^{C_2}/n$ by~\eqref{small}, conditioning on the full past including the representation and the independent bridges there. Sum over~\eqref{list}, divide by $\PP(E)$, and add the exception in~\eqref{small}. This proves~\eqref{den}.
+
+For~\eqref{sat}, redraw through depth $j+10$ from the partial observations without using the record. Under $\PP$ the modified field has the original law. With failure probability smaller than any power of $l^{-1}$, every altered normal differs from its original value by at most $C\sqrt p\log l$, by the joint Gaussian law. On $\mathcal G$ only the first $O(\widehat W)$ edges of the actual suffix after $y_j$ can be affected, by depth advance. Their total change is $O(\widehat W\sqrt p\log l)=o(1)$. Attach this suffix to the fresh prefix. On the event in~\eqref{sat} we would have
+\[
+                V'\le H-Q/5<-B
+\]
+for the modified field, by additivity of the reduced cost, regardless of which starting site the fresh prefix used. This has probability $O(n^{-70})$ under the original experiment by~\eqref{allpairs}. Divide the joint probability bound by $\PP(E)$, including the exception off $\mathcal G$ inside $E$. This proves~\eqref{sat}. The argument avoids any moment bound on $V$.
+
+\subsection{Using the comparison and summation}
+
+For precision we describe the remaining use of~\cite{Pr}. In its Lemma~4.1 use $l$ for the depth parameter, $\prob$ for the actual law and the original fresh law just specified. For $b$ in the range of that lemma put $R_i(b)=H_{i-b}(0)-H_i(b)$. At a displacement $v$ of fully observed inputs of age at most $u$ in $C_b$ with $|v|\le\sqrt p$, the comparison there gives
+\[
+ H_i(b;X+v)-H_i(b;X)
+ \le R_i(b)+e_i(b)+U\cdot v+C|v|^2+C a_i(b)\sqrt u\,|v|
+\]
+where $e_i,a_i$ are nonnegative, $a_i\le C$, $(\ep)_* e_i\le K_0^{-60}$ and $(\ep)_*a_i^2\le K_0^{-30}$. Here $X$ denotes the vector of normal inputs, with the path and labels held fixed in the comparison.
+
+Indeed~\eqref{den}--\eqref{sat} give the good fraction estimate in that proof for translation of the earlier prediction, taking $D_0$ large compared with $C_3$. The continuation above uses common fresh inputs through the earlier cut. Discrepancies in the width-ten buffer cost at most $C\widehat W\sqrt p\log l$ by~\eqref{restrict} and depth advance, apart from the same Gaussian exception. The floor in $W$ costs at most a polynomial factor in discarding that exception. The errors from $\mathcal G^c$ under $\prob$ are $O(n^{-70})$ in probability and bounded by $l^{o(1)}$ in the comparison. The horizontal comparison (4.6) there likewise uses only continuation with the unknown coordinates far behind the earlier cut. Finally the redraw in Lemma~4.2 there uses~\eqref{gradient} at the first row, $pr\asymp K_0^{-10}$. Given the terminal vector and the path, the new coordinates in $J$ have law
+$(1-p)X_J+\sqrt{2p-p^2}\,\zeta$ for a standard independent Gaussian $\zeta$, even conditional on $E$. This is because $E$ is determined by the weights before adjoining the bridges. Thus the same positive probability of a saving of order $\sqrt{pr}$ holds.
+
+For the analytic argument of~\cite[\S\S5--10]{Pr}, the density given the record and additional data is now the one following~\eqref{kl}. It has exactly the required averaged entropy bound $C\log B$ and conditional boundedness. The bridges given the terminal vector remain independent, so both the drift calculation in Section~6 there and the Gaussian rotation in Section~10 there apply. Expectations under the fresh law still integrate independent future increments, so the exponential identity (5.2) there is unchanged. No product assumption on the actual law conditioned on the record is used.
+
+In detail, for $r=2^{k'+j}$ consider the reference second moments of
+\[
+                   M_i(r,2r)=\frac{H_i(2r)-H_i(r)}{\sqrt{pr}},
+\]
+holding the coarse observations and record fixed, then averaging these data under $\prob$ and averaging the plane. Sum over $k'$. Take the first row with $K_0^{-10}/2\le2^j\le K_0^{-10}$ and the last with $2^{j/2}$ maximal below $Q(\log B/K_0)^{1/4}$. Proposition~5.2 there bounds the first sum below by $cK_0$ and the last by $o(K_0)$. Propositions~5.1 and~5.3 and the summation after (5.6) there bound the first minus the last by $o(K_0)$, since $\log B=o(K_0)$. This is the required contradiction. It proves Theorem~\ref{fast} and completes the proof of Theorem~\ref{fixed}.\qed
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{CT} R.~Cerf and M.~Th\'eret, \emph{Weak shape theorem in first passage percolation with infinite passage times}, \href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{Ti} \'A.~Tim\'ar, \emph{Boundary-connectivity via graph theory}, \href{https://arxiv.org/abs/0711.1713}{arXiv:0711.1713}.
+\bibitem{H} \emph{How often is passage unusually fast? A logarithmic error in the lower large deviation estimate}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/89277610d6f2b9687539396ee88d0c9e99040963/papers/halves-v1/halves.pdf}{Companion manuscript, version~1}.
+\bibitem{J} A.~Jacquet, \emph{Geodesics cross any pattern in first-passage percolation without any moment assumption and with possibly infinite passage times}, \href{https://doi.org/10.1016/j.spa.2024.104496}{Stochastic Process.\ Appl. \textbf{179} (2025), 104496}.
+\bibitem{NP} C.~M.~Newman and M.~S.~T.~Piza, \emph{Divergence of shape fluctuations in two dimensions}, \href{https://doi.org/10.1214/aop/1176988171}{Ann.\ Probab.\ \textbf{23} (1995), 977--1005}.
+\bibitem{BK} J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, \href{https://sites.math.northwestern.edu/~auffing/papers/vBK.pdf}{J.\ Appl.\ Probab.\ \textbf{22} (1985), 556--569}.
+\bibitem{GR} L.~Goldstein and Y.~Rinott, \emph{Functional van den Berg--Kesten--Reimer inequalities and their duals, with applications}, \href{https://arxiv.org/abs/1508.07267v2}{arXiv:1508.07267v2} (2015), revised version of \href{https://doi.org/10.1007/s10959-007-0068-z}{J.\ Theoret.\ Probab.\ \textbf{20} (2007), 275--293}.
+\bibitem{K86} H.~Kesten, \emph{Aspects of first passage percolation}, \href{https://doi.org/10.1007/BFb0074919}{in \'Ecole d'\'Et\'e de Probabilit\'es de Saint-Flour XIV--1984, Lecture Notes in Math.\ \textbf{1180}, Springer, 1986, 125--264}.
+\bibitem{TY} H.~V.~Tran and Y.~Yu, \emph{Optimal convergence rate for periodic homogenization of convex Hamilton--Jacobi equations}, \href{https://arxiv.org/abs/2112.06896}{arXiv:2112.06896}.
+\bibitem{W} \emph{Transverse widths and fluctuations in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/widths-v1/widths.pdf}{Companion manuscript, version~1}.
+\bibitem{P} \emph{Crossings and fluctuations on the cubic lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/planes-v1/planes.pdf}{Companion manuscript, version~1}.
+\bibitem{Pr} \emph{A power lower bound for fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/df6092cbd09d2173e9f4f378c96f3b51f147008a/papers/prism-v1/prism.pdf}{Companion manuscript, version~1}.
+\bibitem{R} \emph{Regularity of the limit shape on the cubic lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/1dfd6c005d75e7ee4841cda6d6c46d88f3543ccd/papers/ridges-v1/ridges.pdf}{Companion manuscript, version~1}.
+\bibitem{Fx} \emph{Fluctuations at prescribed endpoints on the cubic lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/a8d21fe42b7c0820ec89e7cb47c525ea7606c49a/papers/fixed-v1/fixed.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
