@@ -27,8 +27,8 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 |---|---|---|---|
 | [Sheets v1](papers/sheets-v1/sheets.pdf) | [TeX](papers/sheets-v1/sheets.tex) · [OTS](papers/sheets-v1/sheets.pdf.ots) · [Report](papers/sheets-v1/report.json) | 2026-12-14 18:42:07 | Pending |
 | [Fixed v1](papers/fixed-v1/fixed.pdf) | [TeX](papers/fixed-v1/fixed.tex) · [OTS](papers/fixed-v1/fixed.pdf.ots) · [Report](papers/fixed-v1/report.json) | 2026-12-14 18:13:30 | Pending |
-| [Ridges v1](papers/ridges-v1/ridges.pdf) | [TeX](papers/ridges-v1/ridges.tex) · [OTS](papers/ridges-v1/ridges.pdf.ots) · [Report](papers/ridges-v1/report.json) | 2026-12-14 17:45:20 | Pending |
-| [Prism v1](papers/prism-v1/prism.pdf) | [TeX](papers/prism-v1/prism.tex) · [OTS](papers/prism-v1/prism.pdf.ots) · [Report](papers/prism-v1/report.json) | 2026-12-14 17:23:19 | Pending |
+| [Ridges v1](papers/ridges-v1/ridges.pdf) | [TeX](papers/ridges-v1/ridges.tex) · [OTS](papers/ridges-v1/ridges.pdf.ots) · [Report](papers/ridges-v1/report.json) | 2026-12-14 17:45:20 | 980169 |
+| [Prism v1](papers/prism-v1/prism.pdf) | [TeX](papers/prism-v1/prism.tex) · [OTS](papers/prism-v1/prism.pdf.ots) · [Report](papers/prism-v1/report.json) | 2026-12-14 17:23:19 | 980169 |
 | [Observations v1](papers/layers-v1/layers.pdf) | [TeX](papers/layers-v1/layers.tex) · [OTS](papers/layers-v1/layers.pdf.ots) · [Report](papers/layers-v1/report.json) | 2026-12-14 16:18:25 | 980165 |
 | [Planes v1](papers/planes-v1/planes.pdf) | [TeX](papers/planes-v1/planes.tex) · [OTS](papers/planes-v1/planes.pdf.ots) · [Report](papers/planes-v1/report.json) | 2026-12-14 15:43:10 | 980159 |
 | [Forecasts v1](papers/forecasts-v1/forecasts.pdf) | [TeX](papers/forecasts-v1/forecasts.tex) · [OTS](papers/forecasts-v1/forecasts.pdf.ots) · [Report](papers/forecasts-v1/report.json) | 2026-12-14 15:07:53 | 980155 |
