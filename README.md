@@ -12,6 +12,7 @@ The [Lean project](lean/README.md) records the [approved interval theorem](lean/
 
 ## Reading guide
 
+- [Tilts](papers/tilts-v1/tilts.pdf) proposes a power saving below the time constant with inverse polynomial probability for every lattice endpoint under a useful edge law, and gives a lower bound on the spread under exponential tilts.
 - [Wedges](papers/wedges-v1/wedges.pdf) proposes a sharp early-arrival probability and analytic pressure in each directed limit. Theorem C characterizes the exponent in the original metric by the variance and relative entropy of tilted finite trips. The numerical value is open.
 - [Hinges](papers/hinges-v1/hinges.pdf) proposes a joint Brownian bridge and exponential limit for fast trips in the original metric, including a saving of $\sqrt N$ over distance $N$. Theorem B gives a uniform estimate on the Laplace transform.
 - [Bridges](papers/bridges-v1/bridges.pdf) gives a proposed joint scaling limit for **unusually fast paths**. In each directed limit the minimizing path approaches a planar Brownian bridge and the extra time saved approaches an independent exponential variable. Corollary 7.1 gives an iterated limit in the original metric. The ordinary fluctuation law is still open.
@@ -37,6 +38,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Tilts v1](papers/tilts-v1/tilts.pdf) | [TeX](papers/tilts-v1/tilts.tex) · [OTS](papers/tilts-v1/tilts.pdf.ots) · [Report](papers/tilts-v1/report.json) | 2026-12-14 23:26:20 | Pending |
 | [Wedges v1](papers/wedges-v1/wedges.pdf) | [TeX](papers/wedges-v1/wedges.tex) · [OTS](papers/wedges-v1/wedges.pdf.ots) · [Report](papers/wedges-v1/report.json) | 2026-12-14 23:03:29 | Pending |
 | [Hinges v1](papers/hinges-v1/hinges.pdf) | [TeX](papers/hinges-v1/hinges.tex) · [OTS](papers/hinges-v1/hinges.pdf.ots) · [Report](papers/hinges-v1/report.json) | 2026-12-14 22:28:40 | Pending |
 | [Bridges v1](papers/bridges-v1/bridges.pdf) | [TeX](papers/bridges-v1/bridges.tex) · [OTS](papers/bridges-v1/bridges.pdf.ots) · [Report](papers/bridges-v1/report.json) | 2026-12-14 22:06:50 | Pending |
@@ -63,6 +65,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+188e6932c85f42a99bde7bd87ca9dabdf61822fc8da0ed23cce39e1aa6148662  papers/tilts-v1/tilts.pdf
 f57801e0daa9116b80a0683a4b8802dbc4e872e92e74e985afed76b8626effed  papers/wedges-v1/wedges.pdf
 83505410660394a21ea424ccdfc7cd23fbd199017e499d13aaee96763d16d356  papers/hinges-v1/hinges.pdf
 4fba0b677ba84f657e6543e5c630eb9327bfc5281ff0d6778b3dafd5efb01e05  papers/bridges-v1/bridges.pdf

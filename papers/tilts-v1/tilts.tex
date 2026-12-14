@@ -1,0 +1,470 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Early arrival in every lattice direction}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Early arrival in every lattice direction}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\bd}{\partial}
+\newcommand{\vtx}{\mathfrak h}
+\newcommand{\rootgrid}[1]{\lfloor #1\rfloor_*}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rate}{\mathcal I}
+\newcommand{\LL}{\ell}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Early arrival in every lattice direction\par}
+\end{center}
+\begin{abstract}
+Let the unoriented edges of $\Z^d$, $d\ge2$, have independent travel times with a common useful law. We assume no moments. At every vertex $z$ with $|z|_1=n$ large, the probability of beating the time constant by $n^\gamma$ is at least $n^{-C}$, with $\gamma>0$ depending only on the dimension. In dimension three we obtain $\gamma=3/217$. We prove a lower bound on the spread of the passage time under exponential tilts favoring fast trips. In the count of geodesic cuts, the tilted weight of a spliced path is bounded by the tilted weight of the minimum in the spliced environment. This gives a power bound on the rate function at the time constant.
+\end{abstract}
+\tableofcontents
+
+\section{Early trips and the rate function}
+
+Write $T_z$ for the least travel time from $0$ to $z$ in nearest-neighbor first-passage percolation on $\Z^d$. The edge times are finite, nonnegative and independent, with common law $F$. Put $a=\inf\supp F$. We assume $F$ is useful, meaning that $F(\{a\})$ is strictly below the bond percolation threshold if $a=0$ and strictly below the oriented bond percolation threshold if $a>0$. We use the time constant $\mu$, a norm characterized on lattice vectors by
+\[
+           k^{-1}T_{kz}\longrightarrow\mu(z)
+                      \quad\text{in probability}.
+\]
+See Cox--Durrett and Kesten as discussed in~\cite[Remark~4]{CT}.
+Throughout, $n=|z|_1$, $e$ denotes an $\ell^1$ unit vector and $\LL(s)=\log(2+s)$.
+
+\begin{main}\label{fast}
+For some $\gamma>0$, $\tau\in(0,1/2)$ depending only on $d$ and $C<\infty$ depending on $F,d$, uniformly over $z$ with $n$ sufficiently large,
+\begin{equation}\label{hit}
+       \PP\big\{T_z\le\mu(z)-n^\gamma\LL(n)^{1/2-\tau}\big\}
+               \ge n^{-C}.
+\end{equation}
+In dimension three one can take
+\begin{equation}\label{three}
+                 \gamma=3/217,\qquad \tau=6/217.
+\end{equation}
+\end{main}
+
+The threshold in~\eqref{hit} uses $\mu(z)$. A spread estimate about the mean alone would leave the size of the bias to be accounted for. The fixed-direction result in~\cite{Bo} required an exponential moment, a uniform component and an exceptional set of normals. There is no condition on the direction or the local geometry here.
+
+Define the measure of fast trips, its normalizing constant and the centered log transform by
+\begin{equation}\label{tilt}
+ \frac{\dd\Q_{z,h}}{\dd\PP}=\frac{\exp(-hT_z)}{M_z(h)},\qquad
+ M_z(h)=\E\exp(-hT_z),\qquad
+ \phi_z(h)=h\mu(z)+\log M_z(h)
+\end{equation}
+for $h\ge0$. Every positive tilt gives finite moments of $T_z$. Put
+\[
+                             m_n=n^\gamma\LL(n)^{-\tau}.
+\]
+
+\begin{main}\label{spread}
+There exist $h_0,c>0$ such that for every $0\le h\le h_0$ and all $z$ with $n$ large,
+\begin{align}
+  \sup_{u\in\R}\Q_{z,h}\{|T_z-u|\le c m_n\}&\le1-c,\label{wid}\\
+  \Var_{\Q_{z,h}} T_z&\ge c^3 m_n^2.\label{var}
+\end{align}
+The second assertion at $h=0$ requires that the variance exist.
+\end{main}
+
+For $t>a|x|_1$ let $\rate(x,t)$ be the elementary rate function of Verges~\cite[Theorem~1.1]{V}. For lattice $x$ it is the limit of $-k^{-1}\log\PP(T_{kx}\le kt)$. It is continuous, convex and positively homogeneous in $(x,t)$. We write
+\[
+ I_e(v)=\rate(e,\mu(e)-v),\qquad
+ P_e(h)=\sup_{v<\mu(e)-a}\{hv-I_e(v)\}.
+\]
+Here $I_e$ vanishes for $v\le0$ and is strictly positive above zero. Define
+\[
+                p=1/\gamma,\qquad q=(1/2+\tau)/\gamma-1.
+\]
+\begin{main}\label{pressure}
+Uniformly over $e$, for sufficiently small $h,v>0$,
+\begin{align}
+ P_e(h)&\ge P_e(h)-2P_e(h/2)
+        \ge c h^p \LL(1/h)^{-q},\label{gap}\\
+ I_e(v)&\le C v^{p/(p-1)}\LL(1/v)^{q/(p-1)} .\label{ratebd}
+\end{align}
+In particular $I'_e(0+)=0$. In dimension three the last bound reads
+\[
+                   I_e(v)\le C v^{217/214}\LL(1/v)^{223/428}.
+\]
+For every $h>0$ one has $P_e(h)>2P_e(h/2)$.
+\end{main}
+
+The difference in~\eqref{gap} compares the weight of one fast path with the product of two independent weights at half the tilt. For example, on a lattice ray it is the exponential rate of decay per unit distance of
+\[
+                  \frac{M_z(h/2)^2}{M_z(h)}.
+\]
+We will use the uniformity of the finite-distance variance estimate to control this difference, even for small tilts.
+
+\paragraph{Inputs.}
+The counting method is due to the manuscripts~\cite{U,EL} of the \textit{fpp-agents} project. We use its refinement in~\cite{C}, with the exponents in~\eqref{three} coming from the finite estimate of that paper. We explain the changes to the count under tilting in Section~\ref{finite}. For passage from the finite transform to the rate we use the logarithmic error in~\cite[Theorem~A]{H}. These are manuscript inputs. Background on lower large deviations and their relation to fluctuations includes Kesten~\cite{K86}, Verges~\cite{V} and Lam--Nakajima~\cite{LN}. Theorem~\ref{pressure} is a one-sided estimate. It does not identify a fluctuation exponent.
+
+\section{Counting cuts under a tilt}\label{finite}
+
+\subsection*{Freezing some of the bits}
+
+Consider a finite simple connected graph with endpoints $o,z$. On each of a specified set of edges the cost is $b_i+a_i x_i$, where $b_i\ge0$, $0<a_-\le a_i\le a_+<\infty$ and $x_i$ is a bit. Other edges have fixed nonnegative cost. Write $\Omega$ for the set of bit strings, $\theta(x)$ for the minimum time and $P$ for the selected path. Selection minimizes time and then the edge count vector in a fixed lexicographic order. Every edge cost in this order is strictly positive. Loops can be erased and the selected path is unique. Flipping any set of ones to zeros along $P$ preserves selection since no simple competitor can gain more.
+
+For a size parameter $n$, call an input rich if $P$ has at most $C_1n$ edges and at least $\delta n$ ones. We use the following pairs of constants:
+\begin{equation}\label{pairs}
+\begin{array}{c|c|c}
+ d& b&L\\ \hline
+ 2&3&95\\
+ 3,4,5&5&217\\
+ d\ge6&2d&2+2b+5b(7b+16)
+\end{array}
+\qquad
+       \gamma=\frac{b+1-d}{L},\qquad \tau=\frac{b+1}{L}.
+\end{equation}
+For $d\ge6$ the counting estimate is given in Appendix~\ref{high}. The first two pairs are those of~\cite[Proposition~2.1]{C}.
+
+\begin{lemma}\label{graph}
+With $\rho_h(x)=\exp(-h\theta(x))$ and $\rho_h(A)=\sum_{x\in A}\rho_h(x)$, let $U$ be any set of rich inputs with $\theta\in I$ for an interval $I$ and $P$ contained in a given vertex set $\cV$. For $h\ge0$ and any positive integer $k$,
+\begin{align}
+ \rho_h(U)&\le C\rho_h\{\theta\in I-[a_-k,a_+k]\}\notag\\
+          &\quad + C\#\cV\, k^L(\LL(n)/n)^{b+1}\rho_h(\Omega).
+                                                    \label{finitebound}
+\end{align}
+Here the difference of intervals consists of all differences of members. The constants can depend on $C_1,\delta,b,L$.
+\end{lemma}
+
+\begin{proof}
+Partition $\Omega$ into classes $B$ according to $P$ and all bits off $P$. The only random choices in this proof are auxiliary. In each class independently mark each bit on $P$ with probability $1-\exp(-h a_i)$. For a realized set $D$ of marks retain the set $B_D$ of inputs whose marked bits are all zero. Let $b_P$ denote the cost of the path with every bit on it zero. Thus, for any subset $A$ of the class,
+\begin{equation}\label{freeze}
+        \rho_h(A)=\exp(-h b_P)\,\E_D\#(A\cap B_D).
+\end{equation}
+Every one in a retained input is still free to be lowered. In particular every rich input that survives has just as many available ones as it did before.
+
+\subsection*{The count in a retained class}
+
+At the cut after $j$ edges of $P$ let $\cL_{Dj},\cR_{Dj}$ be the sets of possible prefixes and suffixes in $B_D$, including the bits fixed at zero. Use a fixed symbol for an edge without a bit. Define
+\[
+             H_{B,D}=\sum_{j=1}^{|P|}\#\cL_{Dj}\,\#\cR_{Dj}.
+\]
+Inside $B_D$ the argument of~\cite[Section~4]{C} with a single group gives
+\begin{align}
+  \#(U\cap B_D)&\le C\#\{x\in B_D:\theta(x)\in I-[a_-k,a_+k]\}\notag\\
+        &\qquad +C H_{B,D}\, k^L(\LL(n)/n)^{b+1}.\label{class}
+\end{align}
+We detail how the class enters this argument, since the mark distribution depends on the selected path.
+
+Toss fair independent control coins on the free bits on $P$ and further partition $B_D$ by the values of the control bits. For each cut the sum of the products of the two projection sizes over the new classes is bounded by the old product. Indeed, the mixed string obtained from any pair of projections specifies every control value. In a new class write $H'$ for the sum of the new products.
+
+Group the free bits along $P$ in windows of $W=\lceil C_2\LL(n)\rceil$ consecutive bits, dropping the last incomplete window. We only need classes with at least $\delta n$ free bits. Retain the windows with at least $\eta W$ control ones, for a sufficiently small fixed $\eta>0$. Given a rich input, with probability at least $1/2$ over the control coins there are at least $c n/W$ retained windows and each has at least $\eta W/2$ noncontrol ones. Indeed, except with probability at most $1/2$, the two counts of ones in each full window differ by at most $\eta W/2$, by a binomial estimate and a union bound for $C_2$ large. If $\eta<\delta/(10C_1)$, windows with at least $3\eta W$ ones must account for at least half the ones when $n$ is large. All such windows are retained.
+
+The retained windows are fixed throughout the new class. Keep the half with the smallest products at their right cuts. Thus there are $N\ge cn/W$ positions when the input passes the coin test, and the products are at most $C H' W/n$ there. At each position take the prefix as key, with reference mass equal to the number of possible suffixes at that cut. The mass of any set of completions divided by the reference mass is at most one. A change lowers one noncontrol one in its window. Earlier changes carry all eligible completions injectively, without changing the reference mass of the key. Later ones preserve the key. For a set with at least $\eta W/2$ noncontrol ones per tested window, we have the one-change expansion required in~\cite{C}. In any one window there are at least $\eta W/2$ choices per input and at most $W$ preimages per output, giving expansion $\eta/2$. Readiness in unused windows is preserved.
+
+The ordered change estimate of~\cite[Proposition~2.1]{C}, or Appendix~\ref{high}, now bounds the input count passing the test by a constant times the output count plus
+\[
+                     C(H' W/n)\, k^L/N^b.
+\]
+Every output lies in this same class and has time in the indicated shifted interval. Sum over the control values and average in the coins. This proves~\eqref{class}. Bounded values of $n$ can be absorbed in~\eqref{finitebound}.
+
+\subsection*{The cost of a mixture}
+
+We claim that
+\begin{equation}\label{weighted}
+   \sum_{B:\,P\subset\cV}\exp(-h b_P)\,\E_D H_{B,D}
+                             \le \#\cV\,\rho_h(\Omega).
+\end{equation}
+At one cut fix a prefix and suffix possible in $B$, possibly from different inputs. Combine them, keeping the off-path bits, to obtain $y\in\Omega$. The pair can be counted in $H_{B,D}$ only if every one on the mixed path is unmarked. With $t_P(y)$ the cost of following $P$ in $y$, its expected contribution on the left is therefore at most
+\begin{equation}\label{mixedcost}
+   \exp(-h b_P)\prod_{i\in P:\,y_i=1}\exp(-h a_i)
+                  =\exp(-h t_P(y))\le\exp(-h\theta(y)).
+\end{equation}
+The inequality allows the mixed configuration to have a different global optimizer.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=.72cm,>=Stealth,font=\small]
+\foreach \h/\lab in {3/{first path},1.6/{second path},0/{mixture}}{
+ \node[anchor=east] at (-.35,\h){\lab};
+ \draw[level!55] (0,\h)--(1,\h+.35)--(2,\h-.12)--(3,\h+.25)--(4,\h-.12)--(5,\h+.21)--(6,\h-.12)--(7,\h+.12);
+}
+\foreach \h in {3,0}{
+ \draw[outward,very thick] (0,\h)--(1,\h+.35)--(2,\h-.12)--(3,\h+.25);
+ \node[outward] at (.5,\h+.52){1};
+ \node[outward] at (1.5,\h+.45){0};
+ \node[outward] at (2.5,\h+.42){1};
+}
+\foreach \h in {1.6,0}{
+ \draw[inward,very thick] (3,\h+.25)--(4,\h-.12)--(5,\h+.21)--(6,\h-.12)--(7,\h+.12);
+ \node[inward] at (3.5,\h+.42){0};
+ \node[inward] at (4.5,\h+.42){1};
+ \node[inward] at (5.5,\h+.42){1};
+ \node[inward] at (6.5,\h+.42){0};
+}
+\foreach \h in {3,1.6,0}{
+ \foreach \x/\y in {0/0,1/.35,2/-.12,3/.25,4/-.12,5/.21,6/-.12,7/.12}
+       {\fill[level] (\x,\h+\y) circle(1.7pt);}
+}
+\draw[level,densely dashed] (3,3.8)--(3,.25);
+\draw[thick,level,dashed] (0,0) to[bend right=21] (7,.12);
+\fill (3,.25) circle(2.4pt);
+\node[below] at (3,.24) {$w$};
+\node[level,below] at (3.5,-.88) {a possible cheaper route};
+\end{tikzpicture}
+\caption{A mixture can contribute only if the four displayed ones on its path escape marking. The minimum may take the dashed route, which increases its exponential weight. The two colored pieces remain recoverable from the cut vertex and the mixture.}
+\end{figure}
+
+For completeness, given $y$ and the cut vertex $w$, both pieces are selected paths in $y$, by the recovery argument of~\cite{U}. In the first input the prefix is selected from $o$ to $w$. Changing the weights of suffix edges cannot defeat it. A competitor using such an edge has already reached a suffix vertex before its first such edge, on unchanged edges. Its cost by then is at least the old selected cost to that vertex, hence at least the prefix cost. The next edge adds a strictly positive cost in the ordered group. Apply the argument in reverse for the suffix. This recovers $P$, the cut index, the class and the two strings. Summing~\eqref{mixedcost} over the injection into $\cV\times\Omega$ gives~\eqref{weighted}. Multiply~\eqref{class} by $\exp(-h b_P)$, average and sum. Equations~\eqref{freeze} and~\eqref{weighted} prove the lemma.
+\end{proof}
+
+\section{Passage on the infinite lattice}
+
+We prove Theorem~\ref{spread}. Choose two disjoint bounded ranges of positive mass with positive distance between them. Take submeasures $\zeta_0,\zeta_1$ of $F$ of equal mass $\beta>0$ on the lower and upper ranges. Independently at each edge, with probability $2\beta$ sample a pair from the normalized submeasures, then use a fair bit to choose between them. Otherwise use the normalized remainder of $F$, omitting this case if $2\beta=1$. The increments on edges with a bit lie in a fixed $[a_-,a_+]$ as in Lemma~\ref{graph}.
+
+Conditional on all actual weights, the events that the edges have a bit equal to one are independent, with probabilities $\dd\zeta_1/\dd F$ at their respective weights. This density is bounded below by some positive constant on a Borel set $V$ of positive mass. These conditional laws are unchanged by~\eqref{tilt}.
+
+\paragraph{Geodesics.}
+The short-time estimate of Kesten~\cite[Proposition~5.8]{K86} gives constants $c_1,c_2>0$ such that
+\begin{equation}\label{cheap}
+ \PP\{\text{some simple path from $0$ of length at least $j$
+     costs less than $c_1j$}\}\le C\exp(-c_2 j).
+\end{equation}
+In particular minima are attained almost surely. By Jacquet~\cite[Theorem~1.5]{J}, except with probability $C\exp(-cn)$ every simple optimizer to $z$ uses at least $c n$ edges with weight in $V$. This is the single-edge pattern of~\cite{EL}. It is valid since the two endpoints have different outward normals. Applied also to a set of weights bounded away from $a$, this fact and convergence on lattice rays give
+\begin{equation}\label{separation}
+                     \inf_{|e|_1=1}\mu(e)>a
+\end{equation}
+by density and continuity.
+
+Choose $B$ so that $\PP(T_z>Bn)=o(1)$ uniformly. Indeed one can join at most $d$ axial trips. On a sequence each coordinate length can be taken bounded or tending to infinity after passage to a subsequence. Use convergence in probability on the latter and tightness on the former. Since the tilt decreases in $T_z$,
+\begin{equation}\label{tail}
+ \Q_{z,h}\{T_z>Bn\}\le\PP\{T_z>Bn\},\qquad
+ M_z(h)\ge\tfrac12\exp(-h B n)
+\end{equation}
+for large $n$. Choose $C_1$ with $c_1 C_1>B$. Let $G$ be the graph induced by the $\ell^1$ ball of radius $\lceil C_1 n\rceil$, $\theta$ its minimum and $P$ its selected path. On $\{T_z\le Bn\}$, outside an event of original probability $C\exp(-cn)$, all simple global minimizers have at most $C_1n$ edges and hence $\theta=T_z$. Also $P$ has at least $cn$ edges with weight in $V$. Given the weights a binomial estimate now makes $P$ rich with a suitable $\delta>0$, with an additional exceptional probability $C\exp(-cn)$. Equation~\eqref{tail} absorbs these exponential errors for small enough $h_0$. Thus uniformly in $0\le h\le h_0$,
+\begin{equation}\label{good}
+       \Q_{z,h}\{\theta=T_z,\ P\text{ is rich}\}=1-o(1).
+\end{equation}
+
+\paragraph{Separation of the two intervals.}
+Take $k=\lfloor\kappa m_n\rfloor$ with small fixed $\kappa>0$ and let $I$ be an interval of length at most $a_- k/2$. Condition under the original law on the pairs, the set of edges carrying bits and all fixed weights in $G$. Apply~\eqref{finitebound} with $\cV$ the whole ball, dividing by $\#\Omega$ and averaging over the conditioning. On the input restrict first to~\eqref{good} so that its weight is $\exp(-h\theta)$. Enlarging to all rich finite inputs in $I$ can only help. On the output side, if $\theta\in I-[a_-k,a_+k]$ then $T_z\le\theta<\inf I$, and always $\exp(-h\theta)\le\exp(-hT_z)$. Thus division by $M_z(h)$ gives
+\[
+    \Q_{z,h}(T_z\in I)
+       \le C\Q_{z,h}(T_z\notin I)+C n^d k^L(\LL(n)/n)^{b+1}+o(1).
+\]
+In particular no comparison of two normalized finite and infinite graph laws is needed. By~\eqref{pairs} the middle error is at most $C\kappa^L$. Make this less than $1/4$. We obtain~\eqref{wid} by choosing $c$ small enough, and~\eqref{var} by centering at the tilted mean. \qed
+\section{How curvature gives early arrival}\label{end}
+
+\subsection{Approximation by the finite transform}
+
+For $e=z/n$ and $h\ge0$,
+\begin{equation}\label{pressurelimit}
+           P_e(h)=\lim_{k\to\infty}\frac{\phi_{kz}(h)}{kn}
+                   \ge\frac{\phi_z(h)}n .
+\end{equation}
+Indeed, by the triangle inequality and positive association,
+$M_{x+y}(h)\ge M_x(h)M_y(h)$, which gives the limit and inequality. To identify the limit, restrict first to $T_{kz}\le kn(\mu(e)-v)$ for a lower bound. For the upper bound split $\mu(e)-T_{kz}/(kn)$ into the nonpositive part and finitely many intervals of mesh at most $\eps$ between zero and $\mu(e)-a$. Use the probability at the left endpoint of each interval and the exponential weight at the right. The final interval includes the possible maximum. Take $k\to\infty$ and then $\eps\downarrow0$.
+
+For fixed $h$ the difference $h\mu(e)-P_e(h)$ is the restriction of a seminorm. On rational vectors this follows from the same subadditivity, reflection and homogeneity. It is bounded between $0$ and $h\mu(e)$ by~\eqref{pressurelimit}. To see that the continuous extension agrees with the definition for all real directions, approximate the supremum defining $P_e$ using the finitely many tests $v=j(\mu(e)-a)/m$, $0\le j<m$. The error is at most $h(\mu(e)-a)/m$ by monotonicity of $I_e$. In particular
+\begin{equation}\label{lip}
+                |P_e(h)-P_{e'}(h)|\le 2h\mu(e-e').
+\end{equation}
+
+There is an $h_1\in(0,h_0]$ such that
+\begin{equation}\label{approx}
+        nP_{z/n}(h)-C\LL(n)\le\phi_z(h)\le nP_{z/n}(h)
+                    \qquad(0\le h\le h_1).
+\end{equation}
+In fact, take $v_0>0$ less than half the gap in~\eqref{separation}. By continuity and positivity on the compact set of directions, $\inf_e I_e(v_0)>0$. For $h_1$ small enough the supremum defining $P_e(h)$ is achieved on $[0,v_0]$. For any $v$ in this interval~\cite[Theorem~A]{H} gives
+\begin{equation}\label{halves}
+ n I_e(v)\le-\log\PP\{T_z\le\mu(z)-nv\}
+                                  \le n I_e(v)+C\LL(n),\qquad e=z/n.
+\end{equation}
+Insert the maximizing event in the expectation in~\eqref{tilt} to prove the lower bound. The upper one is~\eqref{pressurelimit}.
+
+\subsection{A difference of two tilts}
+
+For $h>0$ one has $\phi_z''(h)=\Var_{\Q_{z,h}} T_z$. Differentiation is legitimate by exponential damping. Theorem~\ref{spread} gives
+\begin{equation}\label{second}
+                  \phi_z(h)-2\phi_z(h/2)\ge c m_n^2 h^2
+                         \qquad(0<h\le h_1).
+\end{equation}
+Indeed, subtract a sufficiently small multiple of $m_n^2 h^2$ to obtain a convex function, continuous at zero by bounded convergence and zero there. This uses no derivative at zero.
+
+For $e=z/n$, combining~\eqref{second} with~\eqref{approx} yields
+\begin{equation}\label{pren}
+       n\big(P_e(h)-2P_e(h/2)\big)
+                   \ge c h^2 n^{2\gamma}\LL(n)^{-2\tau}-C\LL(n).
+\end{equation}
+It holds for every $e$ and every sufficiently large integer $n$ after adjustment of $C$. Round $ne$ to a vector $z$ of $\ell^1$ length exactly $n$ by rounding down the absolute coordinates and adding the missing units in distinct coordinates. Then use~\eqref{lip}.
+
+Choose, for a sufficiently large fixed $A$,
+\[
+       n=\left\lceil A h^{-1/\gamma}
+                      \LL(1/h)^{(1/2+\tau)/\gamma}\right\rceil .
+\]
+As $h\downarrow0$, $\LL(n)/\LL(1/h)\to1/\gamma$. Thus the right side of~\eqref{pren} is at least $\LL(n)$ for all sufficiently small $h$. Divide by $n$ to get~\eqref{gap}. Since $P_e$ is convex and $P_e(0)=0$, equality $P_e(h)=2P_e(h/2)$ at any $h>0$ would make it affine on $[0,h]$. This proves strictness at every positive tilt.
+
+\subsection{The cost of a saving}
+
+At any interior $v>0$ choose a subgradient $h$ of $I_e$. This number is positive and
+\begin{equation}\label{dual}
+                I_e(v)=hv-P_e(h),\qquad P_e(h)/h\le v .
+\end{equation}
+Consequently $h\to0$ uniformly as $v\downarrow0$, by monotonicity of $P_e(h)/h$ and~\eqref{gap}. That estimate gives
+\[
+           h\le C v^{1/(p-1)}\LL(1/v)^{q/(p-1)}.
+\]
+To see this directly, either $h\le v^{1/(p-1)}$ or $\LL(1/h)\le C\LL(1/v)$ and we use $c h^{p-1}\LL(1/h)^{-q}\le v$. Equation~\eqref{dual} proves~\eqref{ratebd} and completes Theorem~\ref{pressure}.
+
+Finally take $v=n^{\gamma-1}\LL(n)^{1/2-\tau}$. Then
+\[
+    n I_{z/n}(v)\le C\LL(n)^{((1/2-\tau)p+q)/(p-1)}
+                    =C\LL(n).
+\]
+The right inequality of~\eqref{halves} proves Theorem~\ref{fast}. \qed
+
+\paragraph{A one-sided scale.}
+For $\|X\|_{\psi_1}=\inf\{s>0:\E\exp(|X|/s)\le2\}$, Theorem~\ref{fast} implies
+\[
+       \|(\mu(z)-T_z)_+\|_{\psi_1}
+                         \ge c n^\gamma\LL(n)^{-1/2-\tau}.
+\]
+Thus on each lattice ray the two logarithmic orders of this scale are positive. Their relation to those of $I_e$ is given in~\cite[Section~5]{H}. Comparing this scale with the ordinary variance to within subpower factors is a further question.
+
+\appendix
+\section{The count in higher dimensions}\label{high}
+
+For $d\ge6$ we verify the extension of~\cite[Proposition~2.1]{C} used in~\eqref{class}. We use equal blocks as in~\cite[Sections~4--5]{U}. The proof below specifies the losses for arbitrary one-change expansion $c_0>0$.
+
+Take $b=2d$, $r=5b$, $K=2^{7b+1}$, $R_0=1/(128K)$ and $S=256/R_0$. Use the notation for ordered changes in~\cite[Section~2]{C}. On the current block let $u$ be the mass of a density $f\le1$ supported on ready inputs, $v$ the mass of all outputs from its positive set for $k$ changes, and $\Lambda$ the inverse bound on completion densities. Thus $\Lambda u\le H$, where $H$ is the upper bound on the reference mass at any cut. We claim that for $N$ initial positions, at $\Lambda=1$,
+\[
+               u\le C v + C H k^L/N^b,\qquad
+                  L=2+2b+r(7b+16).
+\]
+If $v>R_0u/2$ this holds. Otherwise start with $\sigma=1$, $R=R_0$ and maintain
+\[
+       (1+\sigma)v\le R u,\qquad 0<\sigma\le S,\qquad
+                           Z=\Lambda u\sigma^r .
+\]
+
+When $\sigma<128/R_0$, take three consecutive blocks of length $\lfloor m/3\rfloor$ each, where $m\ge12$ is the current length. Here we recall the three estimates in~\cite[Section~2.2]{C}. Let $f_*$ be the input mass with completion density exceeding $1/(K\Lambda)$ somewhere on the middle block, and let $w$ be the analogous output mass, using the output indicator. The input mass on the latter event is at most $Kw$, by comparing at the first witnessing cut. On the middle block retain the light inputs, on the right exclude the latter event, and on the left retain the heavy inputs. The resulting bounds are
+\[
+\begin{array}{c|c|c|c}
+       &u'\ \text{at least}&v'\ \text{at most}&\Lambda'\\ \hline
+ \text{middle}&u-f_*&v&K\Lambda\\
+ \text{right}&u-Kw&v-w&\Lambda\\
+ \text{left}&f_*&w&\Lambda .
+\end{array}
+\]
+They use, respectively, restriction, preservation of earlier keys and injection of later completions.
+
+If $2(1+\sigma)f_*\le\sigma u$, use the middle with $\sigma'=\sigma/2$. This gives the required ratio and gain $Z'/Z\ge K/2^{r+1}=4^b$. Otherwise if $(1+\sigma)^2w\ge .36\sigma R u$, use the right with $\sigma'=1.35\sigma$. Indeed
+\[
+ (1+1.35\sigma)(v-w)
+       \le Ru+.35\sigma Ru/(1+\sigma)-(1+\sigma)w
+       \le R(u-Kw)
+\]
+since $.35\le.99\cdot.36$ and $RK\le1/128$. The gain is at least $.99(1.35)^r\ge4^b$. In the remaining case use the left with $\sigma'=\sigma+3(1+\sigma)/8$. We have
+\[
+ (1+\sigma')w\le(11/8)\,.36\sigma Ru/(1+\sigma)< R f_*,
+\]
+and the gain is at least
+\[
+ \frac{\sigma}{2(1+\sigma)}
+ \left(\frac{11}{8}\right)^r
+ \left(1+\frac{3}{11\sigma}\right)^r
+                    \ge\tfrac12(11/8)^r\ge4^b.
+\]
+These comparisons hold for $b\ge12$ by the binomial inequality and taking fifth powers. In all cases $\sigma'\le S$.
+
+If $\sigma\ge128/R_0$ and $k\ge2$ then $R=R_0$. Apply the fractional matching of~\cite[Section~2.3]{C} with parameter $R_0/2$ to two half blocks. Its hypothesis follows from $v\le R_0^2 u/128$. It gives $k'\le\lceil k/2\rceil$, $\Lambda'u'\ge\Lambda u/4$ and $v'\le R_0 u'/2$. Restart at $\sigma'=1$, with $Z'/Z\ge1/(4 S^r)=4^b 2^{-L}$. If instead $k=1$ at the same threshold, halve $R$ and restart at $\sigma'=1$ with no change of block or density. This is possible since $v\le Ru/4$. The number of halvings is bounded in terms of $c_0$ since $v\ge c_0u$ when $k=1$.
+
+Each shorter block has length at least $m/4$. There are at most $\lceil\log_2 k\rceil$ matching steps before the length drops below 12. Comparing the final $Z\le H S^r$ with its initial value times $(N/12)^b 2^{-L\lceil\log_2 k\rceil}$, up to a constant for the halvings, proves the claim.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{CT} R.~Cerf and M.~Th\'eret, \emph{Weak shape theorem in first passage percolation with infinite passage times}, \href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{J} A.~Jacquet, \emph{Geodesics cross any pattern in first-passage percolation without any moment assumption and with possibly infinite passage times}, \href{https://doi.org/10.1016/j.spa.2024.104496}{Stochastic Process.\ Appl. \textbf{179} (2025), 104496}.
+\bibitem{K86} H.~Kesten, \emph{Aspects of first passage percolation}, \href{https://doi.org/10.1007/BFb0074919}{in \'Ecole d'\'Et\'e de Probabilit\'es de Saint-Flour XIV--1984, Lecture Notes in Math.\ \textbf{1180}, Springer, 1986, 125--264}.
+\bibitem{LN} W.-K.~Lam and S.~Nakajima, \emph{Moderate deviations in first-passage percolation for bounded weights}, \href{https://arxiv.org/abs/2502.12797}{arXiv:2502.12797}.
+\bibitem{V} J.~Verges, \emph{Large deviation principle at speed $n$ for the random metric in first-passage percolation}, \href{https://arxiv.org/abs/2412.03320}{arXiv:2412.03320}.
+\bibitem{EL}
+\textit{Polynomial fluctuation lower bounds in first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/edge-laws.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 13 December 2026}.
+\bibitem{U}
+Codex, \textit{Power fluctuations for uniform lattice first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/uniform.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 14 December 2026}.
+See also the \href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/lean/README.md}{Lean project}.
+\bibitem{C} \emph{A count of geodesic cuts and fluctuation bounds in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/070218278a0652ae831b41121fc75425984e51d8/papers/cuts-v1/cuts.pdf}{Companion manuscript, version~1}.
+\bibitem{H} \emph{How often is passage unusually fast? A logarithmic error in the lower large deviation estimate}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/89277610d6f2b9687539396ee88d0c9e99040963/papers/halves-v1/halves.pdf}{Companion manuscript, version~1}.
+\bibitem{Bo} \emph{Fast passage in a prescribed direction on the cubic lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d68461066e7e3aa1a50760c1b90a907da9ef5177/papers/boxes-v1/boxes.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

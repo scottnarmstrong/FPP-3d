@@ -2,6 +2,20 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Tilts v1
+
+[Paper](papers/tilts-v1/tilts.pdf) · [Source](papers/tilts-v1/tilts.tex) · [Exact finite checks](checks/tilts.py)
+
+Let $n=|z|_1$. For independent edge times of any useful law on $\mathbb Z^3$, with no moment or shape assumption, Theorem A proposes
+
+$$
+ \mathbb P\{T_z\le\mu(z)-n^{3/217}(\log(2+n))^{205/434}\}\ge n^{-C}
+$$
+
+for every sufficiently distant endpoint. Theorem B gives a uniform spread bound under a small exponential tilt toward low costs. This extends the count in [Cuts](papers/cuts-v1/cuts.pdf), building on [fpp-agents](AGENT-PAPERS.md). Freeze a random subset of bits on the selected path at zero. Averaging the resulting counts gives the exponential weights exactly. When two parts are spliced, the minimum in the mixture costs at most the sum of their costs.
+
+With the finite-distance estimate of [Halves](papers/halves-v1/halves.pdf), this gives the upper bound $I_e(v)\le C v^{217/214}\log(2+1/v)^{223/428}$ for the lower large deviation rate near zero saving and a quantitative gap between two Laplace transforms in Theorem C. Dimension-dependent versions cover every $d\ge2$. The finite checks exhaust the marks and configurations on several small graphs. The bounds leave open the comparison between the scale of these savings and ordinary fluctuations.
+
 ## Wedges v1
 
 [Paper](papers/wedges-v1/wedges.pdf) · [Source](papers/wedges-v1/wedges.tex) · [Finite checks](checks/wedges.py)
