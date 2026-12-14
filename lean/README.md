@@ -41,6 +41,10 @@ finiteness and equality of laws on arbitrary probability spaces.
 sequence, the change in the observation plane and the final argument
 for general arrays. Applying the array estimates to passage times
 remains open.
+The [Gaussian collision inequality](docs/GaussianCollision.md) now applies
+to the specified metric on any event where a near-minimizing path spends
+enough length in a region with bounded field. Controlling the probability
+of this event for the crossing record remains open.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -66,8 +70,8 @@ The checks trust the installed toolchain and cached dependencies.
 They do not amount to an independent audit of those packages.
 
 The frozen statement has a single approved provisional body. It is
-quarantined outside the production library. On 2026-12-14 the first 28
-production modules compiled and passed targeted kernel replay. The 154
+quarantined outside the production library. On 2026-12-14 the first 40
+production modules compiled and passed targeted kernel replay. The 212
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`.
 
