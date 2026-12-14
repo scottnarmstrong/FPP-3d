@@ -94,7 +94,11 @@ The [prediction profile](docs/PriceProfile.md) now has Lipschitz
 and midpoint curvature estimates for a fixed record and arbitrary
 fresh amplitudes. The [Gaussian estimates](docs/GaussianBounds.md)
 include a proof by rotation and a short argument using the exponential
-remainder to keep the variance in the moment bound.
+remainder to keep the variance in the moment bound. The
+[reference experiment](docs/ReferenceExperiment.md) has the exact
+conditional exponential identity and the second moment inequality
+for two adjacent strips. The actual change and its redraw are
+expressed in the same coordinates.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -125,8 +129,8 @@ production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/7
 passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
 modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
-Targeted replay of 30 additional modules and axiom checks of their
-132 public declarations bring the totals to 252 and 1,048.
+Targeted replay of 43 additional modules and axiom checks of their
+197 public declarations bring the totals to 265 and 1,113.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
