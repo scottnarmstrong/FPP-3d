@@ -4,6 +4,10 @@ Private research archive. These are AI-written research manuscripts under review
 
 The fluctuation exponent here refers to the square root of the variance of passage time. An exponent near $0.24$ is a numerical target suggested by related growth models, including [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638). Identifying exponents between models would require a universality result.
 
+## Formalization
+
+The [Lean project](lean/README.md) records the [approved interval theorem](lean/Frozen/FluctuationInterval.lean) for the smooth Gaussian model. The theorem is unproved and isolated from the proof library. The [initial bounds](lean/FPP3/Baseline.lean) checked in Lean give a positive constant lower bound and an upper exponent strictly below $1/2$. The [dependency map](lean/docs/Dependencies.md) distinguishes these results from the remaining work.
+
 ## Reading guide
 
 - [Prism](papers/prism-v1/prism.pdf) proposes a positive power lower bound at every large distance in a smooth isotropic Gaussian model. For lattice laws with a uniform component, including exponential weights, it gives a positive power for the maximum in each large annulus near a ray. The endpoint may vary with the scale.

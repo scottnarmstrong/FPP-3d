@@ -1,0 +1,74 @@
+# Continuum FPP in three dimensions
+
+**The desired interval remains unproved in Lean.** The
+[author-approved statement](Frozen/FluctuationInterval.lean) asks for one
+$\varepsilon>0$ and one threshold for which
+$n^\varepsilon \le \sqrt{\operatorname{Var} T(0,ne)}
+\le n^{1/3-\varepsilon}$ at all larger real distances and in every unit
+direction. This is a pair of inequalities. An exponent need not converge.
+
+## What has been checked
+
+[Baseline.lean](FPP3/Baseline.lean) proves that, for some $c,\eta>0$ and
+all large $n$ in every direction,
+
+$$
+c \le \sqrt{\operatorname{Var} T(0,ne)} \le n^{1/2-\eta}.
+$$
+
+The upper bound uses the earlier
+[Armstrong–Bou-Rabee formalization](https://github.com/nitromannitol/FPP-variance/tree/95ee324efc21343ba0149ef092418dffaf728ace).
+The lower bound holds already from radius one. See
+[Nondegenerate.lean](FPP3/Nondegenerate.lean) for the proof.
+[Reflecting one coordinate](FPP3/Reflection.lean) preserves the white-noise
+law and orders the two densities with a strict difference at the origin
+when that coordinate is nonzero. An
+[initial segment](FPP3/InitialSegment.lean) gives a common change in
+cost for every path to a distant endpoint.
+[A coupling inequality](FPP3/Coupling.lean) converts this into a variance
+lower bound uniform over endpoints, using a countable sequence to avoid
+a measurability assumption on an uncountable infimum.
+
+The model uses `IsotropicVariance.Pt 2`, the Euclidean product of one real
+coordinate with two real transverse coordinates. The noise is a random
+distribution with centered Gaussian test-function evaluations of variance
+$\int \varphi^2$. The density is the specified response to the convolution.
+Passage time is the infimum of arclength costs over rectifiable curves.
+[PassageLaw.lean](FPP3/PassageLaw.lean) proves measurability, moment
+finiteness and equality of laws on arbitrary probability spaces.
+
+The [dependency map](docs/Dependencies.md) locates the remaining arguments
+in the manuscripts. The [approval record](docs/Approval.md) explains the
+frozen statement.
+
+## Checking
+
+The Lean version is pinned in [lean-toolchain](lean-toolchain). The
+ordinary target of `lake build FPP3` covers the production directory
+`FPP3/`. With the pinned dependencies already built in a separate cache,
+the following commands run the static checks, compile the production
+sources one at a time, replay these modules with Lean's kernel checker
+and inspect public axioms.
+
+```sh
+python3 scripts/check.py
+python3 scripts/cached_build.py --deps /path/to/cached-packages --replay
+```
+
+The cache directory holds the pinned checkouts named `FPPVariance`,
+`mathlib` and their transitive packages with their Lake builds.
+The checks trust the installed toolchain and cached dependencies.
+They do not amount to an independent audit of those packages.
+
+The frozen statement has a single approved provisional body. It is
+quarantined outside the production library. On 2026-12-14 all seven initial
+production modules compiled and passed targeted kernel replay. The 23
+public declarations checked used at most `propext`, `Classical.choice`
+and `Quot.sound`.
+
+```text
+DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
+UNREGISTERED_SORRIES: 0
+DRAFT_IMPORT_VIOLATIONS: 0
+SEALED_THIS_TURN: 0
+```
