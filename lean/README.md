@@ -118,7 +118,9 @@ squares and bounded cosine tests. The [discrete Gaussian calculation](docs/Discr
 bounds the drift energy for the selected records by four times their
 information budget. It uses successive independent Gaussian draws. The [discrete Hardy inequality](docs/Hardy.md)
 then controls accumulated pairings with bounded marks on overlapping
-blocks, allowing separate sets of observation times.
+blocks, allowing separate sets of observation times. The [information rectangle](docs/Rectangle.md)
+charges the dyadic array for the selected records to a single information
+budget, including the extended final strip.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -149,8 +151,8 @@ production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/7
 passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
 modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
-Targeted replay of 137 additional modules and axiom checks of their
-569 public declarations bring the totals to 359 and 1,485.
+Targeted replay of 146 additional modules and axiom checks of their
+612 public declarations bring the totals to 368 and 1,528.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
