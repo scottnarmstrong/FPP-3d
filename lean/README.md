@@ -81,8 +81,11 @@ noise in a strip is displaced. It includes a bound at zero displacement
 and an error estimate uniform in the plane. The [saving estimate at a single plane](docs/RedrawSaving.md)
 bounds the probability that a random change lowers the prediction.
 It retains explicit costs for low energy, bad draws, alignment and
-prediction errors. The next steps include averaging these costs over
-planes and summing the comparisons across scales.
+prediction errors. The [average over the middle planes](docs/TripSaving.md)
+has a fixed positive lower bound on the probability of saving, assuming
+the stated variance and numerical inequalities. Showing these conditions
+at the required scales and converting the saving to a second moment of
+the reference predictions are further steps.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -112,8 +115,8 @@ quarantined outside the production library. On 2026-12-14 a clean compile of the
 production library at [98f0740](https://github.com/scottnarmstrong/FPP-3d/tree/98f0740e0977965027fcbfa7e772fcf855e94e69/lean)
 passed [full kernel replay](docs/replay-98f0740.txt) of all 118 local
 modules. All 491 public declarations checked used at most `propext`, `Classical.choice`
-and `Quot.sound`. Targeted replay of the next 100 modules and axiom checks
-of their 411 additional public declarations bring the totals to 218 and 902.
+and `Quot.sound`. Targeted replay of the next 104 modules and axiom checks
+of their 425 additional public declarations bring the totals to 222 and 916.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
