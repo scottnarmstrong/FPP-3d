@@ -2,6 +2,22 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Wedges v1
+
+[Paper](papers/wedges-v1/wedges.pdf) · [Source](papers/wedges-v1/wedges.tex) · [Finite checks](checks/wedges.py)
+
+For each directed limit $D$ of the smooth Gaussian model in [Pulses](papers/pulses-v1/pulses.pdf), let $Z_T=D_{0,T}(0,0)$ and $p(\lambda)=\lim T^{-1}\log\mathbb E\exp(-\lambda Z_T)$. Theorem A proposes that $p$ and its dual $I$ are analytic with positive second derivatives on $(0,\infty)$. For $\lambda=I'(v)$ the proposed sharp estimates are
+
+$$
+\mathbb E\exp(-\lambda Z_T)\sim \frac{A(\lambda)}{T}\exp(Tp(\lambda)),\qquad
+\mathbb P(Z_T\le -vT)\sim
+\frac{A(\lambda)\exp(-TI(v))}{\lambda\sqrt{2\pi p''(\lambda)}\,T^{3/2}} .
+$$
+
+Propagate two weight profiles through a common time layer. If the determinant at two final positions is nonzero, the two optimal paths contributing to the larger product are disjoint. Together with [Bridges](papers/bridges-v1/bridges.pdf) this gives a contraction on profiles by the argument of [Hairer, Mattingly and Scheutzow](https://arxiv.org/abs/0902.4495). The finite checks use integer weights, including ties. They do not verify the probability estimates for the directed fields.
+
+Theorem B tests the variance of a log density divided by its relative entropy at the single tilt $p(\lambda)=1$ in each limiting field. A common ratio of $29/7$ would imply an exponent $7/29$. Theorem C gives an averaged criterion equivalent to the exponent using finite trips in the original metric. Establishing either numerical statement remains open.
+
 ## Hinges v1
 
 [Paper](papers/hinges-v1/hinges.pdf) · [Source](papers/hinges-v1/hinges.tex) · [Exact finite checks](checks/hinges.py)

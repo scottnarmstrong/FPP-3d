@@ -1,0 +1,847 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Sharp probabilities of early arrival}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Sharp probabilities of early arrival}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\act}{\mathcal A}
+\newcommand{\law}{\overset{\mathrm{law}}=}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\W}{\mathcal W}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Hit}{\mathsf H}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\col}{\mathsf p}
+\newcommand{\colav}{\mathsf P}
+\newcommand{\qD}{q_D}
+\newcommand{\Varc}[2]{\Var(#1\mid #2)}
+\newcommand{\Fil}{\mathcal F_i}
+\newcommand{\rate}{\mathcal I}
+\newcommand{\psip}{\psi_1}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\sL}{\ell}
+\newcommand{\xlo}{\theta_-}
+\newcommand{\xhi}{\theta_+}
+\newcommand{\ua}{\mathsf a}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\geom}{\mathfrak g}
+\newcommand{\equi}{\mathcal E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\test}{\operatorname{BL}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\im}{\mathrm i}
+\newcommand{\scal}{\mathcal Y}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\lawQ}{\mathsf Q}
+\newcommand{\K}{\mathcal K}
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\amp}{A}
+\newcommand{\WW}{W}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Sharp probabilities of early arrival\par}
+  \vspace{5pt}
+  {\large Two paths and the pressure of a directed random metric}
+\end{center}
+\begin{abstract}
+Consider a subsequential directed limit of a smooth isotropic random metric in three dimensions. We compute the probability that a trip of duration $T$ beats the time constant by $Tv$, for fixed $v>0$, up to a relative error tending to zero. The factor in front of the exponential has order $T^{-3/2}$. Both the rate and its convex dual are analytic with strictly positive second derivative on the positive half-line. The argument follows two profiles through the same random layer. A nonzero two-by-two determinant of the output profiles requires two disjoint optimal paths. This gives exponential convergence of a normalized Laplace transform. In the original metric we express the upper and lower fluctuation exponents by comparing the variance and relative entropy of tilted passage laws.
+\end{abstract}
+\tableofcontents
+
+\section{A fast trip}
+
+Let $\tau$ be the least integrated path cost in $\R\times\R^2$ for the random density $\sigma(f*\W)$, with $\W$ white noise. Assume $f$ is smooth, radial, nonnegative, of positive integral and supported in the unit ball. Assume $\sigma$ is positive, bounded above and bounded away from zero, has two bounded continuous derivatives and has derivative everywhere positive or everywhere negative. Normalize the time constant to one. Write
+\[
+        \tau_n=\tau((0,0),(n,0)),\qquad
+        a(n)=\svar{\tau_n},\qquad w_n=\sqrt{na(n)} .
+\]
+Let $\D$ be the class of subsequential limits $D$, as $n\to\infty$, of the costs
+\begin{equation}\label{fields}
+       \frac{\tau((ns,w_n x),(nt,w_n y))-n(t-s)}{a(n)}
+                  \qquad(s<t,\ x,y\in\R^2).
+\end{equation}
+We use convergence in law locally uniformly at positive time gaps. Write
+\[
+           Z_T=D_{0,T}(0,0),\qquad
+           M_T(\lambda)=\E\exp(-\lambda Z_T)
+\]
+in any one such limit. Its two rate functions are
+\begin{equation}\label{rates}
+    p(\lambda)=\lim_{T\to\infty}\frac{\log M_T(\lambda)}{T},
+    \qquad I(v)=-\lim_{T\to\infty}\frac{\log\PP(Z_T\le-Tv)}{T}.
+\end{equation}
+We recall the results we use from earlier manuscripts in Section~\ref{inputs}. In particular the application to~\eqref{fields} uses the proposed proofs there of compactness, disjoint occurrence estimates and bounds on the rates.
+
+\begin{main}\label{sharp}
+On $(0,\infty)$ the dual functions $p$ and $I$ are real analytic and have strictly positive second derivative. There is a positive analytic function $\amp$ on this interval such that
+\begin{equation}\label{mgf}
+ M_T(\lambda)=\frac{\amp(\lambda)}{T}\exp(Tp(\lambda))
+                             \big(1+O(\exp(-cT))\big).
+\end{equation}
+For $v>0$ put $\lambda=I'(v)$. Then
+\begin{equation}\label{hard}
+ \PP(Z_T\le-Tv)=
+  \frac{\amp(\lambda)}{\lambda\sqrt{2\pi p''(\lambda)}}\,
+    T^{-3/2}\exp(-TI(v))
+                     \big(1+O(T^{-1/14}\log T)\big).
+\end{equation}
+The estimates as $T\to\infty$ are uniform in $D$ and on compact subintervals of positive $\lambda$ or $v$. The expansion~\eqref{mgf} holds also on a complex neighborhood of each such interval.
+\end{main}
+
+The power $3/2$ has two sources. Integrating over the final position produces a factor $T$ in two transverse dimensions. Returning to a prescribed position therefore costs a factor $T^{-1}$. The further factor $T^{-1/2}$ comes from the cost of the trip under the probability
+\[
+                  \frac{\dd\QQ_{T,\lambda}}{\dd\PP}
+                     =\frac{\exp(-\lambda Z_T)}{M_T(\lambda)} .
+\]
+In this law the variance of $Z_T$ is $T p''(\lambda)+O(1)$. The proof will give a normal approximation with error $O(T^{-1/2})$. To find the constant in~\eqref{hard} we also use the change of slope from~\cite{Br} to look inside intervals much smaller than the standard deviation.
+
+There is a corresponding result for a trip of duration one. In particular, if the law is self-similar of exponent $\chi$, then for some $a_*,b_*>0$,
+\begin{equation}\label{similar}
+ \PP(Z_1\le-R)\sim
+        a_* R^{-3/(2(1-\chi))}\exp\big(-b_* R^{1/(1-\chi)}\big).
+\end{equation}
+The conjectural value $7/29$ suggested by Oliveira~\cite{O} would give powers $87/44$ and $29/22$, respectively. Section~\ref{one} gives the asymptotic without the self-similarity hypothesis.
+
+\subsection{A scalar test for the fluctuation exponent}
+
+Write $p_D$ when specifying the limiting law. There is a unique $\lambda_D>0$ with $p_D(\lambda_D)=1$. Set
+\begin{equation}\label{scalar}
+    \RR(D)=
+      \frac{\lambda_D^2 p_D''(\lambda_D)}
+                              {\lambda_D p_D'(\lambda_D)-1}.
+\end{equation}
+The numerator and denominator have a common interpretation. If $L$ is the log density of $\QQ_{T,\lambda_D}$ relative to $\PP$, they are the limits of $T^{-1}\Var_{\QQ_{T,\lambda_D}} L$ and $T^{-1}\E_{\QQ_{T,\lambda_D}}L$. In particular both are strictly positive. In the original model write
+\[
+ \chi_-=\liminf_{n\to\infty}\frac{\log a(n)}{\log n},\qquad
+ \chi_+=\limsup_{n\to\infty}\frac{\log a(n)}{\log n},
+ \qquad
+ P(h)=\lim_{n\to\infty}\frac1n\log\E\exp(h(n-\tau_n)).
+\]
+
+\begin{main}\label{test}
+If $0<\alpha\le\RR(D)\le\beta<\infty$ for all $D\in\D$, then
+\[
+                       \frac1\beta\le\chi_-\le\chi_+\le\frac1\alpha .
+\]
+For $b>1$ the following statements are equivalent.
+\begin{enumerate}
+\item $\RR(D)=b$ for all $D\in\D$.
+\item $p_D(\lambda)=(\lambda/\lambda_D)^b$ for every $\lambda>0$ and every $D\in\D$.
+\item $P(uh)/P(h)\to u^b$ as $h\downarrow0$ for every $u>0$.
+\end{enumerate}
+In particular any one of these statements implies $\chi_-=\chi_+=1/b$.
+\end{main}
+
+Thus a single value of a variance to entropy ratio, at one specified tilt per limiting law, would suffice to find an exponent. In Section~\ref{finite} we give a second test using only finite trips in the original metric. For that test equality to $29/7$ after averaging is equivalent to an exponent of $7/29$. We have no proof of this numerical equality or of the uniqueness of $D$.
+
+\subsection{The argument and its antecedents}
+
+Think of a nonnegative function $u$ on the initial plane as prescribing the weight available at each starting point. The weight travels through a time layer by multiplication by $\exp(-\lambda D)$ and maximization over the starting point. For two inputs $u,v$ and two final points, form the determinant of their propagated weights. If the determinant is positive, the two paths giving the diagonal product cannot meet. A meeting would allow the exchange of their tails and give at least the same product on the other diagonal. The important feature of the estimate in Section~\ref{det} is that the size of the determinant at the two \emph{starting} points also enters the bound.
+
+For products of random max-plus operators in finite dimensions, Merlet~\cite{M} obtains limit theorems under a memory loss property. For precise deviations of ordinary matrix products by spectral methods see, for instance, Xiao, Grama and Liu~\cite{X}. Our profiles live on the whole plane. We use a weighted contraction argument following the proof of the weak Harris theorem of Hairer, Mattingly and Scheutzow~\cite{HMS}. The two estimates needed for that argument come from the determinant and from the last meeting of two optimal paths. The disjoint occurrence method for upper tails and the connection with Brownian bridges have precedents in the work of Ganguly, Hegde and Zhang~\cite{GHZ,GHBK} in one transverse dimension.
+
+We first work entirely at real values of the parameter. Once there is exponential convergence with a positive amplitude, an elementary doubling argument gives analyticity. This separates the probabilistic problem of forgetting the starting profile from the complex analysis needed to take derivatives.
+
+\section{Inputs on paths and weights}\label{inputs}
+
+The following are the results from~\cite{Br} used for the directed problem. We give the estimates with their dependence on the two endpoints, since integration over both endpoints will matter. Constants are uniform for $\lambda$ in compact subintervals of $(0,\infty)$. We write $c,C$ for positive constants that may change at each occurrence.
+
+\subsection{The cost field}
+
+The class $\D$ is nonempty by~\cite{Pu}. Its members have continuous costs at positive time gaps, stationary independent time layers, time reversal symmetry with endpoints exchanged, and composition by minimization over any intermediate plane. Optimal continuous paths exist. Subpaths of an optimal path are optimal, and the action adds under concatenation. Measurable choices on compact sets of endpoints can be made using compactness of bounded action sublevels there. For fixed $t>0$ the cost $D_{0,t}(x,y)$ has the law of $Z_t+|y-x|^2/(2t)$. The whole field is stationary under spatial translation. These properties and the estimates below hold also in the units
+\begin{equation}\label{units}
+ D^{[s]}_{a,b}(x,y)=
+ \frac{D_{sa,sb}(\sqrt{s q(s)}\,x,\sqrt{s q(s)}\,y)}{q(s)},
+ \qquad q(s)=\ps{Z_s},
+\end{equation}
+where $\ps X=\inf\{r>0:\E\exp(|X|/r)\le2\}$. In these units $q(1)=1$. Before the change of units, $q(1)\asymp1$ and
+\begin{equation}\label{growth}
+       c(t/s)^{d_0}\le q(t)/q(s)\le C(t/s)^{d_1}
+                            \qquad(0<s\le t)
+\end{equation}
+for fixed $0<d_0<d_1<1$. The function $q$ is continuous. See~\cite[\S2.1]{Br} and~\cite{Pu}.
+
+The limits in~\eqref{rates} exist, are dual, vanish at zero and are positive and finite on the positive half-line. On compact subintervals there one has
+\begin{align}
+  p(\lambda)+I(\lambda)&\le C,\quad
+      p(\lambda)-2p(\lambda/2)\ge c,\label{gap}\\
+  M_t(\lambda)&\asymp (1+t)^{-1}\exp(tp(\lambda)),\qquad t>0 .
+                                                     \label{rough}
+\end{align}
+Also $p(u)/u\to0$ as $u\downarrow0$, and for $v$ on a compact positive interval any supporting slope $\lambda$ of $I$ at $v$ satisfies $c\le\lambda\le C$. These are the bounds of~\cite[\S\S2--3]{Br}. In particular $p$ has locally uniform Lipschitz bounds by convexity. We use one further comparison from~\cite[\S4]{Br} in Section~\ref{smoothing}.
+
+\subsection{Weights in cells}
+
+Fix $\lambda>0$. Use the kernel and its action
+\begin{equation}\label{K}
+ K_t(x,y)=\exp(-\lambda D_{0,t}(x,y)-tp(\lambda)),\qquad
+        K_t u(y)=\sup_x u(x)K_t(x,y).
+\end{equation}
+Successive applications in independent layers give the operator at the sum of the durations in law. For $i\in\Z^2$ put $C_i=i+[-1/2,1/2]^2$. The window estimate of~\cite[\S2.2]{Br}, with~\eqref{rough}, gives for $t\ge1$ and $b=1$ or $1/2$,
+\begin{equation}\label{cell}
+ \E\sup_{x\in C_i,\,y\in C_j}K_t(x,y)^b
+ \le C L_b(t,i,j),\qquad
+ L_b(t,i,j)=\frac{\exp\big(-t(bp(\lambda)-p(b\lambda))-c|i-j|^2/t\big)}{t}.
+\end{equation}
+This holds also for any fixed enlargement of the cells, with adjusted constants.
+
+Here are two consequences of the path estimates of~\cite[\S3]{Br}. First, on an event $E$ suppose we have selected two optimal paths with disjoint space-time graphs, from $x_\nu\in C_{i_\nu}$ to $y_\nu\in C_{j_\nu}$, $\nu=1,2$. Then
+\begin{equation}\label{bk}
+ \E\left[\one_E\prod_{\nu=1}^2 K_t(x_\nu,y_\nu)^{1/2}\right]
+                      \le C\prod_{\nu=1}^2 L_{1/2}(t,i_\nu,j_\nu).
+\end{equation}
+Indeed, for each pair of strict lower thresholds on the two weights, use the disjoint path comparison of~\cite[\S3.1]{Br}. It bounds the probability by the product of two single-path probabilities with slightly enlarged windows and a fixed relaxation in action. Integrate in both thresholds and use~\eqref{cell}. The two paths may be selected using the entire field. In particular we need no independence of their random endpoints.
+
+Second, put $K_t(i,j)^*=\sup_{C_i\times C_j}K_t(x,y)$. Then
+\begin{equation}\label{tree}
+  \E\sqrt{K_t(i,j)^* K_t(i,k)^*}
+          \le\frac{C}{t}\exp\left(-c|j-k|-c|j+k-2i|^2/t\right).
+\end{equation}
+For a fixed start $i$ this is~\cite[Proposition~3.1]{Br}. To obtain the stated version, prepend an independent layer of duration one. With probability bounded below all costs from $i$ to $C_i$ in this layer are at most a fixed constant by the cell bounds of~\cite[\S2.1]{Br}. On this event the two free-start weights are bounded by a constant times the corresponding fixed-start weights over duration $t+1$. The event is independent of the two weights on the left. This proves~\eqref{tree}. Its sum over $j,k$ is bounded independently of $i,t$, since the difference coordinate has exponential decay and the sum coordinate ranges over area of order $t$.
+
+\section{Two profiles through one layer}\label{det}
+
+A profile $u$ is a continuous nonnegative function with
+\[
+  u_i=\max_{C_i}u,\qquad
+  H(u)=\sum_i u_i,\qquad B(u)=\left(\sum_i\sqrt{u_i}\right)^2<\infty .
+\]
+We exclude zero when normalizing. We also allow the profile $\delta_0$ equal to one at zero and zero elsewhere. For signed functions apply $H$ to the absolute value. For two profiles define
+\begin{equation}\label{W}
+ W(u,v)=\sum_{i,j}
+     \sup_{x\in C_i,\,y\in C_j}
+              |u(x)v(y)-v(x)u(y)|^{1/2}.
+\end{equation}
+Thus $W(u,v)\le2\sqrt{B(u)B(v)}$. For $H(u)=H(v)=1$,
+\begin{equation}\label{normbound}
+                        H(u-v)\le W(u,v)^2.
+\end{equation}
+Indeed for each $x$ use $u(x)-v(x)=\sum_j(u(x)v_j-v(x)u_j)$. The absolute difference of the two maxima in a summand is bounded by the maximum of the absolute difference. Maximize over $x\in C_i$, sum over $i$ and use the square in~\eqref{normbound}.
+
+\begin{proposition}\label{drift}
+For $t\ge1$ we have
+\begin{align}
+ \E H(K_tu)&\le C H(u),\label{Hup}\\
+ \E B(K_tu)&\le C H(u)+C\exp(-ct)B(u),\label{Bup}\\
+ \E W(K_tu,K_tv)&\le C\exp(-ct)W(u,v).\label{Wup}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Sum~\eqref{cell} with $b=1$ over the final cell and weight each initial cell by $u_i$. This gives~\eqref{Hup}. The same estimate for the discarded starting cells shows that restricting the supremum to a growing finite union of cells gives almost sure uniform convergence on the whole plane. Indeed the random sums bounding the errors are tails of a summable series. The output is continuous, and if $u\ne0$ it is positive everywhere. For any compact set of final positions the optimal starts therefore lie in a bounded set, almost surely. All the extrema below may be selected on compact sets, with a countable exhaustion. Equivalently one can work first with finitely many starting cells and pass to the limit by Fatou's lemma.
+
+Write $U=K_tu$, $V=K_tv$. For the term at cells $j,k$ of~\eqref{W} select $y\in C_j$, $z\in C_k$ maximizing the absolute determinant. Consider first the case $U(y)V(z)>V(y)U(z)$. Select starting points $a,b$ attaining $U(y),V(z)$ and corresponding optimal paths. The two paths cannot meet. If they did, exchanging tails would give the product $U(y)V(z)$ as a candidate for $U(z)V(y)$.
+
+There is a second comparison. Use the same two paths, but change the initial profile on each. This gives
+\[
+   U(z)V(y)\ge u(b)v(a) K_t(b,z)K_t(a,y).
+\]
+Subtracting, we find
+\begin{equation}\label{detineq}
+  0<U(y)V(z)-V(y)U(z)
+    \le \big(u(a)v(b)-v(a)u(b)\big)K_t(a,y)K_t(b,z).
+\end{equation}
+Both comparisons are needed. The first gives the disjointness and the second retains the smallness of the initial determinant.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=1cm,y=.95cm,>=Latex]
+\begin{scope}
+\draw[level] (0,-1.23)--(0,1.23) (4.72,-1.23)--(4.72,1.23);
+\draw[thick,outward] (0,.86)..controls(1.2,.89)and(1.47,-.23)..(2.2,0)
+ ..controls(2.98,.23)and(3.4,.91)..(4.72,.86);
+\draw[thick,inward] (0,-.86)..controls(1,-.28)and(1.1,-.37)..(2.2,0)
+ ..controls(3,.23)and(4,-1.3)..(4.72,-.86);
+\fill (2.2,0) circle(2pt);
+\node at (2.14,.92){exchange tails};
+\foreach \x/\y/\a in {0/.86/a,0/-.86/b,4.72/.86/y,4.72/-.86/z}{
+ \fill (\x,\y) circle(1.8pt);}
+\node[left] at (0,.86) {$u(a)$};
+\node[left] at (0,-.86) {$v(b)$};
+\node[right] at (4.72,.86) {$y$};
+\node[right] at (4.72,-.86) {$z$};
+\node at (2.36,-1.63) {a meeting rules out strict inequality};
+\end{scope}
+\begin{scope}[xshift=7cm]
+\draw[level] (0,-1.23)--(0,1.23) (4.72,-1.23)--(4.72,1.23);
+\draw[thick,outward] (0,.86)..controls(1.2,.89)and(1.47,.24)..(2.2,.5)
+ ..controls(2.98,.78)and(3.4,.91)..(4.72,.86);
+\draw[thick,inward] (0,-.86)..controls(1,-.28)and(1.3,-.87)..(2.2,-.55)
+ ..controls(3,-.27)and(4,-1.3)..(4.72,-.86);
+\node at (2.35,.03){keep both paths};
+\foreach \x/\y in {0/.86,0/-.86,4.72/.86,4.72/-.86}{
+ \fill (\x,\y) circle(1.8pt);}
+\node[left] at (0,.86) {$v(a)$};
+\node[left] at (0,-.86) {$u(b)$};
+\node[right] at (4.72,.86) {$y$};
+\node[right] at (4.72,-.86) {$z$};
+\node at (2.36,-1.63) {exchange the two initial profiles};
+\end{scope}
+\end{tikzpicture}
+\caption{Two ways to test the smaller product $V(y)U(z)$. On the right the paths retain their starting points. Only the weights at these points change.}
+\end{figure}
+
+Assign $a,b$ to cells $i,l$. Take square roots in~\eqref{detineq} and bound the expectation on this assignment by~\eqref{bk} times the $(i,l)$ term of~\eqref{W}. Sum over $j,k$. The factor from the two paths is at most
+\[
+  C\sum_{j,k} L_{1/2}(t,i,j)L_{1/2}(t,l,k)
+    \le C\exp(-t(p(\lambda)-2p(\lambda/2))).
+\]
+Use~\eqref{gap}, sum over $i,l$ and include the other sign by interchanging $y,z$. This proves~\eqref{Wup}.
+
+For~\eqref{Bup} select paths attaining $U_j$ and $U_k$. If they are disjoint the preceding sum gives $C\exp(-ct)B(u)$, using $\sqrt{u_i u_l}$ at the initial cells. If they meet, the two weights upon arrival at the meeting point are identical. Otherwise the smaller weight could be increased by replacing its initial path. Use the same initial path for both endpoints. If this path starts in $C_i$, the square root of the product is at most $u_i\sqrt{K_t(i,j)^* K_t(i,k)^*}$. Sum~\eqref{tree} over $j,k$, then sum over $i$. This gives the first term of~\eqref{Bup}.
+\end{proof}
+
+\subsection{The mass reaching the final plane}
+
+For $t\ge1$ put
+\[
+                      F_t(u)=\E\int_{\R^2} K_tu(y)\,\dd y .
+\]
+This functional is homogeneous of degree one and invariant under integer translations of the continuous profiles. For $s,t\ge1$ independence gives
+\begin{equation}\label{composition}
+                 F_{t+s}(u)=\E F_t(K_su).
+\end{equation}
+The value at the single starting point is known up to constants. Indeed
+\begin{equation}\label{delta}
+  F_t(\delta_0)=\frac{2\pi t}{\lambda}
+               \exp(-tp(\lambda))M_t(\lambda)\asymp 1
+\end{equation}
+by the parabolic correction to the law and~\eqref{rough}.
+
+\begin{lemma}\label{lower}
+For $t\ge1$,
+\begin{equation}\label{bounds}
+    c H(u)\le F_t(u)\le C H(u),\qquad
+                  |F_t(u)-F_t(v)|\le C H(u-v).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The upper estimates follow from~\eqref{Hup} and $|K_tu-K_tv|\le K_t|u-v|$, using the same cell sum if one input is a point mass. For the lower bound select $x_i\in C_i$ with $u(x_i)=u_i$. On one residue class modulo a fixed large integer $R$ in both coordinates put $L_i(y)=u_i K_t(x_i,y)$. For any finite set of these indices,
+\[
+               K_tu(y)\ge\sum_i L_i(y)
+                                -\sum_{i<j}\sqrt{L_i(y)L_j(y)} ,
+\]
+where the second sum takes each pair once. This follows by retaining a largest term and pairing each of the others with it. The expected integral of the first sum is at least $c\sum_i u_i$ by~\eqref{delta}. For the pair sum, time reversal and~\eqref{tree} give
+\[
+         \int_{\R^2}\E\sqrt{L_i(y)L_j(y)}\,\dd y
+                        \le C\sqrt{u_i u_j}\exp(-c|i-j|).
+\]
+In fact one can sum the bound on unit cells in $y$. Using $2\sqrt{u_i u_j}\le u_i+u_j$, the pair cost is at most half the first lower bound for $R$ large enough. Exhaust the residue class and take one carrying at least $H(u)/R^2$ of the mass.
+\end{proof}
+
+\section{Exponential convergence at real parameters}\label{real}
+
+Normalize the profiles by $H(u)=1$. We test these profiles by functions invariant under integer translations of continuous inputs. The exceptional input $\delta_0$ needs no translates. The measurable structure can be taken from local uniform convergence with this input adjoined separately. All cell sums are measurable, and evaluation of the random maximum uses only countably many starting points together with zero.
+
+For $s,t\ge1$ define the probability operator
+\begin{equation}\label{Q}
+  Q_{t,s}f(u)=\E\left[
+       \frac{F_t(K_su)}{F_{t+s}(u)} f\left(\frac{K_su}{H(K_su)}\right)
+                    \right].
+\end{equation}
+It preserves translation invariance by stationarity. By~\eqref{composition}, for every $b\ge0$ the ratios
+\begin{equation}\label{ratio}
+         f_{t,b}(u)=\frac{F_{t+b}(u)}{F_t(u)}
+      \quad\text{satisfy}\quad f_{t+s,b}=Q_{t,s} f_{t,b}.
+\end{equation}
+We will use the same contraction for all $t$ in~\eqref{Q}. In particular we need no prior construction of a stationary distribution on profiles.
+
+\subsection{A coupling estimate}
+
+Write $V(u)=B(u)$ on normalized profiles. For constants $A_0>1$ and $\beta>0$ put
+\[
+ d_0(u,v)=\min(1,A_0 W(u,v)),\qquad
+ d(u,v)=\sqrt{d_0(u,v)\big(1+\beta V(u)+\beta V(v)\big)} .
+\]
+Only the corresponding oscillation bound will be used. Put
+\[
+           [f]=\sup_{u\ne v}|f(u)-f(v)|/d(u,v).
+\]
+The denominator is positive by~\eqref{normbound}.
+
+\begin{lemma}\label{contract}
+There are choices of $A_0,\beta$, a fixed $L\ge2$ and $\theta<1$ such that
+\[
+                  [Q_{t,L}f]\le\theta [f]\qquad(t\ge1)
+\]
+for every bounded measurable translation-invariant $f$ of finite seminorm.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{bounds} and~\eqref{Bup}, using $B(cu)=c B(u)$,
+\begin{equation}\label{lyap}
+                   Q_{t,s} V(u)\le C+C\exp(-cs)V(u).
+\end{equation}
+For two inputs couple the laws on layers in~\eqref{Q} by using the same layer on the common part of their two densities and independent residual draws on the rest. Write $u',v'$ for the resulting normalized profiles. The probability of different draws is at most
+\begin{equation}\label{mis}
+          C H(u-v)\le C W(u,v)^2.
+\end{equation}
+Indeed, use the $L^1$ difference of the densities in~\eqref{Q}, applying~\eqref{bounds} to both numerators and denominators and~\eqref{Hup} to $|u-v|$. On the common part the density is at most $C\sqrt{H(K_su)H(K_sv)}$. The two factors cancel exactly in~\eqref{W} upon normalization. Thus
+\begin{equation}\label{common}
+    \E\left[\one_{\{\text{common draw}\}} W(u',v')\right]
+                      \le C\exp(-cs) W(u,v).
+\end{equation}
+If $d_0(u,v)<1$, the bounds~\eqref{mis} and~\eqref{common} give $\E d_0(u',v')\le d_0(u,v)/2$ for $A_0$ and $s$ sufficiently large.
+
+Suppose now $d_0(u,v)=1$ and $V(u)+V(v)\le R$, where $R$ is a fixed large number. Each input has a cell with maximum at least $1/R$, since $1=\sum u_i\le\sqrt{\max u_i}\sum_i\sqrt{u_i}$. Translate the continuous inputs by integers to place such cells at the origin. This changes neither the two values we wish to compare nor the two values of $V$. We retain $d_0=1$ for the original pair on the right of the desired estimate.
+
+For the translated inputs the common mass is at least $c_R>0$, uniformly for $s\ge2$. To see this, require all costs from $C_0$ to zero during the first unit of time to be bounded above by a fixed constant. This event has probability bounded below and leaves the remaining layer independent. Both outputs dominate $c R^{-1}$ times the profile obtained by propagating $\delta_0$ for the remaining $s-1$ units. Insert this bound into the minimum of the two densities in~\eqref{Q} and use~\eqref{composition} and~\eqref{bounds}. Since the translated $W$ is at most $2R$,~\eqref{common} now gives
+\[
+                    \E d_0(u',v')\le1-c_R/2
+\]
+for $s$ sufficiently large depending on $R,A_0$.
+
+To finish, require also that $s=L$ be large enough that the coefficient of $V$ in~\eqref{lyap} is at most $1/4$. For $S=V(u)+V(v)$, Cauchy--Schwarz gives
+\[
+       (\E d(u',v'))^2\le
+           \E d_0(u',v')\big(1+\beta(2C+S/4)\big).
+\]
+Fix $R>8C+1$ first. For $S>R$ the ratio of the second factor to $1+\beta S$ is bounded strictly below one at any fixed $\beta>0$. The first factor is at most $d_0(u,v)$. For $S\le R$ the first factor is bounded by a fixed factor strictly below one times $d_0(u,v)$, once $A_0,L$ are chosen. Take $\beta$ small enough to preserve a strict decrease in this case. This gives $\E d(u',v')\le\theta d(u,v)$ in the comparison of the two expectations, as required.
+\end{proof}
+
+
+\subsection{Convergence of the integrated weight}
+
+The functions $f_{t,b}$ are bounded above and bounded away from zero, uniformly in $t\ge1,b\ge0$. Moreover $[f_{t,b}]\le C$ by~\eqref{bounds} and~\eqref{normbound}, first for $d_0<1$ and then by boundedness for $d_0=1$. Iterating Lemma~\ref{contract} in~\eqref{ratio}, starting at a time in $[1,1+L)$, gives
+\[
+                            [f_{t,b}]\le C\exp(-ct).
+\]
+For every $r\ge1$ it follows that
+\begin{equation}\label{cauchy}
+       |f_{t+r,b}(\delta_0)-f_{t,b}(\delta_0)|\le C\exp(-ct),
+\end{equation}
+since the first value is the average under $Q_{t,r}$ at $\delta_0$ and the expected $d$ from $\delta_0$ is bounded by~\eqref{lyap}.
+
+Compare two times with a third time at least one unit beyond both. For each fixed $b$,~\eqref{cauchy} gives a limit as $t\to\infty$. It must be one, since otherwise iteration in steps of $b>0$ would contradict the two-sided bounds in~\eqref{delta}. For $b=0$ the ratio is one. Sending $r$ to infinity in~\eqref{cauchy} now gives
+\[
+      \sup_{b\ge0}|F_{t+b}(\delta_0)-F_t(\delta_0)|\le C\exp(-ct).
+\]
+The limit is bounded above and away from zero. By~\eqref{delta} this proves~\eqref{mgf} for real $\lambda$, with $c\le\amp(\lambda)\le C$ on each compact subinterval of $(0,\infty)$.
+
+\section{An analytic continuation by doubling}\label{analytic}
+
+A real asymptotic for a Laplace transform need not permit differentiation of its error term. Here we can use the exponential accuracy three times, at durations $t,2t,4t$, to remove both unknown functions from an analytic expression.
+
+Fix $\lambda_0$ in a compact subinterval of $(0,\infty)$ and put
+\[
+       G_t(z)=t M_t(z)\exp(-tp(\lambda_0)).
+\]
+These functions are holomorphic on the right half-plane by the moment bounds. On a small disk of radius $r$ about $\lambda_0$,
+\begin{equation}\label{maxmod}
+       |G_t(z)|\le G_t(\Re z)\le C\exp(Crt),\qquad t\ge1 ,
+\end{equation}
+by~\eqref{rough} and local Lipschitz continuity of $p$. Consider
+\[
+                  E_t(z)=G_{4t}(z)G_t(z)^2-G_{2t}(z)^3 .
+\]
+On the real diameter,~\eqref{mgf} gives $|E_t|\le C\exp(-a t)$ for some $a>0$, by taking $r$ sufficiently small. Both leading terms equal
+$\amp(z)^3\exp(6t(p(z)-p(\lambda_0)))$ there. On the whole disk,~\eqref{maxmod} bounds $|E_t|$ by $C\exp(C'rt)$. On a smaller fixed disk we obtain
+\begin{equation}\label{complexE}
+                         |E_t(z)|\le C\exp(-a_1t)
+\end{equation}
+for some $a_1>0$. Indeed in the upper half-disk apply the maximum principle for $\log|E_t|$ with the two bounds on the diameter and semicircle. The harmonic measure of the semicircle tends uniformly to zero as $|z-\lambda_0|/r\to0$, by scaling and regularity at the center of the diameter. Reflect for the lower half. All radii so far can be chosen uniformly.
+
+We give the zero-free argument, as it is important to keep the disk fixed while iterating. Choose $0<\delta<a_1/20$ and take $t_0$ sufficiently large. On a possibly smaller disk, $G_s$ has an analytic logarithm $g_s$ real at $\lambda_0$, with
+\[
+                |g_s|\le C_0\quad(t_0\le s\le4t_0).
+\]
+Here $C_0$ is independent of $t_0$. This follows from~\eqref{rough} at the center and Cauchy's estimate using~\eqref{maxmod}, shrinking the disk after $t_0$ is fixed.
+
+Start with $t\in[t_0,2t_0]$ and double successively. Whenever $|g_t|\le\delta t$ and $|g_{2t}|\le2\delta t$,~\eqref{complexE} constructs a logarithm at the next time by
+\begin{equation}\label{rec}
+     g_{4t}=3g_{2t}-2g_t+\epsilon_t,\qquad
+     \epsilon_t=\log(1+E_t/G_{2t}^3),\quad
+                     |\epsilon_t|\le C\exp(-a_1t/2).
+\end{equation}
+All logarithms are real at the center. Set
+\[
+      P_t^*=(g_{2t}-g_t)/t,\qquad B_t^*=2g_t-g_{2t}.
+\]
+The recurrence gives
+\[
+      P_{2t}^*-P_t^*=\epsilon_t/(2t),\qquad
+      B_{2t}^*-B_t^*=-\epsilon_t .
+\]
+The initial bounds are $2C_0/t_0$ and $3C_0$. Summing the two error bounds along any finite chain gives $|P_t^*|\le\delta/3$ and $|B_t^*|\le\delta t_0/3$ if $t_0$ is large. Since $g_t=tP_t^*+B_t^*$ and $g_{2t}=2tP_t^*+B_t^*$, these inequalities close the induction.
+
+Thus $P_t^*,B_t^*$ have analytic limits on each such chain, with errors bounded by $C\exp(-ct)/t$ and $C\exp(-ct)$, respectively. On the real diameter the limits are $p(z)-p(\lambda_0)$ and $\log\amp(z)$ by~\eqref{mgf}. The identity theorem makes them independent of the starting time. Every $t\ge t_0$ belongs to one of the chains. This proves on a fixed disk
+\begin{equation}\label{log}
+ \log M_t(z)=t p(z)-\log t+\log\amp(z)+O(\exp(-ct)).
+\end{equation}
+All derivatives of fixed order satisfy the corresponding expansion on a smaller disk by Cauchy's formula, with constants uniform over the laws under consideration.
+
+\section{The tilted cost and the probability of early arrival}\label{smoothing}
+
+\subsection{An interval estimate}
+
+For the rest of the proof of Theorem~\ref{sharp} abbreviate $\QQ_{T,\lambda}$ to $\QQ$. By~\eqref{log},
+\begin{equation}\label{var}
+       \E_\QQ(-Z_T)=T p'(\lambda)+O(1),\qquad
+       \Var_\QQ Z_T=T p''(\lambda)+O(1).
+\end{equation}
+To see that the linear term in the variance is strictly positive, we use the following form of the many-shift estimate of~\cite[Lemma~4.1]{Br}. It will also let us recover the constant in the probability.
+
+Write
+\[
+ g=\lambda(Z_T+Tv),\qquad
+ k=\lfloor T^{2/7}\rfloor,\quad a=k-1,\qquad
+             \eta=C k^{3/2}\log T/\sqrt T .
+\]
+The centering $v$ here can be arbitrary. For $T$ sufficiently large there are measures $\mu,\nu$ of mass one on a common space and variables $g_*,H_*,G$ with the following properties.
+\begin{enumerate}
+\item Under $\mu$, $g_*$ has the law of $g$ under $\QQ$.
+\item Under $\nu$, $G$ is a standard Gaussian vector in $\R^{2a}$ independent of $H_*$.
+\item Outside a set of mass at most $C T^{-4}$ for both measures,
+\begin{equation}\label{gauss}
+   |\log(\dd\mu/\dd\nu)|\le C\eta,\qquad
+        |g_*-(|G|^2/2-H_*)|\le\eta .
+\end{equation}
+\end{enumerate}
+In the notation of~\cite{Br}, the shift moves the optimizing positions on a mesh of $k$ pieces. Its energy coordinates under the comparison law give $G$, and $H_*$ is the energy of the original mesh positions minus $g$. That lemma applies since $k\ge(\log T)^2$, $k\le T^{1/3}$ and $\eta\to0$.
+
+Under $\nu$, $|G|^2/2$ has gamma density $s^{a-1}\exp(-s)/(a-1)!$ on $s>0$. This density is at most $C/\sqrt a$. Consequently for every interval $J$,
+\begin{equation}\label{interval}
+            \QQ(g\in J)\le C(|J|+2\eta)/\sqrt a+C T^{-4}.
+\end{equation}
+Choose the interval of length $c\sqrt a$ about the mean, for a small fixed $c$. At least half the mass is outside. It follows that $\lambda^2\Var_\QQ Z_T\ge c'a$. Choose one large fixed $T$ so this lower bound exceeds the uniform error in~\eqref{var} multiplied by $\lambda^2$, by at least one. Hence $p''(\lambda)$ has a positive lower bound on each compact positive interval. Upper bounds follow from Section~\ref{analytic}. Duality now gives $p'(\lambda)=v$ for any supporting slope $\lambda$ at $v>0$. Strict convexity gives uniqueness, and analytic inversion gives analyticity of $I$ and $I''(v)=1/p''(\lambda)>0$.
+
+\subsection{Normal approximation}
+
+Fix $v=p'(\lambda)$ and put $X=-g$, $\sigma_\lambda=\lambda\sqrt{p''(\lambda)}$. Then
+\begin{equation}\label{CLT}
+ \sup_{x\in\R}\left|\QQ(X\le x)
+                 -\Phi\left(x/(\sigma_\lambda\sqrt T)\right)\right|
+                           \le C T^{-1/2},
+\end{equation}
+where $\Phi$ is the standard normal distribution function. This is the one-dimensional quasi-power estimate of Hwang, recalled in~\cite{HK}. For clarity, write $\varphi_T$ for the characteristic function of $X/(\sigma_\lambda\sqrt T)$. Apply~\eqref{log} at $\lambda+\im u/\sqrt{T p''(\lambda)}$ and $\lambda$. The linear pressure term cancels, giving
+\[
+         \log\varphi_T(u)=-u^2/2+
+                 O\big((|u|+|u|^3)/\sqrt T\big)
+           \qquad(|u|\le c\sqrt T).
+\]
+The analytic remainder of~\eqref{log} contributes a difference bounded by $C\exp(-c'T)|u|/\sqrt T$ by Cauchy's formula. For small enough fixed $c$, interpolation of the exponential between the two logarithms bounds $|\varphi_T(u)-\exp(-u^2/2)|$ by
+$C\exp(-u^2/4)(|u|+|u|^3)/\sqrt T$. Esseen's smoothing inequality with cutoff $c\sqrt T$ proves~\eqref{CLT}.
+
+\subsection{From a growing interval to a unit interval}
+
+For $r\ge0$ let
+\[
+            \Pi(r)=\E_\QQ\big[\exp(r-X)\one_{\{X\ge r\}}\big],
+                \qquad L=T^{1/14}.
+\]
+By Fubini's theorem,
+\[
+       \int_0^L\Pi(r)\,\dd r
+             =\int_0^\infty \exp(-s)\QQ(X\in[s,s+L])\,\dd s.
+\]
+Using~\eqref{CLT} and integrating the error gives
+\begin{equation}\label{aver}
+ \frac1L\int_0^L\Pi(r)\,\dd r
+    =\frac{1}{\sigma_\lambda\sqrt{2\pi T}}
+                        \left(1+O(L^{-1}+L^2/T)\right).
+\end{equation}
+Indeed, for the normal density on $[s,s+L]$ the relative error from replacing its exponential by one is at most $C(s+L)^2/T$. We use~\eqref{gauss} to show that this average determines $\Pi(0)$ with small relative error.
+
+Put $w_a(h)=\exp(-h)h_+^a/a!$. In the representation of $\Pi(r)$ under $\mu$ the integrand is $\exp(r+g_*)\one_{\{g_*\le-r\}}$. On the good set of~\eqref{gauss} replace the density and exponential with multiplicative error between $\exp(-C\eta)$ and $\exp(C\eta)$. Bound the indicator on the two sides using $|G|^2/2\le H_*-r\pm\eta$. The Gaussian density cancels inside each ball. Its volume gives the two bounds
+\begin{equation}\label{ball}
+ \exp(\pm C\eta)\,
+   \E_\nu\left[\exp(r-H_*)
+                  \frac{(H_*-r\pm\eta)_+^a}{a!}\right]\ \pm C T^{-4}
+\end{equation}
+for $\Pi(r)$, with the upper signs for the upper bound. The discarded mass costs at most $C T^{-4}$, since before cancellation the new weight on the enlarged ball is at most $\exp(\eta)$.
+
+For $0\le r\le L$ the part of either expectation outside
+\[
+                    |H_*-a|\le C_1\sqrt{a\log T}
+\]
+is $O(T^{-4})$ for large fixed $C_1$. In fact the integrand is $\exp(\pm\eta)w_a(H_*-r\pm\eta)$, and Stirling's bound at $a$ and the ratio to that value give
+\[
+   \sup_{|h-a|\ge u}w_a(h)
+           \le C a^{-1/2}\exp(-c\min(u^2/a,u)).
+\]
+On this range of $H_*$ the logarithm of the ratio of the integrand to $w_a(H_*)$ is
+\[
+ r+a\log\left(1-\frac{r\mp\eta}{H_*}\right)
+   =O\left(\eta+L\sqrt{\frac{\log T}{a}}+\frac{L^2}{a}\right)
+   =O(T^{-1/14}\log T).
+\]
+Thus all the $\Pi(r)$ agree with $\E_\nu w_a(H_*)$ to this relative error and an absolute error $O(T^{-4})$. Apply~\eqref{aver} to get the same leading term for $\Pi(0)$. Finally
+\[
+       \PP(Z_T\le-Tv)=M_T(\lambda)\exp(-\lambda Tv)\Pi(0).
+\]
+Use~\eqref{mgf} and $I(v)=\lambda v-p(\lambda)$. This proves Theorem~\ref{sharp}. \qed
+
+
+\section{An extreme cost in time one}\label{one}
+
+We apply Theorem~\ref{sharp} in different units. Write $\lambda_R=I'(R)$.
+
+\begin{corollary}\label{extreme}
+For $R\to\infty$,
+\begin{equation}\label{ext}
+ \PP(Z_1\le-R)=
+   \frac{\amp(\lambda_R)}{\lambda_R\sqrt{2\pi p''(\lambda_R)}}\,
+   \exp(-I(R))
+      \big(1+O(I(R)^{-1/14}\log I(R))\big).
+\end{equation}
+The coefficient of $\exp(-I(R))$ in the leading term is comparable to $I(R)^{-3/2}$.
+\end{corollary}
+
+\begin{proof}
+Choose $s\in(0,1)$ with $q(s)/s=R$, possible for large $R$ by~\eqref{growth}. In~\eqref{units} the functions of the new field are
+\begin{align*}
+ I_{[s]}(v)&=s I(v q(s)/s),&
+ p_{[s]}(\lambda)&=s p(\lambda/q(s)),&
+ \amp_{[s]}(\lambda)&=\amp(\lambda/q(s))/s.
+\end{align*}
+The first two identities follow from the limits, the last by uniqueness of the leading term in~\eqref{mgf}. Apply~\eqref{hard} at $T=1/s$, $v=1$, with slope $q(s)\lambda_R$. Here $T\asymp I(R)$ since $I_{[s]}(1)\asymp1$. The upper bound on this last quantity is in~\eqref{gap} and the lower bound follows from the uniform positive rate in~\cite[\S2.1]{Br}. The slope stays in a compact subinterval of $(0,\infty)$. Substitution gives~\eqref{ext}. The coefficient bounds follow from the uniform upper and lower bounds on $\amp$ and $p''$ in the new units.
+\end{proof}
+
+If the law is invariant under~\eqref{units} with $q(s)$ replaced by $s^\chi$, $0<\chi<1$, the same identities give
+\[
+  I(R)=I(1)R^{1/(1-\chi)},\quad
+  \amp(\lambda_R)I(R)=\amp(\lambda_1)I(1),\quad
+  \lambda_R^2 p''(\lambda_R)=I(R)/\chi .
+\]
+For the last equality differentiate $I$ twice and use $p''(\lambda_R)I''(R)=1$. This proves~\eqref{similar} with $b_*=I(1)$ and $a_*=\amp(\lambda_1)\sqrt{\chi/(2\pi I(1))}$.
+
+\section{The pressures seen at large distances}\label{phys}
+
+We return to the original, undirected metric. We will use the two parameters $h$ in physical units and $\lambda=h a(n)$ in the units of~\eqref{fields}. Write
+\[
+  X_N=N-\tau_N,\quad
+  \M_N(h)=\E\exp(hX_N),\quad
+  P_n(\lambda)=nP(\lambda/a(n)).
+\]
+By~\cite[Theorem~B and \S2]{Hi}, for small $h>0$, all $N>0$, and large $n$,
+\begin{align}
+  \M_N(h)&\asymp\frac{\exp(N P(h))}{1+N P(h)},\label{roughphys}\\
+  c\le P_n(\lambda)&\le C,\qquad
+                  P_n(\lambda)-2P_n(\lambda/2)\ge c ,
+                                                   \label{compact}
+\end{align}
+where~\eqref{compact} is uniform on compact positive $\lambda$ intervals. The pressure $P$ is convex, vanishes at zero and is positive for $h>0$. Positivity for small $h$ follows also by choosing $n$ with $h a(n)=1$, since $a$ is continuous and grows without bound. Continuity follows from the deterministic bounded densities. The growth estimate used here is~\cite[Theorem~A]{Pu},
+\begin{equation}\label{qscale}
+      c (m/n)^\eps\le a(m)/a(n)\le C(m/n)^{1/3-\eps}
+                     \qquad(m\ge n\ \text{sufficiently large}).
+\end{equation}
+
+\begin{lemma}\label{limit}
+Along any sequence giving $D$ in~\eqref{fields}, for each fixed $T>0$,
+\begin{align}
+ \log\M_{nT}(\lambda/a(n))&\longrightarrow\log M_T(\lambda),
+                                              \label{finiteP}\\
+ P_n(\lambda)&\longrightarrow p_D(\lambda).
+                                              \label{limitP}
+\end{align}
+Convergence is locally uniform on $(0,\infty)$, with any fixed number of derivatives in~\eqref{finiteP} and with all choices of first one-sided derivatives in~\eqref{limitP}.
+\end{lemma}
+
+\begin{proof}
+For~\eqref{finiteP} use convergence in law. The exponential moments at a larger positive parameter are uniformly bounded by~\eqref{roughphys} and~\eqref{compact}. On the negative half-line every fixed power of the argument times a positive exponential is bounded, locally uniformly in the parameter. These estimates give the differentiated convergence by uniform integrability and equicontinuity. For~\eqref{limitP}, the difference between $P_n$ and the left side of~\eqref{finiteP} divided by $T$ is bounded by $C\log(2+T)/T$ for $T\ge1$. The same estimate holds in the limiting field by~\eqref{rough}. Send $T$ to infinity after taking the limit in $n$. Finally the slopes of a convex function lie between its two secants to nearby points. Uniform convergence on a slightly larger interval and continuity of $p_D'$ give the last assertion.
+\end{proof}
+
+\subsection{The inverse pressure}
+
+Let $h_n$ be the unique positive solution to $P(h_n)=1/n$ for large real $n$. Strict increase follows from convexity and positivity. We have
+\begin{equation}\label{inverse}
+        h_n a(n)\asymp1,\qquad
+        m(h):=hP'_+(h)-P(h)\asymp P(h)\quad (h\downarrow0).
+\end{equation}
+Indeed, by convexity and~\eqref{compact}, $P_n$ takes values on opposite sides of one at two fixed positive constants. The quantity $\lambda P'_{n,+}(\lambda)-P_n(\lambda)$ lies between $P_n(\lambda)-2P_n(\lambda/2)$ and $P_n(2\lambda)$ by secants. Take $\lambda=h_n a(n)$. This proves~\eqref{inverse} since $h_n$ sweeps a neighborhood of zero. It follows in particular that
+\begin{equation}\label{logs}
+ \liminf_{u\to\infty}\frac{-\log m(\exp(-u))}{u}
+          =\frac{1}{\chi_+},\qquad
+ \limsup_{u\to\infty}\frac{-\log m(\exp(-u))}{u}
+          =\frac{1}{\chi_-}.
+\end{equation}
+For $u=-\log h_n$ the numerator is $\log n+O(1)$ and the denominator is $\log a(n)+O(1)$.
+
+\subsection{Changing the tilt in a limiting field}
+
+For a given $D$ write $m_D(\lambda)=\lambda p_D'(\lambda)-p_D(\lambda)$. By~\eqref{gap} and convexity this is positive. Its logarithmic derivative is
+\begin{equation}\label{Rlambda}
+     \frac{\dd\log m_D(\lambda)}{\dd\log\lambda}
+          =\frac{\lambda^2 p_D''(\lambda)}{m_D(\lambda)}
+          =:\RR_D(\lambda).
+\end{equation}
+The pressure increases strictly from zero to infinity by convexity and positivity, so $\lambda_D$ in~\eqref{scalar} exists. Equations~\eqref{log} and~\eqref{var} give the stated interpretation of $\RR(D)$ under the tilted law.
+
+For each $s>0$ the field obtained by replacing $q(s)$ in~\eqref{units} by $a_D(s)=\svar{Z_s}$ belongs to $\D$. Indeed, if $n$ gives $D$, take $ns$ in~\eqref{fields}. The ratio $a(ns)/a(n)$ tends to $a_D(s)>0$ by~\eqref{qscale} and the uniform exponential moment for $|\tau_{ns}-ns|/a(ns)$ at a small fixed parameter from~\cite[Theorem~A]{Pu}. In the new field $D_*$ the pressure is $s p_D(\lambda/a_D(s))$. Consequently, choosing $s=1/p_D(\lambda)$ gives
+\begin{equation}\label{all}
+            \lambda_{D_*}=a_D(s)\lambda,\qquad
+            \RR(D_*)=\RR_D(\lambda).
+\end{equation}
+This explains why the test of Theorem~\ref{test} only asks about one value for each field.
+
+\begin{proof}[Proof of Theorem~\ref{test}]
+Under the bounds on $\RR$,~\eqref{all} and~\eqref{Rlambda} give
+\[
+ \alpha\le\log m_D(\lambda)
+                   -\log m_D(\lambda\exp(-1))\le\beta
+                  \qquad(\lambda>0).
+\]
+Every sequence $h\downarrow0$ has a subsequence on which $n=1/P(h)$ gives a limit $D$ and $h a(n)\to\lambda_D$, by~\eqref{inverse}, compactness and Lemma~\ref{limit}. Along this subsequence the two terms in the difference are limits of $\log(nm(h))$ and $\log(nm(h\exp(-1)))$, respectively. Thus the original difference of logarithms lies between $\alpha-o(1)$ and $\beta+o(1)$ as $h\downarrow0$. Sum at consecutive integer values of $-\log h$. The same bounds after division by the number of terms hold at arbitrary real endpoints by~\eqref{inverse} and the bounded ratio $P(h)/P(h\exp(-1))$ from~\eqref{compact}. Apply~\eqref{logs}.
+
+If $\RR(D)=b$ for every $D$, then $m_D(\lambda)$ is a positive multiple of $\lambda^b$ by~\eqref{all}. Since $(p_D(\lambda)/\lambda)'=m_D(\lambda)/\lambda^2$ and $p_D(u)/u\to0$ at zero, we obtain the second assertion. Under this assertion take the same subsequence with $n=1/P(h)$. For every fixed $u>0$,
+\[
+                 \frac{P(uh)}{P(h)}\longrightarrow
+                         p_D(u\lambda_D)=u^b .
+\]
+The right side is independent of the subsequence, proving the third assertion. Conversely, under the third assertion take any sequence giving $D$. Since $1/a(n)\to0$,~\eqref{limitP} gives $p_D(\lambda)/p_D(1)=\lambda^b$. Direct differentiation gives $\RR(D)=b$.
+\end{proof}
+
+
+\section{An exact test with finite trips}\label{finite}
+
+The regular variation in Theorem~\ref{test} is a stronger requirement than a logarithmic exponent. We give an averaged version whose value determines exactly the two logarithmic exponents. It only uses the laws of $\tau_N$ at finite distances.
+
+Tilt the original law by $\exp(hX_N)/\M_N(h)$ and write $L_{N,h}=hX_N-\log\M_N(h)$ for the log density. Use the mean and variance in this tilted law,
+\[
+       B_N(h)=\E_{N,h} L_{N,h},\qquad
+       C_N(h)=\Var_{N,h} L_{N,h}.
+\]
+Thus $B_N$ is the relative entropy of the tilted law with respect to the original law. For $f_N=\log\M_N$ we have
+\begin{equation}\label{relent}
+       B_N=hf_N'-f_N,\qquad C_N=h^2 f_N''=h B_N'.
+\end{equation}
+For each positive integer $k$ choose the first positive integer $n_k$ with
+\[
+                       \log\M_{n_k}(\exp(-k))\ge1.
+\]
+It exists by positivity of the pressure. For a fixed $T>0$ put $t=T n_k$ and, for $0\le r\le1$, $h=\exp(-k-r)$. Set
+\begin{equation}\label{finiteR}
+  D_{k,T}(r)=B_{2t}(h)-B_t(h)-\log2,\qquad
+  R_{k,T}(r)=\frac{C_{2t}(h)-C_t(h)}{D_{k,T}(r)}.
+\end{equation}
+If $D_{k,T}$ fails to be positive somewhere on $[0,1]$, set $R_{k,T}=0$ on this interval. At every sufficiently large fixed $T$ this convention affects at most finitely many $k$. The subtraction of $\log2$ accounts for the two prescribed transverse coordinates.
+
+\begin{main}\label{avtest}
+Let
+\[
+     A_{K,T}=\frac1K\sum_{k=1}^K\int_0^1 R_{k,T}(r)\,\dd r .
+\]
+Then for all sufficiently large $T$,
+\begin{equation}\label{exact}
+ \left|\liminf_{K\to\infty} A_{K,T}-\frac1{\chi_+}\right|
+ +\left|\limsup_{K\to\infty} A_{K,T}-\frac1{\chi_-}\right|
+                                 \le C\exp(-cT).
+\end{equation}
+In particular $\chi_-=\chi_+=7/29$ if and only if the upper and lower limits of $A_{K,T}$ as $K\to\infty$ both tend to $29/7$ as $T\to\infty$.
+\end{main}
+
+\begin{proof}
+The choice of $n_k$ gives
+\begin{equation}\label{nkh}
+       n_k P(\exp(-k))\asymp1,\qquad
+                  \exp(-k-r)a(n_k)\asymp1\quad(0\le r\le1)
+\end{equation}
+as $k\to\infty$. In fact $n_k\to\infty$ by bounded densities. Supermultiplicativity of $\M_N$ by positive association and concatenation gives $\log\M_N(h)\le NP(h)$, proving one side of the first estimate. For the other use~\eqref{roughphys} at the first integer above a sufficiently large multiple of $1/P(h)$. For the second estimate, convexity and~\eqref{compact} imply that $P_n(\lambda)$ tends to zero as $\lambda\downarrow0$ and to infinity as $\lambda\to\infty$, both uniformly for large $n$. Apply this to $P_{n_k}$ at $\exp(-k)a(n_k)$.
+
+We claim that for $T$ sufficiently large and fixed, uniformly for $r\in[0,1]$,
+\begin{equation}\label{dmatch}
+   \frac{D_{k,T}(r)}{T n_k m(h)}
+                 =1+O(\exp(-cT))+o_{k\to\infty}(1).
+\end{equation}
+To see this take subsequences giving a limiting field $D$ at $n_k$ and a limit $\lambda$ of $h a(n_k)$ in the compact range of~\eqref{nkh}. The denominator tends to $T m_D(\lambda)$ by Lemma~\ref{limit}, bounded above and below by fixed multiples of $T$. The numerator tends by~\eqref{finiteP} to
+\[
+  \left(\lambda\frac{\dd}{\dd\lambda}-1\right)
+         \big(\log M_{2T}(\lambda)-\log M_T(\lambda)\big)-\log2 .
+\]
+By~\eqref{log} the difference in parentheses is $T p_D(\lambda)-\log2+O(\exp(-cT))$ with the same control of the differentiated error. The last display is therefore $T m_D(\lambda)+O(\exp(-cT))$. All the constants are uniform, proving~\eqref{dmatch}. The same argument for the numerator of $R_{k,T}$ gives the subsequential value $T\lambda^2 p_D''(\lambda)+O(\exp(-cT))$. Hence for large $T$ and all sufficiently large $k$ the ratios are bounded above and away from zero.
+
+For these $k$,~\eqref{relent} shows $R_{k,T}(r)=-(\log D_{k,T}(r))'$, with the derivative in $r$. Thus
+\begin{align*}
+ \int_0^1 R_{k,T}(r)\,\dd r
+   &= \log\frac{D_{k,T}(0)}{D_{k,T}(1)}\\
+   &=\log\frac{m(\exp(-k))}{m(\exp(-k-1))}
+                           +O(\exp(-cT))+o_{k\to\infty}(1).
+\end{align*}
+The fixed length $t$ throughout each integral is essential for the first equality. The second permits us to change that length between intervals. Sum over $k$, divide by $K$, and use~\eqref{logs}. As in the proof of Theorem~\ref{test}, integer endpoints give the same logarithmic orders. This proves~\eqref{exact}.
+\end{proof}
+
+The integral thus also has an expression in terms of just the two endpoint entropies at each of the two distances. The order of limits in~\eqref{exact} allows the directed limits to be used at fixed $T$. It gives no rate in $K$ and no numerical estimate near $29/7$.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{M} G.~Merlet, \emph{Limit theorems for iterated random topical operators}, \href{https://arxiv.org/abs/math/0503634}{arXiv:math/0503634}.
+\bibitem{X} H.~Xiao, I.~Grama and Q.~Liu, \emph{Precise large deviation asymptotics for products of random matrices}, \href{https://arxiv.org/abs/1907.02456}{arXiv:1907.02456}.
+\bibitem{HMS} M.~Hairer, J.~C.~Mattingly and M.~Scheutzow, \emph{Asymptotic coupling and a weak form of Harris' theorem with applications to stochastic delay equations}, \href{https://arxiv.org/abs/0902.4495}{arXiv:0902.4495}, Theorem~4.7.
+\bibitem{HK} C.~Heuberger and S.~Kropf, \emph{Higher dimensional quasi-power theorem and Berry--Esseen inequality}, \href{https://doi.org/10.1007/s00605-018-1215-6}{Monatsh.\ Math.\ \textbf{187} (2018), 293--314}.
+\bibitem{GHZ} S.~Ganguly, M.~Hegde and L.~Zhang, \emph{Brownian bridge limit of path measures in the upper tail of KPZ models}, \href{https://arxiv.org/abs/2311.12009v2}{arXiv:2311.12009v2}.
+\bibitem{GHBK} S.~Ganguly, M.~Hegde and L.~Zhang, \emph{Van den Berg--Kesten--type correlation inequalities for disjoint polymers in the KPZ universality class}, \href{https://arxiv.org/abs/2512.17823v2}{arXiv:2512.17823v2}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{Br} \emph{Brownian bridges for unusually fast trips}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/2644206dadf212aabce676833e4053604f744331/papers/bridges-v1/bridges.pdf}{Companion manuscript, version~1}.
+\bibitem{Hi} \emph{An early arrival in a three-dimensional random metric}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/46fb566526e909e60127a9b18de933289a8ddcb9/papers/hinges-v1/hinges.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
