@@ -1,0 +1,918 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={The probability of fast passage on the lattice}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small The probability of fast passage on the lattice}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\bd}{\partial}
+\newcommand{\vtx}{\mathfrak h}
+\newcommand{\rootgrid}[1]{\lfloor #1\rfloor_*}
+\newcommand{\rate}{\mathcal I}
+\newcommand{\layer}{\mathcal L}
+\newcommand{\bpi}{\mathsf P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\I}{\mathrm i}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\vk}{\varkappa}
+\newcommand{\lam}{\lambda}
+\newcommand{\card}{\#}
+\newcommand{\dgp}{\mathcal G}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cost}{\mathsf c}
+\newcommand{\bdis}{\mathsf d}
+\newcommand{\sfA}{\mathsf A}
+\newcommand{\hor}{\mathsf X}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE The probability of fast passage on the lattice\par}
+\end{center}
+\begin{abstract}
+We consider first-passage percolation on $\Z^d$, $d\ge2$, with independent edge times of a common useful law bounded away from zero. At times strictly between the minimum possible time and the time constant, we obtain a sharp lower-tail asymptotic with prefactor of order $n^{-d/2}$ at distance $n$. We give the periodic correction for arithmetic laws. The rate function is real analytic and its Hessian is positive definite transverse to rays. We keep the entire medium behind a moving plane, so that a path may turn back after crossing the plane. To estimate the effect of this past on the distribution of fast trips, we exchange tails of paths and compare two exponential tilts. The comparison uses a lower bound for fluctuations under tilting from a companion manuscript.
+\end{abstract}
+\tableofcontents
+
+\section{Results}
+
+Let $T(x,y)$ be the minimum time for a nearest-neighbor trip from $x$ to $y$ in $\Z^d$, $d\ge2$. The times of the unoriented edges are independent with a common distribution $F$ of finite values. Assume
+\begin{equation}\label{use}
+ a=\inf\supp F>0,\qquad
+           F(\{a\})<\vec p_c(\Z^d),
+\end{equation}
+where $\vec p_c$ is the oriented bond percolation threshold. There is no upper bound or moment hypothesis. Write $T_z=T(0,z)$, $|x|$ for the Euclidean norm and $\mu$ for the time constant. Two quantities measuring fast passage are
+\begin{equation}\label{def}
+ M_z(h)=\E\exp(-hT_z),\qquad
+ \nu_h(x)=\lim_{j\to\infty}-\frac1j\log M_{jx}(h)
+                              \qquad(h>0)
+\end{equation}
+and the rate
+\begin{equation}\label{defI}
+      \rate(x,t)=\lim_{j\to\infty}-\frac1j
+                      \log\PP\{T_{jx}\le jt\},\qquad t>a|x|_1 .
+\end{equation}
+In the limits start with $x\in\Z^d$ and extend by homogeneity and continuity. The limits exist by subadditivity. See Kesten~\cite{K} and Verges~\cite[Theorem~1.1]{V} for the rate in~\eqref{defI}. We recall the other facts needed in Section~\ref{planes}.
+
+\begin{main}[Curvature]\label{curv}
+The function $(h,x)\mapsto \nu_h(x)$ is real analytic on $\{h>0,\ x\ne0\}$, with
+\[
+  \partial_h^2\nu_h(x)<0,\qquad
+        D_x^2\nu_h(x)\ \text{positive definite on } x^\perp.
+\]
+On the open set
+\begin{equation}\label{domain}
+                   a|x|_1<t<\mu(x)
+\end{equation}
+the function $\rate$ is real analytic, with Hessian positive definite on $(x,t)^\perp$. There is a unique $h=h(x,t)>0$ with
+\begin{equation}\label{dual}
+     \partial_h\nu_h(x)=t,\qquad \rate(x,t)=\nu_h(x)-ht .
+\end{equation}
+\end{main}
+
+The second result gives the factors that disappear upon taking the limits in~\eqref{def} and~\eqref{defI}. To describe the arithmetic correction let $\dgp$ be the closed additive subgroup of $\R$ generated by
+\[
+                    \{s-a:s\in\supp F\}\cup\{2a\}.
+\]
+It equals $\R$ or $r\Z$ with $r>0$. Use $r=0$ in the first case. When $r>0$, all paths from $0$ to $z$ have time in $a|z|_1+r\Z$ by parity. Define
+\[
+ \delta(z,t)=
+ \begin{cases}
+ 0&r=0,\\
+ t-\max\{u\in a|z|_1+r\Z:u\le t\}&r>0,
+ \end{cases}
+ \qquad
+ B_r(h)=
+ \begin{cases}
+ 1/h&r=0,\\
+ r/(1-\exp(-hr))&r>0 .
+ \end{cases}
+\]
+For instance, support $\{3,5\}$ gives $r=2$, while support $\{3,7\}$ also gives $r=2$. In the second case the two-edge detour matters.
+
+\begin{main}[Sharp asymptotics]\label{sharp}
+There is a positive real analytic function $A$ on $(0,\infty)\times S^{d-1}$ such that, writing $N=|z|$, $e=z/N$,
+\begin{equation}\label{OZ}
+ M_z(h)=\frac{A(h,e)}{N^{(d-1)/2}}\exp(-\nu_h(z))\big(1+o(1)\big).
+\end{equation}
+For $(e,t/N)$ in~\eqref{domain} and $h=h(z,t)$,
+\begin{align}
+ \PP\{T_z\le t\}
+   =\frac{A(h,e)B_r(h)}{\sqrt{2\pi(-\partial_h^2\nu_h(e))}}\,
+      N^{-d/2}\exp\big(-\rate(z,t)-h\delta(z,t)\big)
+                                      \big(1+o(1)\big).\label{tail}
+\end{align}
+As $N\to\infty$ the errors are uniform on compact subsets of the indicated domains of $(h,e)$ and $(e,t/N)$, respectively.
+\end{main}
+
+For a nonarithmetic law, conditional on early arrival, the time left before the deadline is asymptotically exponential of rate $h$. In the arithmetic case subtract $\delta(z,t)$ and count multiples of $r$ to obtain an asymptotically geometric law with successive ratio $\exp(-hr)$. These statements follow by taking ratios in~\eqref{tail}. No density of $F$ is required.
+
+The compact-set condition is important. As $t/N$ tends to $\mu(e)$, the tilt tends to zero and the estimates in this paper lose uniformity. Theorem~\ref{curv} concerns the open region below $\mu$. It leaves the curvature of the ordinary limit shape and the typical fluctuation exponent open.
+
+\subsection{The argument}
+
+The analogues of~\eqref{OZ} and of positive curvature for inverse correlation lengths are central results of Ornstein--Zernike theory. See Campanino and Ioffe~\cite{CI} for Bernoulli percolation and Campanino, Ioffe and Velenik~\cite{CIV} for random cluster models. Here we study an exponential weight on the \emph{minimum} over paths. The disjoint occurrence inequality and the following strict separation of exponential rates are the main inputs:
+\begin{equation}\label{strict}
+                        2\nu_{h/2}(x)>\nu_h(x)\qquad(x\ne0).
+\end{equation}
+For this we use the tilted spread argument of~\cite{T}, a companion manuscript under review. That argument builds on the count of geodesic cuts in~\cite{C,U,EL}. Only strictness in~\eqref{strict} is needed. Thus the elementary version of the count in~\cite[Appendix~A]{T} suffices in every dimension, taking its parameter $b=\max(12,2d)$. The estimate there is valid for all $b\ge12$ and gives a positive exponent whenever $b+1>d$.
+
+We group the vertices into parallel layers. At the current layer we record the best weights for reaching its vertices using only edges up to that layer. To extend this information we retain the entire past. Two starting profiles sent through the same new layers have a useful property. When their outputs at two vertices have a nonzero determinant, a pair of optimizing paths must be disjoint during the last part of the trip. The square root of the determinant then involves two paths at tilt $h/2$, and~\eqref{strict} makes the expected size small. A path that uses the distant past incurs a further cost. This is where the strictly positive lower endpoint in~\eqref{use} enters.
+
+The profile argument for directed limits in~\cite{W} motivates the method. We give the details for an undirected lattice, including the dependence on earlier edges. The convergence proof follows the coupling method of Hairer, Mattingly and Scheutzow~\cite{HMS}. See also Merlet~\cite{M} for products of random operators in finite dimensions. Finally, to detect all arithmetic effects, we compare two local arrangements of fast edges with different costs. A long straight segment and a detour of two additional edges suffice.
+
+\section{Weights summed over a layer}\label{planes}
+
+\subsection{The two tilts}
+
+We recall why $\nu_h$ is a norm. Concatenation and positive association of decreasing functions give $M_{x+y}(h)\ge M_x(h)M_y(h)$. Thus $\nu_h(z)\le-\log M_z(h)$ and
+\begin{equation}\label{normbd}
+             ha |x|_1\le\nu_h(x)\le -|x|_1\log\E\exp(-h X)
+\end{equation}
+for $X$ of law $F$. Symmetry, subadditivity and rational scaling give the norm extension. The convergence to the norm is uniform in direction on the scale of the distance. Indeed, $-\log M_z$ is Lipschitz on the lattice by subadditivity and symmetry, and one can first work on a finite net of rational rays. The convergence is locally uniform in $h>0$ by concavity in $h$ and the same bounds.
+
+In the notation of~\cite[Theorem~C]{T}, $h\mu(x)-\nu_h(x)$ on $|x|_1=1$ is the pressure $P_x(h)$. In particular~\eqref{strict} holds for all $h>0$ and
+\begin{equation}\label{dual2}
+             \nu_h(x)=\inf_{t>a|x|_1}\{ht+\rate(x,t)\}.
+\end{equation}
+The latter formula also follows by dividing the fast times into intervals and using~\eqref{defI} at their endpoints, then sending the mesh to zero. Recall from~\cite{V} that $\rate(x,t)>0$ for $t<\mu(x)$ in the domain, and $\rate(x,t)=0$ for $t\ge\mu(x)$. By usefulness, $\mu(x)\ge(a+c)|x|_1$ for some $c>0$, for instance by the pattern theorem as in~\cite[Section~3]{T}. Consequently on a compact interval of positive $h$
+\begin{equation}\label{margin}
+       \nu_h(x)\ge(ha+c)|x|_1,\qquad
+           2\nu_{h/2}(x)-\nu_h(x)\ge c|x|_1 .
+\end{equation}
+For the first inequality split the infimum in~\eqref{dual2} at $(a+c_0)|x|_1$ with $c_0$ small. The bounds also give $\nu_h(x)/h\to\mu(x)$ as $h\downarrow0$, by the same argument splitting just below $\mu(x)$. At infinity $\nu_h(x)/h\to a|x|_1$ by~\eqref{normbd}.
+
+\subsection{Coordinates}
+
+Fix a primitive $q\in\Z^d\setminus\{0\}$, let $l=|q|_\infty$, $\lambda=q/l$, and choose a signed coordinate vector $v$ with $\lambda\cdot v=1$. A layer and its lattice of translations are
+\[
+  \layer_j=\{z\in\Z^d:j\le \lambda\cdot z<j+1\},
+          \qquad \Gamma=\Z^d\cap\ker\lambda .
+\]
+An edge never skips a layer. Each layer has $l$ types indexed by $i=0,\ldots,l-1$. Choose $w_i$ with $q\cdot w_i=i$, taking $w_0=0$. Every vertex of $\layer_j$ has a unique representation
+\[
+                       jv+w_i+x,\qquad x\in\Gamma .
+\]
+We use a basis of $\Gamma$ to identify $\ker\lambda$ with $\R^m$, $m=d-1$, and $\Gamma$ with $\Z^m$. Let $\bpi y$ be the coordinates of $y-(\lambda\cdot y)v$ in this basis. A transverse covector $k$ acts on the whole space by $k y=k\cdot\bpi y$. In particular $k v=0$. Bounds on its size refer to the ambient covector, independently of the basis.
+
+For real $k$ sufficiently small define
+\begin{equation}\label{omega}
+    \omega=\omega(h,k)=\min_{\lambda\cdot y=1}(\nu_h(y)-k y),
+                     \qquad p(h,k)=-\omega(h,k).
+\end{equation}
+All estimates using these coordinates are uniform for $h$ in a fixed compact interval of $(0,\infty)$ and $k$ in a sufficiently small closed ball about zero. The radius can be chosen independently of $q$ by~\eqref{margin}. Other constants can depend on $q$ and the basis. We always use
+\begin{equation}\label{gaps}
+ \omega\ge ha+c,\quad 2\omega(h/2,k/2)\ge\omega+c,\quad
+                |k y|\le (ha/8)|y|_1 .
+\end{equation}
+The same bounds are available with $k$ replaced by $-k$. Minimizers in~\eqref{omega} lie in a bounded set by~\eqref{margin}, using $v$ as a competitor. Thus $\omega$ is locally Lipschitz in $h,k$.
+
+Write
+\[
+       K(x,y)=\exp\big(k(y-x)-hT(x,y)\big),\qquad
+       m_j=\max_i\sum_{y\in\layer_j}\E K(w_i,y),\qquad
+                         b_j=\exp(j\omega)m_j .
+\]
+The kernel for a restricted path family is defined by the same formula, with value zero for an empty family. We will also use square roots of kernels. These are precisely the kernels for $(h/2,k/2)$. The following estimate will be used repeatedly.
+\begin{proposition}\label{massprop}
+For $j\ge1$ we have $1\le b_j\le C$. Furthermore, for every starting vertex of $\layer_0$ and every terminal type, the sum restricted to that type and to paths whose intermediate vertices have layer in $[1,j-1]$ is at least $c\exp(-j\omega)$ for all sufficiently large $j$.
+\end{proposition}
+
+\subsection{Rough bounds}
+
+The disjoint occurrence estimate used below is the following. On an event $E$ choose paths realizing specified connections, using disjoint sets of random edges. The expectation of $\one_E$ times the product of their exponential weights, with possibly different positive tilts, is at most the product of the expected optimal weights for the respective connections. Deterministic edge costs are allowed. To see it, first use finitely many candidate paths and ask that each weight exceed a threshold. Split the independent coordinates one at a time into independent copies for the several tasks. Conditional on the other coordinates, the admissible tuples impose nested tests on the common coordinate, as each tuple uses it at most once and every test is decreasing in its cost. Giving the tasks independent copies cannot decrease the union probability. Drop disjointness after splitting and integrate over the thresholds. Finite exhaustion gives the full assertion. This is the van den Berg--Kesten method~\cite{BK,GR}, in the form of~\cite[Section~2]{H}.
+
+Cutting at a first visit gives $m_{i+j}\le m_i m_j$ for $i,j\ge1$. By~\eqref{def},~\eqref{omega}, each term with $j\ge1$ is at most $C\exp(-j\omega)$. For $|y-w_i|_1\ge C_0(j+1)$ there is the further factor $\exp(-c|y-w_i|_1)$ by~\eqref{gaps}, with $C_0$ large enough. A point within bounded distance of $j$ times a minimizer in~\eqref{omega} gives the matching logarithmic rate, by convergence to the norm. Submultiplicativity therefore gives
+\begin{equation}\label{rough}
+   1\le b_j\le C(1+j)^m\quad(j\ge1),\qquad
+            m_{-j}\le C(1+j)^m\exp(-j\omega(h,-k))\quad(j\ge0).
+\end{equation}
+The bound for negative layers follows by reflection, allowing a bounded shift of the layer index for types. The same proof gives the rough bounds at half tilt.
+
+\subsection{Two endpoints}
+
+For the proof of the proposition, consider $n\ge1$ such that
+\begin{equation}\label{record}
+                   b_j\le C_* b_n\qquad (1\le j\le n).
+\end{equation}
+Here $C_*$ is a fixed constant. We first work at records, when it is one. For each $x\in\layer_0$ and $R\ge0$,
+\begin{equation}\label{pair}
+ \sum_{\substack{y,z\in\layer_n\\|y-z|\ge R}}
+       \E\sqrt{K(x,y)K(x,z)}\le C\exp(-cR)m_n .
+\end{equation}
+This holds also with the arrows reversed, in the sense that the same estimate holds with $x\in\layer_n$, $y,z\in\layer_0$ and $K(y,x),K(z,x)$.
+
+For the forward assertion choose a last common vertex $w\in\layer_j$ of two optimal paths. The shared vertices occur in the same order, by strict increase of distance from the starting point. Use a single prefix to $w$ and the two disjoint suffixes. The three pieces are edge disjoint. The expected product is bounded by the product of expectations at tilt $h$ on the prefix and $h/2$ on the suffixes, including the corresponding transverse factors. Summing over $w$ costs $m_j$. For $u=n-j\ge0$ the two suffix sums together cost at most
+\begin{equation}\label{pairsuf}
+                    C\exp(-u\omega-c u-cR).
+\end{equation}
+Indeed, by the rough bounds at half tilt and~\eqref{gaps} their product without separation is at most $C\exp(-u\omega-2c u)$. When $R>C_0(u+1)$ use also the deterministic exponential tail in the displacement of at least one endpoint, taking $C_0$ large. For smaller $R$ decrease $c$. When $u<0$ the same argument gives $C\exp(-c|u|-cR)$. Now use~\eqref{record} for $1\le j\le n$,~\eqref{rough} for $j\le0$, and $m_j\le m_n m_{j-n}$ for $j>n$. Summing gives~\eqref{pair}.
+
+For reversal, the maximum column sum of the mean kernel over a layer is comparable to the maximum row sum. In fact summing the row sums over one vertex of each initial type gives exactly the sum of the column sums over one vertex of each final type, by translation in $\Gamma$. The two maxima thus differ by at most a factor $l$. This applies also at half tilt and for negative displacements. The same proof read from the other end gives the reverse estimate.
+
+\subsection{Restricted trips and the upper bound}
+
+Let $D_n$ denote the kernel for paths with intermediate layers in $[1,n-1]$ from layer zero to layer $n$. We claim under~\eqref{record} that for all large $n$, all $x\in\layer_0$ and every type $i$,
+\begin{equation}\label{slab}
+            \sum_{y\in nv+w_i+\Gamma}\E D_n(x,y)\ge c m_n.
+\end{equation}
+Take a large fixed integer $J$. Start with a maximizing row over length $n-2J$, from layer $J$ to layer $n-J$. Its sum is at least $m_n/m_{2J}$, hence at least $c(1+J)^{-m}\exp(2J\omega)m_n$. The paths that touch layer $0$ or $n$ cost in this sum at most
+\[
+               m_{-J}m_{n-J}+m_{n-J}m_{-J}
+                    \le C(1+J)^m\exp(J\omega-J\omega(h,-k))m_n
+\]
+by disjoint occurrence at the offending visit. Thus the loss is less than half for $J$ sufficiently large. Keep a terminal type supporting at least $1/l$ of the remaining sum.
+
+Connect at both ends by prescribed paths of bounded length depending on $J$. This can be done without touching the outside layers except at the endpoints. Indeed one can shift by $\pm v$ and make the bounded adjustments between types in the middle of the added slabs. Translate the maximizing row horizontally to match the first connector. At the other end use translates of a fixed connector for the retained type, giving distinct endpoints. The expected weights of the connectors are bounded below. Positive association with the optimum restricted to the interior gives~\eqref{slab}, even if edges of the paths overlap. A concatenated walk is a competitor since loops can be erased.
+
+To bound $m_{2n}$ below, concatenate two independent restricted slabs. For a fixed $x\in\layer_0$, take the candidates
+\[
+                       D_n(x,y)D'_n(y,z)
+\]
+for $y$ of a fixed type in layer $n$ and $z\in\layer_{2n}$. The primed kernel uses the second slab. For nonnegative numbers $a_y$,
+\begin{equation}\label{maximum}
+          \max_y a_y\ge\sum_y a_y-\sum_{y<y'}\sqrt{a_y a_{y'}} .
+\end{equation}
+For a finite set pair each term other than a maximum with a maximum, then use exhaustion. Restrict $y$ to a residue class modulo $R\Gamma$ carrying a fraction at least $R^{-m}$ of the first sum after expectation and summation over $z$. By~\eqref{slab} this gives at least $c R^{-m}m_n^2$. The pair loss is at most $C\exp(-cR)m_n^2$ by~\eqref{pair} for the first slab and Cauchy--Schwarz in the second slab after summation over $z$. With $R$ fixed large,
+\begin{equation}\label{squared}
+                            b_{2n}\ge c b_n^2.
+\end{equation}
+
+If a record is sufficiently large, some record up to twice its index has at least $c$ times its square as value. Iteration contradicts the polynomial upper bound in~\eqref{rough}. All records are therefore bounded uniformly. Since $b_n\ge1$,~\eqref{record} now holds at every $n$ with a fixed $C_*$. This proves Proposition~\ref{massprop} and establishes~\eqref{pair} at every length.
+
+\section{Keeping the medium behind the plane}\label{memory}
+
+Assign an edge to the larger layer index of its endpoints. A past $\sigma$ specifies all edges assigned to layers at most zero, with arbitrary finite costs at least $a$. The other edges are fresh and have the original product law. In this section expectation refers to the fresh edges alone. A profile $u$ assigns nonnegative weights to $\layer_0$, with
+\[
+        0<H(u)=\sum_x u(x),\qquad B(u)=\left(\sum_x\sqrt{u(x)}\right)^2<\infty .
+\]
+For a signed profile use $H$ of its absolute value. A state consists of a past and a profile. Translation by an element of $\Gamma$ acts on both.
+
+\subsection{Propagation}
+
+For $s\ge1$ sample $s$ fresh layers and put
+\[
+ \cK_s^\sigma(x,y)=\exp(s\omega) K^{\le s}(x,sv+y),\qquad
+                  U(y)=\max_{x\in\layer_0}u(x)\cK_s^\sigma(x,y)
+                         \quad(y\in\layer_0).
+\]
+Here only edges assigned to layers at most $s$ are allowed, with no restriction in the other direction. Recenter the enlarged past by subtracting $sv$ and denote it by $\sigma'$. Write $\cK_s^{\sigma,*}$ and $U^*$ when the terminal layer is unrestricted, that is, when a trip ending in layer $s$ is allowed to visit layers beyond $s$. This version uses the full fresh half-space.
+
+The propagation rule is exact. To reach layer $s+t$, cut at a first visit to $\layer_s$. The prefix uses only layers at most $s$. The rest may return to earlier layers, all of which are present in $\sigma'$. Conversely a concatenated walk is a competitor. Thus we can propagate through $s$ layers, then through $t$ with the enlarged past. The last propagation can be taken either restricted or unrestricted according to the final target.
+
+All variables are measurable for the coordinate sigma fields. Paths are countable and a minimum between fixed vertices is attained, since only finitely many paths have cost below any fixed bound. The maximum over starting vertices is attained since $u$ tends to zero and the kernel for fixed $s$ is bounded by $\exp(s\omega)$. Choose extremizers by enumeration when needed. The estimates below give $B(U)<\infty$ almost surely.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.09cm,y=.8cm,>=Stealth,font=\small]
+\fill[level!10] (0,0) rectangle (3,4);
+\fill[outward!8] (3,0) rectangle (7,4);
+\fill[inward!8] (7,0) rectangle (11,4);
+\foreach \x/\lab in {3/{0},7/{s},11/{s+t}}{
+  \draw[level] (\x,0)--(\x,4);
+  \node[below] at (\x,0) {$\lab$};
+}
+\node at (1.45,3.54) {past};
+\node[outward] at (5,3.54) {first draw};
+\node[inward] at (9,3.54) {second draw};
+\draw[outward,very thick] (3,2.1)--(2,2.1)--(2,2.8)--(4.5,2.8)--(4.5,2.4)--(7,2.4);
+\draw[inward,very thick] (7,2.4)--(8,2.4)--(8,1.8)--(1.45,1.8)--(1.45,.82)--(9,.82)--(9,1.43)--(11,1.43);
+\foreach \x/\y in {3/2.1,7/2.4,11/1.43}\fill (\x,\y) circle(2pt);
+\node[above] at (7,2.48) {first visit};
+\draw[->,inward,thick] (6.6,1.8)--(5.5,1.8);
+\draw[->,inward,thick] (4.4,.82)--(5.5,.82);
+\end{tikzpicture}
+\caption{A trip cut at its first visit to layer $s$. On the second part the path can use edges drawn before the first part was computed. Its weight is evaluated in the enlarged past.}
+\end{figure}
+
+\subsection{Uniform bounds for arbitrary pasts}
+
+For normalized states we will change the law of each fresh sample by means of
+\[
+ F_t(\sigma,u)=\E H(U^*)\qquad(s=t).
+\]
+Homogeneity and the propagation rule give, for $t,s\ge1$,
+\begin{equation}\label{tower}
+                         F_{t+s}(\sigma,u)=\E F_t(\sigma',U).
+\end{equation}
+We use $b(\sigma,\eta)$ for the number of consecutive layers ending with zero on which two pasts agree, allowing zero or infinity. Agreement on $b$ layers ensures that a path witnessing a difference must reach layer $-b$ or lower.
+
+\begin{proposition}\label{pastprop}
+Uniformly in the past, for $s,t\ge1$,
+\begin{align}
+  cH(u)&\le F_t(\sigma,u)\le C H(u),&
+                  \E H(U)&\le C H(u),\label{fh}\\
+  \E B(U)&\le C H(u)+C\exp(-cs) B(u).\label{drift}
+\end{align}
+If a profile $V$ is propagated from $(\eta,w)$ with the same fresh edges and $b=b(\sigma,\eta)$, then
+\begin{equation}\label{tvbound}
+ \E H(U-V)+\E H(U^*-V^*)
+      \le C H(u-w)+C\exp(-cb)(H(u)+H(w)).
+\end{equation}
+Restricting the terminal sum in $F_t$ to any one type preserves the lower bound in~\eqref{fh} for all sufficiently large $t$.
+\end{proposition}
+
+\begin{proof}
+A path from $x$ has a last visit $p_0$ to layer zero. Its weight up to then, before time normalization, is at most $\exp(-c|x-p_0|)$ by~\eqref{gaps}. If the path visits layer $-b$ the bound improves to $C\exp(-c|x-p_0|-cb)$, after decreasing $c$. The part after the last visit uses only fresh edges. Write $L_s(p_0,y)$ for the best weight of such a part, with normalization $\exp(s\omega)$. It is dominated by the full kernel in a medium completed by an independent past. In particular
+\begin{equation}\label{last}
+ \cK_s^{\sigma,*}(x,y)\le
+          \sum_{p_0}\exp(-c|x-p_0|)L_s(p_0,y),\qquad
+                     \sum_y\E L_s(p_0,y)\le C.
+\end{equation}
+The same bound holds for the restricted propagation and with the further factor $C\exp(-cb)$ for paths visiting layer $-b$. This proves both upper bounds in~\eqref{fh}. To compare the outputs, first change profiles with the same past, using $|\max a_i-\max b_i|\le\max |a_i-b_i|$. Then change pasts. A strict difference requires a visit to layer $-b$ by an optimizer for the larger value. This proves~\eqref{tvbound}.
+
+For the lower bound use the restricted slab paths of Proposition~\ref{massprop}. Select one type and one residue class modulo $R\Gamma$ supporting at least $H(u)/(l R^m)$ of the mass. Use~\eqref{maximum} for the candidates from this class, weighted by $u(x)$. By reversal in~\eqref{pair},
+\begin{equation}\label{reverse}
+ \sum_{y\in\layer_s}\E\sqrt{K(x,y)K(x',y)}
+                     \le C\exp(-s\omega-c|x-x'|)
+\end{equation}
+for starts of the same type. Indeed for each final type translate $y$ to its fixed representative in that layer, which translates $(x,x')$ into distinct pairs of separation $|x-x'|$ as $y$ varies. The restricted slab kernels are dominated by these full kernels after independent completion. Thus by $2\sqrt{u(x)u(x')}\le u(x)+u(x')$ the normalized pair loss is at most $C\exp(-cR)$ times the mass of the class. Proposition~\ref{massprop} supplies the main term for every final type. Fix $R$ large and then sum by exhaustion. For bounded $s$ and unrestricted terminal type use the distinct endpoints $x+sv$ and the straight paths with their positive expected weights.
+
+For~\eqref{drift} consider two optimizers for $U(y),U(z)$. If they are disjoint, sum over their starting points. By disjoint occurrence on the fresh coordinates and~\eqref{last} at half tilt, for each fixed pair of starts the sum over $y,z$ of the expected square root of the kernel product on this event is at most
+\[
+            C\exp(s\omega-2s\omega(h/2,k/2))\le C\exp(-cs).
+\]
+Here one can bound the half-tilt layer sums by~\eqref{rough}, absorbing the polynomial into the gap. Weighting by the square roots of the two initial values gives the second term in~\eqref{drift}.
+
+If the paths meet, their arrival weights there, including the initial values, must agree. Either prefix may serve for both. Charge the pair to a single start $x$ and bound its weight by $u(x)$ times the square root of the two kernel values from $x$. To sum this expression,~\eqref{pair} at $R=0$ gives
+\[
+           \E\left(\sum_y\sqrt{L_s(p_0,y)}\right)^2\le C .
+\]
+Apply~\eqref{last} and the triangle inequality in $L^2$ to the sum of square roots. The coefficients $\exp(-c|x-p_0|/2)$ are summable uniformly. This gives a bound $C u(x)$ for the sum at each $x$, as required.
+\end{proof}
+
+\subsection{A determinant with two pasts}
+
+For two profiles put
+\[
+ W(u,w)=\sum_{x,x'}\sqrt{|u(x)w(x')-w(x)u(x')|}.
+\]
+It is at most $2\sqrt{B(u)B(w)}$. If $H(u)=H(w)=1$, summing the determinants in the second variable gives
+\begin{equation}\label{rel}
+                          H(u-w)\le W(u,w)^2.
+\end{equation}
+For two states $X=(\sigma,u),Y=(\eta,w)$ define
+\[
+ D(X,Y)=W(u,w)+\exp(-\eps b(\sigma,\eta))\sqrt{B(u)B(w)}.
+\]
+
+\begin{lemma}\label{wedge}
+For some $\eps,c>0$, if $X'=(\sigma',U),Y'=(\eta',V)$ use a common fresh sample of $s$ layers, then
+\begin{equation}\label{contraction}
+                         \E D(X',Y')\le C\exp(-cs)D(X,Y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The term in $B$ satisfies the estimate for any $\eps>0$ by~\eqref{drift} and Cauchy--Schwarz, since the past agreement increases by $s$. For the determinant, suppose
+\[
+                          U(y)V(z)>U(z)V(y)
+\]
+and select paths for the left side with starts $x,x'$. Let $b=b(\sigma,\eta)$. If neither visits layer $-b$ or lower, the paths have the same costs in both pasts. Testing them from the other initial profiles gives
+\begin{equation}\label{swap}
+ U(y)V(z)-U(z)V(y)
+   \le |u(x)w(x')-w(x)u(x')|\,
+                        \cK_s^\sigma(x,y)\cK_s^\eta(x',z).
+\end{equation}
+For the other case replace the absolute determinant on the right by $u(x)w(x')$.
+
+Set $j=\lfloor s/2\rfloor$, initially with $s\ge2$. The tails after the last visits to layer $j$ are disjoint. A meeting would allow the exchange of these tails from the meeting point onward, in the same medium, contradicting strict inequality. To exploit this observation cut each path twice, at its first and last visits to layer $j$. Denote these vertices on one path by $p_0,p_1$. Its intervening weight is bounded by $\exp(-c|p_0-p_1|)$. If the path visits layer $-b$ in this middle part it has the extra factor $\exp(-cb)$ after reducing $c$. If it does so before reaching layer $j$, the prefix has this extra factor in~\eqref{last}.
+
+We give the sums before the common time normalization. For one fixed start, the sum over $p_0$ of the square roots of the expected prefix weights is at most
+\[
+                 C(1+j)^C\exp(-j\omega/2).
+\]
+This follows from~\eqref{last}, the pointwise exponential bound and far tail used for~\eqref{rough}. The improvement for a deep prefix holds also here with a smaller $c$. Use Cauchy--Schwarz for the two prefixes. The deterministic middle estimates have summable square roots in $p_1$ given $p_0$. For fixed last vertices the two remaining tails have disjoint witnesses on layers strictly above $j$. These fresh variables are independent of those in the prefix bounds, which only use layers through $j$. The middle portions have already been bounded deterministically. Disjoint occurrence and the half-tilt bound give for the sum over $y,z$ of the expected square-root product of tail weights at most
+\[
+                  C(1+s)^C\exp(-2(s-j)\omega(h/2,k/2)).
+\]
+Restoring the factor $\exp(s\omega)$, the bound for a pair of starts is therefore $C\exp(-cs)$ by~\eqref{gaps}, with the additional factor $C\exp(-cb)$ when either path visits the distant past. All endpoint selections are covered by summing the indicated bounds on the selected events.
+
+Now sum the square root of~\eqref{swap} over starts. The second case contributes at most $C\exp(-cs-cb)\sqrt{B(u)B(w)}$. Interchanging $y,z$ treats the other sign. For $s=1$ the same comparison follows from~\eqref{last} and Cauchy--Schwarz using the summable square roots of the pointwise bounds at one layer, without a middle cut. Choose $\eps$ small enough for both estimates.
+\end{proof}
+
+\section{Convergence for real parameters}\label{real}
+
+Normalize the states by $H(u)=1$ and put $V(X)=B(u)$. We use the notation $\widehat X'$ for the normalized state after propagation, so $\widehat X'=(\sigma',U/H(U))$. Define
+\begin{equation}\label{Q}
+   Q_{t,s}f(X)=\E\big[d_X f(\widehat X')\big],\qquad
+                   d_X=\frac{F_t(X')}{F_{t+s}(X)} .
+\end{equation}
+This is a probability operator by~\eqref{tower}. The density $d_X$ refers to the fresh sample of $s$ layers and depends on $s,t$. We suppress those indices. By Proposition~\ref{pastprop},
+\begin{equation}\label{V}
+  c H(U)\le d_X\le C H(U),\qquad
+              Q_{t,s} V(X)\le C+C\exp(-cs)V(X).
+\end{equation}
+
+\subsection{Comparing two draws}
+
+Use the common part of the two densities $d_X,d_Y$ to draw identical fresh edges, with residual draws on the rest. Write $E$ for the event of using the common part and $\E_c$ for expectation in this coupling. Then
+\begin{align}
+  \PP_c(E^c)&\le C\big(H(u-w)+\exp(-cb)\big),\label{mismatch}\\
+  \E_c\big[\one_E D(\widehat X',\widehat Y')\big]
+             &\le C\exp(-cs)D(X,Y).\label{match}
+\end{align}
+Indeed, for the first bound compare the numerators in~\eqref{Q} by using identical remaining fresh edges. The expectation of their absolute difference is bounded by the unrestricted estimate~\eqref{tvbound} at length $s+t$, using exact composition. This also handles the denominators. For the second, $\min(d_X,d_Y)\le C\sqrt{H(U)H(V_{\rm out})}$ where $V_{\rm out}$ denotes the second output profile. This cancels the normalizations in $D$, and Lemma~\ref{wedge} applies.
+
+Fix a large constant $A_0$ and write
+\[
+  d_0(X,Y)=\min(1,A_0 D(X,Y)),\qquad
+         d_\beta(X,Y)=\sqrt{d_0(X,Y)(1+\beta V(X)+\beta V(Y))}.
+\]
+Only comparisons of functions using these costs are needed. When $d_0(X,Y)<1$, we can make
+\begin{equation}\label{local}
+ \E_c d_0(\widehat X',\widehat Y')
+       \le \big(C/A_0+C\exp(-cs)\big)d_0(X,Y)
+\end{equation}
+by~\eqref{mismatch}--\eqref{match},~\eqref{rel} and $V\ge1$, taking $\eps$ in $D$ sufficiently small.
+
+For a second comparison suppose $V(X),V(Y)\le R$. Each profile has a site of weight at least $1/R$, by $H(u)\le\sqrt{\max u}\sqrt{B(u)}$. If the two sites have bounded separation then
+\begin{equation}\label{overlap}
+                         \PP_c(E)\ge c_R>0
+\end{equation}
+for all sufficiently large $s$, with dependence also on the separation bound. To see it, connect the two sites to the same vertex in a fixed later layer $J$, using only fresh edges through $J$. One can first move in direction $v$ and then make the bounded adjustments in the interior. Each step in direction $v$ increases the layer by exactly one, also for the nonzero types. With probability bounded below all the connector times are bounded. Both output profiles then dominate $c_R$ times the profile obtained via restricted slab propagation from the common vertex over the remaining $s-J$ layers. Apply~\eqref{V}, independence and Proposition~\ref{massprop}.
+
+\subsection{Translation-invariant tests}
+
+Let $[f]$ be the supremum of $|f(X)-f(Y)|/d_\beta(X,Y)$ for distinct normalized states. For bounded measurable tests invariant under $\Gamma$ and for suitable fixed $A_0,\beta,L$, we have
+\begin{equation}\label{harris}
+                  [Q_{t,L}f]\le \theta [f],\qquad \theta<1
+                           \quad(t\ge1).
+\end{equation}
+Here and below $\theta$ in a contraction estimate is a fixed real constant.
+
+To verify~\eqref{harris}, set $S=V(X)+V(Y)$. For $s=L$ large the expected value of the new sum is at most $2C+S/4$ by~\eqref{V}. When $d_0=1$ and $S\le R$, translate the states separately by elements of $\Gamma$ to put their heavy sites at the fixed type representatives. This does not change $Q_{t,s}f$ or $S$. Use the coupling for these translates. Their $D$ is at most $3R$, so~\eqref{match} and~\eqref{overlap} give
+\[
+                   \E_c d_0(\widehat X',\widehat Y')\le1-c_R/2
+\]
+for $L$ sufficiently large. On the right we compare with the \emph{original} value $d_0=1$. If $d_0<1$ use~\eqref{local} without translation.
+
+By Cauchy--Schwarz,
+\[
+  \big(\E_c d_\beta(\widehat X',\widehat Y')\big)^2
+            \le \E_c d_0(\widehat X',\widehat Y')\big(1+\beta(2C+S/4)\big).
+\]
+Choose $R>8C+1$ first. For $S>R$ the second factor is bounded by a fixed fraction less than one of $1+\beta S$ for every fixed $\beta>0$. For $S\le R$ the first factor has a uniform strict decrease from $d_0(X,Y)$ once $A_0,L$ are large. Take $\beta>0$ small enough to preserve this decrease. This proves~\eqref{harris}.
+
+\subsection{The amplitude}
+
+For $b\ge0$ integral, the tests $f_{t,b}=F_{t+b}/F_t$ on normalized states satisfy
+\[
+                       f_{t+s,b}=Q_{t,s} f_{t,b}.
+\]
+They are uniformly bounded above and away from zero and have $[f_{t,b}]\le C$ by~\eqref{fh},~\eqref{tvbound} and~\eqref{rel}. By iterating~\eqref{harris} we obtain $[f_{t,b}]\le C\exp(-ct)$. From the same recursion and~\eqref{V},
+\[
+ |f_{t+s,b}(X)-f_{t,b}(X)|\le C\exp(-ct)\sqrt{1+V(X)}
+                  \qquad(s\ge1).
+\]
+For each fixed $X,b$ the limit is one, since a different limit would contradict the bounds on $F_t(X)$ by iteration in steps of $b$. Sending $s\to\infty$ in the last inequality proves that $F_t(X)$ converges with error $C\exp(-ct)\sqrt{1+V(X)}$, uniformly for bounded $V$.
+
+If $F_t^i$ restricts the terminal sum to type $i$, the ratios $F_t^i/F_t$ have the same recursion and oscillation estimate. They too have limits with the same error, bounded away from zero by Proposition~\ref{pastprop}. Apply this with a unit mass at $0$ and average over an independent past. In particular with $p=-\omega$ and
+\begin{equation}\label{G}
+     G_n^i(h,k)=\sum_{y\in nv+w_i+\Gamma}
+                           \exp(k y)M_y(h)
+\end{equation}
+we have proved, for real $h,k$ in the indicated parameter ranges,
+\begin{equation}\label{realasy}
+               G_n^i(h,k)=A_i(h,k)\exp(np(h,k))\big(1+O(\exp(-cn))\big),
+                        \qquad c\le A_i\le C .
+\end{equation}
+
+\section{Analyticity of the layer transform}\label{analytic}
+
+Both $p,A_i$ are analytic and~\eqref{realasy} holds with holomorphic extensions on a complex neighborhood of each interior parameter. We include the argument by doubling from~\cite[Section~5]{W}. Here there are several variables.
+
+Use $z$ for the vector of parameters, $z_0$ for a real center and
+$g_n(z)=\exp(-np(z_0))G_n^i(z)$. The functions are holomorphic by absolute convergence on a complex neighborhood by~\eqref{gaps}. On a polydisk of small radius $\delta$,
+\[
+           |g_n(z)|\le g_n(\Re z)\le C\exp(C\delta n)
+\]
+by local Lipschitz continuity of $p$. On its real box~\eqref{realasy} gives
+\[
+             |g_{4n}g_n^2-g_{2n}^3|\le C\exp(-cn),
+\]
+taking $\delta$ small. The leading terms cancel. The estimate persists with a smaller $c$ on a smaller fixed complex polydisk. Indeed in one variable the maximum principle for the logarithm of the modulus on a half-disk gives the interpolation of the bounds on the diameter and semicircle by harmonic measure. On a sufficiently small concentric half-disk the semicircle has arbitrarily small harmonic measure, by scaling and continuity at the center of the diameter. Do this for both halves, then successively in the other variables. The number of variables is fixed.
+
+Here is the zero-free step. Fix $\eta<c/20$ and choose $n_0$ large. On a smaller neighborhood there are holomorphic logarithms $f_n$ of $g_n$ bounded by a constant $C_0$ for $n_0\le n\le4n_0$. The constant is independent of $n_0$ by the bounds at the center, shrinking the neighborhood after $n_0$ is fixed. Always take logarithms real at the center. Whenever $|f_n|\le\eta n$ and $|f_{2n}|\le2\eta n$, define
+\[
+      f_{4n}=3f_{2n}-2f_n+
+             \log\big(1+(g_{4n}g_n^2-g_{2n}^3)/g_{2n}^3\big).
+\]
+The last term $\epsilon_n$ is bounded by $C\exp(-cn/2)$. Under doubling the expressions
+\[
+                 (f_{2n}-f_n)/n,\qquad 2f_n-f_{2n}
+\]
+change by $\epsilon_n/(2n)$ and $-\epsilon_n$. On each chain beginning in $[n_0,2n_0]$ their absolute values are bounded by $3C_0/n_0$ and $4C_0$ respectively, increasing $C_0$ if necessary. Solving for $f_n,f_{2n}$ verifies the induction bounds for $n_0$ large.
+
+Along a single chain these expressions have holomorphic limits. On the real box the limits are $p-p(z_0)$ and $\log A_i$, by~\eqref{realasy}. Use these limits to extend the two functions. To obtain exponential accuracy at every integer, including odd lengths, return to the original transforms. On a smaller polydisk their real parts vary by $O(\delta')$ from the center, where $\delta'$ is the new radius. Apply the same half-disk argument directly to
+\[
+                  g_n(z)-A_i(z)\exp(n(p(z)-p(z_0)))
+\]
+using~\eqref{realasy} on the real box and $C\exp(C\delta'n)$ on the polydisk. This gives a uniform exponential error for every $n$. Shrink once more to obtain relative error. Thus~\eqref{realasy} extends as claimed, with derivative estimates by Cauchy's formula.
+
+\section{Cancellation away from zero frequency}\label{fourier}
+
+Define the annihilator of the time group by
+\[
+      \dgp^\perp=\{\tau\in\R:\tau g\in2\pi\Z\text{ for every }g\in\dgp\}.
+\]
+This is $\{0\}$ if $r=0$, and $(2\pi/r)\Z$ otherwise. We will prove the following estimate for real $h,k$ in the interior of the ranges above.
+
+\begin{proposition}\label{nonzero}
+If $\tau\notin\dgp^\perp$, or if $\tau=0$ and $\xi\notin2\pi\Z^m$, then
+\begin{equation}\label{cancel}
+       |G_n^i(h+\I\tau,k+\I\xi)|\le C\exp(np(h,k)-cn).
+\end{equation}
+The constants can be chosen locally uniformly in all parameters at these points.
+\end{proposition}
+
+\subsection{The complex test}
+
+Set $\alpha=\tau/h$ and $\zeta=\xi-\alpha k$. For $b>0$ use $b^{1+\I\alpha}=b\exp(\I\alpha\log b)$, with value zero at zero. With $U^*$ the unrestricted output at time $t$ define
+\[
+ f_t(X)=\frac{\E\sum_{y\in w_i+\Gamma}
+                \exp(\I\zeta\cdot\bpi y)\, U^*(y)^{1+\I\alpha}}{F_t(X)}
+                  \qquad (H(u)=1).
+\]
+Its modulus is at most one. For a state translated by $z\in\Gamma$, $f_t$ is multiplied by $\exp(\I\zeta\cdot\bpi z)$. The propagation identity gives
+\begin{equation}\label{complexQ}
+  f_{t+s}(X)=\cT_{t,s}f_t(X),\qquad
+  \cT_{t,s}f(X)=\E\left[d_X H(U)^{\I\alpha} f(\widehat X')\right].
+\end{equation}
+The operator preserves this translation rule. At the unit mass at $0$, multiply $f_t$ by $F_t$ and average over the past. The result is exactly
+$\exp((1+\I\alpha)t\omega)G_t^i(h+\I\tau,k+\I\xi)$.
+
+For the proof use the norm
+\begin{equation}\label{norm}
+ \|f\|=\max\left\{
+   \sup_X\frac{|f(X)|}{w(X)},\
+   \sup_{0<d_0(X,Y)<1}\frac{|f(X)-f(Y)|}{d_\beta(X,Y)}
+        \right\},\qquad w(X)=\sqrt{1+\beta V(X)} .
+\end{equation}
+The tests $f_t$ have uniformly bounded norm on compact frequency sets by~\eqref{tvbound} and the Lipschitz bound $|1+\I\alpha|$ for the complex power. We will get a fixed contraction in this norm for $s=L$ large.
+
+\subsection{Local comparisons and large profiles}
+
+Let $\|f\|\le1$. For $d_0(X,Y)<1$ use the coupling of Section~\ref{real}. On the common draw the difference of the phases is at most
+\[
+         \min\left(2,|\alpha|\,\frac{|H(U)-H(V_{\rm out})|}
+                                       {\min(H(U),H(V_{\rm out}))}\right).
+\]
+The expectation of its square on this draw is at most $C D(X,Y)$ by~\eqref{V},~\eqref{tvbound} and~\eqref{rel}. On a common draw the absolute difference of the two test values before applying the phases is bounded by $2d_\beta$ at the outputs, using the first term in~\eqref{norm} if their $d_0=1$. On a residual draw bound the two terms by their respective weights $w$. Thus Cauchy--Schwarz,~\eqref{V},~\eqref{mismatch} and~\eqref{local} give
+\begin{align*}
+ |\cT_{t,s} f(X)-\cT_{t,s} f(Y)|^2
+  &\le C\big(1+\beta (2C+S/4)\big)\\
+  &\quad\cdot\big(A_0^{-1}+\exp(-cs)\big)d_0(X,Y),
+                       \qquad S=V(X)+V(Y),
+\end{align*}
+for $s$ large. This bounds the second term of~\eqref{norm} by $1/2$ for $0<\beta\le1$ if $A_0,s$ are large. For the first term,
+\begin{equation}\label{roughnorm}
+       |\cT_{t,s} f(X)|\le Q_{t,s} w(X)
+                        \le\sqrt{1+\beta(C+V(X)/4)}.
+\end{equation}
+For $V(X)>R$, with $R>8C+1$ fixed, this is strictly less than $w(X)$ by a uniform factor for each fixed $\beta>0$.
+
+\subsection{Two representations at bounded profiles}
+
+Suppose $V(X)\le R$. Average two representations of $\cT_{t,s}f(X)$, each an expectation of a test at a normalized output multiplied by a phase. For the two representations we may use the same starting state twice, or translate one starting state and remove its translation phase. An event $E$ in a coupling of the two draws will suffice if for all large $s$
+\begin{align}
+  \PP_c(E)&\ge c_R,\qquad
+  \E_c\big[\one_E D(\widehat X'_1,\widehat X'_2)\big]\le C_R\exp(-cs),
+                                                     \label{pairdraw}\\
+  |\gamma_1-\gamma_2|&\ge c_R\qquad\text{on }E,\label{phases}
+\end{align}
+where $\gamma_j$ are the two phases including any translation correction. Indeed for $|\gamma_j|=1$,
+\[
+ \tfrac12|\gamma_1 a_1+\gamma_2 a_2|
+ \le \frac{|\gamma_1+\gamma_2|}{2}\frac{|a_1|+|a_2|}{2}
+                                      +\tfrac12|a_1-a_2|.
+\]
+On $E$ the first factor is at most $1-c'_R$. The expectation of the last term there is $O_R(\exp(-c's))$ by~\eqref{pairdraw},~\eqref{V} and the two terms of the norm. Use the triangle inequality outside $E$. Since $w\ge1$, the upper bound in~\eqref{roughnorm} is reduced by a fixed positive number for $s=L$ large. Choose $\beta$ small afterwards. We obtain $\|\cT_{t,L} f\|\le\theta<1$.
+
+When $\tau=0$ and $\xi$ is nonzero modulo $2\pi\Z^m$, take the second state to be a translate by a basis element $z$ with $\exp(\I\xi\cdot\bpi z)\ne1$. Use the common draw of Section~\ref{real}. The hypotheses of~\eqref{overlap} hold by translation of a heavy site. Equations~\eqref{match} and~\eqref{overlap} give~\eqref{pairdraw} and the translation correction gives~\eqref{phases}. This is uniform in $\xi$ on compact sets away from the zero class. It remains uniform at small $|\tau|$ by the following direct argument. On the common draw the density is bounded by $C\min(H(U_1),H(U_2))$. By~\eqref{fh}, the part where $H(U_1)/H(U_2)$ is outside $[1/K,K]$ has probability at most $C/K$. Take $K$ large and then $|\tau|$ small so that the contribution of the log ratio and the change in $\zeta$ preserve the phase separation.
+
+For $\tau\notin\dgp^\perp$, the next section constructs~\eqref{pairdraw}--\eqref{phases} using the same state twice. Iterating~\eqref{complexQ} for the tests of bounded norm, beginning with $1\le t\le L$, will then give~\eqref{cancel} by the unit mass formula. This proves Proposition~\ref{nonzero} subject to that construction.
+
+\section{A local change of travel time}\label{gadget}
+
+Fix $\tau\notin\dgp^\perp$. We will force a long fast segment and compare two arrangements in its middle. All lengths in this construction are fixed before the propagated length $s$ tends to infinity. The estimates are uniform near the given parameters. Let $x\in\layer_0$ have $u(x)\ge1/R$. Choose a large integer $J$ and consider
+\[
+                 x_j=x+(j+2)v,\qquad 0\le j\le J.
+\]
+We use the following two alternatives.
+\begin{enumerate}
+\item Some $b\in\supp F$ has $\tau(b-a)\notin 2\pi\Z$. The two arrangements use the straight segment at cost close to $a$ per edge, with one middle edge costing close to $a$ or close to $b$, respectively. Set $\Delta=b-a$.
+\item Otherwise $2a\tau\notin2\pi\Z$. Choose any $b>a$ in the support and a fixed integer $M$ with $M(b-a)>2a$. In one arrangement all edges on the straight segment have time close to $a$. In the other, replace the middle $M$ edges by a parallel piece one coordinate step away with two connecting edges. All edges on the new route have time close to $a$. Choose the parallel piece in a coordinate different from $v$. Set $\Delta=2a$.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.86cm,y=.73cm,>=Stealth,font=\small]
+\foreach \x in {0,...,12}{
+   \draw[level!32] (\x,0)--(\x,1);
+   \draw[level!32] (\x,2.4)--(\x,3.4);
+}
+\draw[level!32] (0,1)--(12,1) (0,3.4)--(12,3.4);
+\draw[very thick,outward] (0,2.4)--(12,2.4);
+\draw[very thick,inward] (0,0)--(4,0)--(4,1)--(8,1)--(8,0)--(12,0);
+\draw[inward,dashed] (4,0)--(8,0);
+\foreach \x in {0,...,12}{
+  \fill[outward] (\x,2.4) circle(1.7pt);
+  \fill[inward] (\x,0) circle(1.7pt);
+}
+\foreach \x in {4,...,8}\fill[inward] (\x,1) circle(1.7pt);
+\node[above] at (6,2.45) {$M$ edges};
+\node[above] at (6,1.05) {$M+2$ edges};
+\foreach \x in {3,9}\draw[level,densely dashed] (\x,-.55)--(\x,3.85);
+\draw[<->,level] (0,-.55)--(3,-.55) node[midway,below] {left quarter};
+\draw[<->,level] (9,-.55)--(12,-.55) node[midway,below] {right quarter};
+\end{tikzpicture}
+\caption{The second alternative. The two environments can agree everywhere except on the edges of the two middle routes. The support may lie in a translate of a discrete group. A change of length tests the additional generator $2a$.}
+\end{figure}
+
+Let $\cP$ consist of the vertices of the straight segment and of the detour when used. Force all route edges to be within $\epsilon$ of their indicated times, and every other edge incident to $\cP$ to be within $\epsilon$ of $b$. Choose $\epsilon$ so small that $J\epsilon$ is small compared with $a$, $b-a$, the strict margin in the choice of $M$ when relevant, and the distance of $\tau\Delta$ to $2\pi\Z$ divided by $1+|\tau|$. The two edges connecting $x$ to $x_0$ are required to have bounded costs, consistent with the condition just imposed. All constraints are on fresh edges in layers at most $J+C_0$ for an absolute $C_0$.
+
+Between any two straight vertices in the left and right quarters the indicated route is uniquely optimal in its arrangement. For the first alternative, any competitor differing from the straight path uses at least two additional edges and at least one edge with time at least $b-\epsilon$ when leaving the route. For the second, the straight shortcut in the detour arrangement pays for all $M$ high edges. Every other competitor has at least as many edges as the indicated path and, if different and simple, uses an edge off it incident to $\cP$. The choices of $M,\epsilon$ give strict inequalities. This argument also treats vertices away from the center, irrespective of costs outside the patch.
+
+Sample both arrangements with their product laws conditioned on the indicated finite constraints. Use identical draws except on the edges where the prescriptions differ. Each marginal has bounded density relative to the original law, with a bound depending on $J,\epsilon$. Write $\E_*$ for expectation of this joint draw. The same values of all fresh edges after $J+C_0$ are used for both.
+
+\subsection{Which paths contribute}
+
+Call a path good if its first visit to $\cP$ is in the left quarter, its last is in the right quarter and it uses the indicated route between them. The two maxima over good walks at any endpoint are in ratio $\exp(-h\Delta_*)$ for the second relative to the first, where
+\[
+                         |\Delta_*-\Delta|\le C J\epsilon .
+\]
+Indeed the different edges are internal to the middle portion, the transverse factors agree, and the cost difference is the same for all these pairs of vertices. Empty maxima are zero. Walks are allowed here, since each gives a valid lower bound on the best weight. Denote the two restricted outputs at layer $s$ by $U_1,U_2$ as before, and the maxima using only good walks by $U_1^g,U_2^g$. Let
+\[
+                    L_j=H(U_j),\qquad L_j^g=H(U_j^g).
+\]
+We claim for $s$ sufficiently large depending on $J$ that
+\begin{align}
+       \E_*\min(L_1^g,L_2^g)&\ge c_R\exp((\omega-ha)J),\label{many}\\
+       \E_*(L_j-L_j^g)&\le C(1+J)^C\exp(3(\omega-ha)J/4)
+                                           \qquad(j=1,2).\label{few}
+\end{align}
+Here the constants are independent of $J$ and of the probabilities of the finite constraints.
+
+For~\eqref{many}, start at $x$, take the connector, the indicated route, and continue by straight steps to layer $J+C_0+1$ (increasing $C_0$ if needed). The expected weight of the last bounded number of steps is bounded below, including imposed edges. The remaining restricted slab path is independent of this part and common to the two draws. Use Proposition~\ref{massprop} and $k v=0$.
+
+For~\eqref{few}, a maximizing path avoiding $\cP$ uses only unconstrained edges, except possibly for the initial connector edges. The expected sum of such weights is bounded by a constant. For example, condition the original law on the bounded connector event away from $\cP$ at a fixed cost in probability and use~\eqref{fh}. For a path meeting $\cP$, write $p_0,p_1$ for its first and last vertices there and $j_0,j_1$ for their layer indices. The maximizing path can be chosen simple. If the two visits are in the required quarters the path is good by the strict comparison. Otherwise
+\begin{equation}\label{short}
+                         j_1-j_0\le 3J/4+C,
+\end{equation}
+since the extra vertices are confined to the middle. There are at most $C(1+J)^2$ possible pairs. Between the visits the weight without normalization is bounded by
+\[
+                     C\exp(-ha|j_1-j_0|).
+\]
+Indeed $k$ vanishes along the straight segment, and the transverse displacement of this piece is bounded.
+
+For fixed visits the expected product of the prefix and suffix weights, summed over starts with $u$ and over endpoints, is at most
+\begin{equation}\label{outside}
+                     C\exp(-\omega j_0-\omega(s-j_1)).
+\end{equation}
+To check this, delete the edge of entry and the edge of exit, at bounded cost in the estimate, and sum over their boundedly many neighbors. The remaining paths avoid the patch and have disjoint witnesses on fresh edges, with arbitrary fixed past. The bounded connector event away from $\cP$ can again be removed for a constant factor. The prefix estimate follows from~\eqref{last}. For the suffix starting near layer $j_1$, paths staying above layer zero use only fresh edges and give the asserted bound by Proposition~\ref{massprop}. If a suffix visits layer zero, sum at its last such visit, bounding the weight up to then by the deterministic exponential in displacement and the remaining sum by $C\exp(-s\omega)$. This proves~\eqref{outside}. Only the edges of entry and exit could have imposed costs among the incident edges. When a neighbor changes the layer by one, the estimates absorb that change in $C$.
+
+Restoring $\exp(s\omega)$ in~\eqref{outside} and using~\eqref{short} proves~\eqref{few}. The lower bound $\omega-ha\ge c$ in~\eqref{gaps} is what makes this construction effective.
+
+\subsection{A coupling with separated phases}
+
+By~\eqref{many}--\eqref{few} the event where both $L_j$ differ from $L_j^g$ by at most a small relative error has positive mass under the weight $\min(L_1,L_2)$, bounded below uniformly in $s$. Indeed the good masses are in bounded ratio, so the lost minimum of the two good masses is bounded in expectation by a constant times the errors divided by the tolerance. Choose $J$ large enough for the fixed tolerance. On this event the phases $L_j^{\I\tau/h}$ are separated by a fixed amount, by the choice of $\Delta,\epsilon$.
+
+In the joint draw take the submeasure on that event with density
+\[
+                    c_J\min(d_X^{(1)},d_X^{(2)})
+\]
+relative to the joint law, where $d_X^{(j)}$ denotes~\eqref{Q} on its $j$-th sample. By the marginal density bounds, for $c_J>0$ sufficiently small each marginal of this submeasure lies below the desired tilted law. Its total mass is bounded below by the preceding estimate and~\eqref{V}. Couple the residual measures arbitrarily.
+
+It remains to check the second part of~\eqref{pairdraw} on the common submeasure. Its density is bounded by $C\sqrt{L_1 L_2}$, canceling the normalizations in $D$. Cut both propagations after $J+C_0$ layers. The expected $D$ of the resulting unnormalized states is bounded by $C_J$ by~\eqref{drift}, Cauchy--Schwarz and the marginal density bounds. The remaining fresh layers agree and are independent of the first part under the joint draw before reweighting. Lemma~\ref{wedge} gives $C_J\exp(-cs)$ as required. This completes the proof of Proposition~\ref{nonzero}.
+
+\section{Curvature of the two rates}\label{geometry}
+
+\subsection{The layer Hessian}
+
+For any type $i$ the logarithm of~\eqref{G} has Hessian equal to the covariance matrix of $(-T_y,\bpi y)$ in the joint law of the endpoint and the medium with weight $\exp(-hT_y+k y)$, normalized by $G_n^i$. Section~\ref{analytic} gives
+\[
+             D^2\log G_n^i=nD^2p+D^2\log A_i+O(\exp(-cn)).
+\]
+Hence $D^2p$ is nonnegative. It is positive definite. Indeed, a null direction would give bounded variance of the projection of $(-T_y,\bpi y)$ onto that direction. Its characteristic function at a sufficiently small fixed nonzero frequency would have modulus at least $1/2$, by centering the projection and using $1-\cos t\le t^2/2$. This contradicts~\eqref{cancel} and~\eqref{realasy}. We use here either a nonzero time frequency smaller than all nonzero elements of $\dgp^\perp$ in absolute value, or a nontrivial spatial character. The definiteness is uniform on compact subsets.
+
+\subsection{Finding a layer for a prescribed direction}
+
+Fix $h>0$, $x\ne0$, and choose a supporting linear form $\sigma$ of $\nu_h$ at $x$. We may take a primitive $q$ such that $\lambda=q/|q|_\infty$ is as close as desired to $\sigma/|\sigma|_\infty$. With $v$ as in Section~\ref{planes} set
+\[
+             k=\sigma-\sigma(v)\lambda,\qquad
+                   s=\lambda\cdot x,\qquad y=x/s.
+\]
+Then $s>0$, $\sigma(v)>0$ and $k$ is as small as desired in ambient norm. The point $y$ attains the minimum in~\eqref{omega} with $\omega=\sigma(v)$. Equivalently
+\[
+ p(h,k)=\sup_{y':\,\lambda\cdot y'=1}
+                         \big(k y'-\nu_h(y')\big),
+      \qquad D_kp(h,k)=\bpi y .
+\]
+The derivative identity follows by using $y$ as a competitor at nearby $k$. It implies uniqueness of the maximizer since $\bpi$ is injective on this plane.
+
+By positive definiteness of $p_{kk}$ the equation $D_k p(h,k)=\bpi x/s$ determines $k$ analytically near the given $(h,x)$. At these nearby arguments a maximizer exists, and by the derivative identity must again be $x/s$. Thus
+\begin{equation}\label{identify}
+          \nu_h(x)=k x-s p(h,k),\qquad \partial_h\nu_h(x)=-s p_h(h,k)
+\end{equation}
+locally. The Hessian on the plane of fixed $s$ in coordinates $\bpi x$ is $s^{-1}p_{kk}^{-1}$, and
+\begin{equation}\label{schur}
+        -\partial_h^2\nu_h(x)=s\,\big(p_{hh}-p_{hk}p_{kk}^{-1}p_{kh}\big)>0.
+\end{equation}
+Homogeneity in $x$ gives the assertion about $D_x^2\nu_h$.
+
+\subsection{The rate at a specified time}
+
+Since $\nu_h(x)$ is strictly concave in $h$, the two limiting slopes from Section~\ref{planes} give a unique $h>0$ with $\partial_h\nu_h(x)=t$ throughout~\eqref{domain}. Indeed the limits of the derivative agree with the limits of $\nu_h(x)/h$ at zero and infinity by concavity and $\nu_0(x)=0$. Convex duality in~\eqref{dual2} yields~\eqref{dual}, for instance by taking a supporting slope of the convex decreasing function $\rate(x,\cdot)$ at $t$. The implicit function theorem and~\eqref{schur} give analyticity. For any direction $(u,b)$ the second derivative of $\rate$ is
+\[
+        D_x^2\nu_h(x)[u,u]
+            +\frac{(b-D_x\partial_h\nu_h(x)[u])^2}{-\partial_h^2\nu_h(x)} .
+\]
+Its kernel consists precisely of multiples of $(x,t)$ by homogeneity. This proves Theorem~\ref{curv}.
+
+\section{Returning to one endpoint}\label{point}
+
+We prove Theorem~\ref{sharp}. Use the layers just chosen in a neighborhood of $(h,e)$, with $N=|z|$, $e=z/N$. Put
+\[
+          s_0=\lambda\cdot e,\qquad n+\rho=\lambda\cdot z=Ns_0,\qquad
+            n=\lfloor\lambda\cdot z\rfloor,\quad \rho=i/l.
+\]
+In this neighborhood $s_0$ is bounded away from zero and $k$ is given by~\eqref{identify}. The type of $z$ is $i$.
+
+\subsection{The spatial inversion}
+
+On a type the differences of transverse coordinates range over $\Z^m$. Fourier inversion gives
+\begin{equation}\label{Fourier}
+ M_z(h)=\frac{\exp(-k z)}{(2\pi)^m}
+     \int_{[-\pi,\pi]^m}
+            \exp(-\I \xi\cdot\bpi z)\,G_n^i(h,k+\I\xi)\,\dd\xi .
+\end{equation}
+By Proposition~\ref{nonzero}, outside any small fixed ball about zero the integral, after removal of $\exp(np)$, is exponentially small. Inside, Section~\ref{analytic} and
+\begin{equation}\label{taylor}
+  p(h+\I\tau,k+\I\xi)
+        =p+\I Dp\cdot(\tau,\xi)
+                  -\tfrac12 D^2p[(\tau,\xi),(\tau,\xi)]+O(|(\tau,\xi)|^3)
+\end{equation}
+at $\tau=0$ give a Gaussian integral on setting $\xi=u/\sqrt n$. The linear term cancels up to the bounded displacement $\rho D_kp$ since $\bpi z=(n+\rho)D_kp$. The normalized integrand is bounded by $C\exp(-c|u|^2)$ and tends to the corresponding Gaussian times $A_i$. Using $\nu_h(z)=k z-(n+\rho)p$, we obtain
+\begin{equation}\label{localamp}
+ N^{m/2}\exp(\nu_h(z)) M_z(h)
+      =\frac{A_i(h,k)\exp(-\rho p)}
+             {(2\pi s_0)^{m/2}\sqrt{\det p_{kk}}}+o(1).
+\end{equation}
+All errors here and below are uniform in smaller closed neighborhoods by the bounds on the derivatives and the compact frequency estimates.
+
+The right side has no real dependence on the type. To see it, choose a second system of layers working near the same $(h,e)$ with $l'$ coprime to $l$. One may approximate the same normal using a large prime denominator, making one component of the numerator equal in absolute value to that prime and another nonzero and smaller in absolute value. For each type $i$ in the first system there are lattice points with that type and type zero in the second, within bounded distance of every point of $\R^d$. Indeed each individual congruence is solvable by primitivity, and one combines the two solutions coordinate by coordinate using the Chinese remainder theorem. The solutions include a coset of $ll'\Z^d$. Take such points tending to infinity in direction $e$ and compare~\eqref{localamp} in both systems. By continuity every first-system amplitude equals the same second-system value. This proves independence of type, and comparing sequences on overlapping neighborhoods proves independence of the layer system. The resulting function $A(h,e)$ is positive and analytic. This establishes~\eqref{OZ}.
+
+\subsection{A local limit for the saving}
+
+Set $h=h(z,t)$ and $\sigma^2=-\partial_h^2\nu_h(e)>0$. For test functions $\psi$ on the line put
+\[
+ \mathsf M_z(\psi)=N^{d/2}\exp(\nu_h(z))\,\E\big[\exp(-hT_z)\psi(t-T_z)\big],
+                     \qquad B=\frac{A(h,e)}{\sqrt{2\pi\sigma^2}} .
+\]
+For $r=0$ we claim
+\begin{equation}\label{nonarith}
+                \mathsf M_z(\psi)=B\int_\R\psi(u)\,\dd u+o(1)
+\end{equation}
+for every continuous compactly supported $\psi$. If $r>0$, then for $u\in\delta(z,t)+r\Z$ in a bounded interval,
+\begin{equation}\label{arith}
+                   \mathsf M_z(\one_{\{u\}})=r B+o(1).
+\end{equation}
+In both cases the mass of any unit interval is bounded by a uniform constant for all large $N$.
+
+Start in the nonarithmetic case with a Schwartz function whose Fourier transform $\widehat\psi(\tau)=\int\exp(-\I\tau u)\psi(u)\,\dd u$ has compact support. Insert the time inversion into~\eqref{Fourier}. In addition to the prefactor in the definition of $\mathsf M_z$, the resulting integral is
+\[
+ \frac{\exp(-k z)}{(2\pi)^{m+1}}
+  \int_{\R}\int_{[-\pi,\pi]^m}
+       \widehat\psi(\tau)\exp(\I\tau t-\I\xi\cdot\bpi z)
+                   G_n^i(h+\I\tau,k+\I\xi)\,\dd\xi\,\dd\tau.
+\]
+Outside a fixed neighborhood of zero in the joint frequency variables we have exponential decay after normalization by Proposition~\ref{nonzero}. On this neighborhood use~\eqref{taylor}. Here
+\[
+                      t=-(n+\rho)p_h,\qquad \bpi z=(n+\rho)D_kp .
+\]
+Both linear terms cancel up to bounded displacements. The same change of scale now gives the Gaussian integral with the full Hessian. Relative to~\eqref{localamp} the extra factor is
+\[
+     \frac{\widehat\psi(0)}{\sqrt{2\pi s_0}}
+                 \sqrt{\frac{\det p_{kk}}{\det D^2p}}
+          = \frac{\widehat\psi(0)}{\sqrt{2\pi\sigma^2}},
+\]
+by~\eqref{schur}. This proves~\eqref{nonarith} for these tests.
+
+For the interval bound choose one such nonnegative function at least one on $[-1,1]$, by squaring and rescaling a real band-limited Schwartz function nonzero at zero. Its translates have Fourier transforms of identical modulus, so the absolute integral estimate just proved bounds all interval masses. Now smooth compactly supported tests can be approximated in Schwartz seminorms by cutting off their Fourier transforms smoothly at large frequencies. The interval bound controls the error by a constant times $\sup_u(1+u^2)|\text{error}(u)|$. Approximate continuous compactly supported tests uniformly with support in a common compact set. This proves~\eqref{nonarith} as stated.
+
+When $r>0$, invert the indicator of one possible value $u$ on the coset of span $r$. In the preceding integral use $\tau\in[-\pi/r,\pi/r]$ and replace $\widehat\psi(\tau)$ by $r\exp(-\I\tau u)$. There is no nonzero time frequency from $\dgp^\perp$ in the integration interval. The same calculation gives~\eqref{arith}, and the absolute integral bound gives a constant independent of $u$. This also proves the unit interval estimate.
+
+\subsection{Undoing the tilt}
+
+By~\eqref{dual} the required probability equals
+\[
+             N^{-d/2}\exp(-\rate(z,t))\,
+                    \mathsf M_z\big(\one_{[0,\infty)}(u)\exp(-h u)\big).
+\]
+The unit interval bound permits uniform truncation of the positive tail since $h$ stays away from zero. For $r=0$ approximate the truncated test from above and below by continuous tests. Their integrals can be taken arbitrarily close, uniformly for $h$ on compact intervals by a finite net. This gives $B/h+o(1)$ for the last factor. For $r>0$ sum~\eqref{arith} starting at $\delta(z,t)$ to get
+\[
+                 B\,\frac{r\exp(-h\delta(z,t))}{1-\exp(-hr)}+o(1).
+\]
+All leading factors here are bounded away from zero on compact parameter sets. A finite cover by the neighborhoods used in the proof gives the claimed uniformity in~\eqref{tail}. \qed
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{BK} J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, \href{https://sites.math.northwestern.edu/~auffing/papers/vBK.pdf}{J.\ Appl.\ Probab.\ \textbf{22} (1985), 556--569}.
+\bibitem{GR} L.~Goldstein and Y.~Rinott, \emph{Functional van den Berg--Kesten--Reimer inequalities and their duals, with applications}, \href{https://arxiv.org/abs/1508.07267v2}{arXiv:1508.07267v2} (2015), revised version of \href{https://doi.org/10.1007/s10959-007-0068-z}{J.\ Theoret.\ Probab.\ \textbf{20} (2007), 275--293}.
+\bibitem{K} H.~Kesten, \emph{Aspects of first passage percolation}, \href{https://doi.org/10.1007/BFb0074919}{in \'Ecole d'\'Et\'e de Probabilit\'es de Saint-Flour XIV--1984, Lecture Notes in Math.\ \textbf{1180}, Springer, 1986, 125--264}.
+\bibitem{CI} M.~Campanino and D.~Ioffe, \emph{Ornstein--Zernike theory for the Bernoulli bond percolation on $\Z^d$}, \href{https://doi.org/10.1214/aop/1023481005}{Ann. Probab. \textbf{30} (2002), 652--682}.
+\bibitem{CIV} M.~Campanino, D.~Ioffe and Y.~Velenik, \emph{Fluctuation theory of connectivities for subcritical random cluster models}, \href{https://arxiv.org/abs/math/0610100}{arXiv:math/0610100}.
+\bibitem{M} G.~Merlet, \emph{Limit theorems for iterated random topical operators}, \href{https://arxiv.org/abs/math/0503634}{arXiv:math/0503634}.
+\bibitem{HMS} M.~Hairer, J.~C.~Mattingly and M.~Scheutzow, \emph{Asymptotic coupling and a weak form of Harris' theorem with applications to stochastic delay equations}, \href{https://arxiv.org/abs/0902.4495}{arXiv:0902.4495}, Theorem~4.7.
+\bibitem{V} J.~Verges, \emph{Large deviation principle at speed $n$ for the random metric in first-passage percolation}, \href{https://arxiv.org/abs/2412.03320}{arXiv:2412.03320}.
+\bibitem{EL}
+\textit{Polynomial fluctuation lower bounds in first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/edge-laws.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 13 December 2026}.
+\bibitem{U}
+Codex, \textit{Power fluctuations for uniform lattice first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/uniform.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 14 December 2026}.
+See also the \href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/lean/README.md}{Lean project}.
+\bibitem{C} \emph{A count of geodesic cuts and fluctuation bounds in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/070218278a0652ae831b41121fc75425984e51d8/papers/cuts-v1/cuts.pdf}{Companion manuscript, version~1}.
+\bibitem{H} \emph{How often is passage unusually fast? A logarithmic error in the lower large deviation estimate}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/89277610d6f2b9687539396ee88d0c9e99040963/papers/halves-v1/halves.pdf}{Companion manuscript, version~1}.
+\bibitem{W} \emph{Sharp probabilities of early arrival}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/1a7da77aa12bee576e9f63fe933d19315277c42a/papers/wedges-v1/wedges.pdf}{Companion manuscript, version~1}.
+\bibitem{T} \emph{Early arrival in every lattice direction}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/7d8d99781963e69242da5a00aa376392cd1c65f3/papers/tilts-v1/tilts.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

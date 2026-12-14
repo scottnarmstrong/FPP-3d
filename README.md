@@ -12,6 +12,7 @@ The [Lean project](lean/README.md) records the [approved interval theorem](lean/
 
 ## Reading guide
 
+- [Routes](papers/routes-v1/routes.pdf) proposes a sharp probability of early arrival, including the periodic factor for discrete times, and analyticity and positive curvature of the rate. It applies to useful lattice laws bounded away from zero in every dimension $d\ge2$.
 - [Tilts](papers/tilts-v1/tilts.pdf) proposes a power saving below the time constant with inverse polynomial probability for every lattice endpoint under a useful edge law, and gives a lower bound on the spread under exponential tilts.
 - [Wedges](papers/wedges-v1/wedges.pdf) proposes a sharp early-arrival probability and analytic pressure in each directed limit. Theorem C characterizes the exponent in the original metric by the variance and relative entropy of tilted finite trips. The numerical value is open.
 - [Hinges](papers/hinges-v1/hinges.pdf) proposes a joint Brownian bridge and exponential limit for fast trips in the original metric, including a saving of $\sqrt N$ over distance $N$. Theorem B gives a uniform estimate on the Laplace transform.
@@ -38,6 +39,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Routes v1](papers/routes-v1/routes.pdf) | [TeX](papers/routes-v1/routes.tex) · [OTS](papers/routes-v1/routes.pdf.ots) · [Report](papers/routes-v1/report.json) | 2026-12-14 23:45:05 | Pending |
 | [Tilts v1](papers/tilts-v1/tilts.pdf) | [TeX](papers/tilts-v1/tilts.tex) · [OTS](papers/tilts-v1/tilts.pdf.ots) · [Report](papers/tilts-v1/report.json) | 2026-12-14 23:26:20 | Pending |
 | [Wedges v1](papers/wedges-v1/wedges.pdf) | [TeX](papers/wedges-v1/wedges.tex) · [OTS](papers/wedges-v1/wedges.pdf.ots) · [Report](papers/wedges-v1/report.json) | 2026-12-14 23:03:29 | Pending |
 | [Hinges v1](papers/hinges-v1/hinges.pdf) | [TeX](papers/hinges-v1/hinges.tex) · [OTS](papers/hinges-v1/hinges.pdf.ots) · [Report](papers/hinges-v1/report.json) | 2026-12-14 22:28:40 | Pending |
@@ -65,6 +67,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+5ec90077d2c7092022790c866b7ecdc1aaeaafb8be7211253a1bd76f036b18d6  papers/routes-v1/routes.pdf
 188e6932c85f42a99bde7bd87ca9dabdf61822fc8da0ed23cce39e1aa6148662  papers/tilts-v1/tilts.pdf
 f57801e0daa9116b80a0683a4b8802dbc4e872e92e74e985afed76b8626effed  papers/wedges-v1/wedges.pdf
 83505410660394a21ea424ccdfc7cd23fbd199017e499d13aaee96763d16d356  papers/hinges-v1/hinges.pdf
