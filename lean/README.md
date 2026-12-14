@@ -45,8 +45,11 @@ The [Gaussian collision inequality](docs/GaussianCollision.md) now applies
 to the specified metric. A [uniform occupation estimate](docs/Occupation.md)
 reduces its geometric hypothesis to a visit to an inner ball, with an explicit
 error. The [two-sided bound](docs/CrossingCap.md) now controls the
-conditional probabilities of the actual rounded positions after a small
-exception. Localization and the arrival prices are still needed.
+conditional probabilities of rounded positions after a small exception.
+The new [overlap bound](docs/Overlap.md) removes that exception from
+the sum of conditional squares. It holds for either direction of
+observation, down to arbitrarily fine meshes. Localization and the
+arrival prices are still needed.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -72,8 +75,8 @@ The checks trust the installed toolchain and cached dependencies.
 They do not amount to an independent audit of those packages.
 
 The frozen statement has a single approved provisional body. It is
-quarantined outside the production library. On 2026-12-14 the first 64
-production modules compiled and passed targeted kernel replay. The 320
+quarantined outside the production library. On 2026-12-14 the first 76
+production modules compiled and passed targeted kernel replay. The 353
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`.
 
