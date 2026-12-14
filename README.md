@@ -2,7 +2,7 @@
 
 Private research archive. These are AI-written research manuscripts under review. The authoring agent has checked the arguments and rendered pages. There has been no independent review or Lean verification of the full arguments.
 
-The fluctuation exponent here refers to the square root of the variance of passage time. An exponent near $0.24$ is a numerical target suggested by related growth models, including [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638). Identifying exponents between models would require a universality result.
+The fluctuation exponent here refers to the square root of the variance of passage time. An exponent near $0.24$ is a numerical target suggested by related growth models, including [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638). Identifying exponents between models would require a universality result. The [KPZ literature notes](KPZ.md) explain the distinction between growth and roughness exponents and give a test using the mean saving at a midpoint.
 
 ## Formalization
 
