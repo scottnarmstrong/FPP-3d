@@ -112,11 +112,10 @@ They do not amount to an independent audit of those packages.
 
 The frozen statement has a single approved provisional body. It is
 quarantined outside the production library. On 2026-12-14 a clean compile of the
-production library at [98f0740](https://github.com/scottnarmstrong/FPP-3d/tree/98f0740e0977965027fcbfa7e772fcf855e94e69/lean)
-passed [full kernel replay](docs/replay-98f0740.txt) of all 118 local
-modules. All 491 public declarations checked used at most `propext`, `Classical.choice`
-and `Quot.sound`. Targeted replay of the next 104 modules and axiom checks
-of their 425 additional public declarations bring the totals to 222 and 916.
+production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/78eae730e34aa61636f8bad6ef3bdfd2d837f2cf/lean)
+passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
+modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
+and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
