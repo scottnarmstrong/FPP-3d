@@ -81,9 +81,10 @@ The checks trust the installed toolchain and cached dependencies.
 They do not amount to an independent audit of those packages.
 
 The frozen statement has a single approved provisional body. It is
-quarantined outside the production library. On 2026-12-14 the first 118
-production modules compiled and passed targeted kernel replay. The 491
-public declarations checked used at most `propext`, `Classical.choice`
+quarantined outside the production library. On 2026-12-14 a clean compile of the
+production library at [98f0740](https://github.com/scottnarmstrong/FPP-3d/tree/98f0740e0977965027fcbfa7e772fcf855e94e69/lean)
+passed [full kernel replay](docs/replay-98f0740.txt) of all 118 local
+modules. All 491 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`.
 
 ```text
