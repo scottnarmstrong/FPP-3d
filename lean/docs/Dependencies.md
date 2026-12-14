@@ -62,5 +62,12 @@ corresponding strict exponent requested for the final theorem.
 | U12 | Braids 1281–1304 | Strict upper exponent from the contradiction | U1, U2, U4, U6, U11 |
 | continuum.interval | Prism 154–161 and Braids 108–118 | Joint interval on all long real radii | M2, M5, L12, U12 |
 
-All L and U nodes remain open as complete source claims. Individual lemmas
-can be checked before the entire node is proved.
+[Typical records](TypicalRecords.md) gives the continuum information
+estimate in L2, using countable measurable near-minimizers with tolerance
+at most $1/n$. This version controls the whole record, including the price.
+It suffices for the reduction to a sequence with vanishing information
+per scale. In L1 the proof uses the same near-minimizers. See the
+[occupation estimate](Occupation.md) and [crossing estimate](Rotation.md).
+
+Both branches still have open obligations. In particular a reduction to a
+sequence with small information does not yet exclude that sequence.
