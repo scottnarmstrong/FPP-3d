@@ -57,6 +57,12 @@ average information in the crossing record per dyadic scale tends
 to zero along a sequence. The remaining lower-bound argument has
 to rule out this sequence.
 
+The [restricted arrival price](docs/Cone.md) now has a single countable
+family of competitors, measurable using local noise. Lean also checks
+the comparison of two arrivals after a change of the density near a
+cut. The next steps require the Gaussian construction and the estimates
+at different observation scales.
+
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
 frozen statement.
@@ -85,7 +91,8 @@ quarantined outside the production library. On 2026-12-14 a clean compile of the
 production library at [98f0740](https://github.com/scottnarmstrong/FPP-3d/tree/98f0740e0977965027fcbfa7e772fcf855e94e69/lean)
 passed [full kernel replay](docs/replay-98f0740.txt) of all 118 local
 modules. All 491 public declarations checked used at most `propext`, `Classical.choice`
-and `Quot.sound`.
+and `Quot.sound`. Targeted replay of the next 18 modules and axiom checks
+of their 79 public declarations bring the totals to 136 and 570.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
