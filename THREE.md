@@ -2,6 +2,22 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Cuts v1
+
+[Paper](papers/cuts-v1/cuts.pdf) · [Source](papers/cuts-v1/cuts.tex) · [Exact certificate](checks/cuts.py) · [Finite graph checks](checks/cuts_paths.py)
+
+For any useful law of independent identically distributed finite nonnegative weights in three dimensions, with $n=|z|_1$, the proposed bound in Theorem A is
+
+$$
+\sup_v\mathbb P(|T_z-v|\le r)\le C(1+r)n^{-1/75}\qquad(r\ge 0).
+$$
+
+It gives $1/73$ in place of $1/75$ for a nonzero absolutely continuous component or two distinct atoms. For every $a<3/217$, a fixed positive mass lies outside every interval of radius $n^a$ for all large $n$. Thus the lower power exponent of $\sqrt{\operatorname{Var} T_z}$ is at least $3/217$ when variance is finite. No shape assumption enters. See Section 5 for other dimensions.
+
+Section 2 builds on the [uniform paper](https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/uniform.pdf) in the upper critical dimension campaign, including the completion count, the three subintervals and the reduction of the number of changes. Cuts varies the lengths and uses fractional matching. The companion [edge laws manuscript](https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/edge-laws.pdf) gives positivity in all dimensions and the localization argument used here. Section 4 of Cuts counts all positions on the path together, uses independent control bits and groups different increments. The numerical certificate checks the full range of the length inequality by rational intervals. The separate finite examples test recovery of the two parts of the path even when another route wins in the mixture. There is no Lean verification of the quantitative result in Cuts.
+
+Theorem B uses the upper estimates in [Widths](papers/widths-v1/widths.pdf). For useful laws with an exponential moment the boundary is $C^{1,\alpha}$ for every $\alpha<2/93$. The lower exponent improves to $1/57$ at any outward quadratic contact and to $1/48$ under the comparison hypotheses of [Fixed](papers/fixed-v1/fixed.pdf).
+
 ## Pulses v1
 
 [Paper](papers/pulses-v1/pulses.pdf) · [Source](papers/pulses-v1/pulses.tex) · [Exact finite checks](checks/pulses.py)
