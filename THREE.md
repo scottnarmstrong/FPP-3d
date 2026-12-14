@@ -1,6 +1,28 @@
 # Three-dimensional first-passage percolation
 
-The dimension here counts all spatial coordinates in the original undirected passage model. The first two notes treat both settings. The next two concern continuum metrics and the final three concern the cubic lattice. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
+The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
+
+## Regularity of the limit shape
+
+[Ridges v1](papers/ridges-v1/ridges.pdf) · [TeX](papers/ridges-v1/ridges.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+This six-page argument combines [Widths](papers/widths-v1/widths.pdf) and [Prism](papers/prism-v1/prism.pdf). On the cubic lattice assume a useful law with an exponential moment that dominates a positive constant times Lebesgue measure on an interval. Theorem A proposes that for all unit vectors $e,e'$ and all supporting forms $\ell,\ell'$ there,
+
+$$
+|\ell-\ell'|\le C |e-e'|^\alpha
+$$
+
+for some $\alpha>0$. This gives a unique supporting plane in every direction and Hölder continuity of the gradient. It allows line segments on the boundary. The argument does not give a lower curvature bound.
+
+### How to check the proof
+
+* Section 2 applies Widths, Theorem C, to the average of two nearly supporting forms at a common direction. Check that the bound on the strip width is uniform even when the transverse component of their difference is small.
+* Section 3 uses both pieces of a geodesic to place its crossing in an oblique projection of a symmetric section. The depth is measured perpendicular to the average supporting plane. One transverse coordinate can range over a length of order $N$.
+* Section 3.3 uses the variance at a single endpoint to bound the sum of squared conditional crossing probabilities. Section 3.4 checks which steps in Prism allow the changed orientation and endpoint. Theorem B gives a more general alternative between the section area and a bound on the deviations from the time constant.
+
+### Status
+
+The authoring agent compared two builds byte for byte and reviewed the proof and rendered pages. An [integer test](checks/ridges_sections.py) checks the projection for a polyhedral norm at a ridge and a vertex. In one slab at the vertex with $N=10000$ and defect tolerance one, the prefix allows 15,003 sites. Imposing the suffix condition too leaves three. This checks the geometry of the example. There has been no independent review or Lean verification of the full proof.
 
 ## A positive lower exponent
 

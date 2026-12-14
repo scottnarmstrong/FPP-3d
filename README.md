@@ -10,6 +10,7 @@ The [Lean project](lean/README.md) records the [approved interval theorem](lean/
 
 ## Reading guide
 
+- [Ridges](papers/ridges-v1/ridges.pdf) proposes global $C^{1,\alpha}$ regularity of the limit shape on the cubic lattice for useful laws with an exponential moment and a uniform component. This includes exponential weights. No geometric assumption is imposed.
 - [Prism](papers/prism-v1/prism.pdf) proposes a positive power lower bound at every large distance in a smooth isotropic Gaussian model. For lattice laws with a uniform component, including exponential weights, it gives a positive power for the maximum in each large annulus near a ray. The endpoint may vary with the scale.
 - [Braids](papers/braids-v1/braids.pdf) gives a proposed upper exponent strictly below $1/3$ for specific rotationally invariant continuum metrics, including monotone functions of smoothed white noise. The proof uses rotations and two transverse directions.
 - [Widths](papers/widths-v1/widths.pdf) gives a proposed lattice upper bound of order $n^{1/3+o(1)}$ under a quadratic support condition in one transverse direction. There is always at least one such direction.
@@ -22,6 +23,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Ridges v1](papers/ridges-v1/ridges.pdf) | [TeX](papers/ridges-v1/ridges.tex) · [OTS](papers/ridges-v1/ridges.pdf.ots) · [Report](papers/ridges-v1/report.json) | 2026-12-14 17:45:20 | Pending |
 | [Prism v1](papers/prism-v1/prism.pdf) | [TeX](papers/prism-v1/prism.tex) · [OTS](papers/prism-v1/prism.pdf.ots) · [Report](papers/prism-v1/report.json) | 2026-12-14 17:23:19 | Pending |
 | [Observations v1](papers/layers-v1/layers.pdf) | [TeX](papers/layers-v1/layers.tex) · [OTS](papers/layers-v1/layers.pdf.ots) · [Report](papers/layers-v1/report.json) | 2026-12-14 16:18:25 | Pending |
 | [Planes v1](papers/planes-v1/planes.pdf) | [TeX](papers/planes-v1/planes.tex) · [OTS](papers/planes-v1/planes.pdf.ots) · [Report](papers/planes-v1/report.json) | 2026-12-14 15:43:10 | Pending |
@@ -35,6 +37,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+780428a10ccc71b1adb799395f60df68b9577b19dab2bf2973f51940b764ba81  papers/ridges-v1/ridges.pdf
 57abbdb0531cf7ba5cdf5e6204e4318a95f798cf9c01c0da7904841f476d151a  papers/prism-v1/prism.pdf
 9124b4ce4ddd4898de47cfc35e15acb3453e02efd0c9f019b437e6fb85132513  papers/layers-v1/layers.pdf
 e1f87bf0522c2e6db70e210530d3f252a7bad679a59db6a44185254698a8ffb4  papers/planes-v1/planes.pdf

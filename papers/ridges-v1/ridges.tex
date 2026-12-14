@@ -1,0 +1,349 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Regularity of the limit shape on the cubic lattice}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Regularity of the limit shape on the cubic lattice}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Lipn}{\mathrm{Lip}}
+
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ga}[1]{\left\langle #1\right\rangle}
+\newcommand{\pstar}{\mathbb P_*}
+\newcommand{\estar}{\mathbb E_*}
+\newcommand{\esum}{\mathfrak E}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\is}{\mathbf 1}
+\newcommand{\wbar}{\widehat W}
+\newcommand{\bmu}{\boldsymbol\mu}
+\newcommand{\gdiv}{\operatorname{div}_{\gamma}^{*}}
+\newcommand{\op}{\mathrm{op}}
+\newtheorem{notation}[lemma]{Notation}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Regularity of the limit shape on the cubic lattice\par}
+\end{center}
+\begin{abstract}
+We show that the time constant of first-passage percolation on $\Z^3$ is locally $C^{1,\alpha}$ away from the origin for some $\alpha>0$. We assume a useful law with an exponential moment and a uniform component on an interval. The argument combines the passage-time estimates of two companion papers. If two supporting planes are steeply inclined to one another, one transverse coordinate of the geodesic is tightly constrained. Even allowing the other coordinate to range over the full length of the trip, there are then too few likely crossings of an intermediate plane.
+\end{abstract}
+
+\section{Supporting planes}
+
+Give the unoriented edges of $\Z^3$ independent weights of law $\nu$ on $[0,\infty)$. Let $T(u,v)$ be the infimum of the weight of a nearest-neighbor path from $u$ to $v$, and write $T_v=T(0,v)$. The time constant is the norm $\mu$ on $\R^3$ given at lattice vectors by
+\[
+  \mu(v)=\lim_{k\to\infty}\frac1k\E T_{kv}.
+\]
+We use Euclidean norms and write $\ce{v}$ for a fixed choice of nearest lattice point to $v$. A support at $e\ne0$ is a linear form $l\le\mu$ with $l(e)=\mu(e)$.
+
+Write $m$ for the infimum of the support of $\nu$. We call $\nu$ useful if its mass at $m$ is less than the bond percolation threshold when $m=0$ and less than the oriented bond percolation threshold when $m>0$. Both thresholds are for $\Z^3$. Throughout, $\nu$ is useful, has a finite exponential moment and satisfies
+\begin{equation}\label{component}
+  \nu(\dd t)\ge a\one_{[b_0,b_1]}(t)\,\dd t
+       \qquad (a>0,\quad 0<b_0<b_1<\infty).
+\end{equation}
+This includes the exponential and gamma laws. There may be atoms.
+
+\begin{main}\label{shape}
+There are constants $\alpha>0$ and $C<\infty$ such that for any two unit vectors $e,e'$ and any supports $l,l'$ there,
+\begin{equation}\label{gradient}
+                  |l-l'|\le C |e-e'|^\alpha .
+\end{equation}
+In particular $\mu\in C^{1,\alpha}_{\rm loc}(\R^3\setminus\{0\})$ and the boundary of the limit shape $\{\mu\le1\}$ is $C^{1,\alpha}$.
+\end{main}
+
+The result excludes a ridge, where there could be two supporting planes even though the set of normals has empty interior in the unit sphere. It leaves open strict convexity and the size of the curvature. For background on the shape problem see the survey~\cite{ADH}. For planar differentiability results in other settings see Auffinger and Damron~\cite{AD} at the percolation cone and~\cite{O} for gamma weights. The use of a fluctuation estimate to control a second difference of the norm follows the planar argument in~\cite[\S9]{planar}.
+
+\paragraph{Why the dimension matters.}
+Suppose two supports have nearly the same contact direction. Subtract their average $g$ from the passage time. The resulting deterministic cost $\mu-g$ bounds the absolute value of half their difference. An estimate from~\cite{W} bounds random errors in terms of this deterministic cost and the angle between the supports. If the normals are sufficiently far apart, the bound is so strong that $T(0,y)$ is close to $g(y)$ all along a geodesic toward the contact direction. Moreover the geodesic lies near the plane on which the supports agree.
+
+Cut the geodesic at a level of $g$. Of the two coordinates in this cut, one is confined by the agreement of the supports. The other can range over a distance of order $N$, the trip length. Thus the number of likely crossing sites is at most $N$ times the thickness of the region of agreement, up to constants. The argument of~\cite{P} needs just such a count to force a fluctuation. In four dimensions the same reasoning would leave two coordinates free and give a factor $N^2$.
+
+\section{A bound involving the area of a section}\label{area}
+
+Here is a version that also applies without a second support. Let $N$ be a large integer. Take a unit vector $e$ and a linear form $g$ with
+\[
+ g\le\mu,\qquad b(v)=\mu(v)-g(v),\qquad b(e)\le 1/N .
+\]
+In particular $c\le g(e)\le |g|\le C$. Consider the area $V$ of the symmetric section
+\begin{equation}\label{section}
+ E=\big\{z\in\ker g:\ \mu(e+z)+\mu(e-z)-2\mu(e)\le 2/N\big\}.
+\end{equation}
+Area is measured in the plane $\ker g$. The section contains a disk of radius $c/N$ and lies in a fixed disk by the norm bounds. Write $\ps{X}=\inf\{s>0:\E\exp(|X|/s)\le2\}$. For $R\ge1$ put
+\[
+  A_R(N,g)=1+\max_{v\in\Z^3,\ |v|\le RN}
+  \ps{\left(|T_v-\mu(v)|-\tfrac12 b(v)\right)_+}.
+\]
+
+\begin{main}\label{criterion}
+There exist $R<\infty$ and $\lambda>0$, depending only on the law, such that for all large $N$ and all the choices above,
+\begin{equation}\label{areaineq}
+          A_R(N,g)+N V\ \ge\ N^\lambda .
+\end{equation}
+\end{main}
+
+For example, if $g$ supports $\mu$ at $e$ and $b(v)\ge\kappa(|v|-e\cdot v)$ for a fixed $\kappa>0$, then $V\le C/N$. Indeed $|z-(e\cdot z)e|\ge c|z|$ on $\ker g$, and summing the two defects at $e\pm z$ bounds $|z|^2$ on the section. In this case Theorem~\ref{criterion} gives a power lower bound on $A_R$. We use the theorem below when the section is narrow in just one coordinate.
+
+\begin{proof}[Proof of Theorem~\ref{shape} from Theorem~\ref{criterion}]
+First suppose $l,l'\le\mu$ satisfy $l(e),l'(e)\ge\mu(e)-1/N$. Put
+\[
+        g=\tfrac12(l+l'),\qquad p=\tfrac12(l-l'),\qquad
+        L=\max(1,1/|p|),
+\]
+omitting $p=0$, when there is nothing to bound. Then $|p(v)|\le b(v)$. Theorem~C of~\cite{W}, with its parameter $\delta=1/2$ and transverse linear form $p/|p|$, gives for each fixed $0<\eta<1/2$ and all $|v|\le RN$,
+\begin{equation}\label{dualbound}
+  \PP\{|T_v-\mu(v)|>D+\sqrt{D b(v)}\}\le\exp(-s),
+     \qquad D=C_{\eta,R} L N^\eta s,\quad s\ge1 .
+\end{equation}
+In particular $A_R(N,g)\le C_{\eta,R} L N^\eta$, since $\sqrt{D b}\le(D+b)/2$.
+
+For $z\in E$ we have $b(e+z)+b(e-z)\le4/N$. Hence $|p(z)|\le2/N$. The restriction of $p$ to $\ker g$ has norm at least $c|p|$ if $|p|\ge C_1/N$ for a sufficiently large $C_1$. Indeed $|p(e)|\le1/N$ and every unit vector $u$ is a bounded multiple of $e$ plus a bounded vector in $\ker g$, by $g(e)\ge c$. Thus in this case
+\[
+             V\le C/(N |p|).
+\]
+The same bound for smaller $|p|$ follows from the bounded diameter alone. Reduce $\lambda$ to be less than one if needed. Taking $\eta=\lambda/2$ in~\eqref{dualbound}, Theorem~\ref{criterion} gives
+\[
+       N^\lambda\le C L N^{\lambda/2},\qquad
+       |l-l'|\le C N^{-\lambda/2}.
+\]
+All constants are uniform in the forms and in $e$.
+
+When $l,l'$ support at $e,e'$ respectively, $\mu(e)-l'(e)\le C|e-e'|$ by the norm bounds. For small nonzero $|e-e'|$ take $N=\lfloor 1/(C|e-e'|)\rfloor$ with this constant. If $e=e'$ let $N\to\infty$. This proves~\eqref{gradient} after adjusting the constant at larger distances. Uniqueness of the support gives differentiability, and the gradient is homogeneous of degree zero. The gradient is nonzero on the unit level of $\mu$ since $\nabla\mu(e)\cdot e=\mu(e)$. The implicit function theorem gives the boundary assertion.
+\end{proof}
+
+\section{How many crossings can a narrow section support?}
+
+We prove Theorem~\ref{criterion}. Fix a sufficiently large $R$ depending only on the law. If the theorem fails, we may take $N\to\infty$ and $e,g$ varying with $N$ such that
+\begin{equation}\label{failure}
+       A+NV=N^{o(1)},\qquad A=A_R(N,g).
+\end{equation}
+Let $x=\ce{Ne}$ be a nearest lattice point. We use depth
+\[
+             d(v)=g(v)/|g|,\qquad n=d(x)\asymp N.
+\]
+The end $x$ need not be parallel to the normal to the cuts. We have $b(x)\le C$ and $\|T_x-\mu(x)\|_{L^2}\le C A$.
+
+Select a simple geodesic $\pi$ from $0$ to $x$ by a fixed enumeration. For each integer $i$ between $n/4$ and $3n/5$, let $Y_i$ be its first vertex of depth at least $i$ and $X_i=T(0,Y_i)$. Put
+\[
+    \cJ=[n/3,n/2]\cap\Z,\qquad
+    B=(2+A+NV)(\log n)^{10},\qquad \Delta=A(\log n)^2 .
+\]
+Thus $\log B=o(\log n)$. The symbols $\pstar,\estar$ include an independent uniform index $i\in\cJ$. Constants below are independent of $N,e,g$.
+
+\subsection{The cost along the path}
+
+There is an event $\mathcal G$ of probability at least $1-n^{-40}$ on which the following properties hold.
+\begin{enumerate}
+\item The geodesic has at most $RN/3$ edges. Each subpath of at least $(\log n)^2$ edges costs at least a constant times its length in edges.
+\item For every pair $u,v$ in the ball of radius $RN/3$,
+\begin{equation}\label{pair}
+             T(u,v)\ge g(v-u)+\tfrac12 b(v-u)-\Delta ,
+        \qquad T_x\le g(x)+2\Delta .
+\end{equation}
+\item Each geodesic between vertices in the ball at distance at least $(\log n)^2$ has at least a constant times that distance in edges with weight above $m+2a_0$, for a fixed $a_0>0$.
+\end{enumerate}
+Indeed, use the path length and prescribed path estimates in~\cite[\S2]{W} to fix $R$ in the first assertion. Apply the definition of $A$ and the exponential Markov inequality to the polynomial number of pairs for the second. For the third take $a_0$ small enough for the event on a single edge to have positive probability, and apply Jacquet's pattern theorem~\cite[Theorem~1.5]{J} as in~\cite[\S2]{W}.
+
+On $\mathcal G$, for $u,v$ in this order on $\pi$, split at the two vertices and use~\eqref{pair} on the three pieces. We obtain
+\begin{equation}\label{goodchord}
+     b(v-u)\le 10\Delta,\qquad
+     |T(u,v)-g(v-u)|\le 4\Delta .
+\end{equation}
+In particular every subpath of length $j\ge C\Delta$ has a depth increase of at least $c j$. This follows by the first assertion and the second estimate of~\eqref{goodchord}. We will refer to this as regularity at length $C\Delta$.
+
+\subsection{Counting sites and times}
+
+For a crossing at $y=Y_i$ put $\tau=g(y)/g(e)$ and $z=(y-\tau e)/N$. Then $z\in\ker g$, with $0\le\tau\le N$ for the levels under consideration and $N$ large. Since $b$ is subadditive and homogeneous,
+\begin{align*}
+      Nb(e+z)&\le b(y)+(N-\tau)b(e),\\
+      Nb(e-z)&\le b(Ne-y)+\tau b(e).
+\end{align*}
+Use~\eqref{goodchord} on the prefix and suffix, and $|x-Ne|\le C$, to bound both right sides by $C\Delta$. Convexity now gives $z\in C\Delta E$. Indeed, the second difference in~\eqref{section} is convex as a function of $z$ and vanishes at zero. Thus every such $y$ satisfies
+\[
+   i\le d(y)<i+1,\qquad
+   y-\frac{g(y)}{g(e)}e\in C N\Delta E.
+\]
+There are at most $C N^2\Delta^2 V$ lattice points in this set. To see this, thicken by a unit cube and use volume. The depth interval grows by a bounded amount. The projection along $e$ has bounded norm and $NE$ contains a disk of fixed positive radius, so the thickened projection lies in $C' N\Delta E$. The Jacobian of these coordinates and its reciprocal are bounded by $g(e)\ge c$ and the norm bounds.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.94cm,>=Stealth,font=\small]
+\fill[shell] (3,-1.34)--(3.43,-1.27)--(3.43,1.58)--(3,1.51)--cycle;
+\draw[level!70] (3,-1.55)--(3,1.75) (3.43,-1.55)--(3.43,1.75);
+\draw[level!55] (0,-.92)--(6.6,.18) (0,.92)--(6.6,2.02);
+\draw[level,dashed] (0,0)--(6.6,1.1);
+\draw[inward,line width=1.2pt] (0,0)--(.93,.34)--(1.38,.22)--(2.26,.9)--(2.67,.66)--(3.19,1.24)--(3.88,.75)--(4.63,1.09)--(5.2,.62)--(6.6,1.1);
+\draw[->,level] (0,-1.3)--(1.7,-1.3) node[right] {depth};
+\draw[outward,line width=1.2pt,<->] (3.19,.532)--(3.19,1.24);
+\fill[outward] (3.19,1.24) circle (1.9pt) node[above right,fill=white,inner sep=1pt,xshift=4pt,yshift=3pt] {$Y_i$};
+\fill (0,0) circle (1.7pt) node[left] {$0$};
+\fill (6.6,1.1) circle (1.7pt) node[right] {$x$};
+\node[below] at (3,-1.55) {$i$};
+\begin{scope}[xshift=9.85cm,yshift=.15cm,rotate=15]
+\fill[shell] (0,0) ellipse[x radius=1.86,y radius=.65];
+\draw[level!65] (-1.88,-1.05)--(-1.88,1.05) (1.88,-1.05)--(1.88,1.05);
+\draw[outward,thin] (-2,-.65)--(2,-.65) (-2,.65)--(2,.65);
+\draw[inward,thick] (0,0) ellipse[x radius=1.86,y radius=.65];
+\draw[->,level] (0,0)--(.64,.48);
+\fill[outward] (.64,.48) circle (1.9pt) node[below right,inner sep=1pt,xshift=1pt] {$z$};
+\node at (0,-1.55) {$C\Delta E$};
+\end{scope}
+\end{tikzpicture}
+\caption{At left, the crossing lies in a slab of depth one. Project along $e$ and divide by $N$ to obtain the position $z$ in the plane of the section, shown at right. For Theorem~\ref{shape} the two forms give the pair of parallel bounds in blue. The long direction needs only the trivial bound on the diameter before dilation.}
+\label{fig:section}
+\end{figure}
+
+Keep $Y_i$ and round $X_i$ down to mesh $(\log n)^{-100}$, giving a record $D_i$. As in~\cite[\S2]{P} use an extra symbol when $|Y_i|$ or $X_i$ exceeds $C n$, with $C$ large. On $\mathcal G$ all records are ordinary. By~\eqref{goodchord} the number of possible rounded times at each site is at most $C\Delta(\log n)^{100}$. We have therefore produced deterministic sets $\cD_i$ of records such that
+\begin{equation}\label{count}
+  \mathcal G\ \Longrightarrow\ D_i\in\cD_i,\qquad
+  |\cD_i|\le C N^2 V\Delta^3(\log n)^{100}\le n B^C .
+\end{equation}
+
+\subsection{The conditional count}
+
+Let $\cP_i$ consist of the weights through depth $i+12$, using edge midpoints. We claim
+\begin{equation}\label{overlap}
+ \sum_{i\in\cJ}\E\sum_y
+       \PP(\mathcal G,Y_i=y\mid\cP_i)^2\le B^C .
+\end{equation}
+This is the one-sided form of the crossing estimate of~\cite[\S4]{planes}, related to the variance tests of Newman and Piza~\cite{NP}. We give the argument to check uniformity in the direction of the planes.
+
+Let $w=\lceil B^2\rceil$. Group the vertices in cubes of side $w$ with disjoint interiors, resolving boundary ties deterministically. Denote by $p_{ij}$ the conditional probability given $\cP_i$ of $\mathcal G$ and $Y_i$ in cube $j$. For each such cube take the edges $F_{ij}$ within distance $C_1 w$ whose midpoints have depth in $[i+3w,i+6w]$. These sets have size at most $Cw^3$ and bounded overlap at fixed $i$. Use the centered score
+\[
+  \xi_f=\frac{\one_{\{\tau_f\le m+a_0\}}}{\nu([m,m+a_0])}-1,
+ \qquad
+  Z_i=\sum_j p_{ij}\sum_{f\in F_{ij}}\xi_f,\qquad
+  H_i=\E\sum_j p_{ij}^2 ,
+\]
+where $\tau_f$ denotes the weight of $f$. Given $\cP_i$ the scores on distinct edges are independent and centered. Hence $\E Z_i^2\le Cw^3 H_i$.
+
+On $\mathcal G$ with crossing in cube $j$, the geodesic uses at least $cw$ heavy edges in $F_{ij}$ for $C_1$ sufficiently large. Use the segment from its last vertex at or below depth $i+4w$ before first reaching $i+5w$, to that first arrival. The segment is at distance $O(w)$ from $Y_i$ by regularity. Its endpoints are at least $w$ apart. The heavy edge assertion on $\mathcal G$ applies.
+
+Conditioning a weight on $[m,m+a_0]$ can be coupled to lower it by the quantile coupling. The time cannot increase and drops by at least $a_0$ when the old edge is heavy and on the chosen geodesic. All the weights through $i+12$ remain fixed in these changes. Multiplying the expected decrease by $p_{ij}$ and summing gives
+\[
+        -\E T_x Z_i\ge c w H_i.
+\]
+Indeed each summand in the covariance is the mean change when just its edge receives the conditional law, and the expected value of $p_{ij}$ on the event defining it, with its indicator inserted, is $\E p_{ij}^2$.
+
+Let $\mathcal F_t$ be the weights through depth $t$. We may replace $T_x$ in this covariance by
+$\E(T_x\mid\mathcal F_{i+6w})-\E(T_x\mid\mathcal F_{i+12})$.
+By Cauchy--Schwarz the squared $L^2$ norm of this increment is at least $cH_i/w$. Split the indices into $7w$ residue classes. Within each class these increments are orthogonal with sum of squared norms at most $\Var T_x$. Thus $\sum_i H_i\le Cw^2\Var T_x\le B^C$. Ungrouping only decreases the sum of squares. This proves~\eqref{overlap}.
+
+\subsection{Application of the prediction argument}
+
+To specify exactly what is being used from~\cite{P}, let
+\[
+        p_i(y)=\PP(\mathcal G,Y_i=y\mid\cP_i).
+\]
+Choose $C_2$ large and intersect $\mathcal G$ with $p_i(Y_i)\le B^{C_2}/n$, calling the result $G_i$. By~\eqref{overlap},
+\[
+ \pstar(G_i^c)\le n^{-40}+
+ \frac{n}{|\cJ|B^{C_2}}\sum_{i\in\cJ}\E\sum_y p_i(y)^2
+ \le B^{-60}.
+\]
+On $G_i$ we have an ordinary record in $\cD_i$ and
+\begin{equation}\label{actual}
+       \PP(G_i,Y_i=y\mid\cP_i)\big|_{y=Y_i}\le B^{C_2}/n .
+\end{equation}
+Equations~\eqref{count} and~\eqref{actual} give both assertions of~\cite[Lemma~2.1]{P}. In detail, the average entropy of $D_i$ is at most $\log n+C\log B$ by~\eqref{count} and the polynomial total record count. Adjoining $\one_{G_i}$ shows that the average conditional entropy given $\cP_i$ is at least
+$\pstar(G_i)(\log n-C\log B)-\log 2$
+by~\eqref{actual}. Thus
+\begin{equation}\label{info}
+      \frac1{|\cJ|}\sum_{i\in\cJ} I(D_i;\cP_i)
+                 \le C\log B=o(\log n).
+\end{equation}
+
+We apply~\cite[\S\S3--10]{P} with $K=\lfloor\log_2 n\rfloor$, $L=\log B$ and $q=B/\log n$. The last parameter need only bound the mean absolute deviation of $T_x$, which is at most $CA$. We check how the choice of direction and endpoint affects that proof.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item In~\cite[\S3]{P} one draws the Gaussian coordinates and additional data for~\eqref{component} conditionally on the weights. This leaves~\eqref{info} valid with these data in the past. One edge changes depth by at most one. Regularity above $C\Delta$ on $\mathcal G$ gives the prefix and continuation comparisons with a common cone constant. The derivative lower bound (3.3) there uses Jacquet's theorem for a single edge with weight in a suitable subset of $(b_0,b_1)$ and the independent activation of these edges. Traversing a strip of depth proportional to $r$ requires travel of distance at least $cr$ in every orientation.
+\item In~\cite[\S4]{P}, the lower bound (4.3) on the normalizing integral uses exactly the record count and~\eqref{actual}. The truncation estimate (4.4) uses the bound on the mean absolute deviation and regularity at length $\lceil Q^{300}\rceil$, where $Q=B^{D_0}$ for a sufficiently large fixed $D_0$. This length is $n^{o(1)}$ and exceeds $C\Delta$. The probability $n^{-40}$ of the geometric exception is smaller than every fixed negative power of $B$. The same bounds hold for the required shifts of the averaging interval by at most $4n^{2/5}$, since these remain in the bulk and the averaged exceptional probabilities change by $O(n^{-3/5})$. Thus both the displaced comparison and the saving upon a refresh, Lemmas~4.1 and~4.2 there, apply.
+\item The rest of~\cite{P} uses only these estimates, the regularity of the predictions as functions of the Gaussian input, and the information bound. In particular no constraint on the last transverse coordinate is subsequently used. For a number of observation parameters comparable to $K$, consider the normalized change $M$ in the prediction upon revealing a strip of length $r$. Proposition~5.2 there gives a sum of fresh second moments at least $cK$ at the initial lengths and $o(K)$ at the final lengths. Propositions~5.1 and~5.3 and the summation after (5.6) there bound the initial sum minus the final sum by $o(K)$. They apply because $L=o(K)$ by~\eqref{failure}.
+\end{enumerate}
+This contradiction proves Theorem~\ref{criterion}, hence also Theorem~\ref{shape}. \qed
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{AD} A.~Auffinger and M.~Damron, \emph{Differentiability at the edge of the percolation cone and related results in first-passage percolation}, \href{https://arxiv.org/abs/1105.4172}{arXiv:1105.4172}.
+\bibitem{ADH} A.~Auffinger, M.~Damron and J.~Hanson, \emph{50 years of first passage percolation}, \href{https://arxiv.org/abs/1511.03262}{arXiv:1511.03262}.
+\bibitem{J} A.~Jacquet, \emph{Geodesics cross any pattern in first-passage percolation without any moment assumption and with possibly infinite passage times}, \href{https://arxiv.org/abs/2310.04091v1}{arXiv:2310.04091v1}.
+\bibitem{NP} C.~M.~Newman and M.~S.~T.~Piza, \emph{Divergence of shape fluctuations in two dimensions}, \href{https://doi.org/10.1214/aop/1176988171}{Ann.\ Probab.\ \textbf{23} (1995), 977--1005}.
+\bibitem{O} OpenAI, \emph{Strict convexity and differentiability of the planar exponential first-passage limit shape}, \href{https://github.com/openai/math/tree/main/preprints/Strict-convexity-and-differentiability-of-the-planar-exponential-first-passage-limit-shape-September-24-2026}{preprint, September 2026}.
+\bibitem{planar} \emph{Fluctuations and curvature in planar first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/273e5e97c8b6f0c4770f85153d0310c5af2a5463/research/archive/20261214T084953Z/planar.pdf}{Companion manuscript, version~6}.
+\bibitem{planes} \emph{Crossings and fluctuations on the cubic lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/planes-v1/planes.pdf}{Companion manuscript, version~1}.
+\bibitem{W} \emph{Transverse widths and fluctuations in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/widths-v1/widths.pdf}{Companion manuscript, version~1}.
+\bibitem{P} \emph{A power lower bound for fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/df6092cbd09d2173e9f4f378c96f3b51f147008a/papers/prism-v1/prism.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
