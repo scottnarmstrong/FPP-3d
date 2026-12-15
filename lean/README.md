@@ -34,6 +34,8 @@ The [two-box estimate](docs/CanonicalBoxes.md) controls both endpoints uniformly
 
 The [row estimate](docs/CriticalRow.md) uses the independent slabs of Armstrong and Bou-Rabee to obtain an exponential bound for a longer chord from these box estimates.
 
+At distances comparable to the record length, [point-to-point errors](docs/PointMoments.md) in units of the record scale have bounded exponential moments for every fixed positive parameter.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -65,8 +67,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 306 additional modules and axiom checks of their
-1,150 public declarations bring the totals to 839 and 3,300.
+Targeted replay of 316 additional modules and axiom checks of their
+1,170 public declarations bring the totals to 849 and 3,320.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
