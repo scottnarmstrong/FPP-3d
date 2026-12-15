@@ -14,7 +14,7 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-from check import ROOT, anchor, check, modules
+from check import ROOT, anchor, approved, check, modules, public_names
 
 
 FPP_VARIANCE = "95ee324efc21343ba0149ef092418dffaf728ace"
@@ -41,21 +41,35 @@ def cache_paths(deps):
     return paths
 
 
-def check_lower(out, lean, env):
+def check_types(out, lean, env):
     """Elaborate the inferred target parts directly from the pinned declaration."""
-    raw = (ROOT / "Frozen/FluctuationInterval.lean").read_text()
+    raw = approved().decode()
     header, rest = raw.split("theorem fluctuation_interval : ")
     statement, _ = rest.split(" := by sorry")
     upper = " ∧ Real.sqrt (variance T P) ≤ n ^ ((1 : ℝ) / 3 - ε)"
     check(statement.endswith(upper), "Unexpected terminal inequality")
     lower = statement[:-len(upper)]
     both = lower + upper.replace("/ 3", "/ 2")
-    probe = out / "LowerTypeCheck.lean"
-    probe.write_text(header.replace("module\n", "module\npublic import FPP3.SubdiffusiveInterval\n", 1)
+    # Elaborate the approved proposition in isolation from the entire proof.
+    # It imports only the model and calculus modules approved by the author.
+    spec = out / "ApprovedType.lean"
+    spec.write_text(header + "@[expose] def approvedType : Prop := " + statement +
+                    "\n\nend FPP3\n")
+    subprocess.run([*lean, "-R", out, "-o", out / "ApprovedType.olean", spec], env=env, check=True)
+    rhs = statement.replace("n ^ ε ≤ Real.sqrt (variance T P) ∧ ", "")
+    check(rhs != statement, "Missing lower bound")
+    probe = out / "IntervalTypeCheck.lean"
+    imports = ("import ApprovedType\nimport Frozen.FluctuationInterval\n"
+               "import Proofs.FluctuationInterval\nimport FPP3.SubdiffusiveInterval\n")
+    probe.write_text(header.replace("module\n", "module\n" + imports, 1)
                      + "example : " + lower + " := @continuum_fluctuation_lower\n\n"
-                     + "example : " + both + " := @continuum_subdiffusive_interval\n\nend FPP3\n")
+                     + "example : " + both + " := @continuum_subdiffusive_interval\n\n"
+                     + "example : " + rhs + " := @continuum_fluctuation_upper\n\n"
+                     + "example : approvedType := @Proofs.fluctuation_interval\n"
+                     + "example : approvedType := @fluctuation_interval\n\nend FPP3\n")
     subprocess.run([*lean, probe], env=env, check=True)
-    print("Both types match the approved model, with the comparison upper power 1/2 - ε.")
+    print("Both endpoint bounds and the comparison bound match their types.")
+    print("Both interval theorems have the original separately elaborated approved type.")
 
 
 def validate(deps, replay):
@@ -71,7 +85,7 @@ def validate(deps, replay):
     with tempfile.TemporaryDirectory(dir=ROOT / ".build") as tmp:
         out = Path(tmp)
         env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join([tmp] + paths))
-        lean = ["nice", "-n", "16", "lean", "-j1", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+        lean = ["nice", "-n", "19", "lean", "-j1", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
         exports = []
         for mod in names:
             src = Path(*mod.split(".")).with_suffix(".lean")
@@ -79,9 +93,9 @@ def validate(deps, replay):
             target.parent.mkdir(exist_ok=True, parents=True)
             print("Checking", src, flush=True)
             subprocess.run([*lean, "-o", target, src], env=env, check=True)
-            exports.extend(re.findall(
-                r"(?m)^(?:noncomputable )?(?:theorem|lemma|def|abbrev|instance) ([^\s(:]+)", src.read_text()))
-        check_lower(out, lean, env)
+            exports.extend(public_names(mod, src.read_text()))
+        check(len(exports) == len(set(exports)), "Nonunique public names")
+        check_types(out, lean, env)
         if replay:
             # Bound peak memory on shared machines and check the exact replay list.
             batch_size = 16
@@ -109,7 +123,10 @@ def validate(deps, replay):
             check(not extra, "Unexpected axiom for", decl, extra)
         for line in report.splitlines():
             if line.startswith(("'FPP3.continuum_fluctuation_lower' ",
-                                "'FPP3.continuum_subdiffusive_interval' ")):
+                                "'FPP3.continuum_subdiffusive_interval' ",
+                                "'FPP3.continuum_fluctuation_upper' ",
+                                "'FPP3.Proofs.fluctuation_interval' ",
+                                "'FPP3.fluctuation_interval' ")):
                 print(line)
         print(len(names), "modules and", len(exports), "public declarations checked")
         print("Kernel replay", "passed" if replay else "not requested")
@@ -118,6 +135,6 @@ def validate(deps, replay):
 if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument("--deps", type=Path, required=True, help="directory of cached package checkouts")
-    parser.add_argument("--replay", action="store_true", help="run leanchecker on FPP3 only")
+    parser.add_argument("--replay", action="store_true", help="replay all local modules with leanchecker")
     args = parser.parse_args()
     validate(args.deps.resolve(), args.replay)

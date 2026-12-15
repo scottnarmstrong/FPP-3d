@@ -4,6 +4,7 @@ public import IsotropicVariance.Statements.Curves.PassageTime
 public import IsotropicVariance.Statements.Density.ConvolutionDensity
 public import IsotropicVariance.Statements.Noise.IsWhiteNoise
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Proofs.FluctuationInterval
 
 public section
 
@@ -24,6 +25,6 @@ theorem fluctuation_interval : ∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measur
     ∃ ε : ℝ, 0 < ε ∧ ∃ N : ℝ, 1 ≤ N ∧ ∀ n : ℝ, N ≤ n →
       ∀ e : Pt 2, ‖e‖ = 1 →
         let T := fun ω => passageTime (convolutionDensity f σ (W ω)) 0 (n • e)
-        n ^ ε ≤ Real.sqrt (variance T P) ∧ Real.sqrt (variance T P) ≤ n ^ ((1 : ℝ) / 3 - ε) := by sorry
+        n ^ ε ≤ Real.sqrt (variance T P) ∧ Real.sqrt (variance T P) ≤ n ^ ((1 : ℝ) / 3 - ε) := by exact FPP3.Proofs.fluctuation_interval
 
 end FPP3
