@@ -223,6 +223,8 @@ The [path displacement bounds](docs/PathDisplacement.md) in Section 7 control th
 
 The [boundary price estimates](docs/SiteProfiles.md) control oscillation and continuity at a regular scale in both time directions. A comparison at a common cut gives the power $4/5$ for oscillation on large spatial windows under the local slope condition.
 
+The [meeting count](docs/MarkCount.md) identifies a Borel test for disjoint near optimizers. Lean bounds how many centers can pass the test and sums the resulting probabilities on the fine mesh. The sum estimate assumes a cover of the active sites. The change of law that supplies the cover remains open.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -269,8 +271,8 @@ and compiled fingerprints matched. All 365 additional modules compiled
 and passed kernel replay. A single import of all 1,592 modules checked
 the axiom dependencies of 6,326 declarations.
 
-Targeted replay of 290 additional modules and axiom checks of their
-1,111 public declarations bring the totals to 1,882 and 7,437.
+Targeted replay of 313 additional modules and axiom checks of their
+1,205 public declarations bring the totals to 1,905 and 7,531.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
