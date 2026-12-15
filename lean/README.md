@@ -110,6 +110,10 @@ The [free-endpoint price](docs/FlatAttainment.md) is measurable. On the coercivi
 
 The random pressure series now bounds the negative exponential moment. The [actual minimum](docs/FlatPositive.md) has finite second moment and strictly positive variance at each starting point.
 
+The [spatial covariance](docs/FlatCovariance.md) is continuous and positive at the origin.
+
+At finite records the [regional approximation](docs/RegionalProxy.md) agrees with passage time wherever near-minimizers have room to spare. The [translated tube estimate](docs/ShiftedTube.md) controls this error for a [countable observation of the metric](docs/TubeObservation.md). For [centers moving apart](docs/IndependentTubes.md) the approximations are independent and the errors tend to zero in probability.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -141,8 +145,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 287 additional modules and axiom checks of their
-712 public declarations bring the totals to 1,094 and 3,899.
+Targeted replay of 309 additional modules and axiom checks of their
+747 public declarations bring the totals to 1,116 and 3,934.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
