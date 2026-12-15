@@ -160,7 +160,7 @@ give second and fourth moment bounds for this remainder on the same
 sequence. The [mixed tail bound](docs/SubpowerMixedTail.md) proves
 uniform integrability in the linear direction. This completes the three
 remainder estimates for the orthogonal projection. It still leaves the
-signed comparison of the actual and fresh laws. The [nonlinear transfer estimate](docs/RecordTestRate.md) now gives [the cosine difference](docs/SubpowerCosineDifference.md) along the full subpower sequence. The [smoothed cosine estimate](docs/EntryComparisonSum.md) controls one change of slope under information and energy hypotheses, with a square root of the smoothing parameter in the bound. The [Gaussian bridge and dyadic sum](docs/EntrySlopeTelescope.md) now control the leading comparison for general slope fields satisfying the stated conditions. The [observed prefix gradient](docs/PrefixMarkCosine.md) satisfies those conditions by reversing the order of the two observations. The [linear comparison](docs/SubpowerLeadingCosine.md) now transfers the leading term along every such sequence. The [new reduction](docs/FreshObstruction.md) proves that a failure of the lower power forces a strictly positive signed sum in the fresh experiment, for every fixed cosine cutoff. The [Gaussian correction](docs/SubpowerCorrection.md) is controlled by summing along dyadic rows. The remaining term in the fresh experiment comes from the nonlinear part.
+signed comparison of the actual and fresh laws. The [nonlinear transfer estimate](docs/RecordTestRate.md) now gives [the cosine difference](docs/SubpowerCosineDifference.md) along the full subpower sequence. The [smoothed cosine estimate](docs/EntryComparisonSum.md) controls one change of slope under information and energy hypotheses, with a square root of the smoothing parameter in the bound. The [Gaussian bridge and dyadic sum](docs/EntrySlopeTelescope.md) now control the leading comparison for general slope fields satisfying the stated conditions. The [observed prefix gradient](docs/PrefixMarkCosine.md) satisfies those conditions by reversing the order of the two observations. The [linear comparison](docs/SubpowerLeadingCosine.md) now transfers the leading term along every such sequence. The [new reduction](docs/FreshObstruction.md) proves that a failure of the lower power forces a strictly positive signed sum in the fresh experiment, for every fixed cosine cutoff. The [Gaussian correction](docs/SubpowerCorrection.md) is controlled by summing along dyadic rows. The [Taylor estimate](docs/ColumnTaylor.md) eliminates all terms except the signed sum of the first-order contributions. The weighted Gaussian estimate for that sum remains open.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -196,8 +196,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 191 additional modules and axiom checks of their
-700 public declarations bring the totals to 724 and 2,850.
+Targeted replay of 201 additional modules and axiom checks of their
+725 public declarations bring the totals to 734 and 2,875.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
