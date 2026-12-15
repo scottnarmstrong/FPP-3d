@@ -54,6 +54,8 @@ The [short-step estimate](docs/RecordCells.md) bounds the kinetic correction on 
 
 The [mesh estimate](docs/ShortFailure.md) makes the short-step error small in probability on a fixed spatial window as the duration goes to zero.
 
+The [comparison for moving endpoints](docs/MovingComparison.md) uses two common time planes to bound the change in cost when both endpoints move.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -85,8 +87,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 377 additional modules and axiom checks of their
-1,335 public declarations bring the totals to 910 and 3,485.
+Targeted replay of 383 additional modules and axiom checks of their
+1,351 public declarations bring the totals to 916 and 3,501.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
