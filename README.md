@@ -2,13 +2,39 @@
 
 Private research archive. These are AI-written research manuscripts under review. The authoring agent has checked the arguments and rendered pages. There has been no independent review or Lean verification of the full arguments.
 
-The fluctuation exponent here refers to the square root of the variance of passage time. An exponent near $0.24$ is a numerical target suggested by related growth models, including [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638). Identifying exponents between models would require a universality result. The [KPZ literature notes](KPZ.md) explain the distinction between growth and roughness exponents and give a test using the mean saving at a midpoint.
+## Current fluctuation bounds
 
-The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects the two other research campaigns with the claims and open problems here.
+<!-- When a manuscript improves a bound, update this section and its theorem links. Keep the Lean status separate. -->
+**Smooth isotropic Gaussian model in three dimensions.** Let $a(n)=\sqrt{\operatorname{Var} T(0,ne)}$ for a unit vector $e$. The strongest proposed bounds in the manuscripts are
 
-## Formalization
+$$
+\frac{1}{24}
+\le \liminf_{n\to\infty}\frac{\log a(n)}{\log n}
+\le \limsup_{n\to\infty}\frac{\log a(n)}{\log n}
+\le \frac{1}{3}-\varepsilon .
+$$
+
+[Tangent, Theorem A](papers/tangent-v1/tangent.pdf) gives the lower bound. [Pulses, Theorems A and C](papers/pulses-v1/pulses.pdf) give a universal $\varepsilon>0$ on the upper side. Its numerical size is unknown. The estimates hold between scales. For every $0<\gamma<1/24$ and all $N\ge n$ with $n$ sufficiently large,
+
+$$
+c_\gamma (N/n)^\gamma \le \frac{a(N)}{a(n)} \le C(N/n)^{1/3-\varepsilon}.
+$$
+
+The threshold may depend on the metric. The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\mathcal W$ is white noise, $f$ is a smooth nonnegative radial kernel of compact support, and $\sigma$ is bounded, uniformly positive and $C^2$ with derivative of one strict sign. The precise hypotheses are on [page 1 of Tangent](papers/tangent-v1/tangent.pdf#page=1).
+
+**Open questions.** Do the two limits agree? Is their common value $7/29$? [Bearings, Theorem A](papers/bearings-v1/bearings.pdf) reduces that prediction to a logarithmic average of $7/22$ for a ratio measured along unusually fast trips. The value of that average is unknown.
+
+**Cubic lattice.** For independent, identically distributed useful weights with a finite exponential moment, [Tangent, Theorems B and C](papers/tangent-v1/tangent.pdf) gives a lower exponent of $1/48$ in every direction. Full quadratic lower support improves it to $5/159$. With matching quadratic upper support and a law dominating a positive multiple of Lebesgue measure on an interval, the lower exponent is $1/24$. [Widths, Theorem A](papers/widths-v1/widths.pdf) gives an upper exponent of $1/3$ in directions with quadratic lower support in at least one transverse coordinate. Such a direction always exists.
+
+## Lean verification
 
 The [Lean project](lean/README.md) proves a [positive lower power](lean/FPP3/Prism/ContinuumLower.lean) for the approved three-dimensional smooth Gaussian metric. [Combining it with the previously formalized upper estimate](lean/FPP3/SubdiffusiveInterval.lean) gives $n^\varepsilon\le\sqrt{\operatorname{Var} T(0,ne)}\le n^{1/2-\varepsilon}$ at all sufficiently large real distances and in every unit direction. The [approved theorem](lean/Frozen/FluctuationInterval.lean) asks for $1/3-\varepsilon$ on the right, which remains open in Lean. The [proof guide](lean/docs/ContinuumLower.md) describes the lower bound. No numerical value of $\varepsilon$ is formalized here.
+
+## Context and comparisons
+
+An exponent near $0.24$ is a numerical target suggested by related growth models, including [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638). Identifying exponents between models would require a universality result. The [KPZ literature notes](KPZ.md) explain the distinction between growth and roughness exponents and give a test using the mean saving at a midpoint.
+
+The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects the two other research campaigns with the claims and open problems here.
 
 ## Reading guide
 
