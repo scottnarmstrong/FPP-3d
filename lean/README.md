@@ -173,6 +173,8 @@ at near records.
 
 [Fast paths and level selection](docs/RecordLevels.md) gives a polynomial bound on the negative logarithm of the probability of a fast confined crossing. It also simplifies the choice of the level used in the meeting argument.
 
+[Meeting of fast paths](docs/FastMeeting.md) shows that, at a suitable level, two unusually fast paths must meet outside an event of small relative probability. The rational paths of finite action have unique continuous extensions.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -212,8 +214,8 @@ the earlier replay. All 420 additional modules compiled and passed kernel
 replay, including the renamed declarations in the upper-bound branch.
 The static check now rejects duplicate names across branches.
 
-Targeted replay of 143 additional modules and axiom checks of their
-846 public declarations bring the totals to 1,370 and 5,251.
+Targeted replay of 170 additional modules and axiom checks of their
+996 public declarations bring the totals to 1,397 and 5,401.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
