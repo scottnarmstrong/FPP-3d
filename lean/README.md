@@ -259,6 +259,8 @@ The [path return and matching proof](docs/PathReturn.md) gives exact agreement o
 
 The [single-band exchange estimates](docs/ReversibleMatching.md) integrate the two possible pairings under conditional resampling. The proof checks measurability on the exterior, the cancellation of signed terms and the persistence of earlier weights under later changes. Application to the site observables and iteration remain open.
 
+The [conditional trials at the occupied sites](docs/SiteDecisions.md) put the signed quantities for all sites on one mesh. The formalized estimates count how many trials are available and bound the total error in the conditional comparisons.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -312,8 +314,8 @@ previous sources and compiled fingerprints, then compiled and replayed
 379 additional modules. A single import of all 1,971 modules checked
 the axiom dependencies of 7,757 declarations, including `FPP3.ready_rows`.
 
-Targeted replay of 271 additional modules and axiom checks of their
-989 public declarations bring the totals to 2,242 and 8,746.
+Targeted replay of 296 additional modules and axiom checks of their
+1,062 public declarations bring the totals to 2,267 and 8,819.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
