@@ -86,6 +86,8 @@ The [joint limit theorem](docs/IndependentSkeleton.md) now constructs a single f
 
 The [finite-chain inequality](docs/RowPressure.md) controls a sum over possible transverse increments. The [choice of chain length](docs/ChainAllowance.md) makes the mean error per step tend to zero in the record units.
 
+A [minimizing chain](docs/ChainWitness.md) supplies a candidate path whose product of grid weights dominates the exponential reward, including when a minimizing point lies on a cell boundary.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -117,8 +119,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 217 additional modules and axiom checks of their
-570 public declarations bring the totals to 1,024 and 3,757.
+Targeted replay of 222 additional modules and axiom checks of their
+580 public declarations bring the totals to 1,029 and 3,767.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
