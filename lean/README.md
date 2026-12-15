@@ -40,6 +40,8 @@ The [rectangular supremum](docs/OriginalMoments.md) has all fixed exponential mo
 
 The [quadratic penalty](docs/TubeCurvature.md) bounds the cost of a path through a point away from the straight line between two extended endpoints.
 
+The [confinement bound](docs/TubeRadius.md) controls every intermediate point of every route within one unit of optimality, simultaneously across two endpoint boxes.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -71,8 +73,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 332 additional modules and axiom checks of their
-1,202 public declarations bring the totals to 865 and 3,352.
+Targeted replay of 339 additional modules and axiom checks of their
+1,222 public declarations bring the totals to 872 and 3,372.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
