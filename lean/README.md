@@ -128,6 +128,8 @@ For [short steps](docs/ShortTubes.md), the [noise near a prescribed region](docs
 
 The [covariance estimate](docs/TestCovariance.md) transfers [local tests](docs/LocalTests.md) to [independent information](docs/LocalIndependence.md) via [continuous thresholds](docs/LocalThreshold.md). The [action events](docs/SpatialEvents.md) yield [spatial independence](docs/SpatialIndependence.md) for compact rational path families in separated regions.
 
+For [paired events](docs/PairedEvents.md) a [coordinate splitting argument](docs/PairSplit.md) gives [disjoint occurrence and association](docs/PairedBound.md). [Compact separation](docs/CompactSeparation.md) approximates [ordered observations](docs/OrderedObservation.md) by [cylinders](docs/CylinderConvergence.md). [Simultaneous approximation](docs/PairedApproximation.md) and [positive expansions](docs/PositiveExpansion.md) then give the [countable comparison](docs/PositivePair.md).
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -159,8 +161,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 389 additional modules and axiom checks of their
-1,009 public declarations bring the totals to 1,196 and 4,196.
+Targeted replay of 398 additional modules and axiom checks of their
+1,095 public declarations bring the totals to 1,205 and 4,282.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
