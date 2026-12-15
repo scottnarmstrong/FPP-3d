@@ -245,6 +245,8 @@ The [site estimates](docs/SiteScales.md) put both stability tests on
 more than 99% of the chosen radii outside a set of small mass. The power
 gain is fixed before the choice of the fine scale parameter.
 
+The [adaptive lowering estimate](docs/AdaptiveLowering.md) compares conditional probabilities when each local change has two strengths. The choice at a step can depend on the observed results of earlier changes. The geometric construction of the two trips and the upper bound in the frozen statement remain in progress.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -298,8 +300,8 @@ previous sources and compiled fingerprints, then compiled and replayed
 379 additional modules. A single import of all 1,971 modules checked
 the axiom dependencies of 7,757 declarations, including `FPP3.ready_rows`.
 
-Targeted replay of 96 additional modules and axiom checks of their
-346 public declarations bring the totals to 2,067 and 8,103.
+Targeted replay of 121 additional modules and axiom checks of their
+427 public declarations bring the totals to 2,092 and 8,184.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
