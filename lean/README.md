@@ -96,6 +96,8 @@ The [expected record weights](docs/RecordWeights.md) now give concrete summands 
 
 The [uniform moment estimate](docs/JumpBoxMoments.md) on the underlying physical cubes and the Euclidean chord penalty give a [Gaussian upper bound](docs/GaussianJumpTail.md) in the label, valid at all sufficiently late records.
 
+The Gaussian estimate gives [summability](docs/RecordSummability.md) at each late record. At each fixed label the [expectation converges](docs/JumpMeanConvergence.md) to that of the corresponding jump in the limiting metric.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -127,8 +129,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 250 additional modules and axiom checks of their
-647 public declarations bring the totals to 1,057 and 3,834.
+Targeted replay of 259 additional modules and axiom checks of their
+661 public declarations bring the totals to 1,066 and 3,848.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
