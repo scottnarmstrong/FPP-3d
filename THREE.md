@@ -2,6 +2,12 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Ordinary fluctuations from one early arrival
+
+[Aperture v1](papers/aperture-v1/aperture.pdf) takes the same conditioning as Bearings and uses heights from one source. In the terminal plane, take the tangent at radius $\sqrt 2 N^{3/4}$. Set the length of the observed segment using the extra time saved beyond $\sqrt N$. After subtracting a parabola, the empirical variance on this segment estimates the ordinary passage-time variance at $N$ in relative error. The proposed argument treats the original smooth isotropic Gaussian metric in a single limit. It needs no input power for the scale of the observations.
+
+Intermediate planes, including an early reference plane at depth $N/\log N$, give the ordinary joint heights including their additive constant. In the terminal plane alone, measurements along four radii recover the criterion of Bearings for the exponent. The numerical value of this statistic remains open. The [checks](checks/aperture.py) test identities and sample scale inequalities. The proof uses the companion results in Pulses, Hinges, Wedges, Bearings, Edge and Pairs.
+
 ## Travel times and displacements on a fast path
 
 [Bearings v1](papers/bearings-v1/bearings.pdf) considers a path of length $N$ in the axial direction in the smooth Gaussian model with time constant one, conditioned to arrive at least $\sqrt N$ early. Record cost and transverse position at the first crossings of equally spaced planes. Divide the sum of squared transverse steps by $2\sqrt N$ times the sum of squared deviations of the cost increments from their empirical mean. The proposed Theorem A gives concentration around the conditional median and identifies both limits of $\log a_N/\log N$ from the logarithmic averages of these medians. Averages tending to $7/22$ would prove $7/29$. An upper limit at most $1/3$ would imply an upper fluctuation exponent of at most $1/4$. Neither estimate is proved.

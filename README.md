@@ -12,6 +12,7 @@ The [Lean project](lean/README.md) proves a [positive lower power](lean/FPP3/Pri
 
 ## Reading guide
 
+- [Aperture v1](papers/aperture-v1/aperture.pdf) proposes an estimate of ordinary variance from one early arrival, using heights along a tangent in the original metric. Four radii give the exponent test of Bearings without observing the path.
 - [Bearings v1](papers/bearings-v1/bearings.pdf) uses one fast path in the original metric to test the ordinary exponent. For $7/29$, a ratio of sums of squares must average to $7/22$ over logarithmic distance scales. Its value remains unknown.
 - [Edge](papers/edge-v1/edge.pdf) studies the boundary of the region affected by one unusually fast trip. The proposed reconstruction uses a single conditioned sample to recover ordinary fluctuations in two successive limits.
 - [Hills v1](papers/hills-v1/hills.pdf) proposes an exact relation between the rate of a large stationary height difference and the pressure for fast trips. The predicted profile breaks sign symmetry even on a line. A three-point test distinguishes the powers $1/4$ and $7/29$.
@@ -54,6 +55,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Aperture v1](papers/aperture-v1/aperture.pdf) | [TeX](papers/aperture-v1/aperture.tex) · [OTS](papers/aperture-v1/aperture.pdf.ots) · [Report](papers/aperture-v1/report.json) | 2026-12-15 09:37:16 | Pending |
 | [Bearings v1](papers/bearings-v1/bearings.pdf) | [TeX](papers/bearings-v1/bearings.tex) · [OTS](papers/bearings-v1/bearings.pdf.ots) · [Report](papers/bearings-v1/report.json) | 2026-12-15 08:37:34 | Pending |
 | [Edge v1](papers/edge-v1/edge.pdf) | [TeX](papers/edge-v1/edge.tex) · [OTS](papers/edge-v1/edge.pdf.ots) · [Report](papers/edge-v1/report.json) | 2026-12-15 07:40:37 | 980250, 980251 |
 | [Hills v1](papers/hills-v1/hills.pdf) | [TeX](papers/hills-v1/hills.tex) · [OTS](papers/hills-v1/hills.pdf.ots) · [Report](papers/hills-v1/report.json) | 2026-12-15 06:31:49 | 980245 |
@@ -97,6 +99,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+dbf2f9ea237e23c8894ee3fe523933e506dbd5883317301f2973b72152995084  papers/aperture-v1/aperture.pdf
 5a1c1272be18f0d620090495c4b5006e63b26f6cf3d02d1ec713716891c381a2  papers/bearings-v1/bearings.pdf
 3087d9b66ad6bb87ec05d034e161c0f492bd7ad72ca9fa8032bfab9a65280651  papers/edge-v1/edge.pdf
 e4376d9b83d927397bcc13f732b5e3ccc10da0add4f024be15bec8fc5ad2f123  papers/hills-v1/hills.pdf
