@@ -45,13 +45,13 @@ theorem gaussian_jump_tail (hμ : IsWhiteNoise id μ)
     (hX : NormalizedDirection μ f σ) (h : CriticalRecords μ (axialError f σ) M L)
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R) :
     ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∀ᶠ j in atTop, ∀ k : BraidLabel,
-      recordWeight μ hf hσ hb L M j i r R k ≤ K * exp (-c * zNorm k ^ 2) := by
+      recordJumpWeight μ hf hσ hb L M j i r R k ≤ K * exp (-c * zNorm k ^ 2) := by
   obtain ⟨K,hK,hh⟩ := jump_box_moments hμ hrad hf hσ ha hb hX h i hr hR
   have ht := stepSize_pos i
   refine ⟨R * (r^2/(6*stepSize i)),exp (4*(R * (r^2/(6*stepSize i))))*K,by positivity,by positivity,?_⟩
   filter_upwards [hh,critical_grid_width h ht r] with j hj hw
   intro k
-  unfold recordWeight
+  unfold recordJumpWeight
   split_ifs with hk
   · obtain ⟨hi,he⟩ := hj _ hk
     exact (integrated_reward hμ hrad hf hσ ha hb hR h hr hw hk hi he).trans_eq (by ring)

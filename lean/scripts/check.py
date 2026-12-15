@@ -50,8 +50,14 @@ def anchor():
         check(digest(path.read_bytes()) == hexdigest, "Source drift", name)
 
 
+# Production declarations currently all live in FPP3. Check joint imports,
+# including branches that are compiled and replayed separately.
+EXPORT = re.compile(r"(?m)^(?:noncomputable )?(?:theorem|lemma|def|abbrev|instance) ([^\s(:]+)")
+
+
 def modules():
     found = {}
+    exports = {}
     for path in sorted(ROOT.rglob("*.lean")):
         rel = path.relative_to(ROOT)
         if rel.parts[0] in {".lake", ".scratch", ".build"}:
@@ -66,6 +72,9 @@ def modules():
         check(not re.search(r"(?m)^[^/\n]*\bconstant\b", code), "Constant declaration", rel)
         match = FORBIDDEN.search(code)
         check(match is None, "Quarantine or forbidden token", rel, match)
+        for name in EXPORT.findall(code):
+            check(name not in exports, "Duplicate FPP3 name", name, exports.get(name), rel)
+            exports[name] = rel
         deps = []
         for line in code.splitlines():
             if not re.search(r"\bimport\b", line):

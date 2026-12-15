@@ -38,19 +38,19 @@ open IsotropicVariance.Paper.Proofs.Bridge
 variable {g : Pt 2 ≃ᵃⁱ[ℝ] Pt 2} {v : BraidSpace}
 variable {D : ℝ} {a₁ a₂ : ℕ} {u₁ u₂ : Pt 2}
 
-noncomputable def recordWeight (μ : Measure (WhiteNoiseConfig (Pt 2)))
+noncomputable def recordJumpWeight (μ : Measure (WhiteNoiseConfig (Pt 2)))
     (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
     (L : ℕ → ℝ) (M : ℝ) (j : ℕ) (i : RationalStep) (r R : ℝ) (k : BraidLabel) : ℝ :=
   if r*recordWidth M j (L j) * zNorm k ≤ stepSize i*L j/2 then
     recordJumpMean μ hf hσ hb L M j i r R k else 0
 
-theorem recordWeight_nonneg (μ : Measure (WhiteNoiseConfig (Pt 2)))
+theorem recordJumpWeight_nonneg (μ : Measure (WhiteNoiseConfig (Pt 2)))
     (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
     (L : ℕ → ℝ) (M : ℝ) (j : ℕ) (i : RationalStep) (r R : ℝ) (k : BraidLabel) :
-    0 ≤ recordWeight μ hf hσ hb L M j i r R k := by
-  unfold recordWeight
+    0 ≤ recordJumpWeight μ hf hσ hb L M j i r R k := by
+  unfold recordJumpWeight
   split_ifs
   · exact integral_nonneg (fun _ => (recordJump_pos _ _ _ _ _ _ _ _ _ _ _).le)
   exact le_rfl
@@ -61,7 +61,7 @@ theorem physical_jump_bound (hμ : IsWhiteNoise id μ)
     (h : CriticalRecords P F M L) (i : RationalStep) (hr : 0 ≤ r) (hR : 0 < R) (j : ℕ) :
     ∀ n : ℕ, ∀ k k' : BraidLabel, r*recordWidth M j (L j) * zNorm (k'-k) ≤ stepSize i*L j/2 →
       ∃ Z : WhiteNoiseConfig (Pt 2) → ℝ≥0∞,
-        (∫⁻ ω, Z ω ∂μ) ≤ ENNReal.ofReal (recordWeight μ hf hσ hb L M j i r R (k'-k)) ∧
+        (∫⁻ ω, Z ω ∂μ) ≤ ENNReal.ofReal (recordJumpWeight μ hf hσ hb L M j i r R (k'-k)) ∧
         ∀ ω, ∀ u ∈ (gridPair (stepSize i*L j) (r*recordWidth M j (L j)) n k k').first,
           ∀ w ∈ (gridPair (stepSize i*L j) (r*recordWidth M j (L j)) n k k').second,
           ENNReal.ofReal (exp (R * (stepSize i*L j -
@@ -69,7 +69,7 @@ theorem physical_jump_bound (hμ : IsWhiteNoise id μ)
   intro n k k' hk
   let g := recordGrid L M j i r n k
   refine ⟨fun ω => ENNReal.ofReal (recordJump hf hσ hb L M j i r R (k'-k) (whiteAct g.symm ω)),?_,?_⟩
-  · rw [recordWeight,ite_eq_left hk]
+  · rw [recordJumpWeight,ite_eq_left hk]
     exact (grid_translation_average hμ hf hσ hb ha h i hr hR j _ g.symm).le
   intro ω u hu w hw
   exact ENNReal.ofReal_le_ofReal (grid_translation_reward hrad hf hσ hb h i hr hR j n k k'

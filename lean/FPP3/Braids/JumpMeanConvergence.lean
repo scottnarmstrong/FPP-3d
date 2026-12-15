@@ -51,14 +51,14 @@ theorem jump_mean_convergence (hμ : IsWhiteNoise id μ)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => rationalLaw hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R) (k : BraidLabel) :
     Integrable (jumpReward i r R k) (ν : Measure RationalField) ∧
-      Tendsto (fun j => recordWeight μ hf hσ hb L M (φ j) i r R k) atTop
+      Tendsto (fun j => recordJumpWeight μ hf hσ hb L M (φ j) i r R k) atTop
         (𝓝 (jumpMean ν i r R k)) := by
   obtain ⟨K,_,hh⟩ := record_jump_moments hμ hrad hf hσ ha hb hX h i hr
     (by positivity : 0 < 2*R) k
   obtain ⟨hi,ht⟩ := rational_mean_convergence hμ hf hσ ha hb hφ hν
     (jumpReward_continuous i hr.le R k) (fun X => (jumpReward_pos _ _ _ _ X).le)
     (jumpReward_continuous i hr.le (2*R) k) (fun X => (jumpReward_sq i r R k X).le) hh
-  have he := hφ.tendsto_atTop.eventually (recordWeight_eventually μ hf hσ hb h i r R k)
+  have he := hφ.tendsto_atTop.eventually (recordJumpWeight_eventually μ hf hσ hb h i r R k)
   exact ⟨hi,ht.congr' (he.mono fun _ hh => hh.symm)⟩
 
 end FPP3

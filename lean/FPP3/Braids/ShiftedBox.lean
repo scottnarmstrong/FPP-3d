@@ -24,7 +24,7 @@ variable {m : ℕ} {X : Setting m} {a b M A χ L s t r w Λ κ ρ : ℝ} {j : �
 variable {y p q p' q' u v : Pt m} {B' : Set (Pt m)} {δ : ℝ}
 variable {E Q H D c d ε R : ℝ} {N : ℕ}
 
-theorem sum_shifted_cost {α β F T E D W : ℝ} (h : T ≤ F + 4*E + (α+β) + W)
+theorem sum_shifted_box_cost {α β F T E D W : ℝ} (h : T ≤ F + 4*E + (α+β) + W)
     (hw : W ≤ 4*E) :
     T ≤ F + (max (α-D) 0 + max (β-D) 0) + (8*E + 2*D) := by
   linarith only [h,hw,le_max_left (α-D) 0,le_max_left (β-D) 0]
@@ -56,6 +56,6 @@ theorem shifted_box (hm : 1 ≤ m) (hA : 1 ≤ A) (hρ : 0 < ρ) (hχ : ρ ≤ �
   have hw' : 4*w^2/s ≤ 4*E := by
     rw [div_le_iff₀ hs]
     linarith only [hw,mul_le_mul_of_nonneg_right hts' hE]
-  exact sum_shifted_cost (subtract_projection_bound (hh ω u hu v hv) he') hw'
+  exact sum_shifted_box_cost (subtract_projection_bound (hh ω u hu v hv) he') hw'
 
 end FPP3

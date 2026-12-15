@@ -44,10 +44,10 @@ theorem record_summability (hμ : IsWhiteNoise id μ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
     (hX : NormalizedDirection μ f σ) (h : CriticalRecords μ (axialError f σ) M L)
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R) :
-    ∀ᶠ j in atTop, Summable (recordWeight μ hf hσ hb L M j i r R) := by
+    ∀ᶠ j in atTop, Summable (recordJumpWeight μ hf hσ hb L M j i r R) := by
   obtain ⟨c,K,hc,_,hh⟩ := gaussian_jump_tail hμ hrad hf hσ ha hb hX h i hr hR
   filter_upwards [hh] with j hj
-  exact label_gaussian_domination hc (recordWeight_nonneg μ hf hσ hb L M j i r R) hj
+  exact label_gaussian_domination hc (recordJumpWeight_nonneg μ hf hσ hb L M j i r R) hj
 
 theorem canonical_pressure (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
@@ -55,7 +55,7 @@ theorem canonical_pressure (hμ : IsWhiteNoise id μ)
     (hX : NormalizedDirection μ f σ) (h : CriticalRecords μ (axialError f σ) M L)
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R)
     (hδ : 0 < δ) :
-    ∀ᶠ j in atTop, exp (-δ) ≤ ∑' k, recordWeight μ hf hσ hb L M j i r R k := by
+    ∀ᶠ j in atTop, exp (-δ) ≤ ∑' k, recordJumpWeight μ hf hσ hb L M j i r R k := by
   filter_upwards [record_summability hμ hrad hf hσ ha hb hX h i hr hR,
     canonical_pressure_of_summable hμ hrad hf hσ ha hb hX h i hr hR hδ] with _ hh hj
   exact hj hh

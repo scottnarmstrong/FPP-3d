@@ -165,6 +165,9 @@ and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt)
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
 Targeted replay of 411 additional modules and axiom checks of their
 1,133 public declarations bring the totals to 1,218 and 4,320.
+The separate replays preceded a change of names in the upper-bound branch.
+Two declarations shared names with the lower-bound branch. The static check
+now rejects such duplicates. A joint replay with the new names is pending.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean

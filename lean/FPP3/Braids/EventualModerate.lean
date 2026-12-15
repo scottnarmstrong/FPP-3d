@@ -48,11 +48,11 @@ theorem eventual_moderate_jump (h : CriticalRecords P F M L)
   rw [← mul_div_assoc,div_le_iff₀ (critical_length_pos h j)] at hj
   linarith only [hj]
 
-theorem recordWeight_eventually (μ : Measure (WhiteNoiseConfig (Pt 2)))
+theorem recordJumpWeight_eventually (μ : Measure (WhiteNoiseConfig (Pt 2)))
     (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b) (h : CriticalRecords P F M L)
     (i : RationalStep) (r R : ℝ) (k : BraidLabel) :
-    (fun j => recordWeight μ hf hσ hb L M j i r R k) =ᶠ[atTop]
+    (fun j => recordJumpWeight μ hf hσ hb L M j i r R k) =ᶠ[atTop]
       (fun j => recordJumpMean μ hf hσ hb L M j i r R k) := by
   filter_upwards [eventual_moderate_jump h i r k] with j hj
   exact ite_eq_left hj

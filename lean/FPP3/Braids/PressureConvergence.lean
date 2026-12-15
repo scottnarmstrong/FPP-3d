@@ -52,7 +52,7 @@ theorem pressure_convergence (hμ : IsWhiteNoise id μ)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => rationalLaw hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R) :
     Summable (jumpMean ν i r R) ∧
-      Tendsto (fun j => ∑' k, recordWeight μ hf hσ hb L M (φ j) i r R k) atTop
+      Tendsto (fun j => ∑' k, recordJumpWeight μ hf hσ hb L M (φ j) i r R k) atTop
         (𝓝 (∑' k, jumpMean ν i r R k)) := by
   obtain ⟨c,K,hc,_,hh⟩ := gaussian_jump_tail hμ hrad hf hσ ha hb hX h i hr hR
   have ht (k : BraidLabel) := (jump_mean_convergence hμ hrad hf hσ ha hb hX h hφ hν i hr hR k).2
@@ -63,7 +63,7 @@ theorem pressure_convergence (hμ : IsWhiteNoise id μ)
     tendsto_tsum_of_dominated_convergence ((label_gaussian_summable hc).mul_left K) ht ?_⟩
   filter_upwards [he] with j hj
   intro k
-  rw [Real.norm_eq_abs,abs_of_nonneg (recordWeight_nonneg μ hf hσ hb L M (φ j) i r R k)]
+  rw [Real.norm_eq_abs,abs_of_nonneg (recordJumpWeight_nonneg μ hf hσ hb L M (φ j) i r R k)]
   exact hj k
 
 end FPP3

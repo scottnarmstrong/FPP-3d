@@ -49,7 +49,7 @@ theorem record_jump_moments (hμ : IsWhiteNoise id μ)
       Integrable (recordJump hf hσ hb L M j i r R k) μ ∧ recordJumpMean μ hf hσ hb L M j i r R k ≤ K := by
   obtain ⟨c,K,_,hK,hh⟩ := gaussian_jump_tail hμ hrad hf hσ ha hb hX h i hr hR
   refine ⟨K * exp (-c * zNorm k ^ 2),by positivity,?_⟩
-  filter_upwards [hh,recordWeight_eventually μ hf hσ hb h i r R k] with j hj he
+  filter_upwards [hh,recordJumpWeight_eventually μ hf hσ hb h i r R k] with j hj he
   exact ⟨recordJump_integrable hμ hf hσ hb ha h i hr.le hR j k,he.symm.trans_le (hj k)⟩
 
 end FPP3

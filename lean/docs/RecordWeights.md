@@ -1,6 +1,6 @@
 # Identifying the record weights
 
-The term `recordWeight` is the expectation of the free jump reward on the
+The term `recordJumpWeight` is the expectation of the free jump reward on the
 record field, cut off when the physical center separation exceeds half the
 slab width. It is nonnegative. At any fixed record, nonnegative passage
 times bound the exponential deterministically, so the expectation is

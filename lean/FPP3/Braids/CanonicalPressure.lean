@@ -47,8 +47,8 @@ theorem canonical_pressure_of_summable (hμ : IsWhiteNoise id μ)
     (hX : NormalizedDirection μ f σ) (h : CriticalRecords μ (axialError f σ) M L)
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R)
     (hδ : 0 < δ) :
-    ∀ᶠ j in atTop, Summable (recordWeight μ hf hσ hb L M j i r R) →
-      exp (-δ) ≤ ∑' k, recordWeight μ hf hσ hb L M j i r R k := by
+    ∀ᶠ j in atTop, Summable (recordJumpWeight μ hf hσ hb L M j i r R) →
+      exp (-δ) ≤ ∑' k, recordJumpWeight μ hf hσ hb L M j i r R k := by
   let : StandardBorelSpace (WhiteNoiseConfig (Pt 2)) := Infra.Instances.standardBorel_whiteNoiseConfig
   let : IsProbabilityMeasure μ := isProbabilityMeasure hμ
   let X := Bridge.whiteSetting μ hμ _
@@ -61,8 +61,8 @@ theorem canonical_pressure_of_summable (hμ : IsWhiteNoise id μ)
   filter_upwards [critical_pressure hn hb' h (stepSize_pos i) hr hR hδ] with j hj
   intro hs
   have hh : FreeJumpBound X (stepSize i*L j) (r*recordWidth M j (L j))
-      (recordScale M j (L j)) R (recordWeight μ hf hσ hb L M j i r R) :=
+      (recordScale M j (L j)) R (recordJumpWeight μ hf hσ hb L M j i r R) :=
     physical_jump_bound hμ hrad hf hσ ha hb h i hr.le hR j
-  exact hj _ (recordWeight_nonneg μ hf hσ hb L M j i r R) hs hh
+  exact hj _ (recordJumpWeight_nonneg μ hf hσ hb L M j i r R) hs hh
 
 end FPP3
