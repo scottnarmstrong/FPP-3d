@@ -2,6 +2,12 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Travel times and displacements on a fast path
+
+[Bearings v1](papers/bearings-v1/bearings.pdf) considers a path of length $N$ in the axial direction in the smooth Gaussian model with time constant one, conditioned to arrive at least $\sqrt N$ early. Record cost and transverse position at the first crossings of equally spaced planes. Divide the sum of squared transverse steps by $2\sqrt N$ times the sum of squared deviations of the cost increments from their empirical mean. The proposed Theorem A gives concentration around the conditional median and identifies both limits of $\log a_N/\log N$ from the logarithmic averages of these medians. Averages tending to $7/22$ would prove $7/29$. An upper limit at most $1/3$ would imply an upper fluctuation exponent of at most $1/4$. Neither estimate is proved.
+
+The path argument treats the distance and the required saving in one limit. It proposes independent Brownian bridges for the cost and transverse position along the path after scaling, with independent Brownian motions on shorter stretches, and an asymptotic equivalent for the probability of early arrival. It uses Pulses, Hinges and Wedges. The [exact checks](checks/bearings.py) cover algebra and scale choices.
+
 ## Fluctuations at the edge of a fast trip
 
 [Edge v1](papers/edge-v1/edge.pdf) uses an event of early arrival in a directed limit of the isotropic smooth Gaussian model. At the boundary of the region influenced by the fast trip, the cost changes on two scales. The choice of when to leave the fast path contributes a Brownian minimum of order $T^{1/3}$. Its contribution is common along a tangent segment of length $T^{2/3}$ after subtraction of a deterministic parabola. The smaller fluctuations along this segment have the ordinary scale $q(T)$. The proof uses a spatial shift on two short intervals to bound near ties between departure times.

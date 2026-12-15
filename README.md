@@ -12,6 +12,7 @@ The [Lean project](lean/README.md) proves a [positive lower power](lean/FPP3/Pri
 
 ## Reading guide
 
+- [Bearings v1](papers/bearings-v1/bearings.pdf) uses one fast path in the original metric to test the ordinary exponent. For $7/29$, a ratio of sums of squares must average to $7/22$ over logarithmic distance scales. Its value remains unknown.
 - [Edge](papers/edge-v1/edge.pdf) studies the boundary of the region affected by one unusually fast trip. The proposed reconstruction uses a single conditioned sample to recover ordinary fluctuations in two successive limits.
 - [Hills v1](papers/hills-v1/hills.pdf) proposes an exact relation between the rate of a large stationary height difference and the pressure for fast trips. The predicted profile breaks sign symmetry even on a line. A three-point test distinguishes the powers $1/4$ and $7/29$.
 - [Forks v1](papers/forks-v1/forks.pdf) finds a critical angle for two trips weighted toward early arrival. In the smooth isotropic model the conjecture $7/29$ is equivalent to an angular exponent of $11/7$. The paper proposes a law for the point where the paths separate in a directed limit.
@@ -53,7 +54,8 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
-| [Edge v1](papers/edge-v1/edge.pdf) | [TeX](papers/edge-v1/edge.tex) · [OTS](papers/edge-v1/edge.pdf.ots) · [Report](papers/edge-v1/report.json) | 2026-12-15 07:40:37 | Pending |
+| [Bearings v1](papers/bearings-v1/bearings.pdf) | [TeX](papers/bearings-v1/bearings.tex) · [OTS](papers/bearings-v1/bearings.pdf.ots) · [Report](papers/bearings-v1/report.json) | 2026-12-15 08:37:34 | Pending |
+| [Edge v1](papers/edge-v1/edge.pdf) | [TeX](papers/edge-v1/edge.tex) · [OTS](papers/edge-v1/edge.pdf.ots) · [Report](papers/edge-v1/report.json) | 2026-12-15 07:40:37 | 980250, 980251 |
 | [Hills v1](papers/hills-v1/hills.pdf) | [TeX](papers/hills-v1/hills.tex) · [OTS](papers/hills-v1/hills.pdf.ots) · [Report](papers/hills-v1/report.json) | 2026-12-15 06:31:49 | 980245 |
 | [Forks v1](papers/forks-v1/forks.pdf) | [TeX](papers/forks-v1/forks.tex) · [OTS](papers/forks-v1/forks.pdf.ots) · [Report](papers/forks-v1/report.json) | 2026-12-15 06:05:53 | 980245 |
 | [Pairs v1](papers/pairs-v1/pairs.pdf) | [TeX](papers/pairs-v1/pairs.tex) · [OTS](papers/pairs-v1/pairs.pdf.ots) · [Report](papers/pairs-v1/report.json) | 2026-12-15 05:12:09 | 980238 |
@@ -95,6 +97,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+5a1c1272be18f0d620090495c4b5006e63b26f6cf3d02d1ec713716891c381a2  papers/bearings-v1/bearings.pdf
 3087d9b66ad6bb87ec05d034e161c0f492bd7ad72ca9fa8032bfab9a65280651  papers/edge-v1/edge.pdf
 e4376d9b83d927397bcc13f732b5e3ccc10da0add4f024be15bec8fc5ad2f123  papers/hills-v1/hills.pdf
 77efbf7723648e0c95e364e8d8cad2f29f5eabed0ac2a7e10a93ec014ad0dbe1  papers/forks-v1/forks.pdf
