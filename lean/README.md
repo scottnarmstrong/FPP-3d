@@ -102,6 +102,8 @@ The [limiting pressure inequality](docs/LimitPressure.md) holds simultaneously w
 
 The pressure argument and the unit normalization give [strictly positive variance](docs/UnitVariance.md) of the cost over the unit time interval in this limit.
 
+A [flat endpoint condition](docs/FlatRandom.md) also has positive variance whenever its infimum has a square-integrable representative.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -133,8 +135,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 269 additional modules and axiom checks of their
-681 public declarations bring the totals to 1,076 and 3,868.
+Targeted replay of 273 additional modules and axiom checks of their
+685 public declarations bring the totals to 1,080 and 3,872.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
