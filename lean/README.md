@@ -179,6 +179,8 @@ at near records.
 
 The [slab exchange argument](docs/RemoteExchange.md) protects the local cost under adaptive choices and proves a gain proportional to the number of short blocks in the distant region.
 
+The [finite exchange lemma](docs/UniformExchange.md) gives a common subdivision for the short steps and a gain uniform over every list of nodes in the ball. A direct kinetic estimate controls exits.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -218,8 +220,8 @@ the earlier replay. All 420 additional modules compiled and passed kernel
 replay, including the renamed declarations in the upper-bound branch.
 The static check now rejects duplicate names across branches.
 
-Targeted replay of 210 additional modules and axiom checks of their
-1,188 public declarations bring the totals to 1,437 and 5,593.
+Targeted replay of 230 additional modules and axiom checks of their
+1,271 public declarations bring the totals to 1,457 and 5,676.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
