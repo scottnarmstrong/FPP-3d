@@ -1,0 +1,12 @@
+# Two-sided transfer at a mark
+
+The deterministic analysis uses the actual rational-time action. Two facts replace arguments involving first or last visit times at irrational endpoints.
+
+1. For a finite-action path the rational cut construction encloses all visits to an open ball. Enlarging the radius allows rational endpoints for the cuts. Prefixes and suffixes are unchanged, including the case that one piece is trivial.
+2. To exclude a large excursion, take a path in a unit time band with starting radius at most $H$ and terminal radius at most $H/2$. If it leaves radius $3H$, cut on the way out at radius between $5H/2$ and $3H$, then before the first return to radius $3H/4$. The returning part stays outside the changed ball. The total kinetic cost exceeds the endpoint kinetic cost by at least $H^2$. The outward contribution loses at most $2H$ and the return loses at most $H$. Thus the remaining suffix improves the price relative to the endpoint kinetic term by at least $2H+1$ for $H\ge8$.
+
+`DetourControl.lower` iterates the second observation. A violation of the confined lower bound would give suffixes with a deficit as large as desired. A single global envelope for the final field bounds all those deficits since both endpoints are in a fixed ball. This argument needs no bound on the number of excursions. It also shows that any segment with a nonpositive correction stays inside radius $3H$. The confined contact test then applies to any two sufficiently fast such segments.
+
+`CylinderAgreement.split` records either complete agreement on a path or a segment with its endpoint positions, retained prefix and suffix, and an action budget for each piece. `RetainedSegment.restore` replaces that segment by a minimizing chord. A separate kinetic estimate in `LinearEnvelope.geodesic_radius` bounds all replacement positions uniformly, even when the time between the cuts is arbitrarily short.
+
+`ControlledMove.transfer` combines these comparisons. In either direction, every path can be transferred at an increase in cost at most $5 M Q$, with $Q$ the record price unit and $M$ an upper bound on the chosen level. The endpoint positions survive, as does every part outside the changed time interval. Every new position lies in a fixed multiple of the record width. `ControlledMove.near` applies this to arbitrary starting prices of the family used in Braids. The remaining deterministic mark conditions include the disjoint-prefix construction, forced contact, and endpoint bound.

@@ -231,6 +231,8 @@ The [conditional law of a cylinder](docs/ExteriorRenewal.md) preserves every ext
 
 The [conditional crossing estimate](docs/ResampledLowering.md) gives a uniform positive probability for targets forced by a cheap confined crossing at a certified radius. The path argument showing that this forces a meeting is a separate step.
 
+The [path comparison](docs/MarkTransfer.md) transfers an entire path in either direction between the original and modified fields. It preserves the portions outside the time interval and gives a common bound for both the added cost and the displacement of the replacement.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -277,8 +279,8 @@ and compiled fingerprints matched. All 365 additional modules compiled
 and passed kernel replay. A single import of all 1,592 modules checked
 the axiom dependencies of 6,326 declarations.
 
-Targeted replay of 379 additional modules and axiom checks of their
-1,431 public declarations bring the totals to 1,971 and 7,757.
+Targeted replay of 402 additional modules and axiom checks of their
+1,533 public declarations bring the totals to 1,994 and 7,859.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
