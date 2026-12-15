@@ -1,0 +1,9 @@
+# Uniform coarse stability at occupied sites
+
+Theorem `ProfilePowers.site_scales` proves the mass and stability conclusions of the counting argument for the site catalogue. The coarse interval is $[h^{1/200},h^a]$. Its exponent $a$, the lower density of retained record indices and the correction bound are fixed before the visit radius. The first diameter tolerance may then be chosen, followed by its positive slack. The second tolerance can depend on that slack.
+
+In `SiteScales` the resulting `SiteSeries` fixes a gain $\beta>0$ before the fine parameter $\eta$. For every $0<\eta\le1/4$, arbitrarily large dyadic meshes have a deterministic catalogue with total unsigned mass at most $C_\eta M_h n h^{-51\eta/20}$. Outside Borel covers costing at most $C_\eta M_h n h^{\beta-51\eta/20}$, each site of positive mass has property `SiteInput`. This includes the two rival prefixes, the localization of both families at slack $30B_h$, and both stability tests on over 99% of the catalogue. Both tests give distance bounds on the full incoming interval and a meeting on $[-2/5,-1/5]$ for every eligible pair of paths. These bounds are in site coordinates. The graph meeting itself is expressed in world coordinates.
+
+The proof combines `PreparedRows.stable_cover`, the diameter bound, and the original high probability localization. The measurable cover accounts for failed chains and includes a measurable enlargement of the preliminary exceptions. `SiteVisit.coarse` and `CoarseStable.visits` handle the change of coordinates from the deterministic coarse center to a site. Finally `critical_ceiling` and `meshBill_small` verify that any strictly positive net power gain overcomes all logarithmic factors in the mass estimate.
+
+This completes the counting and stability stage. It leaves the adjustable crossing construction and the exchange argument to be proved.

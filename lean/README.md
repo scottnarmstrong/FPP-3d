@@ -241,6 +241,10 @@ The [diameter and stability estimates](docs/UnstableChain.md) gain
 $h^{1/25}$ on the mass with excessive path diameter. The two conditional
 tests turn a shortage of stable radii into a chain of joint marks.
 
+The [site estimates](docs/SiteScales.md) put both stability tests on
+more than 99% of the chosen radii outside a set of small mass. The power
+gain is fixed before the choice of the fine scale parameter.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -294,8 +298,8 @@ previous sources and compiled fingerprints, then compiled and replayed
 379 additional modules. A single import of all 1,971 modules checked
 the axiom dependencies of 7,757 declarations, including `FPP3.ready_rows`.
 
-Targeted replay of 71 additional modules and axiom checks of their
-261 public declarations bring the totals to 2,042 and 8,018.
+Targeted replay of 96 additional modules and axiom checks of their
+346 public declarations bring the totals to 2,067 and 8,103.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
