@@ -221,6 +221,8 @@ The [local correction estimate](docs/LocalCorrection.md) sums the bounds on the 
 
 The [path displacement bounds](docs/PathDisplacement.md) in Section 7 control the position and action of near minimizers on short intervals. The proof bounds a single supremum, including when a time boundary prevents a longer comparison.
 
+The [boundary price estimates](docs/SiteProfiles.md) control oscillation and continuity at a regular scale in both time directions. A comparison at a common cut gives the power $4/5$ for oscillation on large spatial windows under the local slope condition.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -267,8 +269,8 @@ and compiled fingerprints matched. All 365 additional modules compiled
 and passed kernel replay. A single import of all 1,592 modules checked
 the axiom dependencies of 6,326 declarations.
 
-Targeted replay of 272 additional modules and axiom checks of their
-1,060 public declarations bring the totals to 1,864 and 7,386.
+Targeted replay of 290 additional modules and axiom checks of their
+1,111 public declarations bring the totals to 1,882 and 7,437.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean

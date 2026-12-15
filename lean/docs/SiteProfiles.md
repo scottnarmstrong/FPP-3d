@@ -1,0 +1,9 @@
+# Boundary prices at a regular scale
+
+Theorems `sitePrice_oscillation` and `sitePrice_modulus` complete the local price estimates in §7 of *Braids*. The function `sitePrice` is either the arrival price, including the initial penalty, or the departure price, divided by the price unit at the selected scale. The arguments are site coordinates in the same units as [the path displacement estimates](PathDisplacement.md).
+
+The two prices satisfy a common optimization principle, formalized as `DirectedProfile`. Compare two evaluations by optimizing one of them up to a shared cut in the direction of the boundary. If the boundary is too close to fit the cut, use its Lipschitz bound and compare against a stationary path. For a common cut at time distances between $u$ and $3u$, the change in kinetic cost can be estimated in two ways. The direct bound is $2R^2/u$, and the difference estimate is proportional to the change in space and time, with coefficient $2R/u+2R^2/u^2$. The radius $R$ comes from the optimizing path bound.
+
+On bounded windows, setting the space and time increments to at most $u^3$ makes both the difference estimate and the accumulated correction tend to zero uniformly. For oscillation on time radius $B$ and spatial radius $H$, take $u=2BH^{6/5}$. The optimizing radius is then at most a fixed multiple of $H$, since $(6/5)\cdot0.83<1$. Both the direct kinetic bound and the correction are bounded by a fixed multiple of $H^{4/5}$. The latter uses $(6/5)\cdot0.58+0.01<4/5$.
+
+`mesh_oscillation` verifies the small boundary slope requirement simultaneously for rational radii up to any fixed positive power of the mesh size, once the mesh is sufficiently fine. The chord cost has a uniform local modulus away from zero duration by `local_chord_modulus`. The counting and exchange arguments for the strict upper exponent remain separate.
