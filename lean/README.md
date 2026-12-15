@@ -92,7 +92,9 @@ The [finite-record pressure inequality](docs/CriticalPressure.md) applies to any
 
 The [continuous free-endpoint weights](docs/JumpReward.md) on scaled cubes correspond to the [physical grid pairs](docs/GridPlacement.md) after a common translation at the two ends.
 
-The [expected record weights](docs/RecordWeights.md) now give concrete summands up to a cutoff on the angle between the two cells. Summability and convergence of the series are the next steps.
+The [expected record weights](docs/RecordWeights.md) now give concrete summands up to a cutoff on the angle between the two cells.
+
+The [uniform moment estimate](docs/JumpBoxMoments.md) on the underlying physical cubes and the Euclidean chord penalty give a [Gaussian upper bound](docs/GaussianJumpTail.md) in the label, valid at all sufficiently late records.
 
 ## Checking
 
@@ -125,8 +127,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 240 additional modules and axiom checks of their
-632 public declarations bring the totals to 1,047 and 3,819.
+Targeted replay of 250 additional modules and axiom checks of their
+647 public declarations bring the totals to 1,057 and 3,834.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
