@@ -42,6 +42,8 @@ The [quadratic penalty](docs/TubeCurvature.md) bounds the cost of a path through
 
 The [confinement bound](docs/TubeRadius.md) controls every intermediate point of every route within one unit of optimality, simultaneously across two endpoint boxes.
 
+On the [critical record sequence](docs/CanonicalConfinement.md), the probability of a transverse excursion of at least $H W_n$ is bounded above by $2\exp(-H^2/C)$ uniformly over the two endpoint boxes at all comparable distances.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -73,8 +75,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 339 additional modules and axiom checks of their
-1,222 public declarations bring the totals to 872 and 3,372.
+Targeted replay of 344 additional modules and axiom checks of their
+1,230 public declarations bring the totals to 877 and 3,380.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
