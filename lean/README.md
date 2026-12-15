@@ -253,6 +253,8 @@ The [conditional adjustment theorem](docs/ConditionalAdjustment.md) bounds the c
 
 The [adjustment at nested records](docs/AdjustmentScales.md) verifies those hypotheses and proves the comparison simultaneously for all admissible guides and offsets, with a single exceptional event for each band. Matching and exchanging routes remain open in the formalization.
 
+The [incoming shell estimates](docs/IncomingBands.md) construct separated guides for either assignment, bound the probability of finding too few usable scales and prove the cost penalty for entering the other family's tube. Matching the arrival profiles and proving cancellation remain open in Lean.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -306,8 +308,8 @@ previous sources and compiled fingerprints, then compiled and replayed
 379 additional modules. A single import of all 1,971 modules checked
 the axiom dependencies of 7,757 declarations, including `FPP3.ready_rows`.
 
-Targeted replay of 196 additional modules and axiom checks of their
-692 public declarations bring the totals to 2,167 and 8,449.
+Targeted replay of 221 additional modules and axiom checks of their
+804 public declarations bring the totals to 2,192 and 8,561.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
