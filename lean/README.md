@@ -60,6 +60,8 @@ The [equicontinuity estimate](docs/EndpointModulus.md) holds simultaneously over
 
 The [compactness argument](docs/SpatialAscoli.md) treats each pair of times as a random continuous function of both spatial endpoints.
 
+The [tightness theorem](docs/SliceTightness.md) gives a common compact set of spatial functions capturing arbitrarily high probability uniformly over records and deterministic times with duration in a compact subset of $(0,\infty)$.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -91,8 +93,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 397 additional modules and axiom checks of their
-1,386 public declarations bring the totals to 930 and 3,536.
+Targeted replay of 404 additional modules and axiom checks of their
+1,399 public declarations bring the totals to 937 and 3,549.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
