@@ -201,8 +201,13 @@ The [restricted slopes](docs/RestrictedTangents.md) agree almost surely
 across all minimizers and are centered given the restricted minimum and
 the invariant observations. Lean checks the signed cancellation for
 conditionally independent interiors, and couples them to a single field
-on fixed separated regions. The selection of those regions from the
-exterior and the comparison of the actual minimizers remain to be done.
+on fixed separated regions.
+
+The [localization argument](docs/GateLocalization.md) allows the exterior
+to determine the separated regions. It transfers all restricted
+minimizers and proves two cancellation estimates subject to explicit
+hypotheses on the probabilities of large excursions. Those motion
+estimates remain to be proved.
 
 ## Checking
 
@@ -250,8 +255,8 @@ and compiled fingerprints matched. All 365 additional modules compiled
 and passed kernel replay. A single import of all 1,592 modules checked
 the axiom dependencies of 6,326 declarations.
 
-Targeted replay of 75 additional modules and axiom checks of their
-355 public declarations bring the totals to 1,667 and 6,681.
+Targeted replay of 102 additional modules and axiom checks of their
+434 public declarations bring the totals to 1,694 and 6,760.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
