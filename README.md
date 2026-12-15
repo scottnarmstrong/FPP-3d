@@ -49,7 +49,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 |---|---|---|---|
 | [Holes v1](papers/holes-v1/holes.pdf) | [TeX](papers/holes-v1/holes.tex) · [OTS](papers/holes-v1/holes.pdf.ots) · [Report](papers/holes-v1/report.json) | 2026-12-15 03:41:22 | Pending |
 | [Spectrum v1](papers/spectrum-v1/spectrum.pdf) | [TeX](papers/spectrum-v1/spectrum.tex) · [OTS](papers/spectrum-v1/spectrum.pdf.ots) · [Report](papers/spectrum-v1/report.json) | 2026-12-15 03:25:10 | Pending |
-| [Budget v1](papers/budget-v1/budget.pdf) | [TeX](papers/budget-v1/budget.tex) · [OTS](papers/budget-v1/budget.pdf.ots) · [Report](papers/budget-v1/report.json) | 2026-12-15 02:46:34 | Pending |
+| [Budget v1](papers/budget-v1/budget.pdf) | [TeX](papers/budget-v1/budget.tex) · [OTS](papers/budget-v1/budget.pdf.ots) · [Report](papers/budget-v1/report.json) | 2026-12-15 02:46:34 | 980223 |
 | [Rays v1](papers/rays-v1/rays.pdf) | [TeX](papers/rays-v1/rays.tex) · [OTS](papers/rays-v1/rays.pdf.ots) · [Report](papers/rays-v1/report.json) | 2026-12-15 02:14:48 | 980216, 980221 |
 | [Spokes v1](papers/spokes-v1/spokes.pdf) | [TeX](papers/spokes-v1/spokes.tex) · [OTS](papers/spokes-v1/spokes.pdf.ots) · [Report](papers/spokes-v1/report.json) | 2026-12-15 01:52:09 | 980211 |
 | [Midpoints v1](papers/midpoints-v1/midpoints.pdf) | [TeX](papers/midpoints-v1/midpoints.tex) · [OTS](papers/midpoints-v1/midpoints.pdf.ots) · [Report](papers/midpoints-v1/report.json) | 2026-12-15 01:31:05 | 980211 |
