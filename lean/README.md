@@ -62,6 +62,8 @@ The [compactness argument](docs/SpatialAscoli.md) treats each pair of times as a
 
 The [tightness theorem](docs/SliceTightness.md) gives a common compact set of spatial functions capturing arbitrarily high probability uniformly over records and deterministic times with duration in a compact subset of $(0,\infty)$.
 
+The [joint limit](docs/RationalLimit.md) extracts one subsequence for all rational time pairs at once. This step assumes the critical sequence used in the proof by contradiction.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -93,8 +95,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 404 additional modules and axiom checks of their
-1,399 public declarations bring the totals to 937 and 3,549.
+Targeted replay of 410 additional modules and axiom checks of their
+1,418 public declarations bring the totals to 943 and 3,568.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
