@@ -8,23 +8,23 @@ Private research archive. These are AI-written research manuscripts under review
 **Smooth isotropic Gaussian model in three dimensions.** Let $a(n)=\sqrt{\mathrm{Var}\,T(0,ne)}$ for a unit vector $e$. The strongest proposed bounds in the manuscripts are
 
 $$
-\frac{1}{24}
+\frac{2}{45}
 \le \liminf_{n\to\infty}\frac{\log a(n)}{\log n}
 \le \limsup_{n\to\infty}\frac{\log a(n)}{\log n}
 \le \frac{1}{3}-\varepsilon .
 $$
 
-[Tangent, Theorem A](papers/tangent-v1/tangent.pdf) gives the lower bound. [Pulses, Theorems A and C](papers/pulses-v1/pulses.pdf) give a universal $\varepsilon>0$ on the upper side. Its numerical size is unknown. The estimates hold between scales. For every $0<\gamma<1/24$ and all $N\ge n$ with $n$ sufficiently large,
+[Prices, Theorem A](papers/prices-v1/prices.pdf) gives the lower bound, improving the earlier $1/24$ in [Tangent](papers/tangent-v1/tangent.pdf). [Pulses, Theorems A and C](papers/pulses-v1/pulses.pdf) give a universal $\varepsilon>0$ on the upper side. Its numerical size is unknown. The estimates hold between scales. For every $0<\gamma<2/45$ and all $N\ge n$ with $n$ sufficiently large,
 
 $$
 c_\gamma (N/n)^\gamma \le \frac{a(N)}{a(n)} \le C(N/n)^{1/3-\varepsilon}.
 $$
 
-The threshold may depend on the metric. The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\mathcal W$ is white noise, $f$ is a smooth nonnegative radial kernel of compact support, and $\sigma$ is bounded, uniformly positive and $C^2$ with derivative of one strict sign. The precise hypotheses are on [page 1 of Tangent](papers/tangent-v1/tangent.pdf#page=1).
+The threshold may depend on the metric. The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\mathcal W$ is white noise, $f$ is a smooth nonnegative radial kernel of compact support, and $\sigma$ is bounded, uniformly positive and $C^2$ with derivative of one strict sign. The precise hypotheses are on [page 1 of Prices](papers/prices-v1/prices.pdf#page=1).
 
 **Open questions.** Do the two limits agree? Is their common value $7/29$? [Bearings, Theorem A](papers/bearings-v1/bearings.pdf) reduces that prediction to a logarithmic average of $7/22$ for a ratio measured along unusually fast trips. The value of that average is unknown.
 
-**Cubic lattice.** For independent, identically distributed useful weights with a finite exponential moment, [Tangent, Theorems B and C](papers/tangent-v1/tangent.pdf) gives a lower exponent of $1/48$ in every direction. Full quadratic lower support improves it to $5/159$. With matching quadratic upper support and a law dominating a positive multiple of Lebesgue measure on an interval, the lower exponent is $1/24$. [Widths, Theorem A](papers/widths-v1/widths.pdf) gives an upper exponent of $1/3$ in directions with quadratic lower support in at least one transverse coordinate. Such a direction always exists.
+**Cubic lattice.** For independent, identically distributed useful weights with a finite exponential moment, [Prices, Theorems B and C](papers/prices-v1/prices.pdf) give a lower exponent of $1/47$ in every direction. Full quadratic lower support improves it to $1/30$. With matching quadratic upper support and a law dominating a positive multiple of Lebesgue measure on an interval, the lower exponent is $2/45$. [Widths, Theorem A](papers/widths-v1/widths.pdf) gives an upper exponent of $1/3$ in directions with quadratic lower support in at least one transverse coordinate. Such a direction always exists.
 
 ## Lean verification
 
@@ -38,6 +38,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Prices v1](papers/prices-v1/prices.pdf) proposes a lower growth index of $2/45$ in the smooth continuum model, a lower exponent of $1/47$ in every lattice direction and $C^{1,\alpha}$ regularity for $\alpha<2/43$ under a finite exponential moment. The [exact checks](checks/prices.py) verify 631 inequalities.
 - [Aperture v1](papers/aperture-v1/aperture.pdf) proposes an estimate of ordinary variance from one early arrival, using heights along a tangent in the original metric. Four radii give the exponent test of Bearings without observing the path.
 - [Bearings v1](papers/bearings-v1/bearings.pdf) uses one fast path in the original metric to test the ordinary exponent. For $7/29$, a ratio of sums of squares must average to $7/22$ over logarithmic distance scales. Its value remains unknown.
 - [Edge](papers/edge-v1/edge.pdf) studies the boundary of the region affected by one unusually fast trip. The proposed reconstruction uses a single conditioned sample to recover ordinary fluctuations in two successive limits.
@@ -81,6 +82,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Prices v1](papers/prices-v1/prices.pdf) | [TeX](papers/prices-v1/prices.tex) · [OTS](papers/prices-v1/prices.pdf.ots) · [Report](papers/prices-v1/report.json) | 2026-12-15 10:23:41 | Pending |
 | [Aperture v1](papers/aperture-v1/aperture.pdf) | [TeX](papers/aperture-v1/aperture.tex) · [OTS](papers/aperture-v1/aperture.pdf.ots) · [Report](papers/aperture-v1/report.json) | 2026-12-15 09:37:16 | Pending |
 | [Bearings v1](papers/bearings-v1/bearings.pdf) | [TeX](papers/bearings-v1/bearings.tex) · [OTS](papers/bearings-v1/bearings.pdf.ots) · [Report](papers/bearings-v1/report.json) | 2026-12-15 08:37:34 | 980259 |
 | [Edge v1](papers/edge-v1/edge.pdf) | [TeX](papers/edge-v1/edge.tex) · [OTS](papers/edge-v1/edge.pdf.ots) · [Report](papers/edge-v1/report.json) | 2026-12-15 07:40:37 | 980250, 980251 |
@@ -125,6 +127,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+3c0ccbc384b9c19df07a7eb69ebdfbc86b455408c042a2a8b32e1e020c00bdbd  papers/prices-v1/prices.pdf
 dbf2f9ea237e23c8894ee3fe523933e506dbd5883317301f2973b72152995084  papers/aperture-v1/aperture.pdf
 5a1c1272be18f0d620090495c4b5006e63b26f6cf3d02d1ec713716891c381a2  papers/bearings-v1/bearings.pdf
 3087d9b66ad6bb87ec05d034e161c0f492bd7ad72ca9fa8032bfab9a65280651  papers/edge-v1/edge.pdf

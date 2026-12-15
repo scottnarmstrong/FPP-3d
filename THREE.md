@@ -2,6 +2,12 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Counting changes at several prices
+
+[Prices v1](papers/prices-v1/prices.pdf) compares the mass of environments before and after speeding up a geodesic. At a cut we can bound the mass set aside at several exchange rates. Taking the best bound at each level gives a convex function whose slopes determine which inputs to retain. The [rational check](checks/prices.py) verifies the three lists of coefficients in [the tables](checks/prices/). The passage-time applications use the path estimates of Budget and its predecessors.
+
+Theorem A proposes $a(N)/a(n)\ge c_\gamma(N/n)^\gamma$ for every $\gamma<2/45$ in the smooth isotropic Gaussian model. For useful lattice laws with a finite exponential moment Theorem B gives a lower exponent of $1/47$ for the square root of the variance and a concentration function bound with exponent $2/99$, up to logarithmic factors. Theorem C gives $C^{1,\alpha}$ regularity for $\alpha<2/43$, lower exponent $1/30$ with full quadratic lower support and $2/45$ with matching upper support and a uniform component. These sharpen the earlier estimates in Tangent. The exact numerical exponents have not been checked in Lean.
+
 ## Ordinary fluctuations from one early arrival
 
 [Aperture v1](papers/aperture-v1/aperture.pdf) takes the same conditioning as Bearings and uses heights from one source. In the terminal plane, take the tangent at radius $\sqrt 2 N^{3/4}$. Set the length of the observed segment using the extra time saved beyond $\sqrt N$. After subtracting a parabola, the empirical variance on this segment estimates the ordinary passage-time variance at $N$ in relative error. The proposed argument treats the original smooth isotropic Gaussian metric in a single limit. It needs no input power for the scale of the observations.
