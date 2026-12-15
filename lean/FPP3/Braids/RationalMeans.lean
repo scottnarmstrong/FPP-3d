@@ -1,0 +1,57 @@
+module
+
+public import FPP3.Braids.AxisSquare
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/-!
+# Nonnegative expected excess at every positive rational duration
+-/
+
+public section
+
+open MeasureTheory ProbabilityTheory TopologicalSpace IsotropicVariance Real Set Filter Metric
+open scoped Distributions ENNReal Topology
+
+namespace FPP3
+
+open IsotropicVariance.Paper IsotropicVariance.Paper.Proofs.Profiles
+open scoped RealInnerProductSpace
+variable {Q W M a b c d t u s r B H δ ε : ℝ} {j : ℕ}
+variable {x y z p q : BraidSpace}
+variable {L : ℕ → ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {F : ℝ → Ω → ℝ}
+variable {f : 𝓓((⊤ : Opens (Pt 2)), ℝ)} {σ : ℝ → ℝ}
+    {μ : Measure (WhiteNoiseConfig (Pt 2))}
+open IsotropicVariance.Cited IsotropicVariance.Infra.Os
+variable {K : ℝ}
+variable {R k : ℕ}
+variable {η v t' u' : ℝ}
+variable {l m n : ℚ}
+variable {ν : ProbabilityMeasure RationalField} {φ : ℕ → ℕ}
+variable {X : RationalField} {i i₁ i₂ : RationalStep} {ζ : ℝ≥0∞}
+variable {F₀ : RationalField → ℝ} {θ C : ℝ}
+open IsotropicVariance.Cited IsotropicVariance.Infra.Os
+variable {R : ℝ}
+
+theorem rational_origin_mean (hμ : IsWhiteNoise id μ)
+    (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
+    (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
+    (hX : NormalizedDirection μ f σ) (h : CriticalRecords μ (axialError f σ) M L)
+    (hφ : StrictMono φ) (hν : Tendsto (fun j => rationalLaw hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
+    (hm : 0 < m) :
+    0 ≤ ∫ X, rationalOrigin (rationalStep 0 m hm) X ∂(ν : Measure RationalField) := by
+  let i := rationalStep 0 m hm
+  obtain ⟨_,_,hh⟩ := rationalOrigin_moment hμ hrad hf hσ ha hb hX h i (by norm_num : (0:ℝ) < 2)
+  refine rational_lower_expectation hμ hf hσ ha hb hφ hν (rationalOrigin_continuous i)
+    (origin_exp_continuous i 2) (origin_square i) hh ?_
+  refine Eventually.of_forall fun j => ?_
+  have hi : stepStart (rationalStep 0 m hm) = 0 := by simp [stepStart,rationalStep]
+  have ht := step_order (rationalStep 0 m hm)
+  rw [hi] at ht
+  simp only [rationalOrigin_record,hi]
+  exact record_origin_mean hμ hf hσ ha hb hX h ht j
+
+end FPP3

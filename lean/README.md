@@ -68,6 +68,8 @@ The [composition theorem for the limit](docs/RationalCompose.md) gives an attain
 
 The [cell moment bound](docs/LimitCell.md) transfers the exponential estimate for the spatial maximum to the limit at every rational duration up to one.
 
+A [uniform integrability argument](docs/ExpectationTransfer.md) preserves the [two normalizations](docs/RationalNormalization.md) on this same subsequence. In particular the unit axial cost cannot be zero almost surely.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -99,8 +101,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 423 additional modules and axiom checks of their
-1,453 public declarations bring the totals to 956 and 3,603.
+Targeted replay of 434 additional modules and axiom checks of their
+1,480 public declarations bring the totals to 967 and 3,630.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
