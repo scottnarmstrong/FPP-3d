@@ -175,6 +175,8 @@ at near records.
 
 [Meeting of fast paths](docs/FastMeeting.md) shows that, at a suitable level, two unusually fast paths must meet outside an event of small relative probability. The rational paths of finite action have unique continuous extensions.
 
+[Records and lists of cubes](docs/RecordsAndLists.md) chooses near records in both ranges of scales along one sequence. The path estimates control every admissible list of visited cubes.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -214,8 +216,8 @@ the earlier replay. All 420 additional modules compiled and passed kernel
 replay, including the renamed declarations in the upper-bound branch.
 The static check now rejects duplicate names across branches.
 
-Targeted replay of 170 additional modules and axiom checks of their
-996 public declarations bring the totals to 1,397 and 5,401.
+Targeted replay of 190 additional modules and axiom checks of their
+1,109 public declarations bring the totals to 1,417 and 5,514.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
