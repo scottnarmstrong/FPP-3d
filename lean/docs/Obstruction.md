@@ -11,7 +11,7 @@ such that, for every fixed \(T>0\), eventually
 The lower bound \(c\) is independent of \(T\). The threshold along
 the sequence can depend on \(T\).
 
-## The two remaining terms
+## The two terms in this reduction
 
 On each row the averages below use the selected near minimizer,
 the actual observed state and the uniform plane and exposure indices.
@@ -54,4 +54,5 @@ the obstruction above without assuming either remaining estimate.
 
 A contradiction would follow from \(\mathcal R\to0\) and
 \(\limsup_{T\to\infty}\limsup_n \mathcal F_T\le0\) on this sequence.
-Those estimates remain open in Lean.
+The [absolute regret estimate](SubpowerRegret.md) now gives the first limit.
+The second remains open in Lean.

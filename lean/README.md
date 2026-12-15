@@ -7,6 +7,13 @@ $n^\varepsilon \le \sqrt{\operatorname{Var} T(0,ne)}
 \le n^{1/3-\varepsilon}$ at all larger real distances and in every unit
 direction. This is a pair of inequalities. An exponent need not converge.
 
+The [current reduction](FPP3/Prism/CosineObstruction.lean) starts from
+the negation of the lower bound. On one sequence of trips the normalized
+total error from changing the observation plane tends to zero. A signed
+difference between second moments and bounded cosine tests must then
+remain positive at every fixed cutoff. Ruling this out is the remaining
+lower-bound problem. The strict upper bound needs a separate proof.
+
 ## What has been checked
 
 [Baseline.lean](FPP3/Baseline.lean) proves that, for some $c,\eta>0$ and
@@ -39,8 +46,8 @@ finiteness and equality of laws on arbitrary probability spaces.
 
 [Progress on Prism](docs/Prism.md) and the [record estimates](docs/Record.md) include the reduction to an axial
 sequence, the change in the observation plane and the final argument
-for general arrays. Applying the array estimates to passage times
-remains open.
+for general arrays. The link to the continuum model is now formalized through the
+[reduction to a single discrepancy](docs/SubpowerRegret.md).
 The [Gaussian collision inequality](docs/GaussianCollision.md) now applies
 to the specified metric. A [uniform occupation estimate](docs/Occupation.md)
 reduces its geometric hypothesis to a visit to an inner ball, with an explicit
@@ -88,8 +95,7 @@ inequalities for the first observation level throughout a band of
 strip lengths and remaining variances, for a sufficiently large
 distance and record budget satisfying the stated bounds. The [dyadic application](docs/SubpowerSaving.md) places the
 saving at all first-row exposure levels on the same sequence of paths
-as the information estimate. The transfer to the reference experiment
-and the estimates on the full array remain open.
+as the information estimate.
 The [prediction profile](docs/PriceProfile.md) now has Lipschitz
 and midpoint curvature estimates for a fixed record and arbitrary
 fresh amplitudes. The [Gaussian estimates](docs/GaussianBounds.md)
@@ -110,8 +116,7 @@ the information bound and control the terminal second moment by
 a signed mean and two error terms. The [horizontal comparison](docs/TerminalRow.md)
 now gives a vanishing terminal square along the hypothetical sequence
 with subpower fluctuations. The [two endpoint estimates](docs/EndpointCharge.md)
-hold on the same sequence. One still needs to control the initial
-regret and the accumulated changes across the rows. The [resulting obstruction](docs/Obstruction.md)
+hold on the same sequence. The [resulting obstruction](docs/Obstruction.md)
 reduces the lower power to two estimates on one sequence. They concern
 total regret and a signed sum of differences between the reference
 squares and bounded cosine tests. The [discrete Gaussian calculation](docs/DiscreteDrift.md)
@@ -133,6 +138,9 @@ control the path pairing, drift energy and weighted information over the observa
 The [slope estimate](docs/RegretAbsorption.md) absorbs half the loss
 for the whole array with one common interpolation parameter. It bounds
 the information terms uniformly in that parameter.
+The [sum over the full trip](docs/SubpowerRegret.md) now tends to zero
+on the hypothetical sequence. Consequently the [remaining obstruction](docs/Obstruction.md)
+involves only the signed discrepancy between second moments and cosine tests.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -163,8 +171,8 @@ production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/7
 passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
 modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
-Targeted replay of 294 additional modules and axiom checks of their
-1203 public declarations bring the totals to 516 and 2,119.
+Targeted replay of 311 additional modules and axiom checks of their
+1234 public declarations bring the totals to 533 and 2,150.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean

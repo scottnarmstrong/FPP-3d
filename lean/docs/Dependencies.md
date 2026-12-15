@@ -69,5 +69,8 @@ It suffices for the reduction to a sequence with vanishing information
 per scale. In L1 the proof uses the same near-minimizers. See the
 [occupation estimate](Occupation.md) and [crossing estimate](Rotation.md).
 
-Both branches still have open obligations. In particular a reduction to a
-sequence with small information does not yet exclude that sequence.
+[The absolute regret estimate](SubpowerRegret.md) completes the L8 sum
+on the same sequence as the [two endpoint estimates](EndpointCharge.md).
+The [resulting reduction](../FPP3/Prism/CosineObstruction.lean) leaves
+the signed discrepancy in L10–L11 to control before completing L12.
+The upper-bound branch remains open.
