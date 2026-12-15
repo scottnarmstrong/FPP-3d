@@ -185,6 +185,8 @@ The [common exchange comparison](docs/CommonExchange.md) uses one exchange patte
 
 The [affine coincidence estimate](docs/ClosePairs.md) applies on each fixed rational interval to independent paths and to disjoint paths in one field. It also holds simultaneously on any fixed finite list of intervals.
 
+The [path perturbation argument](docs/PathPerturbation.md) gives uniform agreement at finitely many times, after subtracting the endpoint chords. It allows arbitrary continuous prices on the endpoints and requires a fixed margin inside the constraint ball.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -224,8 +226,8 @@ the earlier replay. All 420 additional modules compiled and passed kernel
 replay, including the renamed declarations in the upper-bound branch.
 The static check now rejects duplicate names across branches.
 
-Targeted replay of 270 additional modules and axiom checks of their
-1,467 public declarations bring the totals to 1,497 and 5,872.
+Targeted replay of 290 additional modules and axiom checks of their
+1,574 public declarations bring the totals to 1,517 and 5,979.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
