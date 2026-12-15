@@ -66,6 +66,8 @@ The [joint limit](docs/RationalLimit.md) extracts one subsequence for all ration
 
 The [composition theorem for the limit](docs/RationalCompose.md) gives an attained minimum simultaneously for every rational triple of times and all spatial endpoint pairs.
 
+The [cell moment bound](docs/LimitCell.md) transfers the exponential estimate for the spatial maximum to the limit at every rational duration up to one.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -97,8 +99,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 417 additional modules and axiom checks of their
-1,434 public declarations bring the totals to 950 and 3,584.
+Targeted replay of 423 additional modules and axiom checks of their
+1,453 public declarations bring the totals to 956 and 3,603.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
