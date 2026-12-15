@@ -50,6 +50,8 @@ The [composition lemma](docs/RecordCompose.md) splits a trip at a prescribed int
 
 The [confinement bound](docs/RecordConfinement.md) puts every minimizing crossing for a fixed pair of times and bounded endpoints in a common ball with a Gaussian tail.
 
+The [short-step estimate](docs/RecordCells.md) bounds the kinetic correction on balls of radius $s^{2/3}$ at exponential scale $Cs^{1/3}$ along the hypothetical critical sequence.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -81,8 +83,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 362 additional modules and axiom checks of their
-1,299 public declarations bring the totals to 895 and 3,449.
+Targeted replay of 370 additional modules and axiom checks of their
+1,313 public declarations bring the totals to 903 and 3,463.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
