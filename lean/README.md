@@ -247,6 +247,8 @@ gain is fixed before the choice of the fine scale parameter.
 
 The [adaptive lowering estimate](docs/AdaptiveLowering.md) compares conditional probabilities when each local change has two strengths. The choice at a step can depend on the observed results of earlier changes. The geometric construction of the two trips and the upper bound in the frozen statement remain in progress.
 
+The [two-tube construction](docs/GuideTracking.md) tracks the targets at every anchor under the layout and cost hypotheses. It treats the two changes at each step in disjoint time intervals. The estimates for paths that move from one tube to the other are separate.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -300,8 +302,8 @@ previous sources and compiled fingerprints, then compiled and replayed
 379 additional modules. A single import of all 1,971 modules checked
 the axiom dependencies of 7,757 declarations, including `FPP3.ready_rows`.
 
-Targeted replay of 121 additional modules and axiom checks of their
-427 public declarations bring the totals to 2,092 and 8,184.
+Targeted replay of 146 additional modules and axiom checks of their
+527 public declarations bring the totals to 2,117 and 8,284.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
