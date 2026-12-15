@@ -24,7 +24,7 @@ The threshold may depend on the metric. The random metric integrates $\sigma(f*\
 
 **Open questions.** Do the two limits agree? Is their common value $7/29$? [Bearings, Theorem A](papers/bearings-v1/bearings.pdf) reduces that prediction to a logarithmic average of $7/22$ for a ratio measured along unusually fast trips. The value of that average is unknown.
 
-**Scaling limit.** [Slice, Theorems A and B](papers/slice-v1/slice.pdf) proposes that the joint distribution of relative costs from one point to a single plane determines a subsequential directed limit. Convergence of this one profile would imply convergence of the whole metric and existence of a fluctuation exponent. Proving convergence of the profile remains open.
+**Scaling limit.** [Palm, Theorem A](papers/palm-v1/palm.pdf) proposes that convergence in law of a single normalized difference between two late arrivals would imply existence of the exponent. Under this hypothesis $7/29$ would give a limiting tail with power $18/11$ in its exponential decay. Joint convergence of these differences on any patch of positive area would imply convergence of the whole metric by [Palm, Theorems B and C](papers/palm-v1/palm.pdf#page=2). An alternative criterion in [Slice](papers/slice-v1/slice.pdf) uses observations on a plane at distance $n$. Both convergence hypotheses remain open.
 
 **Cubic lattice.** Assume independent, identically distributed useful edge times with a supercritical proportion of finite edges. Write $\chi_-$ and $\chi_+$ for the lower and upper limits of $\log a(n)/\log n$ in a fixed direction. The proposed bounds come from [Relays, Theorem B](papers/relays-v1/relays.pdf#page=2), [Dual, Theorem B](papers/dual-v1/dual.pdf#page=2), [Typical, Theorem A](papers/typical-v1/typical.pdf#page=2) and [Ports, Theorems A and B](papers/ports-v1/ports.pdf#page=2).
 
@@ -66,6 +66,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Palm v1](papers/palm-v1/palm.pdf) studies late arrivals. Convergence of one normalized difference between two arrival times would imply a fluctuation exponent. Joint convergence on a patch of positive area would determine the scaling limit.
 - [Slice v1](papers/slice-v1/slice.pdf) proposes that the joint law of relative costs from one point to a single plane determines a subsequential directed limit in full. This reduces convergence of the whole metric to convergence of one spatial profile. See the [finite checks](checks/slice.py).
 - [Ports v1](papers/ports-v1/ports.pdf) matches crossings of adjacent lattice slabs. The proposed comparison with earlier distances holds if the symmetric sections have bounded eccentricity, if the cost of turning satisfies a doubling bound, or if one transverse coordinate has matching upper and lower powers. The upper bound from the inradius needs none of these assumptions. See the [finite checks](checks/ports.py).
 - [Inside v1](papers/inside-v1/inside.pdf) proposes a solution to [Rahman’s local reconstruction conjecture](https://arxiv.org/pdf/2612.22005#page=6) for the directed landscape. It also recovers a directed limit of three-dimensional passage times from spatial differences of one evolving height profile. [Theorem C](papers/inside-v1/inside.pdf#page=3) relates the times when geodesics meet to the two short-time exponents.
@@ -122,6 +123,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Palm v1](papers/palm-v1/palm.pdf) | [TeX](papers/palm-v1/palm.tex) · [OTS](papers/palm-v1/palm.pdf.ots) · [Report](papers/palm-v1/report.json) | 2026-12-15 18:13:06 | Pending |
 | [Slice v1](papers/slice-v1/slice.pdf) | [TeX](papers/slice-v1/slice.tex) · [OTS](papers/slice-v1/slice.pdf.ots) · [Report](papers/slice-v1/report.json) | 2026-12-15 17:52:07 | Pending |
 | [Ports v1](papers/ports-v1/ports.pdf) | [TeX](papers/ports-v1/ports.tex) · [OTS](papers/ports-v1/ports.pdf.ots) · [Report](papers/ports-v1/report.json) | 2026-12-15 16:56:08 | 980300 |
 | [Inside v1](papers/inside-v1/inside.pdf) | [TeX](papers/inside-v1/inside.tex) · [OTS](papers/inside-v1/inside.pdf.ots) · [Report](papers/inside-v1/report.json) | 2026-12-15 16:05:19 | 980298 |
@@ -179,6 +181,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+ca12653f9d1d2d4defbf36e865ab65aa160392712d2ab51f7b3364c287b096c5  papers/palm-v1/palm.pdf
 400bc39b3d203a2097a0e5f06f9163d83f0b27bafccd639d3246556f9242ea2b  papers/slice-v1/slice.pdf
 4e46306c713585d33886221a44bb6672077e4f370cde01acc59c93c5bdb6d673  papers/ports-v1/ports.pdf
 e06e04742271d37668816a6b8679acadca93fc03623a074c7dbff28644827ffd  papers/inside-v1/inside.pdf

@@ -1,0 +1,733 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={From stationary heights to the directed metric}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small From stationary heights to the directed metric}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+
+\allowdisplaybreaks[1]
+
+\newcommand{\cD}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\law}{\overset{\mathrm{law}}=}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\DeclareMathOperator{\Lip}{Lip}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE From stationary heights to the directed metric\par}
+\end{center}
+\begin{abstract}
+Let a first-passage front in three dimensions travel much farther than the scale on which it is observed. We show that convergence in law of a single normalized difference between two arrival times would imply regular variation of the square root of the passage-time variance. Joint convergence of the differences on a bounded patch would imply convergence of the entire directed metric. The main step is to recover the law of the metric from that of one stationary profile. An exponential weight on a distant increment reveals the neighborhood of an endpoint of an unusually fast path. Our arguments use proposed results for smooth isotropic Gaussian metrics. We leave the convergence of the observed differences open.
+\end{abstract}
+
+\section{The end of a long trip}
+
+Two observers stand a short distance apart, far from the source of a growing front. They measure the difference between their arrival times. We ask how much the law of this measurement can tell us about the fluctuations of the metric.
+
+In $\R\times\R^2$ let $\tau$ be the metric obtained by integrating $\sigma(f*\W)$ against arclength, with $\W$ white noise. Take $f$ smooth, nonnegative, radial, supported in the unit ball and of positive integral. Let $\sigma$ be positive, bounded and bounded away from zero, with bounded continuous first and second derivatives and either $\sigma'>0$ or $\sigma'<0$ everywhere. Normalize the time constant to one and write
+\[
+             a_n=\svar{\tau(0,(n,0))},\qquad \ell_n=\sqrt{na_n}.
+\]
+Fix \emph{any} choice of $N=N(n)$ with $N/n\to\infty$ as $n\to\infty$. The field we wish to understand and our observations are
+\begin{align}
+ D^n_{s,t}(x,y)&=\frac{\tau((ns,\ell_n x),(nt,\ell_n y))-n(t-s)}{a_n},
+                                  &&s<t,\label{field}\\
+ L_n(x)&=\frac{\tau(0,(N,\ell_n x))-\tau(0,(N,0))}{a_n},
+                                  &&x\in\R^2.\label{obs}
+\end{align}
+We use convergence in law for continuous functions locally uniformly, away from $s=t$ for the field. Distances $n$ are real.
+
+\begin{main}\label{scalar}
+Suppose $L_n(x)-L_n(y)$ converges in law to $Y$ for one pair $x\ne y$. There is a $\chi\in(0,1/3)$ such that
+\begin{equation}\label{reg}
+             \lim_{n\to\infty}a_{sn}/a_n=s^\chi\qquad(s>0).
+\end{equation}
+For $G(\lambda)=\log\E\exp(\lambda Y)$ there is a $c>0$ such that
+\begin{equation}\label{gpower}
+ G(\lambda)\sim c\lambda^{(1+\chi)/(2\chi)},\qquad
+  -\log\PP(Y>u)\sim c' u^{(1+\chi)/(1-\chi)}
+\end{equation}
+as $\lambda,u\to\infty$, with $c'>0$.
+\end{main}
+
+The mechanism behind~\eqref{reg} is a comparison of the observations at scales $n$ and $sn$. At large exponential weights the log moment of a spatial increment becomes proportional to its length. This forces the horizontal and vertical changes of units to satisfy a multiplicative equation.
+
+For example, the prediction $\chi=7/29$ of Oliveira~\cite{O} would give $18/7$ in the first power and $18/11$ in the second. In Section~\ref{sec:scalar} we give a test of these powers that does not assume convergence.
+
+\begin{main}\label{patch}
+Let $E\subset\R^2$ be measurable with positive area. The following are equivalent.
+\begin{enumerate}
+\item The finite-dimensional distributions of the differences $L_n(x)-L_n(y)$ for $x,y\in E$ converge.
+\item The fields $D^n$ converge in law.
+\end{enumerate}
+In this case~\eqref{reg} holds. With $\xi=(1+\chi)/2$, the limit satisfies
+\[
+ \big(D_{us,ut}(u^\xi x,u^\xi y)\big)_{s<t,x,y}
+           \law \big(u^\chi D_{s,t}(x,y)\big)_{s<t,x,y}
+                           \qquad(u>0).
+\]
+For every choice of $N(n)$ as above, $L_n$ converges in law on the whole plane to the same limit.
+\end{main}
+
+Thus one disk, however small, suffices. Neither theorem assumes that the observation scale $\ell_n$ is a power. We do not prove the convergence hypotheses.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=1cm,>=Latex,font=\small]
+\draw[level,dashed] (-.05,0)--(10.65,0);
+\fill[shell] (7,-1.34) rectangle (10.45,1.34);
+\draw[level,thin] (7,-1.34)--(7,1.34) (10.45,-1.34)--(10.45,1.34);
+\draw[very thick,outward] (0,0)--(.63,.09)--(1.48,-.04)--(2.16,.14)--(2.95,.09)--(3.35,.17);
+\draw[very thick,outward] (3.85,.17)--(4.41,.2)--(5.2,.03)--(5.81,.16)--(6.23,.1)--(7,.35)--(7.48,.29)--(8.15,.42);
+\draw[very thick,outward] (8.15,.42)--(8.8,.57)--(9.56,.44)--(10.45,.66);
+\draw[very thick,inward] (8.15,.42)--(8.62,.12)--(9.1,-.28)--(9.8,-.25)--(10.45,-.45);
+\foreach \x in {3.43,3.66} \draw[level] (\x,-.18)--++(.18,.67);
+\fill (0,0) circle (1.8pt) node[below]{source};
+\fill (7,.35) circle (1.6pt);
+\fill[outward] (10.45,.66) circle (1.8pt);
+\fill[inward] (10.45,-.45) circle (1.8pt);
+\draw[<->] (10.78,-.45)--(10.78,.66) node[midway,right]{$\ell_n|x-y|$};
+\draw[<->] (7,-1.57)--(10.45,-1.57) node[midway,below]{$Rn$};
+\draw[<->] (0,1.58)--(10.45,1.58) node[midway,above]{$N$};
+\end{tikzpicture}
+\caption{A cut at distance $Rn$ from the observers. Only the location of each path on this plane will be needed. The earlier costs cancel in a comparison of the last pieces.}
+\label{fig:cut}
+\end{figure}
+
+\subsection{The inverse problem}
+
+Let $\cD$ consist of subsequential limits of~\eqref{field}, allowing different metrics, with each sequence taken for a fixed metric. In a field $D\in\cD$ let $H=H_D$ be the zero-slope stationary profile at time zero, anchored by $H(0)=0$. Concretely, almost surely on every compact set, for all sufficiently large $T$,
+\begin{equation}\label{stable}
+        H(y)=D_{-T,0}(z,y)-D_{-T,0}(z,0)
+\end{equation}
+for all $z$ with $|z|/T$ sufficiently small~\cite[Theorem A]{R}. We have $H(y)=o(|y|)$ at infinity. We work with one slope and a single observation time.
+
+\begin{main}\label{inverse}
+If $D,\widetilde D\in\cD$ and $H_D\law H_{\widetilde D}$, then $D\law\widetilde D$.
+\end{main}
+
+This is an assertion about laws. From one realization of the heights we do not reconstruct the rest of the same realization.
+
+The profile in~\eqref{stable} has lost all visible trace of its source. To recover the effect of a single source, we give a large weight to an increase in height over a long distance. We look near the low end. The first step is to show that this observation, with a linear function removed, has the law seen near the end of one very fast trip. We average over the position of the high end. The averaging lets us use the contraction for integrated weights of~\cite{W}, even though the input profile is random, extends over the whole plane and is correlated with the profile at the high end.
+
+At a second stage we increase the strength of the weight. From a neighborhood growing with this strength we recover the spatial fluctuations of an ordinary trip starting from one point. This uses the description of departures from a fast trip in~\cite{E}. The result of~\cite{Sl} then identifies the entire metric.
+
+\paragraph{Related work and inputs.}
+Busani, Sepp\"al\"ainen and Sorensen~\cite{BSS} prove invariance and attraction for the stationary horizon in the directed landscape. Dauvergne and Zhang~\cite{DZ} characterize that landscape from the KPZ fixed point. Those results concern one transverse dimension. The change of measure at a typical location of a random mass is familiar from Palm theory, see Last and Thorisson~\cite{LT}. Here we have to derive such a measure using only height differences.
+
+We use the proposed proofs in the companion manuscripts. In particular we need the scale bounds and compactness of~\cite{Pu}, spatial independence for confined actions and cost bounds from~\cite{B,Br,Mi}, stabilization from~\cite{R}, the spatial large deviations of~\cite{Hi}, and the three results~\cite{W,E,Sl} above. The scalar argument, related to the one for a single passage time in~\cite{Pa}, does not use the inverse theorem.
+
+\section{An observation far from the source}\label{sec:late}
+
+For a fixed original metric the fields~\eqref{field} are tight by~\cite[Theorems A and B]{Pu}. Write
+\[
+  Z_t=D_{0,t}(0,0),\quad q(t)=\svar{Z_t},\quad W(t)=\sqrt{tq(t)} .
+\]
+Along a sequence giving $D$ we have $a_{tn}/a_n\to q(t)$, locally uniformly for $t>0$. The function $q$ is continuous and $q(1)=1$. There are $0<\alpha<\beta<1/3$ such that
+\begin{equation}\label{powers}
+ c(t/s)^\alpha\le q(t)/q(s)\le C(t/s)^\beta
+                         \qquad(0<s\le t),
+\end{equation}
+and the same holds for $a_t/a_s$ when $t\ge s\gg1$. The law of
+\begin{equation}\label{units}
+ D^{[s]}_{u,v}(x,y)=D_{su,sv}(W(s)x,W(s)y)/q(s)
+\end{equation}
+is another limit for the same metric. Henceforth constants can be uniform over all limits for a fixed metric or for a fixed finite list of metrics.
+
+\begin{proposition}\label{late}
+If $D^n$ converges in law to $D$ along a subsequence, $L_n$ converges in law to $H_D$ along the same subsequence, locally uniformly in space.
+\end{proposition}
+
+We need control of paths near their destination that does not deteriorate with the distance to the source. We include the argument since $N/n$ can grow arbitrarily fast.
+
+\begin{lemma}\label{location}
+Fix $A<\infty$ and $\eta>0$. For $m\ge n$ sufficiently large and $N\ge2m$, with probability at least $1-\eta$ the following holds for every $|x|\le A\ell_n$. On every minimizing path from the source to $(N,x)$ the first hit of the plane at distance $m$ from the destination, going backwards, has transverse position within $C_{\eta,A}\ell_m$ of $x$.
+\end{lemma}
+
+\begin{proof}
+Use depth $s$ measured backwards from $N$ and the depths $s_j=2^j m$, $0\le j\le J$, where $2s_J\le N<4s_J$. Put $s_{J+1}=N$. For an individual path let $x_j$ be the transverse coordinate of the first hit at depth $s_j$, using the source itself at the last depth. The hits occur in order, even if the path returns to some plane.
+
+Use the following cell estimate from~\cite[\S2.1]{Sp}, obtained as in~\cite[Lemma 2.1]{B}. For endpoints in two transverse squares of side $\ell_s$ at longitudinal separation $s$, with centers at transverse distance at most $B s$, the supremum of
+\[
+                |\tau(P,Q)-|Q-P||
+\]
+has exponential norm at most $C_B a_s$. Here the exponential norm of $X$ is the least $b>0$ with $\E\exp(|X|/b)\le2$. Thus, except on an event of probability at most $\eta$, the following holds at all $j\le J$. For any two of the three planes at depths $0,s_j,s_{j+1}$, the error for positions $y,z$ in the ball of radius $B s_j$ is at most
+\begin{equation}\label{costbound}
+ C_{B,\eta} a_{s_j}
+ \left[1+j+\log\left(2+\frac{|y|+|z|}{\ell_{s_j}}\right)\right].
+\end{equation}
+Indeed the gaps are between $s_j$ and $4s_j$. Sum the exponential tails over square indices in $\Z^2\times\Z^2$ and over $j$, using~\eqref{powers}.
+
+We first work downwards, through and including the first index at which $|x_j-x|>s_j$ if there is one. The endpoints of every comparison are in the ball just specified for a fixed $B$. In fact $|x_{j+1}-x|\le s_{j+1}$, initially because $x_{J+1}=0$. The length of the subpath from $(N,x)$ to the more distant hit is bounded by a constant times their distance, by the upper and lower bounds on the density.
+
+Put $b_j=|x_j-x|/\ell_{s_j}$. The excess Euclidean length through $x_j$ is bounded below by
+\[
+ \frac{c_B}{s_j}
+        \left|x_j-x-\frac{s_j}{s_{j+1}}(x_{j+1}-x)\right|^2
+\]
+by the Hessian of the sum of the two lengths on this ball. The three errors in~\eqref{costbound} bound the same excess above by optimality. Consequently
+\begin{equation}\label{rec}
+ b_j\le\frac{s_j\ell_{s_{j+1}}}{s_{j+1}\ell_{s_j}}b_{j+1}
+     +C_{\eta,A}\sqrt{1+j+\log(2+b_j+b_{j+1})}.
+\end{equation}
+The product of consecutive coefficients from $j$ through $k-1$ is at most $C2^{-(k-j)(1-\beta)/2}$ by telescoping. Let $V$ be the maximum of $b_j/(1+j)$ over the indices under consideration, including $J+1$. Iterating~\eqref{rec}, using $b_{J+1}\le C A$ and summing the geometric series with the square root factor, gives
+\[
+                V\le C_{\eta,A}\big(1+\sqrt{\log(2+V)}\big).
+\]
+Thus $V$ is bounded. Since $\sup_{j\le J}(1+j)\ell_{s_j}/s_j\to0$ as $m\to\infty$, there can be no first violation. Taking $j=0$ proves the assertion simultaneously on the event giving~\eqref{costbound}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{late}]
+Translate the field in~\eqref{field} to center time zero at $N$. It has the same law as before. On a given convergent sequence couple these translated fields to converge almost surely to $D$ on compacts, sampling the observations conditionally if needed. Fix $A,\eta$ as above and cut at depth $m=Rn$, with $R\ge1$ fixed. For $n$ sufficiently large the hits for all destinations $|y|\le A$ in scaled coordinates are within
+\[
+                     |z|\le C_{\eta,A}' W(R)
+\]
+except with probability $\eta$, by Lemma~\ref{location} and convergence of the units.
+
+Write $D^{n,*}$ for the translated field. Then $L_n(y)$ lies between the infimum and the supremum, over this ball, of
+\[
+             D^{n,*}_{-R,0}(z,y)-D^{n,*}_{-R,0}(z,0).
+\]
+For the lower bound use the hit for $y$, and for the upper bound use the hit for zero. The expression converges uniformly in $(z,y)$ on the indicated sets. As $R\to\infty$, $W(R)/R\to0$, so by~\eqref{stable} its limit equals $H_D(y)$ simultaneously throughout those sets with probability tending to one. First take $R$ large and then $n$ large, and finally let $\eta$ decrease to zero.
+\end{proof}
+
+\section{One difference and the power of the fluctuations}\label{sec:scalar}
+
+\subsection{Two limits of the same exponential moment}
+
+Fix a transverse unit vector $e$ and set
+\[
+ M_D(r,\lambda)=\E\exp(\lambda H_D(re)),\qquad
+ p_D(\lambda)=\lim_{T\to\infty}T^{-1}\log\E\exp(-\lambda Z_T).
+\]
+The increments of $H_D$ are stationary and isotropic. The pressure $p=p_D$ is analytic and strictly convex at positive arguments and $p(0)=p'(0+)=0$~\cite{Br,W}. Put
+\begin{equation}\label{F}
+ u_\lambda=\sqrt{2p'(\lambda)},\qquad
+ F_D(\lambda)=\lambda\int_0^\lambda u_b\,\frac{\dd b}{b}.
+\end{equation}
+By~\cite[Theorem A]{Hi}, for $\lambda>0$,
+\begin{equation}\label{rate}
+ \lim_{r\to\infty}r^{-1}\log M_D(r,\lambda)=F_D(\lambda),\qquad
+ p'(\lambda)=\tfrac12\big(F_D'(\lambda)-F_D(\lambda)/\lambda\big)^2.
+\end{equation}
+In particular the law of the heights determines $p$. We will also use this result when the tilt grows and the distance stays fixed.
+
+\begin{lemma}\label{uniform}
+The following estimates are uniform over the limits for a fixed metric,
+\[
+ \log M_D(r,1)\sim r F_D(1)\quad(r\to\infty),\qquad
+ \log M_D(r,\lambda)\sim r F_D(\lambda)\quad(\lambda\to\infty).
+\]
+In the second estimate $r$ may vary in a compact subinterval of $(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+We detail the uniformity of~\eqref{rate} at tilt one. Write $R$ for the distance, $F=F_D(1)$ and $b=u_1+F$. Both $F$ and $u_1$ are bounded above and away from zero by~\cite[\S2.1]{Hi}. By the tail bound in~\cite[\S5.1]{Hi}, for some $p_0>1$ and all $r>0$,
+\begin{equation}\label{tails}
+   \PP(|H_D(re)|>v)\le C\exp(-c v^{p_0}r^{1-p_0}),\qquad v\ge Cr.
+\end{equation}
+We can thus truncate $H_D(Re)$ above at $C_0R$ with exponentially small error in the expectation for large fixed $C_0$.
+
+For $\delta>0$, the weighted upper estimate of~\cite[\S4.1]{Hi} gives, except on an event of probability at most $\exp(-BR)$,
+\[
+ \frac{H_D(Re)}R\le F+\delta+U_R,\qquad
+ \PP(U_R\ge v,\ \text{outside the exception})\le (CR)^C\exp(-Rv)
+ \quad(v\ge0).
+\]
+Here one drops the nonpositive quadratic term. As shown there, the final depth and mesh can be chosen uniformly for fixed $B,\delta$. Take $B>C_0+1$. Integration up to $C_0$ gives the required upper bound, since the polynomial factor has logarithm $o(R)$.
+
+For the other direction we need
+\begin{equation}\label{trial}
+ \PP\big(H_D(Re)\ge R(b-\delta)\big)
+                   \ge \exp\big(-R(u_1+\delta)\big)
+\end{equation}
+uniformly for large $R$. We verify the choices in the trial path argument of~\cite[Proposition 5.1]{Hi}. In depth units $R$ the prescribed tilt is $c(s)=1$ up to $1/u_1$ and $s c(s)u_{c(s)}=1$ thereafter. At depth $s$ the prescribed velocity is $-e F_D(c(s))/c(s)$, and the saving before kinetic cost is $p'(c(s))$. The remaining error in the cumulative net saving at large depth $A$ tends to zero uniformly. Indeed the formula for that saving in~\cite[\S3.3]{Hi} uses $c(A)\to0$ and $|X(A)|^2/A\to0$, where $X$ is the position. Both are uniform by the power bounds there. The total rate cost is $u_1$. On $[0,A]$ the tilt stays in a compact positive interval. There it is uniformly continuous in depth, by monotonicity of $u_c$ and the equation for $c(s)$. The pressures have uniformly bounded derivatives of each fixed order on this interval by~\cite[Theorem A]{W}. Thus a common fine partition suffices for the position, the net saving and the rate cost.
+
+For clarity, on a partition interval of length $h$ with prescribed tilt $d$ at its right end the trial requires
+\[
+             \big|-Z_{Rh}/(Rh)-p'(d)\big|<\zeta
+\]
+in law, after the kinetic correction. Under the weight $\exp(-d Z_{Rh})$ normalized to mean one, the mean and variance of $-Z_{Rh}$ are $Rh p'(d)+O(1)$ and $O(Rh)$ by~\cite[Theorem A]{W}. Undoing the tilt therefore gives a lower bound with exponent per unit length at least $-d p'(d)+p(d)-d\zeta-o(1)$ uniformly. The trials on the finitely many intervals are independent.
+
+Two remaining estimates in that proof ensure that the increase is realized. The initial profile at depth $A$ is independent of the trials and its oscillation on any fixed ball in the scaled coordinates, divided by $R$, tends to zero in probability uniformly. To see this, use units of duration $s$ with $W(s)=R$. The oscillation in these units is tight by~\eqref{tails} and dyadic chaining, and $q(s)/R\to0$ uniformly by~\eqref{powers}. Also a competing path that spoils the increase must save a fixed $\eta>0$ on a piece disjoint from the trial up to a possible endpoint. This is the deterministic comparison in~\cite[\S5]{Hi}, on the event of the uniform chord bounds there with failure at most $\exp(-BR)$. The same $\eta$ works for all fields after choosing $A$ and the mesh as above. Near depth zero the alternative kinetic cost diverges uniformly, since the prescribed speeds are bounded. The disjoint occurrence estimate of~\cite[Lemma 2.3]{Hi} gives an extra rate cost of at least $d_0\eta-Ap(d_0)>0$ with one small $d_0>0$ by the uniform small-argument bounds on $p$. Take $\zeta$ small compared with this gap divided by $A$, and $B$ larger than $\sup u_1+2$. These choices give~\eqref{trial}, decreasing the approximation errors as needed. Weighting this event proves the first assertion.
+
+For the second, choose $s$ with $q(s)=1/\lambda$. By~\eqref{stable}, changing units as in~\eqref{units} changes $H_D$ into $H_{D^{[s]}}$. Hence
+\begin{equation}\label{fchange}
+ M_{D^{[s]}}(v,a)=M_D(W(s)v,a/q(s)),\qquad
+ F_{D^{[s]}}(a)=W(s) F_D(a/q(s)).
+\end{equation}
+Now $r/W(s)$ tends to infinity uniformly. Apply the first assertion in the new units at that distance.
+\end{proof}
+
+\subsection{The multiplicative equation}
+
+\begin{proof}[Proof of Theorem~\ref{scalar}]
+Put $r=|x-y|$. Every limit $D$ gives $H_D(re)\law Y$ by Proposition~\ref{late}. Applying this also to $D^{[s]}$ shows that
+\[
+          \log M_D(rW(s),\lambda)=G(\lambda q(s)).
+\]
+By Lemma~\ref{uniform},
+\begin{equation}\label{eq}
+       \lim_{\lambda\to\infty}
+              \frac{G(\lambda q(s))}{G(\lambda)}=W(s)\qquad(s>0).
+\end{equation}
+The function $q$ takes all positive values by~\eqref{powers}. Thus the ratio limit exists at every multiplier. It is positive, multiplicative and nondecreasing, since $Y$ is symmetric. Taking logarithms gives a monotone additive function on the logarithmic axis. Consequently $q(s)^\kappa=W(s)$ for some $\kappa$ independent of $D$. Using $W(s)^2=s q(s)$ gives $q(s)=s^\chi$ with $\chi=1/(2\kappa-1)\in[\alpha,\beta]$. Every subsequence has a further subsequence with these same ratios, proving~\eqref{reg}.
+
+To determine the leading constant, use the equality of moment functions again. For each $v>0$,
+\[
+       \log M_D(rv,\lambda)=G(\lambda v^{1/\kappa}).
+\]
+At $\lambda=1$ let $v\to\infty$ and use~\eqref{rate}. This gives $G(t)\sim r F_D(1)t^\kappa$, and then $F_D(\lambda)=F_D(1)\lambda^\kappa$ at every $\lambda>0$. In particular $F_D(1)$ is common to all limits.
+
+Finally if $G(t)\sim ct^\kappa$, the constant in the second part of~\eqref{gpower} is
+\[
+           c'=(\kappa-1)c(c\kappa)^{-\kappa/(\kappa-1)} .
+\]
+Indeed use exponential Markov at $t=(u/(c\kappa))^{1/(\kappa-1)}$. Under the tilt at $t$, $Y/(c\kappa t^{\kappa-1})$ tends to one in probability by exponential Markov at multipliers $1\pm\epsilon$ with $\epsilon$ small. Apply this last estimate with $u$ replaced by $(1+\delta)u$, undo the tilt on $u<Y<(1+2\delta)u$ and let $\delta\downarrow0$. This gives the matching lower probability bound.
+\end{proof}
+
+\subsection{A test without convergence}
+
+Let $\chi_-,\chi_+$ be the lower and upper \emph{growth indices} of $a_n$. These are the supremum of the lower powers and infimum of the upper powers in quotient bounds as in~\eqref{powers} for $t\ge s$ sufficiently large. Write $\mathcal Y$ for the set of laws of subsequential limits of $L_n(e)$. For a law $\nu\in\mathcal Y$ put $G_\nu(\lambda)=\log\int\exp(\lambda y)\,\nu(\dd y)$.
+
+\begin{main}\label{indices}
+For $k(h)=(1+h)/(2h)$ we have
+\begin{align*}
+ \min_{\nu\in\mathcal Y}\liminf_{\lambda\to\infty}
+       \frac{\log G_\nu(\lambda)}{\log\lambda}&=k(\chi_+),\\
+ \max_{\nu\in\mathcal Y}\limsup_{\lambda\to\infty}
+       \frac{\log G_\nu(\lambda)}{\log\lambda}&=k(\chi_-).
+\end{align*}
+The two indices equal $7/29$ if and only if $G_\nu(\lambda)=\lambda^{18/7+o(1)}$ for every $\nu\in\mathcal Y$.
+\end{main}
+
+\begin{proof}
+Proposition~\ref{late} identifies $\mathcal Y$ with the laws of $H_D(e)$ as $D$ runs over the limits for the given metric. With $q(s)=1/\lambda$, Lemma~\ref{uniform} and~\eqref{fchange} give
+\[
+         G_\nu(\lambda)\asymp 1/W(s)=\sqrt{\lambda/s}.
+\]
+Quotient bounds pass to $q$ at every fixed pair of scales. Thus the lower and upper logarithmic orders lie between $k(\chi_+)$ and $k(\chi_-)$ by taking the powers in these bounds arbitrarily close to the indices. By~\cite[Theorem B and the discussion following it]{Pu}, for each index $h$ there is a limit with $q(s)=s^{h+o(1)}$ as $s\downarrow0$. It realizes $k(h)$ as an actual logarithmic order.
+\end{proof}
+
+\section{An endpoint chosen by its weight}\label{sec:weighted}
+
+Fix $D\in\cD$ and $\lambda>0$. We first construct the distribution that we will read from the stationary heights. For $t>0$ put
+\[
+ K_t(x,y)=\exp\big(-\lambda D_{0,t}(x,y)-tp_D(\lambda)\big),\qquad
+                   K_t f(y)=\sup_x f(x)K_t(x,y).
+\]
+Here $f$ denotes a nonnegative input, unrelated to the kernel defining the original metric. Applications in successive independent layers compose in law. We use stationarity under spatial translations and affine changes of position in the corrected field
+\[
+                   S_{s,t}(x,y)=D_{s,t}(x,y)-\frac{|y-x|^2}{2(t-s)} .
+\]
+In particular $S_{0,t}(x,y)\law Z_t$. The cost field is positively associated, by monotonicity in the original noise and passage to the limit as in~\cite{B}. We recall two estimates for $C_i=i+[-1/2,1/2]^2$, $i\in\Z^2$, from~\cite[\S2]{W}. For $t\ge1$,
+\begin{align}
+ \E K_t(x,y)&\asymp t^{-1}\exp\left(-\lambda |x-y|^2/(2t)\right),
+                                                   \label{point}\\
+ \E\sup_{x\in C_i,\,y\in C_j}K_t(x,y)
+                &\le C t^{-1}\exp\left(-c|i-j|^2/t\right).\label{cell}
+\end{align}
+The constants here and in the contraction below can be taken uniform over our fields and over compact positive intervals of $\lambda$.
+
+For continuous inputs put
+\[
+     f_i=\sup_{C_i}|f|,\qquad
+     \cH(f)=\sum_i f_i,\qquad \cB(f)=\left(\sum_i\sqrt{f_i}\right)^2 .
+\]
+In this section assume $0<\cB(f)<\infty$ and also allow $\delta_0$, the function one at zero and zero elsewhere. Fix $k$ displacements $x_1,\ldots,x_k$ and a bounded test function $\Phi$ on the positive orthant. We require
+\[
+  \widehat\Phi(w_0,\ldots,w_k)
+       =w_0\Phi(w_1/w_0,\ldots,w_k/w_0)
+\]
+to be Lipschitz in the sum norm, with constant at most $J$, where $J\ge1+\|\Phi\|_\infty$. The value at $w_0=0$ is zero. This condition includes compactly supported Lipschitz tests in the open orthant and the constant one.
+
+With $x_0=0$ set $V=K_t f$ and write
+\[
+ \cA_t^\Phi(f)=\E\int_{\R^2}\widehat\Phi\big((V(y+x_i))_{i=0}^k\big)\,\dd y,
+                 \qquad \cF_t(f)=\E\int_{\R^2}V(y)\,\dd y.
+\]
+Thus $\cA_t^\Phi(\delta_0)/\cF_t(\delta_0)$ tests the ratios of the weights at $y+x_i$ to the weight at $y$ under the probability on fields and $y$ with density $K_t(0,y)/\cF_t(\delta_0)$ relative to $\PP\otimes\dd y$. Denote this probability by $\Q_{t,\lambda}^*$. Choosing the field is part of this change of measure.
+
+\begin{lemma}\label{weighted}
+There is a limit
+\[
+       \cP_D^\lambda(\Phi;x_1,\ldots,x_k)
+         =\lim_{t\to\infty}\frac{\cA_t^\Phi(\delta_0)}{\cF_t(\delta_0)} .
+\]
+Writing $\cP=\cP_D^\lambda(\Phi;x_1,\ldots,x_k)$, we have
+\begin{equation}\label{contraction}
+ |\cA_t^\Phi(f)-\cP\cF_t(f)|
+    \le C_k J\exp(-ct)\left(\cH(f)+\sqrt{\cH(f)\cB(f)}\right),\qquad t\ge1 .
+\end{equation}
+The constants are independent of the displacements.
+\end{lemma}
+
+\begin{proof}
+We apply the contraction in~\cite[Lemma 4.1]{W}. By~\cite[Lemma 3.2]{W} and~\eqref{cell},
+\begin{align*}
+ \cF_t(f)&\asymp\cH(f),\\
+ |\cA_t^\Phi(f)-\cA_t^\Phi(g)|&\le C(k+1)J\cH(f-g).
+\end{align*}
+For the latter bound use $|K_t f-K_t g|\le K_t|f-g|$ and translate the integration variable separately for each displacement.
+
+The ratio $g_t(f)=\cA_t^\Phi(f)/\cF_t(f)$ is invariant under integer translations of continuous inputs, homogeneous of degree zero and bounded by $J$. On $\cH(f)=1$ it satisfies $g_{t+s}=Q_{t,s}g_t$ for $s,t\ge1$, where
+\[
+ Q_{t,s}g(f)=\E\left[\frac{\cF_t(K_s f)}{\cF_{t+s}(f)}
+                            g\left(\frac{K_s f}{\cH(K_s f)}\right)\right].
+\]
+This follows from independence of the layers. To recall the precise norm, for normalized $f,g$ put
+\[
+ A(f,g)=\sum_{i,j}\sup_{x\in C_i,\,y\in C_j}
+              |f(x)g(y)-g(x)f(y)|^{1/2}.
+\]
+The contraction uses the oscillation seminorm with denominator
+\[
+ d(f,g)=\sqrt{\min(1,C_0 A(f,g))\big(1+\rho\cB(f)+\rho\cB(g)\big)}
+\]
+for fixed $C_0,\rho>0$. Since $\cH(f-g)\le A(f,g)^2$ by~\cite[\S3]{W}, the initial seminorm of $g_t$ is at most $C_k J$ uniformly for $t\ge1$. The contraction in fixed time steps decreases this to $C_k J\exp(-ct)$, starting at duration between one and one plus the step length.
+
+Under $Q_{t,s}$ starting at $\delta_0$, the mean of $\cB$ is bounded independently of $s,t\ge1$ by the drift estimate of~\cite[\S4.1]{W}. Thus $|g_{t+s}(\delta_0)-g_t(\delta_0)|\le C_k J\exp(-ct)$. Comparing two times to a third at least one unit beyond both proves convergence with this error. Compare any normalized input with $\delta_0$, then undo the normalization to obtain~\eqref{contraction}.
+\end{proof}
+
+We will use tests of logarithms of the ratios, so we record a bound near zero. In the following statement $\lambda=1$.
+
+\begin{lemma}\label{logbound}
+For each $B<\infty$ there is $A<\infty$ such that, uniformly for $t\ge2r$, $|x|\le Br$ and over the given fields,
+\[
+  \Q_{t,1}^*\left(
+     \left|\log\frac{K_t(0,y+x)}{K_t(0,y)}\right|>Ar\right)\to0
+                                             \qquad(r\to\infty).
+\]
+\end{lemma}
+
+\begin{proof}
+The mean of the ratio is one by translation of the integral. For the other tail, expose $f=K_{t-r}\delta_0$ and use a fresh kernel $K_r$ in the last layer. We have $\E\cH(f)\le C$ and $\cF_t(\delta_0)\ge c$ by~\eqref{cell} and~\eqref{point}. If $z\in C_i$ attains the maximum at $y$, bound the weight at $y$ by $f_i L_i(y)$ and use the same $z$ at $y+x$, where
+\[
+          L_i(y)=\sup_{z\in C_i} K_r(z,y),\qquad
+          U_i(y)=\inf_{z\in C_i} K_r(z,y+x).
+\]
+It suffices to show uniformly in $i$ that
+\[
+       \int \E\big[L_i(y)\one_{\{U_i(y)<\exp(-Ar)L_i(y)\}}\big]\dd y=o(1).
+\]
+Indeed the layer is independent of $f$, and we can sum the bounds weighted by $f_i$. The maximum exists by the action bounds, or by the Gaussian summability in~\eqref{cell} for the first and last layers.
+
+Outside $|y-i|\le r$ use~\eqref{cell}. Inside, the contribution of $L_i(y)>\exp(Ar/2)$ tends to zero for large $A$ by~\eqref{cell} at parameter two and boundedness of $p(2)$. The event $U_i(y)<\exp(-Ar/2)$ is increasing in the costs whereas $L_i(y)$ is decreasing. Its probability is $o(1)$ uniformly in this region for large $A$. Indeed the kinetic term is at most $C_B r$, and the supremum of the corrected costs in question is $o_{\PP}(r)$ by~\eqref{powers} and the unit-scale modulus bound of~\cite[\S2]{Mi}, after an affine shift. Association bounds the contribution by $o(1)\int\E L_i(y)\,\dd y=o(1)$, as desired.
+\end{proof}
+
+\section{Reading the endpoint from stationary heights}\label{sec:read}
+
+Let $h$ have the law of $H_D$, independently of a fresh time layer of duration $t$. Write $F=F_D(\lambda)$ and use the same fixed unit vector $e$ as before. Set
+\begin{equation}\label{input}
+     f(x)=\exp\big(-\lambda h(x)+F e\cdot x\big),\qquad V=K_t f.
+\end{equation}
+This time $f$ extends over the whole plane. Since $h$ is sublinear at infinity,~\eqref{cell} gives finite positive values for $V$ and attainment of the maximum, locally uniformly bounded starting positions being sufficient on each compact set of destinations. Indeed the kernel decays at least as a Gaussian in the starting cell eventually almost surely, by Markov's inequality.
+
+The ratios of $f$ are stationary under translations. The ratios of $V$ have exactly the same law. In fact the minimum of $h(x)+D_{0,t}(x,y)$, over $x$, has the law of $h$ modulo constants by~\cite[Theorem A]{R}. Adding the slope $-v=-F e/\lambda$ to the initial condition translates the output argument by $tv$ in law and adds the slope $-v$ there. This follows by completing the square and using the affine invariance of $S$. Thus, with
+\[
+           \mu(z)=\E[1/f(z)]=M_D(|z|,\lambda)\exp(-F e\cdot z),
+\]
+we have $\E[V(y)/V(z)]=\mu(z-y)$.
+
+Select the high endpoint $z$ with a Gaussian weight around $Re$. Put
+\begin{align}
+ \psi_R(z)&=\exp\left(-\frac{(1+F)|z-Re|^2}{2R}\right),\qquad
+ I_R=\int\psi_R(z)\mu(z)\,\dd z,\label{weight}\\
+ B_R^\Phi&=\frac1{I_R}\int\psi_R(z)\,
+                 \E\left[\frac{\widehat\Phi((f(x_i))_{i=0}^k)}{f(z)}\right]\dd z .
+                                                       \label{observer}
+\end{align}
+All quantities in this display can be computed from the law of the heights.
+
+\begin{proposition}\label{palm}
+For every test and displacement list as in Lemma~\ref{weighted},
+\[
+         \lim_{R\to\infty} B_R^\Phi=\cP_D^\lambda(\Phi;x_1,\ldots,x_k).
+\]
+\end{proposition}
+
+The numerator in~\eqref{observer} tests the low endpoint. The reciprocal in the denominator of the ratio would complicate a direct use of~\eqref{contraction}. We separate the time layer near the two ends of the increment, always keeping the same initial heights. After separation the reciprocal is simply a weight on those heights.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\draw[level,->] (-.45,-.04)--(-.45,2.25)node[left]{time};
+\fill[shell] (0,0) rectangle (4,1.92);
+\fill[inward!8] (7,0) rectangle (10.45,1.92);
+\draw[thin](-.1,1.92)--(10.55,1.92);
+\draw[thick](-.1,0)--(10.55,0);
+\draw[very thick,outward] (1,0)--(1.33,.47)--(1.24,.93)--(1.69,1.2)--(1.61,1.62)--(1.79,1.92);
+\draw[very thick,outward] (1.69,1.2)--(2.12,1.48)--(2.3,1.92);
+\draw[very thick,outward] (3.09,0)--(2.85,.56)--(3.13,1.03)--(2.91,1.65)--(3.02,1.92);
+\draw[very thick,inward] (8.18,0)--(8.43,.57)--(8.38,1.05)--(8.7,1.53)--(8.65,1.92);
+\foreach \x in {1.79,2.3,3.02,8.65} \fill (\x,1.92) circle(1.8pt);
+\node[outward] at (2.12,2.28){measure ratios near $y$};
+\node[inward] at (8.65,2.28){weight by $1/V(z)$};
+\node[align=center] at (5.5,.97){separate\\layers};
+\node at (5.23,-.33){common initial profile $h$};
+\end{tikzpicture}
+\caption{At fixed duration $t$ the paths needed near the two endpoints stay in disjoint regions with high probability. The initial values in the two regions need not be independent.}
+\label{fig:decouple}
+\end{figure}
+
+\subsection{Translation of the observation}
+
+We give the estimates for~\eqref{weight}. By~\eqref{rate},
+\[
+ \log\mu(z)=F(|z|-e\cdot z)+o(|z|),\qquad
+        2R(|z|-e\cdot z)=|z-Re|^2-(|z|-R)^2 .
+\]
+Integrating on a unit disk about $Re$ gives $I_R\ge\exp(-o(R))$. For each $\delta>0$ the integral over $|z-Re|>\delta R$ is exponentially small, also with a factor $\exp(C|z-Re|/R)$ for any fixed $C$. Indeed use the identity to retain a factor $\exp(-|z-Re|^2/(2R))$ and absorb the sublinear error there. It follows that
+\begin{equation}\label{shift}
+ \frac1{I_R}\int |\psi_R(z+y)-\psi_R(z)|\mu(z)\,\dd z\to0
+\end{equation}
+uniformly for bounded $y$. On $|z-Re|\le\delta R$ the log ratio is bounded by $C|y|\delta+C|y|^2/R$, and we can send $\delta$ to zero.
+
+For use with unbounded $y$ we have also, for all large $R$,
+\begin{equation}\label{global}
+ \frac1{I_R}\int\psi_R(z)\mu(z-y)\,\dd z\le C\exp(C|y|).
+\end{equation}
+For $|y|\le R$ change variables and use the weight ratio on $|z-Re|\le C_1R$. Outside this region the added linear term in $|z-Re|$ is absorbed by the Gaussian for $C_1$ sufficiently large. For $|y|>R$ use $\mu(z-y)\le C\exp(C|z|+C|y|)$ directly. In particular~\eqref{shift} and stationarity show that
+\begin{equation}\label{shifted}
+ B_R^\Phi=\frac1{I_R}\int\psi_R(z)
+ \E\left[\frac{\widehat\Phi((V(y+x_i))_{i=0}^k)}{V(z)}\right]\dd z+o(1)
+\end{equation}
+for fixed $t$, uniformly for bounded $y$. Here $\widehat\Phi$ is homogeneous of degree one.
+
+\subsection{Two copies of the last layer}
+
+Let $V^+$ use the same $f$ but a time layer independent of that for $V$ and independent of $h$. In this subsection constants can depend on $t\ge1,\lambda$ and the displacements.
+
+\begin{lemma}\label{separate}
+For $d=|y-z|$,
+\[
+ \left|\E\frac{\widehat\Phi((V(y+x_i))_{i=0}^k)}{V(z)}
+        -\E\frac{\widehat\Phi((V(y+x_i))_{i=0}^k)}{V^+(z)}\right|
+                             \le CJ\exp(-cd^2).
+\]
+\end{lemma}
+
+\begin{proof}
+We first record moment bounds. For any fixed $a>0$,
+\begin{equation}\label{mom}
+    \E\sup_{x\in C_i}(f(x)/f(z))^a\le C_a\exp(C_a|i-z|),\qquad
+    \E\exp(a Z_t)<\infty .
+\end{equation}
+For the first, use~\eqref{tails} from $z$ to $i$ and then dyadic chaining in $C_i$. At mesh $2^{-j}$ use threshold $u2^{-\gamma j}$ for neighbors with $0<\gamma<1-1/p_0$. The failure probabilities sum to at most $C\exp(-c u^{p_0})$ for $u$ large. For the second, bound $Z_t$ above by the sum of independent axial costs on $m$ equal time intervals. Their exponential norms are at most $Cq(t/m)$ by~\cite{Pu}, so $m$ large suffices.
+
+Using $V(z)\ge f(z)K_t(z,z)$, these estimates give
+\begin{equation}\label{two}
+        \E\big[(V(y)/V(z))^2+(V(y)/V^+(z))^2\big]\le C\exp(Cd).
+\end{equation}
+Indeed sum the bounds for the numerator over starting cells, using~\eqref{cell} at higher tilts for the fourth moments,~\eqref{mom} and Cauchy--Schwarz. The Gaussian decay in $|i-y|$ absorbs the exponential growth in $|i-z|$ up to the factor on the right.
+
+Next consider evaluation at a single $w$. Except with probability $C\exp(-cL^2)$, every maximizing start is within $L/4$ of $w$ and all the corresponding optimal paths stay in the ball of radius $L$ about $w$. To see the first assertion, compare with the start $w$. The expected weight divided by $f(w)$ from starts outside $L/4$ is at most $C\exp(-cL^2)$ by~\eqref{mom} and~\eqref{cell}. The weight $K_t(w,w)$ has finite inverse moments. Markov's inequality with an intermediate threshold $\exp(-c' L^2)$ gives the assertion.
+
+For the path assertion, a first visit to the sphere would split the path into two pieces each with displacement at least $3L/4$. For each piece, outside an event of probability $C\exp(-cL^2)$ all such costs are greater than $\eta L^2$ for a small fixed $\eta>0$. Indeed the endpoints lie in the ball of radius $L$. Sum over their unit cells and use the space and time window estimate of~\cite[\S3.2]{E}. For arbitrary ordered time ends in $[0,t]$ and spatial cells $i,j$ it bounds the expected supremum of the exponential of minus the cost by $C_t\exp(-c_t|i-j|^2)$, by a finite covering in time. Thus the assertion follows by taking $\eta$ small. The starting advantage $\lambda^{-1}\log(f(x)/f(w))$ on the inner ball and the direct cost $D_{0,t}(w,w)$ are each at most $\eta L^2/2$ with the same probability bound by~\eqref{mom}. The excursion cannot be optimal.
+
+For large $d$ take two disjoint closed balls of radius $d/3$ centered at $y,z$. The data of actions confined to them are independent~\cite[\S3]{B}, see also~\cite[\S3.1]{E}. Complete each set of data separately by its conditional law to give two independent layers, independently of $h$. Use the first layer for the list at $y$ and the second for $z$. In the original layer and the two new layers the relevant paths are confined except with probability $C\exp(-cd^2)$, by the preceding argument with $L=d/5$ and fixed shifts. On the common good event the ratios agree. All these couplings use the countable encoding of compact action sublevels in~\cite{B}, and completed probabilities for path existence. Apply~\eqref{two} and Cauchy--Schwarz, enlarging the constant for bounded $d$.
+\end{proof}
+
+\subsection{Truncating the initial profile}
+
+For a function $G$ of the input define the positive linear functional
+\[
+  \cL_R G=\frac1{I_R}\int\psi_R(z)
+      \E_h\left[G(f)\,\E_K\big[1/V(z)\mid f\big]\right]\dd z .
+\]
+It depends on $t$. Here $\E_K$ averages only the time layer. Lemma~\ref{separate} and~\eqref{shifted} imply, for fixed $t$ and uniformly for bounded $y$,
+\begin{equation}\label{lin}
+ B_R^\Phi=\cL_R\left(\E_K\widehat\Phi((V(y+x_i))_{i=0}^k)\right)+o(1).
+\end{equation}
+In fact the integral of the error divided by $I_R$ tends to zero by Gaussian decay and $I_R\ge\exp(-o(R))$. For the constant test one, the left side equals one. In addition
+\begin{equation}\label{dom}
+ \cL_R(\E_K V(y))\le C_t\exp(C_t |y|)
+\end{equation}
+for all $y$ and sufficiently large $R$, by~\eqref{global}. For the error here use Gaussian decay when $|y|\le R/2$ and absorb $I_R^{-1}$ in the exponential otherwise.
+
+Testing $V(i)$ at a maximizing point of $f$ in $C_i$, using~\eqref{point}, gives $\E_K V(i)\ge c f_i/t$. Consequently
+\begin{equation}\label{cellin}
+ \limsup_{R\to\infty}\cL_R f_i\le Ct,\qquad
+             \cL_R f_i\le C_t\exp(C_t|i|).
+\end{equation}
+The first constant is independent of $i,t$. The second bound permits passage of the limit superior through Gaussian sums for each fixed $t$.
+
+\begin{proof}[Proof of Proposition~\ref{palm}]
+Let $Q_L=[-L,L]^2$ for $L\ge1$. Multiply $f$ by a continuous cutoff equal to one on $Q_L$ and zero outside $Q_{L+1}$, between zero and one everywhere, to obtain $f_L$. We claim that for $b=1+\max_i|x_i|$,
+\begin{equation}\label{boundary}
+ \limsup_{R\to\infty}\left|B_R^\Phi-
+         \frac{\cL_R\cA_t^\Phi(f_L)}{|Q_L|}\right|
+                       \le C_k J\,\frac{t(b^2+t)}L.
+\end{equation}
+Average~\eqref{lin} over $y\in Q_L$. Inside the square the error in using the cutoff is bounded by the Lipschitz constant times the sum over shifts of the contributions from starts outside $Q_L$. Outside the square, to extend the terminal integral to the whole plane, use $J K_t f_L(y)$.
+
+Here are the counting details. For each shift write $y+x_i\in C_j$ and let $C_l$ be the starting cell. The two types of error are each bounded after taking the limit superior by a sum of terms
+\[
+           C J\exp(-c|j-l|^2/t)
+\]
+before division by $|Q_L|$, by~\eqref{cell} and~\eqref{cellin}. In the inner error $C_l$ meets the exterior and $C_j$ meets $Q_L+x_i$. In the outer error $C_l$ meets $Q_{L+1}$ and $C_j$ meets the exterior, with shift zero. In either case, for fixed $m=j-l$ there are at most $CL(b+|m|)^2$ possible $l$, by counting cells within distance $C(b+|m|)$ of the boundary. This also gives summable domination for fixed $L,t$ with the second bound of~\eqref{cellin}. Summation over $m$ proves~\eqref{boundary}.
+
+Now $\sqrt{\cH(f_L)\cB(f_L)}\le CL\cH(f_L)$ by Cauchy--Schwarz, and $\limsup_R\cL_R\cH(f_L)\le CtL^2$. Apply~\eqref{contraction} and use~\eqref{boundary} also with the constant test one. We obtain
+\[
+    \limsup_{R\to\infty}|B_R^\Phi-\cP|
+              \le C_k J\left(\frac{t(b^2+t)}L+tL\exp(-ct)\right).
+\]
+The left side is independent of $t,L$. Take $L=t^4$ and let $t\to\infty$.
+\end{proof}
+
+\section{Recovering an ordinary trip}\label{sec:ordinary}
+
+We now have, from the law of $H_D$, the pressure and the limiting tests $\cP_D^\lambda$ at every positive $\lambda$. The displacement list in Proposition~\ref{palm} is fixed when sending $R$ to infinity. We may choose a new list for each $\lambda$. The next step uses large $\lambda$ and displacements of order $u_\lambda$ in~\eqref{F}.
+
+For a function $g$ on the plane write $\Pi g$ for $g$ minus the affine function interpolating its values at $0,e_1,e_2$, with $e_1,e_2$ the two coordinate vectors. We will apply $\Pi$ to finite lists that include these points.
+
+\begin{proposition}\label{recover}
+The law of
+\[
+                \Pi\big[z\mapsto S_{0,1}(0,z)\big]
+\]
+is determined by that of $H_D$.
+\end{proposition}
+
+\begin{proof}
+Choose $\varepsilon$ with $q(\varepsilon)=1/\lambda$, write $r=1/\varepsilon$, and let $D_*=D^{[\varepsilon]}$ have pressure $p_*$. Thus
+\[
+    c r^\alpha\le\lambda\le C r^\beta,\qquad
+    p_*(a)=\varepsilon p_D(\lambda a),\qquad
+    u_\lambda=\sqrt{2p_*'(1)r/\lambda}.
+\]
+Time, space and cost in the new units are multiplied by $r,\sqrt{r\lambda}$ and $\lambda$, respectively. Under this change $\cP_D^\lambda$ is $\cP_{D_*}^1$ with displacements multiplied by $\sqrt{r\lambda}$. This follows directly by changing the integration variable in the ratio in Lemma~\ref{weighted}. The Jacobian cancels.
+
+Fix a finite list of $z$ including the interpolation points, and use the displacements
+\begin{equation}\label{observe}
+        x(z)=u_\lambda e+z,\qquad
+        x_*(z)=\sqrt{2p_*'(1)}\,r e+\sqrt{r\lambda}\,z
+\end{equation}
+in the respective units. All $|x_*(z)|\le B r$ for some fixed $B$ and all large $\lambda$. At a finite duration $T=Mr$ in the new units, where $M\ge2$ is a fixed integer, take the law $\Q_{T,1}^*$ of Section~\ref{sec:weighted} for $D_*$. Denote the ratios at displacements $x_*(z)$ by $U(z)$.
+
+\paragraph{The moving endpoint.}
+Under this law $y$ has the centered Gaussian law with covariance $T$ times the identity by~\eqref{point} and the exact kinetic correction. Given $y$, the corrected field shifted to end at $y$ has the law under the ordinary exponential tilt by $\exp(-D_{*,0,T}(0,0))$ normalized to mean one. Indeed translate by the velocity $y/T$ in the corrected field. Thus the list of negative logarithms has the law
+\begin{equation}\label{affine}
+ -\log U(z)\ \law\
+ D_{*,0,T}(0,x_*(z))-D_{*,0,T}(0,0)+y\cdot x_*(z)/T
+\end{equation}
+under that tilt and an independent Gaussian $y$. The last term is affine in $z$.
+
+\paragraph{The ordinary continuation.}
+Under the finite law just defined, for every fixed $M\ge2$,
+\begin{equation}\label{cont}
+    \Pi\left[z\mapsto -\frac{\log U(z)}{\lambda}-\frac{|z|^2}2\right]
+              \ \Longrightarrow\ \Pi\big[z\mapsto S_{0,1}(0,z)\big]
+                                \qquad(\lambda\to\infty).
+\end{equation}
+We explain the use of~\cite[Theorem D]{E} here. A fast trip has duration $T$, tilt one, and departure fraction $1-1/M$. The observation is at terminal fraction one, with zero tangential shift. The center in the new units is the first term of $x_*(z)$ in~\eqref{observe}. The ordinary field in units of duration $T$ is exactly $D^{[M]}$. Its space and cost units relative to $D_*$ are $\sqrt{r\lambda}W(M)$ and $\lambda q(M)$. Thus in that theorem the argument of the residual field is $z/W(M)$. Its limiting time gap is $1/M$ in $D^{[M]}$. Multiplying the residual by $q(M)$ gives precisely the law of $S_{0,1}(0,z)$, by~\eqref{units} and the invariances of the field.
+
+The random centering removed in that theorem consists of the prefix cost and a kinetic term from the selected departure at time $s_*$. Its nonaffine part after division by $\lambda$ is
+\[
+            \frac{r |z|^2}{2(T-s_*)},\qquad
+                 (T-s_*)/r\longrightarrow1
+\]
+in probability. This proves~\eqref{cont} using~\eqref{affine}. We use here the uniform version for varying small units described in~\cite[Lemma 2.1]{Sl}. More explicitly the separation required there is between $T^{2/3}$ and the ordinary width $\sqrt{r\lambda} W(M)$, bounded by $C_M T^{(1+\beta)/2}$ with $\beta<1/3$. The spacing estimate of~\cite[\S7]{E} tends to zero uniformly with this gap, and the remaining kernel and modulus estimates are uniform at tilt one. No limit of $D_*$ is being assumed.
+
+\paragraph{Passing from the finite law to the observed tests.}
+Take a bounded Lipschitz test $g$ of the left side of~\eqref{cont}. We cannot apply Lemma~\ref{weighted} directly to logarithms at zero. By Lemma~\ref{logbound}, for a fixed sufficiently large $A$ the list satisfies $|\log U(z)|\le Ar$ with probability tending to one uniformly in $M\ge2$. The bounds in~\eqref{powers} give universal choices within any two families being compared. To ensure the observable uses only common data, write
+\[
+                             b_\lambda=\lambda u_\lambda^2 .
+\]
+By the pressure formula above, $b_\lambda=2p_*'(1)r\asymp r$. Multiply the test by a cutoff in each log coordinate, one on $[-A' b_\lambda,A' b_\lambda]$ and zero outside twice that interval, linear in between. Take $A'$ so the inner interval contains $[-Ar,Ar]$. The resulting function $\Phi_\lambda$ of the positive ratios satisfies the condition of Lemma~\ref{weighted} with
+\[
+                          J\le C_g\exp(C A' b_\lambda).
+\]
+Indeed on the support, the derivative of the logarithm is bounded by $\exp(2A'b_\lambda)$ and every ratio is at most the same number. In the homogeneous function the derivative in the anchor weight uses at most one further factor of the ratios. This estimate also follows by approximation for Lipschitz tests.
+
+Choose $M$ so large that $J\exp(-cMr)\to0$ for the contraction constant at tilt one in the two families. Then~\eqref{contraction} and~\eqref{point} show that
+\[
+        \cP_D^\lambda\big(\Phi_\lambda;(x(z))_z\big)
+           \ \longrightarrow\ \E\,g\big(\Pi[S_{0,1}(0,\cdot)]\big)
+\]
+on the given list. Everything on the left is common to two fields with the same stationary profile law. In particular neither $r$ nor the choice of a small time unit is needed to specify the test. Finite lists suffice by continuity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{inverse}]
+For $g(z)=S_{0,1}(0,z)$, the laws of $g(ne_i)$ are the same for all positive integers $n$ and have finite exponential norm. Thus almost surely $g(ne_i)/n\to0$ for both $i$. It follows that
+\[
+             g(e_i)-g(0)=-\lim_{n\to\infty}(\Pi g)(ne_i)/n .
+\]
+This recovers $g-g(0)$ from $\Pi g$. Add back $|z|^2/2$. By Proposition~\ref{recover} the relative profiles $D_{0,1}(0,\cdot)-D_{0,1}(0,0)$ agree in law for the two fields. Theorem B of~\cite{Sl} gives equality in law of the fields.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{patch}]
+If the fields converge, Proposition~\ref{late} gives convergence of the profiles for every choice of $N$. Conversely, convergence of the observations for pairs in $E$ implies~\eqref{reg} by Theorem~\ref{scalar}. Thus every limit has the same $q(s)=s^\chi$ and $W(s)=s^\xi$.
+
+Let $D,\widetilde D$ be two limits. For every $s>0$ the two fields in units of duration $s$ are again limits. By Proposition~\ref{late} their stationary profiles have the same joint increments in law on $E$. Hence $H_D,H_{\widetilde D}$ have the same joint increments in law on $s^\xi E$ for each $s>0$, and also on each translate, by stationarity of the increments.
+
+Every finite list lies in such a translate for some $s$. Indeed take a subset $E_0\subset E$ of finite positive area. For points $z_1,\ldots,z_k$ the intersection of the sets $E_0-s^{-\xi}z_i$ has area tending to $|E_0|$ by continuity of translations in $L^1$. Applying this with zero included in the list proves equality in law of the anchored profiles. By Theorem~\ref{inverse} the two limit fields agree in law. Tightness now gives convergence, and~\eqref{units} gives the scaling relation.
+\end{proof}
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{BSS} O.~Busani, T.~Sepp\"al\"ainen and E.~Sorensen, \emph{The stationary horizon and semi-infinite geodesics in the directed landscape}, \href{https://arxiv.org/abs/2203.13242}{arXiv:2203.13242}.
+\bibitem{DZ} D.~Dauvergne and L.~Zhang, \emph{Characterization of the directed landscape from the KPZ fixed point}, \href{https://arxiv.org/abs/2412.13032}{arXiv:2412.13032}.
+\bibitem{LT} G.~Last and H.~Thorisson, \emph{Invariant transports of stationary random measures and mass-stationarity}, \href{https://arxiv.org/abs/0906.2062}{arXiv:0906.2062}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{Br} \emph{Brownian bridges for unusually fast trips}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/2644206dadf212aabce676833e4053604f744331/papers/bridges-v1/bridges.pdf}{Companion manuscript, version~1}.
+\bibitem{Mi} \emph{Geodesic midpoints in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/c0710d483dc9549418ae42d5779513ec1088750e/papers/midpoints-v1/midpoints.pdf}{Companion manuscript, version~1}.
+\bibitem{W} \emph{Sharp probabilities of early arrival}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/1a7da77aa12bee576e9f63fe933d19315277c42a/papers/wedges-v1/wedges.pdf}{Companion manuscript, version~1}.
+\bibitem{E} \emph{Fluctuations at the edge of a fast trip}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/27cfe4e9be084fbbb69d1ff7d3c4137bf68a5e42/papers/edge-v1/edge.pdf}{Companion manuscript, version~1}.
+\bibitem{Pa} \emph{When two height profiles determine a directed metric}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/77e7558af8ce3570a6f627a44669415d1a5f5556/papers/pairs-v1/pairs.pdf}{Companion manuscript, version~1}.
+\bibitem{R} \emph{Stationary profiles and directions in two transverse dimensions}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/ef9522f87d388999730040fd5ab39b5c5dcadcf6/papers/rays-v1/rays.pdf}{Companion manuscript, version~1}.
+\bibitem{Hi} \emph{A large spatial increment of a stationary profile}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/bc63fef46d6f40591d52fc75b242c282a1c680d4/papers/hills-v1/hills.pdf}{Companion manuscript, version~1}.
+\bibitem{Sp} \emph{The midpoint problem for isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/bd56503d1693db39553e0fc9e3b44ef074fbd8f9/papers/spokes-v1/spokes.pdf}{Companion manuscript, version~1}.
+\bibitem{Sl} \emph{One spatial profile determines the directed metric}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/2ee7bbaf713ea4025f5673ad364726cacc3ebc67/papers/slice-v1/slice.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
