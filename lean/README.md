@@ -76,6 +76,8 @@ The [comparison under rotation](docs/TiltComparison.md) identifies the change in
 
 The [law of the corrected field](docs/ShearInvariance.md) is invariant under every affine spatial shift at rational times. The proof transfers the [symmetry of the limit](docs/LimitingSymmetry.md) from finite vectors of observations.
 
+A [criterion for independence](docs/ApproximateIndependence.md) reduces independence of restrictions of the limiting field to independent approximations for finite sets of observations.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -107,8 +109,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 186 additional modules and axiom checks of their
-517 public declarations bring the totals to 993 and 3,704.
+Targeted replay of 193 additional modules and axiom checks of their
+528 public declarations bring the totals to 1,000 and 3,715.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
