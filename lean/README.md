@@ -169,6 +169,8 @@ at near records.
 
 [Uniform cell moments](docs/ScaledMoments.md) control the rescaled costs over both endpoint balls at every positive exponential order. The estimates hold for arbitrarily short rational intervals.
 
+[Variance and changes of scale](docs/GaugeBounds.md) gives the two-sided comparison for the fluctuation scale of the limiting rational fields. The lower estimate uses a uniform chance of negative cost at near records. The upper estimate uses resampling in disjoint time intervals.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -208,8 +210,8 @@ the earlier replay. All 420 additional modules compiled and passed kernel
 replay, including the renamed declarations in the upper-bound branch.
 The static check now rejects duplicate names across branches.
 
-Targeted replay of 93 additional modules and axiom checks of their
-658 public declarations bring the totals to 1,320 and 5,063.
+Targeted replay of 122 additional modules and axiom checks of their
+770 public declarations bring the totals to 1,349 and 5,175.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
