@@ -124,6 +124,8 @@ The [partition sums](docs/ActionMinimum.md) characterize point costs. A [cumulat
 
 For [compact sets of paths](docs/ActionExhaustion.md), the action test reduces to the [sum over consecutive steps](docs/MeshAction.md) of increasingly fine [rational meshes](docs/FactorialMesh.md). This includes equality at the threshold.
 
+For [short steps](docs/ShortTubes.md), the [noise near a prescribed region](docs/SpatialRegion.md) suffices up to an explicit [error estimate](docs/RegionalStepBound.md). It holds for [all admissible paths on a mesh](docs/RegionalGrid.md) and gives a [measurable regional approximation to their minimum](docs/RegionalCost.md).
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -155,8 +157,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 378 additional modules and axiom checks of their
-904 public declarations bring the totals to 1,185 and 4,091.
+Targeted replay of 383 additional modules and axiom checks of their
+944 public declarations bring the totals to 1,190 and 4,131.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
