@@ -233,6 +233,10 @@ The [conditional crossing estimate](docs/ResampledLowering.md) gives a uniform p
 
 The [path comparison](docs/MarkTransfer.md) transfers an entire path in either direction between the original and modified fields. It preserves the portions outside the time interval and gives a common bound for both the added cost and the displacement of the replacement.
 
+The [meeting argument](docs/ForcedMarks.md) forces the two competing
+families to meet after a successful change. The resulting counting
+estimate gives the total unsigned mass in Section 8 of Braids.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -286,8 +290,8 @@ previous sources and compiled fingerprints, then compiled and replayed
 379 additional modules. A single import of all 1,971 modules checked
 the axiom dependencies of 7,757 declarations, including `FPP3.ready_rows`.
 
-Targeted replay of 23 additional modules and axiom checks of their
-102 public declarations bring the totals to 1,994 and 7,859.
+Targeted replay of 44 additional modules and axiom checks of their
+180 public declarations bring the totals to 2,015 and 7,937.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean

@@ -1,0 +1,7 @@
+# The meeting mark and the total mass
+
+Theorem `ControlledMove.marked` turns a successful conditional change into the mark used for counting. Starting from the two disjoint near minimizers, `ControlledMove.saving` joins each of their prefixes to the cheap crossing. Its gain is measured against the original minimum for that family. The prefixes give separation up to the left face of the outer interval. Conversely any path close enough to either new minimum must use a cheap segment in the inner layer. Restoring that segment in the fresh field bounds the position at the right face. The fast meeting property then rules out separation up to that face.
+
+`MarkLaw` and `ProfilePowers.prepare` implement the order of the choices. The probability of a successful mark is uniform over the chosen near records. Outside an event of probability at most $h^{16}$, every site of positive mass admits a prescribed fraction of ready radii, with the renewal estimate available for any Borel condition forced by success. `RecordedRows` retains the corresponding near records for later stability estimates.
+
+`PreparedRows.charged` bounds the mass of a test that forces an event of probability at most $h^u$ at each ready fine radius. The power after counting is $u-51\eta/20$. With the whole sample space as the event, `PreparedRows.total` gives the total unsigned mass bound in Section 8 of the braids manuscript.
