@@ -114,6 +114,8 @@ The [spatial covariance](docs/FlatCovariance.md) is continuous and positive at t
 
 At finite records the [regional approximation](docs/RegionalProxy.md) agrees with passage time wherever near-minimizers have room to spare. The [translated tube estimate](docs/ShiftedTube.md) controls this error for a [countable observation of the metric](docs/TubeObservation.md). For [centers moving apart](docs/IndependentTubes.md) the approximations are independent and the errors tend to zero in probability.
 
+A [diagonal choice of records](docs/ShiftedSamples.md) and the tube construction give [independent copies](docs/SeparatedSubsequence.md) along a subsequence of any finite family of translations whose pairwise distances tend to infinity.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -145,8 +147,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 309 additional modules and axiom checks of their
-747 public declarations bring the totals to 1,116 and 3,934.
+Targeted replay of 318 additional modules and axiom checks of their
+760 public declarations bring the totals to 1,125 and 3,947.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
