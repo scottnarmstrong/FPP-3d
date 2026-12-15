@@ -26,7 +26,7 @@ The threshold may depend on the metric. The random metric integrates $\sigma(f*\
 
 **Scaling limit.** [Palm, Theorem A](papers/palm-v1/palm.pdf) proposes that convergence in law of a single normalized difference between two late arrivals would imply existence of the exponent. Under this hypothesis $7/29$ would give a limiting tail with power $18/11$ in its exponential decay. Joint convergence of these differences on any patch of positive area would imply convergence of the whole metric by [Palm, Theorems B and C](papers/palm-v1/palm.pdf#page=2). An alternative criterion in [Slice](papers/slice-v1/slice.pdf) uses observations on a plane at distance $n$. Both convergence hypotheses remain open.
 
-**Cubic lattice.** Assume independent, identically distributed useful edge times with a supercritical proportion of finite edges. Write $\chi_-$ and $\chi_+$ for the lower and upper limits of $\log a(n)/\log n$ in a fixed direction. [Levels, Theorems A and B](papers/levels-v1/levels.pdf#page=2) now give the following proposed bounds.
+**Cubic lattice.** Assume independent, identically distributed useful edge times with a supercritical proportion of finite edges. Write $\chi_-$ and $\chi_+$ for the lower and upper limits of $\log a(n)/\log n$ in a fixed direction. [Levels, Theorems A and B](papers/levels-v1/levels.pdf#page=2) and [Locks, Theorem C](papers/locks-v1/locks.pdf#page=3) give the following proposed bounds.
 
 | Direction | Lower bound on $\chi_-$ | Upper bound on $\chi_+$ |
 | --- | ---: | ---: |
@@ -36,17 +36,17 @@ The threshold may depend on the metric. The random metric integrates $\sigma(f*\
 | Two-sided quadratic growth | $\ge 40000/879999>1/22$ | $\le 1/3$ |
 | Contact direction of almost every normal | $\ge 40000/879999>1/22$ | $\le 1/3$ |
 
-**Comparison with earlier distances** now holds in the proposed proofs for every direction, uniformly, without any condition on the shape. For each $\eta>0$ and all sufficiently large $n$,
+**Growth between arbitrary distances.** [Locks, Theorem A](papers/locks-v1/locks.pdf#page=2) proposes the following comparison in **every lattice dimension at least two**, uniformly in direction and without a shape assumption. For some $0<\sigma\le\beta<1$ and all sufficiently large $N\ge n$,
 
 $$
-a(n)\ge n^{-\eta}\sup_{1\le t\le n}a(t).
+c(N/n)^\sigma\le \frac{a(N)}{a(n)}\le C(N/n)^\beta.
 $$
 
-The same result is proposed for every lattice dimension at least two. The numerical improvements on the cubic lattice come from applying this comparison to [the volume bound of Ports](papers/ports-v1/ports.pdf#page=3) and [the count in Relays](papers/relays-v1/relays.pdf#page=12). Under full quadratic lower support the previous lower power was above $1/29$. Whether there is quadratic lower support on an axis is open here.
+On the cubic lattice the proposed lower power $\sigma$ is strictly above $72000/3275999$ uniformly. Under two-sided quadratic growth one can take every $\sigma<40000/879999$. The upper powers in the table concern the logarithmic exponent measured from the origin. Whether there is quadratic lower support on an axis is open here.
 
 Write $F(v)$ for the gap above the tangent plane at transverse displacement $v$. The symmetric section is given by $F(v)+F(-v)\le s$. The numbers $\theta$ and $\Delta$ are the lower limits of the logarithms of its inradius and area, respectively, divided by $\log s$ as $s$ decreases to zero. [Levels, Theorem C](papers/levels-v1/levels.pdf#page=3) controls the cost of a large turn in either direction at a fluctuation record. [Ports, Theorem B](papers/ports-v1/ports.pdf#page=2) gives $\chi_+\le (1-\theta)/(2-\theta)$ even if the narrowest direction changes with scale.
 
-The shape result in [Relays](papers/relays-v1/relays.pdf#page=12) gives $C^{1,\alpha}$ regularity for some $\alpha>1/21$. [Breadth, Theorem A](papers/breadth-v1/breadth.pdf#page=2) proposes uniform convexity with a power modulus in every $d\ge2$. The proof gives no numerical value for the modulus exponent.
+The shape result in [Relays](papers/relays-v1/relays.pdf#page=12) gives $C^{1,\alpha}$ regularity for some $\alpha>1/21$. [Breadth, Theorem A](papers/breadth-v1/breadth.pdf#page=2) proposes uniform convexity with a power modulus in every $d\ge2$. [Locks](papers/locks-v1/locks.pdf#page=2) also gives $F(-v)\le C F(v)$ for small $v$ and bounds $F(hv)/F(v)$ between powers of $h$ with exponents strictly larger than one. The proof gives no numerical value for the modulus exponent.
 
 Use the regularized time for $a(n)$ or assume the [moment condition on page 2](papers/bypass-v1/bypass.pdf#page=2). When some edge times are infinite, the endpoints are projected onto the infinite cluster as specified in the paper. The lower bounds also hold for the spread of the distribution without a moment assumption. These results include graph distance on that cluster for $p_c<p<\vec p_c$.
 
@@ -72,6 +72,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Locks v1](papers/locks-v1/locks.pdf) proposes two-sided power growth of the square root of the variance between arbitrary distances, without a shape assumption, in every lattice dimension at least two. The same paper compares the two sides of every tangent section and gives two-sided estimates on geodesic wandering at the prescribed distance.
 - [Levels v1](papers/levels-v1/levels.pdf) proposes comparison with the earlier maximum in every direction for useful lattice laws. It derives fast trips from slow ones using disjoint bands of passage levels. See the [finite graph checks](checks/levels.py).
 - [Ramp v1](papers/ramp-v1/ramp.pdf) proposes an Airy correction of order $R^{1/3}$ to the log probability of a height difference of order $R$. On a path experiencing this rare event, the two directions of motion can be used to test the ordinary exponent. See the [finite checks](checks/ramp.py).
 - [Palm v1](papers/palm-v1/palm.pdf) studies late arrivals. Convergence of one normalized difference between two arrival times would imply a fluctuation exponent. Joint convergence on a patch of positive area would determine the scaling limit.
@@ -131,6 +132,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Locks v1](papers/locks-v1/locks.pdf) | [TeX](papers/locks-v1/locks.tex) · [OTS](papers/locks-v1/locks.pdf.ots) · [Report](papers/locks-v1/report.json) | 2026-12-15 21:49:51 | Pending |
 | [Levels v1](papers/levels-v1/levels.pdf) | [TeX](papers/levels-v1/levels.tex) · [OTS](papers/levels-v1/levels.pdf.ots) · [Report](papers/levels-v1/report.json) | 2026-12-15 20:49:11 | Pending |
 | [Ramp v1](papers/ramp-v1/ramp.pdf) | [TeX](papers/ramp-v1/ramp.tex) · [OTS](papers/ramp-v1/ramp.pdf.ots) · [Report](papers/ramp-v1/report.json) | 2026-12-15 19:46:07 | 980319 |
 | [Palm v1](papers/palm-v1/palm.pdf) | [TeX](papers/palm-v1/palm.tex) · [OTS](papers/palm-v1/palm.pdf.ots) · [Report](papers/palm-v1/report.json) | 2026-12-15 18:13:06 | 980313, 980314 |
@@ -191,6 +193,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+369e5cf5baa02a97e958c871f699016cf1c1fe0cdaea26b5406d12a6e10717b5  papers/locks-v1/locks.pdf
 221d7617de7e819fa712b1cfee477e080618e9b81f92c63335a161c69992d74b  papers/levels-v1/levels.pdf
 11efd7f4879ceedac3f3c686e0c5eede05d0c77d916d5aabc194dd96f9c625a8  papers/ramp-v1/ramp.pdf
 ca12653f9d1d2d4defbf36e865ab65aa160392712d2ab51f7b3364c287b096c5  papers/palm-v1/palm.pdf

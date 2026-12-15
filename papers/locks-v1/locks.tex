@@ -1,0 +1,1058 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Growth of lattice fluctuations between arbitrary distances}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Growth of lattice fluctuations}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\setcounter{tocdepth}{1}
+
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tfin}{T^{\mathrm{fin}}}
+\newcommand{\Reg}{T^*}
+\newcommand{\high}{\mathsf H}
+
+\newcommand{\env}{\mathcal A}
+\newcommand{\B}{\mathbb B}
+
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\price}{\mathcal B}
+\newcommand{\oo}{\mathsf O}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Growth of fluctuations between arbitrary distances\\[2pt]
+  in lattice first-passage percolation\par}
+\end{center}
+
+\begin{abstract}
+We compare fluctuations at any two sufficiently large distances on the same ray. The square root of the variance grows between two positive powers of their ratio, uniformly in direction. We assume a useful law on the lattice with a supercritical proportion of finite edges, and use projected endpoints when necessary. We deduce two-sided power bounds for the change in height above every tangent plane of the limit shape. In each transverse coordinate we identify the scale of geodesic wandering at every large distance. The main construction changes the cost of a long trip by making many local changes, each of which can be priced separately. Two short, fast paths on either side of a change let us exchange routes. We prove that a competitor arriving from the side can be diverted to the original minimizing path. This permits the use of an ordered counting argument without any curvature hypothesis. The proof uses the estimates at record distances and the counting inequalities of companion manuscripts.
+\end{abstract}
+\tableofcontents
+
+\section{Results}
+
+Let $d\ge2$ and give the undirected nearest-neighbor edges of $\Z^d$ independent times with common law $\nu$ on $[0,\infty]$. Write $a=\inf\supp\nu$. Assume
+\begin{equation}\label{law}
+ \nu([0,\infty))>p_c,\qquad
+ \nu(\{a\})<
+ \begin{cases}
+  p_c & a=0,\\
+  \vec p_c & a>0.
+ \end{cases}
+\end{equation}
+Here $p_c,\vec p_c$ are the bond and oriented bond thresholds. The second condition is usefulness.
+
+Write $T(x,y)$ for the infimum of path times. For sufficiently large fixed $B$ let $x^*$ be the nearest site to $x$ on the infinite cluster of edges with times at most $B$, using lattice distance and lexicographic ties. Define $x^{\rm fin}$ in the same way using all finite edges and put
+\[
+          \Reg_z=T(0^*,z^*),\qquad \tfin_z=T(0^{\rm fin},z^{\rm fin}).
+\]
+For a law on $[0,\infty)$ the second time equals $T(0,z)$. Let $\mu$ be the time constant, given on lattice vectors by $\lim_{m\to\infty}\E\Reg_{mz}/m$. See Cerf and Th\'eret~\cite{CT} and~\cite{By}. We use differentiability and strict convexity from~\cite{By,Br}.
+
+\subsection{Growth along a ray}
+
+Fix $\mu(e)=1$ and write $g=\nabla\mu(e)$. With a fixed nearest-site rounding in ordinary distance put
+\[
+   z_n=\ce{ne},\qquad a_e(n)=\svar{\Reg_{z_n}},\qquad s_e(n)=a_e(n)/n.
+\]
+At a transverse displacement $v\in\ker g$ write
+\[
+   F(v)=\mu(e+v)-1,\qquad E_s=\{v\in\ker g:F(v)+F(-v)\le s\}.
+\]
+All three of $g,F,E_s$ depend on $e$.
+
+\begin{main}\label{main}
+Assume~\eqref{law}. There are $c,C>0$, $0<\sigma\le\beta<1$ and $1<p\le q<\infty$ such that, uniformly in $e$,
+\begin{equation}\label{ratio}
+         c(N/n)^\sigma\le \frac{a_e(N)}{a_e(n)}
+                                 \le C(N/n)^\beta
+                         \qquad(N\ge n\ge C).
+\end{equation}
+The distances can be real. Uniformly for $v\in\ker g$, $|v|\le c$ and $0<h\le1$,
+\begin{equation}\label{shape}
+     F(-v)\le C F(v),\qquad
+              c h^q F(v)\le F(hv)\le C h^p F(v).
+\end{equation}
+\end{main}
+
+The first inequality of~\eqref{ratio} is the main point. For instance, for a sufficiently large fixed integer $k$ it gives $a_e(kn)\ge 2a_e(n)$ for every sufficiently large $n$. An estimate by powers of the distance from the origin alone does not give such a comparison. The earlier conclusion of~\cite[Theorem A]{Le} was $a_e(n)\ge n^{-\eta}\sup_{1\le t\le n}a_e(t)$ for every fixed $\eta>0$. We use the large-turn and fast-trip estimates from the same paper.
+
+\subsection{The cost and the width of a trip}
+
+Let $\ell$ be a linear form of Euclidean norm one vanishing on $e$. Define
+\[
+           w_\ell(s)=\max_{v\in E_s}|\ell(v)|,\qquad
+                 W_\ell(n)=n w_\ell(s_e(n)).
+\]
+For $Y_n$ equal to either $\Reg_{z_n}$ or $\tfin_{z_n}$, let $M_\ell^-(n),M_\ell^+(n)$ be the minimum and maximum of $\max_{x\in\pi}|\ell(x)|$ over its simple geodesics $\pi$, including the projected endpoints.
+
+\begin{main}\label{wand}
+Under~\eqref{law}, for either choice of $Y_n$,
+\begin{equation}\label{short}
+ \lim_{r\downarrow0}\limsup_{n\to\infty}
+      \sup_{e,\ u\in\R}\PP\{|Y_n-u|\le r a_e(n)\}=0 .
+\end{equation}
+Uniformly in $e,\ell$, for each fixed $1\le b<\infty$ and all large $n$,
+\begin{align}
+  \E\Reg_{z_n}-\mu(z_n)&\asymp\|\Reg_{z_n}-\mu(z_n)\|_{L^b}
+                                     \asymp a_e(n),\label{bias}\\
+  \|M_\ell^-(n)\|_{L^b}&\asymp\|M_\ell^+(n)\|_{L^b}
+                                     \asymp W_\ell(n).\label{width}
+\end{align}
+In fact
+\begin{equation}\label{lowerw}
+    \lim_{r\downarrow0}\limsup_{n\to\infty}
+             \sup_{e,\ell}\PP\{M_\ell^-(n)\le r W_\ell(n)\}=0 .
+\end{equation}
+\end{main}
+
+Thus, writing $\chi_-,\chi_+$ for the lower and upper limits of $\log a_e(n)/\log n$, if $w_\ell(s)=s^{\kappa+o(1)}$ then
+\[
+ \liminf_{n\to\infty}\frac{\log\|M_\ell^\pm(n)\|_{L^b}}{\log n}
+                 =1-\kappa(1-\chi_-),\qquad
+ \limsup_{n\to\infty}\frac{\log\|M_\ell^\pm(n)\|_{L^b}}{\log n}
+                 =1-\kappa(1-\chi_+).
+\]
+The case $\kappa=1/2$ gives the two powers $(1+\chi_\pm)/2$. For the relation between the two exponents when they exist see Chatterjee~\cite{Ch} and Auffinger and Damron~\cite{AD}. For bounds on wandering and the mean under assumptions on the growth of a concentration scale in isotropic models see Alexander~\cite{Al}. Here~\eqref{width} is a comparison at the same distance. The upper limit formula was obtained in~\cite[Theorem B]{Wi}.
+
+The comparison~\eqref{ratio} also holds with $\svar{\tfin_{z_n}}$ under the moment condition of~\cite[(1.5)]{By}, by the bounded $L^2$ difference between the two times. For laws on $[0,\infty)$ this condition is $\E\min(\tau_1,\ldots,\tau_{2d})^2<\infty$ for independent samples. For laws charging infinity it is $\E[\tau^2\mid\tau<\infty]<\infty$.
+
+\subsection{Powers in dimension three}
+
+Write $V_s$ for the $(d-1)$-dimensional volume of $E_s$ on $\ker g$. We state the volume comparison in all dimensions.
+
+\begin{main}\label{cubic}
+Assume~\eqref{law} in dimension $d\ge2$. For each of the pairs
+\begin{equation}\label{pairs}
+ (b,L)=(1,19),\ (3/2,191/6),\ (19/10,89/2),\ (17/8,5023/96),\
+ (14/5,799/10)
+\end{equation}
+put $P=L+2-1/40000$. For any $\epsilon>0$ and all $N\ge n\ge C_\epsilon$, uniformly in $e$,
+\begin{equation}\label{combined}
+       \frac{V_{s_e(N)}}{V_{s_e(n)}}\left(\frac{a_e(N)}{a_e(n)}\right)^P
+                          \ge c_\epsilon (N/n)^{b+2-d-\epsilon}.
+\end{equation}
+Consequently in dimension three one can take in~\eqref{ratio}
+\begin{enumerate}
+\item some $\sigma>72000/3275999>2/91$ uniformly in direction,
+\item any $\sigma<40000/879999$ if $c|v|^2\le F(v)\le C|v|^2$ near zero in that direction.
+\end{enumerate}
+The second assertion is uniform given uniform constants and neighborhood.
+\end{main}
+
+More generally, $V_u/V_s\le C(u/s)^\delta$ for $0<u\le s$ sufficiently small allows any positive $\sigma<(b+2-d+\delta)/(P+\delta)$. The ratio of volumes matters here. For a bound only on $\chi_-$ one may use the lower limit of $\log V_s/\log s$, as in~\cite[Theorem B]{Le}. We do not obtain equality of $\chi_-$ and $\chi_+$.
+
+\subsection{The proof}
+
+We work at a distance $R$ where fluctuations are large compared with a weighted maximum at earlier distances. We look at a trip of length $TR$, with $T$ a large fixed number. To change its cost we resample the medium in a short time interval, using a fresh set of edge times kept in reserve. We need many intervals on which the separate savings add \emph{exactly}. This includes changes that may make some edges slower.
+
+The count uses the order of the changes along the path. It comes from the work on the upper critical dimension in \emph{fpp-agents}~\cite{U,EL,P} and its refinements~\cite{Pr,Re,By}. The use of two fast crossings to protect one change follows~\cite{Sw}. There the field has a quadratic cost for slopes and a symmetry under changes of slope. Here even the transverse units can change at different rates in different directions.
+
+There are two new issues. We must produce a fast path which meets all competing fast paths, with no control of the cost of an individual microscopic edge from below. We do this by measuring the probability of a fast path at a second, smaller record distance. And we must keep competitors from profiting from a change after arriving at a very high speed. We compare the approach to the change with a route back to a later point of the original path. This argument uses a longer interval than the one in which the change takes place.
+
+Sections~\ref{units}--\ref{pin} construct the fast crossings. Sections~\ref{layout}--\ref{plant} prove additivity and give a positive density of opportunities. In Section~\ref{count} we count the changes. Section~\ref{end} removes the restriction to records and derives the remaining conclusions.
+
+\section{Passage estimates in a fixed frame}\label{units}
+
+\subsection{The records}
+
+We recall the selection from~\cite[\S2]{Wi}. Take $J$ a large integer, $N_0=2^{8J}$ and $H=(\log(2+N_0))^5$. Use times capped at $H$ and denote the resulting passage times by $T_H$. For $R_i=2^i$ let
+\begin{align*}
+ B_{ik}
+ &=H^2+\sup_{\substack{R_i/2\le u\le R_i\\ v\in E_{2^{-k}}/16}}
+       \ps{(T_H(0,x)-g(x))_+}\,,\qquad x=\ce{u(e+v)},\\
+ A_{ik}&=\max_{0\le j\le i}2^{\rho(i-j)} B_{jk}.
+\end{align*}
+Here $\ps{Z}$ is the least $b>0$ with $\E\exp(|Z|/b)\le2$, with value zero for a zero variable. Use the least $k\ge0$ for which $A_{ik}\ge M 2^{i-k}$, with $M$ sufficiently large. Set $s_i=2^{-k}$ and $A_i=A_{ik}$. A record is an $i$ where $A_i=B_{ik}$ at this choice.
+
+Take $\gamma>0$ small and $0<\rho<\gamma/8$ as in~\cite[\S2]{Wi}. We will require also $\rho L_d<1$, with $L_d$ from~\cite[Lemma 4.1]{By} at power $d$. It depends only on $d$. Write
+\[
+  \env_e(r)=\sup_{1\le u\le r}(r/u)^\rho(1+a_e(u)).
+\]
+We use indices in $[\lambda_0 J,J]$ for fixed $\lambda_0>0$, allowing a smaller $\lambda_0$ when applying estimates at earlier indices. By~\cite[\S2]{Du}, using~\cite{La,Wi}, the heights are nonincreasing and, for some $\beta<1$,
+\begin{align}
+  M R_i s_i&\le A_i\le 2M R_i s_i,\qquad
+             R_i^\gamma\le A_i\le C H^4\sqrt{R_i},\label{balance}\\
+ A_i&\le2 A_{i-1},\qquad A_i\le2^\rho A_{i-1}\quad\text{off records},\label{successive}\\
+ A_i&\asymp\env_e(R_i),\qquad a_e(R_i)\ge c A_i\quad\text{on records},\label{record}\\
+ (r/u)^\rho&\le\env_e(r)/\env_e(u)\le C(r/u)^\beta\qquad(1\le u\le r).
+ \label{power}
+\end{align}
+The first comparison of~\eqref{record} holds at every index. We give first the argument for the following situation.
+\begin{equation}\label{regime}
+ \text{$i$ a record},\qquad T=2^j\ \text{large and fixed},\qquad i+j\le J.
+\end{equation}
+All assertions are for sufficiently large $J$, uniformly in the direction and allowed indices. The threshold on $J$ can depend on $T$ and on any other fixed parameters. Constants in the comparisons will be independent of $T$.
+
+\subsection{Space, time and excess}
+
+Write $R=R_i$, $s=s_i$, $A=A_i$. Choose a linear isomorphism $U\colon\ker g\to\R^{d-1}$ with
+\[
+           \B\subset U E_s\subset C_d\B
+\]
+for the Euclidean unit ball $\B$. Give a site $x$ depth $t(x)$ and spatial position $w(x)$ by
+\[
+   t(x)=g(x)/R,\qquad w(x)=U(x-g(x)e)/R.
+\]
+Use the maximum of absolute depth and Euclidean spatial distance as distance in this frame. Rounding always takes place in the original coordinates. Its effect in the frame and the cost in units of $A$ are $o(1)$, even for any fixed power of $\log N_0$ steps, by~\eqref{balance} and $E_s\supset c s\B_{\ker g}$. For a walk $\pi$ from $x$ to $y$ put
+\[
+      X(\pi)=\frac{\mathrm{time}_H(\pi)-g(y-x)}{A},\qquad
+      B(x,y)=\frac{\mu(y-x)-g(y-x)}{A}.
+\]
+Write $X(x,y)$ for the minimum of $X(\pi)$ without restrictions. The two arguments of a cost will always refer to the order of travel. We extend $B$ to real endpoints.
+
+Here are two consequences of Theorem C of~\cite{Le} and Theorem C of~\cite{Du} at this record. For some $p>1$, $\alpha>0$ and all fixed $D$,
+\begin{align}
+ F(v)/s&\le C_D\quad (|Uv|\le D),\qquad
+ F(v)/s\ge c |Uv|^p\quad (|Uv|\ge C,\ |v|\le1),\label{cone}\\
+ E_{s'}&\subset C(s'/s)^{1-\alpha}E_s\qquad(s\le s'\le1).
+ \label{nest}
+\end{align}
+Indeed $a_e(R)\ge c\env_e(R)$ and $\env_e(R)/R\asymp s$. Heights differing by a bounded factor give comparable sections by convexity. Also $\|U^{-1}\|\to0$ uniformly by strict convexity and compactness. For $t=t(y-x)>0$ we have
+\begin{equation}\label{b}
+                   B(x,y)=t\frac{R}{A}F\left(\frac{U^{-1}w(y-x)}{t}\right).
+\end{equation}
+On the cone $|w(y-x)|\le Dt$ this is Lipschitz in the two endpoints in our frame with constant $C_D$. This follows from convexity and boundedness on the larger slope ball of radius $2D+1$, applied first to the function of slope in~\eqref{b}.
+
+\subsection{Uniform bounds on short trips}
+
+\begin{lemma}\label{chords}
+Let $L\ge1$ be fixed. For endpoints in a fixed ball of radius $DL$, $D\ge1$, we have the following simultaneous estimates for $z\ge0$.
+\begin{enumerate}
+\item For $t(y-x)\ge aL$, $a>0$ fixed,
+\[
+                 |X(x,y)-B(x,y)|\le z.
+\]
+\item For every pair $X(x,y)\ge-z$.
+\end{enumerate}
+In each case the exceptional probability is at most
+\begin{equation}\label{tail}
+                  C L^C\exp(-c z/L^\beta)
+\end{equation}
+with constants depending on $D$ and in the first case on $a$. Given $D_0<\infty$ we can choose $\tau>0$ as small as desired such that, except with probability at most $C\exp(-c L^{1-\beta})$,
+\begin{equation}\label{side}
+     X(x,y)\ge D_0 L \quad\text{if}\quad
+     -\tau L\le t(y-x)\le 2\tau L,\quad |w(y-x)|\ge L/2 .
+\end{equation}
+Here constants may depend also on $\tau,D_0$. All pairs in passage events are lattice sites.
+\end{lemma}
+
+\begin{proof}
+For the first part use the mesh argument of~\cite[Lemma 6.1]{Du}. To recall the constants, for one displacement $y-x=Rt(e+v)$ with $aL/2\le t\le C_D L$ and $|Uv|\le C_{D,a}$, the directional comparison of~\cite[\S2]{Du} gives
+\[
+ \env_{(e+v)/\mu(e+v)}(R)\le C_{D,a} A
+\]
+by~\eqref{cone} applied also to $2v$. Use~\eqref{power} and the exponential norm estimate for the actual displacement in the same section of~\cite{Du}. Thus $\ps{X(x,y)-B(x,y)}\le C_{D,a}L^\beta$. A fixed enlargement of the top scale in this application is allowed since $L$ is fixed, or one may take $i$ below $J$ by the requisite fixed amount throughout.
+
+Partition the ball into $O_{D,a}(L^d)$ cells of sufficiently small constant diameter. Use flanking sites at their rounded centers shifted by $\pm\min(1,a)R e/8$. The maximum positive excess from the earlier site to points in its cell and from those points to the later site has exponential norm at most $C_a$ by~\cite[\S2, item 2]{Wi}. Apply the one-pair estimate to both the inner and outer chords between flanking sites. Their deterministic costs differ from $B(x,y)$ by $O_{D,a}(1)$. Two applications of the triangle inequality and a union bound give~\eqref{tail}.
+
+For arbitrary endpoints extend the segment at both ends by $(2D+1)L$ in depth, along $e$, rounding. The two connections and the extended chord are covered by part 1 in an enlarged ball. The connections have bounded deterministic cost and the extended chord has nonnegative deterministic cost. Subtraction gives part 2. For~\eqref{side} extend instead by $2\tau L$ at each end. The extended depth lies between $2\tau L$ and $7\tau L$ and the spatial change is at least $L/3$. By~\eqref{cone} and~\eqref{b} its deterministic cost is at least $c\tau^{1-p}L$ for small $\tau$, since $J$ can be taken sufficiently large after $\tau$ is fixed. Apply part 1 with $z=L$ and decrease $\tau$ as necessary.
+\end{proof}
+
+\subsection{Leaving a ball without a prescribed destination}
+
+We need an estimate for a walk known only to have endpoints somewhere in a thin layer. At the smaller scale used later, the number of possible terminal cells could be very large.
+
+\begin{lemma}\label{motion}
+Consider simple paths starting anywhere in a given unit ball, with total depth gain at most $D$, $D\ge1$. For fixed $u\ge0$, $m\ge C(D+u)$, the probability of either of the following is at most $C\exp(-c m)$.
+\begin{enumerate}
+\item Some such path has $X\le u$ and goes distance at least $m$ from its start.
+\item Some such path has $X\le-m$.
+\end{enumerate}
+The constants are independent of $D,u,m$. These parameters are fixed before $J$ tends to infinity.
+\end{lemma}
+
+\begin{proof}
+Use the additive cost $X+t$, where $t$ on a path is its depth gain. Cut on first moving distance $L$ from the previous cut, with $L$ a large constant. A full step so obtained moves between $L$ and $2L$. We claim that for a sufficiently small fixed $\theta>0$ the probability of a full step starting in a given ball of radius $L$ with
+\[
+                        X+t\le\theta L-z
+\]
+is at most $CL^C\exp(-c(L+z)/L^\beta)$ for $z\ge0$. Use~\eqref{side} with $D_0=3$ and $\theta=\tau/4$. For $t<-\tau L$ the event is impossible by nonnegativity of the times, since $R/A\to\infty$. For $t\ge\tau L$ use part 2 of Lemma~\ref{chords}. For the remaining steps use~\eqref{side} up to $z=4L$ and part 2 again for larger $z$. The same probability bound holds for a final incomplete step with target $-2L-z$ by part 2.
+
+Here are the summation details. Label each cut by a cell of diameter $L$ in a regular grid. For $k$ full steps there are at most $C_d^{k+1}$ lists. Charge the nonnegative integer part of each loss below its target, using zero if there is no loss. The sum of the actual losses is at most $k+1$ plus the sum of the charges. For any specified positive charges $n_j$ on a sublist the probability is bounded by the product of the preceding bounds at $z=n_j$. Indeed the corresponding low costs are witnessed by disjoint edge sets, so we may apply the van den Berg--Kesten inequality~\cite{BK,GR}. One can first work in a finite box and then increase it. For each step, the sum of these bounds for $n\ge1$ weighted by $\exp(c n/(2L^\beta))$ is at most one for large $L$. Including zero multiplies the bound by at most two per step. Hence
+\[
+ \PP\{\text{some such path with $k$ full steps has }
+        X+t\le \theta L k/2-3L-r\}\le C\exp(-c'(k+r))
+                    \qquad(r\ge0)
+\]
+for fixed large $L$. In fact the exponential weight on $\theta Lk/2$ absorbs the number of lists and the factors of two. In part 1 there are at least $m/(2L)-1$ full steps and $X+t\le u+D$. In part 2 use $X+t\le-m+D$. Summing over $k$ proves the lemma.
+\end{proof}
+
+\subsection{Ordered walks}\label{ordered}
+
+In the frame at $i$ we will work in the lattice box of ordinary radius $N_0$ about zero. At a fixed finite list of depths make cuts. The layers are closed on the left and open on the right, and an edge crossing a cut can be used only in the direction of increasing depth. All other edges can be used in either direction. A walk obeying this rule will be called ordered. We allow all prescribed cuts to depend on the deterministic arrays, with gaps bounded below by a positive constant for fixed parameters. Repeated cuts are merged. All walks used to define local costs below are ordered unless otherwise specified.
+
+On a trip between two sites in different layers, each intervening cut is crossed exactly once. Within a layer a walk may go backwards. To choose a minimizing walk we minimize lexicographically
+\begin{equation}\label{lex}
+         \left(X,\ \text{number of steps},\
+                   (\text{number of uses of edge }a)_{a}\right)
+\end{equation}
+in a fixed order of the undirected edges. A nonempty loop has strictly positive cost in this order, so a minimum, if reachable, is attained on a simple path. Those paths form a finite list, and a simple path is determined by its edge set and its initial site. Thus all selected paths are unique and have the same selection rule on every subpath. We can make comparisons with walks having repeated vertices.
+
+For fixed endpoints or families of pairs as in part 1 of Lemma~\ref{chords} in a fixed bounded part of the frame, the ordered minimum differs in first coordinate from the unrestricted one by $o_{\PP}(1)$, simultaneously. This applies also to the full trip from $0$ to $z_{TR}$. We give the details to allow endpoints next to a cut.
+
+By the progress estimate~\cite[Lemma 3.2]{Br}, as used in~\cite[\S2, item 4]{Wi}, with probability tending to one every unrestricted simple geodesic in this family gains at least $c l$ in ordinary depth $g$ on every subpath of $l\ge P_0=(\log N_0)^C$ steps. The total cost cutoff in that estimate may first be taken as large as desired by Lemma~\ref{chords}. The conclusion holds also for the pairs with either endpoint moved by $O(P_0)$ lattice steps, and the paths lie well inside the box. In particular any backwards excursion in ordinary depth is at most $C_1 P_0$.
+
+Advance the start and retard the end by $\lceil C_2 P_0\rceil$ steps in a coordinate direction with $g$ bounded below by a positive constant, using the negative direction at the end. Take $C_2$ large compared to $C_1$. Join by an unrestricted geodesic and restore the two end pieces with increasing steps. The resulting walk cannot go back across a cut at or below its initial site or beyond a cut strictly above its endpoint. For any cut crossed more than once, replace the piece from just before the first crossing to just after the last crossing by a shortest lattice connection, taking the steps of positive depth first, then the zero and negative ones. This crosses just once. The removed piece has $O(P_0)$ steps by progress, also when a crossing is in an end piece, by deleting the end pieces for the length estimate. Distinct repairs are disjoint and meet no other cut by separation. The total extra time is at most a fixed multiple of $H P_0$, including the two endpoint moves by the triangle inequality. This is $o(A)$. Thus the upper estimates for positive-depth connections in Lemma~\ref{chords} hold with the order restriction, with a fixed slack and additional exceptional probability $o_J(1)$. Lower estimates require no repair.
+
+\section{A fast crossing that meets its competitors}\label{pin}
+
+We use a small fraction of a long trip as follows. In a layer put a small region where a path has unusually low cost between two sites. A fast path with the same two endpoints would give no difficulty. We need a meeting even if both endpoints are free to change, and the paths can leave the region.
+
+\subsection{The cost of a rare event}
+
+Choose a large fixed integer $l$. Make a second array with $\rho'=\rho/2$, using the same $J$ and cap. By the argument of~\cite[Lemma 5.1]{Le} we may take a record $i'$ of this array with
+\[
+            c l\le i-i'\le l .
+\]
+Indeed $\env'_e(R)\ge c A$ at our first record and $\env'_e(r)\le\env_e(r)$ everywhere. Hence $A'_i/A'_{i-l}\ge c 2^{\rho l}$, which by~\eqref{successive} requires at least $\rho l/2-C$ records in that interval.
+
+Use primes for the quantities and coordinates at $i'$. Set
+\begin{equation}\label{parameters}
+     r=R/R',\qquad K=C_*r A'/A,\qquad L=K^{1-\alpha/2}.
+\end{equation}
+The constant $C_*$ is a sufficiently large fixed number chosen below. By~\eqref{balance}--\eqref{power}, taking the larger $\beta$ for the two arrays,
+\[
+   c C_*r^{1-\beta}\le K\le C C_*r^{1-\rho},\qquad
+                  s'/s\asymp K/C_* .
+\]
+In particular $1\ll L\ll K\ll r$ as $l$ increases. We use $o(K)$ for bounds whose ratio to $K$ can be made arbitrarily small by choosing $l$ large before taking $J$ large. From nesting and~\eqref{nest},
+\begin{equation}\label{change}
+        |w'(x)|\le C r |w(x)|,\qquad
+        |w(x)|\le C K^{1-\alpha}|w'(x)|/r,\qquad t'(x)=rt(x).
+\end{equation}
+
+Take a layer of width $d_0$, where $0<d_0\le1$ is fixed, with no cuts in its interior. Fix a spatial center $z$ and take $L/4\le D\le L/2$. Let $V_D$ consist of the sites of the layer with $|w-z|\le D$. All centers will be in a fixed bounded part of the frame for fixed $T$. For $b\ge1$ put
+\[
+ \begin{split}
+ E_D(b)&=\{\text{there is a walk contained in }V_D
+                       \text{ with }X\le-b d_0 K\},\\
+ I_D(b)&=-\log\PP(E_D(b)).
+ \end{split}
+\]
+
+\begin{lemma}\label{price}
+One may fix $C_*$ so that, for every fixed $b\ge1$ and $0<d_0\le1$,
+\begin{equation}\label{cost}
+                  c b d_0 r\le I_D(b)\le C_b d_0 r
+\end{equation}
+for sufficiently large $l$ and then $J$. The lower bound on $I_D$ holds even when the initial site lies in $V_D$ and the walk may use the whole layer. The constants are independent of $d_0$.
+\end{lemma}
+
+\begin{proof}
+A walk with this saving can be made simple by erasing loops. In the primed frame its depth gain is at most $d_0 r$ and its excess is at most $-b d_0 C_*r$. Choose $C_*$ by Lemma~\ref{motion} in that frame. There are at most $C r^C$ possible starting cells of unit size by~\eqref{change}. A union bound gives the first inequality.
+
+For the other inequality use $\lfloor d_0 r/2\rfloor$ consecutive trips on the central line, each of depth one in the primed frame up to rounding, starting one quarter of the way through the layer. Theorem C of~\cite{Le} gives, on each trip, probability bounded below by $p_b>0$ of a saving $4b C_*$ in the primed units. To use capped times, join the two sites to their projections by paths of a logarithmic number of steps and allow one extra unit of saving in the cited result. Equivalently one can use its capped version before transfer.
+
+By Lemma~\ref{motion} with a sufficiently large fixed radius and the progress estimate of Section~\ref{ordered}, we may require the path to stay within that spatial radius in the primed frame and to overrun the depth interval of its endpoints by at most one primed unit, retaining probability $p_b/2$. Indeed these bounds hold for a simple geodesic outside an event of probability less than $p_b/2$. By~\eqref{change} this places the path in $V_D$. These existence events with these spatial and depth restrictions for the separate trips are decreasing in the edge times. Positive association gives probability at least $(p_b/2)^{\lfloor d_0r/2\rfloor}$ of their simultaneous occurrence. Concatenation gives the required saving.
+\end{proof}
+
+\subsection{Choosing the threshold}
+
+Use $d_0=1$ for a layer that will serve as a guard. In the following lemma $V=V_D$ and we refer to walks between any two sites of $V$ that stay in the layer. They may go outside $V$. Such a walk will be called fast if $X\le-(1-\varepsilon)K_g$.
+
+\begin{lemma}\label{pinning}
+There are $C_g>2$ and $\varepsilon\in(0,1/10)$ with the following property. For every sufficiently small fixed $\zeta>0$, then all sufficiently large $l$ and $J$, there are deterministic choices of $D$ and $K_g=bK$, $1\le b\le C_g$, such that conditionally on $E_D(b)$, except with probability at most $C\exp(-c r)$,
+\begin{enumerate}
+\item every two fast walks meet at a vertex,
+\item every walk between sites of $V$ in the layer satisfies $X\ge-(1+\zeta)K_g$.
+\end{enumerate}
+The choices may depend on the layer and its center.
+\end{lemma}
+
+\begin{proof}
+We first choose $L/4\le D<D'\le L/2$ and $b$ with $D'-D\ge c_\zeta L$ so that
+\begin{equation}\label{select}
+  I_{D'}((1-\varepsilon)b)\ge\tfrac34 I_D(b),\qquad
+  I_{D'}((1+\zeta)b)\ge (1+c_\zeta) I_D(b).
+\end{equation}
+Choose $C_g$ so large that by~\eqref{cost} $I_D(C_g/2)>2 I_D(2)$ for every $D$ in the range. On the grid $b_j=(1+\zeta)^j\le C_g$ put $\phi_D(j)=\log(I_D(b_j)/r)$. These numbers are bounded uniformly by~\eqref{cost}, nondecreasing in $j$ and nonincreasing in $D$.
+
+Set $v=\log(4/3)$ and choose $\kappa>0$ small enough that $\kappa\log C_g<\min(v/8,(\log 2)/2)$. First choose the two radii so that
+\[
+           0\le\phi_D(j)-\phi_{D'}(j)\le
+                       \kappa\log(1+\zeta)/4
+\]
+on the whole grid. Partition the radius interval into a sufficiently large fixed number of equal parts and sum the variations over all grid points. Some part has the desired property.
+
+Let $m$ be the least integer with $(1+\zeta)^{-m}\le1-\varepsilon$. There is a block of $m$ successive increments of $\phi_D$ between $1$ and $2$ with sum at most $v/2$. Indeed for small enough $\varepsilon$ and then small enough $\zeta$ we can fit more disjoint blocks there than twice the total variation bound divided by $v$. Starting just after this block, take the first increment at least $\kappa\log(1+\zeta)$. One exists by the choice of $C_g$, since the last grid point exceeds $C_g/2$. Take $b$ at the left endpoint of this increment. The preceding $m$ increments have total at most $v/2+\kappa\log C_g$. Together with the choice of radii this proves~\eqref{select}.
+
+To apply these inequalities, first consider simple walks starting in $V$ of nonpositive excess and staying in the layer. The probability that any such walk leaves $V_{D'}$ is at most
+\[
+                C r^C\exp(-c_\zeta r K^{\alpha/2})
+\]
+by~\eqref{change} and Lemma~\ref{motion} in the primed frame. This is negligible even after division by $\PP(E_D(b))\ge\exp(-C r)$. Inside $V_{D'}$, the probability of two vertex-disjoint fast walks is at most $\exp(-2 I_{D'}((1-\varepsilon)b))$ by the van den Berg--Kesten inequality. The probability of a walk with saving above $(1+\zeta)K_g$ is bounded by $\exp(-I_{D'}((1+\zeta)b))$. Divide these bounds by $\PP(E_D(b))$ and use~\eqref{select}. Erasing loops preserves disjointness and only improves the saving, which proves both assertions for walks.
+\end{proof}
+
+\section{A local change}\label{layout}
+
+\subsection{The arrangement}
+
+Write time relative to the center of a slot. The slot is the depth interval $[-2K,2K)$, with cuts at its ends. There are three special layers with cuts at their faces,
+\[
+      J_-=[-L-1/2,-L+1/2),\qquad J_0=[-\delta/2,\delta/2),
+                \qquad J_+=[L-1/2,L+1/2).
+\]
+Here $\delta$ is a small positive constant. Use the same spatial center $z$ for all three layers. The two outside layers are guards, with sets $V_-,V_+$ and savings $K_-,K_+$ given by Lemma~\ref{pinning}. The middle set $V_0$ has radius $L/3$. The edges with both endpoints in $V_j$ are the interior edges of that set. Additional cuts are made at
+\begin{equation}\label{faces}
+                  \pm K,\quad\pm a_0K,\quad\pm\lambda K,\quad\pm\eta K
+             \qquad(0<\eta<\lambda/4<a_0/16<1/100).
+\end{equation}
+Further cuts outside the three special layers cause no problem, subject to the separation in Section~\ref{ordered}. The site of a trip at a cut is its first site on or above that cut. Its depth differs from the stated one by $O(1/R)$.
+
+We compare two assignments of times called the upper and lower fields. They agree except possibly on the interior edges of $V_0$. Upper refers to the actual field before the change. The names anticipate the ordering of two passage times. An individual edge can become more expensive.
+
+Choose the following constants before $l$. Fix $C_g,\varepsilon$ by Lemma~\ref{pinning}. Take $C_m$ large enough that by Lemma~\ref{price} the probability of a walk in $J_0$ starting in $V_0$ with $X<-C_m\delta K$ is at most
+\[
+           \exp(-c\delta r)\PP(E_{L/3}(1))
+\]
+in that layer. Choose $\delta$ and then $\zeta$ so small that, writing
+\begin{equation}\label{margin}
+       h=\delta K,\qquad m=C_m h,\qquad u=h/1000,
+         \qquad S=K_-+K_+,
+\end{equation}
+we have $h\le m\le\varepsilon K/1000$ and $\zeta S\le h/100$. We choose $a_0,\lambda$ in Section~\ref{plant}. For now take any such constants. Take $C_\lambda$ large enough to bound $B/K$ by $C_\lambda-1$ on displacements of depth in $[\lambda K/2,2\lambda K]$ and spatial length at most $3K$, by~\eqref{cone}. Let
+\[
+                  D_1=10(C_\lambda+C_g+2).
+\]
+Choose $\eta$ sufficiently small that~\eqref{side} applies at size $K$ with $\tau=\eta$ and $D_0=D_1$. As always $l$ is sufficiently large after these choices. In particular $L=o(\eta K)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.85cm,font=\small,>=Latex]
+\fill[shell] (-3.55,-1.45) rectangle (-2.45,1.45);
+\fill[shell] (2.45,-1.45) rectangle (3.55,1.45);
+\foreach \x in {-3,3}{
+\draw[outward,fill=outward!13] (\x-.55,-.83) rectangle (\x+.55,.83);
+\draw[very thick,outward] (\x-.42,-.19) -- (\x-.28,.16) -- (\x-.05,-.10) -- (\x+.07,.11) -- (\x+.17,.30) -- (\x+.44,.16);
+}
+\fill[inward!8] (-.36,-1.45) rectangle (.36,1.45);
+\draw[inward,fill=inward!14] (-.36,-.68) rectangle (.36,.68);
+\draw[thick,inward] (-.28,-.35)--(-.06,.08)--(-.14,.33)--(.25,.42);
+\foreach \x in {-3.55,-2.45,-.36,.36,2.45,3.55}{
+  \draw[level] (\x,-1.45) -- (\x,1.45);}
+\draw[->,level] (-5.85,-1.69)--(5.85,-1.69) node[right] {$t$};
+\draw[densely dashed,level] (-5.5,0)--(5.5,0);
+\foreach \x in {-5.5,5.5}{\fill (\x,0) circle(2pt);}
+\draw[thick,outward] (-5.5,0) ..controls (-4.65,.6) and (-4.02,-.48)..(-3.42,-.19)
+ (-2.56,.16) ..controls (-2.1,.61) and (-1.1,-.60)..(-.28,-.35)
+ (.25,.42)..controls (1.22,.72) and (1.78,-.60)..(2.58,-.19)
+ (3.44,.16)..controls (4.11,.57) and (4.83,-.35)..(5.5,0);
+\foreach \x/\k/\s in {-3/-L/-,0/0/0,3/L/+}{
+\node[above] at (\x,1.48) {$V_{\s}$};
+\node[below] at (\x,-1.73) {$\k$};}
+\node[below] at (-5.5,-1.73) {$-2L$};
+\node[below] at (5.5,-1.73) {$2L$};
+\node[left] at (-5.55,0) {$z$};
+\end{tikzpicture}
+\caption{A candidate for the lower reference trip. Only the edges inside the orange rectangle can change. A fast walk inside either guard may be as short as a small fraction of its layer. The drawing enlarges the three layers.}
+\label{fig:layout}
+\end{figure}
+
+\subsection{Tests at a specified label}
+
+Let $o$ be the point of relative time zero and position $z$. Use two reference sites obtained by rounding the points at times $-2L,2L$ and position $z$. Below, a connection means an ordered walk with the stated \emph{upper} bound on $X$. A node in the central part will mean in order the first reference site, any site of $V_-$, of $V_0$, of $V_+$, or the last reference site. All tests are inside the slot. The cuts at its ends enforce this for ordered walks between its sites. Impose the following tests.
+\begin{enumerate}
+\item[(i)] In each guard there is a walk in its set with saving at least $K_\pm$, and both conclusions of Lemma~\ref{pinning} hold. In the lower field there is a walk in $V_0$ with saving at least $h$. All walks between sites of $V_0$ in $J_0$ in the lower field have $X\ge-m$.
+\item[(ii)] In both fields there are connections of cost at most $u$ between every two different types of central nodes in the indicated order, for all choices of their sites.
+\item[(iii)] In the upper field every walk avoiding the interior edges of both guards, with endpoints at spatial distance at most $3K$ from $z$, has $X\ge-u$.
+\item[(iv)] At the cut $-\eta K$ take any site $x$ of depth within $C/R$ of the cut and spatial distance at most $K+1$ from $z$, where $C$ bounds the depth of a lattice step in ordinary units. For $q\in V_-\cup V_0$, every walk from $x$ to $q$ avoiding the interior edges of both guards in the upper field satisfies
+\[
+                       X\ge B(x,o)-u.
+\]
+There are upper-field connections from $x$ to every site of $V_-$ of cost at most $B(x,o)+u$.
+\item[(v)] For a site $x$ at spatial distance in $[K-1,K+1]$ from $z$, of time in $[-\eta K-C/R,\delta/2)$, and $q\in V_-\cup V_0$ with $-\eta K\le t(q-x)\le2\eta K$, the same walks avoiding the two sets of edges in the upper field satisfy
+\[
+                              X\ge D_1 K .
+\]
+There are upper-field connections from $x$ to every site at the cut $\lambda K$ within spatial distance $K$ of $z$, of cost at most $C_\lambda K$.
+\end{enumerate}
+Require also the time-reversed versions of (iv) and (v), reversing the walks, signs of cut positions and the roles of the guards. The costs always use forward travel. For example $B(x,o)$ becomes $B(o,x)$, and in (v) the time range for $x$ is $[-\delta/2,\eta K+C/R]$ with the lower endpoint included. At a cut we allow depth error $C/R$. Endpoints equal to the face of a layer can always be included in the estimates by enlarging the time ranges by $C/R$.
+
+For a trip traversing the slot, being fast in a guard means having a subwalk between sites of its set, in the layer, of cost at most $-(1-\varepsilon)K_\pm$. Let $P$ denote the selected minimizing path for the full upper trip from zero to $z_{TR}$. The change is \emph{available} at $z$ when (i)--(v) hold, $P$ is fast in both guards and the two sites of $P$ at $\pm\lambda K$ are within spatial distance $K$ of $z$. These last path conditions are the only tests involving the full trip.
+
+\subsection{The saving measured on the reference trip}
+
+Let $\mathcal U,\mathcal D$ be the two ordered minimum costs~\eqref{lex} between the reference sites, in the upper and lower versions respectively. Let $\Delta=\mathcal U-\mathcal D$ and use a subscript $1$ for the first coordinate of a cost vector.
+
+\begin{lemma}\label{ref}
+Under (i)--(iii) both minimizing reference trips are fast in both guards and
+\begin{equation}\label{refgain}
+                        h/2\le\Delta_1\le 2m .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the two walks in the guards with three connections in the upper field, and all three walks with four connections in the lower. Conversely split at the first and last interior edges used in each guard, including the edges themselves in the piece so cut out. In the lower field do the same for the middle set. The remaining pieces use upper times and cost at least $-u$ each by (iii). Between visits to a given set the walk stays in its layer. We obtain
+\begin{align*}
+        -(1+\zeta)S-3u &\le\mathcal U_1\le -S+3u,\\
+        -(1+\zeta)S-m-4u &\le\mathcal D_1\le-S-h+4u.
+\end{align*}
+If a guard is missed or is not fast, the relevant lower bound improves by at least $\varepsilon K$. This contradicts the upper bound by~\eqref{margin}. Subtraction gives~\eqref{refgain}.
+\end{proof}
+
+\section{Additivity}\label{add}
+
+Consider any finite number of disjoint slots, with an available change chosen in each. Let $\mathcal Y$ be the cost~\eqref{lex} of $P$. Write $\widetilde{\mathcal Y}$ for the new minimum after all the changes. We assume the trip traverses all these slots.
+
+\begin{proposition}\label{exact}
+We have the vector identity
+\begin{equation}\label{identity}
+                    \widetilde{\mathcal Y}=\mathcal Y-\sum_i\Delta_i .
+\end{equation}
+The new minimizing path agrees with $P$ outside the portions between the first and second guards of the changed slots, allowing the two guard layers themselves in these portions.
+\end{proposition}
+
+\subsection{Exchanging arcs}
+
+A fast subwalk of $P$ in each guard meets a fast subwalk of the lower reference trip there, by (i) and Lemma~\ref{ref}. Exchange the arcs of these paths between the two meetings. One obtains a competitor for the new full trip and one for the upper reference trip. Their total cost equals the old sum, since the two fields agree on the guards and the whole middle layer lies between them. The new walks may have loops. This is harmless for the comparison with the minima. The exchanges are simultaneous in disjoint slots, so
+\begin{equation}\label{easy}
+                  \widetilde{\mathcal Y}\le\mathcal Y-\sum_i\Delta_i .
+\end{equation}
+
+For the reverse argument let $Q$ be the selected new minimizing path. Say that it uses a change when it takes an interior edge of $V_0$ there. In every used slot where $Q$ is fast in both guards exchange with the \emph{upper} reference trip. This gives a walk $\Gamma$ with
+\begin{equation}\label{partial}
+           \mathrm{cost}(\Gamma)\le\widetilde{\mathcal Y}+
+                                \sum_{\text{exchanged }i}\Delta_i .
+\end{equation}
+Here the walk uses the upper field except at the remaining used slots. In those slots it still equals $Q$. On an unused slot the field on the walk does not change.
+
+Call a remaining used slot bad. If there are none, $\Gamma$ is a full upper competitor. By~\eqref{refgain}, \eqref{easy} and~\eqref{partial}, every change is used and equality holds in~\eqref{identity}. Also $\Gamma=P$ by uniqueness for~\eqref{lex}. This proves everything provided we can exclude bad slots.
+
+\subsection{Breaking at a bad slot}
+
+In each bad slot remove from $\Gamma$ the piece from the first through the last interior edge of $V_0$, including both. Its endpoints $a_i,b_i$ are in $V_0$ and its first cost is at least $-m$. The remaining walks, called gaps, use upper times, and their number is one more than the number of bad slots. For the rest of the comparison we need only first costs.
+
+In a bad slot $i$ let $p_i^-$ be the last site of $P$ in $V_-$ and $p_i^+$ its first site in $V_+$. They exist by availability and
+\begin{equation}\label{overlap}
+                         X(P[p_i^-,p_i^+])\ge-u
+\end{equation}
+by (iii). Use the original upper path for comparison across each gap $G$ from $b_i$ to $a_j$. Join $p_i^-$ to $b_i$ at the start and $a_j$ to $p_j^+$ at the end, using (ii). Minimality of $P$ on the resulting interval gives
+\begin{equation}\label{plain}
+                    X(G)\ge X(P[p_i^-,p_j^+])-2u .
+\end{equation}
+At an outer end take the global endpoint instead and omit the corresponding charge. Figure~\ref{fig:gap} explains the overlap between these comparisons.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=1cm,font=\small,>=Latex]
+\foreach \x in {3,8.7}{
+   \fill[shell] (\x-.92,-1.27) rectangle (\x+.92,1.37);
+   \fill[inward!12] (\x-.30,-1.27) rectangle (\x+.30,1.37);
+}
+\draw[thick] (0,.9)--(11.7,.9);
+\draw[thick,inward] (0,-.8)--(2.7,-.8) (3.3,-.8)--(8.4,-.8) (9,-.8)--(11.7,-.8);
+\draw[dashed,inward] (2.7,-.8)--(3.3,-.8) (8.4,-.8)--(9,-.8);
+\foreach \x in {3,8.7}{
+ \foreach \s in {-.92,.92}{
+  \fill (\x+\s,.9) circle(2pt);}
+ \foreach \s in {-.30,.30}{
+  \fill[inward] (\x+\s,-.8) circle(2pt);}
+}
+\draw[->,thick,outward] (2.08,.9) to[bend right=12] (3.3,-.8);
+\draw[->,thick,outward] (8.4,-.8) to[bend right=12] (9.62,.9);
+\draw[outward,line width=1.4pt] (2.08,.9)--(9.62,.9);
+\foreach \x/\i in {3/i,8.7/j}{
+\node[above] at (\x-.92,.98) {$p_{\i}^-$};
+\node[above] at (\x+.92,.98) {$p_{\i}^+$};
+\node[below] at (\x-.32,-.87) {$a_{\i}$};
+\node[below] at (\x+.32,-.87) {$b_{\i}$};}
+\node[left] at (0,.9) {$P$};
+\node[left,inward] at (0,-.8) {$\Gamma$};
+\node[below,inward] at (5.85,-.82) {gap $G$};
+\node[above,outward] at (5.85,.94) {comparison arc};
+\end{tikzpicture}
+\caption{A gap in the upper field and the connections in~\eqref{plain}. Comparison arcs on $P$ for consecutive gaps overlap on the light blue interval of the intervening slot. Each overlap costs at least $-u$.}
+\label{fig:gap}
+\end{figure}
+
+\begin{lemma}\label{shortcut}
+At the end of a gap, if $Q$ failed to be fast in the left guard, the right side of~\eqref{plain} improves by $\varepsilon K/2$. At the start it improves by the same amount if $Q$ failed to be fast in the right guard. Both improvements can be taken together.
+\end{lemma}
+
+\begin{proof}
+We prove the assertion at the end, omitting $j$. Consider the walk up to $a$ and let $q$ be its first site in $V_-$, or $a$ if there is none. From $q$ to $a$ the cost is at least
+\begin{equation}\label{miss}
+                      -(1-\varepsilon)K_- -u .
+\end{equation}
+In fact, in case of a visit, stop also at the last site in $V_-$. Up to that site use failure to be fast, and afterwards use (iii). From the cut $-\eta K$ up to $q$ the walk avoids the interior edges of the guards.
+
+First suppose this last approach stays within spatial distance $K$ of $z$. Take $x$ on the walk at $-\eta K$. By (iv) and~\eqref{miss} its cost from $x$ to $a$ is at least
+\[
+                        B(x,o)-(1-\varepsilon)K_- -2u .
+\]
+Instead connect $x$ to the start of the saving walk in $V_-$, take that walk and connect its end to $p^+$. By (i), (ii) and (iv) this costs at most
+\[
+                              B(x,o)-K_-+2u .
+\]
+Thus we can finish the comparison at $p^+$ with a saving of at least $\varepsilon K-4u$ from the cost of the gap itself.
+
+Otherwise take $x$ at the last return to spatial distance $K$ on the approach, with an error at most a lattice step. The part from $x$ to $q$ costs at least $D_1 K$ by (v). Indeed the order restriction at the cuts gives $t(q-x)\ge-1$ since $x$ can lie at most in the same layer as $q$, and the upper bound $2\eta K$ follows from the cut $-\eta K$ and $L=o(\eta K)$. Let $y$ be the site of $P$ at $\lambda K$. Availability gives the upper-field connection from $x$ to $y$ of cost at most $C_\lambda K$ by (v). In the comparison with $P$ the destination has now moved from $p^+$ to $y$. This adds the cost of $P[p^+,y]$ to the lower bound. That cost is at least
+\[
+                       -(1+\zeta)K_+-2u
+\]
+by splitting at the first and last interior edges of the right guard and using (i), (iii). Hence, including~\eqref{miss}, the improvement over ending at $p^+$ with zero charge is at least
+\[
+          (D_1-C_\lambda)K-(1-\varepsilon)K_-
+                            -(1+\zeta)K_+-3u\ge\varepsilon K/2 .
+\]
+This is the reason for taking the comparison past the second guard, as illustrated in Figure~\ref{fig:side}.
+
+For the other end use the reversed tests. The modifications at the two ends of the gap lie in disjoint slots. If both endpoints on $P$ are moved, its comparison interval is extended at both ends, so the two extra costs just estimated enter separately.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.94cm,>=Latex,font=\small]
+\fill[shell] (-1.25,-.53) rectangle (-.68,.53);
+\fill[shell] (.68,-.53) rectangle (1.25,.53);
+\fill[inward!12] (-.22,-.43) rectangle (.22,.43);
+\draw[level,dashed] (-5.9,0)--(5.9,0);
+\draw[level,densely dotted] (-5.9,2.1)--(5.9,2.1);
+\draw[level] (-3.7,-1.13)--(-3.7,2.29) (5.4,-1.13)--(5.4,2.29);
+\draw[thick] (-5.9,-1.04)..controls (-3.51,-1.16) and (-2.47,-.57)..(-1,-.28)
+ ..controls (.1,-.12) and (.2,-.53)..(.91,-.16)
+ ..controls (2.31,.3) and (3.85,-.68)..(5.4,-.54);
+\draw[very thick,inward,->] (-4.44,2.5) ..controls (-3.23,2.44) and (-2.99,2.4)..(-2.51,2.1)
+ ..controls (-1.44,1.43) and (-1.46,.53)..(-.93,.36)
+ ..controls (-.54,.22) and (-.24,.15)..(-.08,.14);
+\draw[very thick,outward,->] (-2.51,2.1) ..controls (.04,1.4) and (2.85,1.12).. (5.4,-.54);
+\foreach \x/\y in {-2.51/2.1,-.93/.36,-.08/.14,.91/-.16,5.4/-.54}
+    \fill (\x,\y) circle(2.2pt);
+\node[above] at (-2.51,2.19) {$x$};
+\node[left] at (-.95,.32) {$q$};
+\node[above right] at (-.12,.15) {$a$};
+\node[below] at (.91,-.21) {$p^+$};
+\node[right] at (5.4,-.55) {$y$};
+\node[above,outward] at (1.78,1.23) {connection to $y$};
+\node[below] at (-3.7,-1.2) {$-\eta K$};
+\node[below] at (5.4,-1.2) {$\lambda K$};
+\node[left] at (-5.9,-1.04) {$P$};
+\node[right,level] at (5.9,2.1) {$K$};
+\end{tikzpicture}
+\caption{A side approach. The orange walk must descend from spatial distance $K$ within depth $2\eta K$. We replace the whole end of the gap by the blue connection to the later site $y$ on $P$. The depth available for that connection is at least $\lambda K/2$.}
+\label{fig:side}
+\end{figure}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{exact}]
+If there are $b>0$ bad slots, there are at least $b$ improvements from Lemma~\ref{shortcut}, one for each failed guard. Summing~\eqref{plain} with these improvements, the comparison arcs add up to $P$ plus the $b$ overlaps in~\eqref{overlap}. Including the $b$ removed pieces therefore gives
+\[
+           X(\Gamma)\ge\mathcal Y_1+
+                      b(\varepsilon K/2-3u-m)>\mathcal Y_1 .
+\]
+This contradicts~\eqref{easy} and~\eqref{partial}. The argument following~\eqref{partial} finishes the proof.
+\end{proof}
+
+\section{Many opportunities along a minimizing path}\label{plant}
+
+Use the full trip in~\eqref{regime}. Given a finite list of slots and labels, include an independent copy of the times on the interior edges of each $V_0$ for every slot and every label in it. The copies are mutually independent even for overlapping sets. The lower version at a label uses its copy on this set and the actual times elsewhere. At a specified label the change just interchanges these two collections of edge times. Thus it is a measure-preserving involution on the full product, including for atomic laws.
+
+We will use labels from
+\begin{equation}\label{spatial}
+        \mathcal Z=\Z^{d-1}\cap
+                   (D_3 T U E_{s_{i+j}}+D_3\B)
+\end{equation}
+for a large fixed $D_3$. A slot is available when it has an available change at any of its labels. Use the first such label in a fixed order.
+
+\begin{proposition}\label{many}
+There is a choice of constants and cuts with a deterministic list of at least $cT$ disjoint slots in the middle third of the trip. With probability at least $c$, a fraction at least $c$ of this list is available. The constants are uniform in~\eqref{regime}.
+\end{proposition}
+
+The proof has two steps. We show that resampling the two guards can attract the optimizing path while keeping it near $z$ at the cuts $\pm\lambda K$. We must then find places where this resampling has a good conditional probability, bearing in mind how the original path was selected.
+
+\subsection{Creating a pair of fast crossings}
+
+Write $\oo$ for an original independent field and $P_0$ for its minimizing path, with all cuts already imposed. Fix $C_0\ge10$, to be specified by the motion estimate below. For $b=a_0,1$ let $S_{\pm b}$ be the possible sites at the cuts $\pm bK$ within spatial distance $C_0 bK$ of $z$. We use the same depth tolerance as in Section~\ref{layout}. Take
+\begin{equation}\label{grid}
+                    a_0=1/(6M_0+2)
+\end{equation}
+for a large fixed integer $M_0$. Take $M_0$ large enough that $B$ between $S_{-a_0}$ and any guard site in $V_-\cup V_+$, or from any such site to $S_{a_0}$, is at most $u/2$. This is possible by~\eqref{cone}, since the slope is at most $3C_0$ for $L=o(a_0K)$.
+
+We need one more use of the side estimate. For $x$ at spatial distance in $[K-1,K+1]$ of $z$ and of time between $-\lambda K-C/R$ and $L+1$, take $C_4$ large enough that
+\[
+                       B(x,y)\le(C_4-1)K\qquad (y\in S_1).
+\]
+Use the analogous bound at the other end. This choice depends on $C_0$ and can be made for all $\lambda<1/10$. Choose $\lambda<a_0/4$ small enough to use~\eqref{side} with $\tau=\lambda$, $D_0=C_4+5$ at size $K$. This fixes the choices preceding (i)--(v), in particular $\eta$ can now be chosen.
+
+At a fixed slot and label renew the interior edges of both guards with independent samples. This produces the upper field. Use the independent copy of the middle set to obtain the lower field. For this trial require (i)--(v) and the following additional tests.
+\begin{enumerate}
+\item[(a)] In $\oo$, all ordered walks in the slot with endpoints at spatial distance at most $(C_0+5)K$ of $z$ have $X\ge-u$.
+\item[(b)] In $\oo$ and in the upper field, there are connections of cost at most $u$ from $S_{-a_0}$ to any site of $V_-\cup V_+$ and from any such site to $S_{a_0}$.
+\item[(c)] In $\oo$, from every $x$ as in the choice of $C_4$ there are connections of cost at most $C_4 K$ to all $y\in S_1$. Every walk from such an $x$ to $q\in V_-$ with $-\lambda K\le t(q-x)\le2\lambda K$ costs at least $(C_4+5)K$. Require the reversed statements as well.
+\end{enumerate}
+Call the joint event success. It involves only times and independent copies in the slot.
+
+\begin{lemma}\label{renew}
+Suppose $P_0$ has its sites at the four cuts $\pm a_0 K,\pm K$ in the corresponding sets $S_{\pm b}$. Then success makes the change available in the upper field.
+\end{lemma}
+
+\begin{proof}
+Write $Y_0=X(P_0)$. Replace the arc between the cuts $\pm a_0 K$ by a walk using both saving walks, with connections from (b) and (ii). The rest of $P_0$ has unchanged costs by the cuts. Using (a) for the discarded part shows that the upper minimum satisfies
+\begin{equation}\label{draw}
+                          X(P)\le Y_0-S+4u.
+\end{equation}
+Thus $P$ takes at least one renewed edge. In every guard in which $P$ does this, remove the piece from its first through its last renewed edge. The removed cost is at least $-(1+\zeta)K_\pm$, with improvement by at least $\varepsilon K$ if the crossing is not fast. The same improvement holds for a guard with no such edge, using cost zero.
+
+The outside pieces now use times from $\oo$. End the prefix with a connection to $P_0$ at $a_0 K$, and start the suffix with a connection from $P_0$ at $-a_0 K$. By (b) and minimality of $P_0$ their combined cost before adding the connections is at least
+\[
+                  Y_0+X(P_0[-a_0 K,a_0 K])-2u\ge Y_0-3u,
+\]
+where the two arguments of $P_0$ denote the cut sites. If there is a gap between the removed pieces, its cost is at least $-u$ by (a). Therefore failure to use both guards fast contradicts~\eqref{draw} and~\eqref{margin}.
+
+If the site of $P$ at $-\lambda K$ is farther than $K$ from $z$, take a last site $x$ at spatial distance $K$ up to a step on its way from there to the initial vertex $q$ of its first renewed edge. This vertex is in $V_-$. The segment from $x$ to $q$ is in $\oo$ and satisfies the depth restriction of (c), by the cuts at $-\lambda K$ and the guard faces. Use (c) to finish the prefix at the site of $P_0$ at $K$ instead. This saves at least $5K$ on the unextended prefix. The overlap on $P_0$ is now between $-a_0 K$ and $K$ and still costs at least $-u$. This contradicts~\eqref{draw}. The same argument applies at $\lambda K$ using the final renewed edge. This proves availability.
+\end{proof}
+
+\subsection{A conditional probability estimate}
+
+\begin{lemma}\label{alarm}
+There are constants $c_5,c_6>0$ such that outside an event of probability at most $C\exp(-c_5 K^{c_6})$ in $\oo$, the conditional probability of success given $\oo$ at a specified slot and label is at least $\exp(-C r)$. This exceptional event depends only on the part of $\oo$ in the slot.
+\end{lemma}
+
+\begin{proof}
+Condition first on the three saving events $E_D(b)$ from Section~\ref{pin} on the fresh samples, with the respective parameters of the guards and the middle. They are independent of $\oo$ and of each other and have product probability $p\ge\exp(-C r)$ by~\eqref{cost}. Conditional failure of the remaining parts of (i) has probability at most $C\exp(-c r)$ by Lemma~\ref{pinning} and the choice of $C_m$. Indeed each statement about a layer uses only times in that layer.
+
+All upper bounds on connection costs are decreasing events in the joint product. Their failure probabilities cannot increase under this conditioning by positive association. The lower bounds in $\oo$ use no fresh sample. Those in (iii)--(v) for walks avoiding renewed edges follow from the corresponding lower bounds for \emph{all} walks in $\oo$.
+
+Here are the unconditional estimates for these tests. Use Lemma~\ref{chords} at size $K$ in a ball of radius $(C_0+10)K$, with the repair of Section~\ref{ordered} for the upper bounds. For (iii), (a) use part 2. For (iv) all depths are comparable to $\eta K$ and the change in $B$ on moving the guard or middle endpoint to $o$ is at most $C_\eta L=o(u)$. For (v) and (c) use~\eqref{side} and the choices of $C_\lambda,C_4$, and for (b) use the choice of $a_0$. The connections in (ii) use size $L$ instead, with depths between $L/2$ and $5L$ and deterministic cost $O(L)=o(u)$. Each upper or lower field on its own has the ordinary capped product law before conditioning. Thus the total conditional failure probability is at most $C\exp(-c K^{c_6})$ for some $c_6>0$, increasing $J$ as needed for the repairs.
+
+Given $\oo$, the probability of the three saving events is still $p$. Integrate the conditional failure probability just estimated over $\oo$ and apply Markov's inequality at level $1/2$. Except on the indicated local event, success has conditional probability at least $p/2$.
+\end{proof}
+
+\subsection{Sampling the original path}
+
+\begin{proof}[Proof of Proposition~\ref{many}]
+Use potential centers in the middle third, spaced $6a_0 K$ apart. Include all their cuts at the outset. With~\eqref{grid}, the translates of $\pm K$ and $\pm2K$ have residues $\pm2a_0 K$ modulo the spacing. Thus they do not split a special layer, nor does any other cut. Repetitions are merged. The number of centers $n_0$ is comparable to $T/(a_0 K)$. We can color them with at most $C/a_0$ colors so that slots of the same color have disjoint closures.
+
+Use the minimizing path $P_0$ in $\oo$. At each potential center take its first site at or above the center depth, and round its position in the frame to a nearest label $z_i\in\Z^{d-1}$. These sites occur in order on $P_0$. With probability at least $3/4$ the following hold for sufficiently large $T$ and then $J$.
+\begin{enumerate}
+\item All $z_i$ belong to $\mathcal Z$.
+\item On cutting $P_0$ at first displacements of one in the frame, the number of pieces is at most $C T$.
+\end{enumerate}
+In fact, by~\eqref{record}, \eqref{power}, \cite[Lemma 6.1]{Wi} and Section~\ref{ordered}, with
+\begin{equation}\label{q}
+              q_T=A_{i+j}/A,\qquad c T^\rho\le q_T\le C T^\beta ,
+\end{equation}
+the unrestricted excess of the full trip has exponential norm at most $C q_T$ and $Y_0$ differs from it by $o_{\PP}(1)$. Here and in~\eqref{q} the index $i$ in the array refers to the original record. Thus $Y_0\le T$ with high probability. Use the motion estimate of~\cite[\S2, item 3]{Wi} at the record, with the cheap path bound there to restrict the number of edges to $O(TR)$. This gives the second assertion. The same estimate at $i+j$, with endpoint at its own scale and the cost bound in units of $A_{i+j}$, gives confinement to a fixed large ball in that frame with probability as close to one as desired. Transferring this ball by the linear maps and allowing for rounding proves the first assertion for $D_3$ sufficiently large.
+
+On the second event, sum the distances from $z_i$ to the positions of $P_0$ at the cuts $\pm a_0 K$. The sum is at most $C(T+n_0)$. Indeed a subarc uses at most twice the number of full unit pieces it contains plus a constant in displacement, and these intervals are disjoint. At $\pm K$ the overlap is at most $C/a_0$ and the analogous sum is at most $C(T/a_0+n_0)$. Consequently, for $C_0$ sufficiently large, at least three quarters of the centers meet the site conditions of Lemma~\ref{renew}. The choice of $C_0$ is independent of $a_0$, since $a_0 K$ can be made large after $a_0$ is fixed. The same unit-piece argument gives
+\[
+             |z_1|+\sum_{i=1}^{n_0-1}|z_{i+1}-z_i|\le C T .
+\]
+This time the sum uses positions at successive centers.
+
+The number of integer lists obeying the last bound is at most $\exp(C n_0\log K)$. For example, specify signs and distribute at most $C_d T$ units among the $(d-1)n_0$ absolute coordinate increments. For any one list, the exceptional events of Lemma~\ref{alarm} at its specified labels are independent within each color. If at least one quarter of the centers are exceptional, some color has at least $c a_0 n_0$ exceptions. A union bound over subsets and lists therefore gives probability at most
+\[
+          (C/a_0)\exp(C n_0\log K-c a_0 n_0 K^{c_6})
+\]
+of any such list, for large $l$. This tends to zero as $T$ increases after $l$ is fixed. Thus with probability at least $1/2$, at least half the centers have $z_i\in\mathcal Z$, the required cut sites and conditional success probability at least $\exp(-C r)$.
+
+At a fixed center and \emph{fixed} $z$, resampling the two guard sets preserves the product law of the upper field with its spare middle times. By Lemma~\ref{renew} the probability of availability there is at least $\exp(-C r)$ times the probability of the last good conditions with $z_i=z$. For a given resulting field at most $C K^{d-1}$ labels can be available, by the site of $P$ at $-\lambda K$. Sum over $z$ and average over centers. This proves a uniform positive lower bound on the mean fraction available, since $r\le2^l$ and $l$ is now fixed. This averaging has used only single-center resamplings.
+
+Choose a color with mean fraction at least the average, using residue classes of evenly spaced centers for the coloring. Each class contains at least $cT$ centers. Use all spare copies for the chosen class. The same bound on the mean fraction holds, and since the fraction is at most one it implies the probability assertion.
+\end{proof}
+
+\section{Counting the changes}\label{count}
+
+The opportunity just constructed is rare at each location, with probability bounded below independently of $T$. To use the order on locations we need to recover the earlier part of a minimizing path from a small amount of information at a later location. We give the construction, following~\cite[\S6]{Sw}. Here we can stop reading the field just after the \emph{first} guard. This leaves an independent test in the same slot.
+
+\subsection{The counting inequalities used}
+
+Here is the form of the counting results of~\cite[\S2]{Pr}, \cite[Lemma 4.1]{By} and~\cite[Theorem C]{Re} we use. Take a finite measure $\mass$ on a standard Borel space $\Omega$ and $N$ ordered positions. A prescription specifies one of finitely many changes at each of a subset of positions. On the inputs on which it is available it acts by a measure-preserving bijection onto its image. Write $V_I^k(U)$ for all outputs obtainable from $U$ by available prescriptions on $k$ distinct positions in a block $I$ of consecutive positions. The following hypotheses concern measurable objects up to null sets.
+\begin{enumerate}
+\item Inputs ready on a block are ready on every subblock. A change on a subblock leaves the input ready on any disjoint subblock, and a further available prescription there combines with the first into an available joint one with the same result. For ready inputs $U$ on any nonempty block $I$ require
+\[
+                       \mass(V_I^1(U))\ge c_0\mass(U).
+\]
+\item Each position $j$ has a key $\pi_j$ determining all earlier keys. Its reference measure $\nu_j$ dominates $(\pi_j)_*\mass$ and has mass at most $H_0$.
+\item On inputs ready on $I$, changes strictly after $j$ in $I$ preserve the key at $j\in I$. For a prescription strictly before $j$ in $I$, eligibility among ready inputs is determined by the key. Its action on eligible keys is an injection preserving the reference measure.
+\end{enumerate}
+The last condition gives transport of the conditional densities as in~\cite[(2.4)]{Re}. On the full block omit $I$ from the notation and put
+\[
+     \price(U)=\sum_{j=1}^N \int
+        \left(\frac{\dd(\pi_j)_*(\one_U\mass)}{\dd\nu_j}\right)^2\dd\nu_j .
+\]
+Then for every $U$ ready on the full block and $k\ge1$,
+\begin{align}
+  \mass(U)&\le C\mass(V^k(U))+C H_0 k^{L_d}/N^d,\label{any}\\
+  \mass(U)&\le C\mass(V^k(U))+
+       C\left(H_0\price(U) k^{L-1/40000}/N^{b+1}\right)^{1/2}
+                             \qquad ((b,L)\text{ in }\eqref{pairs}).
+ \label{relays}
+\end{align}
+The exponent $L_d$ in~\eqref{any} is fixed independently of $c_0$ by the construction in~\cite[Lemma 4.1]{By}. Other constants may depend on $c_0$. Here and below $L$ in a pair of counting parameters is unrelated to the distance in~\eqref{parameters}.
+
+\subsection{Windows and markers}
+
+Take the deterministic list of $n_1\asymp T$ disjoint slots of Proposition~\ref{many}. Group them in order into windows of $k_0=\lceil C_5\log T\rceil$ slots each, dropping a final incomplete window. Assign each slot the role of control or test by independent fair coins. Retain a window if at least $\lceil c k_0/4\rceil$ of its slots are available controls, where $c$ is the fraction in Proposition~\ref{many}. Its marker is the control at which this threshold is reached.
+
+For a fixed field and spares with at least $c n_1$ available slots, with high probability over the coins, the number of available controls in each window differs from half the number available by at most $c k_0/16$. This follows by the binomial tail bound and a union bound, taking $C_5$ large. Thus in each retained window there are at least $c k_0/8$ available tests. A positive fraction of the windows are retained, since a positive fraction contain at least $3c k_0/4$ available slots. We may fix the coins so that both conclusions hold on a set $U_*$ of probability bounded below by a uniform positive constant.
+
+Take the first $N_1=\lfloor c' n_1/k_0\rfloor$ retained windows in order for small enough fixed $c'>0$. Use as $\Omega$ the union of $U_*$ with all outputs obtained from it by changing any subset of these windows, using one available test with its chosen label per changed window. Give it the restriction $\mass$ of the augmented probability. All controls preserve their availability and choice of label throughout. This follows from Proposition~\ref{exact}, since only local data and the path in that slot are used. The order and markers of the retained windows consequently stay the same. In every untouched window the same is true of its tests. The assertion holds for all subsets from the original field, so it includes simultaneous changes.
+
+\subsection{Reading the path up to a guard}
+
+For the $j$th retained window record the name $i_0$ of its physical marker slot and the label $z$ chosen there. Include the field through the right face of its first guard, assigning crossing edges by the lesser depth of their endpoints. Include all the spare variables of earlier slots. Write $\mathcal F_{i_0}$ for this physical prefix and $\eta_{i_0}$ for its law before restricting to $\Omega$. This prefix together with $(i_0,z)$ is the key $\pi_j$.
+
+Two realizations with the same prefix and marker name and label have identical initial paths up to a meeting in the first guard. In fact their fast walks meet there by (i) in the common field, and both initial paths minimize~\eqref{lex} up to that vertex. By the order restriction they use only the common prefix. This argument also applies if the ordinal numbers of the markers were not given. In particular every earlier slot has the same availability and choice of label. We recover the number of previous retained windows and their keys, and all test choices in those windows. The first attainment of the threshold uses no information about later controls in its window. Figure~\ref{fig:prefix} shows where to stop reading.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.89cm,font=\small,>=Latex]
+\fill[shell] (0,-1.25) rectangle (6.2,1.22);
+\fill[outward!18] (5.35,-1.25) rectangle (6.2,1.22);
+\fill[outward!11] (9.55,-1.25) rectangle (10.4,1.22);
+\fill[inward!12] (7.53,-.76) rectangle (8.22,.76);
+\draw[very thick,densely dashed,level] (6.2,-1.48)--(6.2,1.4);
+\draw[thick,outward] (0,0) ..controls (1.7,-.85) and (2,.82)..(3.24,.32)
+ ..controls (4.72,-.29) and (5.12,.47)..(5.77,.13)
+ ..controls (7.14,-.96) and (8.67,-1.45)..(9.98,-.28)
+ ..controls (10.5,.1) and (10.74,.22)..(11.45,.08);
+\draw[thick,inward] (5.77,.13)..controls (6.89,1.25) and (8.47,1.5)..(9.98,.2)
+ ..controls (10.46,-.24) and (11.08,-.24)..(11.45,.08);
+\fill (5.77,.13) circle (2.1pt);
+\node[left] at (0,0) {$0$};
+\node[right] at (11.45,.08) {$z_{TR}$};
+\node[above] at (2.95,1.26) {common prefix};
+\node[above] at (8.97,1.26) {different continuations};
+\node[below] at (5.78,-1.49) {first guard};
+\node[below] at (9.98,-1.49) {second guard};
+\node[inward] at (7.87,0) {$E$};
+\end{tikzpicture}
+\caption{Two extensions attaining the same marker and label. Their initial segments agree up to a meeting. The key stops at the dashed line. The middle test $E$ in Section~\ref{collision} is independent of the recorded field.}
+\label{fig:prefix}
+\end{figure}
+
+For each $(i_0,z)$ use as reference on this component of key $j$ the restriction of $\eta_{i_0}$ to the prefixes with positive conditional probability of an extension in $\Omega$ having this marker at $j$. For fixed $(i_0,z)$ the restrictions for different $j$ have disjoint supports in the sense of disjoint measurable sets up to null sets, by the recovery argument. One can sample two independent extensions given the prefix to see this, and also to see that earlier keys are measurable functions of the later one. These reference measures dominate the key distributions and
+\[
+                 \sum_{j=1}^{N_1}\nu_j(\text{all keys})
+                    \le n_1\#\mathcal Z.
+\]
+Use as positions the ordinal numbers with mass at most twice this bound divided by $N_1$. With the array index again denoted by $i$, we obtain
+\begin{equation}\label{capacity}
+      N\ge cT/k_0,\qquad
+      H_0=Ck_0 T^{d-1}\frac{V_{s_{i+j}}}{V_{s_i}} .
+\end{equation}
+Here $j=\log_2 T$ in the subscript. Indeed $T E_{s_{i+j}}$ contains $T(s_{i+j}/s_i)E_{s_i}$ by convexity and nesting. The factor is at least $c q_T$ by~\eqref{balance}. Thus adding the rounding ball in~\eqref{spatial} and covering the integer labels by unit cubes increases volume by at most a fixed factor. Also $|\det U|\asymp1/V_{s_i}$.
+
+Declare inputs ready on $I$ if they have a representation from $U_*$ with changes only outside $I$. Prescriptions specify physical test slots and labels, one per affected position. On ready inputs require the named tests to belong to the specified windows and be available with the given chosen labels. Each prescription is the restriction of a product of the fixed involutions of Section~\ref{plant}. All lists are finite and readiness is measurable. Preservation on untouched windows gives the subblock and composition properties, regardless of which representation gives readiness.
+
+For the one-change bound use a single position of $I$. Each ready input has at least $c k_0/8$ choices. An output identifies the window, with at most $k_0$ slots. In each, the site of the new path at $-\lambda K$ agrees with the old one by Proposition~\ref{exact}, giving at most $C K^{d-1}$ possible labels. Comparing the sums of the domain and image measures of the separate changes proves the required bound, since $K$ is bounded independently of $T$.
+
+Later changes preserve the key. An earlier prescription acts on the entire eligible part of each class of ready inputs over a key, by prefix recovery. It keeps the marker and acts on the prefix by the specified involutions, preserving its law. It preserves the restricted reference measure there as well. Indeed prefixes with positive conditional mass of eligible inputs are sent to prefixes with positive conditional mass of extensions with that same marker, since the independent suffix coordinates are unchanged. This verifies the hypotheses of~\eqref{any}--\eqref{relays}.
+
+\subsection{The cost of predicting a marker}\label{collision}
+
+For $Y=X(P)$ take
+\begin{equation}\label{U}
+                   U=U_*\cap\{|Y|\le C_6 q_T\}
+\end{equation}
+with $C_6$ sufficiently large. It has mass bounded below by a uniform positive constant by the estimate at~\eqref{q}. Here $U$ is the input set. The coordinate map has already been used to count the labels.
+
+\begin{lemma}\label{square}
+                         $\price(U)\le C q_T^2$.
+\end{lemma}
+
+\begin{proof}
+Use a conditional variance estimate as in Newman and Piza~\cite{NP} and~\cite[\S4]{Bu}. All conditional probabilities below use the original augmented product measure. For each physical slot $i_0$ and label $z$, let $p_{i_0,z}$ be the conditional probability given $\mathcal F_{i_0}$ of being in $U$ with this slot and label used as marker of one of the selected positions. By the definition of the reference measures and recovery of the ordinal number,
+\[
+                     \price(U)=\sum_{i_0,z}\E p_{i_0,z}^2 .
+\]
+Let $Z$ be $Y$ clipped to $[-C_7 q_T,C_7 q_T]$, with $C_7$ large enough to leave room for a further decrease of $h$ on~\eqref{U}. This is possible since $h$ stays bounded as $T$ increases.
+
+In the actual middle set at $i_0,z$ take the event $E=E_{L/3}(1)$ of a saving $h$. Its probability is bounded below by a positive constant by~\eqref{cost}. It is independent of the prefix. We claim that
+\begin{equation}\label{cov}
+          -\Cov(Z,\one_E\mid\mathcal F_{i_0})
+                          \ge (h/2)\PP(E)\,p_{i_0,z}.
+\end{equation}
+Condition on $E$ by decreasing the times in this middle set, leaving all other variables unchanged. A coupling with this property follows by exposing its finite list of independent variables with uniform quantiles. Given earlier conditioned values, the next law weights the original marginal by a decreasing function, the probability of $E$ over the remaining variables. Its quantile is at most the ordinary one. This construction works with atoms.
+
+In the coupling $Z$ never increases. On the original event counted by $p_{i_0,z}$ take $p^-,p^+$ on $P$ as in~\eqref{overlap}. The cost between them was at least $-u$. Now use the saving walk guaranteed by $E$ and connect at both ends by (ii) in the original upper field. Those connections cost no more in the conditioned field. Thus the new segment costs at most $-h+2u$, and the saving in $Z$ is at least $h/2$. This proves~\eqref{cov} by subtracting conditional expectations. No spare middle variables are used in this coupling.
+
+Partition the labels at a slot into at most $C(1+L)^{d-1}$ classes with disjoint middle sets in each class. Let $\mathcal F_{i_0}^+$ extend the prefix to include all the middle layer times of that slot. Conditionally on the prefix the centered indicators in a class are orthogonal with squared norms at most one. Apply Bessel's inequality in~\eqref{cov} to
+\[
+           \E[Z\mid\mathcal F_{i_0}^+]-\E[Z\mid\mathcal F_{i_0}].
+\]
+The inner products with the centered indicators are exactly the conditional covariances. Summing over classes costs a fixed factor. As the slot varies the displayed differences are orthogonal because $\mathcal F_{i_0}^+$ precedes the next prefix. The sum of their squared norms is at most $\E Z^2\le C q_T^2$.
+\end{proof}
+
+\subsection{The two inequalities at a record}
+
+Take $k=\lceil C_8 q_T\rceil$. By Proposition~\ref{exact} every output from $U$ lies in
+\[
+                        \{Y\le C_6 q_T-kh/2\}.
+\]
+The ordered cost is bounded below by the unrestricted cost, whose exponential norm is at most $C q_T$. Also $\mass$ is dominated by the original augmented law. Taking $C_8$ sufficiently large, the first terms of~\eqref{any} and~\eqref{relays} are at most half the input mass. Since $\#\mathcal Z\le C T^{d-1}$, the first inequality and~\eqref{capacity} yield
+\begin{equation}\label{force}
+                      T\le C (\log T)^{d+1} q_T^{L_d}.
+\end{equation}
+For the dependence on section volumes, use the full bound~\eqref{capacity} with Lemma~\ref{square} in~\eqref{relays}, then square, obtaining for each pair in~\eqref{pairs}
+\begin{equation}\label{recordthree}
+           T^{b+2-d}\le C(\log T)^{b+2}
+                         \frac{V_{s_{i+j}}}{V_{s_i}} q_T^{L+2-1/40000}.
+\end{equation}
+These estimates apply for every fixed sufficiently large dyadic $T$, for all sufficiently large $J$ depending on $T$.
+
+\section{Arbitrary distances}\label{end}
+
+\subsection{No long intervals without a record}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose $T=2^G$ so large that~\eqref{force} gives $q_T>T^\rho$, possible since $\rho L_d<1$. Every record $i\ge\gamma J/4$ with $i+G\le J$ is followed by another record within $G$ steps, by~\eqref{successive}. For all sufficiently large $J$ the range from $\lceil\gamma J/4\rceil$ through $J$ contains at least $\gamma J/2$ records. Indeed the starting value is at most $2^{\gamma J/4+o(J)}$, the final value at least $2^{\gamma J}$, and off the records the total possible growth factor is at most $2^{\rho J}$. Thus the last record lies within $G$ steps of $J$. Moreover, for each fixed $m$ the last $m$ records lie within $mG$ steps for large $J$.
+
+For $2^{J-1}<n\le2^J$ write $x=z_n$ and $Z_n=T_H(0,x)-g(x)$, now in original units. We have
+\begin{equation}\label{central}
+                  \ps{Z_n}\le C A_J,\qquad
+                  \svar{Z_n}\ge c A_J .
+\end{equation}
+The first bound is~\cite[Lemma 6.1]{Wi}. It gives $\PP(Z_n\le b A_J)\ge1/2$ for some fixed $b$. At the last record $i$ we have $A_i\ge2^{-G} A_J$ and the endpoint in its frame has depth in $[1/3,2^{G+1}]$ with spatial position $o(1)$. The simultaneous delay of~\cite[Theorem D]{Wi} at this record, at threshold $2^G(b+1)$, gives $\PP(Z_n>(b+1)A_J)\ge c$. These separated masses prove~\eqref{central}.
+
+For each fixed $b\ge1$ the projection estimates of~\cite[\S2]{By} give
+\begin{equation}\label{transfer}
+ \|\Reg_x-T_H(0,x)\|_{L^b}\le C_b H,\qquad
+                           \tfin_x-\Reg_x=O_{\PP}(1)
+\end{equation}
+uniformly. Hence $a_e(n)\asymp A_J\asymp\env_e(n)$ for every sufficiently large $n$. This proves~\eqref{ratio} with $\sigma=\rho$ by~\eqref{power}. It also gives
+\[
+          1+a_e(N)\ge c(N/n)^\rho(1+a_e(n))
+                         \qquad(N\ge n\ge1),
+\]
+using uniform bounds on bounded ranges. Corollary 5.3 of~\cite{Du} now gives~\eqref{shape}. Its use of the growth comparison is to put a record of the weighted maximum, up to a constant, at every distance and every direction, including the nearby directions required when changing tangent planes.
+\end{proof}
+
+\subsection{The cost, concentration function and wandering}
+
+\begin{proof}[Proof of Theorem~\ref{wand}]
+Keep the notation of~\eqref{central}. The upper bound in~\eqref{bias} follows from~\eqref{central} and~\eqref{transfer}. For the lower bound use the two-row comparison of~\cite[Lemma 6.2]{Wi} at index $J$. The record hypothesis there is used first to prove the variance bound, which we have in~\eqref{central}. The remaining inputs are the exponential norm and confinement estimates of~\cite[Lemma 6.1]{Wi}, valid at $J$, and the positive short connections of Section~\ref{units}. More explicitly, on a row of $k$ displacements $x$ the sum of the $k$ capped times has variance at least $c k A_J^2$ by association and fourth centered moment at most $C k^2 A_J^4$ by separating alternate trips in depth strips. Taking the cheaper of two independent copies saves at least $c\sqrt k A_J$ in expectation by interpolation. The cited proof places the rows a multiple of $\log(2+k)$ apart transversely in the frame at $J$. Confinement retains half the saving and the endpoint connections cost at most $C\log(2+k) A_J$ above $g$. Subadditivity for the capped norm and its comparison with $\mu$ give
+\[
+              k\E Z_n\ge c\sqrt k A_J-C\log(2+k) A_J-o_J(1)
+\]
+for each fixed $k$. Take $k$ a sufficiently large constant, and use $\mu(x)-g(x)=O(1)$ and~\eqref{transfer}.
+
+For~\eqref{short} use the last $m$ records through $J-4$, in the array ending at $J$. The count of records in $(i,i+j]$, plus one, is at least $(j+1)/(G+1)$ for every such record $i$ and $0\le j\le J-i$. Also $A_i\ge c_m A_J$. Thus the localization of~\cite[Proposition 7.1]{Le} holds at each of these records, with constants independent of $m$. The test following that proposition in~\cite[\S7]{Le} gives, for fixed $\epsilon>0$, events $\high_i$ on disjoint edge sets and of probabilities at least $p_\epsilon>0$, independent of $m$, with
+\[
+ \frac{\Cov(\one_{\high_i},\one_{\{T_H(0,x)>v\}})}{\PP(\high_i)}
+     \ge \PP\{v-A_i\le T_H(0,x)\le v\}-\epsilon .
+\]
+The tests impose a delay on all localized crossings between ordinary depths $R_i$ and $2R_i$. Their uniformity here uses only the displayed density of records, and the omission of the last four indices separates both cuts from the endpoint. Summing and using Cauchy--Schwarz for the independent centered tests gives
+\[
+ \sup_v\PP\{v-c_m A_J\le T_H(0,x)\le v\}
+                       \le\epsilon+\frac{1}{2p_\epsilon\sqrt m}.
+\]
+Take $m$ large after $\epsilon$ is fixed. Now $A_J\asymp a_e(n)$ grows at least as a positive power, so~\eqref{transfer} gives~\eqref{short} for both times.
+
+Finally $s_e(n)\asymp s_J$ by~\eqref{balance} and~\eqref{central}, so
+\[
+                 W_\ell(n)\asymp 2^J w_\ell(s_J)
+\]
+by convexity and nesting. The upper moment estimate of~\cite[Lemma 7.1]{Wi} at $J$ proves the upper bound in~\eqref{width}. For the lower probability bound use the last record $i$ and $W=R_i w_\ell(s_i)\asymp W_\ell(n)$. We spell out the change of distance in the translated-strip argument of that lemma.
+
+If~\eqref{lowerw} fails, then along a sequence, with probability bounded below by $p_0>0$, there is a capped path from zero to $x$ in $|\ell|\le o(W)$ with cost above $g$ at most $b A_i$ for fixed $b$. This follows by~\eqref{central} and~\eqref{transfer}, capping the original path and joining to the projected endpoints with a logarithmic number of steps. Indeed $W\ge c R_i s_i\ge c' A_i$, since the restriction of $\ell$ to $\ker g$ has norm bounded below. The error radii can be taken deterministic along the sequence.
+
+The simultaneous delay of~\cite[Theorem D]{Wi} at $i$, with threshold $b+1$, depth at least $1/3$ and radius $2^{G+2}+5$ in its frame, has probability at least $p>0$. Choose a small $\xi>0$ so that two connections, from zero and into $x+\ce{2\xi R_i e}$, of nominal depth $\xi$ in this frame, have combined excess at most $A_i$ except with probability less than $p/3$, simultaneously over the two connection balls of~\cite[\S2, item 2]{Wi}. Take $k$ so large that $(1-p_0)^k<p/3$. For $w\in E_{s_i}$ with $\ell(w)=w_\ell(s_i)$ translate the narrow path test by the rounded vectors
+\[
+            \xi R_i e+c\xi R_i (j/k) w,\qquad 1\le j\le k .
+\]
+For small fixed $c>0$ all starts and ends lie in the two connection balls. The strips are disjoint for all large indices, by separation $c\xi W/k$ up to bounded errors. Hence the tests are independent. Joining any success by the two connections contradicts the delay, since the total failure probability is less than $2p/3$. This proves~\eqref{lowerw}, and thus the remaining moment bound.
+\end{proof}
+
+\subsection{The numerical powers}
+
+\begin{proof}[Proof of Theorem~\ref{cubic}]
+Fix $T=2^j$ sufficiently large. For arbitrary large $n$ choose $J$ with $2^{J-1}<Tn\le2^J$. Use the last record $i$ through $J-j$ in this array. The same floor and growth argument as in the proof of Theorem~\ref{main} gives $0\le J-j-i\le G$ for sufficiently large $J$ depending on $j$. Thus by~\eqref{ratio} and~\eqref{record},
+\[
+  A_i\asymp a_e(n),\qquad A_{i+j}\asymp a_e(Tn),\qquad
+              s_i\asymp s_e(n),\qquad s_{i+j}\asymp s_e(Tn)
+\]
+with constants independent of $T$. Volumes at comparable heights are comparable by convexity. Hence~\eqref{recordthree} gives
+\[
+  \frac{V_{s_e(Tn)}}{V_{s_e(n)}}\left(\frac{a_e(Tn)}{a_e(n)}\right)^P
+                       \ge c\, T^{b+2-d}(\log T)^{-b-2}.
+\]
+Fix $T$ making the right side at least $T^{b+2-d-\epsilon}$. Under iteration the factors on the left telescope. For the final ratio in $[1,T)$ use~\eqref{ratio} and convexity again, with a constant depending on $T$. This proves~\eqref{combined}.
+
+By~\eqref{shape}, $E_u\subset C(u/s)^{1/q}E_s$ for small $0<u\le s$. To see this compare the values of $F(v)+F(-v)$ at the two boundary points on each ray. Thus $V_u/V_s\le C(u/s)^{(d-1)/q}$. More generally suppose this holds with power $\delta>0$. Since $s_e(N)\le C s_e(n)$ by~\eqref{ratio}, we may use the volume comparison also for these two heights, changing the constant when their order is reversed. We obtain
+\[
+       \left(\frac{a_e(N)}{a_e(n)}\right)^{P+\delta}
+                      \ge c_\epsilon (N/n)^{b+2-d+\delta-\epsilon}.
+\]
+In dimension three, for the last pair of~\eqref{pairs}, $(b-1)/P=72000/3275999$, strictly improved by taking $\delta=2/q$. For two-sided quadratic growth use $\delta=1$ and the first pair to obtain any power below $1/(22-1/40000)=40000/879999$.
+\end{proof}
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{Al} K.~S.~Alexander, \emph{Uniform fluctuation and wandering bounds in first passage percolation}, \href{https://arxiv.org/abs/2011.07223}{arXiv:2011.07223}.
+\bibitem{AD} A.~Auffinger and M.~Damron, \emph{A simplified proof of the relation between scaling exponents in first-passage percolation}, \href{https://arxiv.org/abs/1109.0523}{arXiv:1109.0523}.
+\bibitem{Ch} S.~Chatterjee, \emph{The universal relation between scaling exponents in first-passage percolation}, \href{https://annals.math.princeton.edu/2013/177-2/p07}{Ann.\ of Math.\ \textbf{177} (2013), 663--697}.
+\bibitem{CT} R.~Cerf and M.~Th\'eret,
+\emph{Weak shape theorem in first passage percolation with infinite passage times},
+\href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{BK} J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, \href{https://sites.math.northwestern.edu/~auffing/papers/vBK.pdf}{J.\ Appl.\ Probab.\ \textbf{22} (1985), 556--569}.
+\bibitem{GR} L.~Goldstein and Y.~Rinott, \emph{Functional van den Berg--Kesten--Reimer inequalities and their duals, with applications}, \href{https://arxiv.org/abs/1508.07267v2}{arXiv:1508.07267v2} (2015), revised version of \href{https://doi.org/10.1007/s10959-007-0068-z}{J.\ Theoret.\ Probab.\ \textbf{20} (2007), 275--293}.
+\bibitem{By} \emph{Passage through a percolation cluster}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/81725ab5a86f63fa81a0aead99e951b1d1cb4d8b/papers/bypass-v1/bypass.pdf}{Companion manuscript, version~1}.
+\bibitem{Br} \emph{Uniform convexity of the first-passage limit shape}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/903d9cb422ff7f9f9f76d63973f99239dc36f544/papers/breadth-v1/breadth.pdf}{Companion manuscript, version~1}.
+\bibitem{Wi} \emph{Fluctuations and wandering at record distances}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/720b7667e1e74ebd5c9f1219ab0445cfa0fc44da/papers/windows-v1/windows.pdf}{Companion manuscript, version~1}.
+\bibitem{La} \emph{Fluctuations at every distance along a lattice ray}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/6a9cf5b393e1416b64610eaf1efbd2e2e0b07e80/papers/ladders-v1/ladders.pdf}{Companion manuscript, version~1}.
+\bibitem{Re} \emph{Counting changes along a geodesic by reusing the last interval}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/4de481e83e514d4b7f264f87dbce093fdf7f633f/papers/relays-v1/relays.pdf}{Companion manuscript, version~1}.
+\bibitem{Du} \emph{Tangent sections at fluctuation records}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/4e2b7f492cbd0fd8daca61c713b691349ff94097/papers/dual-v1/dual.pdf}{Companion manuscript, version~1}.
+\bibitem{NP} C.~M.~Newman and M.~S.~T.~Piza, \emph{Divergence of shape fluctuations in two dimensions}, \href{https://doi.org/10.1214/aop/1176988171}{Ann.\ Probab.\ \textbf{23} (1995), 977--1005}.
+\bibitem{Bu} \emph{Collisions at a cut and lower bounds for fluctuations in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/9c2ff24eb51987b0a0b3be3ed4152591b140211c/papers/budget-v1/budget.pdf}{Companion manuscript, version~1}.
+\bibitem{P}
+\textit{Fluctuations of rotationally invariant first-passage percolation in every dimension},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/power.pdf}{\textit{fpp-agents}, upper critical dimension campaign}.
+\bibitem{Sw} \emph{Local changes in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/6cce8629306457bc667f1b102eb0b55c3dbc573e/papers/switches-v1/switches.pdf}{Companion manuscript, version~1}.
+\bibitem{U}
+Codex, \textit{Power fluctuations for uniform lattice first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/uniform.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 14 December 2026}.
+See also the \href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/lean/README.md}{Lean project}.
+\bibitem{EL}
+\textit{Polynomial fluctuation lower bounds in first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/edge-laws.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 13 December 2026}.
+\bibitem{Pr} \emph{Counting changes at several prices}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/493332c62155e29b3c0b0cc60f907bab4ea4602b/papers/prices-v1/prices.pdf}{Companion manuscript, version~1}.
+\bibitem{Le} \emph{Passage levels and fluctuations in every lattice direction}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/b13519b340d46e78c8f25317a2d2b4410d28b91c/papers/levels-v1/levels.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
