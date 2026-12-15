@@ -148,8 +148,10 @@ the energy in each age strip into decay of the unexplained variance.
 The [linear projection](docs/RemainderTransfer.md) of the actual price
 increment leaves a remainder. A [bound for each crossing symbol](docs/AtomRemainder.md)
 reduces its heat energy to errors in the slopes, changes of conditional
-marks and information. Summing this bound and completing the signed
-cosine comparison remain open.
+marks and information. Completing the signed
+cosine comparison remains open. The [sum over the selected symbol](docs/TripRemainder.md)
+is proved for each crossing. Variation of a fixed conditional mark is
+also controlled when summed over the observation depths.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -180,8 +182,8 @@ production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/7
 passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
 modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
-Targeted replay of 365 additional modules and axiom checks of their
-1470 public declarations bring the totals to 587 and 2,386.
+Targeted replay of 375 additional modules and axiom checks of their
+1498 public declarations bring the totals to 597 and 2,414.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
