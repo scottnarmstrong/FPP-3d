@@ -1,0 +1,683 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Counting changes along a geodesic by reusing the last interval}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small A second use of the last interval}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\tfin}{T^{\mathrm{fin}}}
+\newcommand{\Reg}{T^*}
+
+\newcommand{\W}{\mathcal W}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\dist}{dist}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Counting changes along a geodesic\\[3pt]
+   by reusing the last interval\par}
+\end{center}
+
+\begin{abstract}
+A modification of a geodesic at many locations gives a lower bound on fluctuations if one can control the number of inputs with the same output. We give a recursive estimate for this count. On the last of three intervals we try two different numbers of changes. One supplies inputs for the earlier intervals. The other gives an estimate on how much the resulting outputs can overlap. Applied with the path constructions of the companion papers, the estimate gives a lower growth power strictly greater than $1/22$ in a smooth isotropic Gaussian metric in dimension three. It also improves the bounds for the cubic lattice with a useful edge law.
+\end{abstract}
+
+\section{Fluctuations in dimension three}
+
+In the continuum let $\tau$ be the metric given by integrating $\sigma(f*\W)$ against arclength in $\R^3$. Here $\W$ is white noise, $f$ is a smooth nonnegative radial function supported in the unit ball with positive integral, and $\sigma$ is positive, bounded and bounded away from zero with bounded continuous first and second derivatives. Assume that $\sigma'$ is everywhere positive or everywhere negative. Put
+\[
+            a(n)=\sqrt{\Var \tau(0,ne)}
+\]
+for a unit vector $e$.
+
+\begin{main}\label{gauss}
+There are universal $c,\eps>0$ such that
+\begin{equation}\label{range}
+          c(N/n)^{1/22+\eps}\le\frac{a(N)}{a(n)}
+                  \le c^{-1}(N/n)^{1/3-\eps}
+                      \qquad(N\ge n\gg1).
+\end{equation}
+The starting scale may depend on the metric.
+\end{main}
+
+The upper estimate is from~\cite[Theorems A and C]{Pu}. We improve the lower power from $2/45$ in~\cite{Pr}. The gain is small. Its interest is in the counting argument, where two tests that had been used as alternatives can be made on the same interval. We do not know if $\log a(n)/\log n$ has a limit.
+
+\subsection{The cubic lattice}
+
+Give the unoriented edges of $\Z^3$ independent times with common law $F$ on $[0,\infty]$. Write $a_0=\inf\supp F$. Assume
+\[
+  F([0,\infty))>p_c,\qquad
+  F(\{a_0\})<
+  \begin{cases}
+     p_c & a_0=0,\\
+     \vec p_c & a_0>0,
+  \end{cases}
+\]
+where the thresholds are for bond and oriented bond percolation. The second condition is usefulness.
+
+Write $T(x,y)$ for the minimum time from $x$ to $y$. For a sufficiently large fixed $M$, let $x^*$ be the nearest site to $x$ in the infinite cluster of edges with time at most $M$, using lattice distance and lexicographic ties. Define $x^{\rm fin}$ in the same way using all finite edges. Put
+\[
+             \Reg_z=T(0^*,z^*),\qquad \tfin_z=T(0^{\rm fin},z^{\rm fin}).
+\]
+In particular $\tfin_z=T(0,z)$ for a law on $[0,\infty)$. Let $\mu$ be the time constant, the norm given on lattice vectors by $\lim_{n\to\infty}\E\Reg_{nz}/n$. See~\cite{By} for the regularization and background.
+
+Take $\mu(e)=1$ and a supporting linear form $g\le\mu$ with $g(e)=1$. At a nearest site $z_n$ to $ne$, define $\chi_-,\chi_+$ as the lower and upper limits of
+\[
+            \frac{\log\sqrt{\Var \Reg_{z_n}}}{\log n}
+                             \qquad(n\to\infty).
+\]
+We say there is quadratic lower support in one coordinate if for some linear form $l$ of norm one vanishing on $e$ and some $c>0$,
+\begin{equation}\label{support}
+               \mu(y)-g(y)\ge c\,l(y)^2/|y|\qquad(y\ne0).
+\end{equation}
+Full quadratic lower support means that we can use $\dist(y,\R e)$ in place of $|l(y)|$. Two-sided quadratic growth means that $\mu(e+v)-1\asymp |v|^2$ for small $v\in\ker g$.
+
+\begin{main}\label{lattice}
+The boundary of the limit shape is $C^{1,\alpha}$ for some $\alpha>1/21$. The exponents in each direction satisfy the following bounds.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccc@{}}
+\hline
+Hypothesis at $e$ & $\chi_-$ & $\chi_+$ & $\chi_+$\\
+ & lower & lower & upper\\
+\hline
+None & $>2/91$ & $>2/91$ & $<1/2$\\
+One quadratic lower bound & $>4/149$ & $>7/235$ & $\le1/3$\\
+Full quadratic lower support & $>1/29$ & $>1/22$ & $\le1/3$\\
+Two-sided quadratic growth & $>1/22$ & $>1/22$ & $\le1/3$\\
+\hline
+\end{tabular}
+\end{center}
+The two exponents are unchanged for $\tfin$ if
+\[
+  \E\min(\tau_1,\ldots,\tau_6)^2<\infty\quad\text{for a law on }[0,\infty),
+  \qquad
+  \E[\tau_1^2\mid\tau_1<\infty]<\infty\quad\text{otherwise},
+\]
+where the $\tau_i$ are independent with law $F$.
+\end{main}
+
+The lower bounds also hold for the exponents of the spread
+\[
+        r_\delta(Y)=\inf\{r\ge0:\ \sup_u\PP(|Y-u|\le r)\ge1-\delta\}
+\]
+for both times and sufficiently small fixed $\delta>0$, without the moment condition. Full quadratic lower support holds in at least one direction, by minimizing $\mu$ on the Euclidean unit sphere. Whether there is always a direction of two-sided quadratic growth is open here.
+
+The upper bounds and the comparisons between the two times are from~\cite{By,Br,Wi}. The geometric inputs for the lower bounds are from the same papers and~\cite{La}. We give the deductions in Section~\ref{apps}.
+
+\subsection{Two tests on the same interval}
+
+To see where the powers come from, suppose we can speed up a trip by one unit at each of many positions. If a band of width $h$ contains almost all the original costs, making $2h$ such changes sends the inputs to a rare event. When is there room for all their images?
+
+The upper critical dimension papers of \emph{fpp-agents}~\cite{U,EL,P} exploit an asymmetry. A change at a late position preserves the record of the trip at earlier positions. An early change acts on an entire class of inputs with the same later record. The sizes of those classes thus contain information about where a change was made. This allows one to compare changes on either side of an interval of records. We use the sum of squared class sizes from~\cite{Bu} and the count with several prices from~\cite{Pr}.
+
+Divide the positions into three intervals $A,J,R$ from left to right. Suppose we want $h$ changes. In~\cite{Pr} one either tries all $h$ changes on each interval separately or divides them between two intervals. Here we first make half the changes on $R$ and pass some of the resulting mass to the left. We can complete these inputs on $A$ or $J$. We also try all $h$ changes on $R$ from the original inputs. This second test supplies the comparison across $J$. The key point is that we can make the comparison even though the tests on the two sides start with different inputs.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=.75cm,>=Latex,font=\small]
+\foreach \x/\a in {0/A,4/J,8/R}{
+  \fill[shell] (\x,3.8) rectangle (\x+3.9,4.52);
+  \node at (\x+1.95,4.16) {$\a$};
+}
+\foreach \x in {3.95,7.95} \draw[level,densely dashed] (\x,.04)--(\x,3.8);
+\foreach \x/\y/\a in {0/3/k,4/1.82/k,8/3/h_0,8/1.82/h_0}{
+ \draw[outward,fill=outward!10,rounded corners=1.5pt] (\x+.92,\y-.4) rectangle (\x+2.98,\y+.4);
+ \node at (\x+1.95,\y) {$\a$};
+}
+\draw[very thick,->,outward] (8.92,3)--(2.98,3);
+\draw[very thick,->,outward] (8.92,1.82)--(6.98,1.82);
+\draw[inward,fill=inward!13,rounded corners=1.5pt] (8.92,.17) rectangle (10.98,.97);
+\node at (9.95,.57) {$h$};
+\node at (5.95,.57) {record preserved};
+\node at (1.95,.57) {record preserved};
+\end{tikzpicture}
+\caption{Three ways of making $h=h_0+k$ changes. Read the top two rows from right to left. The two completions have the same intermediate inputs. The bottom row starts afresh. All three rows end in the same target set.}
+\label{fig:tests}
+\end{figure}
+
+\section{A counting inequality}\label{counting}
+
+We give the hypotheses from~\cite[\S2]{Pr}. Take a finite measure $\mass$ on a standard Borel space $\Omega$ and $N$ ordered positions. A prescription of size $h$ specifies one of finitely many changes at each of $h$ distinct positions. It is a measure-preserving bijection from its domain onto its image. Availability depends only on the prescription and the input. All maps and sets are measurable and conditions are understood up to null sets. For a block $I$ of consecutive positions let $V_I^h(U)$ be the set of outputs from $U$ by all available prescriptions of size $h$ in $I$.
+
+\paragraph{Readiness.}
+Inputs ready on $I$ form a set $G_I$. They are ready on every subblock. A prescription on a subblock leaves the output ready on every disjoint subblock. Any further available prescription there combines with the first into an available joint one with the same result. For some fixed $c_0>0$ and all nonempty blocks,
+\begin{equation}\label{unit}
+                  \mass(V_I^1(U))\ge c_0\mass(U)\qquad(U\subset G_I).
+\end{equation}
+
+\paragraph{Records.}
+The record at $j$ is a map $\pi_j$ into a standard Borel space. Every earlier record is determined by it. There is a reference measure $\nu_j$ of mass at most $H$ dominating $(\pi_j)_*\mass$. For an integrable function $f$ put
+\[
+           w_j(f)=\frac{\dd(\pi_j)_*(f\mass)}{\dd\nu_j}.
+\]
+On $\Omega$ we write $w_j(f)$ for its composition with $\pi_j$. The sum of squares is
+\begin{equation}\label{budget}
+              B_I(f)=\sum_{j\in I}\int w_j(f)^2\,\dd\nu_j .
+\end{equation}
+For instance, take as record a past and a label, and as reference the law of the past times counting measure on the labels. For $f=\one_U$ a summand is the probability that two independent continuations of a common past both give inputs in $U$ with the same label.
+
+\paragraph{Preservation and transport.}
+Let $0\le f\le1$ vanish off $G_I$, and $g=\one_V$ where $V$ contains $V_I^h(\{f>0\})$. For every corresponding change of size $h$ taking $x$ with $f(x)>0$ to $y$ and for every $j\in I$ assume
+\begin{align}
+  \pi_j(y)&=\pi_j(x) &&\text{if all changes are after $j$},\label{late}\\
+  w_j(g)(y)&\ge w_j(f)(x) &&\text{if all changes are before $j$}.\label{early}
+\end{align}
+For~\eqref{early} it suffices that the prescription acts by a measure-preserving injection on eligible records and that all ready inputs with an eligible record can be moved by it.
+
+\begin{main}\label{count}
+Let $I$ consist of all $N$ positions. For each of the pairs
+\begin{equation}\label{params}
+ (b,L)=(1,19),\quad (3/2,191/6),\quad (19/10,89/2),\quad
+      (17/8,5023/96),\quad (14/5,799/10)
+\end{equation}
+put $L'=L-1/40000$. For every $U\subset G_I$ and integer $h\ge1$,
+\begin{equation}\label{goal}
+ \mass(U)\le C\mass(V_I^h(U))+
+       C\left(\frac{H B_I(\one_U) h^{L'}}{N^{b+1}}\right)^{1/2},
+                    \qquad C=C(c_0).
+\end{equation}
+\end{main}
+
+The saving $1/40000$ is a convenient way to express the strict inequalities in the finite calculation. No optimality is intended.
+
+\subsection{Prices and intervals}
+
+Represent positions by unit intervals partitioning $[0,N]$. On an interval $I$ of length $m>0$ require readiness at all positions meeting $I$ in positive length and allow changes only at positions wholly in $I$. In~\eqref{budget} weight each term by the length of the intersection. This makes $B_I$ additive over subdivisions and ensures that changes in one interval are strictly to one side of all records in an adjacent interval.
+
+Use $f,g$ as in~\eqref{late}--\eqref{early}, for the resulting readiness and output requirements on $I$. Write $u=\int f\,\dd\mass$ and $v=\int g\,\dd\mass$. An estimate at price $\lambda>0$ for size $h$ has the form
+\begin{equation}\label{estimate}
+        u-\lambda v\le K(h,\lambda)m^{-(b+1)/2}\sqrt{H B_I(f)} .
+\end{equation}
+We will use estimates valid for every such $f,g$. Write $E_I(h,\lambda)$ for the right side evaluated at the \emph{original} input $f$, even when the estimate is being used with a different input. We will compare the sums of squares explicitly. By Cauchy--Schwarz,
+\begin{equation}\label{small}
+                  B_I(f)\ge m u^2/H ,
+\end{equation}
+so $K=m^{b/2}$ always suffices at length $m$.
+
+\section{Two uses of the right interval}\label{reuse}
+
+Divide $I$ into consecutive intervals $A,J,R$. Let $0\le h_0<h$ be an integer and $k=h-h_0$. Use the following estimates, in each case for all admissible inputs and output sets.
+\[
+\begin{array}{c|c|l}
+ \text{interval}&\text{size}&\text{price}\\ \hline
+ R & h_0 & \theta\\
+ A & k & \alpha_1>\cdots>\alpha_p>0\\
+ J & k & \gamma\\
+ R & h & \beta
+\end{array}
+\]
+When $h_0=0$ take $\theta=1$ and omit the first estimate, setting $E_R(0,1)=0$. Choose $q>0$ with $q\beta>\theta\alpha_1$ and write
+\begin{align}
+  d_0&=0,\qquad d_i=\frac4{q^2}\left(\frac{q\beta}{\theta}-\alpha_i\right)
+           \quad(1\le i\le p),\qquad D=d_p,\label{slope}\\
+  \omega_i&=\frac{d_i}{\sqrt D}
+    \left(\frac1{\sqrt{d_i}+\sqrt{d_{i-1}}}
+          -\frac1{\sqrt{d_i}+\sqrt{d_{i+1}}}\right),
+                \qquad d_{p+1}=+\infty .\label{weight}
+\end{align}
+The weights are positive and sum to one by telescoping.
+
+\begin{lemma}\label{three}
+Under these assumptions,
+\begin{align}
+   (1+q)u-(\theta\gamma+q\beta)v
+      &\le \sum_{i=1}^p\omega_i E_A(k,\alpha_i)+D^{-1/2}E_J(k,\gamma)
+                         \notag\\
+      &\qquad + E_R(h_0,\theta)+q E_R(h,\beta).\label{rec}
+\end{align}
+\end{lemma}
+
+The case $h_0=0$ is the three-interval estimate of~\cite[\S4]{Pr}. In the other case the two terms in the second line have exactly the same dependence on length and on $B_R(f)$. Their coefficients will be added before choosing lengths.
+
+\subsection{Passing mass to the left}
+
+Let $j_*$ be the last position meeting $J$ in positive length. For $h_0>0$ put
+\[
+ O=\one_{V_R^{h_0}(\{f>0\})},\qquad
+ w=w_{j_*}(f),\qquad z=w_{j_*}(O),\qquad
+ F=\theta O\min\{1,w/(\theta z)\},
+\]
+using multiplier one at $z=0$. Thus $F/\theta\le1$. This is the division argument of~\cite[\S3]{Pr}. Use the estimate for $h_0$ on $R$ with input $f\one_{\{w>\theta z\}}$ and output indicator $O\one_{\{w>\theta z\}}$. The restriction passes to the output by~\eqref{late}, applied on $I$ with size $h_0$. Since $w_{j_*}(F)=\min\{w,\theta z\}$, we get
+\begin{equation}\label{deficit}
+        u-\int F\,\dd\mass
+        =\int(w-\theta z)_+\,\dd\nu_{j_*}\le E_R(h_0,\theta).
+\end{equation}
+At all earlier records the measure induced by $F$ is bounded by the one induced by $f$, by taking pushforwards. Thus
+\begin{equation}\label{dom}
+         B_A(F)\le B_A(f),\qquad B_J(F)\le B_J(f).
+\end{equation}
+The input $F/\theta$ is ready on $A\cup J$. By composition, $V$ contains all outputs there for size $k$ from $\{F>0\}$. In case $h_0=0$ take $F=f$ and these assertions still hold.
+
+For later use the same argument gives the ordinary division rule. With only two intervals $A,R$ and $0<h_0<h$, use the last record of $A$ in place of $j_*$. Apply the estimate on $A$ at price $\alpha$ to $F/\theta$ and multiply by $\theta$. Since $B_A(F/\theta)=B_A(F)/\theta^2$, adding~\eqref{deficit} gives
+\begin{equation}\label{product}
+                 u-\alpha\theta v\le E_A(k,\alpha)+E_R(h_0,\theta).
+\end{equation}
+
+\subsection{Comparing the two inputs}
+
+Let $t_j$ be the length of the part of position $j$ in $J$. Form
+\[
+      W=\sum_j t_j w_j(F),\qquad Z=\theta\sum_j t_j w_j(g).
+\]
+The three tails we need, for $s>0$, are
+\[
+    F_s=\int_{\{W\ge s\}} F\,\dd\mass,\qquad
+    X_s=\int_{\{Z\ge s\}} f\,\dd\mass,\qquad
+    Y_s=\int_{\{Z\ge s\}} g\,\dd\mass .
+\]
+In $X_s$ we return to the original input.
+
+A change of size $k$ on $A$ from $x$ with $F(x)>0$ gives an output $y$ with $Z(y)\ge W(x)$. Indeed, apply~\eqref{early} on $A\cup J$ to $F/\theta$ and $g$ and multiply by $\theta$. Use the estimate on $A$ with input $(F/\theta)\one_{\{W\ge s\}}$ and output in $V\cap\{Z\ge s\}$. By~\eqref{dom}, after multiplication by $\theta$ the error is at most $E_A(k,\alpha_i)$. A change of size $h$ on $R$ preserves $Z$, so we can use the estimate on $R$ with input $f\one_{\{Z<s\}}$ and output in $V\cap\{Z<s\}$. This gives
+\begin{align}
+  F_s&\le\theta\alpha_iY_s+E_A(k,\alpha_i),\label{left}\\
+  u-X_s&\le\beta(v-Y_s)+E_R(h,\beta).\label{right}
+\end{align}
+
+Set $C_i=E_A(k,\alpha_i)+qE_R(h,\beta)+q(\beta v-u)$. These constants are nonnegative by~\eqref{right} at large $s$. Adding~\eqref{left} to $q$ times~\eqref{right} gives
+\[
+          F_s-C_i\le q(X_s-\delta_iY_s),\qquad
+                     \delta_i=\beta-\theta\alpha_i/q>0 .
+\]
+Since $d_i=4\delta_i/(q\theta)$, completing the square gives
+\begin{equation}\label{envelope}
+      P(F_s)\le\frac{X_s^2}{\theta Y_s},\qquad
+         P(x)=\max\{0,\ \max_{1\le i\le p}d_i(x-C_i)\}.
+\end{equation}
+Use value zero at $0/0$ and $+\infty$ when $Y_s=0<X_s$.
+
+\begin{lemma}\label{integral}
+We have
+\[
+             \int_0^\infty \frac{X_s^2}{\theta Y_s}\,\dd s
+                        \le B_J(f).
+\]
+\end{lemma}
+\begin{proof}
+This is the integral estimate of~\cite[\S4]{Pr} with levels multiplied by $\theta$. We include the argument to track the two inputs. Test the quotient without the factor $1/\theta$ by $2a(s)X_s-a(s)^2Y_s$ with bounded nonnegative $a$. The successive partial sums of $Z$ cross level $s$ at a first index $j$ on $\{Z\ge s\}$. The event that the crossing occurs at $j$ is determined by the record at $j$, since it determines all preceding records.
+
+Integrate in $s$. For each $j$ and record there, the interval of levels crossed has length $\theta t_j w_j(g)$. On this interval integrate
+\[
+                 2a(s)w_j(f)-a(s)^2w_j(g)
+\]
+and then integrate against $\nu_j$. For $w_j(g)>0$ the displayed integrand is at most $w_j(f)^2/w_j(g)$ and otherwise the interval is empty. Thus the sum is at most $\theta B_J(f)$. Taking the pointwise maximizing $a(s)$ in $[0,M]$ and then letting $M$ increase gives the claim by monotone convergence.
+\end{proof}
+
+\subsection{The middle estimate}
+
+We spell out the trimming argument of~\cite[\S4]{Pr} since here the measure to be trimmed has density $F$, possibly larger than one, whereas the bound in Lemma~\ref{integral} uses $f$.
+
+\begin{lemma}\label{trim}
+There exists $0\le F'\le F$ such that
+\[
+          \int (F-F')\,\dd\mass\le\sum_i\omega_i C_i,\qquad
+                     B_J(F')\le B_J(f)/D .
+\]
+\end{lemma}
+\begin{proof}
+Order the mass $F\,\dd\mass$ by decreasing $W$. Write $u'=\int F\,\dd\mass$. On the interval of ranks $0\le x\le u'$ retain the fraction
+\[
+                         \psi(x)=\sqrt{P'(x)/D}
+\]
+using either derivative at corners. At every level of $W$ with positive mass use the average fraction on its rank interval. In detail the interval at $a$ runs from $\int_{\{W>a\}} F\,\dd\mass$ to $\int_{\{W\ge a\}} F\,\dd\mass$. Let $\phi(a)$ be the average of $\psi$ on it, using the point value if it is degenerate, and take $F'=F\phi(W)$. Spreading each atom uniformly over its interval gives Lebesgue measure on $[0,u']$, since a cut at any rank takes precisely the mass above its level and the required fraction at the level. Thus
+\begin{equation}\label{ranks}
+  \int F'\,\dd\mass=\int_0^{u'}\psi(x)\,\dd x,\qquad
+  \int_{\{W\ge s\}} F\phi(W)^2\,\dd\mass\le\frac{P(F_s)}D .
+\end{equation}
+The inequality uses Jensen on the atoms and $P(0)=0$.
+
+By Cauchy--Schwarz on the records,
+\[
+           w_j(F')^2\le w_j(F)w_j(F\phi(W)^2).
+\]
+Multiply by $t_j$, integrate and sum. Using~\eqref{ranks}, \eqref{envelope} and Lemma~\ref{integral} gives
+\[
+ B_J(F')\le\int W F\phi(W)^2\,\dd\mass
+   \le D^{-1}\int_0^\infty P(F_s)\,\dd s\le B_J(f)/D .
+\]
+
+For the mass loss put $b_i=\max_{0\le x\le u'}(d_i x-P(x))$. Then $b_0=0$ and $0\le b_i\le d_i C_i$ for $i>0$. For any slope strictly between $d_{i-1}$ and $d_i$, the maximizer for that slope is the point where $P'$ first passes it, using $0$ or $u'$ as necessary. This point is the same throughout the gap between the two slopes and hence maximizes also at the endpoints of the gap. It equals
+\[
+                      \xi_i=(b_i-b_{i-1})/(d_i-d_{i-1}).
+\]
+Thus $\psi$ has steps of height $(\sqrt{d_i}-\sqrt{d_{i-1}})/\sqrt D$ at $\xi_i$. Steps can coincide. The heights sum to one, so
+\[
+ u'-\int_0^{u'}\psi(x)\,\dd x
+    =\frac1{\sqrt D}\sum_{i=1}^p
+        \frac{b_i-b_{i-1}}{\sqrt{d_i}+\sqrt{d_{i-1}}}
+    \le\sum_i\omega_i C_i
+\]
+by summing by parts before applying the bounds on $b_i$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{three}]
+The function $F'/\theta$ is an admissible input for $k$ changes on $J$, and $V$ contains all its outputs. Multiply the estimate there by $\theta$. By Lemma~\ref{trim} and~\eqref{deficit},
+\[
+ u-E_R(h_0,\theta)-\sum_i\omega_i C_i
+        \le \int F'\,\dd\mass\le\theta\gamma v+D^{-1/2}E_J(k,\gamma).
+\]
+Substitute $C_i$ and use $\sum_i\omega_i=1$.
+\end{proof}
+
+\section{The finite calculation}\label{finite}
+
+Fix $b>0$ and a proposed power $\ell>0$. Put
+\[
+             r=\frac2{b+2},\qquad \sigma=2^{-\ell/2}.
+\]
+Take a finite increasing list of positive prices $\lambda_i$, starting at index zero. Give them positive weights $\varphi_i$ and put $\rho_i=\varphi_i^{1/r}$. Extend $\rho$ to $[\lambda_0,\infty)$ by linear interpolation between successive prices and by a constant beyond the last price. If~\eqref{estimate} holds on this list with coefficients proportional to $\rho_i$, it holds above $\lambda_0$ with the interpolated coefficient. Indeed the left side is affine and nonincreasing in price.
+
+We use three types of row. All prices at which $\rho$ is evaluated must belong to its domain.
+
+\paragraph{Type 0.}
+Choose indices $a,c$ with
+\begin{equation}\label{divide}
+      \lambda_a\lambda_c\le\lambda_i,\qquad
+          \sigma^r(\varphi_a+\varphi_c)\le\varphi_i .
+\end{equation}
+
+\paragraph{Types 1 and 2.}
+Use the parameters of Lemma~\ref{three}, including~\eqref{slope}--\eqref{weight}. For type 1 take $\theta=1$ and put $(s,t)=(1,0)$. For type 2 take $\theta$ from the list and put $(s,t)=(\sigma,\sigma)$. Set
+\begin{equation}\label{coeffs}
+   c_A=s\sum_{j=1}^p\omega_j\rho(\alpha_j),\qquad
+   c_J=s\,\rho(\gamma)/\sqrt D,\qquad
+   c_R=t\rho(\theta)+q\rho(\beta),
+\end{equation}
+where the first term of $c_R$ is omitted for type 1. Require
+\begin{equation}\label{check3}
+   \theta\gamma+q\beta\le (1+q)\lambda_i,\qquad
+            c_A^r+c_J^r+c_R^r\le(1+q)^r\varphi_i .
+\end{equation}
+
+\begin{proposition}\label{ind}
+Suppose every row satisfies its requirements and row zero has type 1 with $\gamma=\beta=\lambda_0$ and $\alpha_p>\lambda_0$. Then~\eqref{goal} holds with exponent $\ell$ in place of $L'$. The constant depends only on the finite data, $b,\ell$ and $c_0$.
+\end{proposition}
+
+\begin{proof}
+For positive coefficients $c_i$ give the corresponding intervals lengths $m_i=m c_i^r/S$, with $S=\sum_i c_i^r$. Cauchy--Schwarz gives
+\begin{equation}\label{length}
+   \sum_i c_i m_i^{-(b+1)/2}\sqrt{B_{I_i}(f)}
+           \le S^{1/r}m^{-(b+1)/2}\sqrt{B_I(f)},
+\end{equation}
+since $\sum_i c_i^2m_i^{-b-1}=S^{b+2}m^{-b-1}$.
+
+\paragraph{One change.}
+For a fixed $N$ and $\lambda>0$ let $V_N(\lambda)$ be the least nonnegative constant in~\eqref{estimate} for one change, over all admissible data with $N$ positions and given $c_0$. It is nonincreasing and at most $N^{b/2}$ by~\eqref{small}. Intervals of length less than two need only $2^{b/2}$. All others contain a full position, so by~\eqref{unit} we have $V_N(\lambda)\le2^{b/2}$ for $\lambda\ge1/c_0$.
+
+For $\lambda\ge\lambda_0$ multiply $\alpha_j,\gamma,\beta$ of row zero by $\lambda/\lambda_0$. The weights $\omega_j$ are unchanged and $D$ can only increase. With $\tau_*=\alpha_p/\lambda_0>1$ from the original row, use Lemma~\ref{three} and~\eqref{length} for the coefficients
+\[
+           V_N(\tau_*\lambda),\qquad D^{-1/2}V_N(\lambda),\qquad
+                                     qV_N(\lambda),
+\]
+using decreasing positive upper bounds if necessary. Thus
+\[
+ V_N(\lambda)^r\le\max\left\{2^{br/2},
+    \frac{V_N(\tau_*\lambda)^r+(D^{-r/2}+q^r)V_N(\lambda)^r}
+          {(1+q)^r}\right\}.
+\]
+Row zero gives $(1+q)^r>D^{-r/2}+q^r$ since $c_A>0$. Hence $V_N(\lambda)$ is at most the maximum of $2^{b/2}$ and a fixed multiple of $V_N(\tau_*\lambda)$. Iterating from $\lambda_0$ up to $1/c_0$ gives a bound independent of $N$.
+
+\paragraph{More than one change.}
+For $d=\lceil\log_2 h\rceil$ we claim~\eqref{estimate} at all listed prices with
+\[
+                      K(h,\lambda_i)=C\,2^{d\ell/2}\rho_i .
+\]
+Choose $C$ large enough for $h=1$ and for lengths less than two. Induct on $d$ and within each $d$ on length. At type 0 use~\eqref{product} for $\lfloor h/2\rfloor$ and $\lceil h/2\rceil$ changes at the two listed prices. The size index drops by at least one, so~\eqref{length} with coefficients $\sigma\rho_a,\sigma\rho_c$ and~\eqref{divide} prove the claim.
+
+At type 1 take $h_0=0$ and at type 2 take $h_0=\lfloor h/2\rfloor$. Use~\eqref{rec}. In the second case both $k$ and $h_0$ have size index at most $d-1$. After removing $C2^{d\ell/2}$ the coefficients are exactly~\eqref{coeffs}. In particular the term for $h_0$ on $R$ has a factor $\sigma$, while the one for $h$ on $R$ uses the induction on length. Apply~\eqref{length} and divide by $1+q$. This gives the claim by~\eqref{check3}.
+
+The finitely many length fractions are all bounded above by some $\zeta<1$. Thus at fixed $d$ we can proceed on lengths less than $2\zeta^{-j}$ for successive integers $j\ge0$. This justifies the induction. Take the first price, $f=\one_U$, $V=V_I^h(U)$ and $m=N$, and use $2^d\le2h$.
+\end{proof}
+
+\subsection{Data and verification}
+
+\begin{proof}[Proof of Theorem~\ref{count}]
+First use $\ell=L$. For each pair in~\eqref{params} set
+\[
+          \lambda_i=((d+1)/d)^{a+i},\qquad 0\le i<M .
+\]
+The following table gives the file names in \texttt{checks/relays/}, omitting \texttt{.txt}. The column $p$ counts the left prices. Each file has one division, in its last row. The next to last column counts rows of type 2.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrrrrrr@{}}
+\hline
+File in order of~\eqref{params}&$d$&$a$&$M$&$p$&Type 2&Slack\\ \hline
+\texttt{one}              &12&50&185&8&50&458\\
+\texttt{threehalves}      &15&81&291&12&101&188\\
+\texttt{nineteentenths}   &10&68&216&8&74&1301\\
+\texttt{seventeeneighths} &10&68&216&16&62&140\\
+\texttt{fourteenfifths}   & 9&81&214&12&56&433\\ \hline
+\end{tabular}
+\end{center}
+
+Read each row as a rational $\varphi_i$ followed by its type. At type 0 the remaining two entries are the indices for~\eqref{divide}. Otherwise the four entries are $u,j,q,\delta$ with $q>0$ and $0<\delta<1$. Use $\theta=1$ at type 1, ignoring $u=0$, and $\theta=\lambda_u$ at type 2. Use
+\begin{align*}
+ \gamma&=\lambda_j,\qquad
+ \beta=\lambda_i+(\lambda_i-\theta\gamma)/q,\qquad
+ D=4\beta\delta/(q\theta),\\
+ x_t&=t/p,\qquad
+ \alpha_t=(q\beta/\theta)(1-\delta x_t^2),\qquad d_t=D x_t^2
+                                          \qquad(1\le t\le p).
+\end{align*}
+In particular the price comparison in~\eqref{check3} is an equality. Since $\sqrt{d_t/D}=x_t$, the weights are rational,
+\[
+           \omega_t=x_t^2\left(
+                    \frac{p}{2t-1}-\frac{p}{2t+1}\right)
+\]
+with the second term omitted at $t=p$.
+
+The verifier \texttt{checks/relays.py} checks the 1122 rows, including the starting conditions and the minimum price for interpolation. It reads all decimals as rationals. For a rational power $y^{m/n}$ with $m,n$ positive integers, the root routines of \texttt{checks/prices.py} check by integer arithmetic that
+\[
+                z^n\le10^{28n}y^m<(z+1)^n
+\]
+for the integer $z$ used to enclose the power between $10^{-28}z$ and $10^{-28}(z+1)$. In~\eqref{divide} divide the sum of weights by the lower bound on $2^{L/(b+2)}$. In~\eqref{coeffs} use upper bounds for $\sigma,\rho_i,D^{-1/2}$, rounding the interpolations up. The weights and the interpolation coefficients are nonnegative. Use upper bounds for the three $r$-th powers in~\eqref{check3} and a lower bound for $(1+q)^r$. The last column of the table bounds from below $10^7$ times one minus the largest ratio of the left to the right side of the coefficient inequalities.\footnote{\raggedright
+SHA-256 digests of the verifier, its dependency and the five data files in order are
+\par\noindent\texttt{\footnotesize 57669e35319e1706b800d81f1e676f21f28aecce92cefeb8285857fb48249bfb}\par
+\noindent\texttt{\footnotesize ce81bce2e778356c5077495b7308df6860578de9b2dbb96b876bf3aea2e2d496}\par
+\noindent\texttt{\footnotesize 4e2a4dfb619783f274dd668506fe71ce84aaafef0806f026f5dd5467af145e8e}\par
+\noindent\texttt{\footnotesize 064c4bb50ceb2e368decb2a82fe1b20cb5fcb368a42feeeca989f790a9a043c8}\par
+\noindent\texttt{\footnotesize af00e70815ed84a4707c3b3636b14d15c76c277d233c8123d816d10c50f250d1}\par
+\noindent\texttt{\footnotesize 93656095a9f7bcd4dbdcbc70cb485402b573a5df1b5a50ec3286f94eeccf7323}\par
+\noindent\texttt{\footnotesize a1de927cf7e3993f838d4f0d079128f8fce35c19300b0663d9f316968deda81f}.}
+
+All these ratios are less than $1-10^{-5}$. Changing $\ell$ from $L$ to $L'=L-1/40000$ multiplies each ratio by at most
+\[
+                2^{1/(40000(b+2))}\le 1+1/120000 ,
+\]
+using convexity on $[0,1]$ for the last inequality. Indeed the only change in~\eqref{coeffs} is the increase of $\sigma$ in terms that contain it. Hence all the required inequalities still hold. Proposition~\ref{ind} proves the assertion.
+\end{proof}
+
+\section{Passage times}\label{apps}
+
+We give the reductions to the probabilistic estimates of the companion papers, keeping track of the new powers. Write $K_n=C(\log(2+n))^C$ with constants allowed to increase.
+
+\subsection{The continuum}
+
+\begin{proof}[Proof of Theorem~\ref{gauss}]
+Normalize the time constant to one. Write $\ps X$ for the least $b>0$ with $\E\exp(|X|/b)\le2$, taking value zero if $X=0$ almost surely. Put
+\[
+  Q(n)=\ps{\tau(0,ne)-n},\qquad R(n)=\max_{1\le u\le n}(n/u)^\eta Q(u),
+                   \qquad\eta=1/400 .
+\]
+A record $n$ has $Q(n)=R(n)$. We use the construction in~\cite[\S4]{Bu}, based on~\cite{Sw,D}. Take any sequence of records tending to infinity. After passing to a subsequence one has a directed limit, using units $n,\sqrt{nR(n)},R(n)$ for time, transverse position and cost above the axial time. Write $Z_t$ for its axial cost over duration $t$. Then for fixed $T\ge1$,
+\[
+   \frac{R(Tn)}{R(n)}\longrightarrow
+      A(T)=\sup_{0<t\le T}(T/t)^\eta\ps{Z_t}.
+\]
+Indeed the portion through $n$ contributes $T^\eta$ and the norms converge locally uniformly at positive times in the new units. In particular $A(T)\ge T^\eta$.
+
+For large $T$ the construction gives ready inputs $U$ of mass at least $c>0$ with $|Z_T|\le C A(T)$. Separate fast crossings serve as markers. The record consists of the slot, the spatial label and the past through the slot, including the auxiliary variables. The path agrees outside the changed stretch, giving~\eqref{late}. An earlier change acts on all eligible prefixes over the same record by a measure-preserving injection, giving~\eqref{early}. The estimates for the number of positions, the reference measures and the collision probabilities in~\cite[\S4]{Bu} give
+\begin{equation}\label{data}
+       N\ge T/K_T,\qquad H\le K_T T A(T),\qquad
+                  B_I(\one_U)\le K_T A(T)^2 .
+\end{equation}
+All these bounds and~\eqref{unit} are uniform over the limits.
+
+Take $h=\lceil C_1 A(T)\rceil$. Each prescription lowers the optimum by at least $ch$. Since the output measure is dominated by the augmented law and $\ps{Z_T}\le A(T)$, the first term on the right of~\eqref{goal} is at most half the input mass for a large fixed $C_1$. With the first pair in~\eqref{params}, squaring and using~\eqref{data} gives
+\[
+                T\le K_T A(T)^{22-1/40000}.
+\]
+Hence $A(T)\ge T^\beta/K_T$ with $\beta=1/(22-1/40000)$. By compactness, for every fixed large $T$ we have
+\begin{equation}\label{at}
+               R(Tn)\ge T^\beta R(n)/(2K_T)
+\end{equation}
+at all sufficiently large records.
+
+Choose $T_0$ making the factor in~\eqref{at} greater than $T_0^\eta$. For arbitrary large $n$, any maximizer $u$ defining $R(n)$ is a record and tends to infinity by~\cite[Theorem A]{Sw}. If $n\ge T_0u$, taking the maximum through $T_0u$ contradicts the choice of $u$. Thus $n/u<T_0$. On this bounded range $a(n)\asymp R(n)$ with absolute constants by compactness and positivity of the variances in~\cite[Lemma 10.1]{Pu}.
+
+Fix $1/22<\gamma<\beta$, and take $T$ so large that $T^\beta/(2K_T)\ge T_0^\eta T^\gamma$. Then
+\[
+         R(Tn)\ge R(Tu)\ge T_0^\eta T^\gamma R(u)\ge T^\gamma R(n).
+\]
+Iteration and monotonicity between powers of $T$ give the lower estimate. Use~\cite[Theorem C]{Pu} for the upper estimate, reducing $\eps$ as needed.
+\end{proof}
+
+\subsection{The cubic lattice}
+
+\begin{proof}[Proof of Theorem~\ref{lattice}]
+We recall the use of the count in~\cite[\S\S8--9]{By}. Work at distance comparable to $n$ with edge times capped at $(\log(2+n^2))^5$. Write $Y$ for the capped time and $P$ for the selected path after the compression in that paper. For a deterministic vertex set $\mathcal V$ in a ball of radius $C_1 n$, a band $I$ of radius $r$ and an integer $h\ge1$, the resulting inequality with Theorem~\ref{count} is
+\begin{align}
+  \PP(Y\in I,\ P\subset\mathcal V)
+   &\le C\PP(Y\in I-[a_-h,a_+h])+C n^{-12}\notag\\
+   &\qquad +K_n(1+r)
+       \left(\frac{\#\mathcal V\,h^{L'}}{n^{b+2}}\right)^{1/2}
+                      \qquad(0<a_-\le a_+).\label{band}
+\end{align}
+Indeed, use the single bin of~\cite[(8.4)]{By}. Each change flips one fair bit and preserves the selected path. At a marked vertex the revealed data through a cut determine the prefix and all earlier marks. Later changes take place beyond this cut and earlier changes flip specified bits of the revealed data whenever the prefix is eligible. The count there uses $N\ge n/K_n$ positions, $H\le K_n\#\mathcal V/n$ and $B_I(\one_U)\le K_n(1+r)^2$, where in the last expression the subscript denotes the full block. These bounds in~\eqref{goal} give~\eqref{band}. The same estimates hold for the caps of~\cite[\S8]{Wi}, which use comparable logarithms.
+
+Choose $h\asymp1+r$ so that $a_-h>2r$. If both the band and the confinement hold except with a sufficiently small fixed probability, the shifted band has small probability and the last term must be bounded below. Thus
+\begin{equation}\label{volume}
+           n^{b+2}\le K_n\#\mathcal V\,(1+r)^{L'+2}.
+\end{equation}
+For radii growing as a positive power this applies also if either projected time is in the band with sufficiently high probability, by enlarging the radius by a constant factor. The differences from $Y$ are of smaller order in probability by~\cite[\S2]{By}. For all directions one can take a ball with $C n^3$ vertices. By the last pair of~\eqref{params}, the lower power for the spread is at least
+\[
+            \frac{14/5-1}{799/10+2-1/40000}>\frac{2}{91}.
+\]
+Chebyshev gives the same lower power for the square root of the variance. The strict upper bound $1/2$ follows from~\cite{Br,Wi}.
+
+\paragraph{Regularity.}
+For a support at $e$ let $w_s,V_s$ be the inradius and area of
+\[
+             E_s=\{v\in\ker g:\ \mu(e+v)+\mu(e-v)\le2+s\}.
+\]
+For $s>0$ small put $n=w_s s^{-2-\rho}$ with fixed $\rho>0$. By~\cite[\S\S7 and 9]{By}, with probability tending to one uniformly in the direction the capped time lies within $Cns$ of its norm and the path in a deterministic set of at most $C n^3 V_s$ vertices. Changing the normalization of $e$ to $\mu(e)=1$ affects lengths and heights by bounded factors. Since $w_s\ge cs$ we have $ns\ge cs^{-\rho}$. Take the first pair in~\eqref{volume} and use $V_s\le Cw_s$. With $a=21-1/40000$ we get
+\[
+       1\le K_n V_s(ns)^a,\qquad
+       w_s^{a+1}\ge c_\xi s^{a+\xi}\qquad(\xi>0),
+\]
+taking $\rho$ sufficiently small in the second estimate. Inverting the inradius bound gives $\mu(e+v)-1\le C_\alpha |v|^{1+\alpha}$ on $\ker g$ for every $\alpha<1/a$. By homogeneity this controls the defect from $g$ in all directions. In particular the support is unique. For another unit point $e'$ at distance $r$ from $e$, compare the support there at $e'\pm r u$ for $|u|=1$ with the upper estimate based at $e$. Since $\mu(e')\ge g(e')$, this gives a difference of supports at most $C_\alpha r^\alpha$. As $1/a>1/21$, this proves the regularity assertion.
+
+\paragraph{Additional lower bounds from the section area.}
+Set $\Delta=\liminf_{s\downarrow0}\log V_s/\log s$. The window estimate of~\cite[\S8]{Wi} gives, for each sufficiently large $n$, a deterministic set with the required confinement probability and
+\[
+        \#\mathcal V\le C n^3 V_{s_J},\qquad
+                  s_J\le n^{\chi_+-1+o(1)},\qquad J=\lceil\log_2 n\rceil .
+\]
+One can intersect with the fixed ball of radius $C_1 n$ by the length bound. In particular $V_{s_J}\le n^{-\Delta(1-\chi_+)+o(1)}$. Take $r$ in~\eqref{volume} to be twice the spread at sufficiently small fixed $\delta$, using the power bound already proved. Thus the lower spread exponent is at least
+\begin{equation}\label{lower}
+                   \frac{b-1+\Delta(1-\chi_+)}{L'+2}.
+\end{equation}
+This holds also for $\chi_-$. Since $\chi_-\le\chi_+$ it follows that
+\begin{equation}\label{upper}
+               \chi_+\ge\frac{b-1+\Delta}{L'+2+\Delta}.
+\end{equation}
+The equality of the upper spread exponents with $\chi_+$ and the moment assertion are from~\cite[Theorem A]{Wi}.
+
+Under~\eqref{support} the upper estimate of~\cite[Theorem B]{By} gives $\chi_+\le1/3$. The width in the $l$ coordinate is $O(\sqrt s)$, so $\Delta\ge1/2$. In the full case $E_s$ is contained in a disk of radius $C\sqrt s$ and $\Delta\ge1$. Both bounds~\eqref{lower} and~\eqref{upper} increase with $\Delta$. The arithmetic for the next two rows of Theorem~\ref{lattice} is
+\[
+\begin{array}{c|c|c|c|c}
+ \text{area power used} & b\text{ in \eqref{lower}}
+        &\displaystyle\frac{b-1+2\Delta/3}{L+2}
+        & b\text{ in \eqref{upper}}
+        &\displaystyle\frac{b-1+\Delta}{L+2+\Delta}\\[6pt]\hline
+ 1/2&17/8&4/149&19/10&7/235\\
+ 1&3/2&1/29&1&1/22
+\end{array}
+\]
+The bounds are strict since $L'<L$.
+
+\paragraph{Two-sided quadratic growth.}
+In this case $\Delta=1$. The upper bound follows as before since strict convexity from~\cite{Br} extends the local quadratic lower bound to full lower support by homogeneity and compactness. Take a sequence realizing $\chi_-$. For every sufficiently small fixed $\rho>0$, the comparison at prescribed distances in~\cite[Theorem A and \S7]{La} gives on this sequence
+\[
+                   s_J\le n^{\chi_-+\rho-1+o(1)} .
+\]
+Indeed the weighted maximum controlling $n s_J$ is at most $C n^\rho$ times the maximum of one plus the square root of the variance up to $n$. The comparison bounds this last maximum by $n^{\chi_-+o(1)}$. Thus~\eqref{volume} with $r$ a sufficiently large multiple of $\sqrt{\Var \Reg_{z_n}}$ gives
+\[
+                    (L'+2)\chi_-\ge b-1+\Delta(1-\chi_- -\rho).
+\]
+Let $\rho$ tend to zero and take the first pair to obtain $\chi_-\ge 1/(22-1/40000)$. The interval estimate in~\cite[Theorem A]{La} transfers this bound to the lower spread exponent for both times.
+\end{proof}
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{Bu} \emph{Collisions at a cut and lower bounds for fluctuations in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/9c2ff24eb51987b0a0b3be3ed4152591b140211c/papers/budget-v1/budget.pdf}{Companion manuscript, version~1}.
+\bibitem{D} \emph{Where two trips cross a plane}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/0c6fa562d6a95608e47fa524fd2e9b1379772716/papers/delta-v1/delta.pdf}{Companion manuscript, version~1}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{P}
+\textit{Fluctuations of rotationally invariant first-passage percolation in every dimension},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/power.pdf}{\textit{fpp-agents}, upper critical dimension campaign}.
+\bibitem{Sw} \emph{Local changes in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/6cce8629306457bc667f1b102eb0b55c3dbc573e/papers/switches-v1/switches.pdf}{Companion manuscript, version~1}.
+\bibitem{U}
+Codex, \textit{Power fluctuations for uniform lattice first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/uniform.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 14 December 2026}.
+See also the \href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/lean/README.md}{Lean project}.
+\bibitem{EL}
+\textit{Polynomial fluctuation lower bounds in first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/edge-laws.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 13 December 2026}.
+\bibitem{Pr} \emph{Counting changes at several prices}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/493332c62155e29b3c0b0cc60f907bab4ea4602b/papers/prices-v1/prices.pdf}{Companion manuscript, version~1}.
+\bibitem{By} \emph{Passage through a percolation cluster}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/81725ab5a86f63fa81a0aead99e951b1d1cb4d8b/papers/bypass-v1/bypass.pdf}{Companion manuscript, version~1}.
+\bibitem{Br} \emph{Uniform convexity of the first-passage limit shape}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/903d9cb422ff7f9f9f76d63973f99239dc36f544/papers/breadth-v1/breadth.pdf}{Companion manuscript, version~1}.
+\bibitem{Wi} \emph{Fluctuations and wandering at record distances}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/720b7667e1e74ebd5c9f1219ab0445cfa0fc44da/papers/windows-v1/windows.pdf}{Companion manuscript, version~1}.
+\bibitem{La} \emph{Fluctuations at every distance along a lattice ray}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/6a9cf5b393e1416b64610eaf1efbd2e2e0b07e80/papers/ladders-v1/ladders.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

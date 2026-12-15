@@ -2,6 +2,12 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Counting changes along a geodesic by reusing the last interval
+
+[Relays v1](papers/relays-v1/relays.pdf) improves the lower powers in [Prices](papers/prices-v1/prices.pdf). See the [table of current bounds](README.md#current-fluctuation-bounds). In Figure 1 the last interval supplies some of the changes for the earlier two intervals. A separate test makes every change in the last interval from the original inputs. Passing only the mass supported by the original records to the earlier intervals keeps the same collision estimate available in both tests.
+
+The [rational verifier](checks/relays.py) checks 1,122 price inequalities in [five tables](checks/relays/). Run `python3 checks/relays.py` from the repository root. The strict inequalities allow the exponent of the number of changes to decrease by $1/40000$. The first table gives the continuum lower index $40000/879999>1/22$ by [Section 5.1](papers/relays-v1/relays.pdf#page=10). The [lattice deductions](papers/relays-v1/relays.pdf#page=11) include $C^{1,\alpha}$ regularity for some $\alpha>1/21$. The verification concerns the finite inequalities alone. The bridge to passage times uses the proposed proofs in the companion manuscripts.
+
 ## Reconstruction at the critical dimension
 
 [Traces v1](papers/traces-v1/traces.pdf) considers a directed limit of the isotropic Gaussian metric. Let $q(t)$ be the square root of the variance of the cost of the axial trip of duration $t$. If $q(t)/t^{1/5}$ is bounded along some sequence tending to zero, Theorem A gives reconstruction of the field from the observed actions on the two sides of a fixed line. [Holes](papers/holes-v1/holes.pdf) proved this above the critical power and gave failure below it. Whether reconstruction holds for every such limit is open.

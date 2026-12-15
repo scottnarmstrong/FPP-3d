@@ -5,39 +5,39 @@ Private research archive. These are AI-written research manuscripts under review
 ## Current fluctuation bounds
 
 <!-- When a manuscript improves a bound, update this section and its theorem links. Keep the Lean status separate. -->
-**Smooth isotropic Gaussian model in three dimensions.** Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The strongest proposed bounds in the manuscripts are
+**Smooth isotropic Gaussian model in three dimensions.** Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The proposed lower growth power is now **strictly above $1/22$**. With $b=40000/879999$ the manuscripts give
 
 $$
-\frac{2}{45}
+b
 \le \liminf_{n\to\infty}\frac{\log a(n)}{\log n}
 \le \limsup_{n\to\infty}\frac{\log a(n)}{\log n}
 \le \frac{1}{3}-\varepsilon .
 $$
 
-[Prices, Theorem A](papers/prices-v1/prices.pdf) gives the lower bound, improving the earlier $1/24$ in [Tangent](papers/tangent-v1/tangent.pdf). [Pulses, Theorems A and C](papers/pulses-v1/pulses.pdf) give a universal $\varepsilon>0$ on the upper side. Its numerical size is unknown. The estimates hold between scales. For every $0<\gamma<2/45$ and all $N\ge n$ with $n$ sufficiently large,
+[Relays, Theorem A and page 11](papers/relays-v1/relays.pdf#page=11) improves the lower bound from $1/24$ in [Tangent](papers/tangent-v1/tangent.pdf) and $2/45$ in [Prices](papers/prices-v1/prices.pdf). [Pulses, Theorems A and C](papers/pulses-v1/pulses.pdf) give a universal $\varepsilon>0$ on the upper side. Its numerical size is unknown. The estimates hold between scales. For every $0<\gamma<b$ and all $N\ge n$ with $n$ sufficiently large,
 
 $$
 c_\gamma (N/n)^\gamma \le \frac{a(N)}{a(n)} \le C(N/n)^{1/3-\varepsilon}.
 $$
 
-The threshold may depend on the metric. The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\mathcal W$ is white noise, $f$ is a smooth nonnegative radial kernel of compact support, and $\sigma$ is bounded, uniformly positive and $C^2$ with derivative of one strict sign. The precise hypotheses are on [page 1 of Prices](papers/prices-v1/prices.pdf#page=1).
+The threshold may depend on the metric. The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\mathcal W$ is white noise, $f$ is a smooth nonnegative radial kernel of compact support with positive integral, and $\sigma$ is bounded, uniformly positive and $C^2$ with derivative of one strict sign. See [page 1 of Relays](papers/relays-v1/relays.pdf#page=1) for the precise hypotheses.
 
 **Open questions.** Do the two limits agree? Is their common value $7/29$? [Bearings, Theorem A](papers/bearings-v1/bearings.pdf) reduces that prediction to a logarithmic average of $7/22$ for a ratio measured along unusually fast trips. The value of that average is unknown.
 
-**Cubic lattice.** Assume independent, identically distributed useful edge times with a supercritical proportion of finite edges. Write $\chi_-$ and $\chi_+$ for the lower and upper limits of $\log a(n)/\log n$ in a fixed direction. These are the proposed bounds in [Breadth, Theorem B and page 24](papers/breadth-v1/breadth.pdf#page=2), [Windows, Theorem C and page 19](papers/windows-v1/windows.pdf#page=3), [Bypass, Theorem B](papers/bypass-v1/bypass.pdf#page=2) and [Ladders, Theorem B](papers/ladders-v1/ladders.pdf#page=2).
+**Cubic lattice.** Assume independent, identically distributed useful edge times with a supercritical proportion of finite edges. Write $\chi_-$ and $\chi_+$ for the lower and upper limits of $\log a(n)/\log n$ in a fixed direction. These are the proposed bounds in [Relays, Theorem B](papers/relays-v1/relays.pdf#page=2).
 
 | Direction | Lower bound on $\chi_-$ | Lower bound on $\chi_+$ | Upper bound on $\chi_+$ |
 | --- | ---: | ---: | ---: |
-| Any | $1/47+\varepsilon$ | $1/47+\varepsilon$ | $1/2-\varepsilon$ |
-| Quadratic lower support in one transverse coordinate | $7/282+\varepsilon$ | $2/71+\varepsilon$ | $1/3$ |
-| Full quadratic lower support | $1/30$ | $2/45$ | $1/3$ |
-| Two-sided quadratic growth | $2/45$ | $2/45$ | $1/3$ |
+| Any | $>2/91$ | $>2/91$ | $<1/2$ |
+| Quadratic lower support in one transverse coordinate | $>4/149$ | $>7/235$ | $\le 1/3$ |
+| Full quadratic lower support | $>1/29$ | $>1/22$ | $\le 1/3$ |
+| Two-sided quadratic growth | $>1/22$ | $>1/22$ | $\le 1/3$ |
 
-The first two rows hold for some $\varepsilon>0$ whose size is unknown. [Breadth, Theorem A](papers/breadth-v1/breadth.pdf#page=2) proposes uniform convexity with a power modulus for the limit shape in every $d\ge2$. The proof gives no numerical value for the modulus exponent.
+The shape result in [Relays](papers/relays-v1/relays.pdf#page=12) gives $C^{1,\alpha}$ regularity for some $\alpha>1/21$. [Breadth, Theorem A](papers/breadth-v1/breadth.pdf#page=2) proposes uniform convexity with a power modulus in every $d\ge2$. The proof gives no numerical value for the modulus exponent.
 
 Use the regularized time for $a(n)$ or assume the [moment condition on page 2](papers/bypass-v1/bypass.pdf#page=2). When some edge times are infinite, the endpoints are projected onto the infinite cluster as specified in the paper. The lower bounds also hold for the spread of the distribution without a moment assumption. These results include graph distance on that cluster for $p_c<p<\vec p_c$.
 
-Full quadratic lower support holds in at least one direction. If a single exponent exists there, it lies in $[2/45,1/3]$. With a matching quadratic upper bound, [Ladders](papers/ladders-v1/ladders.pdf#page=2) gives $\chi_-\ge2/45$ without the additional density and tail assumptions in [Prices](papers/prices-v1/prices.pdf#page=2). Existence of a direction with both quadratic estimates remains open here.
+Full quadratic lower support holds in at least one direction. If a single exponent exists there, it lies in $(1/22,1/3]$. A matching quadratic upper bound lets us apply [Ladders](papers/ladders-v1/ladders.pdf#page=2) to get the same lower estimate at all large distances. Existence of a direction with both quadratic estimates remains open here.
 
 ## Lean verification
 
@@ -51,6 +51,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Relays v1](papers/relays-v1/relays.pdf) reuses the last interval in two tests to count geodesic changes. The proposed lower growth power in the continuum is strictly above $1/22$. See the [rational check](checks/relays.py) and [five tables](checks/relays/).
 - [Traces v1](papers/traces-v1/traces.pdf) gives reconstruction from the two sides of a line at the critical one-fifth power, assuming a bounded ratio along a sequence of short times.
 - [Ladders v1](papers/ladders-v1/ladders.pdf) compares nearby lattice directions and tests a short interval of passage times in many independent slabs. Under two-sided quadratic growth the proposed lower exponent is $2/45$ at every large distance. See the [finite checks](checks/ladders.py).
 - [Windows v1](papers/windows-v1/windows.pdf) compares the upper growth exponents of the mean error, the square root of the variance and a fixed quantile of spread. It gives the upper wandering exponent separately in each coordinate whose section width has a power law. See the [finite checks](checks/windows.py).
@@ -101,6 +102,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Relays v1](papers/relays-v1/relays.pdf) | [TeX](papers/relays-v1/relays.tex) · [OTS](papers/relays-v1/relays.pdf.ots) · [Report](papers/relays-v1/report.json) | 2026-12-15 14:31:11 | Pending |
 | [Traces v1](papers/traces-v1/traces.pdf) | [TeX](papers/traces-v1/traces.tex) · [OTS](papers/traces-v1/traces.pdf.ots) · [Report](papers/traces-v1/report.json) | 2026-12-15 13:51:24 | Pending |
 | [Ladders v1](papers/ladders-v1/ladders.pdf) | [TeX](papers/ladders-v1/ladders.tex) · [OTS](papers/ladders-v1/ladders.pdf.ots) · [Report](papers/ladders-v1/report.json) | 2026-12-15 13:02:51 | Pending |
 | [Windows v1](papers/windows-v1/windows.pdf) | [TeX](papers/windows-v1/windows.tex) · [OTS](papers/windows-v1/windows.pdf.ots) · [Report](papers/windows-v1/report.json) | 2026-12-15 12:17:50 | 980275 |
@@ -152,6 +154,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+8fb73b578cd5b3bb2ccd598d1d6f5a3a9ec911da42ad6d99e82196ecddcfff76  papers/relays-v1/relays.pdf
 24603b8b39ac9326925ccde7f173e590789e8d4b2d36bca06f87f5e0114b8bc2  papers/traces-v1/traces.pdf
 ad42a9df139214f608098e62459be62032fd594ba02dd12b1c6edb46c93c06fa  papers/ladders-v1/ladders.pdf
 b7c666e2e7892f34914548f2ae6aac88f554f39806d1d1b94305559457feb845  papers/windows-v1/windows.pdf
