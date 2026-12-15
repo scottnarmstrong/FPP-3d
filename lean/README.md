@@ -195,6 +195,8 @@ The [path perturbation argument](docs/PathPerturbation.md) gives uniform agreeme
 
 The [lag integral](docs/SignedLag.md) represents that sum by comparing two unrestricted optimizers at a variable time lag. Capping the optimal cost proves conditional centering of its slope. Extending the cancellation to restricted entrances remains open.
 
+The [boundary profiles](docs/BoundaryProfiles.md) define the cost of entering at a prescribed position. Lean checks disjointness of strictly preferred prefixes, measurability and attainment on the restricted entrance sets, and absence of ties for almost every lag.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -234,8 +236,8 @@ the earlier replay. All 420 additional modules compiled and passed kernel
 replay, including the renamed declarations in the upper-bound branch.
 The static check now rejects duplicate names across branches.
 
-Targeted replay of 390 additional modules and axiom checks of their
-2,033 public declarations bring the totals to 1,617 and 6,438.
+Targeted replay of 415 additional modules and axiom checks of their
+2,159 public declarations bring the totals to 1,642 and 6,564.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
