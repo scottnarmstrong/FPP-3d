@@ -3,7 +3,7 @@
 Theorem `subpower_terminal` in `FPP3.Prism.SubpowerTerminal`
 proves the terminal half of the two endpoint estimates for the selected
 continuum crossing process. The hypothesis on the sequence is
-\(\log B/K\to0\), with \(B=(2+\sqrt{\mathrm{Var}\,T})\log n\)
+\(\log B/K\to0\), with \(B=(2+\sqrt{\mathrm{Var}(T)})\log n\)
 and \(K=\lfloor\log_2 n\rfloor\). The sequence constructed from failure
 of the positive lower exponent has this property.
 

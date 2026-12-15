@@ -210,7 +210,7 @@ In a single directed limit from [Pulses](papers/pulses-v1/pulses.pdf), choose a 
 
 Theorem B gives coalescence for each prescribed direction, while the exceptional directions in a single sample have Hausdorff dimension at least one and strictly below two. From a fixed point there are three distinct rays of the same direction for a dense set of directions.
 
-Proposition 6.1 bounds the conditional density of the center height given the entire profile outside a disk and the field up to one earlier time. For a disk of radius $\sqrt{r q(r)}$, the natural height unit is $q(r)=\sqrt{\mathrm{Var}\,D_{0,r}(0,0)}$. The bound on the density in these units has a stretched exponential tail.
+Proposition 6.1 bounds the conditional density of the center height given the entire profile outside a disk and the field up to one earlier time. For a disk of radius $\sqrt{r q(r)}$, the natural height unit is $q(r)=\sqrt{\mathrm{Var}(D_{0,r}(0,0))}$. The bound on the density in these units has a stretched exponential tail.
 
 Theorem C uses the probability of observing a nonconstant difference between profiles in a spatial disk as the slopes vary in a second disk. Shrinking just the first disk or just the second gives two rates. Their ratio, averaged as in Section 8, measures $(1-\kappa)/(1+\kappa)$ for each extremal growth index $\kappa$. The target ratio $11/18$ is equivalent in these tests to $7/29$. No numerical value is established.
 
@@ -227,7 +227,7 @@ Theorem C uses the probability of observing a nonconstant difference between pro
 
 [Spokes v1](papers/spokes-v1/spokes.pdf) · [TeX](papers/spokes-v1/spokes.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
 
-For the smooth Gaussian metric in [Pulses](papers/pulses-v1/pulses.pdf) put $a(n)=\sqrt{\mathrm{Var}\,\tau(0,ne)}$ and $w(n)=\sqrt{na(n)}$. Fix any compact set of directions $E$ on the unit sphere. Let $N$ be its packing number at separation $w(n)/n$. For $1\le R\le w(n)$ the proposed estimate is
+For the smooth Gaussian metric in [Pulses](papers/pulses-v1/pulses.pdf) put $a(n)=\sqrt{\mathrm{Var}(\tau(0,ne))}$ and $w(n)=\sqrt{na(n)}$. Fix any compact set of directions $E$ on the unit sphere. Let $N$ be its packing number at separation $w(n)/n$. For $1\le R\le w(n)$ the proposed estimate is
 
 $$
  \mathbb P\bigl(\exists e\in E,\ \text{every minimizing path from } -ne \text{ to } ne
@@ -249,7 +249,7 @@ The upper bound includes all geodesics with both endpoints in the annulus from $
 
 [Midpoints v1](papers/midpoints-v1/midpoints.pdf) · [TeX](papers/midpoints-v1/midpoints.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
 
-Use any directed subsequential limit from [Pulses](papers/pulses-v1/pulses.pdf) and write $q(T)=\sqrt{\mathrm{Var}\,Z_T}$ and $w(T)=\sqrt{Tq(T)}$. Let $M$ be the packing number of a compact set of slopes at spacing $w(T)/T$. Theorem A proposes that the chance of hitting a disk of radius $R$ at the center of the trip is comparable to
+Use any directed subsequential limit from [Pulses](papers/pulses-v1/pulses.pdf) and write $q(T)=\sqrt{\mathrm{Var}(Z_T)}$ and $w(T)=\sqrt{Tq(T)}$. Let $M$ be the packing number of a compact set of slopes at spacing $w(T)/T$. Theorem A proposes that the chance of hitting a disk of radius $R$ at the center of the trip is comparable to
 
 $$
 \min\left(1,\frac{M R^2}{Tq(T)}\right).
@@ -349,7 +349,7 @@ Theorem B tests the variance of a log density divided by its relative entropy at
 
 [Paper](papers/hinges-v1/hinges.pdf) · [Source](papers/hinges-v1/hinges.tex) · [Exact finite checks](checks/hinges.py)
 
-For the smooth Gaussian model of [Pulses](papers/pulses-v1/pulses.pdf) take a trip of length $N$ along the axis. Write $a(N)=\sqrt{\mathrm{Var}\,\tau_N}$. Condition on $\tau_N\le N-r_N$ for any $a(N)\ll r_N\le N/(\log N)^K$ with $r_N/a(N)\to\infty$ and a sufficiently large fixed $K$. Write $L_N=N-r_N-\tau_N$, let $b_N$ be its conditional upper quantile at probability $\exp(-1)$ and use the physical transverse positions $P_N$ at first hits, linearly interpolated. The proposed limit in Theorem A is
+For the smooth Gaussian model of [Pulses](papers/pulses-v1/pulses.pdf) take a trip of length $N$ along the axis. Write $a(N)=\sqrt{\mathrm{Var}(\tau_N)}$. Condition on $\tau_N\le N-r_N$ for any $a(N)\ll r_N\le N/(\log N)^K$ with $r_N/a(N)\to\infty$ and a sufficiently large fixed $K$. Write $L_N=N-r_N-\tau_N$, let $b_N$ be its conditional upper quantile at probability $\exp(-1)$ and use the physical transverse positions $P_N$ at first hits, linearly interpolated. The proposed limit in Theorem A is
 
 $$
  \left(\frac{P_N}{\sqrt{N b_N}},\frac{L_N}{b_N}\right)
@@ -382,7 +382,7 @@ The method bounds the weight of competing paths after their last meeting. Shifti
 
 [Paper](papers/switches-v1/switches.pdf) · [Source](papers/switches-v1/switches.tex) · [Finite examples](checks/switches.py)
 
-For the smooth Gaussian metrics of [Prism](papers/prism-v1/prism.pdf), write $a(n)=\sqrt{\mathrm{Var}\,T_n}$. Theorem A proposes that for each $\gamma<1/48$ there is $c_\gamma>0$, independent of the model, with
+For the smooth Gaussian metrics of [Prism](papers/prism-v1/prism.pdf), write $a(n)=\sqrt{\mathrm{Var}(T_n)}$. Theorem A proposes that for each $\gamma<1/48$ there is $c_\gamma>0$, independent of the model, with
 
 $$
  \frac{a(N)}{a(n)}\ge c_\gamma \left(\frac{N}{n}\right)^\gamma
@@ -402,7 +402,7 @@ $$
 \sup_v\mathbb P(|T_z-v|\le r)\le C(1+r)n^{-1/75}\qquad(r\ge 0).
 $$
 
-It gives $1/73$ in place of $1/75$ for a nonzero absolutely continuous component or two distinct atoms. For every $a<3/217$, a fixed positive mass lies outside every interval of radius $n^a$ for all large $n$. Thus the lower power exponent of $\sqrt{\mathrm{Var}\,T_z}$ is at least $3/217$ when variance is finite. No shape assumption enters. See Section 5 for other dimensions.
+It gives $1/73$ in place of $1/75$ for a nonzero absolutely continuous component or two distinct atoms. For every $a<3/217$, a fixed positive mass lies outside every interval of radius $n^a$ for all large $n$. Thus the lower power exponent of $\sqrt{\mathrm{Var}(T_z)}$ is at least $3/217$ when variance is finite. No shape assumption enters. See Section 5 for other dimensions.
 
 Section 2 builds on the [uniform paper](https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/uniform.pdf) in the upper critical dimension campaign, including the completion count, the three subintervals and the reduction of the number of changes. Cuts varies the lengths and uses fractional matching. The companion [edge laws manuscript](https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/edge-laws.pdf) gives positivity in all dimensions and the localization argument used here. Section 4 of Cuts counts all positions on the path together, uses independent control bits and groups different increments. The numerical certificate checks the full range of the length inequality by rational intervals. The separate finite examples test recovery of the two parts of the path even when another route wins in the mixture. There is no Lean verification of the quantitative result in Cuts.
 
@@ -412,7 +412,7 @@ Theorem B uses the upper estimates in [Widths](papers/widths-v1/widths.pdf). For
 
 [Paper](papers/pulses-v1/pulses.pdf) · [Source](papers/pulses-v1/pulses.tex) · [Exact finite checks](checks/pulses.py)
 
-Theorem A concerns the smooth Gaussian model of [Prism](papers/prism-v1/prism.pdf). Normalize the limiting time constant to one and put $a(n)=\sqrt{\mathrm{Var}\,T_n}$. The proposed estimate for all sufficiently large $N\ge n$ is
+Theorem A concerns the smooth Gaussian model of [Prism](papers/prism-v1/prism.pdf). Normalize the limiting time constant to one and put $a(n)=\sqrt{\mathrm{Var}(T_n)}$. The proposed estimate for all sufficiently large $N\ge n$ is
 
 $$
 C^{-1}(N/n)^\epsilon \le a(N)/a(n)\le C(N/n)^{1/3-\epsilon},
@@ -525,7 +525,7 @@ $$
 Theorem A proposes that for some $\sigma>0$ the maximal probability of an interval of length $n^\sigma$ tends to zero for the passage time to the nearest lattice point $x_n$ to $ne$. This gives, for some $\alpha>0$,
 
 $$
-n^\alpha\le\sqrt{\mathrm{Var}\,T(0,x_n)}\le n^{1/3+o(1)} .
+n^\alpha\le\sqrt{\mathrm{Var}(T(0,x_n))}\le n^{1/3+o(1)} .
 $$
 
 The lower quadratic inequality holds at a minimizing direction of the norm on the Euclidean unit sphere. We do not know the upper quadratic inequality there. [Ridges](papers/ridges-v1/ridges.pdf) addresses differentiability. It leaves this curvature question open.
@@ -575,7 +575,7 @@ This 27-page paper proposes a power lower bound in two settings.
 * On the cubic lattice with independent identically distributed edge times, assume a useful law dominating a positive constant times Lebesgue measure on an interval and a finite second moment for the minimum of six weights. This includes exponential weights. Theorem A gives
 
 $$
-\max_{N/10\le |v|\le N}\sqrt{\mathrm{Var}\,T(0,v)}\ge N^c
+\max_{N/10\le |v|\le N}\sqrt{\mathrm{Var}(T(0,v))}\ge N^c
 $$
 
 for every sufficiently large $N$ and some $c>0$. The endpoint can vary with $N$. Theorem B restricts the directions and treats the early side of the distribution under a weaker moment assumption. For an exponential moment, one can take a region within $N^{2/3+o(1)}$ of a ray. On this region [Widths](papers/widths-v1/widths.pdf) gives the upper bound $N^{1/3+o(1)}$.
@@ -583,7 +583,7 @@ for every sufficiently large $N$ and some $c>0$. The endpoint can vary with $N$.
 * In a continuum model the density is a smooth bounded function of white noise convolved with a nonnegative smooth radial kernel of compact support. The density is uniformly positive and the response has bounded first two derivatives with its first derivative everywhere positive or everywhere negative. Theorem C together with [Braids](papers/braids-v1/braids.pdf) gives, for some $c,\varepsilon>0$, all sufficiently large $n$ and every unit vector $e$,
 
 $$
-n^c\le\sqrt{\mathrm{Var}\,T(0,ne)}\le Cn^{1/3-\varepsilon}.
+n^c\le\sqrt{\mathrm{Var}(T(0,ne))}\le Cn^{1/3-\varepsilon}.
 $$
 
 The exponents in these bounds are qualitative. Their proofs do not give convergence of a fluctuation exponent or a value near $0.24$.
@@ -630,7 +630,7 @@ This is an AI-written research manuscript under review. The authoring agent chec
 Theorem A proposes that for all large $n$ in three dimensions,
 
 $$
-\mathrm{Var}\,T(0,ne_1) \ge \exp\left(c\,\frac{(\log n)^{1/3}}{(\log\log n)^{2/3}}\right).
+\mathrm{Var}(T(0,ne_1)) \ge \exp\left(c\,\frac{(\log n)^{1/3}}{(\log\log n)^{2/3}}\right).
 $$
 
 This applies to two continuum models. The first takes one positive density on Poisson balls and another outside them. The second uses a uniformly positive bounded strictly monotone function of white noise smoothed by a nonnegative smooth radial kernel of compact support. These are also examples in Braids. This estimate alone leaves the lower endpoint of the interval for a power exponent at zero. The $1/3$ here is a power of $\log n$ inside an exponential.
@@ -683,7 +683,7 @@ This is an AI-written research manuscript under review. The authoring agent chec
 For useful i.i.d. nonnegative edge weights on $\mathbb Z^3$, with a finite second moment for the minimum of six weights, Theorem A proposes that for all large $N$,
 
 $$
-\max_{N/10\le |v|\le N}\mathrm{Var}\,T(0,v)
+\max_{N/10\le |v|\le N}\mathrm{Var}(T(0,v))
 \ge \exp\left(c\,\frac{(\log N)^{1/3}}{(\log\log N)^{2/3}}\right).
 $$
 
@@ -708,7 +708,7 @@ This is an AI-written research manuscript under review. The authoring agent chec
 For independent identically distributed nearest-neighbor weights with a useful law and a finite exponential moment, choose any direction $e$ minimizing the time constant $\mu$ on the Euclidean unit sphere. For $x$ a nearest lattice site to $ne$, Theorem A gives
 
 $$
-\sqrt{\mathrm{Var}\,T_x}+\mathbb E T_x-\mu(x)\le n^{1/3+o(1)}.
+\sqrt{\mathrm{Var}(T_x)}+\mathbb E T_x-\mu(x)\le n^{1/3+o(1)}.
 $$
 
 The result applies more generally under (1.1), a quadratic lower bound on the defect from a supporting plane in **one** transverse coordinate. The proof works in every dimension $d\ge 2$. The minimizing direction need not be a coordinate axis. This is an upper bound and does not identify an exponent.
@@ -742,7 +742,7 @@ This is an AI-written research note under review. The authoring agent checked th
 Let $T_v$ be the time from the origin to $v$ and $h(v)=\mathbb E T_v$. For independent identically distributed nonnegative edge weights of a useful law, with the minimum of six weights in $L^2$, Theorem A gives
 
 $$
-\max_{|v|\le N}\mathrm{Var}\,T_v \ge c(\log N)^{2/3}.
+\max_{|v|\le N}\mathrm{Var}(T_v) \ge c(\log N)^{2/3}.
 $$
 
 The maximum allows the vertex and its direction to vary. The argument leaves open a positive power of $N$ and the divergence of the variance along a prescribed axis.

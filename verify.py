@@ -73,6 +73,12 @@ def proof(path, record, headers):
 
 
 def verify(replay):
+    for path in (BASE / "README.md", BASE / "lean" / "README.md"):
+        if path.is_file():
+            text = path.read_text()
+            check(r"\operatorname" not in text, "Unsupported GitHub math macro", path)
+            # Markdown removes a backslash before a comma in inline math.
+            check(r"\mathrm{Var}\," not in text, "Use parentheses after Var", path)
     indexes = json.loads((BASE / "index.json").read_text())
     seen, confirmed = set(), 0
     for item in indexes:

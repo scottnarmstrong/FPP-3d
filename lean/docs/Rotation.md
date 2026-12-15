@@ -23,7 +23,7 @@ K=\max\{1,2/c,16b/a,3/a\},\qquad
 $$
 
 For $\max\{1,W,\varepsilon\}\le D\le\kappa^2n$ and
-$\mathrm{Var}\,T\le p^2D^2$, the theorem gives
+$\mathrm{Var}(T)\le p^2D^2$, the theorem gives
 
 $$
 \mathbb P\big(A,\,\|Y_\perp\|>8K\sqrt{nD}\big)\le8p^2.

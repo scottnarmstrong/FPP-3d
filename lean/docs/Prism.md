@@ -14,7 +14,7 @@ model and its isometries come from the pinned FPPVariance dependency.
 [Axis](../FPP3/Prism/Axis.lean) proves the reduction at lines 182–201 of
 [Prism](../../papers/prism-v1/prism.tex). If the uniform positive power
 fails, there are real lengths tending to infinity along which
-\(\log((2+\sqrt{\mathrm{Var}\,T})\log n)/\lfloor\log_2 n\rfloor\)
+\(\log((2+\sqrt{\mathrm{Var}(T)})\log n)/\lfloor\log_2 n\rfloor\)
 tends to zero. The choice of lengths, estimates for the floor, negligibility
 of all fixed powers of the budget and the terminal error at lines 650–656
 are in [Sequence](../FPP3/Prism/Sequence.lean) and
