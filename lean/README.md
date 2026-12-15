@@ -215,6 +215,8 @@ The [signed derivative decomposition](docs/SignedSites.md) locates the remaining
 
 [Matching through an earlier window](docs/CutTransfer.md) proves the deterministic transfer and exchange identities. Exchanging the profiles reverses the signed contribution and preserves its absolute mass when both window hypotheses hold. The probabilistic construction of the windows remains open.
 
+The [shell frequency estimate](docs/ShellFrequency.md) proves the first lemma of §7 for renewal kernels satisfying the stated locality condition. Its use for individual cylinders will need verification of that condition.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -261,8 +263,8 @@ and compiled fingerprints matched. All 365 additional modules compiled
 and passed kernel replay. A single import of all 1,592 modules checked
 the axiom dependencies of 6,326 declarations.
 
-Targeted replay of 194 additional modules and axiom checks of their
-710 public declarations bring the totals to 1,786 and 7,036.
+Targeted replay of 217 additional modules and axiom checks of their
+798 public declarations bring the totals to 1,809 and 7,124.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
