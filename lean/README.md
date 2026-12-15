@@ -70,6 +70,8 @@ The [cell moment bound](docs/LimitCell.md) transfers the exponential estimate fo
 
 A [uniform integrability argument](docs/ExpectationTransfer.md) preserves the [two normalizations](docs/RationalNormalization.md) on this same subsequence. In particular the unit axial cost cannot be zero almost surely.
 
+The rational-time field has a [stationary law](docs/LimitStationarity.md) under all rational time and all spatial translations. The [small rotations](docs/RecordTilt.md) give exact formulas for the change of coordinates and the limiting kinetic cost.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -92,17 +94,17 @@ They do not amount to an independent audit of those packages.
 
 The frozen statement has a single approved provisional body. It is
 quarantined outside the production library. On 2026-12-15 a clean compile of the
-production library at [67eaa1d](https://github.com/scottnarmstrong/FPP-3d/tree/67eaa1dc6b59f041474a8c6ae0d27573f94b76ac/lean)
-passed [full kernel replay](docs/replay-67eaa1d.txt) of all 533 local
-modules. After interruptions by signal 15, the replay ran in batches
-of at most 25 modules on the same freshly compiled objects. The log
-combines the compile list and the completed batches. All 589 project
-files in the build snapshot matched the Git archive. The 2,150 public
-declarations checked used at most `propext`, `Classical.choice`
-and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
-and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 434 additional modules and axiom checks of their
-1,480 public declarations bring the totals to 967 and 3,630.
+production library at [6ba4961](https://github.com/scottnarmstrong/FPP-3d/tree/6ba4961bcb5538511e622fd877892427995a49c7/lean)
+passed [full kernel replay](docs/replay-6ba4961.txt) of all 807 local
+modules, including both completed bounds above. The log combines successful
+batches of at most 16 modules. After interruptions by signal 15, unfinished
+modules and batches were restarted in the same clean archive. All 892 source
+and project files matched the pinned revision after replay. The 3,187
+public declarations checked used at most `propext`, `Classical.choice`
+and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
+[222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
+Targeted replay of 171 additional modules and axiom checks of their
+481 public declarations bring the totals to 978 and 3,668.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
