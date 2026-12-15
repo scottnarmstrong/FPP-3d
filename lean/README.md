@@ -7,12 +7,12 @@ $n^\varepsilon \le \sqrt{\operatorname{Var} T(0,ne)}
 \le n^{1/3-\varepsilon}$ at all larger real distances and in every unit
 direction. This is a pair of inequalities. An exponent need not converge.
 
-The [current reduction](FPP3/Prism/CosineObstruction.lean) starts from
-the negation of the lower bound. On one sequence of trips the normalized
-total error from changing the observation plane tends to zero. A signed
-difference between second moments and bounded cosine tests must then
-remain positive at every fixed cutoff. Ruling this out is the remaining
-lower-bound problem. The strict upper bound needs a separate proof.
+The [current reduction](docs/ColumnTaylor.md) shows that failure of a
+positive lower power would keep a signed sum of first-order Gaussian terms
+bounded below for every sufficiently large fixed cutoff. Lean now checks
+the analytic estimate for each term. The remaining work is to verify its
+hypotheses for the observed white noise and sum the estimates along the
+sequence. The strict upper bound needs a separate proof.
 
 ## What has been checked
 
@@ -160,7 +160,9 @@ give second and fourth moment bounds for this remainder on the same
 sequence. The [mixed tail bound](docs/SubpowerMixedTail.md) proves
 uniform integrability in the linear direction. This completes the three
 remainder estimates for the orthogonal projection. It still leaves the
-signed comparison of the actual and fresh laws. The [nonlinear transfer estimate](docs/RecordTestRate.md) now gives [the cosine difference](docs/SubpowerCosineDifference.md) along the full subpower sequence. The [smoothed cosine estimate](docs/EntryComparisonSum.md) controls one change of slope under information and energy hypotheses, with a square root of the smoothing parameter in the bound. The [Gaussian bridge and dyadic sum](docs/EntrySlopeTelescope.md) now control the leading comparison for general slope fields satisfying the stated conditions. The [observed prefix gradient](docs/PrefixMarkCosine.md) satisfies those conditions by reversing the order of the two observations. The [linear comparison](docs/SubpowerLeadingCosine.md) now transfers the leading term along every such sequence. The [new reduction](docs/FreshObstruction.md) proves that a failure of the lower power forces a strictly positive signed sum in the fresh experiment, for every fixed cosine cutoff. The [Gaussian correction](docs/SubpowerCorrection.md) is controlled by summing along dyadic rows. The [Taylor estimate](docs/ColumnTaylor.md) eliminates all terms except the signed sum of the first-order contributions. The weighted Gaussian estimate for that sum remains open. The [second Gaussian coefficient estimate](docs/PairRemainder.md) controls the squared derivatives of the slope by twice the second moment of the remainder. The [weighted divergence estimate](docs/WeightedDivergence.md) proves the integration by parts bound needed for the linear sum. It remains to apply this bound to the centered cosine test. The [centered cosine interpolation](docs/SteinCharge.md) now preserves orthogonality under every strip translation and bounds both integrands in the weighted identity. The translation still needs to be differentiated and the estimates combined. The [translation identity and its derivative](docs/SteinPotential.md) now give the required pointwise estimate, ready for integration against the observation law.
+signed comparison of the actual and fresh laws. The [nonlinear transfer estimate](docs/RecordTestRate.md) now gives [the cosine difference](docs/SubpowerCosineDifference.md) along the full subpower sequence. The [smoothed cosine estimate](docs/EntryComparisonSum.md) controls one change of slope under information and energy hypotheses, with a square root of the smoothing parameter in the bound. The [Gaussian bridge and dyadic sum](docs/EntrySlopeTelescope.md) now control the leading comparison for general slope fields satisfying the stated conditions. The [observed prefix gradient](docs/PrefixMarkCosine.md) satisfies those conditions by reversing the order of the two observations. The [linear comparison](docs/SubpowerLeadingCosine.md) now transfers the leading term along every such sequence. The [new reduction](docs/FreshObstruction.md) proves that a failure of the lower power forces a strictly positive signed sum in the fresh experiment, for every fixed cosine cutoff. The [Gaussian correction](docs/SubpowerCorrection.md) is controlled by summing along dyadic rows. The [Taylor estimate](docs/ColumnTaylor.md) eliminates all terms except the signed sum of the first-order contributions.
+
+The [second Gaussian coefficient estimate](docs/PairRemainder.md) controls the squared derivatives of the slope by twice the second moment of the remainder. The [weighted divergence estimate](docs/WeightedDivergence.md) proves the integration by parts bound needed for the linear sum. The [centered cosine interpolation](docs/SteinCharge.md) now preserves orthogonality under every strip translation and bounds both integrands in the weighted identity. The [translation identity and its derivative](docs/SteinPotential.md) now give the required pointwise estimate, ready for integration against the observation law. The [integrated estimate](docs/GaussianLinear.md) gives a factor $T^{-2}$ times the sum of three explicit charges for a cutoff $T$.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -196,8 +198,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 245 additional modules and axiom checks of their
-971 public declarations bring the totals to 778 and 3,121.
+Targeted replay of 257 additional modules and axiom checks of their
+996 public declarations bring the totals to 790 and 3,146.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
