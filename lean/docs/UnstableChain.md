@@ -1,0 +1,9 @@
+# Diameter loss and the two conditional stability tests
+
+Theorem `PreparedRows.diameter` bounds the unsigned mass on which either family has two globally near minimizers farther apart than $2h^{1/100}$. A fine mark transfers both witnesses with slack at most $h^{3/20}$. The original square root modulus recovers the separation at the left endpoint if the critical time lies in the changed interval. The mass receives the additional factor $h^{1/25}$. The proofs use Borel versions of the spread events, including the case of unrestricted path witnesses.
+
+For the conditional estimates, `priceSlice_exterior` reconstructs a continuous endpoint price from its countable dense observations. `row_tolerance` measures each price test under the law of the original field in record coordinates. It uses independence of the corresponding world interior and mark exterior. `CoarseTolerance.alarm` combines tests with two separately chosen tolerances for both families.
+
+We only need stability of full near minimizers in the applications. `FreeNear.test_price` gives their local price inequality against every competing segment by using its exact entrance and continuation costs. This also simplifies transfer to the enlarged test. After a successful smaller change, a global near minimizer remains globally near. Its segment cost is bounded by comparison with the transferred old segment with the same endpoints. The enlarged event tests local near minimizers, so this implication is enough. `TestMove.stable` recovers the desired closeness and meetings for the original paths.
+
+The spacing in `alarm_spacing` is chosen after the tolerances. `RowLowering.edge` gives a joint mark at each sufficiently finer ready radius when a stability test fails. Finally, `ActiveRows.chain` shows that failure to have enough stable radii produces a chain of these joint marks ending in a fine mark.

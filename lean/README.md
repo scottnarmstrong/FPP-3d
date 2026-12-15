@@ -237,6 +237,10 @@ The [meeting argument](docs/ForcedMarks.md) forces the two competing
 families to meet after a successful change. The resulting counting
 estimate gives the total unsigned mass in Section 8 of Braids.
 
+The [diameter and stability estimates](docs/UnstableChain.md) gain
+$h^{1/25}$ on the mass with excessive path diameter. The two conditional
+tests turn a shortage of stable radii into a chain of joint marks.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -290,8 +294,8 @@ previous sources and compiled fingerprints, then compiled and replayed
 379 additional modules. A single import of all 1,971 modules checked
 the axiom dependencies of 7,757 declarations, including `FPP3.ready_rows`.
 
-Targeted replay of 44 additional modules and axiom checks of their
-180 public declarations bring the totals to 2,015 and 7,937.
+Targeted replay of 71 additional modules and axiom checks of their
+261 public declarations bring the totals to 2,042 and 8,018.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
