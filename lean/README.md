@@ -209,6 +209,8 @@ minimizers and proves two cancellation estimates subject to explicit
 hypotheses on the probabilities of large excursions. Those motion
 estimates remain to be proved.
 
+The [motion and profile estimates](docs/ProfileMotion.md) control the endpoints of minimizing paths at each mesh size. They give a bound for the restricted signed mean at every noninitial hat, uniformly outside a null set of lags for each test. The comparison with the unrestricted response remains open.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -255,8 +257,8 @@ and compiled fingerprints matched. All 365 additional modules compiled
 and passed kernel replay. A single import of all 1,592 modules checked
 the axiom dependencies of 6,326 declarations.
 
-Targeted replay of 102 additional modules and axiom checks of their
-434 public declarations bring the totals to 1,694 and 6,760.
+Targeted replay of 137 additional modules and axiom checks of their
+550 public declarations bring the totals to 1,729 and 6,876.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
