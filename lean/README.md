@@ -160,7 +160,7 @@ give second and fourth moment bounds for this remainder on the same
 sequence. The [mixed tail bound](docs/SubpowerMixedTail.md) proves
 uniform integrability in the linear direction. This completes the three
 remainder estimates for the orthogonal projection. It still leaves the
-signed comparison of the actual and fresh laws. The [nonlinear transfer estimate](docs/RecordTestRate.md) now gives [the cosine difference](docs/SubpowerCosineDifference.md) along the full subpower sequence. The [smoothed cosine estimate](docs/EntryComparisonSum.md) controls one change of slope under information and energy hypotheses, with a square root of the smoothing parameter in the bound. The [Gaussian bridge and dyadic sum](docs/EntrySlopeTelescope.md) now control the leading comparison for general slope fields satisfying the stated conditions. The [observed prefix gradient](docs/PrefixMarkCosine.md) satisfies those conditions by reversing the order of the two observations. The linear part still needs a comparison between this gradient and the first coefficient of the price.
+signed comparison of the actual and fresh laws. The [nonlinear transfer estimate](docs/RecordTestRate.md) now gives [the cosine difference](docs/SubpowerCosineDifference.md) along the full subpower sequence. The [smoothed cosine estimate](docs/EntryComparisonSum.md) controls one change of slope under information and energy hypotheses, with a square root of the smoothing parameter in the bound. The [Gaussian bridge and dyadic sum](docs/EntrySlopeTelescope.md) now control the leading comparison for general slope fields satisfying the stated conditions. The [observed prefix gradient](docs/PrefixMarkCosine.md) satisfies those conditions by reversing the order of the two observations. The [linear comparison](docs/SubpowerLeadingCosine.md) now transfers the leading term along every such sequence. The signed sum of fresh cosine defects still requires control.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -196,8 +196,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 157 additional modules and axiom checks of their
-612 public declarations bring the totals to 690 and 2,762.
+Targeted replay of 168 additional modules and axiom checks of their
+632 public declarations bring the totals to 701 and 2,782.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
