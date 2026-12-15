@@ -130,6 +130,8 @@ The [covariance estimate](docs/TestCovariance.md) transfers [local tests](docs/L
 
 For [paired events](docs/PairedEvents.md) a [coordinate splitting argument](docs/PairSplit.md) gives [disjoint occurrence and association](docs/PairedBound.md). [Compact separation](docs/CompactSeparation.md) approximates [ordered observations](docs/OrderedObservation.md) by [cylinders](docs/CylinderConvergence.md). [Simultaneous approximation](docs/PairedApproximation.md) and [positive expansions](docs/PositiveExpansion.md) then give the [countable comparison](docs/PositivePair.md).
 
+A [smooth approximation on disjoint patches](docs/PatchApproximation.md) transfers the [paired comparison and positive association to white noise](docs/WhitePair.md) for lower events described by countably many nonnegative smooth tests.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -161,8 +163,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 398 additional modules and axiom checks of their
-1,095 public declarations bring the totals to 1,205 and 4,282.
+Targeted replay of 411 additional modules and axiom checks of their
+1,133 public declarations bring the totals to 1,218 and 4,320.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean

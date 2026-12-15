@@ -1,0 +1,7 @@
+# Smooth tests with disjoint supports
+
+The finite white-noise approximation needs independent inputs and nonnegative coefficients. For a finite family of test functions, take a compact set containing their supports. Cover it by finitely many open sets on which every test varies by at most a prescribed tolerance. Disjoint the cover and use compact inner approximation to discard a set of small measure. The remaining compact pieces have disjoint open neighborhoods inside the corresponding members of the cover.
+
+Choose a smooth compactly supported bump for each neighborhood, equal to one on the compact piece and bounded between zero and one. For each test, multiply the bumps by its values at the original cover centers and add them. On the compact pieces only the local oscillation contributes to the error. On the discarded set both functions are bounded by the common supremum. Outside the initial support set the oscillation still controls every active term, since the original test vanishes there.
+
+The modules from `CompactPatches` through `FinitePatchApprox` bound the integrated squared error. The theorem `FPP3.countable_patch_approx` in `CountablePatchApprox` applies this construction to finite prefixes of a countable family. Each stage uses one set of centers and bumps for every test, and the squared errors are summable for each fixed test. At any center a nonnegative test contributes a nonnegative coefficient. Two tests with disjoint positivity sets cannot both use the same coefficient index.
