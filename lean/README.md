@@ -58,6 +58,8 @@ The [comparison for moving endpoints](docs/MovingComparison.md) uses two common 
 
 The [equicontinuity estimate](docs/EndpointModulus.md) holds simultaneously over the spatial window for each deterministic pair of nearby time intervals.
 
+The [compactness argument](docs/SpatialAscoli.md) treats each pair of times as a random continuous function of both spatial endpoints.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -89,8 +91,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 391 additional modules and axiom checks of their
-1,369 public declarations bring the totals to 924 and 3,519.
+Targeted replay of 397 additional modules and axiom checks of their
+1,386 public declarations bring the totals to 930 and 3,536.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
