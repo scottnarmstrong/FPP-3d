@@ -197,6 +197,13 @@ The [lag integral](docs/SignedLag.md) represents that sum by comparing two unres
 
 The [boundary profiles](docs/BoundaryProfiles.md) define the cost of entering at a prescribed position. Lean checks disjointness of strictly preferred prefixes, measurability and attainment on the restricted entrance sets, and absence of ties for almost every lag.
 
+The [restricted slopes](docs/RestrictedTangents.md) agree almost surely
+across all minimizers and are centered given the restricted minimum and
+the invariant observations. Lean checks the signed cancellation for
+conditionally independent interiors, and couples them to a single field
+on fixed separated regions. The selection of those regions from the
+exterior and the comparison of the actual minimizers remain to be done.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -243,8 +250,8 @@ and compiled fingerprints matched. All 365 additional modules compiled
 and passed kernel replay. A single import of all 1,592 modules checked
 the axiom dependencies of 6,326 declarations.
 
-Targeted replay of 50 additional modules and axiom checks of their
-238 public declarations bring the totals to 1,642 and 6,564.
+Targeted replay of 75 additional modules and axiom checks of their
+355 public declarations bring the totals to 1,667 and 6,681.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean

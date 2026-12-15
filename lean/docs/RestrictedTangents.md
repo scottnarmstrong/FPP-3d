@@ -1,0 +1,11 @@
+# Restricted slopes and independent interiors
+
+Packets 596–620 prove the conditional mean identity for the restricted problems in *Braids*, the exact cancellation in the conditional product law, and a coupling for fixed separated interior regions.
+
+The restriction depends measurably on the time exterior. A shift at any noninitial hat keeps its entrance fixed. Every optimal path thus gives the same one-sided quadratic comparison for the restricted value, with its own linear coefficient. For a fixed shift the inequality extends to both extremal slopes by `real_infimum_support`. The extremal slopes are measurable, and a polynomial confinement estimate gives square integrability. This proves `family_tangent` for both. By uniqueness of a measurable tangent, `family_slope_unique` identifies the slopes of **all** restricted optimizers almost surely, and `family_conditional_zero` proves their conditional centering given the value and the shift-invariant information. The empty entrance has zero slope.
+
+For an observation $F$, `sharedLaw` draws a pair with the law of two independent samples conditional on their common observation. Its symmetry and marginals are proved from disintegration. A centered slope in the first sample remains centered against weights depending on its value, the shift-invariant information and the entire second sample. The theorem `gatedPair_zero` gives the vanishing mean of the capped and signed restricted winner under this law. The cap `comparisonCap` is measured on the exterior and agrees with the minimum of the stated continuous spatial profile. Theorem `Optimum.shared_hat_zero` covers the mixed price and slope term, including the initial hat.
+
+For fixed separated closed spatial regions, `slabCode` records a countable family of compact trajectory tests in the hat interval. Equality of codes transfers all confined finite actions. Theorem `local_hat_coupling` couples a single field to the shared-exterior pair, preserving the codes on each side and the complete exterior. It uses exact spatial independence of these observations and time independence from the exterior.
+
+To transfer the centered expectations to the single field one still needs to choose regions from the exterior and to control the excursions of the optimizing paths.
