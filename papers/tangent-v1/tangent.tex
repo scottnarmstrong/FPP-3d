@@ -1,0 +1,612 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Counting changes along a geodesic}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Counting changes along a geodesic}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\bd}{\partial}
+\newcommand{\W}{\mathcal W}
+\newcommand{\llog}{(\log(2+n))}
+\newcommand{\st}{\sigma_*}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+   {\LARGE Counting changes along a geodesic\par}
+\end{center}
+\begin{abstract}
+When a change lowers the time of a shortest path and keeps the path optimal, the savings from many such changes can add. How many different environments do they produce? We give a count in terms of the probability of predicting the path from the past. It improves a lower growth index for the square root of the variance from $1/33$ to $1/24$ in smooth isotropic Gaussian first-passage percolation in dimension three. On the cubic lattice with a useful edge law and a finite exponential moment we get a lower exponent of $1/48$ in every direction and $C^{1,\alpha}$ regularity of the limit shape for $\alpha<1/23$. These applications use the estimates in the companion manuscripts.
+\end{abstract}
+
+\section{The bounds}
+
+Let $\tau$ be the length metric on $\R^3$ obtained by integrating $\sigma(f*\W)$ along rectifiable curves, where $\W$ is white noise. Assume $f$ is smooth, radial, nonnegative, supported in the unit ball and of positive integral. Let $\sigma$ be bounded and bounded away from zero, positive, with bounded continuous first and second derivatives, and with $\sigma'$ everywhere positive or everywhere negative. Put
+\[
+       a(n)=\sqrt{\Var \tau(0,ne)}
+\]
+for a unit vector $e$.
+
+\begin{main}\label{gauss}
+For each $\gamma<1/24$ there is $c_\gamma>0$ such that
+\[
+           a(N)\ge c_\gamma (N/n)^\gamma a(n)
+                  \qquad(N\ge n\gg1).
+\]
+The constant $c_\gamma$ is universal. The threshold may depend on the metric.
+\end{main}
+
+The argument gives a lower bound between scales, so it applies even if the exponent varies with scale. Together with the upper estimate of~\cite{Pu}, it gives
+\[
+ \frac1{24}\le \liminf_{n\to\infty}\frac{\log a(n)}{\log n}
+ \le \limsup_{n\to\infty}\frac{\log a(n)}{\log n}<\frac13 .
+\]
+Whether the two limits agree is open.
+
+On the unoriented edges of $\Z^3$ take independent nonnegative weights of common law $\nu_0$ with a finite exponential moment. Write $a_0=\inf\supp\nu_0$. Assume $\nu_0$ is useful, meaning that $\nu_0(\{a_0\})$ is strictly less than the bond percolation threshold for $a_0=0$ and strictly less than the oriented bond percolation threshold for $a_0>0$. Write $\mu$ for the time constant, $\cB$ for its unit ball and $T_z$ for the minimum time from zero to $z$. Let $n=|z|_1$ and $a_z=\sqrt{\Var T_z}$.
+
+\begin{main}\label{lattice}
+Uniformly in $z$ with $n\ge2$,
+\begin{equation}\label{latbound}
+ a_z\ge c n^{1/48}\llog^{-C},\qquad
+ \sup_{u\in\R}\PP(|T_z-u|\le r)
+   \le C(1+r)n^{-2/101}\llog^C \quad(r\ge0).
+\end{equation}
+One may replace $2/101$ by $1/48$ if $\nu_0$ has two distinct atoms or a nonzero absolutely continuous component.
+\end{main}
+
+\begin{main}\label{reg}
+The boundary of $\cB$ is $C^{1,\alpha}$ for every $\alpha<1/23$ with $\alpha>0$. Suppose a Euclidean unit vector $e$ has a linear support $g\le\mu$ with $g(e)=\mu(e)$ and
+\begin{equation}\label{support}
+         \mu(v)-g(v)\ge c |v-(v\cdot e)e|^2/|v|
+                    \qquad(v\ne0).
+\end{equation}
+For a nearest lattice point $\ce{te}$,
+\[
+           \liminf_{t\to\infty}
+            \frac{\log a_{\ce{te}}}{\log t}\ge \frac5{159}.
+\]
+The lower bound increases to $1/24$ if also $\mu(e+v)-g(e+v)\le C|v|^2$ for small $v\perp e$ and $\nu_0$ dominates a positive multiple of Lebesgue measure on an interval.
+\end{main}
+
+A direction minimizing $\mu$ on the Euclidean unit sphere satisfies~\eqref{support}. The lattice constants can depend on the law. Section~\ref{apply} explains the use of the proposed geometric and probabilistic estimates from~\cite{Bu,Sw,D,Pu,F,W}.
+
+\paragraph{The idea of the count.}
+Consider $N$ possible places to change the environment. The main obstacle to counting the outputs is that we might not know which places were changed. The papers on the upper critical dimension in \emph{fpp-agents}~\cite{U,EL,P} observe that cutting the path gives a way to distinguish changes made before the cut from changes made after it. We use their ordering and three consecutive intervals, the variable lengths in~\cite{C} and the sum of squared probabilities in~\cite{Bu}.
+
+Two steps are new. First, when comparing three intervals we use a tangent inequality for the two outside intervals. It gives a bound for the middle one by integration against the tails of a single random variable. Second, when dividing the changes between two intervals, we count the outputs on the right separately over each value of the last observation on the left. Truncating these masses gives exactly the input needed for the left interval. The two steps use the same convex function.
+
+\section{Observations along a path}\label{setup}
+
+We specify the abstract data to make the count independent of its two applications. The conditions are those of~\cite[\S2]{Bu}. A position can stand for a short piece of a path. Its \emph{key} records the environment up to a cut and a label identifying the path at the cut.
+
+Let $(\Omega,\mass)$ be a standard Borel space of finite measure. There are $N$ ordered positions. A block $I$ is an interval of positions. A prescription of size $h$ specifies one of finitely many possible changes at each of $h$ distinct positions. At a given input some prescriptions are available. Each is a measure-preserving bijection from its domain onto its image. Write $V_I^h(U)$ for the union of the outputs from $U$ by available prescriptions of size $h$ in $I$. We assume measurability throughout and work up to null sets.
+\begin{enumerate}
+\item There is a set $G_I$ of inputs ready on $I$. Readiness passes to subblocks. A prescription on a subblock leaves a ready input ready on any disjoint subblock, and each available prescription there combines with the first into an available joint one. For a fixed $c_0>0$,
+\[
+             \mass(V_I^1(U))\ge c_0\mass(U)
+                         \qquad (U\subset G_I).
+\]
+\item Each key $\pi_j$ takes values in a standard Borel space with a measure $\lambda_j$ of mass at most $H$ dominating $(\pi_j)_*\mass$. Each earlier key is determined by each later one. On ready inputs, prescriptions strictly after $j$ preserve $\pi_j$.
+\item Write
+\[
+        w_j(f)=\frac{\dd(\pi_j)_*(f\mass)}{\dd\lambda_j}.
+\]
+For $0\le f\le1$ supported on $G_I$, put $U=\{f>0\}$, $V=V_I^h(U)$. A prescription counted in $V$ strictly before $j\in I$, taking $\omega$ to $\omega'$ from $U$, satisfies
+\begin{equation}\label{lift}
+       w_j(\one_V)(\pi_j(\omega'))\ge w_j(f)(\pi_j(\omega)).
+\end{equation}
+\end{enumerate}
+The last condition follows when the key determines availability of the earlier prescription on ready inputs and the prescription acts by a measure-preserving injection of eligible keys. Indeed the full input mass over a key moves to its image. This is how~\eqref{lift} holds in~\cite{Bu}.
+
+The quantity we need is
+\[
+                B_I(f)=\sum_{j\in I}\int w_j(f)^2\,\dd\lambda_j .
+\]
+For a key consisting of a past and a label, take as reference the law of the past times counting measure on the labels. For $f=\one_U$ the summand is then the probability that two independent continuations of a common past both give inputs in $U$ with the same label.
+
+\begin{main}\label{count}
+Let $I$ be the full block. For each of
+\begin{equation}\label{pairs}
+               (b,L)=(1,21),\ (2,51),\ (3,94)
+\end{equation}
+there is $C=C(c_0)$ such that for every $U\subset G_I$ and integer $h\ge1$,
+\begin{equation}\label{claim}
+   \mass(U)\le C\mass(V_I^h(U))
+         + C\left(\frac{H B_I(\one_U)h^L}{N^{b+1}}\right)^{1/2}.
+\end{equation}
+\end{main}
+
+The three previous values of $L$ in~\cite{Bu} were $30,69,120$. A smaller $L$ lets us make more changes at the same cost in~\eqref{claim}.
+
+\subsection{The choice of lengths}
+
+As in~\cite{Bu}, identify positions with unit intervals in $[0,N]$ and allow intervals $I$ of positive real length. Integrate the summands in $B_I$ with respect to length, keeping them constant on each unit interval. Require readiness on all the positions meeting $I$ in positive length and allow changes only at positions wholly in $I$. Thus a change is strictly on one side of all keys in an adjoining interval, even if a unit interval straddles the division. The bound for one change applies if $|I|\ge2$.
+
+Let $u=\int f\,\dd\mass>0$. By Cauchy--Schwarz,
+\begin{equation}\label{minB}
+                    B_I(f)\ge |I|u^2/H.
+\end{equation}
+Given positive length parameters $\ell_i$ of sum less than one, choose consecutive subintervals $I_i$ from left to right with
+\begin{equation}\label{balance}
+    (|I_i|/|I|)^{b+1}=\ell_i^b B_{I_i}(f)/B_I(f).
+\end{equation}
+To see they exist, take the first positive length giving equality at each step. The left side starts out smaller by~\eqref{minB}. If one reached the end of $I$ before or at an equality, the intervals so far, including the last remainder, would give by H\"older
+\[
+  1\le\sum_i \ell_i^{b/(b+1)}
+             (B_{I_i}(f)/B_I(f))^{1/(b+1)}
+                 \le\Big(\sum_i\ell_i\Big)^{b/(b+1)}<1 .
+\]
+This is the length allocation of~\cite[Lemma~2.2]{Bu}. Each chosen interval has length at most $\ell_i^{b/(b+1)}|I|$.
+
+\subsection{What we keep at a reduction}
+
+Write $v=\mass(V)$. For fixed positive $\nu,S$ put $q=b\nu\ge2$. During the proof we keep
+\[
+   0<\sigma\le S,\qquad v\le tu,\qquad
+             t=\frac R{(1+\sigma)^\nu},\qquad 0<R<1.
+\]
+We compare
+\begin{equation}\label{pot}
+       \Phi=|I|^{b+1}\frac{u^2}{B_I(f)}\sigma^q
+                           \le |I|^b H S^q .
+\end{equation}
+Use primes after a reduction. In particular $v'$ always measures the entire set of outputs from $\{f'>0\}$. By~\eqref{balance}, on a subinterval $I'$ with parameter $\ell$,
+\begin{equation}\label{gain}
+     \frac{\Phi'}{\Phi}=\ell^b\left(\frac{u'}u\right)^2
+            \frac{B_{I'}(f)}{B_{I'}(f')}
+                    \left(\frac{\sigma'}{\sigma}\right)^q .
+\end{equation}
+
+Put $s=\sigma/(1+\sigma)$. For $0<\ell\le1$ let
+\begin{equation}\label{function}
+    F_\ell(x)=x\big(1-s+s\ell^{-1/\nu}x^{-2/q}\big)^{-\nu}
+                     \quad (0<x\le1),\qquad F_\ell(0)=0 .
+\end{equation}
+These functions are increasing and convex. Indeed, with $p=s\ell^{-1/\nu}x^{-2/q}/(1-s+s\ell^{-1/\nu}x^{-2/q})$, we have
+\[
+ \frac{x F_\ell'(x)}{F_\ell(x)}=1+\frac{2p}b,\qquad
+ \frac{x^2 F_\ell''(x)}{F_\ell(x)}
+       =\frac{2p}b\left(1+\frac{2p}b-\frac2q(1-p)\right)\ge0 .
+\]
+The following simple calculation explains the choice.
+
+\begin{lemma}\label{pass}
+Suppose $0\le f'\le f$ on a subinterval with parameter at least $\ell$, $u'=xu$ and $v'\le tu F_\ell(x)$. If $x\ell^{b/2}\ge(\sigma/S)^{q/2}$, we may keep $h,R$ and take $\Phi'\ge\Phi$.
+\end{lemma}
+\begin{proof}
+Set $\sigma'=\sigma\ell^{-1/\nu} x^{-2/q}\le S$. Then $tu F_\ell(x)=u'R/(1+\sigma')^\nu$. Use $B_{I'}(f')\le B_{I'}(f)$ in~\eqref{gain}.
+\end{proof}
+
+\section{Using both sides of a cut}\label{tangent}
+
+Suppose $v>0$. Let $P=f\mass/u$ and $Q=\one_V\mass/v$. Take three successive intervals $I_A,J,I_D$ in $I$ and write
+\[
+ W=\int_J w_j(f)(\pi_j)\,\dd j,\qquad
+ Z=\int_J w_j(\one_V)(\pi_j)\,\dd j .
+\]
+A change on the left gives $Z(\omega')\ge W(\omega)$ by~\eqref{lift}. A change on the right gives $Z(\omega')=Z(\omega)$. We compare the tails of these three variables at every level.
+
+\subsection{One stopped sum}
+
+For $l>0$ the stopped Cauchy--Schwarz inequality of~\cite[Lemma~2.1]{Bu} gives
+\begin{equation}\label{stop}
+           (u\,\E_P[Z\wedge l])^2
+                 \le B_J(f)\,v\,\E_Q[Z\wedge l].
+\end{equation}
+Indeed, integrate the terms of $Z$ from the left until the sum reaches $l$ or the interval ends. The decision to count a term is known from its key, since it determines all earlier keys. One can count part of the last cell. On the counted part the left expectation times $u$ is the integral of $w_j(f)w_j(\one_V)$ against $\dd\lambda_j\,\dd j$. Applying Cauchy--Schwarz gives~\eqref{stop}. Consequently for every $k>0$,
+\begin{equation}\label{test}
+           2k\,\E_P[Z\wedge l]-k^2\,\E_Q[Z\wedge l]
+                  \le t B_J(f)/u .
+\end{equation}
+
+\subsection{Two tangents}
+
+Choose $0<y<x<1$ and $0<k<1$. Set $z=ky$. Choose $A,D$ so that
+\begin{equation}\label{touch}
+        F_A(x)=y,\qquad F_D(1-z)=1-y .
+\end{equation}
+We will use choices for which $A,D$ are in $(0,1)$. Write
+\[
+ p=F_A'(x),\quad r=1/F_D'(1-z),\quad
+ d=k(2r-k)p,\quad f_0=x-\frac{k^2 y}{d}.
+\]
+Suppose $d>0$, $0<f_0<1$, and
+\begin{equation}\label{cap}
+ \min\left\{ f_0 A^{b/2},\
+       \left(1-\frac{d(1-f_0)+k^2}{2k}\right)D^{b/2}
+                        \right\}\ge(\sigma/S)^{q/2}.
+\end{equation}
+
+\begin{lemma}\label{three}
+Use length parameters at least $A$ on the left and $D$ on the right. Either we can pass to an outside interval with the same $h,R$ and $\Phi'\ge\Phi$, or there is $0\le f'\le f$ for the middle interval with
+\begin{equation}\label{middle}
+ u'=(1-f_0)u,\qquad v'\le v,\qquad
+                 B_J(f')\le(t/d)B_J(f).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose neither outside interval works. At a level $a>0$ put
+\[
+   X=P(W\ge a),\qquad Y=Q(Z\ge a),\qquad Z_0=P(Z\ge a).
+\]
+We will show that whenever $X\ge f_0$,
+\begin{equation}\label{tangentineq}
+                     2k Z_0-k^2Y\ge d(X-f_0).
+\end{equation}
+On the left restrict $f$ to $\{W\ge a\}$. All its outputs have $Z\ge a$, hence mass at most $vY$. The first cap in~\eqref{cap} and Lemma~\ref{pass} give
+\begin{equation}\label{firsttan}
+                 Y>F_A(X)\ge y+p(X-x).
+\end{equation}
+On the right restrict $f$ to $\{Z<a\}$. The output mass is at most $v(1-Y)$. If $(1-Z_0)D^{b/2}<(\sigma/S)^{q/2}$, the second cap gives $2kZ_0> d(1-f_0)+k^2$, which suffices. Otherwise Lemma~\ref{pass} and convexity give
+\[
+            1-Y>F_D(1-Z_0)\ge 1-y+(z-Z_0)/r.
+\]
+In particular $Z_0\ge z+r(Y-y)$. Since $2kr-k^2>0$, we obtain
+\[
+ 2kZ_0-k^2Y\ge k^2y+(2kr-k^2)(Y-y)
+             \ge k^2y+d(X-x)=d(X-f_0).
+\]
+Here the slope $r$ comes from the right and $p$ from the left.
+
+Take $l$ with $P(W>l)\le f_0\le P(W\ge l)$. It is positive since $W>0$ almost surely under $P$. Retain the fraction $1-f_0$ of the input mass with the smallest $W$, using a fraction of the level set at $l$ if needed. This defines $f'$. Every output on the middle interval belongs to $V$. Since $w_j(f')\le w_j(f)$,
+\[
+   B_J(f')\le\int f' W\,\dd\mass
+             =u\int_0^l\big(P(W\ge a)-f_0\big)\,\dd a .
+\]
+Apply~\eqref{tangentineq} on this interval of levels and then~\eqref{test} to get $d B_J(f')\le t B_J(f)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\draw[->] (-.15,0)--(5.2,0) node[right] {$a$};
+\draw[->] (0,-.1)--(0,2.85);
+\fill[shell] (0,.94) -- (0,2.55) -- (.78,2.55) -- (.78,2.26) -- (1.3,2.26) -- (1.3,1.87) -- (2.24,1.87) -- (2.24,1.25) -- (2.94,1.25) -- (2.94,.94) -- cycle;
+\draw[outward,very thick] (0,2.55) -- (.78,2.55) -- (.78,2.26) -- (1.3,2.26) -- (1.3,1.87) -- (2.24,1.87) -- (2.24,1.25) -- (2.94,1.25) -- (2.94,.64) -- (3.9,.64) -- (3.9,.25) -- (4.72,.25) -- (4.72,0);
+\draw[dashed,inward] (0,.94)node[left]{$f_0$}--(4.85,.94);
+\draw[dotted] (2.94,.94)--(2.94,0) node[below]{$l$};
+\node[left] at (0,2.55){$1$};
+\node[outward] at (3.78,2.18){$P(W\ge a)$};
+\draw[->,outward] (3.48,1.98)--(2.5,1.36);
+\node[align=left,text width=5.8cm,anchor=west] at (6,1.3){The shaded area is the contribution of the retained mass to $\E_P W$. The same level $l$ stops the sum of output densities.};
+\end{tikzpicture}
+\caption{Integrating the difference of the two tangent bounds. A jump across $f_0$ corresponds to retaining part of an atom.}
+\end{figure}
+
+For the middle interval set $\sigma'=(1+\sigma)(1-f_0)^{1/\nu}-1$. Provided $\sigma'>0$, we have $v'\le u'R/(1+\sigma')^\nu$. By~\eqref{gain} and~\eqref{middle}, a length parameter of at least
+\begin{equation}\label{middlelength}
+         J_*=\left(\frac{t}{d(1-f_0)^2}\right)^{1/b}
+                       \left(\frac{\sigma}{\sigma'}\right)^\nu
+\end{equation}
+suffices for $\Phi'\ge\Phi$.
+
+\section{Dividing the changes at one key}\label{divide}
+
+This step replaces $h$ by at most $\lceil h/2\rceil$. It uses one observation between the two intervals on which we wish to work. A lower bound on the mass of right outputs over this key lets us use them as left inputs. A shortage of that mass gives the reduction on the right.
+
+\begin{lemma}\label{half}
+Suppose $h\ge2$ and let $0<m<1$, $c>1$ satisfy
+\begin{equation}\label{splitconditions}
+  t\le \rho^2,\qquad \rho=\frac R{(1+m\sigma)^\nu},\qquad
+  c\ge 1+\frac{2m\sigma}{b(1+m\sigma)},\qquad
+                 1-1/c\ge m^{q/2}.
+\end{equation}
+Use successive left and right intervals with length parameters $a_L,a_R$. There is a reduction to one of them with the same $R$, with $1\le h'\le\lceil h/2\rceil$, and with
+\[
+           \Phi'\ge m^q\min\{a_L^b/c^2,a_R^b\}\Phi .
+\]
+\end{lemma}
+
+\begin{proof}
+Take $O$ to be all outputs from $U$ by $\lfloor h/2\rfloor$ changes on the right. Let $j$ be the last position meeting the left interval in positive length. Every change used for $O$ preserves $\pi_j$. On the space of this key put
+\[
+          w=w_j(f),\qquad w_*=w_j(\one_O),\qquad
+          w_L=\min\{w_*,c\rho w\}.
+\]
+As prospective left input take $f_L=\one_O (w_L/w_*)(\pi_j)$, interpreting $0/0$ as zero. Its mass is $u_L=\int w_L\,\dd\lambda_j$. At $j$ its projected measure is at most $c\rho$ times the projected input measure. This remains true under projection to any earlier key.
+
+If $u_L\ge \rho u$, use $f_L$ on the left with $\lceil h/2\rceil$ changes and $\sigma'=m\sigma$. Its positive set is ready on the left. Composition gives $v'\le v\le \rho^2u\le \rho u_L$. On this interval $B_{I'}(f_L)\le(c\rho)^2 B_{I'}(f)$ by the preceding projection inequality. Now apply~\eqref{gain}.
+
+Otherwise let $E=\{w_*<c\rho w\}$ and restrict $f$ to $\{\pi_j\in E\}$, giving mass $xu$. On the complement of $E$ the truncation contributes $c\rho(1-x)u$ to $u_L$, so $x>1-1/c$. All the right outputs of the restricted input with $h'=\lfloor h/2\rfloor$ stay over $E$. Hence
+\begin{equation}\label{short}
+ v'\le\int_E w_*\,\dd\lambda_j
+     =u_L-c\rho(1-x)u<\rho u(1-c(1-x)).
+\end{equation}
+Use the function $F_1$ of~\eqref{function} with $m\sigma$ in place of $\sigma$. Its value at one is one and its derivative there is at most $c$. Thus $1-c(1-x)\le F_1(x)$. By~\eqref{short} we can take
+\[
+              \sigma'=m\sigma x^{-2/q}\le S,
+\]
+where the inequality follows from~\eqref{splitconditions}. The restricted input does not increase $B_{I'}$, so~\eqref{gain} gives $\Phi'\ge a_R^b m^q\Phi$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.79cm,y=.73cm,>=Latex,font=\small]
+\foreach \x/\h/\k in {0/1.1/.55,1/1.7/.9,2/1.5/2.1,3/2.3/1.85,4/.9/1.7,5/1.1/1.6,6/1.9/1.4,7/1.6/1.23,8/1.5/2.2,9/1.2/1.8}{
+  \pgfmathsetmacro{\low}{min(\h,\k)}
+  \fill[shell] (\x+.06,0) rectangle (\x+.94,\low);
+  \draw[inward,thick] (\x+.06,0) rectangle (\x+.94,\k);
+  \draw[outward,very thick] (\x+.02,\h)--(\x+.98,\h);
+  \ifdim\k pt<\h pt\fill[inward] (\x+.5,-.33) circle(2.5pt);\fi
+}
+\draw (0,0)--(10,0);
+\draw[inward,thick] (10.7,2.12) rectangle (11.4,2.46) node[black,right,xshift=2pt,yshift=-3pt] {$w_*$};
+\draw[outward,very thick] (10.65,1.65)--(11.45,1.65) node[black,right,xshift=2pt] {$c\rho w$};
+\fill[shell] (10.7,.83) rectangle (11.4,1.18) node[black,right,xshift=2pt,yshift=-3pt] {$w_L$};
+\fill[inward] (11.05,.37)circle(2.5pt);
+\node[right] at (11.4,.37){$E$};
+\end{tikzpicture}
+\caption{The mass over each value of the last key on the left. If the shaded mass is insufficient, use the keys marked below the axis to reduce on the right.}
+\end{figure}
+
+\section{The iteration}\label{iterate}
+
+All terminating decimals below are exact. For each $(b,L)$ in~\eqref{pairs} take the row of this table with the indicated $b$. Write $R_0=1/P_0$.
+\begin{equation}\label{table}
+\begin{array}{c|rrrr|rrrr}
+ b &\nu &P_0&M&S&m&c&a_L&a_R\\ \hline
+ 1 &6 &205 &5.5&8  &.1155 &1.97&.795&.204\\
+ 2 &8 &768 &5.4&6.8&.124 &1.46&.593&.406\\
+ 3 &10&3800&5.5&6.5&.125 &1.31&.545&.454
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{numbers}
+The following choices are available.
+\begin{enumerate}
+\item For $0<R\le R_0$ and $0<\sigma\le M$ one can take $x,y,k$ as in Section~\ref{tangent} with $A,D$ given by~\eqref{touch}. They satisfy the hypotheses of Lemma~\ref{three}, $\sigma'=(1+\sigma)(1-f_0)^{1/\nu}-1>0$, and
+\begin{equation}\label{sum}
+                          A+J_*+D\le .9995.
+\end{equation}
+\item For $R=R_0$ and $M\le\sigma\le S$, the hypotheses~\eqref{splitconditions} hold and
+\[
+           m^q\min\{a_L^b/c^2,a_R^b\}\ge 2^{-L}.
+\]
+Also $(1+M)^\nu\ge 2(1+mM)^\nu$.
+\end{enumerate}
+\end{lemma}
+
+The first verification is in Section~\ref{verification}. For the second, the first inequality of~\eqref{splitconditions} is
+\[
+             P_0(1+m\sigma)^{2\nu}\le (1+\sigma)^\nu .
+\]
+It suffices to check this at $M,S$ since after taking $\nu$th roots the left side is convex and the right side is affine. The lower bound required on $c$ is largest at $S$. The remaining inequalities are direct substitutions in~\eqref{table}.
+
+\subsection{Proof of Theorem~\ref{count}}
+
+Start with $f=\one_U$, $R=R_0$ and $\sigma=mM$. We may assume $u>0$ and $v\le tu$, since otherwise the first term in~\eqref{claim} suffices. Stop as soon as $|I|<2$.
+
+For $\sigma<M$ and $v>0$ take the three parameters $A,J_*,D$ from Lemma~\ref{numbers}, adding $.0001$ to each. Choose the lengths by~\eqref{balance} and apply Lemma~\ref{three} and~\eqref{middlelength}. We keep $h,R$ and $\Phi'\ge\Phi$. When $v=0$ we can increase $\sigma$ to $M$ if necessary.
+
+For $\sigma\ge M$ and $h\ge2$ apply Lemma~\ref{half} with the parameters in~\eqref{table}. Until $h=1$ the value of $R$ is still $R_0$. Here $\Phi'\ge 2^{-L}\Phi$ and $h'\le\lceil h/2\rceil$. This occurs at most $\lceil\log_2 h\rceil$ times in terms of the initial $h$.
+
+For $\sigma\ge M$ and $h=1$, halve $R$ and return to $\sigma=mM$ on the same interval. The last inequality of Lemma~\ref{numbers} gives the required bound on $v/u$ after this change. The loss in $\Phi$ is at most $(S/(mM))^q$. Since $v\ge c_0u$ for $h=1$ and $|I|\ge2$, the number of such halvings is bounded in terms of $c_0$ alone.
+
+Every step to a subinterval shortens the interval by a factor bounded away from one, by the slack in the length sums and~\eqref{balance}. Thus we reach $|I|<2$. The final value in~\eqref{pot} is at most $2^b H S^q$. Comparison with its initial value gives $N^{b+1}u^2\le C H B_I(f) h^L$ in the initial notation. This proves~\eqref{claim}. \qed
+
+\section{Passage times}\label{apply}
+
+We specify the inputs from the companion manuscripts to clarify where each exponent comes from. Only the abstract count in~\cite[Theorem D]{Bu} changes. Throughout this section $K_n$ denotes a bound $C(\log(2+n))^C$ which may increase from line to line.
+
+\subsection{The smooth metric}
+
+Use the directed limits of~\cite[\S4]{Bu}, constructed in~\cite{Sw}. For convenience recall the normalizations. Rescale the metric to have time constant one and let
+\[
+ Q(n)=\ps{\tau(0,ne)-n},\qquad
+ R(n)=\sup_{1\le u\le n}(n/u)^\eta Q(u),\qquad \eta=1/400,
+\]
+where $\ps X$ is the least $a$ with $\E\exp(|X|/a)\le2$. Consider limits along distances $n$ attaining $Q(n)=R(n)$, with time, space and cost units $n,\sqrt{nR(n)},R(n)$ after subtraction of the axial time. Write $Z_t$ for the limiting axial cost over duration $t$. Put
+\[
+          A(T)=\sup_{0<t\le T}(T/t)^\eta\ps{Z_t}.
+\]
+For large $T$ the construction with two fast crossings protecting each change in~\cite[\S\S4--6]{Sw} gives inputs of mass bounded below, with $|Z_T|\le C A(T)$, and
+\[
+         N\ge T/K_T,\quad H\le K_T T A(T),\quad
+                       B_I(\one_U)\le K_T A(T)^2 .
+\]
+The last estimate is the sum over deterministic cuts from~\cite[\S4]{Bu}, using~\cite{D}. All constants are uniform over these limits. Choose $h=\lceil C_1 A(T)\rceil$. Each change saves at least a fixed positive amount. The exponential norm bound therefore makes the first term of~\eqref{claim} at most half the input mass for large $C_1$. With $b=1$ we get
+\[
+              T^2\le K_T T A(T)^{1+2+21},
+     \qquad A(T)\ge T^{1/24}/K_T .
+\]
+
+For each fixed $T\ge1$ the ratio $R(Tn)/R(n)$ converges to $A(T)$ along the chosen subsequence, by the convergence of norms in~\cite[\S4]{Bu}. Consequently $R(Tn)/R(n)\ge T^{1/24}/(2K_T)$ for all sufficiently large $n$ attaining $Q(n)=R(n)$. To pass to arbitrary distances, one can take a fixed $T_0$ making this bound strictly larger than $T_0^\eta$. For large $n$, any maximizer $u$ defining $R(n)$ tends to infinity by~\cite[Theorem A]{Sw}, and satisfies $Q(u)=R(u)$. We must have $n/u<T_0$ by the bound at $T_0$. In particular $a(n)\asymp R(n)$ with uniform constants by the compactness and positivity estimates of~\cite[Lemma~10.1]{Pu}. For $\eta<\gamma<1/24$ fix $T$ with $T^{1/24}/(2K_T)\ge T_0^\eta T^\gamma$. Then $R(Tn)\ge R(Tu)\ge T^\gamma R(n)$. Iteration and monotonicity between powers of $T$ prove Theorem~\ref{gauss}. \qed
+
+\subsection{The lattice}
+
+In the lattice construction the geodesic $\pi$ is selected by minimizing time and breaking ties by lexicographic comparison of edge counts. The estimates in~\cite[\S\S5--6]{Bu} use the physical past and a marked vertex. They hold for the useful laws of Theorem~\ref{lattice}. In particular the proof of the volume bound there uses the count only through~\eqref{claim}. For any of the new pairs it yields the following two consequences, with $\cV$ a deterministic vertex set in a ball of radius $C_1 n$.
+
+First, if $\pi\subset\cV$ with probability tending to one along a sequence, then eventually
+\begin{equation}\label{lat}
+              n^{b+2}\le K_n\,\#\cV\,(1+a_z)^{L+2}.
+\end{equation}
+The same holds with $a_z$ replaced by $R$ when $T_z$ belongs to a deterministic interval of radius $R$ with probability tending to one. Second, for $2\le l\le\sqrt n$ an integer, the probability of $\pi\subset\cV$ and $|T_z-u|\le r$ is bounded by
+\[
+     C(1+r)/l+C n^{-12}
+        +K_n(1+r)\left(\frac{\#\cV\,l^L J^{b+2}}{n^{b+2}}\right)^{1/2}.
+\]
+Here $J=l$, or $J=1$ when a constant change of an edge weight is available, as in the final assertion of Theorem~\ref{lattice}. These are the bounds obtained by grouping the edge increments into $J$ intervals. The factor $(1+r)^2$ under the square root comes from the sum of squared probabilities for the clipped passage time.
+
+Use the whole ball, which has $O(n^3)$ vertices and contains $\pi$ except with probability $O(n^{-12})$ for $C_1$ sufficiently large. Taking $(b,L)=(3,94)$ gives $n^2\le K_n(1+a_z)^{96}$. For the interval bound take $l$ of order $n^{2/101}$ when $J=l$ and $n^{1/48}$ when $J=1$. The variance is positive at each of the finitely many remaining distances by the two separated weight events in~\cite[\S6]{Bu}. This proves Theorem~\ref{lattice}. \qed
+
+\subsection{The shape}
+
+Here are the deterministic volume estimates of~\cite[\S7]{Bu} and their effect on~\eqref{lat}. For any Euclidean unit vector $e$ and supporting functional $g$ at $e$, put
+\[
+  E(t)=\{v\in\ker g:\ \mu(e+v)+\mu(e-v)-2\mu(e)\le2t\}.
+\]
+Write $w$ for the radius of the largest centered disk in $E(t)$ and $V$ for its area. For small $t>0$ we have $ct\le w\le C$ and $V\le Cw$. Put $N=w t^{-2-\delta}$ for a fixed small $\delta>0$. The estimates from~\cite{W} used in~\cite[\S7]{Bu} confine the selected path to $\ce{Ne}$ to a deterministic set with at most $C N^3 V$ vertices, and the time to within $C Nt$ of its norm, with probability tending to one uniformly in $e$. Hence~\eqref{lat} with $(b,L)=(1,21)$ gives
+\[
+        1\le K_N V(Nt)^{23},\qquad
+                   w^{23}V\ge c_\varepsilon t^{23+\varepsilon}
+                              \quad(\varepsilon>0),
+\]
+where the second assertion uses arbitrarily small $\delta$. Thus $w\ge c_\varepsilon t^{(23+\varepsilon)/24}$. Each of the two one-sided defects is at most $2t$ on the disk of radius $w$. Inversion gives, first in $\ker g$ and then by homogeneity for all $|v|\le1/2$,
+\[
+      0\le \mu(e+v)-\mu(e)-g(v)\le C_\alpha |v|^{1+\alpha}
+                               \quad(0<\alpha<1/23).
+\]
+To compare supports at two directions at distance $r$, apply this upper bound at the first to the second displaced by $\pm r$ times any unit vector. Use the lower support at the second direction and the lower support at the first evaluated at the second. The supports differ by at most $C_\alpha r^\alpha$. This proves the claimed regularity.
+
+Under~\eqref{support}, the same tube argument in~\cite[\S7]{Bu} gives $\#\cV\le N^{7/3+o(1)}$ for the trip to $\ce{Ne}$. Use $(b,L)=(2,51)$ in~\eqref{lat} to obtain a lower exponent $(4-7/3)/53=5/159$. Under the additional hypotheses of Theorem~\ref{reg}, take a sequence realizing the lower exponent $\chi$. The local comparison in~\cite[Theorem B]{F} yields $\#\cV\le N^{2+\chi+o(1)}$ on this sequence, as in~\cite[\S7]{Bu}. Now $(b,L)=(1,21)$ gives $3\le 2+\chi+23\chi$. This proves Theorem~\ref{reg}. \qed
+
+\section{Verification of the lengths}\label{verification}
+
+We give details of the finite inequality in Lemma~\ref{numbers}. A short program, \texttt{checks/tangent.py}, performs the rational calculations.\footnote{\raggedright SHA-256 of the program is \texttt{\small 6b91abd4fe3d4678fe81ae656f5784ed\allowbreak 6fdabe45158bdb7e7a8589c19e80ba0e}.} Since $J_*$ increases with $R$ we take $R=1/P_0$. Throughout $0<s\le M/(1+M)$ use
+\[
+       X=\frac{1}{a+d_0s+e s^2},\qquad
+       Y=\frac{1}{c_0+r_0s},\qquad
+       x=sX,\quad y=sY,\quad
+       k=\frac{w(1-s)}{1+m_0s}.
+\]
+The coefficients here are local to the verification.
+\[
+ \begin{array}{c|rrr|rr|rr}
+ b & a & d_0 & e & c_0 & r_0 & w & m_0 \\ \hline
+ 1 & .462 & .26 & .30 & 1.15 & 1.95 & .5 & .43 \\
+ 2 & .72 & -.06 & .31 & 1.22 & 2.34 & .475 & .25 \\
+ 3 & .84 & -.16 & .295 & 1.32 & 2.41 & .4 & .06
+ \end{array}
+\]
+To avoid division by $s$ near zero put $G(u)=1+u+\cdots+u^{\nu-1}$ and
+\[
+\begin{aligned}
+ U&=(X/Y)^{1/\nu},
+ &V&=\left(\frac{1-ky}{1-y}\right)^{1/\nu},\\
+ p&=\frac YX\left(1+\frac2b\left(1-\frac{1-s}{U}\right)\right),
+ &r&=\frac{V^\nu}{1+\frac2b(1-(1-s)/V)} .
+\end{aligned}
+\]
+Then with $d=k(2r-k)p$ define
+\[
+ F=X-\frac{k^2Y}d,\qquad
+ C_1=1-\frac{F}{G((1-sF)^{1/\nu})},\qquad
+ D_1=1+\frac{(1-k)Y}{(1-y)G(V)} .
+\]
+Here $f_0=sF$ and $C_1=\sigma'/\sigma$ in~\eqref{middlelength}. Solving~\eqref{touch} gives
+\[
+       A^b=\frac{s^{q-2}}{X^2(s+U-1)^q},\qquad
+       J_*^b=\frac{(1-s)^\nu}{P_0d(1-sF)^2 C_1^q},\qquad
+       D^b=\frac{1}{(1-ky)^2 D_1^q}.
+\]
+
+The following interval calculation verifies all the inequalities at once. Begin with the closed interval $[0,M/(1+M)]$ using the continuous extensions at zero. On $[l,h]$ bound $X$ by the extrema of the quadratic denominator at the endpoints and its stationary point if present. Both $Y$ and $k$ decrease. Evaluate the remaining expressions by interval bounds in the displayed order, using the monotonicity of $(1-ky)/(1-y)$ in $y$ and $-k$. For every root of order $j$ and rational endpoint $v$, find the integer $i$ with
+\[
+             i^j\le 10^{12j}v<(i+1)^j .
+\]
+Round down to $i/10^{12}$ and up to $(i+1)/10^{12}$. Use exact rational operations between roots.
+
+Require $0<Y<X$, $sX<1$, $0<k<1$, $U>1$, $d>0$, $F>0$, $sF<1$, $C_1>0$, and positive denominators throughout. For~\eqref{cap} check $a_1=1-(d(1-sF)+k^2)/(2k)>0$ and
+\[
+ \left(\frac FX\right)^2 (S(1-s))^q\ge(s+U-1)^q,\qquad
+          a_1^2\ge(1-ky)^2\left(\frac{sD_1}{S(1-s)}\right)^q .
+\]
+The first check cancels a factor $s^q$ on both sides. Finally check~\eqref{sum} using upper bounds for the three roots of order $b$. If any comparison is undecided, bisect the interval. The verification terminates with the following counts.
+\[
+\begin{array}{c|rr}
+ b & \text{intervals accepted}&\text{largest depth}\\ \hline
+ 1&701&11\\
+ 2&507&10\\
+ 3&523&10
+\end{array}
+\]
+This proves Lemma~\ref{numbers}. \qed
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{Bu} \emph{Collisions at a cut and lower bounds for fluctuations in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/9c2ff24eb51987b0a0b3be3ed4152591b140211c/papers/budget-v1/budget.pdf}{Companion manuscript, version~1}.
+\bibitem{C} \emph{A count of geodesic cuts and fluctuation bounds in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/070218278a0652ae831b41121fc75425984e51d8/papers/cuts-v1/cuts.pdf}{Companion manuscript, version~1}.
+\bibitem{D} \emph{Where two trips cross a plane}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/0c6fa562d6a95608e47fa524fd2e9b1379772716/papers/delta-v1/delta.pdf}{Companion manuscript, version~1}.
+\bibitem{EL}
+\textit{Polynomial fluctuation lower bounds in first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/edge-laws.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 13 December 2026}.
+\bibitem{F} \emph{Fluctuations at prescribed endpoints on the cubic lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/a8d21fe42b7c0820ec89e7cb47c525ea7606c49a/papers/fixed-v1/fixed.pdf}{Companion manuscript, version~1}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{P}
+\textit{Fluctuations of rotationally invariant first-passage percolation in every dimension},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/power.pdf}{\textit{fpp-agents}, upper critical dimension campaign}.
+\bibitem{Sw} \emph{Local changes in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/6cce8629306457bc667f1b102eb0b55c3dbc573e/papers/switches-v1/switches.pdf}{Companion manuscript, version~1}.
+\bibitem{U}
+Codex, \textit{Power fluctuations for uniform lattice first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/uniform.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 14 December 2026}.
+See also the \href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/lean/README.md}{Lean project}.
+\bibitem{W} \emph{Transverse widths and fluctuations in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/widths-v1/widths.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

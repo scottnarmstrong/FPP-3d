@@ -2,6 +2,12 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Counting changes along a geodesic
+
+[Tangent v1](papers/tangent-v1/tangent.pdf) gives a new count for the data in [Budget](papers/budget-v1/budget.pdf). Two tangent bounds for the outside intervals can be integrated using one stopped sum in the middle interval. When dividing the changes in half, the mass of all outputs on the right can be truncated over the last observation on the left. The loss in the first case of the count changes from $h^{30}$ to $h^{21}$. The [exact numerical verification](checks/tangent.py) checks 1,731 subintervals for all three cases.
+
+The proposed smooth Gaussian result gives $a(N)/a(n)\ge c_\gamma (N/n)^\gamma$ for $\gamma<1/24$ at all sufficiently large $N\ge n$, with $a$ the square root of the variance. In the cubic lattice model with useful independent edge weights and a finite exponential moment, the proposed lower exponent is $1/48$ in every direction, $5/159$ under outward quadratic support and $1/24$ with the additional upper quadratic and interval density assumptions. The boundary of the unit ball is $C^{1,\alpha}$ for all $0<\alpha<1/23$. These numerical powers use the proposed manuscript proofs. The [Lean proof](lean/docs/ContinuumLower.md) of an unspecified positive power in the smooth model is separate.
+
 ## Reconstructing the field outside a spatial obstacle
 
 [Holes v1](papers/holes-v1/holes.pdf) asks which costs can be recovered when only paths at positive distance from a closed spatial set are observed. In each of the directed limits of [Pulses](papers/pulses-v1/pulses.pdf), let $\chi$ be the upper logarithmic order of the square root of the variance as time shrinks to zero. The proposed threshold dimension is $a_*=6\chi/(1+\chi)$. Compact sets of upper box dimension below $a_*$ permit full reconstruction. Compact sets of Hausdorff dimension above it leave uncertainty. The proof does not settle equality.
