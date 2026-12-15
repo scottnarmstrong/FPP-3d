@@ -12,6 +12,7 @@ The [Lean project](lean/README.md) proves a [positive lower power](lean/FPP3/Pri
 
 ## Reading guide
 
+- [Forks v1](papers/forks-v1/forks.pdf) finds a critical angle for two trips weighted toward early arrival. In the smooth isotropic model the conjecture $7/29$ is equivalent to an angular exponent of $11/7$. The paper proposes a law for the point where the paths separate in a directed limit.
 - [Pairs v1](papers/pairs-v1/pairs.pdf) proposes that convergence of the standardized time on a single axis implies regular variation. Joint convergence of two relative height profiles at distances $n$ and $2n$ would give convergence of the full directed metric. Both hypotheses are open.
 - [Flux v1](papers/flux-v1/flux.pdf) gives a proposed weak Hamilton–Jacobi equation in each directed limit. The rescaled prediction error tends to white noise independent of that limit. The regularization uses the distribution of costs to one destination.
 - [Tangent v1](papers/tangent-v1/tangent.pdf) proposes a lower growth index of $1/24$ for the smooth isotropic Gaussian metric and a lower exponent $1/48$ in every direction for useful lattice laws with a finite exponential moment. It gives $C^{1,\alpha}$ regularity for $\alpha<1/23$. The [inequality checks](checks/tangent.py) use rational arithmetic.
@@ -50,6 +51,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Forks v1](papers/forks-v1/forks.pdf) | [TeX](papers/forks-v1/forks.tex) · [OTS](papers/forks-v1/forks.pdf.ots) · [Report](papers/forks-v1/report.json) | 2026-12-15 06:05:53 | Pending |
 | [Pairs v1](papers/pairs-v1/pairs.pdf) | [TeX](papers/pairs-v1/pairs.tex) · [OTS](papers/pairs-v1/pairs.pdf.ots) · [Report](papers/pairs-v1/report.json) | 2026-12-15 05:12:09 | Pending |
 | [Flux v1](papers/flux-v1/flux.pdf) | [TeX](papers/flux-v1/flux.tex) · [OTS](papers/flux-v1/flux.pdf.ots) · [Report](papers/flux-v1/report.json) | 2026-12-15 04:50:45 | Pending |
 | [Tangent v1](papers/tangent-v1/tangent.pdf) | [TeX](papers/tangent-v1/tangent.tex) · [OTS](papers/tangent-v1/tangent.pdf.ots) · [Report](papers/tangent-v1/report.json) | 2026-12-15 04:26:38 | Pending |
@@ -89,6 +91,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+77efbf7723648e0c95e364e8d8cad2f29f5eabed0ac2a7e10a93ec014ad0dbe1  papers/forks-v1/forks.pdf
 0d07b7c242a807b81bf7452742bd0253c7bafc9f66b285a285094b4071c38249  papers/pairs-v1/pairs.pdf
 47f85478829c685fd830e6d3ea5e0bb6a30b8f8492a5bc466e61e5b2a687223b  papers/flux-v1/flux.pdf
 5bd87c2c2fa64e5ae8d22365ff15caf189cda12a11458be7fe3832fc9d924fc0  papers/tangent-v1/tangent.pdf

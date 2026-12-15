@@ -2,6 +2,22 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Where two fast paths separate
+
+[Forks v1](papers/forks-v1/forks.pdf) weights two passage times from the origin to points at distance $N$ by the exponential of $-h$ times their sum. In the smooth isotropic model, Theorem A gives the limiting position of the last close approach on the scale $N$. A common segment of positive macroscopic length appears below a critical half-angle $\theta_h$. Proposition 3.1 gives the rate for the joint weight on the lattice for any independent identically distributed finite nonnegative edge times. This rate formula uses no regularity of the shape.
+
+Theorem B uses the one-trip pressure of [Wedges](papers/wedges-v1/wedges.pdf). In the smooth isotropic model with time constant one, the estimate $a(n)=n^{7/29+o(1)}$ for the square root of the variance is equivalent to $\theta_h=h^{11/7+o(1)}$. If the pressure is regularly varying with index $29/7$, the ratio of this angle to the angle where one weighted trip takes unit mean time per unit of axial progress tends to
+
+$$
+\sqrt{\frac{2^{29/7}-2}{2(29/7)}}=1.3750111\ldots .
+$$
+
+The converse holds as well. A one-sided comparison of angles gives a uniform one-sided bound on the growth of $a(N)/a(n)$. **The numerical estimate for the angles is open.**
+
+For a directed limit, Theorem C gives the joint weight and the limiting position and time of the last meeting in three regimes. At the critical transverse speed, the time divided by $\sqrt T$ tends to a half-normal variable. Conditional on that variable the limiting position in units of $T^{1/4}$ is Gaussian. Section 9 treats approach to the window and the joint fluctuations of both arrival times. These laws describe the exponentially weighted ensemble. They do not predict a $1/4$ exponent for ordinary trips.
+
+The [finite checks](checks/forks.py) test 280 junction bounds for binary edges on two small graphs, 1,008 instances of the two algebraic identities for the saddle and five angle calculations. They do not test the asymptotic comparisons.
+
 ## When two profiles suffice
 
 [Pairs v1](papers/pairs-v1/pairs.pdf) gives two proposed criteria for the smooth isotropic Gaussian metric. Theorem A starts with convergence in distribution of $(\tau_n-\mathbb E\tau_n)/a_n$, where $a_n$ is the standard deviation of the axial time $\tau_n$. It would imply $a_{tn}/a_n\to t^\chi$ at every fixed $t>0$, with the same conclusion for the mean excess. The fast tail of the limiting standardized variable would have negative logarithm regularly varying with index $1/(1-\chi)$. The value $7/29$ would give $29/22$ here.

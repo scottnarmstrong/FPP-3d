@@ -1,0 +1,987 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Where two fast paths separate}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Where two fast paths separate}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\W}{\mathcal W}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\nrm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\law}{\overset{\mathrm{law}}=}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\la}{\lambda}
+\newcommand{\vv}{v_\lambda}
+\newcommand{\lam}{\Lambda}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\CZ}{\mathcal Z}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\kinetic}{\mathsf K}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\CF}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\II}{\mathcal I}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\sfA}{\mathsf A}
+\newcommand{\sfB}{\mathsf B}
+\newcommand{\tz}{\widetilde z}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Where two fast paths separate\par}
+\end{center}
+\begin{abstract}
+Two trips have a common origin. Give the environment an exponential weight favoring early arrival at both destinations. In an isotropic random metric there is a critical angle below which the paths travel together on the macroscopic scale. We express this angle by the Laplace transform for a single trip. In a smooth Gaussian model in three dimensions the rate at which the angle closes determines the fluctuation exponent, if either exponent exists. We give bounds that do not require existence. In the directed limits of this model we find the law of the last meeting in the transition window. At the critical separation its time has order $\sqrt T$ and its position has order $T^{1/4}$, where $T$ is the duration of the trip. The fluctuation exponent of ordinary trips remains open. The arguments on fluctuations and directed limits use proposed results in companion manuscripts.
+\end{abstract}
+\tableofcontents
+
+\section{Two angles}\label{intro}
+
+Write $\tau(x,y)$ for the minimum of the integrated density along paths in $\R^3$ from $x$ to $y$. Take the density to be $\sigma(f*\W)$, where $\W$ is white noise and $f$ is a smooth radial nonnegative function supported in the unit ball with positive integral. Assume $\sigma$ is bounded above and bounded away from zero, positive, with bounded continuous first and second derivatives and with first derivative everywhere positive or everywhere negative. Normalize the time constant to one.
+
+Let $e_1,e_2$ be orthogonal unit vectors and put
+\[
+ e_\pm=e_1\cos\theta\pm e_2\sin\theta,\qquad
+                     0<\theta\le\pi/2.
+\]
+We call $\theta$ the half-angle. The trips are from zero to $N e_\pm$. For $h>0$, bias their joint law by giving the medium weight
+\begin{equation}\label{jointweight}
+           \exp\big(-h(\tau(0,N e_+)+\tau(0,N e_-))\big).
+\end{equation}
+For a single trip set
+\begin{equation}\label{physical}
+ \tau_N=\tau(0,Ne_1),\quad
+ P(h)=\lim_{N\to\infty}\frac1N\log\E\exp(h(N-\tau_N)),
+                  \qquad d(h)=h-P(h).
+\end{equation}
+Here $d(h)$ is the exponential rate of decay of the mean weight. The first angle of interest is
+\begin{equation}\label{angle}
+                \theta_h=\arccos\frac{d(2h)}{2d(h)} .
+\end{equation}
+
+\begin{main}\label{physicaltheorem}
+The negative logarithm of the expectation of~\eqref{jointweight}, divided by $N$, converges to
+\begin{equation}\label{fermat}
+   \min_{z\in\R^3}
+         \{d(2h)|z|+d(h)(|e_+-z|+|e_--z|)\}.
+\end{equation}
+Under the biased law choose any two minimizing paths. Mark the last point on the first path at distance at most six from the second. Its position divided by $N$ converges in probability to the unique minimizer in~\eqref{fermat}. For small $h>0$ we have $\theta_h>0$, and the minimizer is
+\begin{equation}\label{position}
+                    (\cos\theta-\cot\theta_h\sin\theta)_+\,e_1 .
+\end{equation}
+The probability of error greater than any fixed positive amount decays exponentially at fixed $h,\theta$.
+\end{main}
+
+The number six allows separation beyond the range of dependence. One may change it to any fixed number greater than two. We measure the last approach because two curves in a smooth medium need not coincide even when they are very close.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.94cm,>=Latex,font=\small]
+\draw[level,dashed] (-.25,0)--(6,0);
+\draw[level,dotted] (0,0)--(5.5,1.56) (0,0)--(5.5,-1.56);
+\draw[outward,line width=1.5pt] (0,0)--(2.42,0);
+\draw[inward,line width=1.15pt] (5.5,1.56)--(2.42,0)--(5.5,-1.56);
+\draw[level] (1.36,0) arc(0:15.84:1.36);
+\node at (1.65,.23) {$\theta$};
+\draw[inward] (3.45,0) arc(0:26.86:1.03);
+\node[inward] at (3.84,.32) {$\theta_h$};
+\foreach \x/\y in {0/0,2.42/0,5.5/1.56,5.5/-1.56}\fill (\x,\y) circle(1.7pt);
+\node[below] at (0,0) {$0$};
+\node[below] at (2.42,0) {$z$};
+\node[above] at (1.18,0.52) {$d(2h)$};
+\node[inward,above,rotate=26.86] at (4.38,.99) {$d(h)$};
+\node[right] at (5.5,1.56) {$e_+$};
+\node[right] at (5.5,-1.56) {$e_-$};
+\begin{scope}[xshift=8.05cm]
+\draw[level,dashed] (-.15,0)--(3.43,0);
+\draw[inward,line width=1.15pt] (2.65,1.64)--(0,0)--(2.65,-1.64);
+\foreach \x/\y in {0/0,2.65/1.64,2.65/-1.64}\fill (\x,\y) circle(1.7pt);
+\draw[level] (.88,0) arc(0:31.75:.88);
+\node at (1.18,.28) {$\theta$};
+\node[left] at (0,0) {$z=0$};
+\node[right] at (2.65,1.64) {$e_+$};
+\node[right] at (2.65,-1.64) {$e_-$};
+\end{scope}
+\end{tikzpicture}
+\caption{At the minimizer the two outgoing segments make a half-angle $\theta_h$ if there is a common segment of positive length. Increasing the prescribed half-angle past $\theta_h$ leaves the junction at the origin.}
+\end{figure}
+
+A second angle uses only one trip. Put
+\begin{equation}\label{ratio}
+ \eta_h=\arccos(1-P'_+(h)),\qquad \rr_h=\frac{\theta_h}{\eta_h}.
+\end{equation}
+At a point of differentiability, under the single weight $\exp(-h\tau_N)$ the mean time per unit length tends to $1-P'(h)$ by convergence of convex functions. Thus a trip at angle $\eta_h$ has limiting mean time one per unit of progress along the axis. The right derivative in~\eqref{ratio} also defines the angle at the possible exceptional parameters.
+
+Define the two growth indices using positive constants $c_\gamma,C_\gamma$ by
+\begin{align}
+  a(n)&=\svar{\tau_n}, \nonumber\\
+  \kappa_-&=\sup\{\gamma:\ a(N)/a(n)\ge c_\gamma(N/n)^\gamma
+                                                    \text{ for }N\ge n\gg1\}, \nonumber\\
+  \kappa_+&=\inf\{\gamma:\ a(N)/a(n)\le C_\gamma(N/n)^\gamma
+                                                    \text{ for }N\ge n\gg1\}.
+                                                      \label{indices}
+\end{align}
+In particular $\kappa_-,\kappa_+$ enclose all limit points of $\log a(n)/\log n$.
+
+\begin{main}\label{test}
+Put $J(b)=\sqrt{(2^b-2)/(2b)}$ for $b>1$. Then
+\begin{equation}\label{squeeze}
+ \liminf_{h\downarrow0}\rr_h\ \le\ J(1/\kappa_+)
+       \ \le\ J(1/\kappa_-)\ \le\ \limsup_{h\downarrow0}\rr_h .
+\end{equation}
+For $b>1$ the following two conditions are equivalent.
+\begin{enumerate}
+\item $\rr_h\to J(b)$ as $h\downarrow0$.
+\item $P(uh)/P(h)\to u^b$ as $h\downarrow0$ for every $u>0$.
+\end{enumerate}
+Either gives $\kappa_-=\kappa_+=1/b$. At the level of logarithmic exponents, for $0<\chi<1$,
+\begin{equation}\label{logcriterion}
+ a(n)=n^{\chi+o(1)}
+       \quad\Longleftrightarrow\quad
+ \theta_h=h^{(1-\chi)/(2\chi)+o(1)} .
+\end{equation}
+\end{main}
+
+For example, the conjecture $\chi=7/29$ suggested by Oliveira~\cite{O} asks for $11/7$ in~\eqref{logcriterion}. The ratio in~\eqref{squeeze} compares angles at the \emph{same} value of the parameter. These are some values of its test function.
+\[
+\begin{array}{c|ccccc}
+  1/b&1/3&1/4&7/29&0.24&1/5\\ \hline
+  J(b)&1&\sqrt7/2&1.3750111\ldots&1.3838811\ldots&\sqrt3
+\end{array}
+\]
+The middle entry is a target under regular variation of $P$. The logarithmic exponent alone would only require~\eqref{logcriterion}. We do not obtain numerical bounds on the ratio close to that entry.
+
+\section{The transition in a directed limit}\label{directed}
+
+Put $w_n=\sqrt{na(n)}$. Consider any subsequential limit $D$ in law of
+\begin{equation}\label{scaling}
+        \frac{\tau((ns,w_n x),(nt,w_n y))-n(t-s)}{a(n)}
+                \qquad(s<t,\ x,y\in\R^2)
+\end{equation}
+in the topology of local uniform convergence. The existence and the estimates on such limits used here are from~\cite{Pu,Br,W}. The first coordinate now plays the role of time. In the limit the cost is $D_{s,t}(x,y)$, with independent layers in time and composition by minimization at any intermediate plane.
+
+Write
+\[
+ Z_t=D_{0,t}(0,0),\qquad
+ p(\la)=\lim_{t\to\infty}\frac1t\log\E\exp(-\la Z_t).
+\]
+For $\la>0$ set
+\begin{equation}\label{speed}
+ \delta_\la=p(2\la)-2p(\la),\qquad
+ \vv=\sqrt{\delta_\la/\la},\qquad u_\la=\sqrt{2p'(\la)} .
+\end{equation}
+Both speeds are positive. Along the sequence in~\eqref{scaling},
+\begin{equation}\label{transfer}
+ \frac n{w_n}\theta_{\la/a(n)}\ \longrightarrow\ \vv,\qquad
+ \frac n{w_n}\eta_{\la/a(n)}\ \longrightarrow\ u_\la .
+\end{equation}
+We will prove~\eqref{transfer} in Section~\ref{proofangle}. In the directed problem $u_\la$ is the transverse speed at which a single tilted trip has zero limiting mean cost per unit time. Indeed at speed $v$ the limit is $v^2/2-p'(\la)$ by affine invariance and differentiation.
+
+Fix a unit vector $e\in\R^2$. The new destinations are $\pm Tv e$ at time $T$, with $v>0$. Write
+\[
+ D_\pm=D_{0,T}(0,\pm Tv e),\qquad
+             M_T(\la,v)=\E\exp(-\la(D_++D_-)).
+\]
+Under the probability $\QQ_{T,\la,v}$ with density $\exp(-\la(D_++D_-))/M_T(\la,v)$, let $S$ be the last meeting time of the two minimizing paths and $X\in\R^2$ their position then. They start together at zero. Almost surely the paths are unique and agree up to $S$. To describe the transition, use the function
+\[
+  E_T(k)=Tp(2\la)-\delta_\la(T-k)-\frac{\la v^2T^2}{T-k}
+          \qquad(0\le k<T).
+\]
+It is the sum of the contributions from a common trip of duration $k$ at tilt $2\la$ and two trips of duration $T-k$ at tilt $\la$. The last term charges for the spatial separation.
+
+\begin{main}\label{directedtheorem}
+There is a positive constant $B_\la$ depending on $D,\la$. Put $r=v/\vv$.
+\begin{enumerate}
+\item If $0<v<\vv$, then
+\begin{equation}\label{bulk}
+ M_T(\la,v)\sim
+ \frac{\pi B_\la}{\la r T^{3/2}}\,
+ \exp\big(T(p(2\la)-2\la \vv v)\big)
+ \int_\R \exp(-\la \vv^2 t^2/r)\,\dd t .
+\end{equation}
+Under $\QQ_{T,\la,v}$ the pair
+\[
+           \left(\frac{S-T(1-r)}{\sqrt T},\,\frac X{\sqrt T}\right)
+\]
+converges to independent centered Gaussians of variance $r/(2\la \vv^2)$ and covariance matrix $r(1-r)\Id_2/(2\la)$, respectively.
+\item If $v=\vv+s/\sqrt T$ with fixed $s\in\R$, then
+\begin{equation}\label{edge}
+ M_T(\la,v)\sim
+ \frac{\pi B_\la}{\la T^{3/2}}\,
+ \exp\big(T(p(2\la)-2\la \vv v)\big)
+ \int_0^\infty \exp(-\la(\vv t+s)^2)\,\dd t .
+\end{equation}
+Under $\QQ_{T,\la,v}$,
+\begin{equation}\label{edgelaw}
+      \left(\frac S{\sqrt T},\,\frac X{T^{1/4}}\right)
+        \Longrightarrow
+                   \left(L,\sqrt{\frac{L}{2\la}}\,G\right),
+\end{equation}
+where $L$ has density proportional to $\exp(-\la(\vv t+s)^2)$ for $t>0$, and $G$ is an independent standard planar Gaussian.
+\item If $v>\vv$, then for a positive constant $C_{\la,v}$,
+\begin{equation}\label{out}
+ M_T(\la,v)\sim
+ C_{\la,v} T^{-2}\exp\big(T(2p(\la)-\la v^2)\big).
+\end{equation}
+The laws of $S+|X|$ have uniformly exponential tails for large $T$.
+\end{enumerate}
+\end{main}
+
+In~\eqref{bulk} and~\eqref{out} one can let $(\la,v)$ vary with $T$ and converge to any point of the indicated open region. In~\eqref{edge} one can do the same for $(\la,s)\in(0,\infty)\times\R$. The constants are continuous there. In all three cases use the current parameters in the formulas before passing to the limit.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\draw[->] (0,0)--(5.5,0) node[below]{$r$};
+\draw[->] (0,0)--(0,3.55) node[above]{$S/T$};
+\draw[outward,line width=1.3pt] (0,3.05)--(3.55,0)--(5.24,0);
+\draw[inward,dashed] (3.55,0)--(3.55,3.12);
+\node[left] at (0,3.05) {$1$};
+\node[below] at (3.55,0) {$1$};
+\node[align=center] at (3.78,2.1) [fill=white] {transition\\width $T^{-1/2}$};
+\begin{scope}[xshift=7.6cm]
+\draw[->] (0,0)--(5.55,0)node[below]{$u$};
+\draw[->] (0,0)--(0,3.48);
+\draw[outward,very thick,domain=0:4.92,samples=90] plot (\x,{2.99*exp(-(\x-2)^2)});
+\draw[inward,very thick,domain=0:4.92,samples=90] plot (\x,{2.99*exp(-\x^2)});
+\draw[level,very thick,domain=0:4.92,samples=90] plot (\x,{2.99*exp(-(\x+.76)^2)});
+\node[outward,right] at (2.59,2.53) {$a<0$};
+\node[inward] at (.7,3.24) {$a=0$};
+\node[level,anchor=west] at (3.12,1.14) {$a>0$};
+\draw[level,->] (3.14,1)--(.51,.56);
+\end{scope}
+\end{tikzpicture}
+\caption{On the left is the limiting fraction of time together. On the right are the unnormalized densities $\exp(-(u+a)^2)$ at the transition, with $u=\sqrt\la\,\vv S/\sqrt T$ and $a=\sqrt\la\,s$. The critical law of the time is half-normal.}
+\end{figure}
+
+\newpage
+\paragraph{Related work.}
+Campanino and Gianfelice~\cite{CG} prove a local limit theorem for three disjoint connections from a junction in subcritical Bernoulli percolation. The minimization in~\eqref{fermat} and the Gaussian in~\eqref{bulk} are related to the location of that junction. Here the three segments receive two different tilts, and the most favorable junction can reach the source. In one transverse dimension, the analysis of high moments of the stochastic heat equation by Tsai~\cite{Ts} and of upper deviations for the KPZ equation by Lin and Tsai~\cite{LT} describes clustering and splitting of fast routes. For the directed landscape, see the metric large deviation principle of Das, Dauvergne and Vir\'ag~\cite{DDV} and the solution of the marginal problem by Das and Tsai~\cite{DT}.
+
+We use the comparison of disjoint paths in~\cite{Br,Hi}, the one-trip asymptotics and the estimates on maxima of profiles in~\cite{W}. Our use of a finite group of candidate junctions is motivated by the last-meeting argument of~\cite[Section~3]{Br}. A difficulty in getting the constant is that many nearby choices can represent almost the same trip. We will count the increase of a maximum, compare far apart choices by testing for a fast path in a specified region, and take a limit for the remaining bounded group of choices. The two sides of the transition in~\eqref{bulk} and~\eqref{edge} involve the same local experiment.
+
+\section{The cost of a junction in the original metric}\label{old}
+
+\subsection{Separation of three paths}
+
+Write $m,M$ for positive deterministic lower and upper bounds on the density. A minimizing path exists by compactness, and its length over any subtrip is at most $M/m$ times the distance between its endpoints. One may use Borel selections, for example by parametrizing with a common Lipschitz bound and selecting from compact sets of minimizers. The estimates below apply to the existence of the stated witnesses. We use completed probabilities for projections of Borel sets.
+
+For $h>0$ let $L_h(x)=\E\exp(-h\tau(0,x))$. Positive association and the triangle inequality give
+\[
+           L_h(x+y)\ge L_h(x)L_h(y).
+\]
+For association, choose the sign of the noise so costs increase with its coordinates on positive test functions. Approximate the noise on a bounded region by its averages on small cubes. Each approximating density is monotone in independent coordinates, and the convolutions converge locally uniformly in probability by smoothness of the kernel. For example, on a fixed compact box the expected squared Sobolev error through order two tends to zero by the isometry of white noise applied to the derivatives of the kernel. This suffices in three dimensions. Distances between bounded sets of endpoints require only a fixed enlargement by the path length bound. This argument also applies to the constrained finite lists of paths used below. Subadditivity on a ray, isotropy and the Lipschitz bound prove~\eqref{physical} and
+\begin{equation}\label{att}
+ L_h(x)\le\exp(-d(h)|x|),\qquad mh\le d(h)\le Mh .
+\end{equation}
+By concavity of $d$ and $d(0)=0$ the ratio in~\eqref{angle} is at most one.
+
+Here is the separation estimate. Suppose paths have specified endpoints up to an error bounded by a fixed constant. Require their graphs in physical space to be pairwise at distance at least $R>2$. For the supremum of $\exp(-\sum_i h_i A_i)$ over such lists, where $h_i>0$ and $A_i$ are their costs, the expectation is at most
+\begin{equation}\label{clone}
+                 C\prod_i L_{h_i}(y_i-x_i)
+\end{equation}
+for nominal endpoints $x_i,y_i$. The constant depends only on the fixed errors, tilts, number of paths and metric bounds. We need only paths in a fixed bounded region for each problem.
+
+For clarity we recall the coordinate argument, related to the disjoint occurrence inequalities in~\cite{GR} and used in~\cite{Hi}. Approximate witnesses by polygonal paths, allowing a small loss in the windows and separation and using a strict test on the weighted sum of costs. Take a finite list of candidate tuples first. In the cube approximation the coordinate sets used by the different paths of any tuple are disjoint, since the kernel has range one. Give each path index its own independent copy of a coordinate. This cannot decrease the probability of the union over tuples. Indeed, condition on all the other coordinates. Each tuple tests at most one copy and all nonconstant tests are lower intervals. On the common coordinate the probability is the largest of the separate probabilities, which is a lower bound for the union with separate copies. Repeat this operation over coordinates. In the separated problem drop the distance constraints and bound by the supremum in independent media. Integrate in the weight threshold. Passing to the limit for finite lists uses uniform approximation of the density and boundedness of the weights. Exhaust countably many rational polygonal tuples and use connectors of bounded length to the nominal endpoints. This proves~\eqref{clone}, also when a bounded number of paths are constant.
+
+\begin{proof}[Proof of Theorem~\ref{physicaltheorem}]
+Write $x_\pm=Ne_\pm$. For fixed $z$ use a trial through $Nz$. Positive association gives the lower bound on the mean weight
+\[
+            L_{2h}(Nz)L_h(x_+-Nz)L_h(x_--Nz).
+\]
+For the opposite bound take the last approach, say within distance six, at $u$ on the first path and $u'$ on the second. The arrival costs there differ by at most $6M$. Use the first path to $u$ with coefficient $2h$ and both remaining paths with coefficient $h$. The weighted cost changes by at most a constant.
+
+Shorten the initial piece at its end by a fixed cost larger than $14M$, or discard it if shorter. Shorten both remaining pieces at their starts by the same rule. The two remaining pieces are separated by the definition of the last approach. The shortened initial piece is separated from both because the difference of the arrival costs at any two points in question exceeds $6M$. All endpoint errors are bounded using $m>0$. Assign $u$ to the nearest $j\in\Z^3$. By~\eqref{clone} and~\eqref{att} the contribution on this assignment is at most
+\[
+        C\exp(-d(2h)|j|-d(h)(|x_+-j|+|x_--j|)).
+\]
+Discarded pieces of bounded length cost only a constant factor. The same proof works with any fixed radius greater than two upon changing the constants. For the shortened paths one may reduce the separation by a fixed small amount when approximating by polygonal paths. The number of assignments is $O((1+N)^3)$. This proves the limit, including an upper bound on the contribution from any closed set of possible normalized positions by restricting the minimum to that set.
+
+For $0<\theta<\pi/2$ uniqueness follows from strictness in the triangle inequality unless all three prescribed points are collinear. By symmetry the minimizer is on the bisector and its coordinate lies in $[0,\cos\theta]$. Minimize
+\[
+      d(2h)u+2d(h)\sqrt{(\cos\theta-u)^2+\sin^2\theta}
+\]
+there. This gives~\eqref{position} if $\theta_h>0$ and zero otherwise. For $\theta=\pi/2$ the minimizer is zero. Removing any fixed neighborhood of the minimizer now gives a strict loss in the exponential rate. Positivity of $\theta_h$ for small $h$ follows in Section~\ref{proofangle}.
+\end{proof}
+
+
+\subsection{The lattice version}
+
+The three distances in~\eqref{fermat} also have a lattice interpretation. No smoothness of the asymptotic shape is needed for it.
+
+\begin{proposition}\label{lattice}
+Let the unoriented edges of $\Z^d$, $d\ge2$, have independent identically distributed finite nonnegative costs. For $h>0$ put
+\[
+  \nu_h(x)=\lim_{N\to\infty}
+          -\frac1N\log\E\exp(-h\tau(0,[Nx])),\qquad x\in\R^d,
+\]
+where brackets denote rounding to a nearest vertex. The limit exists and is a seminorm. For $x,y\in\R^d$ the limit of
+\[
+ -\frac1N\log\E\exp\big(-h(\tau(0,[Nx])+\tau(0,[Ny]))\big)
+\]
+is
+\begin{equation}\label{latcost}
+            \min_{z\in\R^d} \{\nu_{2h}(z)+\nu_h(x-z)+\nu_h(y-z)\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $b_h(j)=-\log\E\exp(-h\tau(0,j))$. This is finite and subadditive on the lattice by positive association. The triangle inequality for $b_h$ gives a Lipschitz bound in terms of its values on the coordinate vectors. Thus convergence on integral, then rational, rays by subadditivity implies locally uniform convergence under scaling. This proves the first assertion and $\nu_h(j)\le b_h(j)$. By sign changes and permutations each seminorm is either zero or a norm. Indeed a nonzero vector in the kernel gives a coordinate vector there by a reflection. Also $\nu_h\le\nu_{2h}\le 2\nu_h$ by monotonicity and Cauchy--Schwarz.
+
+Routing both trips through $[Nz]$ gives the upper bound on the rate, as before. This suffices if $\nu_h$ vanishes. Otherwise minimize on a finite box first. Use a common tree of shortest paths from the origin, for example choosing predecessors by cost, then number of steps, then a fixed order. The three pieces at the last common vertex $j$ are edge disjoint. The same coordinate argument as in~\eqref{clone} applies directly to the edge variables. Summing over the vertex and increasing the boxes to the whole lattice bounds the joint expectation by
+\[
+ \sum_{j\in\Z^d}
+ \exp\big(-\nu_{2h}(j)-\nu_h([Nx]-j)-\nu_h([Ny]-j)\big).
+\]
+The tail beyond $|j|>AN$ is bounded by $C\exp(-cAN)$ because $\nu_{2h}$ is a norm. In the remaining polynomial number of terms the minimum cost divided by $N$ tends to~\eqref{latcost} for large $A$. This proves the result.
+\end{proof}
+
+\section{Reading exponents from angles}\label{proofangle}
+
+\subsection{The order of the critical angle}
+
+We collect the inputs on the one-trip pressure. By~\cite[Section~7]{W}, $P$ is positive and strictly increasing for positive $h$, $a$ is continuous and grows without bound, and for $P(h_n)=1/n$,
+\begin{equation}\label{inverse}
+ h_n a(n)\asymp 1,\qquad
+ P(2h)-2P(h)\asymp hP'_+(h)\asymp P(h)
+\end{equation}
+for large $n$ and small $h$. Indeed for $h=\la/a(n)$ the three quantities multiplied by $n$ are bounded above and bounded away from zero locally uniformly in $\la>0$. Along~\eqref{scaling},
+\begin{equation}\label{conv}
+ nP(\la/a(n))\longrightarrow p(\la),\qquad
+ \frac n{a(n)}P'_+(\la/a(n))\longrightarrow p'(\la)
+\end{equation}
+locally uniformly. The second convergence follows from convexity and differentiability of $p$. We also use $0<\kappa_-\le\kappa_+<1/3$ from~\cite{Pu}. In particular $P(h)=o(h)$.
+
+Using $1-\cos t\sim t^2/2$ at zero gives
+\begin{equation}\label{small}
+ \theta_h^2\sim\frac{P(2h)-2P(h)}h,\qquad
+                  \eta_h^2\sim 2P'_+(h).
+\end{equation}
+This proves the positivity in Theorem~\ref{physicaltheorem} and~\eqref{transfer}. At $h=h_n$ the first relation gives $\theta_{h_n}^2\asymp 1/(nh_n)$. Taking logarithms proves both implications of~\eqref{logcriterion} since $h_n$ ranges over a neighborhood of zero.
+
+\subsection{A comparison at a single doubling}
+
+Here is the useful point of the ratio test. It gives bounds uniform over \emph{all} sufficiently large pairs of scales from a comparison involving a single doubling of the weight.
+
+\begin{lemma}\label{one}
+For $b>1$ put $c_b=(2^b-2)/b$. Suppose for almost every sufficiently small $h$,
+\begin{equation}\label{onesided}
+             P(2h)\ge 2P(h)+c_b hP'(h).
+\end{equation}
+Then $P(h)/h^b\le C P(H)/H^b$ for $0<h\le H$ sufficiently small. If the inequality in~\eqref{onesided} is reversed, the conclusion holds with $\ge$ and $1/C$.
+\end{lemma}
+
+\begin{proof}
+Write $L=\log 2$, $c=c_b$, $f(x)=P(\exp x)$ and $g(x)=\exp(-bx)f(x)$. Multiply $f'(x)+2f(x)/c\le f(x+L)/c$ by $\exp(2x/c)$ and integrate from $-\infty$ to $x$. Local absolute continuity and the linear bound $P(h)\le h$ justify this operation. We get
+\begin{equation}\label{walk}
+              g(x)\le \E g(x+L-U),\qquad U\sim{\rm Exp}(b+2/c).
+\end{equation}
+Indeed $2^b=bc+2$. The reverse comparison gives the reverse inequality.
+
+Start at $x\le y$ with $y$ sufficiently negative. Take independent steps $L-U$ until first reaching $[y,\infty)$. The mean step is positive since $1-2^{1-b}<(b-1)L<bL$. On arrival the value of $g$ is comparable to $g(y)$ by~\eqref{inverse} and the bound $L$ on the overshoot. For~\eqref{walk} the contribution after $j$ steps on nonarrival is at most
+\[
+       \exp(-(b-1)x)\big(\E\exp(-(b-1)(L-U))\big)^j
+             =\exp(-(b-1)x)\left(\frac2{2+c}\right)^j .
+\]
+This follows from $P(h)\le h$. Iterating the stopped inequality and taking $j\to\infty$ proves the claim. In the reverse direction it suffices to retain the contribution on arrival.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{test}, continued]
+The function $J$ is strictly increasing from zero to infinity. If $\liminf\rr_h>J(b)$, then~\eqref{small} gives~\eqref{onesided} for small $h$. For $N\ge n$ large, use $h_N,h_n$ in Lemma~\ref{one}. This gives
+\[
+         n/N\le C(h_N/h_n)^b,\qquad
+          a(N)/a(n)\le C'(N/n)^{1/b}.
+\]
+Thus $\kappa_+\le1/b$. If $\limsup\rr_h<J(b)$, the reverse comparisons give $\kappa_-\ge1/b$. Taking all such $b$ proves~\eqref{squeeze}.
+
+Suppose first that $P(uh)/P(h)\to u^b$ for every $u>0$. Convexity and the derivative of the limit at one give $hP'_+(h)/P(h)\to b$. Apply~\eqref{small}.
+
+Conversely, let $\rr_h\to J(b)$. Every limiting pressure satisfies
+\begin{equation}\label{doubling}
+          p(2\la)=2p(\la)+c_b\la p'(\la)
+\end{equation}
+by~\eqref{transfer}. We show that this identity forces a power. Set $c=c_b$, $f(x)=p(\exp x)$ and $H(x)=\exp(2x/c)f(x)$. Then
+\[
+               H'(x)=c^{-1}\exp(-2L/c)H(x+L).
+\]
+It follows by iteration that all derivatives are positive and tend to zero exponentially at $-\infty$, using $p(\la)\le\la p(1)$ for $\la\le1$. In particular $H$ is log convex. For an elementary verification, use
+\[
+ H(x)=\frac{1}{j!}\int_{-\infty}^x(x-y)^j H^{(j+1)}(y)\,\dd y,
+                \qquad j\ge2.
+\]
+Differentiating twice and applying Cauchy--Schwarz gives $(H')^2\le jHH''/(j-1)$. Send $j$ to infinity.
+
+Thus $\log f$ is convex. Its slope $l=f'/f$ is at least one by convexity of $p$ and $p(0)=0$. Since $2^{l(x)}\le f(x+L)/f(x)=2+cl(x)$ it is bounded above. Both limits of $l$ at infinity satisfy $2^l=2+cl$ by integration on $[x,x+L]$. The unique root in $[1,\infty)$ is $b$. We obtain $p(\la)=p(1)\la^b$. Given any $h\downarrow0$, choose $n$ with $a(n)=1/h$ and extract a further subsequence giving~\eqref{scaling}. Now~\eqref{conv} proves $P(uh)/P(h)\to u^b$ along this subsequence, with the same limit for every choice. This proves the equivalence.
+\end{proof}
+
+\section{One long path viewed at its endpoint}\label{endpoints}
+
+The rest of the paper concerns Theorem~\ref{directedtheorem}. We first give a consequence of the one-trip theory needed to distinguish the leading constants on the two sides of the transition. A single tilted path of large duration has an endpoint profile with a limiting law on every bounded set, when the tilt is applied to its best value on that set. Keeping the profile will allow us to optimize over a bounded group of junctions before taking the limit.
+
+\subsection{Inputs on the field}
+
+We use the following properties from~\cite[Sections~2--3]{B}, \cite[Section~10]{Pu}, \cite[Section~2]{Br} and~\cite[Section~2]{Mi}. Time and space translations, time reversal with endpoint interchange and orthogonal spatial maps preserve the law. So does every affine shift of space as a function of time, applied to the field
+\[
+           D_{s,t}(x,y)-\frac{|x-y|^2}{2(t-s)} .
+\]
+This assertion concerns the whole corrected field. Disjoint time layers have independent costs. Costs are positively associated.
+
+For a continuous path $Y$ the action $\act(Y)$ is the supremum of sums of costs between consecutive marked points over all finite time partitions including the ends. It is additive on adjacent intervals and continuous in the ends on paths of finite action. A zero duration has action zero for the constant path. The cost between fixed endpoints is the minimum action. Almost surely there are minimizing paths for all endpoint pairs, with uniqueness for a fixed pair. In particular two geodesics with the same fixed start and two prescribed ends agree up to their last meeting, since otherwise exchanging their pasts would contradict uniqueness. Actions of paths confined to two closed tubes separated by positive distance at common times give independent data. We use this for continuous centers and radii on bounded intervals, where one may subdivide time to separate the spatial projections. We take completed probabilities for path existence tests. The action is a Borel function of the path and field by rational subdivision. Closed constraints can equivalently be tested on compact action sublevels with bounded endpoints. These conventions apply also when independent fields are used on some intervals.
+
+Set
+\[
+        m_t(\gamma)=\E\exp(-\gamma Z_t),\quad m_0(\gamma)=1 .
+\]
+For $\gamma$ in a compact subinterval of $(0,\infty)$ and $t\ge0$,
+\begin{equation}\label{onepath}
+  m_t(\gamma)\asymp\frac{\exp(tp(\gamma))}{1+t},\quad
+  p(\gamma)>2p(\gamma/2)>0,\qquad p'(0+)=0 .
+\end{equation}
+The pressure is analytic with positive second derivative on the positive half-line by~\cite{W}. Constants in estimates below are uniform on compact positive parameter intervals unless indicated otherwise.
+
+Write $C_z=z+[-1/2,1/2]^2$. If endpoints are allowed in bounded windows about $(s,x)$ and $(s+t,y)$, respectively, the expected supremum of the one-path weight $\exp(-\gamma\act)$ is bounded by
+\begin{equation}\label{kernel}
+ C\,G^\gamma_t(y-x),\qquad
+ G^\gamma_t(z)=\frac{\exp(tp(\gamma))}{1+t}
+                         \exp\left(-\frac{\gamma |z|^2}{2(t+b)}\right)
+\end{equation}
+for sufficiently large fixed $b$, also when $t=0$. Indeed extend both ends through an additional bounded time to fixed endpoints, leaving a gap of at least one for each connector. With probability at least $1/2$ all connector costs are bounded above by a constant by continuity on compact sets. Use positive association of this event with the path weights, then affine invariance and~\eqref{onepath} as in~\cite[Section~2]{Br}. The constants depend on the window bounds. For fixed endpoints the expectation is exactly $m_t(\gamma)\exp(-\gamma|y-x|^2/(2t))$ for $t>0$.
+
+\subsection{The profile measure}
+
+Fix a nonempty compact $K\subset\R^2$. For the function
+\[
+               F(x)=\exp(-\gamma D_{0,t}(0,x)),\qquad x\in K,
+\]
+let $\mathcal N_{t,\gamma}$ be the finite measure on the sphere of nonnegative continuous functions on $K$ with supremum norm one given by
+\begin{equation}\label{profile}
+ \int \Phi\,\dd\mathcal N_{t,\gamma}
+  = t\exp(-tp(\gamma))\E\left[\|F\|_\infty
+                              \Phi(F/\|F\|_\infty)\right].
+\end{equation}
+
+\begin{lemma}\label{profilelemma}
+As $t\to\infty$ and $\gamma\to\gamma_0>0$, $\mathcal N_{t,\gamma}$ converges weakly to a nonzero finite measure depending only on $K,D,\gamma_0$.
+\end{lemma}
+
+\begin{proof}
+The masses are bounded above and away from zero by~\eqref{kernel} and~\eqref{onepath}. Cut at $t-1$ with $t\ge2$ and restrict the intermediate position to $|y|\le R$. Denote the resulting profile by $F_R$. By summing~\eqref{kernel} over unit cells and using independence we have
+\[
+      t\exp(-tp(\gamma))\E\|F-F_R\|_\infty\le C\exp(-cR^2)
+\]
+for large $R$. For fixed $R$, the modulus of continuity of $F_R$ is bounded by the supremum of the first weight on that ball times the corresponding modulus of the final unit weight as a function of its endpoint, uniform over the ball of starts. The expected modulus of the latter tends to zero as the mesh tends to zero by continuity and~\eqref{kernel}, uniformly by using a larger tilt. Independence bounds the normalized expectation of the former by $C_R$. Since weighting by $\|F\|_\infty$ cancels normalization in the modulus, this proves tightness by the compactness criterion for continuous functions.
+
+To identify the limit, fix points $x_i\in K$ and numbers $a_i>0$, $1\le i\le j$. We claim that
+\begin{equation}\label{maxfunctional}
+       t\exp(-tp(\gamma))\E\max_i a_i F(x_i)
+\end{equation}
+has a limit. Consider the integrated weight
+\[
+ U_t=\int_{\R^2}\E\max_i a_i
+               \exp(-\gamma D_{0,t}(x_i,y)-tp(\gamma))\,\dd y .
+\]
+Sections~3--4 of~\cite{W} give convergence of $U_t$ for fixed $\gamma$, uniformly on compact positive intervals. We detail how to use the result for this finite input. For a nonnegative continuous input $u$, replace the finite maximum with the supremum over $x$ with weights $u(x)$. Denote the integrated value by $F_t(u)$ and put
+\[
+       H(u)=\sum_{j\in\Z^2}\sup_{C_j}u,\qquad
+       B(u)=\left(\sum_{j\in\Z^2}\sqrt{\sup_{C_j}u}\right)^2 .
+\]
+For $H(u)=1$ the proof in~\cite[Section~4.2]{W} bounds the distance of $F_{t+s}(u)/F_t(u)$ from one by $C\exp(-ct)(1+\sqrt{B(u)})$, uniformly in $s\ge0$. Indeed the seminorm of the ratio is bounded by $C\exp(-ct)$, its value at a point mass is within this error of one, and the comparison distance to a point mass is at most $C(1+\sqrt{B(u)})$. Also $F_t(u)\le C H(u)$ for $t\ge1$. By homogeneity,
+\[
+           |F_{t+s}(u)-F_t(u)|\le C\exp(-ct) B(u).
+\]
+Evolve the finite input through one independent unit first. This gives a continuous input with uniformly bounded expected $B$ by~\eqref{kernel} and Cauchy--Schwarz on pairs of cells. Composition proves the claim of uniform convergence for $U_t$. Its limit is continuous in $\gamma$, by dominated convergence at fixed $t$ using~\eqref{kernel}.
+
+Time reversal and affine invariance give
+\[
+ U_t=\exp(-tp(\gamma))\int_{\R^2}
+   \exp(-\gamma |y|^2/(2t))
+   \E\max_i \big(a_i F(x_i)\exp(\gamma x_i\cdot y/t)\big)\,\dd y .
+\]
+Replacing the last exponential by one costs $O(t^{-1/2})$, by~\eqref{onepath} and Gaussian integration. The remaining integral equals $2\pi/\gamma$ times~\eqref{maxfunctional}.
+
+Finally these integrals of maxima determine the profile measure. Extend a candidate limit radially by sending $(u,r)$ to $ru$ with additional measure $\dd r/r^2$ for $r>0$. The mass of a finite union of tests $g(x_i)>1/a_i$ is exactly the integral of $\max_i a_i u(x_i)$. Inclusion and exclusion give finite intersections. Using a countable dense set and rational thresholds determines the extended measure, since those tests of finite mass cover it. Restrict to norm greater than one and normalize the functions to recover the original measure.
+\end{proof}
+
+We will use the lemma also for a trip from a point at displacement $d$ from the center of the window, or from the window to that point. On removing the center weight $\exp(-\gamma|d|^2/(2t))$, affine invariance and time reversal give precisely $F(x)\exp(\gamma d\cdot x/t)$. Consequently the lemma applies to any continuous functional homogeneous of degree one, with this deterministic multiplier inside the functional, whenever $d/t$ converges. For independent trips one uses the product of the measures if the functional is homogeneous in each profile separately.
+
+\section{Candidates for the last meeting}\label{cells}
+
+For $a=(k,z)$ with $k$ a nonnegative integer less than $T$ and $z\in\Z^2$, put $m=T-k$ and $y_\pm=\pm Tv e$. At $k=0$ allow only $z=0$. Consider the following trials.
+\begin{enumerate}
+\item Run one path from the source to a point of $C_z$ at time $k$. At $k=0$ this point is the source.
+\item Run two paths from there to $y_\pm$ at time $T$. Require the graphs of the latter two paths to be disjoint on $[k+1,T]$ if $m\ge1$.
+\end{enumerate}
+Call the first path the trunk and the last two the arms. Put
+\[
+ L_a=\sup\exp\big(-\la(2\act_0+\act_++\act_-)\big),
+\]
+where the supremum is over trials, the three actions correspond to the three paths, and an empty supremum is zero. Gaps in the disjointness constraint at the first unit of time are intentional. Almost surely
+\begin{equation}\label{maxexact}
+            \exp(-\la(D_++D_-))=\max_a L_a .
+\end{equation}
+Every trial gives two admissible trips, and the actual paths give equality with $k=\lfloor S\rfloor$ and $z$ a nearest lattice point to their position at $k$. Use a fixed order for ties.
+
+\subsection{Single candidates}
+
+For $k>0$ define
+\begin{equation}\label{omega}
+ \omega_a=\frac{1}{(1+k)(1+m)^2}
+     \exp\left(E_T(k)-\la |z|^2\left(\frac1k+\frac1m\right)\right).
+\end{equation}
+At $k=z=0$ omit the term involving $|z|^2$. The kinetic part is the sum of the three chord costs with their respective coefficients. Write $\bar\omega_a$ for the result of replacing the denominators $k,m$ \emph{in the kinetic terms only} by $k+b,m+b$, respectively. The number $b$ is a sufficiently large absolute constant.
+
+Use parameters $\la,v$ in fixed compact positive intervals. We call a candidate bounded in slope if, for a fixed $A<\infty$,
+\begin{equation}\label{slopes}
+      |z|\le Ak,\qquad |y_\pm-z|\le Am .
+\end{equation}
+In particular $m\ge c_A T$. Then $\bar\omega_a\le C_A\omega_a$. The reference lines of the three paths are the chords through $(k,z)$.
+
+\begin{lemma}\label{candidates}
+For all candidates $\E L_a\le C\bar\omega_a$. For those satisfying~\eqref{slopes} and all sufficiently large $T$,
+\begin{equation}\label{twosided}
+                      c_A\omega_a\le\E L_a\le C_A\omega_a .
+\end{equation}
+For candidates satisfying~\eqref{slopes}, the following restrictions on the supremum each give an expected weight at most $C\exp(-cR)\omega_a$ for $R\ge1$.
+\begin{enumerate}
+\item A specified path deviates by $\rho R$ or more from its reference line at some time within $A'R$ of $k$.
+\item On a specified interval of length $\ell\ge\rho R$ in a single path, outside the initial unit of the arms, its action in the frame of the reference line is at least $-b_0\ell$.
+\end{enumerate}
+Here $\rho>0$ and $A'<\infty$ are fixed, $b_0>0$ can be chosen uniformly, and action in the frame of slope $u$ on a duration $\ell$ with displacement $d$ means
+\begin{equation}\label{frame}
+                   \act^u=\act-u\cdot d+|u|^2\ell/2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We detail the upper comparison since the same estimates will be used to replace long paths by independent profiles.
+
+\paragraph{Separating pieces.}
+For a bounded number of paths with pairwise disjoint graphs, windows as in~\eqref{kernel} and coefficients $\gamma_i$ in a compact positive interval, the expected supremum of $\exp(-\sum_i\gamma_i\act_i)$ is bounded by the product of the bounds~\eqref{kernel}. One can omit a finite number of common ends by shortening paths, since the windows admit a bounded enlargement and the action varies continuously. We include zero pieces by omitting them, when their endpoint windows permit one.
+
+Here are details on the use of disjoint occurrence. The comparison of~\cite[Section~3.1]{Br} for individual upper bounds on actions works also for a strict upper bound on their weighted sum. For the latter use a countable union of rational upper bounds on individual actions whose weighted sum passes the test. In the proof, restrict the paths first to a bounded box with separation and positive durations bounded below. Cut on fine time meshes, using a little slack on the windows and actions. This gives open tests on finite lists of costs with increments small compared to the separation. As in that comparison, in the prelimit one can restrict each step to a small neighborhood of its segment, with error tending to zero as the mesh tends to zero after the limit in~\eqref{scaling}. This is the short-interval confinement estimate of~\cite[Section~3]{B}, applied on a bounded box. Different paths in a list now use separated noise regions. Approximate by independent cube coordinates and split coordinates as in~\eqref{clone}, following~\cite{AB}. The argument applies to the union over lists \emph{and over rational upper bounds at once}, since the tests on any shared coordinate are nested. One starts with finite unions and exhausts the lists. After splitting let each path use its unrestricted minimum between its own endpoints. Closed tests on the enlarged compact endpoint windows with a little further slack pass to the upper limit on the independent side. Removing the box and separation restrictions, this bounds the strict test by its counterpart with independent fields, a bounded enlargement of the windows and an arbitrarily small additive loss. Integration gives the assertion. This argument also allows separate independent fields for different groups, with disjointness required only within each group.
+
+\paragraph{Summing the pieces.}
+Cut the arms at time $k+1$ if $m>1$. Sum over the unit squares at the cuts. On the first unit of the arms use Cauchy--Schwarz on the unrestricted suprema and~\eqref{kernel} at double the coefficient. This gives the same Gaussian bound for each displacement as at the original coefficient, up to constants since the duration is bounded. Use independence of that layer from the others. If $m\le1$ do this for the whole arms. For the remaining pieces apply the preceding comparison. Extra cuts at a bounded number of specified times or in unit time windows are allowed, assigning unit squares there as well. In a bounded layer treated by Cauchy--Schwarz, further cuts on a single arm can be priced by the separated comparison at the doubled coefficient before taking the square root.
+
+For example, summing over a cut gives the elementary estimate
+\begin{align}
+ &\sum_{j\in\Z^2}
+ \frac{\exp\left(-\frac{\gamma}2
+         \left(\frac{|j-x|^2}{t+b}+\frac{|y-j|^2}{s+b}\right)\right)}
+                {(1+t)(1+s)}
+ \ \le\
+ \frac{C}{1+t+s}\exp\left(-\frac{\gamma |y-x|^2}{2(t+s+2b)}\right).
+                                                       \label{convolve}
+\end{align}
+Complete the square in $j$, using the Gaussian sum in two dimensions. Constants in the enlarged denominators can increase a fixed number of times. This proves $\E L_a\le C\bar\omega_a$.
+
+With bounded slopes, first pass to the frame of each chord. The deterministic linear terms in~\eqref{frame} telescope up to bounded errors for the endpoints. For an individual piece~\eqref{kernel} holds for the action in that frame with displacement measured from the line of that slope, by affine invariance. Equivalently one completes the square at a bounded cost on the enlarged windows. The remaining Gaussian sums are centered at zero in the moving coordinates. For the deviation test cut at the offending time in one of $O(1+R)$ unit windows. The Gaussian from that cut back to the junction has denominator $O(1+R)$ and displacement at least $\rho R-O(1)$. Retain half its exponential for the loss and use~\eqref{convolve} with doubled denominators for the rest. This proves the first estimate, also on the initial unit.
+
+For the other test, cut at both ends of the specified interval. On it decrease the coefficient $\gamma$ to $\gamma/2$ in the moving frame. The price on the event is at most $\exp(\gamma b_0\ell/2)$ and the saving in the exponential moment is
+\[
+              \exp\big(-\ell(p(\gamma)-p(\gamma/2))\big).
+\]
+Use the smaller Gaussian coefficient on the whole path for the position sums in that frame. Taking $b_0$ sufficiently small proves the estimate by~\eqref{onepath}.
+
+\paragraph{A lower bound.}
+Use the exact trunk to $z$. The outgoing chord slopes $u_\pm=(y_\pm-z)/m$ differ by at least $2v$. For a large fixed integer $L$ require the arms after time $k+L$ to start at $z+Lu_\pm$ and remain in the two tubes
+\[
+             |Y(k+s)-z-su_\pm|\le \rho s,\qquad L\le s\le m,
+\]
+with $\rho<\inf v/4$. The data are independent there. Each expected restricted weight is at least half the unrestricted mean if $L$ is large. Indeed apply the same Gaussian cut estimate to the single trip from time $k+L$, on successive dyadic ranges $2^j L\le s\le 2^{j+1}L$. The sum of the relative losses is at most $C\exp(-cL)$. The unrestricted means have the desired lower bounds by~\eqref{onepath} and affine invariance.
+
+It remains to join $z$ to the prescribed positions at $k+L$ in the intervening independent layer. Follow each line at a sufficiently fine deterministic partition of $[0,L]$ including one. With probability at least $1/2$ the successive geodesics lie within $\rho/2$ of the lines and have total cost bounded above by a fixed constant for each arm. To see this, the short-interval confinement estimate on a compact box makes the exit probability on the mesh tend to zero, uniformly in the bounded slopes. For the chosen finite mesh use tightness of the costs. This gives disjoint arms from time $k+1$ onwards. The fixed length $L$ and the bounded slopes change all factors by at most constants. Independence of the three successive layers proves the lower bound.
+\end{proof}
+
+\subsection{Two distant candidates}
+
+The sum of the expected weights would count neighboring junctions many times. A useful way to control the error is to look for an unusually fast path in a tube that one candidate must visit and the other can avoid.
+
+\begin{lemma}\label{overlap}
+For two candidates $a=(k,z)$ and $a'=(j,w)$ satisfying~\eqref{slopes},
+\begin{equation}\label{minbound}
+          \E\min(L_a,L_{a'})\le
+             C\exp(-c(|j-k|+|z-w|))(\omega_a+\omega_{a'}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose $k\le j$ and write $R=j-k+|z-w|$. We need only consider large $R$. On an interval $I$ of length at least $cR$ before $j$ find two reference lines, one for a single path of $a$ and the other for the trunk of $a'$, at distance at least $cR$ throughout. All times used are within $C R$ of both candidates. To see this, fix a small $\xi>0$. If $j-k\ge\xi R$, the two arms from $a$ are separated by at least $v\xi R$ at the midpoint time. At least one of them is at distance $v\xi R/2$ or more from the other trunk. Use the slope bound on a short interval about that time, avoiding the first unit of the arms. Otherwise the trunk of $a'$ at time $k$ is within $A\xi R$ of $w$ and so at distance at least $R/2$ from $z$, for $\xi$ small enough. Since $|z|+|w|\le A(2k+\xi R)$ we have $k\ge c R$. Use the two trunks on an interval just before $k$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=1cm,>=Latex,font=\small]
+\fill[shell] (4.38,-1.23) rectangle (6.28,1.76);
+\draw[level,dashed] (4.38,-1.28)--(4.38,1.9) (6.28,-1.28)--(6.28,1.9);
+\draw[outward,line width=1.2pt] (0,0)--(2.4,.15)--(9.8,2.1);
+\draw[outward,line width=1.2pt] (2.4,.15)--(9.8,-1.65);
+\draw[inward,line width=1.1pt] (0,0)--(8,-.52)--(9.8,2.1) (8,-.52)--(9.8,-1.65);
+\draw[outward,opacity=.26,line width=10pt] (4.38,.672)--(6.28,1.172);
+\draw[inward,opacity=.26,line width=10pt] (4.38,-.285)--(6.28,-.408);
+\foreach \x/\y in {0/0,2.4/.15,8/-.52,9.8/2.1,9.8/-1.65}\fill (\x,\y) circle(1.7pt);
+\node[outward,above] at (2.4,.15) {$a$};
+\node[inward,below] at (8,-.52) {$a'$};
+\node at (5.33,1.98) {$I$};
+\node[outward,above] at (3.15,1.39) {fast path test};
+\draw[outward,->] (3.37,1.32)--(4.78,.93);
+\draw[->,level] (0,-1.95)--(10,-1.95) node[right]{time};
+\end{tikzpicture}
+\caption{A candidate that splits earlier can be detected from the action in one outgoing tube. A trial for the later candidate uses only the other shaded tube during $I$, up to an exponentially small error in its expected weight.}
+\end{figure}
+
+Take closed tubes of radius $\rho R$ along the two selected lines in $I$, with $\rho$ small enough for positive separation. Write $\ell=|I|$ and $u$ for the first slope. Let $E$ be the event of a path in the first tube crossing $I$ with $\act^u<-b_0\ell$. In the original law,
+\[
+                 \PP(E)\le C\exp(-cR).
+\]
+Indeed cover the entrance and exit by $O((1+R)^2)$ unit squares each and apply~\eqref{kernel} in the moving frame with a small $\gamma>0$ such that $p(\gamma)<\gamma b_0/2$.
+
+By both estimates of Lemma~\ref{candidates},
+$\E[L_a\one_{E^c}]\le C\exp(-cR)\omega_a$.
+For $a'$ retain only trials whose trunk stays in the second tube during $I$. The loss in expectation is at most $C\exp(-cR)\omega_{a'}$. The retained supremum is independent of $E$. In fact it uses only the data outside $I$ in time and the actions inside the second tube during $I$, by cutting the trunk at the two ends of $I$. Its expected contribution on $E$ is at most $C\PP(E)\omega_{a'}$. This proves~\eqref{minbound}.
+\end{proof}
+
+\section{A bounded group of junctions}\label{local}
+
+Let $\la\to\la_0>0$ and let $a=(k,z)$ vary with $T$ so that
+\begin{equation}\label{regime}
+ k,m\to\infty,\qquad z/k,z/m\to0,\qquad
+                   vT/m\to d>0 .
+\end{equation}
+We continue to keep $v$ in a compact positive interval. For any fixed finite $A\subset\Z\times\Z^2$ consider the maximum over $a+A$. Use zero for the maximum over the empty set.
+
+\begin{lemma}\label{locallemma}
+Under~\eqref{regime},
+\begin{equation}\label{localratio}
+           \frac{\E\max_{b\in a+A} L_b}{\omega_a}
+                     \longrightarrow C(A,\la_0,d).
+\end{equation}
+The limit depends on $D$ and the displayed arguments only, with the unit vector and squares fixed. It is finite and positive for $A\ne\varnothing$. There is also convergence of
+\begin{equation}\label{originratio}
+          \frac{\E\max_{b\in A} L_b}
+               {T^{-2}\exp(T(2p(\la)-\la v^2))}
+\end{equation}
+for fixed finite sets of admissible candidates as $(\la,v)\to(\la_0,v_0)$ with $v_0>0$.
+\end{lemma}
+
+\begin{proof}
+Fix $R$ larger by at least two than all the time and space offsets in $A$. All $\omega_b$ for $b\in a+A$ are comparable to $\omega_a$, by~\eqref{omega} and~\eqref{regime}. Lemma~\ref{candidates} bounds the ratios above and away from zero for nonempty sets. We shall isolate three independent long paths, paying an error tending to zero as the size of the intervening bounded region grows.
+
+\paragraph{Cutting off the long paths.}
+Cut each trial at times $k-R$ and $k+L$ with $L>2R$ fixed and large. Translate the time and position of $a$ to the origin. Require the trunk position at $-R$ to be in the closed ball of radius $L$ and the arm positions at $L$ to be within $(d/4)L$ of $\pm L d e$, respectively. From time $L$ onwards require the arms to stay in the cones
+\begin{equation}\label{cones}
+                |Y_\pm(s)\mp s d e|\le (d/4)s .
+\end{equation}
+The cost of these restrictions in expected maximum is at most
+$C_A\exp(-cL)\omega_a$ for large $T$. For the trunk use Lemma~\ref{candidates} at distance $O(R)$ from its junction. For the arms the reference lines differ from $\pm s d e$ by $O_A(1)+o(1)s$. Apply the same lemma on the ranges $2^j L\le s\le 2^{j+1}L$ and sum.
+
+The data in the two cones have the law of restrictions of two independent copies of $D$. They are independent of the layers up to time $L$. Use a common copy for all candidates in each cone. In these copies now remove the cone constraints beyond $L$ while retaining the two position windows at $L$. The expected change is again bounded by $C_A\exp(-cL)\omega_a$. Indeed the deviation proof of Lemma~\ref{candidates} applies with an additional cut at time $L$. Before it use the same separated comparison, and after it use independence, summing over the positions at the cut by~\eqref{convolve}. Thus one can use independent unrestricted minima beyond the cut. For the part before $-R$ we already have a single independent field and can take the unrestricted minimum there as well.
+
+\paragraph{The intervening optimization.}
+For fixed $R,L$ we are left with three independent weights on fixed compact windows. They come from durations $k-R,m-L,m-L$, with coefficients $2\la,\la,\la$ and with the remote endpoints at displacements $-z,y_+-z,y_--z$ from the translated origin. The middle layer is independent of the three. Given this layer, the maximum is a functional of the weights obtained by multiplying their three values at the cut positions by the middle weight, then taking the supremum over admissible middle pieces and all the candidates. In this functional the two arms must be disjoint after the first unit up to time $L$.
+
+The functional is homogeneous of degree one in each weight and continuous on products of bounded sets of continuous nonnegative functions with the supremum norm. For normalized weights its bound and Lipschitz constant are at most a constant times the supremum of the middle weights. That supremum has finite moments of all positive orders uniformly in $\la$ near $\la_0$ by~\eqref{kernel} and H\"older's inequality, dropping constraints and treating each of finitely many junctions separately. Dependence on $\la$ is continuous uniformly for normalized profiles for each such middle field. Indeed the middle weights are powers of the weights at $\la_0$, ranging over a bounded interval including zero. We can therefore average over this layer and apply Lemma~\ref{profilelemma} to the resulting functional, with the deterministic multipliers following that lemma.
+
+For precision the scalar factor removed in this application is
+\begin{align*}
+ &\frac{1}{(k-R)(m-L)^2}
+  \exp\left((k-R)p(2\la)+2(m-L)p(\la)
+    -\frac{\la |z|^2}{k-R}
+    -\frac{\la(v^2T^2+|z|^2)}{m-L}\right).
+\end{align*}
+Dividing it by $\omega_a$ gives the limit
+\[
+          \exp\big(-R p(2\la_0)-2L p(\la_0)-\la_0 d^2 L\big).
+\]
+The three endpoint multipliers converge uniformly to $1,\exp(\la_0 d e\cdot x),\exp(-\la_0 d e\cdot x)$ in their respective windows. Thus at fixed $R,L$ the normalized truncated expectation has a limit independent of the particular sequence. Sending $L\to\infty$ proves~\eqref{localratio} by the two error estimates.
+
+For~\eqref{originratio} start the middle layer at time zero with the prescribed point, cut only at $L$ and use the two independent arm profiles. The same proof applies with $d=v_0$ and without a trunk factor. For the possible zero trunk the junction position is fixed. This proves both conclusions.
+\end{proof}
+
+\section{Summing the contributions}\label{summation}
+
+\subsection{The range of the sum}
+
+We will use
+\begin{equation}\label{square}
+ E_T(k)= T(p(2\la)-2\la \vv v)
+       -\la \vv^2\frac{(k-T(1-r))^2}{T-k},\qquad r=v/\vv .
+\end{equation}
+Write $E_*=T(p(2\la)-2\la \vv v)$. The upper weights satisfy
+\begin{equation}\label{sumupper}
+ \sum_z\bar\omega_{k,z}\le
+ \frac{C}{(1+T)(1+m)}
+ \exp\left(kp(2\la)+2mp(\la)-\frac{\la v^2 T^2}{m+b}\right).
+\end{equation}
+Indeed, the sum of the spatial Gaussian is at most $C(1+k)(1+m)/(1+T)$. Restricting to $|z|\ge H\sqrt{1+k}$ adds a factor $C\exp(-cH^2)$. For $m\ge c_0T$ the exponent in~\eqref{sumupper} differs from $E_T(k)$ by $O_{c_0}(1)$. For $m<c_0T$ with $c_0$ small enough, the contribution is exponentially small even compared with $T^{-2}\exp(E_T(0))$, by $v$ bounded away from zero.
+
+First consider the cases~\eqref{bulk} and~\eqref{edge}. Put $Q_T=T^{-3/2}\exp(E_*)$. In the first case let
+\[
+ t_k=\frac{k-T(1-r)}{\sqrt T},\qquad
+                   x_z=\frac z{\sqrt T},
+\]
+and in the second let
+\[
+             t_k=\frac k{\sqrt T},\qquad
+                   x_z=\frac z{T^{1/4}} .
+\]
+For $H>1$ take $\mathcal I_H$ to consist of candidates with $|x_z|\le H$ and $|t_k|\le H$ in the first case, $1/H\le t_k\le H$ in the second. We have
+\begin{equation}\label{trunc}
+       \lim_{H\to\infty}\limsup_{T\to\infty}
+       \frac1{Q_T}\sum_{a\notin\mathcal I_H}\E L_a=0 .
+\end{equation}
+In fact~\eqref{square} and~\eqref{sumupper} control the tails in $t_k$ by a Gaussian integral, including when $s$ varies in a compact interval in~\eqref{edge}. At the transition the discarded range $0\le k<\sqrt T/H$ costs at most $C(H^{-1}+T^{-1/2})Q_T$. For the spatial truncation on the retained times use the Gaussian tail just after~\eqref{sumupper}. All candidates of $\mathcal I_H$ satisfy~\eqref{regime} with $d$ the limiting critical speed, uniformly for each fixed $H$.
+
+For a bounded continuous function $\Phi$, the sums
+\[
+        \frac1{Q_T}\sum_{a\in\mathcal I_H}
+                           \omega_a\,\Phi(t_k,x_z)
+\]
+converge to integrals of $\Phi(t,x)$ against the following densities with respect to $\dd t\,\dd x$ on the indicated windows. Write the parameters on the right at their limiting values.
+\begin{align}
+ &\frac{1}{(1-r)r^2}
+       \exp\left(-\la \vv^2 t^2/r
+                       -\frac{\la |x|^2}{(1-r)r}\right),
+                          &&\text{in~\eqref{bulk}}, \label{denbulk}\\
+ &\frac1t\exp\left(-\la(\vv t+s)^2-\frac{\la |x|^2}{t}\right),
+                          &&\text{in~\eqref{edge}}. \label{denedge}
+\end{align}
+These are Riemann sums by~\eqref{omega} and~\eqref{square}. For example at the transition $k-T(1-r)=\sqrt T(t_k+s/\vv)$ and $m/T\to1$. The time and area mesh factors are each $T^{-1/2}$ in this case.
+
+\subsection{Counting an increase of the maximum}
+
+Use lexicographic order $\prec$ on $\Z\times\Z^2$. For a finite set $I$ define
+\[
+      \Delta_a(I)=\left(L_a-\max_{b\in I,\ b\prec a}L_b\right)_+,
+              \qquad a\in I.
+\]
+Then $\sum_{a\in I}\Delta_a(I)=\max_{a\in I} L_a$. For $D_0\ge1$ let $A_{D_0}$ be the predecessors of the origin at distance at most $D_0$ in the metric $|k-j|+|z-w|$. Lemma~\ref{locallemma} gives the local coefficient
+\begin{equation}\label{coefficient}
+ B_{\la,D_0}
+ = C(A_{D_0}\cup\{0\},\la,\vv)-C(A_{D_0},\la,\vv).
+\end{equation}
+It is the limit of the expected increase divided by $\omega_a$, counting only predecessors at distance at most $D_0$. These numbers decrease to a finite $B_\la\ge0$. The coefficient is the same in~\eqref{bulk} and~\eqref{edge}, since the three slopes arriving at the two cut planes in Lemma~\ref{locallemma} have the same limits in both cases.
+
+On $I=\mathcal I_H$, replacing the increases by those using only the preceding $D_0$-neighborhood costs at most
+\begin{equation}\label{summin}
+    \sum_{\substack{a,b\in I\\ \dist(a,b)>D_0}}
+                 \E\min(L_a,L_b)\le
+                      C\exp(-cD_0)\sum_{a\in I}\omega_a
+\end{equation}
+in the expected sum by Lemma~\ref{overlap}. Here and below $\dist$ denotes the preceding metric. At fixed $H,D_0$ the candidates within $D_0$ of the boundary have total expected weight $o(Q_T)$ by the Riemann sums. In the interior,~\eqref{localratio} gives~\eqref{coefficient} uniformly along parameter sequences tending to the limiting values. It follows by sending $D_0\to\infty$ that
+\begin{equation}\label{mass}
+ \frac1{Q_T}\sum_{a\in I}\E\Delta_a(I)\,\Phi(t_k,x_z)
+       \longrightarrow B_\la\int_{\text{window}}\Phi(t,x)\,\dd\mu(t,x)
+\end{equation}
+where $\mu$ has density~\eqref{denbulk} or~\eqref{denedge}.
+
+To see strict positivity, keep a fixed window of positive volume and restrict all three integer coordinates to multiples of a sufficiently large $D_0$. The maximum dominates the sum on this sublattice minus the sum of pairwise minima there. By~\eqref{summin} with distance cutoff $D_0-1$, applied to this sublattice, the pair sum in expectation is at most half the lower bound of~\eqref{twosided} summed on it. Its Riemann sum has $D_0^{-3}$ times the original limit. Thus the left side of~\eqref{mass} for $\Phi=1$ has a positive lower bound.
+
+\subsection{The actual last meeting}
+
+On the event that the actual candidate in~\eqref{maxexact} belongs to $I$, it attains the largest weight in $I$. If it is $a$, then for any $b\in I$ we have $\Delta_b(I)\le\min(L_a,L_b)$. Consequently the total expected increase from candidates at distance greater than $D_0$ from the actual one on this event is bounded by~\eqref{summin}. For closer candidates the difference of the arguments of $\Phi$ tends uniformly to zero. On the complementary event both the actual weight and the sum of the increases in $I$ are bounded by the sum of the weights outside $I$. Finally $|S-k|<1$ and the difference between $X$ and the position label at $k$ has exponentially decaying tails in the following sense. In the retained window, the expected actual weight with $|X-z|\ge R$ is at most $C\exp(-cR)\sum_{a\in I}\omega_a$ for large $R$. Apply the first deviation bound of Lemma~\ref{candidates} on the initial unit of the arms, where the slopes are bounded. This justifies using the scaled $(S,X)$ in~\eqref{mass}, with the discarded weights controlled by~\eqref{trunc} as $H\to\infty$.
+
+The two spatial integrals of the densities in~\eqref{denbulk}--\eqref{denedge} are
+\[
+ \frac{\pi}{\la r}\exp(-\la \vv^2 t^2/r),\qquad
+         \frac\pi\la\exp(-\la(\vv t+s)^2).
+\]
+Using $\Phi=1$ proves~\eqref{bulk} and~\eqref{edge}. Dividing the general formula by the one for $\Phi=1$ proves the asserted joint laws, including the conditional variance in~\eqref{edgelaw}.
+
+\subsection{A junction near the source}
+
+When $v$ is strictly above $\vv$ the function $E_T$ is concave and has derivative at zero $\la(\vv^2-v^2)<0$. On compact subsets of this region~\eqref{sumupper} and the spatial Gaussian bound give, with $Q'_T=T^{-2}\exp(E_T(0))$,
+\begin{equation}\label{tight}
+       \sum_{k+|z|\ge R}\E L_{k,z}\le C\exp(-cR)Q'_T .
+\end{equation}
+Indeed $k+|z|^2/(k+1)\ge c(k+|z|)-1$. For $m<c_0T$ use the exponential loss in $T$ in~\eqref{sumupper} and keep half the spatial Gaussian. Apply~\eqref{originratio} to $k+|z|\le R$ and then let $R\to\infty$. The limit is positive by~\eqref{twosided} at the origin. This gives~\eqref{out}.
+
+To include the position at the actual meeting, when $k+|z|<R/4$ and $|X|\ge R$, the first unit includes a displacement at least $R/2$ for large $R$. Price this displacement with the Gaussian from its first piece in~\eqref{convolve}, as in the proof of Lemma~\ref{candidates}. Retaining half the exponential gives a factor $C\exp(-cR^2)$ and only increases the fixed $b$ in~\eqref{sumupper}. This argument does not require bounded slopes. It proves the tail assertion with~\eqref{tight}.
+
+All limits just obtained hold along convergent sequences of parameters in the stated regions. They give continuity of the limiting constants, by a diagonal choice of sufficiently large $T$ at each member of a converging sequence. The weight $M_T(\la,v)$ is invariant under rotation of $e$, so the constants are independent of its direction. This completes the proof of Theorem~\ref{directedtheorem}. \qed
+
+\section{Approach from either side and the two arrival times}\label{extension}
+
+\subsection{Between the fixed speeds and the transition window}
+
+A simple pole describes the onset of a long common route when the critical speed is approached from above.
+
+\begin{corollary}\label{pole}
+For fixed $\la>0$, as $v\downarrow\vv$,
+\begin{equation}\label{residue}
+       \la(v^2-\vv^2)C_{\la,v}\longrightarrow \pi B_\la/\la.
+\end{equation}
+More precisely, suppose $v\to\vv$ from above with $\sqrt T(v-\vv)\to\infty$ and put $H_T=1/(\la(v^2-\vv^2))$. Then
+\[
+   M_T(\la,v)\sim (\pi B_\la/\la) H_T T^{-2}\exp(E_T(0)),
+       \qquad
+   (S/H_T,X/\sqrt{H_T})\Longrightarrow
+                   (U,\sqrt{U/(2\la)}\,G),
+\]
+where $U$ is standard exponential and $G$ is an independent standard planar Gaussian. From below, if $v\to\vv$ and $\sqrt T(\vv-v)\to\infty$, formula~\eqref{bulk} still holds. In this case $(S-T(1-r))/\sqrt T$ and $X/\sqrt{T(1-r)}$ tend jointly to independent centered Gaussians of variance $1/(2\la\vv^2)$ and covariance matrix $\Id_2/(2\la)$.
+\end{corollary}
+
+\begin{proof}
+From above use the identity
+\[
+             E_T(k)=E_T(0)-k/H_T-\la v^2 k^2/(T-k).
+\]
+Here $H_T\to\infty$ and $H_T=o(\sqrt T)$. On compact windows in $t=k/H_T>0$ and $x=z/\sqrt{H_T}$, the sum of $\omega_a$ divided by $H_T T^{-2}\exp(E_T(0))$ gives the limiting density $t^{-1}\exp(-t-\la|x|^2/t)$. The range $k\le\epsilon H_T$ costs $O(\epsilon+H_T^{-1})$ in these units and $k\ge H H_T$ costs $O(\exp(-cH))$ by~\eqref{sumupper} for fixed large $H$. Truncate $x$ next by the spatial Gaussian. On each window~\eqref{regime} holds and the mesh tends to zero. The passage from the sum to the maximum and the actual meeting in Section~\ref{summation} applies without change and gives the factor $B_\la$. This proves the claimed law. For any sequence $v\downarrow\vv$ choose $T$ sufficiently large at each speed that~\eqref{out} has relative error tending to zero and $\sqrt T(v-\vv)\to\infty$. Comparison proves~\eqref{residue}.
+
+From below use~\eqref{square} with $t=(k-T(1-r))/\sqrt T$ and $x=z/\sqrt{T(1-r)}$. The distance from the lower endpoint in time units tends to infinity. In the units $Q_T$ the density on compact windows tends to
+\[
+                  \exp(-\la \vv^2 t^2-\la |x|^2).
+\]
+Use~\eqref{sumupper} to truncate first $t$, then $x$, and repeat the same summation. The integral equals the limit of the prefactor in~\eqref{bulk} after removing $B_\la Q_T$. This proves the last assertion.
+\end{proof}
+
+\subsection{The costs given the geometry at the limiting scale}
+
+It is possible to separate the fluctuations of the common part from those of the two arms. Write
+\[
+     A_\la=p'(2\la)-p'(\la)-\vv^2/2
+                =\la\vv\,\frac{\dd\vv}{\dd\la}.
+\]
+Take three independent standard normals $N_0,N_+,N_-$ independent of the limiting time and position in Theorem~\ref{directedtheorem}.
+
+\begin{corollary}\label{costlaw}
+In~\eqref{bulk} let $(t,x)$ denote the limiting pair of centered time and position, and put
+\[
+            b=(1-r)p'(2\la)+r p'(\la)-v^2/(2r).
+\]
+Jointly with that pair under $\QQ_{T,\la,v}$, the variables $(-D_\pm-Tb)/\sqrt T$ converge to
+\begin{equation}\label{bulkcost}
+ A_\la t\ \pm\ \vv e\cdot x
+           +\sqrt{(1-r)p''(2\la)}\,N_0
+           +\sqrt{r p''(\la)}\, N_\pm .
+\end{equation}
+In~\eqref{edge} set $b=p'(\la)-v^2/2$ at the current speed. The limits jointly with~\eqref{edgelaw} are
+\begin{equation}\label{edgecost}
+                   A_\la L+\sqrt{p''(\la)}\,N_\pm .
+\end{equation}
+In~\eqref{out} with this last centering, the two cost variables converge to independent centered normals of variance $p''(\la)$.
+\end{corollary}
+
+\begin{proof}
+Take arbitrary fixed real $q_\pm$ and put $\gamma_\pm=\la+q_\pm/\sqrt T$, $\gamma_0=\gamma_++\gamma_-$. The desired Laplace transform inserts these coefficients on the three paths and multiplies by $\exp(-(q_++q_-)b\sqrt T)$. The actual maximizing candidate is still the one in~\eqref{maxexact}. In~\eqref{omega} replace the exponent by
+\begin{equation}\label{newexp}
+ k p(\gamma_0)+m\big(p(\gamma_+)+p(\gamma_-)\big)
+ -\gamma_0\frac{|z|^2}{2k}
+ -\sum_{\pm}\gamma_\pm\frac{|y_\pm-z|^2}{2m},
+\end{equation}
+omitting the trunk at zero. The comparison and overlap estimates apply with these weights. The local ratios in Lemma~\ref{locallemma} have unchanged limits. Indeed in the three profile measures the coefficients converge to the original ones. In the middle layer the weights are products of separate powers of the three bounded path weights, with exponents tending to the original positive ones. The deterministic ratios from shortening by $R,L$ also converge to the same values.
+
+On the windows in Section~\ref{summation} put $r_0=r$ for~\eqref{bulk} and $r_0=1$ for~\eqref{edge}. Subtracting the old exponent and the centering term $(q_++q_-)b\sqrt T$ from~\eqref{newexp} leaves, up to $o(1)$,
+\begin{align}
+ &\sum_{\pm}q_\pm\big(A_\la t_k\ \pm\
+                  \one_{\mathrm{bulk}}\,\vv e\cdot x_z\big) \nonumber\\
+ &\hspace{8mm}
+  +\tfrac12\left((1-r_0)p''(2\la)(q_++q_-)^2
+             +r_0 p''(\la)(q_+^2+q_-^2)\right).
+                                                      \label{secondorder}
+\end{align}
+To see the time coefficient, differentiate the first variation
+$k p'(2\la)+m p'(\la)-v^2 T^2/(2m)$ in $k$ at $m=r_0 T$. The spatial first variation is $\pm vT e\cdot z/m$ before division by $\sqrt T$. At the transition it vanishes after scaling.
+
+The same truncations are valid for these modified weights. For $m\ge c_0T$, the change after centering in the enlarged exponent is bounded above by
+\[
+         C\left(1+|k-T(1-r_0)|/\sqrt T+|z|/\sqrt T\right)
+           +O(T^{-1/2})|z|^2/(k+1).
+\]
+This follows directly by expanding the two squares, including the bounded change due to the enlargement. Absorb the last two spatial terms in half the spatial Gaussian and a constant. The time bound is integrable against the Gaussian of~\eqref{square}. For $m<c_0T$ bound the positive terms by $CT$ and keep half the negative kinetic terms for summation, reducing $c_0$ if needed. The contribution remains exponentially small. The same estimates allow the argument of~\eqref{tight} in the third case, with bounded $k,z$ giving only the quadratic term in~\eqref{secondorder} at $r_0=1$.
+
+It follows that the transform with a bounded continuous test of the scaled geometry in the first two cases converges to the integral of that test times the exponential of~\eqref{secondorder} against the corresponding probability law. This identifies the joint limits by uniqueness of the Laplace transform, using the bounds at doubled parameters $q_\pm$ for uniform integrability. The third case follows just using the constant test. This proves~\eqref{bulkcost}--\eqref{edgecost}.
+\end{proof}
+
+The split in~\eqref{bulkcost} has two visible effects. A time change shifts the two costs in the same direction. A spatial change shifts them in opposite directions. At the transition the smaller spatial scale removes the latter effect, leaving a common random shift governed by the half-line density in~\eqref{edgelaw}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124v1}{arXiv:2610.42124v1} (2026).
+\bibitem{GR} L.~Goldstein and Y.~Rinott, \emph{Functional van den Berg--Kesten--Reimer inequalities and their duals, with applications}, \href{https://arxiv.org/abs/1508.07267v2}{arXiv:1508.07267v2} (2015), revised version of \href{https://doi.org/10.1007/s10959-007-0068-z}{J.\ Theoret.\ Probab.\ \textbf{20} (2007), 275--293}.
+\bibitem{CG} M.~Campanino and M.~Gianfelice, \emph{A local limit theorem for triple connections in subcritical Bernoulli percolation}, \href{https://arxiv.org/abs/1103.2002}{arXiv:1103.2002}.
+\bibitem{DDV} S.~Das, D.~Dauvergne and B.~Vir\'ag, \emph{Upper tail large deviations of the directed landscape}, \href{https://arxiv.org/abs/2405.14924}{arXiv:2405.14924}.
+\bibitem{DT} S.~Das and L.-C.~Tsai, \emph{Solving marginals of the LDP for the directed landscape}, \href{https://arxiv.org/abs/2405.17041}{arXiv:2405.17041}.
+\bibitem{LT} Y.~Lin and L.-C.~Tsai, \emph{Spacetime limit shapes of the KPZ equation in the upper tails}, \href{https://arxiv.org/abs/2304.14380}{arXiv:2304.14380}.
+\bibitem{Ts} L.-C.~Tsai, \emph{High moments of the SHE in the clustering regimes}, \href{https://arxiv.org/abs/2304.14375}{arXiv:2304.14375}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{Br} \emph{Brownian bridges for unusually fast trips}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/2644206dadf212aabce676833e4053604f744331/papers/bridges-v1/bridges.pdf}{Companion manuscript, version~1}.
+\bibitem{Hi} \emph{An early arrival in a three-dimensional random metric}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/46fb566526e909e60127a9b18de933289a8ddcb9/papers/hinges-v1/hinges.pdf}{Companion manuscript, version~1}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{Mi} \emph{Geodesic midpoints in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/c0710d483dc9549418ae42d5779513ec1088750e/papers/midpoints-v1/midpoints.pdf}{Companion manuscript, version~1}.
+\bibitem{W} \emph{Sharp probabilities of early arrival}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/1a7da77aa12bee576e9f63fe933d19315277c42a/papers/wedges-v1/wedges.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\end{document}
