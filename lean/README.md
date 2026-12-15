@@ -157,7 +157,10 @@ apply to all age pairs simultaneously along every subpower sequence.
 They include the summed fresh variance and spatial decay for the
 nonlinear price increment. The [moment estimates](docs/SubpowerMoments.md)
 give second and fourth moment bounds for this remainder on the same
-sequence.
+sequence. The [mixed tail bound](docs/SubpowerMixedTail.md) proves
+uniform integrability in the linear direction. This completes the three
+remainder estimates for the orthogonal projection. It still leaves the
+signed comparison of the actual and fresh laws.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -188,8 +191,8 @@ production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/7
 passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
 modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
-Targeted replay of 397 additional modules and axiom checks of their
-1575 public declarations bring the totals to 619 and 2,491.
+Targeted replay of 409 additional modules and axiom checks of their
+1614 public declarations bring the totals to 631 and 2,530.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
