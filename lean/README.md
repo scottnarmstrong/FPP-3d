@@ -209,7 +209,9 @@ minimizers and proves two cancellation estimates subject to explicit
 hypotheses on the probabilities of large excursions. Those motion
 estimates remain to be proved.
 
-The [motion and profile estimates](docs/ProfileMotion.md) control the endpoints of minimizing paths at each mesh size. They give a bound for the restricted signed mean at every noninitial hat, uniformly outside a null set of lags for each test. The comparison with the unrestricted response remains open.
+The [motion and profile estimates](docs/ProfileMotion.md) control the endpoints of minimizing paths at each mesh size. They give a bound for the restricted signed mean at every noninitial hat, uniformly outside a null set of lags for each test. The next step compares with the unrestricted response.
+
+The [signed derivative decomposition](docs/SignedSites.md) locates the remaining response at sites with two disjoint near-minimizing prefixes. Under the limit-law hypotheses a positive signed sum persists on every sufficiently fine mesh. The argument still needs an estimate in the opposite direction from exchanges of the two profiles.
 
 ## Checking
 
@@ -257,8 +259,8 @@ and compiled fingerprints matched. All 365 additional modules compiled
 and passed kernel replay. A single import of all 1,592 modules checked
 the axiom dependencies of 6,326 declarations.
 
-Targeted replay of 137 additional modules and axiom checks of their
-550 public declarations bring the totals to 1,729 and 6,876.
+Targeted replay of 177 additional modules and axiom checks of their
+664 public declarations bring the totals to 1,769 and 6,990.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
