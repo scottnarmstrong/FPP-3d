@@ -1,0 +1,568 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={How many geodesic rays can go in one direction?}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Geodesic rays in one direction}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\setcounter{tocdepth}{1}
+
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tfin}{T^{\mathrm{fin}}}
+\newcommand{\Reg}{T^*}
+\newcommand{\high}{\mathsf H}
+
+\newcommand{\env}{\mathcal A}
+\newcommand{\B}{\mathbb B}
+
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\price}{\mathcal B}
+\newcommand{\oo}{\mathsf O}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\exc}{\mathcal E}
+\newcommand{\vb}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgp}{\log(2+n)}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\buse}{\mathsf B}
+\newcommand{\bbS}{\mathbb S}
+\newcommand{\ang}{\mathsf v}
+\newcommand{\Lg}{\mathsf L}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\calu}{\mathcal U}
+\newcommand{\ub}{b}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE How many geodesic rays can go in one direction?\par}
+\end{center}
+
+\begin{abstract}
+In lattice first-passage percolation we give a deterministic upper bound on the number of disjoint rays in the same direction. The bound holds almost surely in all directions at once and allows arbitrary starting points. For a useful law on $\Z^d$, $d\ge 2$, we only require that the finite edges percolate at a supercritical density. The argument uses estimates from companion manuscripts. In each direction there are finitely many Busemann functions obtained by following rays. All functions calibrated in that direction are maxima of translates of this finite list. When finite passage times are multiples of a common unit, every open patch contains directions with at least $d$ distinct ray limits. In such a direction there are at most countably many horofunctions, although the calibrated functions contain a family with $d-1$ real parameters.
+\end{abstract}
+\tableofcontents
+
+\section{Multiplicity}
+
+Suppose there is a ray from each vertex in every direction. If we fix a direction in advance, we may hope that all its rays eventually merge. If we look at \emph{all} directions, a different question arises. How many different ways to go to infinity can there be in the same direction, even starting at a single vertex?
+
+Take independent times of law $\nu$ on the nearest-neighbor edges of $\Z^d$, $d\ge2$. Allow values in $[0,\infty]$. With $a=\inf\supp\nu$, assume
+\begin{equation}\label{useful}
+ \nu([0,\infty))>p_c,\qquad
+ \nu(\{a\})<
+ \begin{cases}
+       p_c & a=0,\\
+       \vec p_c & a>0 ,
+ \end{cases}
+\end{equation}
+where the thresholds are for bond and oriented bond percolation. Write $T$ for minimum passage time and $\mc$ for the infinite cluster of finite edges. A geodesic is a simple path all of whose finite sections are time minimizing with finite cost. A ray is a one-sided infinite geodesic. Two rays have disjoint tails if they have no vertex in common after removal of finite initial pieces.
+
+Write $\mu$ for the time constant. Use the normalization $\mu(e)=1$ for directions, so a ray $(x_j)$ has direction $e$ if $x_j/\mu(x_j)\to e$. We use the results of~\cite{Co} that almost surely every ray has a direction and every site of $\mc$ has a ray in every direction. Also, for each fixed $e$, almost surely any two rays of direction $e$ meet infinitely often. The order of these quantifiers is important.
+
+\newpage
+\begin{main}\label{multiplicity}
+Under~\eqref{useful}, there is a deterministic integer $K$ depending on the law and the dimension such that almost surely the following hold.
+\begin{enumerate}
+\item In every direction any collection of rays with pairwise disjoint tails has at most $K$ members. The rays may start anywhere.
+\item If finite times have no atoms, in each direction the rays have at most $K$ classes under eventual agreement. From any one site there are at most $K$ rays in that direction.
+\item From every site of $\mc$, for $2\le k\le d$, the directions with $k$ rays having pairwise disjoint tails have Hausdorff dimension at least $d-k$ in every open patch. For $k=d$ this includes nonemptiness in every patch.
+\end{enumerate}
+\end{main}
+
+The lower bounds hold also in the coordinates of the unit outward normal to the limit shape. The best possible bound is unknown here. For instance in three dimensions the result gives a finite bound and a lower bound of three. It leaves open whether four disjoint rays can go in the same direction.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.08cm,y=.78cm,>=Latex,font=\small]
+\draw[level,thin](-5.3,-1.7)--(-5.3,1.7);
+\fill[shell](-3.7,-1.8)rectangle(-3.12,1.8);
+\fill[shell](-.95,-1.8)rectangle(-.37,1.8);
+\draw[outward,very thick](-5.3,.74)..controls(-4.4,.74)and(-4.5,1.39)..(-3.3,.9)
+ ..controls(-2.2,.22)and(-2.15,1.54)..(-.7,1.1)..controls(.22,.93)and(.25,1.27)..(.92,1.55);
+\draw[outward,thick](-5.3,1.52)..controls(-4.62,1.47)and(-4.17,.54)..(-3.3,.9)
+ ..controls(-2.7,1.18)and(-1.75,.41)..(-.7,1.1)..controls(-.24,1.47)and(.49,.62)..(.92,.5);
+\draw[inward,very thick](-5.3,-.05)..controls(-4.65,.17)and(-4.32,-1.26)..(-3.38,-.88)
+ ..controls(-2.42,-.45)and(-1.92,-1.62)..(-.69,-1.07)..controls(-.16,-.76)and(.42,-.47)..(.92,-.42);
+\draw[inward,thick](-5.3,-1.62)..controls(-4.7,-1.39)and(-4.29,-.39)..(-3.38,-.88)
+ ..controls(-2.43,-1.65)and(-1.87,-.51)..(-.69,-1.07)..controls(-.02,-1.35)and(.38,-1.2)..(.92,-1.64);
+\foreach \x/\y in {-3.3/.9,-.7/1.1,-3.38/-.88,-.69/-1.07}{\fill(\x,\y)circle(1.7pt);}
+\node at(-2.2,-2.14){two labels in a cone};
+\begin{scope}[shift={(4,0)}]
+\clip(-1.79,-2.5)rectangle(1.79,1.81);
+\fill[shell](-1.7,-1.65)--(.28,-1.65)--(-.15,.12)--(-1.7,1.19)--cycle;
+\fill[inward!12](.28,-1.65)--(1.7,-1.65)--(1.7,.67)--(-.15,.12)--cycle;
+\draw[level](-1.7,-1.65)rectangle(1.7,1.65);
+\draw[thick](-1.7,1.19)--(-.15,.12)--(1.7,.67);
+\draw[thick](-.15,.12)--(.28,-1.65);
+\fill(-.15,.12)circle(2pt);
+\node at(0,-2.14){a patch of directions};
+\end{scope}
+\end{tikzpicture}
+\caption{At left, paths with the same label must meet twice. Their portions between meetings have equal cost and can be interchanged. At right, three sets of directions of tree branches meet. The proof uses a closed cover and allows irregular boundaries and overlaps.}
+\label{fig:two}
+\end{figure}
+
+\subsection{Heights seen from infinity}
+
+Fix $o\in\mc$. For $z\in\mc$ put
+\[
+           h_z(x)=T(o,z)-T(x,z)\qquad(x\in\mc).
+\]
+Write $\HH_e$ for all pointwise limits along sequences tending to infinity in direction $e$. We call these limits horofunctions and take the sign in which height increases toward the destination. For a ray $P=(p_j)$ of direction $e$ the limit
+\begin{equation}\label{b}
+                          \ub_P(x)=\lim_j h_{p_j}(x)
+\end{equation}
+exists. Let $\BB_e$ be the set of all these functions. We allow all initial sites of $P$.
+
+Call $h$ calibrated in direction $e$ if it satisfies
+\[
+                 |h(y)-h(x)|\le T(x,y)
+\]
+and from every $x$ some ray $P$ in direction $e$ has $h(y)-h(x)=T(x,y)$ at all $y$ on $P$. Let $\calu_e$ consist of these functions normalized by $h(o)=0$. An extremal function in this family cannot be expressed as a maximum of two strictly different functions calibrated in $e$, allowing arbitrary additive constants on the two functions. More precisely, if it is such a maximum then it equals one of the two functions.
+
+\newpage
+\begin{main}\label{profiles}
+Almost surely, simultaneously for every direction $e$,
+\begin{equation}\label{chain}
+           \BB_e\subset\HH_e\subset\calu_e,\qquad
+                          1\le \#\BB_e\le K .
+\end{equation}
+Write $\BB_e=\{b_1,\ldots,b_l\}$. Then
+\begin{equation}\label{formula}
+     \calu_e=\left\{\max_{1\le i\le l}(b_i+c_i):
+          c_i\in[-\infty,0],\ \max_i c_i=0\right\}.
+\end{equation}
+The extremal functions are exactly the members of $\BB_e$. They are also exactly the limits along sequences $z_j\to\infty$ in direction $e$ for which
+\begin{equation}\label{almost}
+        \sup_{k\ge j}\big(T(o,z_j)+T(z_j,z_k)-T(o,z_k)\big)
+                                      \ \longrightarrow\ 0 .
+\end{equation}
+\end{main}
+
+For a fixed direction the three sets in~\eqref{chain} almost surely reduce to the same singleton by~\cite[Theorem B]{Co}. A direction in which two ray limits differ has disjoint rays. We do not know whether the converse holds. In particular we keep track of the rays and the functions separately.
+
+\subsection{Integer times}
+
+For an enumeration $(x_j)_{j\ge1}$ of $\mc$ use the pointwise topology and the compatible metric
+\[
+             d_*(h,h')=\sum_{j\ge1}2^{-j}
+                            \min(1,|h(x_j)-h'(x_j)|).
+\]
+A cube of dimension $u$ will mean a bi-Lipschitz image of $[0,1]^u$ for this metric.
+
+\begin{main}\label{arithmetic}
+Assume in addition that all finite times lie in $\delta\Z$ for a fixed $\delta>0$. Almost surely the following hold.
+\begin{enumerate}
+\item In every direction the set $\HH_e$ is at most countable. Starting from this compact set and keeping only its accumulation points, at most $K$ iterations give the empty set.
+\item For $2\le k\le d$, in each open patch of directions the set
+\begin{equation}\label{stratum}
+       \big\{e:\#\BB_e\ge k,\quad
+                            \calu_e\text{ contains a cube of dimension }k-1\big\}
+\end{equation}
+has Hausdorff dimension at least $d-k$ and is nonempty. The same holds in the coordinates of the unit normal.
+\end{enumerate}
+\end{main}
+
+For example, take graph distance on the infinite cluster of Bernoulli bond percolation with $p_c<p<\vec p_c$ in dimension three. Densely many directions have at least three different ray limits. At each of these directions in~\eqref{stratum} with $k=3$, a two-parameter set of calibrated functions contains at most countably many horofunctions.
+
+\paragraph{Related work and inputs.}
+Howard and Newman~\cite[Proposition 2.8]{HN} use straight trees to find exceptional directions in Euclidean first-passage percolation. Basu and Mj~\cite[Theorems 1.19 and 4.8]{BM} give upper and lower bounds on multiplicity for first-passage percolation on hyperbolic groups. The upper bound here also uses repeated tests for intersections, in regions whose transverse size is determined by the limit shape. For geodesic bundles in general lattice dimension under shape and fluctuation hypotheses see Alexander~\cite{Al}.
+
+Formula~\eqref{formula} is a finite version of a max-plus Martin representation. See Akian, Gaubert and Walsh~\cite[Theorems 8.1 and 8.3]{AGW} on the representation of harmonic functions and extremality. We give direct proofs with the ray calibration condition, including for edge times that can vanish. Our use of Busemann functions along rays agrees up to sign and normalization with the passage-time differences in~\cite{ADH}.
+
+The estimates from companion manuscripts used in the proof are those of~\cite{Me,Co}, in particular the geometry and scale comparisons of~\cite{Lo}. The new probability estimate is Theorem~\ref{finite} below. To make the failure probability small enough for a union over all directions we allow a bounded number of families of paths to traverse each of two strips. Theorem~\ref{arithmetic} uses a different argument. A choice of initial delays makes a ray limit determine a unique winning start, even with ties between paths.
+
+\section{A finite list for all the paths in a cone}\label{cones}
+
+\subsection{The size of the cone}
+
+For a large fixed threshold $B$, let $x^*$ be the nearest site to $x$ on the infinite cluster at that threshold, in lattice distance with lexicographic ties. We use the time constant of~\cite{CT}, given on lattice vectors by
+\[
+                   \mu(x)=\lim_{k\to\infty}k^{-1}\E T(0^*,(kx)^*).
+\]
+It extends to a norm on $\R^d$. We use its strict convexity and differentiability from~\cite{Lo} and the references therein. Fix $\mu(e)=1$ and put $g=\nabla\mu(e)$, $\pi z=z-g(z)e$. The depth of $z$ is $g(z)$ and its slope relative to $e$ is $\ang(z)=\pi z/g(z)$ when $g(z)>0$. Write
+\begin{align}
+ A(t)&=\svar{T(0^*,\ce{te}^*)},\qquad s(t)=A(t)/t,\qquad
+                                 F(v)=\mu(e+v)-1\quad(v\in\ker g),\label{scale}\\
+ E(s)&=\{v\in\ker g:F(v)+F(-v)\le s\},\qquad
+ \W(t)=t E(s(t)),\qquad P_t(z)=|\pi z|_{\W(t)} .\label{body}
+\end{align}
+Here $\ce{\cdot}$ denotes a fixed nearest lattice point and $|\cdot|_W$ the gauge with unit ball $W$. Write $\Q(t)=\{z:|g(z)|\le t,\ P_t(z)\le1\}$.
+
+We need the following consequences of~\cite[Theorem A]{Lo}. All constants are uniform in $e$. For $T\ge t$ sufficiently large and $s$ sufficiently small,
+\begin{align}
+ c(T/t)^\sigma\le A(T)/A(t)&\le C(T/t)^\beta,\qquad 0<\sigma\le\beta<1,\label{growth}\\
+       c s^{1/p}\B\subset E(s)&\subset C s^{1/q}\B,\qquad 1<p\le q<\infty,\label{nest}\\
+ \W(t)&\subset C(t/T)^\eta\W(T)\qquad(\eta>0).\label{wnest}
+\end{align}
+Here $\B$ is a Euclidean unit ball in $\ker g$. The bodies at distances within fixed factors are comparable by fixed factors. On $b E(s)$, $b\ge1$, one has $F(v)\le C b^q s$ at small ordinary slopes by the radial power bounds of that theorem.
+
+\begin{main}\label{finite}
+Fix $D\ge1$, $B_0<\infty$ and $0<\alpha<1$. Put $r=n^\alpha$. For a given direction $e$ consider all geodesics with starts in $D\Q(r)\cap\mc$ and destinations $z\in\mc$ with
+\begin{equation}\label{endpoints}
+                  g(z)\ge n,\qquad \ang(z)\in D E(s(n)).
+\end{equation}
+Include all rays with these starts and directions of positive depth and slope in the same set. Except on an event of probability at most $C n^{-B_0}$ one can give the paths at most $K_0=K_0(D,B_0,\alpha)$ labels with the following properties.
+\begin{enumerate}
+\item Paths with the same label share an edge in each of two disjoint depth intervals between $2Dr$ and $n/2$, the earlier meeting preceding the later one in traversal order. The intervals can be taken common to the whole collection.
+\item There is a set $\calu$ of at most $K_0$ sites, between the two intervals, such that for every allowed finite pair
+\begin{equation}\label{portal}
+                 T(x,z)=\min_{u\in\calu}\{T(x,u)+T(u,z)\}.
+\end{equation}
+\end{enumerate}
+Constants may also depend on $d$ and the law.
+\end{main}
+
+In~\eqref{portal} a walk through $u$ suffices. With zero times the walk can have loops. For atomless finite times the unique path for the pair passes through one of these sites. The proof of~\cite[Theorem D]{Co} gives one site with a fixed power in the exceptional probability. Here the number of sites is allowed to depend on the requested power.
+
+\subsection{Independent estimates at increasing distances}\label{stack}
+
+We give the reduction to estimates on individual strips. It will be useful to specify which estimates permit an arbitrarily high power. In the proof a negligible event has probability at most $C_M n^{-M}$ for any fixed $M$ requested in advance. Use the cap $H$ on edge times in~\cite[\S2.2]{Co}, a fifth power of a logarithm with the scale there chosen for the polynomial ball in use. Denote the minimum time in this field by $T_H$.
+
+Choose $t_0=C_0 r$ with $C_0$ a sufficiently large constant, and put
+\[
+       t_j=8^j t_0,\qquad N=\max\{j:t_j\le n/64\}.
+\]
+Thus $N\asymp\log n$. Strip $j$ has depths $[t_j,t_{j+1})$ for $0\le j<N$. Include a strip indexed by $-1$ with depths $[-t_0,t_0)$. Assign edges to strips by the depth of the midpoint.
+
+Here are the four inputs we use, all outside negligible events.
+\begin{enumerate}
+\item Every path under consideration contains a capped minimizing portion from a site $x\in\frac14\Q(t_0)$ through its first crossing $y$ at depth $t_N$, up to a bounded overshoot. For finite paths one may first cut at a fixed large power of $n$ in steps, and the same cutoff works for rays. Apply the reduction leading to~\cite[(2.8)]{Co}, with its admissible lower distance power decreased to include $r$. It trims a logarithmic number of steps to reach the threshold cluster at the ends. Equations~\eqref{growth}--\eqref{wnest} give the inclusion of starts. First crossings at depths with fixed positive relative gaps are retained in order. Progress means that each portion of more than a fixed power of $\log(2+n)$ steps gains at least a constant times its length in depth.
+\item For arbitrarily small fixed $\gamma>0$,
+\begin{equation}\label{outside}
+                            P_{t_N}(y)\le 8^{\gamma N}.
+\end{equation}
+Indeed use~\cite[Lemma 3.4]{Co} for the first crossing of this prescribed depth, a fixed fraction of $n$. The lemma gives a coefficient with tail $C\exp(-c u^c)$ at $u$ plus a negligible exception. Here $8^{\gamma N}$ grows at least as a positive power of $n$. Apply the lemma to the original starts, with (if necessary) a fixed enlargement of the slope set.
+\item There are independent coefficients $U_j$, each a function of its own strip, with
+\begin{equation}\label{tail}
+                       \PP(U_j>u)\le C\exp(-c u^c),\qquad u\ge1 .
+\end{equation}
+They bound the chord errors as in~\cite[Lemma 3.2]{Co}. In particular for the cut sites $v,w$ at depths $2t_j,6t_j$, whenever $P_{t_j}(v),P_{t_j}(w)\le D_1$,
+\begin{equation}\label{chord}
+                |T_H(v,w)-g(w-v)|\le C_{D_1}(1+U_j)A(t_j).
+\end{equation}
+Indeed the slope is in $C_{D_1}E(s(t_j))$, so the excess of $\mu$ over $g$ on the chord is at most $C_{D_1}A(t_j)$. Use the centered chord estimate of that lemma. Its independence is obtained by moving endpoints just inside a strip and using the distances on strip edges. The negligible exceptions allow the simultaneous comparison with unrestricted distances.
+\item There is a fixed $\theta>0$ with the following property. For any fixed sufficiently large $L$, if $0\le i\le3N/4$ and
+\begin{equation}\label{favor}
+                 U_j\le L\,8^{\theta|j-i|}\qquad(-1\le j<N),
+\end{equation}
+then at depth $2t_i$ and at depth $6t_i$ the first crossing sites of \emph{all} these paths satisfy
+\begin{equation}\label{position}
+                             P_{t_i}\le D_1=C(1+L)^C .
+\end{equation}
+This is~\cite[Proposition 3.3]{Co}. To check its terminal slope condition, use~\eqref{outside},~\eqref{wnest} and the bound on $x$ to get
+\[
+ F(\ang(y-x))\le C8^{q\gamma N}s(t_N)
+             \le C8^{q\gamma N-(1-\beta)(N-i)}s(t_i)
+             \le L s(t_i)
+\]
+for $q\gamma<(1-\beta)/8$ and large $n$. All these slopes tend uniformly to zero by~\eqref{nest}, decreasing $\gamma$ if necessary.
+\end{enumerate}
+
+We have kept the independent coefficients in item 3 even for strips where~\eqref{favor} fails. This permits a single count of all the indices spoiled by an unusually large coefficient.
+
+\subsection{Local labels and the probability of failure}
+
+Fix a strip $i$, and put $R=t_i$. Work with the portion between the cut sites of~\eqref{position}. With $L$ fixed,~\eqref{chord} gives a fixed upper bound on the time minus the depth gain, in units of $A(4R)$. The start belongs to a fixed bounded set in the position units $\W(4R)$. The portion stays in the strip by progress.
+
+For every $\epsilon>0$ there is a test read only on the edges of strip $i$, failing with probability at most $\epsilon$, such that the following holds on success. All such portions, with the indicated cost bound and start range and with progress, have at most $J(L,\epsilon)$ possible labels. Any two with the same label share an edge. In detail, by~\cite[Lemma 3.1, part 2]{Me}, with failure probability at most $\epsilon/2$ they stay in some fixed larger ball of positions in the same units. Cover the initial range by a fixed number of unit balls and test for excessive motion only inside the strip. Apply~\cite[Proposition 4.1]{Me} with failure allowance $\epsilon/2$ to the enlarged positional and cost bounds. Its test reads a depth interval of length $4R$ enlarged by $R$ at both ends. One can shorten the tested interval by a bounded ordinary amount at each end to put every edge strictly inside the present strip, using the bounded depth tolerances in that proposition. Labels record finitely many positions on a fixed grid. The tests at different indices are independent. Independence of a test and its own $U_i$ is unnecessary.
+
+\begin{lemma}\label{arbitrary}
+For every $B_1>0$ one can take $L$ large and then $\epsilon$ small such that for every interval $I$ of $m$ indices in $[0,3N/4]$,
+\begin{align*}
+ \PP\{\text{no $i\in I$ satisfies~\eqref{favor} and passes its local test}\}
+                          \le C\exp(-B_1 m).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Put $Z_j=(\log(U_j/L))_+/(\theta\log 8)$, taking zero for a zero coefficient. The number of indices in $I$ failing~\eqref{favor} is at most the sum over $-1\le j<N$ of
+\[
+           Y_j=(2 Z_j+1)\one_{\{U_j>L,\ Z_j\ge\dist(j,I)\}} .
+\]
+For every fixed $b>0$ one has
+\[
+            \sum_j\log\E\exp(bY_j)\le (m+1)o_L(1)
+\]
+uniformly in $N,I$. Indeed bound each logarithm by $\E(\exp(bY_j)-1)$ and split $Z_j$ into unit intervals. On the interval with left endpoint $l\ge0$ the expectation contributes at most
+\[
+           C\exp\big(b(2l+3)-c L^c8^{c\theta l}\big).
+\]
+There are at most $m+2l+2$ indices within distance $l+1$ of $I$. Sum and let $L$ grow. By independence and the exponential Markov inequality, the probability of at least $m/2$ spoiled indices is at most $C\exp(-B_1 m)$ on taking $b>2B_1+2$ and then $L$ large. For the local tests the probability of at least $m/2$ failures is at most $2^m\epsilon^{m/2}$. Choose $\epsilon$ last.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Apply Lemma~\ref{arbitrary} on the indices in $[N/8,N/4]$ and $[N/2,3N/4]$. Each contains at least $c_\alpha\log n$ indices for large $n$. Choose $B_1$ so that the combined exception is $O(n^{-B_0})$ and include the negligible events of Section~\ref{stack}. Take one passing index in each interval satisfying~\eqref{favor}. Give each path the pair of its local labels, at most $J^2$ choices. This proves part 1, using progress for the order.
+
+In each nonempty group choose a reference path. Select a site on it at a depth strictly between the two strips, for instance at the first crossing of the midpoint of the gap. It lies between the meetings with any path of that group. Between two meeting sites the reference path and the other path have the same cost by minimality. Substitution therefore gives a minimizing walk through the selected site whenever the other path has a finite destination. The triangle inequality gives~\eqref{portal} with the chosen sites.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.75cm,>=Latex,font=\small]
+\draw[->,level](-5.3,0)--(5.5,0)node[right]{$j$};
+\draw[level,dashed](-5.1,.5)--(5.1,.5)node[right]{$\log L$};
+\draw[very thick,outward](-5,3.0)--(0,.5)--(5,3.0);
+\foreach \x/\y in {-5/1.03,-4/1.64,-3/.81,-2/.34,-1/.96,0/.2,1/.69,2/1.15,3/2.39,4/.34,5/1.24}{
+\draw[thick,level](\x,0)--(\x,\y);
+\fill(\x,\y)circle(1.7pt);}
+\draw[very thick,inward,|-|](-.78,-.56)--(5.13,-.56);
+\draw[thick,inward,->](3,2.4)--(3,-.48);
+\node[inward,above]at(3,2.47){$\log U_3$};
+\node at(-.45,2.07){$\log L+\theta |j-i|\log 8$};
+\node[below]at(0,0){$i$};
+\node[inward,below]at(2.2,-.62){indices spoiled by $U_3$};
+\end{tikzpicture}
+\caption{An index $i$ needs every coefficient below the two sloping lines. One large coefficient can rule out several indices. The length of that interval grows only logarithmically in the coefficient.}
+\label{fig:spoiled}
+\end{figure}
+
+\section{Multiplicity of rays}\label{rays}
+
+\subsection{All directions on one event}
+
+\begin{proof}[Proof of Theorem~\ref{multiplicity}, parts 1 and 2]
+Use Theorem~\ref{finite} with $D=2$, $\alpha=1/4$ and $B_0>d+1$. For dyadic $n$ take a deterministic net of mesh $1/n$ on the ordinary unit sphere with at most $C n^{d-1}$ points. Normalize the centers by $\mu$. By~\eqref{nest} and~\eqref{growth}, the slope set for a net point contains the full mesh neighborhood of directions for all large $n$. Indeed the slope of a direction at that distance is bounded by $C/n$ and the inradius of $E(s(n))$ is at least $c s(n)^{1/p}\gg 1/n$. Also $D\Q(n^\alpha)$ eventually contains any fixed ball, uniformly in $e$, by~\eqref{wnest} and the inradius bound.
+
+By summability, almost surely the labels exist at all net points for every sufficiently large dyadic $n$. If $K_0+1$ rays with pairwise disjoint tails have one direction, delete finite initial portions so that the remainder paths are disjoint. Eventually the new starting sites all belong to the starting box at a net center covering the common direction. Two of the paths must have the same label and hence must meet. This contradiction proves part 1 with $K=K_0$.
+
+If the finite times have no atoms, almost surely all finite geodesics with prescribed endpoints are unique. For two distinct finite simple paths with these endpoints, condition on all but an edge of just one of them. Use countability. Thus rays with infinitely many meetings agree from their first meeting onward. More than $K$ distinct classes would supply $K+1$ rays with pairwise disjoint tails. Distinct rays from one site that later met would violate finite uniqueness. This proves part 2.
+\end{proof}
+
+\subsection{A covering fact}
+
+We will use the same observation on two different covers. Let $S$ be the sphere of directions in dimension $d$. It can be taken in either radial or normal coordinates. Suppose $S$ has finite covers by compact sets with maximum diameter tending to zero. For $2\le k\le d$ and any given open patch, every sufficiently fine such cover has a set of points of multiplicity at least $k$ in the patch of Hausdorff dimension at least $d-k$.
+
+To see this take a bi-Lipschitz copy in the patch of the product of a $(k-1)$-simplex and a $(d-k)$-cube. Each covering set misses at least one of the $k$ sides of the product formed by a face of the simplex of codimension one times the whole cube. Indeed the sides are compact with empty common intersection. Give the set one color $i$ for which it misses side $i$, opposite vertex $i$ of the simplex. In every slice at a fixed point of the cube, triangulate with mesh tending to zero. At each vertex choose the color of a set containing it. These are Sperner labelings since a vertex on side $i$ cannot have color $i$. There is a small simplex carrying every color. Pass to a subsequence so that the $k$ sets chosen there are fixed and the small simplices converge to a point. By closedness that point belongs to all $k$ sets. Projection to the cube now gives the dimension bound, including existence if the cube is a single point.
+
+\begin{proof}[Proof of Theorem~\ref{multiplicity}, part 3]
+Fix a root in $\mc$. As in~\cite[\S6.2]{Co}, choose paths from the root minimizing successively the time, the number of edges and the vector of edge counts in a fixed enumeration. Finitely many simple minimizers suffice by the cheap path bound in~\cite[\S2]{Me}. A loop cannot improve the criteria. They are additive on concatenation, so selections agree on prefixes and give a tree. Almost surely from each root this tree has a ray in every direction. This follows by taking limits of the selected paths to distant sites of specified direction, using~\cite[Lemma 2.2]{Co}. That lemma gives uniform convergence to the limiting directions on all rays of this tree.
+
+Group the rays by their first $n$ edges and take their sets of directions. They form a finite compact cover, by finite degree, compactness of the space of infinite paths in the tree and continuity of the direction map. The largest diameter tends to zero by the same uniform convergence. Distinct prefixes of this length give disjoint tails. Apply the covering fact. The unit normal is a homeomorphic coordinate on the directions by differentiability, strict convexity and compactness. The image covers also have maximum diameter tending to zero, so the argument applies there as well.
+\end{proof}
+
+\section{Ray limits and calibrated functions}
+
+\subsection{The finite representation}
+
+\begin{proof}[Proof of Theorem~\ref{profiles}]
+Along a ray $P$ the differences $T(x,p_j)-T(p_0,p_j)$ decrease and are bounded below by $-T(x,p_0)$. Subtract the limits for $o$ and $x$ to get~\eqref{b}. This proves $\BB_e\subset\HH_e$. The second inclusion follows also directly. For $h\in\HH_e$, pass the Lipschitz bound to the limit. Take any $x$ and extract from paths to the defining sequence a locally converging subsequence. By~\cite[Lemma 2.2]{Co} the limiting ray has direction $e$. On every finite prefix of this ray the equality for height increments passes to the limit. Thus $h\in\calu_e$.
+
+Two rays with infinitely many common sites give the same function in~\eqref{b} by taking limits along these sites. Choosing a ray for each of $K+1$ different functions would violate Theorem~\ref{multiplicity}. At least one ray exists in each direction. This proves~\eqref{chain}.
+
+Let $h\in\calu_e$ and $P$ be a calibrating ray from $x$. For $y\in\mc$ we have
+\[
+        h(y)-h(x)\ \ge\ T(x,p_j)-T(y,p_j)
+                  \ \longrightarrow\ \ub_P(y)-\ub_P(x).
+\]
+Thus $h$ dominates a translate of $\ub_P$ with contact at $x$. Set
+\begin{equation}\label{canonical}
+                  c_i=\inf_{y\in\mc}\{h(y)-b_i(y)\}.
+\end{equation}
+All $c_i\le0$, and for each $x$ some index has $b_i(x)+c_i=h(x)$. Taking $x=o$ gives $\max_i c_i=0$. Conversely a maximum in~\eqref{formula} obeys the Lipschitz bound. From each $x$ use a calibrating ray of a term attaining the maximum there. The maximum increases along it by at least the passage time, so by exactly that much. This proves~\eqref{formula}.
+
+Fix a ray $P$. If $\ub_P=\max(h_1,h_2)$ then one of the two functions, say $h_1$, agrees with $\ub_P$ at $p_j$ for an unbounded sequence of $j$. For any $y$ and such $j$,
+\[
+               h_1(y)\ge\ub_P(p_j)-T(y,p_j).
+\]
+Because $P$ calibrates $\ub_P$ from $p_0$, the right hand side tends to $\ub_P(y)$. Indeed for $k\ge j$ one has $T(p_j,p_k)=T(p_0,p_k)-T(p_0,p_j)$. Use~\eqref{b} to get both calibration and the limit. This proves $h_1=\ub_P$. Every extremal function occurs in the list, by splitting the finite maximum~\eqref{formula} successively into two maxima and omitting terms with coefficient $-\infty$.
+
+Finally any ray gives a sequence satisfying~\eqref{almost} by convergence of $T(o,p_j)-T(p_0,p_j)$. Conversely, for a sequence as in~\eqref{almost}, take any subsequential limit $h$ of $h_{z_k}$, possible by the coordinate bounds $|h_z(x)|\le T(o,x)$. Along the original sequence
+\[
+                         0\le T(o,z_j)-h(z_j)\longrightarrow0
+\]
+by letting $k$ go to infinity in~\eqref{almost} at fixed $j$. For any $x$, $h(x)\ge h(z_j)-T(x,z_j)$ shows that $\limsup_j h_{z_j}(x)\le h(x)$. Every subsequential limit has this property, so the sequence converges. Choose one term $b_i+c_i$ in~\eqref{formula} attaining $h(z_j)$ on a subsequence. Then
+\[
+            b_i(x)+c_i\ge h(z_j)-T(x,z_j)\longrightarrow h(x).
+\]
+The reverse bound holds everywhere by~\eqref{formula}. Evaluation at $o$ gives $c_i=0$, so $h=b_i$.
+\end{proof}
+
+For the metric $d_*$ the Hausdorff dimension of $\calu_e$ is at most $\#\BB_e-1$. Indeed fix the finite coefficients' index set and a coefficient equal to zero. On the remaining real parameters~\eqref{formula} is Lipschitz for the maximum norm. Take the finite union over these choices. Also the range of $h(y)-h(x)$ on $\calu_e$ is the closed interval with endpoints
+\[
+            \min_{i}(b_i(y)-b_i(x)),\qquad \max_i(b_i(y)-b_i(x)).
+\]
+To get the bounds use maximizing indices at $x,y$. To fill the interval take the maximum of the two corresponding terms, varying their relative constant and normalizing at $o$.
+
+\subsection{The cost of going from one ray to another}
+
+We give a passage-time interpretation of equality of two ray limits. This is the detour cost comparison for Busemann functions, in the sign convention used here. See~\cite[\S3]{LW} for the general construction.
+
+\begin{proposition}\label{detour}
+Let $P=(p_i)$ and $Q=(q_j)$ be rays. With extended real limits,
+\begin{align}
+ &\lim_{i\to\infty}\lim_{j\to\infty}\lim_{k\to\infty}
+   \big(T(p_i,q_j)+T(q_j,p_k)-T(p_i,p_k)\big)\notag\\
+ &\hspace{35mm}=\sup_x(\ub_P(x)-\ub_Q(x))
+                               +\sup_x(\ub_Q(x)-\ub_P(x)).\label{round}
+\end{align}
+Thus the limit is zero exactly when the two ray limits coincide. For finite times in $\delta\Z$, this is equivalent to the following condition. For every $i$, every sufficiently large $j$ and then every sufficiently large $k$, a minimizing walk from $p_i$ to $p_k$ through $q_j$ exists.
+\end{proposition}
+\begin{proof}
+Along $Q$ the nonnegative increments of $\ub_Q-\ub_P$ give
+\begin{equation}\label{supremum}
+            \lim_j(\ub_Q(q_j)-\ub_P(q_j))=\sup_x(\ub_Q(x)-\ub_P(x)).
+\end{equation}
+Indeed use $\ub_P(q_j)\le\ub_P(x)+T(x,q_j)$ and $\ub_Q(q_j)-T(x,q_j)\to\ub_Q(x)$ as in the preceding proof. Interchanging $P$ and $Q$ gives the other supremum. In~\eqref{round}, letting $k$ tend to infinity gives
+\[
+        T(p_i,q_j)-\ub_Q(q_j)
+               +\ub_Q(q_j)-\ub_P(q_j)+\ub_P(p_i).
+\]
+Now use~\eqref{supremum} and $T(p_i,q_j)-\ub_Q(q_j)\to-\ub_Q(p_i)$, and take the last limit along $P$. Both suprema are nonnegative by normalization at $o$.
+
+If the two functions agree, the limit after $k,j$ is zero for each $i$. With values in $\delta\Z$, convergence to zero is eventual equality. Apply this first to the $j$ sequence of inner limits and then to the $k$ sequence for each large $j$. Equality in the triangle inequality is equivalent to the stated walk property. The converse follows from~\eqref{round}.
+\end{proof}
+
+\section{What changes with discrete passage times}\label{integer}
+
+\subsection{The two spaces of heights}
+
+\begin{proof}[Proof of Theorem~\ref{arithmetic}, part 1]
+Every $h\in\HH_e$ takes values in $\delta\Z$ since all $h_z$ do. The canonical coefficients~\eqref{canonical} thus belong to
+\[
+                         S=\{0,-\delta,-2\delta,\ldots\}\cup\{-\infty\}.
+\]
+This is a countable compact space with only one accumulation point. With $l=\#\BB_e$, the parameter space
+\[
+                      S_l=\{c\in S^l:\max_i c_i=0\}
+\]
+is again compact and countable. The map in~\eqref{formula} is continuous in the pointwise topology and its image contains $\HH_e$. The latter set is compact by taking a diagonal sequence of the defining sites for any convergent sequence of horofunctions with this direction.
+
+After $j$ successive operations of keeping accumulation points of $S_l$, every remaining vector has at least $j$ coordinates equal to $-\infty$. To pass to the next step, take a converging sequence of distinct vectors and fix a subsequence with the same $j$ such coordinates. Some further coordinate must tend to $-\infty$ on a subsequence. Thus the $l$th operation gives the empty set, since a coordinate must be zero. For any continuous image of a compact metric space the set of accumulation points is contained in the image of the accumulation points of the domain. Lift a convergent sequence of distinct images and take a convergent subsequence of lifts. Applying this observation successively and taking a subset proves the result.
+\end{proof}
+
+\subsection{Initial delays and different limits}
+
+For the lower bound we construct a fine cover of the direction sphere. Each set in the cover is assigned a starting site. In a multiple intersection we will have different ray limits, each of which favors its own site by a strict margin.
+
+We use the following simultaneous consequence of~\cite[Theorem E]{Co}. Fix $o=0^*$, with the projection defined before~\eqref{scale}. Almost surely for some $\rho>0$ and all sufficiently large $R$,
+\begin{equation}\label{approx}
+  \max_{|z|\le C R}|h(z^*)-g_e(z)|\le C'R^{1-\rho}
+            \qquad(e\text{ arbitrary},\ h\in\calu_e),\qquad g_e=\nabla\mu(e).
+\end{equation}
+The deterministic constant can depend on fixed $C$. Changing the base site just changes each height by an additive constant in the normalization rule. For either normalization the subtracted constant is bounded by the time between the base sites. All conclusions about multiplicity, countability and cubes are preserved. For the assertion about cubes this also follows from the evaluations of height differences below.
+
+For large $R$ take a finite net $(v_i)$ of $\{\mu=1\}$ with mesh tending to zero. Put $x_i=\ce{R v_i}^*$. Repetitions may be kept. Choose distinct numbers $a_i\in[0,\delta)$ as starting delays. For each $i$ let $C_i$ be the set of directions of rays $(p_j)$ from $x_i$ with
+\begin{equation}\label{wins}
+        a_i+T(x_i,p_j)=\min_l(a_l+T(x_l,p_j))
+                                           \qquad\text{for all }j .
+\end{equation}
+These sets are compact by closedness on prefixes and continuity of directions on rays. They cover the direction sphere. For distant sites approaching any direction, take a winning index constant on a subsequence and geodesics from its start. Winning at the final destination implies winning everywhere on the path by the triangle inequality. Take a locally converging subsequence and use~\cite[Lemma 2.2]{Co}.
+
+For $e\in C_i$, follow a witnessing ray to obtain a function $b^{(i)}\in\BB_e$. Passing to the limit in~\eqref{wins} gives
+\begin{equation}\label{strict}
+        b^{(i)}(x_i)-a_i>b^{(i)}(x_l)-a_l\qquad(l\ne i).
+\end{equation}
+The inequality is strict since $b^{(i)}$ is $\delta\Z$-valued and the delays occupy different residue classes. In particular at a multiple intersection no two witnessing indices can give the same function.
+
+The maximum diameter of $C_i$ tends to zero. Indeed~\eqref{approx} and~\eqref{strict} give uniformly for $e\in C_i$
+\[
+                   g_e(v_i)\ \ge\ \max_l g_e(v_l)-o(1)=1-o(1).
+\]
+The last equality uses the vanishing mesh and $g_e(e)=1$. On the unit shape the supporting form $g_e$ attains one only at $e$. By continuity and compactness $|v_i-e|\to0$ uniformly. The sets $C_i$ thus have the desired property in both radial and normal coordinates.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.9cm,font=\small]
+\draw[->,level](-5.3,-1.34)--(-.3,-1.34);
+\draw[->,level](-5.3,-1.34)--(-5.3,1.66);
+\foreach \x/\a/\b/\c/\k in {-4.68/1.26/-.51/-.24/1,-2.94/-.3/1.26/-.7/2,-1.2/-.93/-.12/1.26/3}{
+ \draw[very thick,outward] (\x-.2,-1.34)--(\x-.2,\a);
+ \draw[very thick,inward] (\x,-1.34)--(\x,\b);
+ \draw[very thick,teal!70!black] (\x+.2,-1.34)--(\x+.2,\c);
+ \node[below] at (\x,-1.34){$x_{\k}$};}
+\draw[level,dashed](-5.15,1.26)--(-.66,1.26);
+\node at (-2.96,1.78){adjusted heights};
+\begin{scope}[shift={(3.48,0)}]
+\fill[shell](-1.45,-1.32)rectangle(1.45,1.32);
+\draw[outward,thick](-1.45,-1.32)rectangle(1.45,1.32);
+\draw[->,level](-1.87,0)--(2.04,0)node[right]{$t_2$};
+\draw[->,level](0,-1.58)--(0,1.68)node[above]{$t_3$};
+\node at(.79,.74){\small $H_t$};
+\end{scope}
+\end{tikzpicture}
+\caption{At a triple intersection, first subtract the delays at the three sites. Then translate each of the three functions to bring its winning value to the same level. The gaps leave room to vary two of the three additive constants independently.}
+\label{fig:delays}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{arithmetic}, part 2]
+Apply the covering fact of Section~\ref{rays} and consider a direction in $k$ different sets. Relabel the selected indices by $1,\ldots,k$. Put
+\[
+           d_i=a_i-b^{(i)}(x_i),\qquad
+           H_t(x)=\max_{1\le i\le k}\{b^{(i)}(x)+d_i+t_i\},
+                        \qquad t_1=0 .
+\]
+By~\eqref{strict}, at $t=0$ the unique maximizing index at $x_i$ is $i$ and $H_0(x_i)=a_i$. For all $t$ in a sufficiently small cube around zero in $\R^{k-1}$ the same indices maximize there. By~\eqref{formula}, $H_t-H_t(o)$ belongs to $\calu_e$. The dependence on $t$ is Lipschitz for $d_*$, and
+\[
+                         H_t(x_i)-H_t(x_1)=a_i-a_1+t_i .
+\]
+These evaluations give a Lipschitz inverse on a sufficiently small cube. Indeed at each of the finitely many sites, the height variation between any two parameters is less than one on shrinking the cube, so the corresponding terms of $d_*$ bound the differences up to a constant. This proves~\eqref{stratum} on the whole multiple intersection set, and the dimension assertions follow.
+\end{proof}
+
+The finite upper bound in Theorem~\ref{profiles} applies also to continuous laws. In that case the passage to strict inequalities in~\eqref{strict} would require ruling out an exact tie at a direction depending on the environment. The absence of ties between finite paths does not give this assertion.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{AGW} M.~Akian, S.~Gaubert and C.~Walsh, \emph{The max-plus Martin boundary}, \href{https://arxiv.org/abs/math/0412408}{arXiv:math/0412408}.
+\bibitem{Al} K.~S.~Alexander, \emph{Geodesics, bigeodesics, and coalescence in first passage percolation in general dimension}, \href{https://arxiv.org/abs/2001.08736}{arXiv:2001.08736}.
+\bibitem{ADH} A.~Auffinger, M.~Damron and J.~Hanson, \emph{50 years of first passage percolation}, \href{https://arxiv.org/abs/1511.03262}{arXiv:1511.03262}.
+\bibitem{BM} R.~Basu and M.~Mj, \emph{Geodesic trees and exceptional directions in FPP on hyperbolic groups}, \href{https://arxiv.org/abs/2412.03067}{arXiv:2412.03067}.
+\bibitem{CT} R.~Cerf and M.~Th\'eret, \emph{Weak shape theorem in first passage percolation with infinite passage times}, \href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{HN} C.~D.~Howard and C.~M.~Newman, \emph{Geodesics and spanning trees for Euclidean first-passage percolation}, \href{https://arxiv.org/abs/math/0010205}{arXiv:math/0010205}.
+
+\bibitem{LW} B.~Lemmens and C.~Walsh, \emph{Isometries of polyhedral Hilbert geometries}, \href{https://doi.org/10.1142/S1793525311000520}{J. Topol. Anal. \textbf{3} (2011), 213--241}.
+\bibitem{Co} \emph{Geodesic rays and Busemann functions in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/dd3af2ab063d45182b5fb525c4413c1efb193201/papers/compass-v1/compass.pdf}{Companion manuscript, version~1}.
+\bibitem{Lo} \emph{Growth of fluctuations between arbitrary distances in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/875a0aea36e776523476d1998986d77df3f5dbfc/papers/locks-v1/locks.pdf}{Companion manuscript, version~1}.
+\bibitem{Me} \emph{Geodesics through a site in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/169d7d546973d68fa1e54bc9b4a12d846129bc8f/papers/meridians-v1/meridians.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

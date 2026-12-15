@@ -60,6 +60,8 @@ Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1
 
 [Compass, Theorem A](papers/compass-v1/compass.pdf#page=2) proposes that **any two rays in a prescribed deterministic direction meet infinitely often**, with coalescence for atomless finite edge times. Almost surely there are also directions with disjoint rays. In dimension three they are dense and have Hausdorff dimension at least one and strictly less than two. [Theorems B and C](papers/compass-v1/compass.pdf#page=2) give exact stabilization of passage-time differences in a cone and identify the order of the variance of projected Busemann increments. [Theorem E](papers/compass-v1/compass.pdf#page=18) gives an asymptotic slope for every limiting profile simultaneously.
 
+[Crowns, Theorem A](papers/crowns-v1/crowns.pdf#page=2) proposes one deterministic upper bound on the number of disjoint rays in a direction, valid **simultaneously for all directions** with arbitrary starting sites. In three dimensions every open patch contains a direction with at least three rays with disjoint tails from a given start. For integer-valued finite times there are also directions in every patch with at least three different Busemann functions obtained by following rays. See [Theorems B and C](papers/crowns-v1/crowns.pdf#page=3).
+
 [Lenses, Theorem A](papers/lenses-v1/lenses.pdf#page=2) compares the shape with a family of smooth approximations obtained by giving time $T$ weight $\exp(-hT)$. If $A$ is the standard deviation at distance $r$, $hA$ is of order one and $W/r$ is the radial extent of the symmetric section at height $A/r$, the corresponding second derivative is comparable to $rA/W^2$. [Theorem D](papers/lenses-v1/lenses.pdf#page=22) reduces two-sided quadratic growth of the ordinary shape to a cancellation in a mixed third moment. This cancellation is open.
 
 ## Lean verification
@@ -82,6 +84,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Crowns v1](papers/crowns-v1/crowns.pdf) bounds the number of disjoint rays in one direction, simultaneously over all directions. It describes the functions calibrated by those rays.
 - [Lenses v1](papers/lenses-v1/lenses.pdf) compares the curvature of smooth approximations with tangent sections and gives a mixed moment test for quadratic growth.
 - [Compass v1](papers/compass-v1/compass.pdf) studies rays and passage-time differences in a cone. It gives a variance comparison in longitudinal and transverse directions and bounds on the dimension of directions with disjoint rays.
 - [Meridians v1](papers/meridians-v1/meridians.pdf) proposes that almost surely there are no doubly infinite geodesics in lattice first-passage percolation under the useful-law assumptions. It bounds the probability that a geodesic in a given cone hits a site and estimates the number of sites in the union of minimizing routes between two endpoints. See the [finite checks](checks/meridians.py).
@@ -145,10 +148,11 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Crowns v1](papers/crowns-v1/crowns.pdf) | [TeX](papers/crowns-v1/crowns.tex) · [OTS](papers/crowns-v1/crowns.pdf.ots) · [Report](papers/crowns-v1/report.json) | 2026-12-15 23:34:22 | Pending |
 | [Lenses v1](papers/lenses-v1/lenses.pdf) | [TeX](papers/lenses-v1/lenses.tex) · [OTS](papers/lenses-v1/lenses.pdf.ots) · [Report](papers/lenses-v1/report.json) | 2026-12-15 23:16:23 | Pending |
 | [Compass v1](papers/compass-v1/compass.pdf) | [TeX](papers/compass-v1/compass.tex) · [OTS](papers/compass-v1/compass.pdf.ots) · [Report](papers/compass-v1/report.json) | 2026-12-15 22:37:46 | Pending |
 | [Meridians v1](papers/meridians-v1/meridians.pdf) | [TeX](papers/meridians-v1/meridians.tex) · [OTS](papers/meridians-v1/meridians.pdf.ots) · [Report](papers/meridians-v1/report.json) | 2026-12-15 22:19:10 | Pending |
-| [Locks v1](papers/locks-v1/locks.pdf) | [TeX](papers/locks-v1/locks.tex) · [OTS](papers/locks-v1/locks.pdf.ots) · [Report](papers/locks-v1/report.json) | 2026-12-15 21:49:51 | Pending |
+| [Locks v1](papers/locks-v1/locks.pdf) | [TeX](papers/locks-v1/locks.tex) · [OTS](papers/locks-v1/locks.pdf.ots) · [Report](papers/locks-v1/report.json) | 2026-12-15 21:49:51 | 980330 |
 | [Levels v1](papers/levels-v1/levels.pdf) | [TeX](papers/levels-v1/levels.tex) · [OTS](papers/levels-v1/levels.pdf.ots) · [Report](papers/levels-v1/report.json) | 2026-12-15 20:49:11 | 980323 |
 | [Ramp v1](papers/ramp-v1/ramp.pdf) | [TeX](papers/ramp-v1/ramp.tex) · [OTS](papers/ramp-v1/ramp.pdf.ots) · [Report](papers/ramp-v1/report.json) | 2026-12-15 19:46:07 | 980319 |
 | [Palm v1](papers/palm-v1/palm.pdf) | [TeX](papers/palm-v1/palm.tex) · [OTS](papers/palm-v1/palm.pdf.ots) · [Report](papers/palm-v1/report.json) | 2026-12-15 18:13:06 | 980313, 980314 |
@@ -209,6 +213,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+acba1a17ed68ca289b8b803aeab08adc2d957aa7dc132219c90dbc1ebddb953b  papers/crowns-v1/crowns.pdf
 110dc4139714c11e5f25ceb00b85a6291c373be802f3b80509f68307409eeff3  papers/lenses-v1/lenses.pdf
 d013febfbcb04172002066cf5570750d7fc5ad9cf7a6796f615756f499013c84  papers/compass-v1/compass.pdf
 ac8f9a54e0d0f3cfbde5a865c48128846ebc2f1a86f71a0a30ad4376bfc1d2f2  papers/meridians-v1/meridians.pdf
