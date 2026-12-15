@@ -1,0 +1,883 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={The midpoint problem for isotropic first-passage percolation}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small The midpoint problem for isotropic first-passage percolation}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\bd}{\partial}
+\newcommand{\vtx}{\mathfrak h}
+\newcommand{\rootgrid}[1]{\lfloor #1\rfloor_*}
+\newcommand{\W}{\mathcal W}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\Pol}{\mathcal L}
+\newcommand{\uP}{P_{\rm u}}
+\newcommand{\lP}{P_{\rm l}}
+\newcommand{\Ucost}{R_{\rm u}}
+\newcommand{\Lcost}{R_{\rm l}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\pin}{\mathcal B}
+\newcommand{\clball}[2]{\overline{B}(#1,#2)}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\Logg}{\mathcal L}
+\newcommand{\err}{\mathcal E}
+\newcommand{\vt}{\vartheta}
+\newcommand{\oscost}{\Phi}
+\newcommand{\PM}{\mathsf M}
+\newcommand{\PG}{\mathsf G}
+\newcommand{\PALL}{\mathsf A}
+\newcommand{\piv}{\mathsf P}
+\newcommand{\lft}{E^-}
+\newcommand{\rgt}{E^+}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\sigs}{\mathscr B}
+\newcommand{\sgnct}{\mathcal P}
+\newcommand{\midlaw}{\mathcal M}
+\newcommand{\Fhit}{\mathcal J}
+\newcommand{\fin}{\mathcal V}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE The midpoint problem for isotropic\\[4pt]
+          first-passage percolation\par}
+\end{center}
+\begin{abstract}
+Let $a(n)^2$ be the variance of passage time over distance $n$ in a smooth isotropic Gaussian metric in three dimensions. We estimate the chance that a geodesic between two prescribed points at distance $2n$ meets the unit ball at their midpoint. We obtain $1/(n a(n))$ up to subpower factors. When the direction can vary the answer becomes $1/a(n)^2$, and doubly infinite geodesics are excluded. We use proposed estimates in companion manuscripts. Weak convergence alone gives no information at the resolution of a fixed ball. We use it at a fixed ratio of distances and prove bounds that can be multiplied over independent regions. For the lower bound a comparison on the outer region has to force the path through a much smaller target while allowing fresh choices in the middle.
+\end{abstract}
+\tableofcontents
+
+\section{A ball in the original metric}\label{intro}
+
+In $\R^3$ let $\tau$ be the minimum cost of a path between two points, where cost is the integral against Euclidean arclength of the density
+\[
+                               \sigma(f*\W).
+\]
+Here $\W$ is Gaussian white noise, $f$ is a smooth nonnegative radial function of positive integral supported in the unit ball, and $\sigma$ is positive, bounded and bounded away from zero. Assume that $\sigma$ has two bounded continuous derivatives and $\sigma'$ has one strict sign. Normalize the time constant to one, and use constants $0<m<1<M$ bounding the normalized density from below and above. For $e$ a unit vector write
+\[
+      a(n)=\svar{\tau(0,ne)},\qquad
+      w(n)=\sqrt{n a(n)},\qquad \vt(n)=w(n)/n .
+\]
+We call a curve a geodesic if it minimizes cost between its endpoints. Write $B_R$ for the closed ball of radius $R$ about the origin. Take a nonempty compact $E\subset\Sph^2$ and let $N=N(n,E)$ be the largest size of a subset of $E$ with mutual Euclidean separations at least $\vt(n)$.
+
+\begin{main}\label{main}
+Let $\PM(n,R,E)$ be the event that for some $e\in E$ \emph{every} geodesic from $-ne$ to $ne$ meets $B_R$. Let $\PG(n,R,E)$ be the event that some geodesic with endpoints $P,Q$ satisfies
+\[
+          n\le |P|,|Q|\le 2n,\qquad
+          (Q-P)/|Q-P|\in E
+\]
+and meets $B_R$. Set
+\[
+                  p=\min\{1,N R^2/w(n)^2\}.
+\]
+For each $\eps>0$ and all sufficiently large $n$, uniformly in $E$ and $1\le R\le w(n)$,
+\begin{equation}\label{result}
+           n^{-\eps}p\le \PP(\PM(n,R,E))
+                \le \PP(\PG(n,R,E))\le n^\eps p .
+\end{equation}
+\end{main}
+
+For a single direction the probability at $R=1$ is $n^{o(1)}/(n a(n))$. In particular this estimate applies to a prescribed pair without any averaging in the endpoints. For all directions the probability is
+\begin{equation}\label{all}
+            \PP(\PG(n,1,\Sph^2))=n^{o(1)}/a(n)^2,
+\end{equation}
+and the same holds for $\PM$. Indeed $N(n,\Sph^2)\asymp n/a(n)$. We use the proposed power bounds of~\cite{Pu}, in particular $a(n)\ge c n^\alpha$ for some $\alpha>0$.
+
+\begin{main}\label{bi}
+Almost surely there is no doubly infinite geodesic, that is, a curve parametrized by arclength on $\R$ whose restriction to every finite interval minimizes cost.
+\end{main}
+
+To see this, any two points on such a curve at arclength separation $L$ must be at distance at least $mL/M$. Both ends therefore escape to infinity. If the curve enters the unit ball, cutting at visits to the sphere of radius $n$ on either side gives the event in~\eqref{all} for every large $n$. Its probability tends to zero. A countable cover by translates of the unit ball suffices.
+
+\paragraph{The fluctuation problem.}
+If $E$ has Minkowski dimension $d_E$ and $a(n)=n^{\chi+o(1)}$, the decay power for unit targets is
+\[
+                  1+\chi-\tfrac12 d_E(1-\chi).
+\]
+For the value $7/29$ suggested by Oliveira~\cite{O}, the predicted powers for one direction, a great circle and the entire sphere are $36/29$, $25/29$ and $14/29$. Conversely, establishing any one of these three powers would give $a(n)=n^{7/29+o(1)}$. We do not obtain a numerical exponent.
+
+\paragraph{Earlier work.}
+For Riemannian first-passage percolation see LaGatta and Wehr~\cite{LW}. The planar lattice midpoint problem of Benjamini, Kalai and Schramm was treated by Damron and Hanson~\cite{DH} under a differentiability hypothesis and by Ahlberg and Hoffman~\cite{AH}. For quantitative bounds see Dembin, Elboim and Peled~\cite{DEP}. For planar geodesic geometry see also Armstrong and Bou-Rabee~\cite{ABG}. In general dimension Alexander~\cite[Theorems~1.3 and~1.6]{A} derives nonexistence of doubly infinite geodesics and bounds on site probabilities under hypotheses on curvature and fluctuations. Our direction count follows Newman's heuristic as discussed in~\cite{A,BHS}. The second moment involves the question studied for exponential last-passage percolation by Bal\'azs, Basu and Bhattacharjee~\cite{BBB}, of two geodesics with different directions visiting the same site.
+
+\paragraph{Dependence and strategy.}
+We take the growth and convergence results of~\cite{Pu} and the results in directed limits of~\cite{Mi} as manuscript inputs. They are proposed proofs. In particular we need the conclusion of Corollary~5.4 of~\cite{Mi} for \emph{all} endpoints in a compact set and with a tolerance on the cost. We use the typical cut argument of~\cite{Sw} and a relative form of the small interval estimate in~\cite{Mi}.
+
+Fix a large ratio $k$, and put $u=r/k$. Use a longitudinal coordinate along a chosen direction. We inspect two strips, from depth $u$ to depth $r$ on either side of the origin, leaving small gaps to keep successive inspections independent. We need probability estimates of order
+\begin{equation}\label{ratio}
+                              w(u)^2/w(r)^2 .
+\end{equation}
+For an upper bound we prove that a path hitting the target must pass a test with at most this probability times $k^\eps$ on most scales. The test only compares costs on the two strips. For a lower bound we construct a different test, of probability at least a constant times~\eqref{ratio}, which forces \emph{all} minimizers into a smaller pair of endpoint balls. This must work for many possible environments still to be supplied between the strips. The lower bound is the longer part of the proof.
+
+\section{Estimates before taking limits}\label{physical}
+Theorems~A and~B of~\cite{Pu} give constants $0<\alpha<\beta<1/3$ such that
+\begin{equation}\label{powers}
+ c(t/s)^\alpha\le a(t)/a(s)\le C(t/s)^\beta
+              \quad(t\ge s\gg1),\qquad
+             \ps{\tau(0,te)-t}\le C a(t),
+\end{equation}
+where $\ps X=\inf\{b>0:\E\exp(|X|/b)\le2\}$. In coordinates $(t,x)\in\R\times\R^2$ with first axis $e$, the laws of
+\begin{equation}\label{field}
+   \frac{\tau((rs,w(r)x),(rt,w(r)y))-r(t-s)}{a(r)}
+                         \qquad(s<t)
+\end{equation}
+are tight for local uniform convergence as $r\to\infty$. Each subsequential limit $D$ is a directed field as in~\cite{Mi}. Write
+\[
+    q(t)=\svar{D_{0,t}(0,0)},\qquad W(t)=\sqrt{tq(t)} .
+\]
+Along that subsequence $a(rt)/a(r)\to q(t)$ and $w(rt)/w(r)\to W(t)$, locally uniformly for $t>0$. Thus $q(1)=W(1)=1$ and the powers in~\eqref{powers} apply to $q$ at all scales. In $D$ we call time $s$, cost $q(s)$ and space $W(s)$ the units of $s$.
+
+\paragraph{Conventions.}
+Constants $c,C$ can change, with dependence on the model understood. Further dependences are indicated as needed. Put $\Logg(x)=1+\log(2+x)$. We use completed probability spaces. On bounded sets of endpoints, minimizing curves in a closed convex region containing them exist by compactness, since a chord bounds arclength and weighted length is lower semicontinuous under uniform convergence of curves with a common Lipschitz bound. These facts apply jointly in the density with local uniform convergence. The minimum costs are Lipschitz in the endpoints by the bound $M$. Existence of a minimizer avoiding $B_R$ can be tested using distance at least $R+1/j$ from zero for some integer $j$. For each $j$ this is a closed test in the density and endpoints on compact ranges by the same compactness. This proves measurability for the quantifiers in Theorem~\ref{main} by projection.
+
+\subsection{Cells and large chords}
+
+We give two consequences of~\eqref{powers}. At gap $s\gg1$ take two transverse squares of side $w(s)$ with centers at transverse distance at most $C_0 s$. Then
+\begin{equation}\label{cells}
+       \left\|\sup_{P,Q}\big|\tau(P,Q)-|Q-P|\big|\right\|_{\psi_1}
+                                           \le C_{C_0}a(s)
+\end{equation}
+where $P,Q$ range over the two squares. This is the first cell estimate of~\cite[Lemma~2.1]{B}. We recall the proof since we use it over many physical scales. Project onto the center chord direction. Extend the chord in both directions by $s/8$. The two connections to the extended endpoints have costs bounded above by their projected lengths plus errors of exponential norm $C a(s)$. For instance, for a connection starting at a fixed point, use centers of successive dyadic subdivisions of the target square. At generation $j$ move the center back by $2^{-j}$ times the vector from the start to the original center. At generation zero this is the starting point. Parent to child steps have length comparable to $2^{-j}s$ and transverse offset at most $C2^{-j}w(s)$. Their excess lengths sum to at most $C a(s)$. The maximum absolute cost error in generation $j$ has exponential norm at most $C(1+j)2^{-j\alpha}a(s)$ by the union bound. Stop at bounded length and use $M$ for the last step. Subtract the costs of both connections from the trip between the extended endpoints. This gives the lower bound. For the upper bound shorten the center chord by $s/8$ at both ends and add the two connections. Projections telescope and the error between the projection and $|Q-P|$ is at most $C a(s)$.
+
+For large $n$, on a ball of radius $n^3$ the bound
+\begin{equation}\label{rough}
+            \big|\tau(P,Q)-|Q-P|\big|\le C_D\Logg(n) a(|Q-P|)
+\end{equation}
+holds simultaneously at all sufficiently large separations with failure probability at most $n^{-D}$ for any fixed $D$. Use a unit mesh,~\eqref{powers} and the density bounds. We take $D$ large, for instance $100$.
+
+On this event, on any geodesic in the ball, the direction of the chord of a subarc of arclength $s$ differs from the direction of the full chord by at most
+\begin{equation}\label{angle}
+                        C\sqrt{\Logg(n)}\,\vt(s)
+                              \qquad(s\gg1).
+\end{equation}
+Indeed double the subarc successively, with a possible last shorter enlargement. In an enlargement to length at most $2s$ the sum of the lengths of its three chords at the ends of the subarc exceeds the full enlarged chord length by at most $C\Logg(n)a(s)$, by~\eqref{rough} with bounded lengths absorbed. This difference is the sum of the losses on projection onto the enlarged chord. The original chord has length at least $ms/M$. Sum the resulting angle bounds by~\eqref{powers}.
+
+In particular, when a geodesic points within a small fixed angle of the first axis, any subarc of arclength at least $h_n=\Logg(n)^{C_1}$ has forward displacement at least a constant times its arclength, for $C_1$ sufficiently large. This statement concerns the direction of the full chord. It implies that all visits to one transverse plane are within arclength $h_n$ of one another and that backtracking at the endpoints in depth is at most $h_n$.
+
+\subsection{Changing plane costs}
+
+For the upper bound we use the following local version of the metric. Given $r\in[n^\eta,n]$ with fixed $\eta>0$ and $u=r/k$, $k\ge4$ fixed, take passage from the plane at $u+4$ to the one at $r-4$, confined to
+\begin{equation}\label{tube}
+            u+4\le t\le r-4,\qquad |x|\le\Logg(n)^4 w(r) .
+\end{equation}
+Reflect the construction on the other side. On~\eqref{rough}, for all transverse positions within $C_k w(r)$ at the two ends these costs differ by at most $C h_n$ from the unrestricted costs at planes $u,r$ with the same positions. Indeed for one comparison add short vertical segments. For the other, move both endpoints into the strip by $2h_n+10$ and join them optimally, connecting vertically at the ends. The geodesic stays in the strip by~\eqref{angle}. It stays in the transverse tube by the triangle excess bound of~\eqref{rough}, which bounds deviation from its chord by $C\sqrt{\Logg(n)}w(r)$. We can use the same comparison with the whole strip, or a half-space obtained by deleting the outer boundary, and with fixed bounded shifts of the faces preserving the depth order. By~\eqref{powers} the error divided by $a(r)$ tends to zero. Consequently all these versions converge on compact sets of positions to the same pair of limit layers along any subsequence giving~\eqref{field}. For the lower bound the comparison is used with $n=r$.
+
+For later use the geodesics of the metric confined to $[-r,r]$ with arbitrary endpoints at the faces of transverse norm at most $B w(r)$ stay within $C_B w(r)$ of the axis with probability at least $9/10$, uniformly for all large $r$ and fixed $B$. Here one needs a constant without a logarithm. To see it, the confined costs are at most $2r+C_B a(r)$ simultaneously with probability at least $99/100$ by the comparison and~\eqref{cells}. Every position $P$ on a competing path lies within distance $C r$ of the origin. Extend the path to fixed axial points at depths $\pm C' r$ with $C'$ large. By~\eqref{cells}, with failure at most $1/100$ this costs at most $2C'r+C_B'a(r)$ in total. In the region $j w(r)\le |x|\le (j+1)w(r)$ a trip via $P$ has chord excess at least $cj^2 a(r)$. Cover the region by $C(1+j)^C$ boxes of transverse width $w(r)$ and depth $c r/(1+j)$. Each box is within $Cw(r)$ of the line from either extended endpoint to its center. The dyadic connection proof of~\eqref{cells} applies to these boxes, since transverse offsets of the steps after projection are bounded by $C2^{-i}w(r)$ in generation $i$. Thus the chance of such an excess for a trip of the indicated cost is at most $C(1+j)^C\exp(-cj^2)$ for large $j$. Sum over $j$.
+
+\section{Control on most pairs of strips}\label{annuli}
+
+For the upper bound we fix a direction $e$ and study any geodesic witnessing $\PG$ whose chord direction is within $\vt(n)$ of $e$. Use $e$ as the first coordinate direction. A global bound with a power of $\log n$ at every scale would not suffice. The following estimate replaces it by a power of $\log k$ on most of the scales with ratio $k$.
+
+Fix $0<\eta<1/10$ and a large dyadic integer $k$. Take
+\begin{equation}\label{scales}
+          r_i=(n/4)k^{-i},\qquad 0\le i\le J,\qquad
+                          w(r_i)\ge n^\eta R .
+\end{equation}
+Stop before the first failure of this last inequality, so $w(r_J)\le C_k n^\eta R$ if there is at least one scale. Stop also before falling below the fixed threshold of~\eqref{powers}, which cannot be the first obstruction for large $n$. We can suppose $J\ge1$. Otherwise $R/w(n)\ge c_k n^{-\eta}$ and the probability bounds with losses below follow by increasing constants. All retained $r_i$ exceed $n^\eta$ for large $n$.
+
+On~\eqref{rough} the endpoints of the geodesic lie beyond the planes $\pm n/4$ on their respective sides. Indeed the chord from each endpoint to a visit to $B_R$ has length at least $n-R$ and points, with the appropriate orientation, within $o(1)$ of $e$ by~\eqref{angle}. Denote the transverse position at the first visit to depth $s$ by $X_s$. In particular $|X_0|\le C(R+h_n)$. This follows from the subarc estimate between the visit to $B_R$ and the crossing of the zero plane.
+
+\begin{lemma}\label{regular}
+For $k$ sufficiently large depending on $\eta$ there is $P_k=\Logg(k)^C$, with $C$ independent of $k$, such that the following holds with failure probability at most $C n^{-20}$ for this fixed $e$. Except at at most $\eta\log n/\log k$ indices $0\le i<J$, put $r=r_i$ and $u=r_{i+1}$. Simultaneously for all the geodesics just described,
+\begin{align}
+  |X_{\pm r}|&\le P_k w(r),\qquad |X_{\pm u}|\le P_k w(u),\label{outerbounds}\\
+  \tau((-u,X_{-u}),(u,X_u))&\ge 2u-P_k a(u).\label{lowercore}
+\end{align}
+Also for every $|z|\le \Logg(k)^{C_2}w(r)$,
+\begin{equation}\label{uppercore}
+                      \tau((-u,z),(u,z))\le 2u+P_k a(u).
+\end{equation}
+The exponent $C_2$ may be prescribed after choosing $C$ for~\eqref{outerbounds}. The exponent in~\eqref{uppercore} may then be enlarged.
+\end{lemma}
+
+\begin{proof}
+Use dyadic depths $s_j=(n/4)2^{-j}$ for $0\le j\le l$, ending with $s_l\in[n^\gamma,2n^\gamma)$, where $0<\gamma<\eta\alpha/4$. We first explain the random bounds needed at these depths.
+
+For each $j\ge1$ use the planes at $s_j,2s_j,4s_j$ and their reflections, working separately on each side. Let $U_j\ge1$ be the least such bound on the absolute errors of the costs between any two of the three planes for endpoints $x,y$ with transverse norms at most $n^2$ and transverse slope of norm at most one,
+\begin{equation}\label{U}
+           U_j a(s_j)\Logg\big((|x|+|y|)/w(s_j)\big)^{C_0}.
+\end{equation}
+Here the error is relative to the Euclidean chord. For the definition, restrict the costs on the positive side to depths in $[s_j/2,5s_j]$ and likewise on the negative side. These variables are independent within each residue class modulo six, by the range of the convolution. On~\eqref{rough} all indicated costs are unchanged. Indeed~\eqref{angle} on the relevant subarcs excludes excursions of the necessary size.
+
+Uniformly in $j,n$, $\PP(U_j>t)\le C\exp(-ct^c)$. For unrestricted costs sum~\eqref{cells} on the transverse grid, taking $C_0$ large enough to sum over both labels. To estimate the chance that the restriction matters, any exit has deterministic excess length at least $c s_j$ since both endpoints are at least $s_j/2$ from the boundary and the slope is bounded. An unrestricted geodesic leaving this larger strip thus entails an absolute error at least $c' s_j$ on one of three chords, all of lengths at most $C s_j$. Use~\eqref{powers} on a unit mesh of the positions, with bounded lengths absorbed, for an upper bound $C n^C\exp(-c s_j^{1-\beta})$. This is stretched exponential in $s_j$ since $s_j\ge n^\gamma$. The restricted errors are deterministically at most $C s_j$. This proves the tail assertion.
+
+We next show how these variables bound the positions. Work on one side and write
+\[
+  Y_j=\frac{|X_{s_j}-X_0|}{w(s_j)},\qquad
+  v_j=\frac{X_{2s_j}-X_{s_j}}{s_j},\qquad A_j=\frac{|v_j|}{\vt(s_j)}
+                                  \quad(j\ge1)
+\]
+with $Y_0$ defined also. The same proof works with negative depths. By~\eqref{angle} all $Y_j,A_j$ are at most $C\Logg(n)$ and $|v_j|\le1$. For this use of~\eqref{angle}, the arclength between the planes is at least their separation and at most a constant times it.
+
+Fix a dyadic index $h$ with $w(s_h)\ge n^\eta R$ and $s_h\ge n^\eta$. For a sequence $F$ use the norm
+\[
+                    \|F\|_h=\max_j 2^{-\delta |j-h|}|F_j|,
+                    \qquad 0<\delta<\alpha/10 .
+\]
+For $j\ge2$ compare the sum of costs at the three successive planes to the chord across them. By uniform convexity of $v\mapsto\sqrt{1+|v|^2}$ on the unit ball, the Euclidean excess is at least $c s_j|v_j-v_{j-1}|^2$. The actual subpath realizes each of these costs. Using~\eqref{U} and
+\[
+    \Logg(|X_0|/w(s_j))\le C(1+|j-h|),
+\]
+we obtain, for every $\rho>0$,
+\begin{align}
+  D_j:=\frac{|v_j-v_{j-1}|}{\vt(s_j)}
+     &\le C\sqrt{U_j}
+       \big(1+|j-h|+\Logg(Y_j+Y_{j-1}+Y_{j-2})\big)^{C_0}\notag\\
+     &\le C_\rho\big(U_j+(1+|j-h|)^{2C_0}\big)
+                                +\rho(Y_j+Y_{j-1}+Y_{j-2}).\label{delta}
+\end{align}
+Sum the slope differences from $v_1$ towards the center. In the other direction sum displacements from $X_{s_l}$. By~\eqref{powers}, with $c_1=\min((1-\beta)/2,(1+\alpha)/2)>\delta$,
+\begin{align*}
+ A_j&\le C2^{-c_1(j-1)} A_1+
+                      C\sum_{i=2}^j 2^{-c_1(j-i)}D_i ,\\
+ Y_j&\le C2^{-c_1(l-j)}Y_l+
+                      C\sum_{i=j+1}^l 2^{-c_1(i-j)}A_i .
+\end{align*}
+In the weighted norm the sums cost a fixed factor. Choosing $\rho$ small in~\eqref{delta} and absorbing gives
+\begin{equation}\label{weighted}
+ \|Y\|_h+\|A\|_h\le C\big(1+\|U\|_h+
+                 \Logg(n)(2^{-\delta h}+2^{-\delta(l-h)})\big).
+\end{equation}
+
+Call an index $h$ good if the right hand side is at most $\Logg(k)^C$ with a sufficiently large fixed power. At a good index~\eqref{outerbounds} holds for that face. When $s_h=u$, sum~\eqref{U} along the path from $u$ down to $s_l$ on both sides. Each step costs at least its depth minus its error. At $j>h$ the error divided by $a(u)$ is at most
+\[
+                  C\Logg(k)^{C'}2^{-(\alpha-\delta)(j-h)}
+                                            (1+j-h)^{C'} ,
+\]
+using~\eqref{weighted} in the logarithm. The missing depth is at most $2s_l=o(a(u))$. For the upper bound sum instead at the constant transverse position $z$ and bridge the central interval at cost $2Ms_l$. The extra term in the logarithm is at most $C\Logg(k)$ by~\eqref{powers}. This proves~\eqref{lowercore} and~\eqref{uppercore} at the stated good indices.
+
+Finally the two boundary terms in~\eqref{weighted} can spoil only $O(\log\log n)$ indices. For $H=\Logg(k)^{C_3}$, the number with $\|U\|_h>H$ is bounded by the sum of
+\[
+           V_j=\one_{\{U_j>H\}}\big(1+C_\delta\log(U_j/H)\big)_+ .
+\]
+For each fixed $L$ and all sufficiently large $k$,
+$\E\exp(L\log k\, V_j)\le1+k^{-2}$ by the stretched exponential tail, choosing $C_3$ sufficiently large. This follows also by summing on $2^b H<U_j\le 2^{b+1}H$ for $b\ge0$. Use exponential Markov in the six residue classes with $L$ large in terms of $\eta$. Since $l\le C\log n$, the probability of more than $\eta\log n/(4\log k)$ such indices is at most $C n^{-20}$. Each bad face affects at most two successive strip pairs. This finishes the proof.
+\end{proof}
+
+\section{An independent test for passing near the origin}\label{inspect}
+
+Write $E^-(x,z)$ and $E^+(v,y)$ for the costs in the reflected and positive tubes~\eqref{tube}, with positions listed in increasing order of depth. Let $P_k$ be the bound on endpoint positions in Lemma~\ref{regular}. Choose $L_k=\Logg(k)^{C_2}$ with $C_2$ large depending on the exponent of $P_k$, and $Q_k=\Logg(k)^{C_3}$ large enough for the cost errors, in this order.
+
+On the two tubes define the event that there exist
+\begin{equation}\label{witness}
+   |x|,|y|\le P_k w(r),\qquad |z|,|v|\le P_k w(u)
+\end{equation}
+such that
+\begin{equation}\label{test}
+ E^-(x,z)+E^+(v,y)
+     \le\min_{|b|\le L_k w(r)}\big(E^-(x,b)+E^+(b,y)\big)+Q_k a(u).
+\end{equation}
+On the good indices of the preceding lemma the event is necessary for the geodesic. Use its four plane positions on the left. The true cost in the middle is at least~\eqref{lowercore}. On the right one may use any $b$ with the connection~\eqref{uppercore}. The tube comparisons cost $O(h_n)=o(a(u))$.
+
+\begin{lemma}\label{testprob}
+For every $\rho>0$, all sufficiently large fixed $k$ and then all sufficiently large $n$, at each index in~\eqref{scales} with $i<J$,
+\begin{equation}\label{passing}
+            \PP\{\text{\eqref{witness}--\eqref{test} hold}\}
+                          \le k^\rho w(u)^2/w(r)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If the estimate fails along a sequence, pass to a limit~\eqref{field} at scale $r$. Put $h=1/k$. After division by $a(r)$ and cancellation of the common depths we have a closed test on two continuous fields on compact sets. Indeed a sequence of witnesses has a convergent subsequence, and the minimum over a ball is continuous as its radius varies through positive values. The upper limit of probabilities is bounded by the probability of the same test for $D_{-1,-h},D_{h,1}$, with the three units $w(r),w(u),a(u)/a(r)$ replaced by $1,W(h),q(h)$.
+
+Use the whole field $D$ to evaluate this probability. With failure at most $C k^{-10}$ the following comparisons hold simultaneously for all the allowed positions. In both half trips from the outer endpoints to zero, changing the inner face from time $\pm h$ to time zero at the same transverse position costs at most $\Logg(k)^C q(h)$ in absolute value. Indeed cut at $\pm 2h$, using the minimizing position of either trip for the other. The terminal displacement bound~\cite[(2.4)]{Mi} gives at most $\Logg(k)^C W(h)$ on the short segment. Use the correction bound~\cite[(2.3)]{Mi} and the kinetic cost. The same argument bounds the cost of changing $z$ or $v$ in~\eqref{witness} to zero, since each is within $P_k W(h)$ of zero. Moreover the middle position of every full optimizer for $x,y$ has norm at most $L_k$, by the same correction bound and the kinetic excess, with $C_2$ sufficiently large.
+
+Thus the test implies that some trip with the allowed endpoints can pass through zero at time zero with cost within $\Logg(k)^C q(h)$ of optimal. By~\cite[Corollary~5.4]{Mi} this has probability at most $C_\rho k^{\rho/2} W(h)^2$. By~\eqref{powers} the discarded probability is smaller. Take $k$ large to get strictly less than $k^\rho W(h)^2$. This contradicts the assumed failure.
+\end{proof}
+
+\subsection{Multiplying the tests}\label{multiply}
+
+Set $\delta=R/w(n)$ and let $G_e$ mean that a path as in $\PG$ exists with chord direction within $\vt(n)$ of $e$. We claim that for every $\epsilon>0$,
+\begin{align}
+  \PP(G_e)&\le n^\epsilon\delta^2,\label{singleup}\\
+  \PP(G_e\cap G_{e'})&\le n^\epsilon\delta^2
+       \big(\delta^2+(1+j)^{-2-c}\big),\quad
+      j=|e-e'|/\vt(n),\quad |e-e'|\le 1/2 ,                 \label{pair}
+\end{align}
+where $c>0$ is fixed. Here $G_e$ imposes just the given directional constraint and does not depend on $E$.
+
+For one direction the tests use independent white noise since their tubes have gaps of eight in depth. The product of the bounds in~\eqref{passing} over any consecutive list $l\le i<m$ is
+\[
+          k^{(m-l)\rho} w(r_m)^2/w(r_l)^2 .
+\]
+Omitting at most $\eta\log n/\log k$ indices costs a factor at most $n^{C\eta}$ since each ratio is bounded below by $k^{-C}$. Summing over the choices costs at most $2^J\le n^{\log 2/\log k}$. The error $C n^{-20}$ can be added just once. Use $w(r_0)\asymp w(n)$, $w(r_J)\le C_k n^\eta R$ and $J\le\log n/\log k$. Choose $\eta,\rho$ sufficiently small and then $k$ sufficiently large. This proves~\eqref{singleup}.
+
+For two directions use both tests starting at $i=0$ and continuing as long as
+\begin{equation}\label{separate}
+           |e-e'|\ \ge\ 100 k\,\Logg(n)^4\vt(r_i).
+\end{equation}
+Let $m$ be the first failing index, or $J$ if none fails. For $i<m$ all the noise regions for one direction are disjoint from all those for the other. Indeed every such region is in the two cones about its axis of angular radius at most $|e-e'|/10$, including the unit range enlargement. Opposite signs are separated too by the cap condition. At indices after $m$ use just the first direction, omitting $m$ itself when $m<J$. These inner regions have radius at most $2r_m/k$ while the preceding ones have radius at least $r_m$. Thus the entire selected collection is independent.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[level,dashed] (0,0) circle (1.45);
+\draw[level,dashed] (0,0) circle (.5);
+\foreach \s in {1,-1}{
+\begin{scope}[xscale=\s,yscale=\s]
+\fill[outward!24] (1.47,-.22) rectangle (4.38,.22);
+\fill[outward!24] (4.5,-.4) rectangle (6.2,.4);
+\draw[outward,thin] (0,0)--(6.45,0);
+\fill[outward!24] (.17,-.085) rectangle (.46,.085);
+\begin{scope}[rotate=21]
+\fill[inward!27] (1.47,-.22) rectangle (4.38,.22);
+\fill[inward!27] (4.5,-.4) rectangle (6.2,.4);
+\draw[inward,thin] (0,0)--(6.45,0);
+\end{scope}
+\end{scope}}
+\fill (0,0) circle(1.7pt);
+\node[right,outward] at (6.2,.28){$e$};
+\node[right,inward] at (5.9,2.4){$e'$};
+\node[level,above] at (0,1.52){one omitted pair};
+\draw[level,->] (-.25,1.52)--(-.68,.74);
+\end{tikzpicture}
+\caption{For the joint upper bound, inspect both directions where their tubes separate. Skip one scale and use a single direction further in. The drawing shows a section through the two axes and exaggerates the widths.}
+\label{fig:two}
+\end{figure}
+
+Compared with the first product we gain a factor $w(r_m)^2/w(r_0)^2$, up to the same powers with at most doubled exponents and a constant for the skipped index. When $m=J$ this factor is at most $C_k n^{2\eta}\delta^2$. Otherwise, failure of~\eqref{separate} gives
+\[
+  j\le C_k\Logg(n)^4(n/r_m)^{(1-\alpha)/2},\qquad
+  \frac{w(r_m)^2}{w(n)^2}
+     \le C(r_m/n)^{1+\alpha}
+     \le C_k\Logg(n)^C(1+j)^{-2(1+\alpha)/(1-\alpha)} .
+\]
+This proves~\eqref{pair} by the same choices of parameters. In the case $J<1$ mentioned above, both claims follow from the $\delta^4$ term alone by taking $\eta<\epsilon/5$. Covering $E$ with $N$ balls of radius $\vt(n)$ proves the upper bound in Theorem~\ref{main}.
+
+It remains to show that, for a single prescribed $e$ and every $\eps>0$,
+\begin{equation}\label{goal}
+   \PP\{\text{every geodesic from $-ne$ to $ne$ meets }B_R\}
+                                    \ge n^{-\eps}R^2/w(n)^2 .
+\end{equation}
+We will use~\eqref{pair} only after proving this bound.
+
+\section{What the outside strips have to do}\label{task}
+
+We explain the idea in a directed field before specifying the physical costs. In the units of the outer distance take $h=1/k$. For endpoints $x,y$ and positions $z,v$ at times $-h,h$ write
+\[
+    E(x,z)=D_{-1,-h}(x,z),\qquad F(v,y)=D_{h,1}(v,y),\qquad
+    H_{x,y}(z,v)= E(x,z)+\frac{|v-z|^2}{4h}+F(v,y).
+\]
+The middle has been replaced by kinetic cost. Put $g(t)=\Logg(t)^p$ with a fixed sufficiently large power. Use a power at least as large as in the pin estimate of~\cite[\S4]{Mi} and the local correction bound there. The letters $A,B,K$ below denote fixed constants. Think of $A$ as large, $B$ as much larger and $K$ as a large power of $\Logg(B)$.
+
+\begin{proposition}\label{outside}
+There exist arbitrarily large $B$ with $A$ fixed, $K=\Logg(B)^{C_*}$ and $C_*$ fixed, with the following property. For all sufficiently small dyadic $h>0$ and each directed limit there is a deterministic $d\ge0$, bounded by a constant depending on $B$, such that the following event has probability at least $c_B W(h)^2$. The constant $c_B>0$ is independent of $h$ and the law of the limit.
+
+For $E$ and $F$ separately, denoting either by $V$, we have
+\begin{align}
+ V(x,y)&\ge \frac{|x-y|^2}{2(1-h)}-d-\tfrac14\sqrt K\, g(|x|+|y|)
+                                           &&\text{for all }x,y,\label{elow}\\
+ V(x,y)&\le -d+\tfrac14\sqrt K
+                                           &&\text{if }|x|,|y|\le A+1.\label{ehigh}
+\end{align}
+For every $|x|,|y|\le B+1$ and $\max(|z|,|v|)\ge (B/2)W(h)$,
+\begin{equation}\label{barrier}
+ H_{x,y}(z,v)\ \ge\
+       \min_{|z'|,|v'|\le (A/2) W(h)}\big(E(x,z')+F(v',y)\big)
+          +8K q(h) g\left(\frac{|z|+|v|}{W(h)}\right).
+\end{equation}
+\end{proposition}
+
+The event in Proposition~\ref{outside} only sees the outside layers. To understand the last inequality, insert any middle cost with lower bound
+\[
+         |v-z|^2/(4h)+d_0-K q(h)g((|z|+|v|)/W(h))
+\]
+and upper bound $d_0+K q(h)$ for small endpoints of norm at most $A W(h)$. The number $d_0$ can have either sign and need not be known. Then no optimal trip with the indicated outer endpoints can use a large $z$ or $v$. The allowance for $d_0$ lets us repeat the argument. Each pair of outside strips can be unusually fast without invalidating the estimates needed in the next comparison.
+
+The proof occupies Sections~\ref{typical}--\ref{force}. We first give a stability estimate for a single reference trip. It is important to control alternatives with a small \emph{cost} error even though a trip chosen using just the outside may have no obvious spatial relation to the reference.
+
+\section{A cut sampled along a reference trip}\label{typical}
+Work in $D$. Denote the reference geodesic from $(-3/4,0)$ to $(3/4,0)$ by $P$ and its action by $V_*$. Let $t$ be uniform on $[-1/20,1/20]$, independently. Allow conditioning on an event $\mathcal B$ of the field outside $[-1/4,1/4]$ with probability at least $p_0>0$. Write $\PP_*,\E_*$ for this conditional law and expectation. All constants in the next lemma will be independent of $p_0$ except for the threshold on $h$.
+
+Write $\kin_l(x,y)=|x-y|^2/(2l)$ and $S_{a,b}=D_{a,b}-\kin_{b-a}$. Recall from~\cite[\S2]{Mi} that the supremum of $|S|$ between two unit squares at fixed duration in $[1,2]$ has bounded exponential norm. On a fixed bounded time interval all corrections are bounded by $U g(|x|+|y|)$ for a coefficient $U$ with $\PP(U>r)\le C\exp(-cr^c)$, uniformly in any units. During a time layer, the data of actions on paths in closed spatial sets at positive distance are independent. Layers with disjoint time interiors are independent. We use the measurable action data and compact sublevels described there.
+
+Put $h=2^{-n_0}$ and
+\[
+             s_i=2^i h\quad(0\le i\le n_0),\qquad
+                  l_j=s_{\lfloor j/2\rfloor}.
+\]
+Thus $l_j$ is comparable to $\sqrt{h s_j}$. For a path in the units of $l_j$ centered at time $t$ use the bend test of~\cite[Lemma~5.2]{Mi} on $[-3/4,-1/4]$. In detail, use $m_j=\lceil(1+j)^b\rceil$ equal grid steps of length $\ell=1/(2m_j)$, for a large fixed $b$. At some interior grid time $v$ require
+\begin{equation}\label{bend}
+     |2X_v^{(i)}-X_{v-\ell}^{(i)}-X_{v+\ell}^{(i)}|/\ell
+                          \ge m_j^{-C_1}
+\end{equation}
+in some coordinate $i$ and these units.
+
+\begin{lemma}\label{typ}
+There are absolute large constants $C_2,C_3,b,j_0$ such that, for all sufficiently small $h$ depending on $p_0$, we have
+\[
+   \PP_*\{V_*\le0\text{ and at least one of the following tests fails}\}
+                           \le 1/20.
+\]
+\begin{enumerate}
+\item For $0\le i\le n_0$ we have, whenever $a<b'$ are in $[t-8s_i,t+8s_i]$ and for all $x,y$,
+\begin{equation}\label{typbound}
+ |S_{a,b'}(x,y)|\le C_2(1+i)^{C_3} q(s_i)
+          g\left(\frac{|x-P_t|+|y-P_t|}{W(s_i)}\right).
+\end{equation}
+\item The oscillation of $P$ on $[t-2s_i,t+2s_i]$ intersected with its domain is bounded by $C_2(1+i)^{C_3}W(s_i)$ for all $i$.
+\item For each $j_0\le j\le n_0$ the reference path passes~\eqref{bend}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We detail the change to the typical cut estimate of~\cite[\S2.2]{Sw} that allows conditioning at a fixed probability cost. First fix $s=s_i\le1/8$ and divide the trip into $N\asymp1/s$ pieces of length in $[s,2s]$, using equal lengths. Use units of $s$. For a list of unit square labels at the cuts starting at zero, let $J$ be the sum of squared label jumps. Assign a nonnegative charge to each step using its labels and the layers up to a bounded number of pieces on either side. Suppose each such charge for fixed labels has bounded exponential norm. For all lists simultaneously the sum of charges is at most
+\begin{equation}\label{rows}
+                  \rho J+C_\rho N+Z,\qquad
+                  \PP(Z>u)\le C_\rho\exp(-c_\rho u)
+\end{equation}
+for any fixed $\rho>0$. Indeed for a fixed list use exponential Markov and H\"older over a bounded number of residue classes to obtain an exponentially small bound with an additional factor $\exp(-c\rho J)$. The sum of that factor is at most $C_\rho^N$ by summing the jumps successively. Take labels of $P$. With charges given by the absolute correction maxima between the two squares, the kinetic lower bound $cJ-CN$ and $V_*\le0$ bound $J$ by $C N+C Z$, choosing $\rho$ small. Thus for any such charges $U_i'$,
+\begin{equation}\label{charge}
+       \E_*\left[\one_{\{V_*\le0\}}(J+\textstyle\sum_i U_i')\right]
+                      \le C(N+\log(1/p_0)).
+\end{equation}
+This follows by integrating the tail of $Z$ after division of probabilities by $p_0$.
+
+At each initial label take as charge a small positive power of the correction coefficient on the surrounding interval of radius $20$ in the new units, relative to the label. This charge has bounded exponential norm. The piece containing $t$ is sampled with probability at most $C/N$ per piece, and the same bound applies to each of a fixed number of neighboring pieces. By~\eqref{charge} the local coefficient and the nearby jumps have bounded positive moments on $\{V_*\le0\}$, with the bounds multiplied by $1+s\log(1/p_0)$. The distance from the initial label to any position of $P$ in these pieces is bounded by a fixed polynomial in the coefficient and jumps. Indeed on a piece cut at that position, compare through it with the direct trip. The quadratic kinetic excess dominates the logarithmic position error. This gives the same positive moment assertion, possibly at a smaller power, for the oscillation and the coefficient translated to $P_t$. The latter translation uses $g(x+y)\le C g(x)g(y)$. At $s>1/8$ a fixed bounded number of pieces and the same argument suffice, enlarging the time range of the coefficient.
+
+For the first two tests it follows that the sum of failure probabilities on $\{V_*\le0\}$ is bounded by
+\[
+                C C_2^{-c}\sum_{i=0}^{n_0}
+                    (1+i)^{-c C_3}(1+s_i\log(1/p_0)).
+\]
+Choose $C_3$ and then $C_2$ large. For fixed $p_0$, the part with the logarithm tends to zero as $h\downarrow0$, by dominated convergence. The same choice bounds the distances to the sampled initial labels by $C_2(1+i)^{C_3}$ in the respective units, with arbitrarily small extra error.
+
+For the bend test take $s=l_j$. At a fixed initial label consider the event that there is a failing geodesic on the indicated subinterval with both endpoints within $C(1+j)^{C_3}$ of that label in the new units. The relative location of $t$ within the sampled piece can first be fixed. The failure probability is at most $C\exp(-c m_j)$ by~\cite[Lemma~5.2]{Mi}. Thus $m_j$ times the indicator is another permissible charge. Apply~\eqref{charge} for each relative location and integrate, using the bound $C/N$ for the density in each piece when the location is a fraction of its length. The resulting sum of failure probabilities, apart from the preceding exceptions, is at most
+\[
+                 C\sum_{j=j_0}^{n_0} m_j^{-1}(1+l_j\log(1/p_0)).
+\]
+Take $b$ and $j_0$ large and then $h$ small. The subintervals used are inside the domain of $P$ since $l_j\le\sqrt h$. This proves the lemma.
+\end{proof}
+
+\section{A comparison with paths that miss the central region}\label{avoid}
+
+There is a useful way to exploit the bend test without a union bound over the location of the reference path. Consider the layer $[t-l,t+l]$ in units of $l$, with $l\le1/10$ and the layer contained in $[-1/4,1/4]$. Use as endpoint price the two costs from the prescribed reference endpoints to the faces of the layer, divided by $q(l)$. All costs in the next lemma use these units. Call a path a competitor with error $b'$ if it joins the two reference endpoints with action at most the reference minimum plus $b'$.
+
+\begin{lemma}\label{miss}
+Suppose $P$ has oscillation at most $L\ge1$ in the layer and passes~\eqref{bend} with $m'$ grid steps. The conditional probability that these two requirements hold and some competitor with error $b'$ stays at distance at least $30L$ from $P_t$ throughout the layer is at most
+\begin{equation}\label{missbound}
+                                 C(m')^C b' .
+\end{equation}
+The estimate holds for each fixed $t$ as above, also conditional on the time exterior.
+\end{lemma}
+
+\begin{proof}
+Use a square grid of mesh $L$. At a grid point $z$ let $V_z$ be the minimum total with the path confined during the layer to $B(z,4L)$, and $U_z$ the minimum with the path avoiding the open ball of radius $8L$ there. A nearest grid point to $P_t$ then has $V_z$ equal to the true minimum with a realizing path of margin at least one and with a bend. In the indicated event $V_z\le U_z\le V_z+b'$.
+
+The relative estimate of~\cite[Lemma~5.3]{Mi} gives, conditional on the time exterior,
+\begin{align}
+ &\PP\{U_z-b'\le V_z\le U_z,\ V_z\text{ realized with the margin and bend}\}
+      \notag\\
+ &\hspace{35mm}\le C(m')^C b'\,\PP\{V_z<U_z-b'\}.             \label{rel}
+\end{align}
+Here $V_z$ is required finite on the left. To apply the estimate first fix also the actions of paths avoiding the larger open ball. This fixes the threshold $U_z$ while leaving the action data in the small ball independent. The case $U_z=\infty$ makes no contribution on the left. For~\eqref{rel} we can assume $b'$ smaller than a fixed inverse power of $m'$ since otherwise~\eqref{missbound} holds trivially. The relative factor on the right comes from shifting a realizing path at a bend in many disjoint ways to decrease its price by more than $b'$.
+
+Color the grid with a fixed number of colors so that centers of the same color have distance at least $15L$. For any one color the events on the right of~\eqref{rel} are pairwise disjoint. A path inside one small ball is admissible outside every other large ball of that color. Sum over centers and colors. This proves~\eqref{missbound}.
+\end{proof}
+
+\subsection{Motion of a competitor}
+
+We give the deterministic estimate needed to apply Lemma~\ref{miss}. Suppose the tests of Lemma~\ref{typ} hold. Take a competitor $X$ for the reference endpoints and put
+\[
+             Z=\max_{\pm}|X_{t\pm h}-P_t|.
+\]
+For a large fixed number $B$ suppose
+\begin{equation}\label{candidate}
+     \tfrac14 B W(h)\le Z\le B^{C_4},\qquad
+     \act(X)-V_*\le D_B q(h)g(Z/W(h)),\qquad
+                        D_B\le\Logg(B)^{C_5} .
+\end{equation}
+Here $\act$ is action in the original coordinates of $D$, and $C_4,C_5$ are arbitrary fixed constants. Let $j$ be the first index with $W(s_j)\ge Z$, using $j=n_0$ if none exists. By~\eqref{powers} and the preceding index,
+\begin{equation}\label{size}
+  j\ge c\log B,\qquad Z\ge c W(s_j),\qquad
+                 \Logg(Z/W(h))\le C(1+j).
+\end{equation}
+For the last inequality when no such index exists take $h$ sufficiently small after $B$.
+
+\begin{lemma}\label{motion}
+For large enough $B$ every competitor in~\eqref{candidate} stays at distance at least $Z/2$ from $P_t$ throughout $[t-l_j,t+l_j]$.
+\end{lemma}
+
+\begin{proof}
+Put $\tau_*=t\pm h$ on a side attaining $Z$, and consider displacements from $X_{\tau_*}$ on either side of that time. In the proof use $i_0=\lfloor j/2\rfloor$. For $i\ge i_0$ the slack on every subinterval, relative to the cost between its own endpoints, is at most
+\[
+              C(1+j)^C q(h)\le C(1+i)^C q(s_i)
+\]
+by~\eqref{size} and insertion of a better connection. Moreover
+\[
+                   \Logg(Z/W(s_i))\le C(1+i).
+\]
+We claim for $i_0\le i\le n_0-2$ that the displacements in time $s_i$ from $\tau_*$, divided by $W(s_i)$, are bounded by $C(1+i)^C$.
+
+Consider one side and call the normalized displacements $A_i$. At $i=n_0-2$ the bound follows by cutting the whole trip at the two times and using~\eqref{typbound} at scale one. In this application $\Logg(|P_t|)$ is bounded by $C(1+n_0)^C$ on $V_*\le0$, by comparing through $P_t$ using~\eqref{typbound} at scale one. The same bound follows without a restriction on $V_*$ by the direct cost estimate with both endpoints zero. Now compare the trip of duration $s_{i+1}$ from $\tau_*$ with its two halves. The kinetic excess at the middle is the square of the deviation from linear interpolation divided by $s_i$. Hence~\eqref{typbound} and the slack estimate give
+\[
+   A_i\le \frac{W(s_{i+1})}{2W(s_i)}A_{i+1}
+                   + C(1+i)^C \Logg(A_i+A_{i+1})^C .
+\]
+For each small fixed $\epsilon_0>0$ the last term is at most
+$\epsilon_0(A_i+A_{i+1})+C_{\epsilon_0}(1+i)^{C'}$.
+Absorb the $A_i$ term. Products of $l$ successive unperturbed coefficients are at most $C 2^{-l(1-\beta)/2}$ and each coefficient is bounded below. Thus the perturbed products still decay geometrically for sufficiently small $\epsilon_0$. Iteration proves the claim. Cutting also at any intermediate time in the interval of length $2l_j$ on either side gives the same displacement bound $C(1+j)^C W(l_j)$, by the kinetic excess and absorption of the logarithm of the unknown displacement. The times $t\pm l_j$ are within this range. Finally
+\[
+            W(l_j)/Z\le C 2^{-j(1+\alpha)/4}
+\]
+by~\eqref{size}. This proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{stable}
+Given $C_4,C_5$, take $B$ sufficiently large. Uniformly for the fields and all sufficiently small $h$ depending also on $B,p_0$, the conditional probability of $V_*\le0$ together with either a failure of the tests in Lemma~\ref{typ} or the existence of a competitor in~\eqref{candidate} is at most $1/10$.
+\end{proposition}
+
+\begin{proof}
+On success of the tests, in units of $l_j$ the reference oscillation is bounded by $L=C(1+j)^C$ and there is a bend on the required grid. For large $B$ the competitor stays at distance at least $30 L$ from the reference position at $t$ in these units, by Lemma~\ref{motion}. Its error in these units is at most
+\[
+           C(1+j)^C q(h)/q(l_j)\le C(1+j)^C 2^{-j\alpha/2} .
+\]
+Apply Lemma~\ref{miss} at each $j\ge c\log B$ and sum. Its conditions concern the reference and the competitor, so the probability estimate is applied to their joint occurrence, without conditioning on the regularity tests. The conditioning event $\mathcal B$ is in the time exterior. The sum tends to zero as $B\to\infty$ independently of $p_0$. Add Lemma~\ref{typ}.
+\end{proof}
+
+\section{Forcing a crossing by the outside alone}\label{force}
+
+\begin{proof}[Proof of Proposition~\ref{outside}]
+We give the choices of constants and track the orders in which they are made. Take the constants of Lemma~\ref{typ} and $A$ sufficiently large compared with them. We will take $B$ arbitrarily large, $H=(10B)^4$, $K=\Logg(B)^{C_*}$ and $h$ sufficiently small depending on $B$. All powers of logarithms occurring before the choice of $C_*$ can be fixed independently of $B$.
+
+Impose the two pins of size $H$ of~\cite[Lemma~4.1]{Mi}, in the units of the intervals of length $1/8$ centered at $\pm1/2$. This event is $\mathcal B$ in Proposition~\ref{stable}, with a probability lower bound depending on $B$ alone. Put $d=q(1/8)H$. On the three remaining intervals in $[-2,2]$ impose the ordinary correction bound with a fixed large coefficient as in that proof. By independence this has conditional probability at least $9/10$. The two-pin comparison gives the following facts.
+
+\begin{enumerate}
+\item The reference has $V_*\le -2d+C<0$ and all its positions have norm at most $C\Logg(B)^C$.
+\item Every trip starting at $t-1$ and ending at $t+1$ with endpoints within $2B$ of zero and cost within one of optimal meets $P$ in each pin. For this use of the pins their endpoints, and the paths during the pins, are in the ball of radius $H^4$ in pin units. Indeed~\cite[(4.2)--(4.3)]{Mi} give the kinetic bound at every cut, and the saving in each pin is at least $(1-\epsilon)d$ for the threshold there.
+\item For either outside interval $[t-1,t-h]$ or $[t+h,t+1]$ its cost $V$ satisfies
+\begin{equation}\label{spread}
+ V(x,y)\ge \kin_{1-h}(x,y)-d-Cg(H+|x|+|y|).
+\end{equation}
+For $|x|,|y|\le L$ the upper bound is $-d+C(1+L^2)$.
+\end{enumerate}
+
+For~\eqref{spread} split at the two ends of the single pin. The sum of corrections is bounded below by $-d-Cg(H+|x|+|y|+M')$, where $M'$ is the maximum norm of the two new positions. The kinetic excess controls the square of $(M'-|x|-|y|)_+$, so it absorbs the extra dependence on $M'$. For the upper bound use the zero-to-zero crossing of the pin. The gaps to connect on each side have lengths bounded below.
+
+There is a useful exact consequence of item~2. If a trip with these endpoints has slack $b'\le1$, its portion between the two meetings can be inserted into $P$ with slack at most $b'$. Indeed the corresponding portion of $P$ is optimal and could have been used in the original trip. In particular every optimizing trip can use the portion of $P$ between the meetings without any change of cost.
+
+Now sample the time $t$ as in Section~\ref{typical}. We shall impose the tests of Lemma~\ref{typ} and exclude all competitors of~\eqref{candidate}, as allowed by Proposition~\ref{stable}. To specify the spatial origin sample $b_0$ independently and uniformly on a disk of radius $C\Logg(B)^C$, chosen from item~1 so that it contains $B(P_t,1)$. Require
+\begin{equation}\label{translation}
+                              |b_0-P_t|\le W(h).
+\end{equation}
+This costs a factor at most $C_B/W(h)^2$ in reciprocal probability. Use coordinates with time origin $t$ and spatial origin $b_0$. In these coordinates the third item implies~\eqref{elow}--\eqref{ehigh} by choosing $C_*$ sufficiently large, since $|b_0|$ is at most the indicated power of $\Logg(B)$. This fixes $C_*$. The endpoints in Proposition~\ref{outside} are covered by item~2.
+
+Write $D_0(z,v)$ for the true middle cost in the new coordinates. By~\eqref{typbound} at $i=0$ and~\eqref{translation},
+\begin{equation}\label{center}
+       |D_0(z,v)-\kin_{2h}(z,v)|
+                    \le C q(h)g((|z|+|v|)/W(h)).
+\end{equation}
+The reference has its two positions at the ends of this layer within $(A/2)W(h)$, by the oscillation test and the choice of $A$. Let $D_{\rm full}$ denote the true minimum for a given outer pair $x,y$. There is an optimizer using these two positions by item~2. In particular
+\begin{equation}\label{replacement}
+ \min_{|z'|,|v'|\le (A/2)W(h)}
+              \big(E(x,z')+F(v',y)\big)\le D_{\rm full}+C_A q(h)
+\end{equation}
+by the lower side of~\eqref{center}.
+
+Suppose~\eqref{barrier} fails. Use the true minimizing connections through the violating $z,v$. By~\eqref{center}--\eqref{replacement} this trip has slack at most
+\begin{equation}\label{poss}
+                   C_A K q(h)g((|z|+|v|)/W(h)).
+\end{equation}
+This bound is less than one for sufficiently small $h$. To justify the assertion with no restriction on $z,v$, put $S=|z|+|v|$. By~\eqref{spread}, the kinetic costs of the outer two pieces and~\eqref{center}, the total cost is at least
+\[
+      -2d+cS^2-CB^2-Cg(H+S)-C q(h)g(S/W(h)).
+\]
+The trial through the two pins gives $D_{\rm full}\le-2d+CB^2$. Comparing and using~\eqref{poss} first gives $S\le B^{C}$ with a fixed exponent, since $q(h)\Logg(1/W(h))^p$ tends to zero and the remaining growth in $S$ is logarithmic to a fixed power. Then~\eqref{poss} tends to zero for fixed $B$.
+
+Insert the portion between meetings into the reference. The resulting competitor has $Z\ge B W(h)/4$ by~\eqref{translation}. Its slack is at most $C'_A K q(h)g(Z/W(h))$. Thus it is among the competitors excluded in Proposition~\ref{stable}, taking $C_4,C_5$ sufficiently large after $C_*$. These exponents do not depend on $B$. The required lower bound on $B$ is now fixed, followed by the upper bound on $h$ depending also on the pin probability. This proves~\eqref{barrier}.
+
+The ordinary bounds and the success in Proposition~\ref{stable} together with $V_*\le0$ hold with conditional probability at least $4/5$, since the ordinary bounds imply this sign on $\mathcal B$. After~\eqref{translation} the unconditional probability is at least $c_B W(h)^2$. Finally the translation by $(t,b_0)$ was sampled independently of the field before the tests. The two outside layers after this random translation have exactly the desired joint law. The conclusion uses only their costs even though the proof has inspected the whole field.
+\end{proof}
+
+\section{Returning to the physical metric}\label{block}
+
+We need a lower bound that composes exactly even for large transverse jumps and for paths that cross the same plane several times. Choose $\lambda=\min(m/4,1/10)$ and put
+\[
+          \oscost(l,x)=\sup_{|\xi|\le\lambda}
+                       \{ l\sqrt{1-|\xi|^2}+\xi\cdot x\},
+                                    \qquad l\ge0 .
+\]
+This is subadditive on adding pairs $(l,x)$. It equals Euclidean length for $|x|\le\lambda l$, is at most $l+\lambda |x|$, and satisfies
+\begin{equation}\label{trunc}
+       \oscost(l,x)-l\asymp\min\{|x|^2/l,|x|\}\qquad(l>0).
+\end{equation}
+These follow by maximizing in the direction of $x$.
+
+Let $T_r(x,y)$ be the cost across the slab $[-r,r]$ between transverse endpoints $x,y$, with the path confined to the slab. We say the slab satisfies the two bounds at saving $D_r$ if
+\begin{align}
+  T_r(x,y)&\ge \oscost(2r,y-x)-D_r
+                          -K a(r)g((|x|+|y|)/w(r)) &&\text{for all }x,y,\label{indlow}\\
+  T_r(x,y)&\le 2r-D_r+K a(r)
+                                      &&(|x|,|y|\le A w(r)).\label{indhigh}
+\end{align}
+Use $A,B,K$ from Proposition~\ref{outside}. We may and do take $B$ sufficiently large.
+
+In this section put $u=r/k$, $l=r-u-4$. Write $\lft(x,z)$ for the cost from $(-r,x)$ to $(-u-4,z)$ confined to $[-r,-u-4]$ and $\rgt(v,y)$ for the analogous cost in $[u+4,r]$. We also use the version in the half-spaces obtained by dropping the restrictions at $\pm r$ at the outermost step.
+
+\begin{proposition}\label{induct}
+For all sufficiently large dyadic $k$ and then all sufficiently large $r$, there is an event given by $\lft,\rgt$ with probability at least
+\begin{equation}\label{costper}
+                        c_B\,w(u)^2/w(r)^2 ,
+\end{equation}
+where $c_B>0$ is independent of $k,r$. On this event, whenever the central slab satisfies~\eqref{indlow}--\eqref{indhigh} at $u$ for some $D_u$, the following conclusions hold.
+\begin{enumerate}
+\item The larger slab satisfies the two bounds at $r$ for some $D_r$.
+\item For every $|x|,|y|\le B w(r)$, every minimizing crossing of the larger slab contains a minimizing crossing of the central slab with both endpoints of norm at most $B w(u)$ in transverse coordinates.
+\end{enumerate}
+The second conclusion holds also for unrestricted outer trips with the half-space version of the event.
+\end{proposition}
+
+\subsection{The four visits}\label{visits}
+Take the following visits in order on a trip from $-r$ to $r$.
+\begin{enumerate}
+\item the first visit to $-u-4$, at $z$,
+\item the last visit to $-u$ before the first visit to $u$, at $z'$,
+\item the first visit to $u$, at $v'$,
+\item the last visit to $u+4$, at $v$.
+\end{enumerate}
+The central portion is in $[-u,u]$. If the whole path minimizes, the central portion minimizes in its slab. The two gaps give the lower bound
+\begin{equation}\label{four}
+       \lft(x,z)+\rgt(v,y)+T_u(z',v')+m\big(|z-z'|+|v-v'|\big).
+\end{equation}
+Conversely, using $z=z'$ and $v=v'$ gives the sum of the three costs plus at most $8M$ by two vertical connections. The same comparisons apply to unrestricted outer trips with half-space costs.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.83cm,font=\small]
+\fill[shell] (-6,-1.7) rectangle (-2.75,2);
+\fill[shell] (2.75,-1.7) rectangle (6,2);
+\fill[inward!8] (-1.9,-1.7) rectangle (1.9,2);
+\foreach \x/\n in {-6/{-r},-2.75/{-u-4},-1.9/{-u},1.9/u,2.75/{u+4},6/r}
+  {\draw[level,thin] (\x,-1.7)--(\x,2);\node[below] at (\x,-1.75){$\n$};}
+\draw[thick,outward] (-6,0) ..controls (-5,.6) and (-4.2,-1.6)..(-2.75,-1.05);
+\draw[thick,level] (-2.75,-1.05) ..controls (-1.9,-.7) and (-1.25,-.6)..(-2.55,-.03)
+ ..controls (-3.15,.22) and (-3,1.18)..(-1.9,1.13);
+\draw[thick,inward] (-1.9,1.13) ..controls (-1.15,1.09) and (-.47,-1.7)..(.18,-.75)
+ ..controls (.95,.4) and (1.25,-.65)..(1.9,-.78);
+\draw[thick,level] (1.9,-.78) ..controls (3.3,-1.15) and (3.63,.18)..(2.42,.3)
+ ..controls (1.6,.38) and (1.94,.97)..(2.75,1.12);
+\draw[thick,outward] (2.75,1.12) ..controls (4.1,1.36) and (4.9,-1.1)..(6,0);
+\foreach \x/\y/\n in {-2.75/-1.05/z,-1.9/1.13/{z'},1.9/-.78/{v'},2.75/1.12/v}
+ {\fill (\x,\y) circle(2.4pt);\node[fill=white,inner sep=.8pt] at ({1.09*\x},{1.37*\y}){$\n$};}
+\end{tikzpicture}
+\caption{The outer portions in blue and the central portion in red stay in their respective slabs. The two gray portions may return to a slab. Their transverse displacements are charged using the deterministic lower bound on the density.}
+\label{fig:four}
+\end{figure}
+
+\subsection{Sufficient conditions on the outer strips}\label{suf}
+
+Put $D_{\rm out}=H a(r/8)$ with the constant $H=(10B)^4$ used for the pins. For each of the exterior costs $V=\lft,\rgt$ we require
+\begin{align}
+  V(x,y)&\ge\oscost(l,y-x)-D_{\rm out}
+                       -\sqrt K\,a(r) g((|x|+|y|)/w(r)),\label{striplo}\\
+  V(x,y)&\le l-D_{\rm out}+\sqrt K\,a(r)
+                              \qquad (|x|,|y|\le A w(r)).\label{striphi}
+\end{align}
+Write
+\[
+       U(x,y)=\min_{|z|,|v|\le A w(u)}\big(\lft(x,z)+\rgt(v,y)\big).
+\]
+For $|x|,|y|\le B w(r)$ and $\max(|z'|,|v'|)\ge B w(u)$ require
+\begin{align}
+ &\lft(x,z)+\rgt(v,y)+\oscost(2u,v'-z')+
+                           m\big(|z-z'|+|v-v'|\big) \notag\\
+ &\hspace{9mm}\ge U(x,y)+2u+8M+
+                   3K a(u)g((|z'|+|v'|)/w(u))             \label{blocktest}
+\end{align}
+for all $z,v$. All conditions are measurable by continuity and exhaustion by compact position sets.
+
+Assume these requirements. If the inner bounds hold,~\eqref{four}, \eqref{indlow} and~\eqref{blocktest} would put any violating crossing strictly above $U(x,y)+2u+8M-D_u+K a(u)$. This is an upper bound by the vertical connections and~\eqref{indhigh}. Thus the second conclusion of Proposition~\ref{induct} holds.
+
+To propagate the bounds put $D_r=2D_{\rm out}+D_u$. For the upper bound use $z=v=0$ in the trial, with~\eqref{striphi}. The errors $2\sqrt K\,a(r)+K a(u)+8M$ are less than $K a(r)$ for large $B,k,r$ in that order. For the lower bound put
+\[
+      L=(|x|+|y|)/w(r),\qquad S=\max(|z|,|v|,|z'|,|v'|)/w(r).
+\]
+The three $\oscost$ terms in~\eqref{four} after applying the lower bounds, together with the two gap penalties, are at least $\oscost(2r,y-x)-8$ by subadditivity. If $S\ge C_0(1+L)$ for a large fixed $C_0$, there is an additional surplus of at least
+\begin{equation}\label{surplus}
+              c a(r) \min(S^2,S/\vt(r)).
+\end{equation}
+Indeed, among the five jumps one has length at least $c S w(r)$. Use~\eqref{trunc} on it, or the gap penalty, and the same bound from above on $\oscost(2r,y-x)-2r$.
+
+In units of $a(r)$ the errors to pay, including the eight, are at most
+\begin{equation}\label{pay}
+          C\sqrt K\,g(L+S)+
+           C K k^{-\alpha}\big(g(S)+\Logg(k)^p\big)+8/a(r)
+                         \le C'\sqrt K\, g(L+S).
+\end{equation}
+For $S\le K^2(1+L)$ the right side is at most $C\sqrt K\,\Logg(K)^p g(L)\le K g(L)$ for large $B$. Otherwise~\eqref{surplus} absorbs it since $\vt(r)<1$ and $S>K^2$. This proves~\eqref{indlow}.
+
+\subsection{Probability of the conditions}
+
+We verify that the probability of~\eqref{striplo}--\eqref{blocktest} is at least~\eqref{costper}. Fix $k$ sufficiently large. A failure along a sequence $r\to\infty$ would give, on passing to a subsequence, a limit $D$ in~\eqref{field}. Along this subsequence $D_{\rm out}/a(r)\to Hq(1/8)=d$. Write $h=1/k$. By Section~\ref{physical}, on compact sets in units of $w(r)$ the two outside costs after subtraction of $l$ and division by $a(r)$ converge jointly to the two layer costs of Proposition~\ref{outside}. This holds for the half-spaces too.
+
+First, the probability of a failure of~\eqref{striplo} at some $|x|+|y|>L_0 w(r)$ tends to zero as $L_0\to\infty$, uniformly in large $r$. For $|x-y|\ge C r$ use the deterministic lower bound and $\lambda<m/2$. Otherwise sum~\eqref{cells} on both transverse grids with the indicated logarithmic penalty, bounding the restricted costs below by unrestricted ones. Choose $L_0$ so that this error is at most one quarter of $c_B W(h)^2$ from Proposition~\ref{outside}, for this fixed $k$. The choice can be uniform over limits by~\eqref{powers}.
+
+Next, in the presence of~\eqref{striplo}--\eqref{striphi} a failure of~\eqref{blocktest} must have $S$ bounded by a fixed constant depending on $B,K,k$. Indeed use $U(x,y)\le 2l+C_{B,K} a(r)$ on a compact cost bound, and then~\eqref{surplus}--\eqref{pay}, with the factor three in~\eqref{blocktest} absorbed in the constants. To specify the compact bound here, impose also
+\begin{equation}\label{extra}
+           \sup_{|x|,|y|\le B w(r)}
+               \big(\lft(x,0)+\rgt(0,y)-2l\big)
+                                          \le C_{B,K}a(r).
+\end{equation}
+Its limiting version holds with strict room on the event constructed in Section~\ref{force}, by the zero-to-zero crossings of the pins in the proof of~\eqref{spread}. Enlarge the constant and retain this condition in that construction. We only need the probability lower bound for the event with~\eqref{extra} included.
+
+It remains to pass the tests on fixed compact sets. On a representation with almost sure compact convergence, consider a limiting realization satisfying Proposition~\ref{outside} and the extra bound with room. The compact versions of~\eqref{striplo}--\eqref{striphi} hold eventually since $\oscost$ gives the ordinary kinetic limit there and the factors $1/4$ leave room. Suppose~\eqref{blocktest} fails with bounded rescaled positions along a subsequence. Extract limits of those positions. Since $w(r)/a(r)\to\infty$, the gap penalties force $z,z'$ to have the same rescaled limit and likewise $v,v'$. The scaled middle term $(\oscost(2u,v'-z')-2u)/a(r)$ tends to $|\bar v-\bar z|^2/(4h)$ at these limits. Also $w(u)/w(r)\to W(h)$ and $a(u)/a(r)\to q(h)$. Thus the left side after subtraction of $2l+2u$ and division by $a(r)$ has lower limit at least $H_{\bar x,\bar y}(\bar z,\bar v)$. The limiting minimum from $U$ is at most the minimum in~\eqref{barrier}, since its admissible radii are twice as large. The limiting positions meet the conditions of~\eqref{barrier}, whose factor eight strictly exceeds three. This contradicts failure.
+
+By taking the lower limit of probabilities for these compact tests and subtracting the far error, we get at least $\tfrac34 c_B W(h)^2$. Choosing the constant in~\eqref{costper} smaller gives the desired contradiction. This proves Proposition~\ref{induct}. \qed
+
+\section{Reaching a fixed ball}\label{end}
+
+To start the induction from a small slab we use the support of the Gaussian metric. It is important here that the density can be prescribed very nearly equal to the time constant on a large compact set.
+
+\begin{lemma}\label{support}
+The normalized range of $\sigma$ contains an open neighborhood of one. On each compact subset of $\R^3$ every continuous density taking values in that range can be approximated uniformly with positive probability, to any prescribed tolerance.
+\end{lemma}
+
+\begin{proof}
+The upper endpoint of the range exceeds one by the straight line trial in expectation and strict monotonicity. If its lower endpoint were at least one, all axial costs less their lengths would be nonnegative. This contradicts convergence along a subsequence to a field with a positive probability of negative axial cost, by~\cite[\S2.2]{Mi}.
+
+On a compact set $K_0$, the functions $f*v$ for $v\in L^2(\R^3)$ are dense in $C(K_0)$. A finite signed measure annihilating them has zero convolution with $f$ by duality. Its Fourier transform vanishes near zero since $\int f>0$, and so vanishes identically by compact support. Apply the representation of continuous linear functionals on $C(K_0)$ and Hahn--Banach. The centered continuous Gaussian field $f*\W$ has positive probability of every neighborhood of zero in this space. Indeed two independent copies have positive probability of lying in the same ball of arbitrarily small radius by separability, and their difference has the original law multiplied by $\sqrt2$. Shifting the white noise by any $v\in L^2$ gives an equivalent law by the one-dimensional Gaussian shift on the span of $v$. Approximate the continuous inverse image of the desired density and use continuity of $\sigma$.
+\end{proof}
+
+\begin{lemma}\label{start}
+For the fixed $A,B,K$ and sufficiently large $k$, take $r_*$ sufficiently large after $k$.
+\begin{enumerate}
+\item For $r\ge r_*$, with probability at least $1/2$, the two bounds~\eqref{indlow}--\eqref{indhigh} hold with $D_r=0$ and all minimizing slab crossings with endpoints of transverse norm at most $B w(r)$ meet $B_{C_B w(r)}$.
+\item For $r_*\le r\le k r_*$ the same assertion with $B_1$ in place of $B_{C_B w(r)}$ holds with probability at least a positive constant depending on $B,k,r_*$.
+\end{enumerate}
+In each case the event uses only the noise within distance one of the slab.
+\end{lemma}
+
+\begin{proof}
+For part~1, sum~\eqref{cells} with the logarithmic penalty for the lower bound as in Section~\ref{block}, and use the slab comparison and~\eqref{cells} on the fixed endpoint balls of radius $A w(r)$ for the upper bound. These give probability at least $9/10$ for the two bounds since $K$ can be taken sufficiently large after $A$. Use the confinement estimate of Section~\ref{physical} to get the claimed visit at depth zero.
+
+For part~2 fix $\delta_0>0$ such that $[1,1+2\delta_0]$ lies in the range from Lemma~\ref{support}. We describe a single continuous target density, first on all of space. Put
+\[
+           L=C_{\delta_0}B^2\max_{r_*\le s\le k r_*}a(s),
+\]
+with a large constant $C_{\delta_0}$. Take $r_*$ so large that $1\ll L\le r_*/4$, possible by~\eqref{powers}. Let $\rho>0$ be small. The target density is between $1$ and $1+\delta_0$. It is one outside $|t|\le L$ and also when $|x|\le1/8$. It is $1+\delta_0$ when $|t|\le L/2$ and $|x|\ge1/8+\rho$. One can interpolate with a product of two continuous cutoffs in the excess above one.
+
+It suffices to approximate this density on a fixed compact set. Indeed~\eqref{indlow} follows from the deterministic lower bound for $|x-y|\ge C r$ and is automatic at all remaining pairs when $|x|+|y|$ is sufficiently large, by the unbounded logarithmic penalty. The remaining endpoint ranges for all $r\in[r_*,k r_*]$ are bounded. All relevant minimizers stay in a common compact cylinder by the arclength bound. Approximate the density there within $\epsilon_0>0$ so small that the change on each relevant path of bounded length is at most $\delta_0/100$. We can take the cylinder within $|t|\le k r_*$ for this common construction. For each fixed $r$ the event of the asserted bounds and visits is measurable from that slab alone and has probability no smaller than the probability of the common construction.
+
+The lower bound follows from the Euclidean lower bound up to the approximation error. A trial crossing between endpoints of norm at most $B w(r)$ goes by straight lines to the axis at depths $\pm L$ and follows the axis between. Its cost is at most $2r+C B^2 a(r)$. Using $A$ in place of $B$ gives~\eqref{indhigh}. A minimizer must therefore enter $|x|\le 1/8+\rho$ at some depth in $[-L/2,-L/4]$ and again in $[L/4,L/2]$. Missing either would cost at least $\delta_0 L/4$ above the Euclidean depth up to the approximation error, contrary to the choice of $C_{\delta_0}$. Use visits in that order, by applying the same argument before and after the first visit to depth zero.
+
+Between the two visits a path avoiding $B_1$ pays at least $\delta_0/2$ above their depth separation, up to the approximation error, by considering $|t|\le1/4$. Instead move the two ends radially into the disk of radius $1/8$ by at most $\rho$ and use the chord there. The excess is at most $2M\rho+C/L+\delta_0/100$. Taking $\rho$ sufficiently small and $L$ sufficiently large proves the claim. Lemma~\ref{support} gives a positive probability uniform on this fixed range.
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{goal}]
+Let $s_j=n k^{-j}$. Stop at the first $j$ with $C_B w(s_j)\le R$, or at the last with $s_j\ge r_*$ if this occurs earlier. Call the stopping index $J$. Enlarge $C_B>1$ if necessary, so $J\ge1$. By the preceding index and~\eqref{powers},
+\begin{equation}\label{sizeend}
+                       w(s_J)\ge c_{B,k} R .
+\end{equation}
+Use part~1 of Lemma~\ref{start} at $s_J$ if the first test succeeds, and part~2 otherwise. The successful event supplies both bounds and forces the visit to $B_R$ for all the specified slab crossings.
+
+At each successive larger scale require the event of Proposition~\ref{induct}, with the half-space version at the last step. These events and the initial event use disjoint white noise regions. Indeed outside a smaller slab we leave a gap of four, and each required noise region extends at most one beyond its slab. The costs of the connecting portions of paths in these gaps were bounded deterministically. On the intersection, every optimizing trip from $-ne$ to $ne$ contains a nested sequence of minimizing crossings with endpoints within the required ranges. In particular it meets $B_R$. The probability is at least
+\[
+          c_{B,k,r_*}\prod_{i=0}^{J-1}
+            \left(c_B\frac{w(s_{i+1})^2}{w(s_i)^2}\right)
+                  \ge c'_{B,k,r_*}\, c_B^J\,\frac{R^2}{w(n)^2}
+\]
+by~\eqref{sizeend}. The number $c_B\in(0,1)$ is independent of $k$. Take $k$ so large that $|\log c_B|/\log k<\eps/2$, and then $n$ sufficiently large. This proves~\eqref{goal}.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Of the $N$ separated directions retain at least $cN$ in a cap of diameter $1/2$, using a fixed finite cover of the sphere. Let $Z$ count those retained directions for which every prescribed optimizer meets $B_R$. Apply~\eqref{goal} with $\rho>0$ in place of $\eps$, so $\E Z\ge c n^{-\rho}N\delta^2$, $\delta=R/w(n)$. For any one direction there are at most $C j$ others at rescaled distance in $[j,j+1)$ for integers $j\ge1$, by spherical area comparison at spacing $\vt(n)$. By~\eqref{singleup} and~\eqref{pair},
+\[
+                        \E Z^2\le C n^\rho (N\delta^2+N^2\delta^4).
+\]
+Cauchy--Schwarz gives $\PP(Z>0)\ge c n^{-3\rho}\min(1,N\delta^2)$. Choosing $\rho<\eps/3$ completes~\eqref{result}.
+\end{proof}
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{AH} D.~Ahlberg and C.~Hoffman, \emph{Random coalescing geodesics in first-passage percolation}, \href{https://arxiv.org/abs/1609.02447}{arXiv:1609.02447}.
+\bibitem{A} K.~S.~Alexander, \emph{Geodesics, bigeodesics, and coalescence in first passage percolation in general dimension}, \href{https://arxiv.org/abs/2001.08736}{arXiv:2001.08736}.
+\bibitem{ABG} S.~Armstrong and A.~Bou-Rabee, \emph{Geodesics and the limit shape in planar first-passage percolation}, \href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{preprint, 28~November 2026}.
+\bibitem{BBB} M.~Bal\'azs, R.~Basu and S.~Bhattacharjee, \emph{Geodesic trees in last passage percolation and some related problems}, \href{https://arxiv.org/abs/2308.07312}{arXiv:2308.07312}.
+\bibitem{BHS} R.~Basu, C.~Hoffman and A.~Sly, \emph{Nonexistence of bigeodesics in integrable models of last passage percolation}, \href{https://arxiv.org/abs/1811.04908}{arXiv:1811.04908}.
+\bibitem{DH} M.~Damron and J.~Hanson, \emph{Bigeodesics in first-passage percolation}, \href{https://arxiv.org/abs/1512.00804}{arXiv:1512.00804}.
+\bibitem{DEP} B.~Dembin, D.~Elboim and R.~Peled, \emph{Coalescence of geodesics and the BKS midpoint problem in planar first-passage percolation}, \href{https://doi.org/10.1007/s00039-024-00672-z}{Geom. Funct. Anal. 34 (2024), 733--797}.
+\bibitem{LW} T.~LaGatta and J.~Wehr, \emph{A shape theorem for Riemannian first-passage percolation}, \href{https://arxiv.org/abs/0907.2228}{arXiv:0907.2228}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{Sw} \emph{Local changes in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/6cce8629306457bc667f1b102eb0b55c3dbc573e/papers/switches-v1/switches.pdf}{Companion manuscript, version~1}.
+\bibitem{Mi} \emph{Geodesic midpoints in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/c0710d483dc9549418ae42d5779513ec1088750e/papers/midpoints-v1/midpoints.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

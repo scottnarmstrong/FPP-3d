@@ -2,6 +2,28 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## A microscopic ball in the original metric
+
+[Spokes v1](papers/spokes-v1/spokes.pdf) · [TeX](papers/spokes-v1/spokes.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+For the smooth Gaussian metric in [Pulses](papers/pulses-v1/pulses.pdf) put $a(n)=\sqrt{\operatorname{Var}\tau(0,ne)}$ and $w(n)=\sqrt{na(n)}$. Fix any compact set of directions $E$ on the unit sphere. Let $N$ be its packing number at separation $w(n)/n$. For $1\le R\le w(n)$ the proposed estimate is
+
+$$
+ \mathbb P\bigl(\exists e\in E,\ \text{every minimizing path from } -ne \text{ to } ne
+                \text{ meets } B_R(0)\bigr)
+   = n^{o(1)}\min\left(1,\frac{N R^2}{n a(n)}\right).
+$$
+
+The upper bound includes all geodesics with both endpoints in the annulus from $n$ to $2n$ and with chord direction in $E$. Hence for a unit ball and all directions the probability is $n^{o(1)}/a(n)^2$. This gives the proposed exclusion of doubly infinite geodesics in the original metric. For a single direction the probability is $n^{o(1)}/(n a(n))$. The respective decay powers $14/29$ and $36/29$ would each be equivalent to the conjectured $7/29$. Neither numerical power has been established.
+
+### How to check the proof
+
+* Sections 3 and 4 extract necessary tests in separated pairs of strips. The error estimates need to hold on most of the scales simultaneously for all relevant geodesics.
+* Sections 6 and 7 charge a near tie with a distant route to a strict win in the same neighborhood. A typical cut of the winning path supplies the local estimates without a union bound over its location.
+* Sections 8 and 9 turn this into a sufficient test on the two outer strips. A single unknown saving cancels from the comparison with the middle. Four ordered visits allow the actual geodesic to cross a face repeatedly.
+
+[Exact finite checks](checks/spokes.py) test 4,557 deterministic four-visit comparisons including returns on both sides, ties in the trial minimum and strict barriers. The proof uses [Midpoints](papers/midpoints-v1/midpoints.pdf) and the other manuscripts cited there. It has not been independently reviewed or verified in Lean.
+
 ## Where geodesics cross in a directed limit
 
 [Midpoints v1](papers/midpoints-v1/midpoints.pdf) · [TeX](papers/midpoints-v1/midpoints.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
