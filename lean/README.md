@@ -191,6 +191,8 @@ The [path perturbation argument](docs/PathPerturbation.md) gives uniform agreeme
 
 [The optimizer with a smooth starting price](docs/FreeOptimizer.md) gives a measurable minimizing path, uniqueness on the interval and a quantitative bound on the diameter of all nearly minimizing paths.
 
+[Covariance derivatives and the signed obstruction](docs/SignedDerivative.md) shows that failure of every upper power strictly below one third would yield a limiting field with a nonzero signed sum on a sequence of meshes. The next step is to bound that sum by cancellation.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -230,8 +232,8 @@ the earlier replay. All 420 additional modules compiled and passed kernel
 replay, including the renamed declarations in the upper-bound branch.
 The static check now rejects duplicate names across branches.
 
-Targeted replay of 340 additional modules and axiom checks of their
-1,817 public declarations bring the totals to 1,567 and 6,222.
+Targeted replay of 365 additional modules and axiom checks of their
+1,921 public declarations bring the totals to 1,592 and 6,326.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
