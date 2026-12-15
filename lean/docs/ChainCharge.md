@@ -1,0 +1,9 @@
+# Counting nested conditional failures
+
+Theorem `coarse_failure_mass` gives the estimate of the chain proposition in §8 of *Braids* whenever the failed sites give the specified conditional marks. This implication still has a separate geometric input. Each failed site needs an ordinary mark at a terminal fine radius, ordinary marks at the selected coarse radii, and joint marks for every sufficiently separated pair of those coarse radii. The events in `SmallFailures` must satisfy the uniform conditional probability bound at each deterministic coarse center.
+
+`chain_charge` sums directly over sites. At each step split the remaining sites into fibers of the next center. Since the cylinders are nested, the previous event is available in the new exterior. The joint mark estimate from [MarkCount](MarkCount.md) bounds the sum of the next probabilities by the previous probability times $\xi C_J/c$. The induction terminates at the fine radius by counting sites in each fine fiber. This handles random center choices using only deterministic events.
+
+For a set of at least $\alpha n$ failed indices in $[0,n]$, choose one residue class modulo $P$ with at least $\alpha n/P$ failures. There are at most $2^{1+\lfloor n/P\rfloor}$ candidate sublists per residue. Taking $\xi C_J/c\le\exp(-4/\alpha)$ suffices for every fixed positive separation $P$. The tolerance for failure can therefore be chosen before the spacing. Theorems `rows_nested` and `fine_nested` verify nesting for the actual rounding rule, bounded cylinder parameters and sufficiently separated times.
+
+The remaining dyadic power in `coarse_failure_count` is $h^{1/(2P)}$. Theorem `failure_power` converts this and the fine fiber cost into an upper bound proportional to $M_h n h^{1/(2P)-(51/20)\eta}$, where $M_h$ is the deterministic site bound. The conversion allows a preliminary exceptional set of probability at most $h^{16}$.
