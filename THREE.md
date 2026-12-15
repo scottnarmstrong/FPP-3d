@@ -2,6 +2,20 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Uniform convexity and transverse fluctuations
+
+[Breadth v1](papers/breadth-v1/breadth.pdf) treats the useful laws of Bypass in every dimension $d\ge2$. Theorem A proposes that for some $c>0$ and finite $p\ge2$,
+
+$$
+\mu((x+y)/2)\le 1-c|x-y|^p\qquad\text{when }\mu(x)=\mu(y)=1.
+$$
+
+This rules out a line segment in any direction of the boundary. The argument bounds the largest radius $W_s$ of the symmetric sections in Sections by $C s^\kappa$, where $\kappa=1/p$. A long direction supplies a common projection at many distances. Straightness in that projection gives cheap trips along the central ray. The main new step is Proposition 6.1. Inserting a central trip bounds the sum of the effects of resampling slabs. To bound the effect of one very thin slab, the proof copies a crossing in pieces, with room to skip one rare piece. The probability of two rare pieces is summable under refinement. The two estimates force the variance of clipped costs to vanish after averaging in depth. This contradicts a fluctuation visible at the chosen distance.
+
+For $d=3$ write $\zeta=\kappa/(2-\kappa)$. The upper power in Theorem B is $(1-\zeta)/2$, and the lower power for spread is at least $(2+2\zeta)/94$. The lower bound on the regularity of the normal improves to all $\alpha<(2+2\kappa)/(43-2\kappa)$. With quadratic lower support in one transverse coordinate, page 24 gives at least $(7+2\kappa)/282$ for spread. The proof gives no numerical $\kappa$. All endpoint and moment conventions are as in Bypass.
+
+The [finite checks](checks/breadth.py) cover 504 choices of partition and observable, 4,459 spacing counts and 100 sets of exponents. They do not check the probabilistic estimates or replace review of the manuscripts.
+
 ## Uniform bounds in every lattice direction
 
 [Sections v1](papers/sections-v1/sections.pdf) treats useful independent identically distributed edge times with a supercritical proportion of finite edges, as in Bypass. It uses no curvature hypothesis. For $\mu(e)=1$ and a supporting form $g$ at $e$, put
@@ -10,7 +24,7 @@ $$
 E_s=\{v\in\ker g:\ \mu(e+v)+\mu(e-v)\le 2+s\}.
 $$
 
-Theorem B gives $w_s\le C s^\kappa$ uniformly for the least half-width $w_s$ of this section, with some $0<\kappa<1$. In dimension two this gives a power modulus of convexity. In higher dimensions individual line segments remain open. The key step is Proposition 6.2. After rescaling the section, a geodesic may move across it at almost constant depth. Many independent copies of such moves fit into parallel slabs. A suitable supporting form forces enough of the moves to be expensive. The proof then samples short straight pieces to reach an endpoint where the cost would be too high.
+Theorem B gives $w_s\le C s^\kappa$ uniformly for the least half-width $w_s$ of this section, with some $0<\kappa<1$. In dimension two this gives a power modulus of convexity. The higher-dimensional argument in Sections leaves individual line segments open. Breadth addresses them. The key step is Proposition 6.2. After rescaling the section, a geodesic may move across it at almost constant depth. Many independent copies of such moves fit into parallel slabs. A suitable supporting form forces enough of the moves to be expensive. The proof then samples short straight pieces to reach an endpoint where the cost would be too high.
 
 Writing $\zeta=\kappa/(2-\kappa)$, Theorem A gives the upper power $(1-\zeta)/2$ up to an arbitrarily small loss for the error from the time constant in every direction. In three dimensions it gives a lower power $(2+\zeta)/94$ up to an arbitrarily small loss for spread, and $(2+\zeta)/99$ in the bound on the probability of a short interval. The parameter $\zeta$ is strictly positive in this argument but has no numerical evaluation. The upper moment statements use the endpoint and moment conventions on pages 1–2. The proofs use Bypass, including its inputs from Prices and Widths.
 

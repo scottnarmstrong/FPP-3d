@@ -1,0 +1,1010 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Uniform convexity of the first-passage limit shape}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Uniform convexity of the first-passage limit shape}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\bd}{\partial}
+\newcommand{\W}{\mathcal W}
+\newcommand{\llog}{(\log(2+n))}
+\newcommand{\st}{\sigma_*}
+\newcommand{\Cl}{\mathcal C}
+\newcommand{\tfin}{T^{\mathrm{fin}}}
+\newcommand{\openT}{T^{\circ}}
+\newcommand{\Reg}{T^*}
+\newcommand{\nh}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\Sec}{E}
+\newcommand{\tone}{\tau}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\ord}{\circ}
+\newcommand{\lab}{\mathcal I}
+\newcommand{\vl}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\left|#1\right|_{*}}
+\newcommand{\near}{\mathcal U}
+\newcommand{\bkt}{\square}
+\newcommand{\secnum}{B}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Uniform convexity of the first-passage limit shape\par}
+\end{center}
+\begin{abstract}
+We give an argument for a power modulus of convexity of the limit shape of first-passage percolation on $\Z^d$, $d\ge2$. The edge times are independent with a common useful law and with a supercritical proportion of finite edges. We use estimates on the spread of passage times, regularity of the shape and motion of geodesics from companion manuscripts. The new issue is to exclude a single flat direction when the other directions are curved. We use straightness in a two-dimensional projection to construct cheap routes in a central direction. We then show that these routes force concentration for trips in all directions at the selected scale. The proof compares variance decompositions for successively finer partitions into independent slabs.
+\end{abstract}
+\tableofcontents
+
+\section{Results}
+
+Let $d\ge2$. Assign independent times of law $F$ on $[0,\infty]$ to the unoriented edges of $\Z^d$. Write $T(x,y)$ for the minimum of the sums of edge times on paths from $x$ to $y$, allowing the value infinity. With $a=\inf\supp F$ assume
+\begin{equation}\label{useful}
+   F([0,\infty))>p_c,\qquad
+   F(\{a\})<
+      \begin{cases}
+           p_c & a=0,\\
+           \vec p_c & a>0 ,
+      \end{cases}
+\end{equation}
+where $p_c,\vec p_c$ are the bond and oriented bond percolation thresholds in dimension $d$. The second condition is usefulness.
+
+For a sufficiently large fixed $a_0$, project the site $x$ to the nearest site $x^*$ of the infinite cluster of edges with time at most $a_0$, using lattice distance and lexicographic ties. Put $\Reg_z=T(0^*,z^*)$. Write $\mu$ for the time constant, the norm given on lattice vectors by $\lim_{n\to\infty}\E\Reg_{nz}/n$. See Cerf and Th\'eret~\cite{CT} for the regularization.
+
+\begin{main}\label{main}
+There are $c>0$ and $2\le p<\infty$ such that
+\begin{equation}\label{mid}
+        \mu\big((x+y)/2\big)\le 1-c|x-y|^p
+                        \qquad\text{if }\mu(x)=\mu(y)=1 .
+\end{equation}
+Here $|\cdot|$ denotes Euclidean length. In particular the boundary of the limit shape contains no line segment of positive length.
+\end{main}
+
+The argument gives no numerical value of $p$. It applies to chemical distance on the infinite cluster for percolation parameters strictly between the two thresholds in~\eqref{useful}. It makes no moment assumption.
+
+\subsection{Which width to control}
+
+For a point $\mu(e)=1$ and a supporting linear form $g\le\mu$ with $g(e)=1$, put
+\[
+  E_s=\{v\in\ker g:\ \mu(e+v)+\mu(e-v)\le2+s\},\qquad
+  W_s=\max_{v\in E_s}|v|.
+\]
+We will prove
+\begin{equation}\label{width}
+                  W_s\le C s^\kappa\qquad(0<s\le1)
+\end{equation}
+for some $\kappa>0$ uniformly in $e,g$. We take $\kappa\le1/2$. This gives Theorem~\ref{main} with $p=1/\kappa$. In fact, if $\mu(x)=\mu(y)=1$ and $\mu((x+y)/2)=1-\delta>3/4$, let $e$ be the unit vector for $\mu$ along the midpoint. For $v=(x-y)/2$ we have $|g(v)|\le\delta$ and $\mu(e\pm v)\le1+\delta$. Thus $v-g(v)e\in E_s$ when $s\ge4\delta$. Use~\eqref{width} and boundedness of the shape, taking $s\downarrow0$ if $\delta=0$.
+
+The companion paper~\cite[Theorem B]{Se} bounds the \emph{smallest} half-width of $E_s$ by a power. In two dimensions the two estimates coincide. In higher dimensions we have to consider sections that get thinner in some directions while remaining long in another.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\begin{scope}[xshift=2.7cm]
+ \foreach \b in {1.38,.83,.44,.18}
+   \draw[outward,thick] (0,0) ellipse [x radius=(2.1+.25*\b)*1cm,y radius=\b cm];
+ \draw[inward,line width=1.6pt] (-2.05,0)--(2.05,0);
+ \node at (0,-1.85) {a persistent long direction};
+\end{scope}
+\begin{scope}[xshift=9.1cm]
+ \foreach \a/\b in {2.445/1.38,1.79/.83,1.07/.44,.48/.18}
+   \draw[outward,thick] (0,0) ellipse (\a cm and \b cm);
+ \fill[inward] (0,0) circle(2.1pt);
+ \node at (0,-1.85) {all widths decrease};
+\end{scope}
+\end{tikzpicture}
+\caption{Symmetric sections in the supporting plane in dimension three. The narrow widths alone do not distinguish these two possibilities.}
+\end{figure}
+
+\subsection{Consequences in dimension three}
+
+\begin{main}\label{cor}
+Suppose $d=3$ and~\eqref{width} holds with $0<\kappa\le1/2$. Put
+\[
+   \zeta=\frac{\kappa}{2-\kappa},\qquad \theta=\frac{1-\zeta}{2}.
+\]
+The boundary of the limit shape is $C^{1,\alpha}$ for every
+\begin{equation}\label{reg}
+                0<\alpha<\max\left\{\frac{2+2\kappa}{43-2\kappa},\frac{\kappa}{4-\kappa}\right\}.
+\end{equation}
+For $n=|z|\ge2$, any $\eta>0$ and $1\le q<\infty$,
+\begin{equation}\label{upper}
+          \|\Reg_z-\mu(z)\|_{L^q}\le C_{q,\eta} n^{\theta+\eta}.
+\end{equation}
+For every $0<\gamma<\max\{(2+2\zeta)/94,(1/2+2\zeta)/35\}$ and all large $n$,
+\begin{equation}\label{spread}
+              \sup_b\PP\{|\Reg_z-b|\le n^\gamma\}\le1-c_\gamma .
+\end{equation}
+For every $0<\gamma<(2+2\zeta)/99$,
+\begin{equation}\label{band}
+              \sup_b\PP\{|\Reg_z-b|\le r\}
+                  \le C_\gamma(1+r)n^{-\gamma}\qquad(r\ge0).
+\end{equation}
+\end{main}
+
+The lower bounds for the spread also apply to $\tfin_z$, defined as above using the infinite cluster of all finite edges. In particular they hold for $T(0,z)$ for a law on $[0,\infty)$. For $\tfin_z$ the normalized errors in~\eqref{upper} are tight, and the bound holds with $q=2$ under the moment condition of~\cite[(1.5)]{By}. The exponent in~\eqref{reg} is strictly larger than $2/43$. The conclusions with $\kappa=1/2$ describe what these estimates give if all the symmetric sections have radius at most $C\sqrt s$. The proof of~\eqref{width} does not give that value.
+
+The power in~\eqref{upper} also works for $d\ge2$ with the corresponding $\kappa$ in~\eqref{width}. In dimension three we give a further improvement for directions with a quadratic support in a single transverse coordinate at the end of Section~10.
+
+\subsection{Strategy and dependencies}
+
+For background on strict convexity and flat edges see Auffinger, Damron and Hanson~\cite[\S2.5]{ADH} and Auffinger and Damron~\cite{AD}. For recent planar results see~\cite{O,ABG,Sh,P}. The method of finding straight pieces and repeating them comes from~\cite{Fa,Se}. We use the estimates of~\cite{By}, including the lower bound based on the counting method of~\cite{U,EL} and its refinements~\cite{Pr}. Theorem~\ref{cor} also uses the comparison for narrow sections from~\cite{W,By}.
+
+Assume that $W_s$ decays more slowly than every power along a sequence. We take many distances at which a large positive fluctuation is visible. At each distance we rescale the entire section, using different coordinates for different distances. We arrange that just one spatial projection, together with the depth $g$, can be used at all these distances. A long geodesic must have many straight pieces in this projection at one of the chosen distances. Each piece admits many independent parallel trials. Reassembling them gives routes whose excess cost above $g$ is arbitrarily small along the direction $e$.
+
+This construction does not directly reach the endpoint of the large fluctuation. Its transverse position can depend on the distance in precisely the coordinates in which the rescaling changes fastest. To overcome this, we use the cheap central routes twice.
+
+First, insert one such route in a trip in any direction. This bounds the sum of the influences of the slabs of a partition. Second, we show that the contribution of any one very thin slab to the conditional expectation of a cost is small. A geodesic may move far sideways in that slab. We separate its crossing into pieces, most of which can be reproduced in a slightly wider slab. One short piece may have to be skipped.
+
+The two bounds force the variance of a clipped cost to vanish, after averaging in depth. In the orthogonal decomposition over the slabs, the first bound limits the mean number of slabs used. The second says that a slab used at one resolution must typically split into at least two used slabs at a much finer resolution. Iteration leaves no room for positive variance. This is a finite product argument. It uses no convergence of the rescaled metrics. The insertion idea is related to the rigidity argument of~\cite{Fi}. For spectral sets and the disappearance of first-order terms in other settings see Tsirelson~\cite{Ts}, Garban, Pete and Schramm~\cite{GPS}, Himwich and Parekh~\cite{HP} and~\cite{Sp}.
+
+Once the costs concentrate, an opportunity for a fast trip of any direction with probability bounded away from zero can be made nearly certain by adding a little depth. This allows us to use a new long geodesic, chosen for the endpoint of the large fluctuation, with no straightness requirement on its projection.
+
+\section{The records and their coordinates}\label{records}
+
+Assume~\eqref{width} fails. As in~\cite[\S3]{Se}, by rounding the heights up to powers of two we obtain a sequence of positive integers $B\to\infty$ and pairs $e,g$ varying with $B$ such that
+\begin{equation}\label{broad}
+                           W_{2^{-B}}\ge 2^{-o(B)} .
+\end{equation}
+Set $N=2^{4B}$ and cap the edge times at $H=(\log(2+N))^5$. Use $T_H$ and $\mu_H$ for this passage time and its norm. Write
+\[
+  X_f(x,y)=T_H(x,y)-f(y-x),\qquad X=X_g
+\]
+for a linear form $f$, and use $X_f(\pi)$ for the analogous excess cost on a path. We take simple geodesics with a fixed measurable tie rule. The notation $\ce{x}$ means a nearest lattice site in ordinary Euclidean length. All the random estimates up to the end of the proof of Theorem~\ref{main} concern the capped law.
+
+\subsection{The selection}
+
+The following are the records of~\cite[\S3.2]{Se}. We recall their construction because the distinction between the two widths first matters after the selection. Write $\ps{Y}=\inf\{b>0:\E\exp(|Y|/b)\le2\}$. For $R=2^j,s=2^{-k}$ set
+\begin{align*}
+ B_{jk}&=H^2+\sup_{\substack{R/2\le r\le R\\ v\in e+E_s/16}}
+                     \ps{X(0,\ce{r v})_+},\\
+ A_{jk}&=\max_{0\le i\le j} 2^{\rho(j-i)}B_{ik}.
+\end{align*}
+For suitable fixed $a_1,\rho>0$ take $a_1B\le j\le B/2$. For a large fixed $M$, choose the least $k\ge0$ with $A_{jk}\ge M 2^{j-k}$. Then $j/3\le k\le j$, and $k$ is nondecreasing in $j$. There are at least $cB$ indices, called records, with $A_{jk}=B_{jk}$. At any record write $A=A_{jk}$. We have
+\begin{equation}\label{balance}
+    M sR\le A\le2M sR,\qquad A\ge R^{c},\qquad A/R=o(1).
+\end{equation}
+Indeed, the bound on the probability of a short interval in~\cite[Theorem C]{By} gives the power lower bound at every direction of the cone, and the rough estimate in~\cite[Lemma 2.3]{By} gives
+\[
+                  A_{jk}\le C H^4 2^{j/2}+C2^{j-k}.
+\]
+Splitting the trip in half gives $A_{j+1,k}\le2 A_{jk}$. Both arrays decrease weakly as $k$ increases, so at the selected $k$ the logarithm to base two of $A$ increases by at most one per step and at most $\rho$ off the records. Taking $a_1,\rho$ sufficiently small gives the assertions as in~\cite{Se}.
+
+The radii $W_s$ for these records are nested in size. By~\eqref{broad} we can choose a group of records with cardinality tending to infinity and with all their radii within a factor two. In the rest of the proof a record is in this group unless otherwise stated.
+
+\subsection{Two kinds of coordinates}
+
+For each record independently choose an isomorphism $U:\ker g\to\R^{d-1}$ such that
+\[
+                   B(0,1)\subset U E_s\subset B(0,C_d).
+\]
+For instance, take coordinates in a basis of maximal absolute determinant in $E_s$ and rescale by a dimensional constant. Use
+\[
+    t(x)=g(x),\qquad u(x)=U(x-t(x)e),\qquad
+    \norm{x}=(t(x)^2+|u(x)|^2)^{1/2}.
+\]
+We call $t$ the depth. Through Section~9, unless specified, balls and distances refer to $\norm{\cdot}$ at the current record. Since $E_s$ contains a Euclidean ball of radius $cs$ and lies in a fixed ball,
+\begin{equation}\label{mesh}
+              c|x|\le\norm{x}\le C |x|/s.
+\end{equation}
+Thus a single edge and even a path of any fixed logarithmic power in $N$ have diameter $o(R)$, by~\eqref{balance}.
+
+Let $W_*$ be the least of the radii in the group. Choose a Euclidean unit vector $b\in\ker g$ with $W_* b$ in the smallest section. We use the same projection onto two coordinates throughout the group, given by
+\begin{equation}\label{projection}
+              \Pi x=\left(t(x),\frac{b\cdot(x-t(x)e)}{W_*}\right).
+\end{equation}
+It satisfies $|\Pi x|\le C\norm{x}$ in every record, since all the radii are at most $2W_*$. Also $(r,z)\mapsto r e+z W_* b$ is a right inverse with norm bounded in every record. In particular we can translate a thin strip in the projection by a prescribed offset, at comparable cost in spatial displacement in the current coordinates.
+
+\subsection{Local estimates}
+
+Here are the facts used from~\cite[\S\S2--6]{Se}. We give the changes required to use them at individual records. Write $\pr_s=\{f\le\mu:\ f\text{ linear},\ f(e)\ge1-s\}$.
+\begin{enumerate}
+\item By~\cite[Lemma 2.1]{Se}, $|(f-g)(x)|\le Cs\norm{x}$ for $f\in\pr_s$, and for some $|\ell|\le C$,
+\begin{equation}\label{tilt}
+ \max_{f\in\pr_s}(f-g)(x)
+        \ge s\big(\ell\cdot u(x)+c|u(x)|-|t(x)|\big).
+\end{equation}
+In fact the set of slopes $(f-g)/s$ restricted to the transverse space contains a ball of radius $c$ about $\ell$ in these coordinates.
+
+\item For every fixed $0<\lambda\le1$ and fixed site $x$,
+\begin{equation}\label{connections}
+ \left\|\max_{\norm{y-x-\lambda R e}\le\xi\lambda R}
+                         X(x,y)_+\right\|_{\psi_1}
+                         \le C\lambda^\rho A
+\end{equation}
+with some $\xi>0$. There is the same estimate into a fixed site. For $\lambda>1$ fixed the bound is $C_\lambda A$. For a fixed ball $D$ of radius $C_0R$,
+\begin{equation}\label{negative}
+        \PP\{\exists\pi\text{ in }D:\ X(\pi)\le-z A\}
+                           \le C_{C_0}\exp(-c_{C_0}z)
+                                             \qquad(z\ge0).
+\end{equation}
+These are~\cite[Lemma 4.1]{Se}. For~\eqref{connections} take the dyadic chain of centers until links have bounded length in the current coordinates. Round the centers in ordinary coordinates. Every unrounded link has direction in $e+E_s/16$ after division by depth, by the ball inclusions. The rounding error costs $O(H)$ per link, even when the last boxes are thinner than a lattice spacing in some directions. Bounded length in the current coordinates gives bounded ordinary length. The sum of the rounding costs along any chain is $o(A)$. The proof of~\eqref{negative} flanks the ball by fixed sites along $e$, bounds the mean loss using~\eqref{connections}, and cuts a path of large loss into many disjoint witnesses.
+
+\item At the record there are $r\in[R/2,R]$, $v\in e+E_s/16$ and a constant $c_0>0$ independent of $M$ with
+\begin{equation}\label{visible}
+                         \PP\{X(0,\ce{rv})>c_0 A\}\ge c_0 .
+\end{equation}
+This is~\cite[Lemma 4.2]{Se}, using only the record bound and the rough strip estimate there. Fix $M$ so large that $100/M<c_0/8$.
+
+\item In a ball of radius $C_0R$ intersected with a depth interval of length $\delta R$, for each fixed $a>0$ the probability of a path with $X_f$-cost at most $-aA$ for some $f\in\pr_s$ tends to zero as $\delta\downarrow0$, after taking the upper limit in $B$. The estimate is uniform over the centers. This is~\cite[Lemma 5.2]{Se}, proved by copying the crossing in disjoint parallel slabs.
+\end{enumerate}
+
+These proofs use a single choice of coordinates at a time. Where the mesh estimate in~\cite[(3.10)]{Se} was used to round a fixed finite collection of displacements to $o(R)$ precision, \eqref{mesh} and~\eqref{balance} suffice. The aperture and the scale of the fluctuation in~\eqref{connections} are uniform over records.
+
+We will use positive association of decreasing events in a product law. For disjoint occurrence we use the van den Berg--Kesten inequality~\cite{BK,GR} as in~\cite[\S3.1]{Se}. In particular, if several upper bounds on path costs in specified regions can be witnessed by paths with pairwise disjoint edge sets, the probability is at most the product of the individual probabilities. Endpoint sets and prescribed deterministic functions of the endpoints subtracted from the costs are allowed. The statement also holds for a union over $f\in\pr_s$ within a single test, since one can take a deterministic maximum over $f$ for each displacement.
+
+\section{Control of paths}
+
+The estimates here will be used both for a long trip of depth $N$ and for a trip of depth comparable to $R$.
+
+\begin{lemma}\label{motion}
+Fix $0<q\le1$ and $D<\infty$. Let $n\ge R$. Consider simple paths from the origin of at most $Dn$ physical edges satisfying
+\[
+               \norm{x_{\rm end}}\le Dn,\qquad
+               X(\pi)\le D n A/R .
+\]
+Cut a path each time it first moves distance at least $qR$ from the preceding cut. For all sufficiently large $L$, the probability that any such path makes at least $L n/R$ full steps is bounded by
+\[
+                        C\exp(-c L n/R).
+\]
+Constants and the threshold for $L$ may depend on $D,q,M$.
+\end{lemma}
+\begin{proof}
+This is the count in~\cite[Proposition 6.2]{Se}, at a fixed fraction of the record distance. We detail its uniformity. Suppose there are $m\ge L n/R$ full steps and include the remaining piece. All lengths are at most $qR+o(R)$ between step endpoints, and each piece stays within $2R$ of its start. The sum of $\ell\cdot\Delta u$ is bounded in absolute value by $CDn$. Hence a fixed fraction $\beta$ of the full steps satisfy $\ell\cdot\Delta u\ge -c qR/4$, with $c$ as in~\eqref{tilt}. Otherwise their total would be too negative for large $L$.
+
+At most $CDn/(\delta R)$ steps have depth range larger than $\delta R$, by the physical length. On the other steps of the indicated fraction, $|\Delta u|\ge qR/2$ when $\delta$ is small. By~\eqref{tilt} and~\eqref{balance} some $f$ has $(f-g)(\Delta x)\ge2b A$ with $b>0$ depending on $q,M$. Thus these steps pay at least $b A$ above $g$ unless they witness a thin slab event from Section~\ref{records}.
+
+Record the starts with mesh $R$ in $u$ and $\delta R$ in depth. For $L\ge D/\delta$ the total lattice length of the list of label changes is at most $Cm$ with $C$ independent of $\delta$. There are at most $\exp(C'm)$ lists by distributing the absolute increments among the coordinates and choosing signs. A thin step lies in a fixed enlargement of its recorded cell. By disjoint occurrence and the thin slab estimate we may take $\delta$ so small that fewer than $\beta m/8$ thin steps witness the event at level $b$, outside probability $\exp(-c'm)$. The same argument bounds the total loss on thin steps by $\beta b m A/8$. Indeed cut them at successive losses of $b' A$ for a fixed sufficiently small $b'>0$, with bounded overshoot on each cut by nonnegativity. A larger total loss requires at least $m$ such portions in all if $b'$ is small enough. Distributing the first $m$ portions among steps costs at most $2^{2m+1}$ choices, absorbed by the same probability estimate at level $b'$.
+
+For the other steps use~\cite[Lemma 6.1]{Se}. On any set of at most $\alpha(m+1)$ indices the sum of negative parts is at most
+\begin{equation}\label{sparse}
+                      C\alpha\log(2/\alpha)(m+1)A
+\end{equation}
+except with probability $\exp(-c_\alpha m)$. This uses only~\eqref{negative} and disjoint occurrence. The indices and the starting cells of these pieces alone, at mesh $R$, cost at most $\exp(C\alpha\log(2/\alpha)(m+1))$ choices by the total variation bound on the full list at this mesh. Sum the exponential tails at integer levels of loss in units of $A$ over these lists. This also proves~\eqref{sparse} with a different constant for any list of consecutive edge-disjoint steps from zero, each staying in a ball of radius $C_0R$ about its start, including empty steps.
+
+Choose $\alpha<\beta/8$ small and then $L$ large enough to handle all steps of large depth range by~\eqref{sparse}. The total cost above $g$ is now at least $\beta b m A/4$, impossible for large $L$. Summing the exceptional bounds over $m$ proves the assertion.
+\end{proof}
+
+\subsection{The order of visits to a cut}
+
+We record explicitly how the undirected lattice paths will be split into pieces. Say that a path has the progress property with threshold $P$ if the depth gain over every subpath of $l\ge P$ edges is at least $c l$, for a fixed small $c>0$.
+
+\begin{lemma}\label{progress}
+One can take $P=(\log N)^C$ such that the following hold with probability tending to one.
+\begin{enumerate}
+\item All simple geodesics from $0$ to $\ce{N v'}$, where $v'=e$ or $v'\in e+E_s$ at the current record, have the progress property and at most $C N$ edges.
+\item Fix $0<d_0<d_1<\infty$ and $D<\infty$. For every $x$ with $d_0R\le t(x)\le d_1R$, $\norm{x}\le D R$ and $X(0,x)\le D A$, all simple geodesics to $x$ have the progress property and at most $C_D R$ edges.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We give the argument of~\cite[\S8.1]{By} in the present range of scales. We use its Theorem C, which gives $\mu\in C^{1,\alpha}$ on the unit sphere for some $\alpha>0$. By~\cite[Lemma 2.3]{By}, the cheap path bound and a union bound, simultaneously in a sufficiently large ball of ordinary radius $C N$ the following hold. Every simple path of length at least a sufficiently large logarithmic power costs at least a fixed multiple of its length. For every displacement $y$ longer than such a power the error of the capped time from $\mu(y)$ is bounded by $|y|^{3/4}$. At shorter displacements a prescribed path costs at most a logarithmic power. The rough estimate also gives the asserted total length bounds, using the cost cutoff in part 2. In particular every subpath of a geodesic of length $l$ larger than a sufficiently large logarithmic power has ordinary displacement $y$ with $c l\le |y|\le l$.
+
+Enlarge such a subpath to one of twice the length or to the whole path, with displacement $y'$. Subtract the supporting form $\nabla\mu(y')$ from all costs in the enlarged path. By the estimates just given on its at most three pieces,
+\[
+                     \mu(y)-\nabla\mu(y')\cdot y\le C l^{3/4}.
+\]
+Testing the support inequality at $y/|y|\pm r w$ for unit $w$, using the $C^{1,\alpha}$ bound, gives
+\[
+              |\nabla\mu(y)-\nabla\mu(y')|
+                   \le C(l^{-1/4}/r+r^\alpha)\le C l^{-c'}
+\]
+for a suitable negative power $r$ of $l$. Sum this bound under successive doublings. The normal of the full displacement tends uniformly to $g$, since the gap from $g$ divided by its ordinary length tends to zero. This last assertion follows for the first part from the section bound, and for the second from the cost cutoff and the rough estimate. The same test with $\pm r w$ gives the assertion about the normals. Hence $g(y)\ge c l$ for $l\ge P$ as claimed.
+\end{proof}
+
+In particular all vertices within a fixed bounded depth distance of a cut visited by such a path are within $O(P)$ steps of one another. The cost and any excess above a bounded linear form on these discarded pieces are $O(HP)=o(A)$, and their diameters in the current coordinates are $o(R)$.
+
+\begin{corollary}\label{localize}
+Under the endpoint and cost restrictions of Lemma~\ref{progress}, part 2, except on events of probability as small as desired, the geodesics lie in a ball of radius $C R$ and satisfy $|X(\pi')|\le C A$ on every subpath $\pi'$. The constant can be chosen uniformly over those restrictions.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{motion} with $n=R$ and $q=1$. The number of exits bounds the maximum distance in units of $R$. On the resulting ball use~\eqref{negative} for the lower bound. For the upper bound apply the same lower bound to the two complementary pieces.
+\end{proof}
+
+\section{Reusing a route}
+
+We shall use the same construction twice. The first time a step must be nearly straight in the projection~\eqref{projection}. The second time we will have removed this condition.
+
+\subsection{Two kinds of tests}
+
+A box test specifies two centers $x,y$ at distance at most $3R$ and asks for a path from the $\sigma R$-ball about $x$ to the $\sigma R$-ball about $y$ in the ball of radius $5R$ about $x$. An upper threshold on the $X$-cost is included in the test. A strip test adds the condition that throughout the path
+\begin{equation}\label{strip}
+                      \dist(\Pi z,\mathcal L)\le\delta R
+\end{equation}
+for a specified line $\mathcal L$ in $\R^2$. Both kinds of tests involve only finitely many edges. A probability for a test always refers to a fresh environment.
+
+Here are two properties of tests used in the construction. All parameters are fixed as $B\to\infty$.
+\begin{enumerate}
+\item[(i)] Given $a>0$, for sufficiently small $\sigma>0$ the probability of a test with threshold $-aA$ can be made smaller than any prescribed $p_0>0$.
+\item[(ii)] Given a cost allowance $a A$ and error probability $b_0>0$, choose any sufficiently small advance $\lambda>0$. For sufficiently small $\sigma>0$ the following holds for every $p_0>0$. If a test at threshold $b A$ has probability at least $p_0$, then
+\begin{equation}\label{amplify}
+      \PP\big\{X(0,\ce{y-x+\lambda R e})\le (b+a)A\big\}
+                            \ge1-b_0 .
+\end{equation}
+Here $b$ can be restricted to any fixed bounded interval.
+\end{enumerate}
+For strip tests the two properties are required for all sufficiently small $\delta$ chosen \emph{after} $p_0$. For box tests there is no $\delta$. In both cases $\sigma$ may be decreased after it is chosen, but no choice of $\sigma$ will depend on $p_0$.
+
+\begin{lemma}\label{striptest}
+Strip tests satisfy (i) and (ii).
+\end{lemma}
+\begin{proof}
+Use the right inverse in~\eqref{projection} to translate the test in the direction perpendicular to $\mathcal L$. Take $m$ copies with $(1-p_0)^m<b_0/3$ and with offsets of length at most $\xi\lambda R/16$, after an overall translation placing the first center near $(\lambda R/2)e$. Round the translations. For sufficiently small $\delta$ the strips are disjoint, by spacing the projected offsets equally over a small fixed fraction of $\lambda R$. Join any successful copy to the two fixed endpoints of~\eqref{amplify} using~\eqref{connections} in both directions. The connections each have nominal depth $\lambda R/2$. For small $\lambda$ and then small $\sigma$, their combined positive cost is at most $a A$ except with probability less than $b_0/3$. This proves (ii).
+
+For (i) suppose the original threshold is $-a A$. Use (ii) with allowance $a A/2$. If the event is possible, $t(y-x)\ge-2\sigma R$, by nonnegativity. The new endpoint has depth between $\lambda R/2$ and $4R$ for small $\sigma$. A trip of excess at most $-a A/2$ to this fixed endpoint cannot have probability arbitrarily close to one. We recall this fact from~\cite[\S5.1]{Se}. Its proof will also be used later.
+\end{proof}
+
+\begin{lemma}\label{notcertain}
+For each $a>0$ and $C_0<\infty$ there is $b_*>0$ such that for every fixed $c_1>0$, for all large $B$ and all $x$ with $\norm{x}\le C_0 R$, $t(x)\ge c_1R$,
+\begin{equation}\label{impossible}
+                         \PP\{X(0,x)\le-a A\}\le1-b_* .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the strip of depths $[-\omega R,t(x)+\omega R]$ and take $V$ the smaller of the two minimum excess costs in the strip from zero to $x$ and to $\ce{t(x)e}$. By~\cite[(5.2)]{Se},
+\[
+          \E V\ge -C\omega^\rho A-o(A),\qquad
+          \E(V_+)^2\le C_{C_0} A^2 .
+\]
+The lower bound comes from repeating the choice in disjoint translates of the strip, with gaps of depth $4\omega R$ along $e$. The gap costs are bounded using~\eqref{connections}, and the error of replacing $\mu_H$ by $\mu$ is negligible. The second bound uses the central trip. Both constants are independent of $c_1$ for large $B$. By Lemma~\ref{progress} a trip of minimum excess below $-aA$ stays in the strip except with probability tending to zero. If the probability on the left of~\eqref{impossible} were at least $1-b_*$, we would get
+\[
+             \E V/A\le -a(1-b_*)+C_{C_0}\sqrt{b_*}+o(1).
+\]
+Choose $b_*$ and $\omega$ small to get a contradiction. This proves~\eqref{impossible}. In the proof of Lemma~\ref{striptest} we may thus choose $b_0$ before $\lambda$, as required.
+\end{proof}
+
+\subsection{Describing many pieces with few labels}
+
+Take $q\in(0,1/4)$ fixed. Suppose a path of $m=L N/R$ consecutive edge-disjoint steps from zero, padded if necessary by empty steps, has each step within $2qR$ of its start. Here $L$ is a fixed integer. Round the starting and ending vertices to the centers of grid cells of diameter at most $\sigma R$. Successive endpoint labels can be recorded in at most $\exp(C_\sigma m)$ ways. For a strip test we will also specify a line for each step. Suppose that for each fixed $\delta$ there are lists of lines, numbering at most $\exp(C m)$ with $C$ independent of $\delta$, one of which gives~\eqref{strip} on every step of the path. There is no requirement on how the list is chosen from the path.
+
+\begin{lemma}\label{labels}
+Assume the tests have (i) and (ii). Given $\nu>0$, $0<\alpha<1$, a cost allowance $a A$, an error probability $b_0>0$ and sufficiently small $\lambda>0$, we can choose the parameters so that with probability tending to one every path admitting this description has the following two properties.
+\begin{enumerate}
+\item The sum of the negative parts of the $X$-costs is at most $\nu m A$.
+\item All but $\alpha m$ steps can be used in~\eqref{amplify} with $b$ equal to the positive part of their cost divided by $A$, provided the total of these positive parts is at most $D m A$ for a fixed $D$.
+\end{enumerate}
+The second assertion means that each of those steps with its rounded endpoints gives the probability bound in a fresh environment.
+\end{lemma}
+\begin{proof}
+Take $0<\alpha'<\alpha/4$ small enough for~\eqref{sparse} to bound the losses on $\alpha'm$ steps by $\nu mA/2$. Fix $\sigma$ sufficiently small for (i) at level $\nu/2$ and for (ii), and small enough that the path pieces are included in their tests. We can use any smaller fixed $\sigma$ as well. Choose $p_0$ with
+\[
+                \exp((C_\sigma+C)m)2^m p_0^{\lceil\alpha'm\rceil}
+                                      \le \exp(-m).
+\]
+For strip tests now choose $\delta$ sufficiently small.
+
+For a fixed step description the probability of a route of cost below $-\nu A/2$ is at most $p_0$. Also let $Q$ be its minimum $X$-cost, equal to infinity for no route. The event that $Q$ falls strictly below its own lower $p_0$-quantile has probability at most $p_0$. If the test with threshold equal to the actual cost of the step has probability less than $p_0$, then the given step witnesses this strict event, even when there are atoms. For each kind of event sum the disjoint occurrence bound over subsets and descriptions. With probability tending to one there are fewer than $\alpha'm$ occurrences of either kind. Apply~\eqref{sparse} for the first assertion. For the second, discard also any steps of cost greater than $2D A/\alpha$. At most $\alpha m/2$ steps are discarded this way, so it suffices to use (ii) on the bounded interval $[0,2D/\alpha]$.
+\end{proof}
+
+\subsection{Putting the pieces together}\label{combine}
+
+We state the deterministic calculation behind both applications. Suppose $r'/R$ is in a fixed compact subinterval of $(0,\infty)$ and our target is $\ce{r' v'}$ with $t(v')=1$ and $\norm{v'}$ bounded. Choose a small $\lambda_0>0$ and let
+\[
+             v^\circ=\frac{v'-\lambda_0 e}{1-\lambda_0} .
+\]
+Assume that a list as above reaches $\ce{N v^\circ}$ and has total $X$-cost at most $b_1 N A/R$, $b_1\ge0$. If it meets Lemma~\ref{labels} its sum of positive parts is at most
+\[
+                           (b_1+\nu L)N A/R .
+\]
+We may take $D=1+b_1$ for $\nu<1$ and $L\ge1$. The integer $L$ may depend on $q$.
+
+Multiply the list of displacement and positive cost pairs by $b_2=(1-\lambda_0)r'/N$ and sum. Its displacement is
+\[
+             r'v'-\lambda_0 r'e+o(R),
+\]
+and its cost is at most $(b_1+\nu L)r'A/R$. Replace every pair for a discarded step by zero. The displacement changes by at most $2q\alpha L r'$, and the positive cost can only decrease. The resulting vector divided by $m b_2$ is in the convex hull of the step pairs and zero in dimension $d+1$. By Carath\'eodory's theorem we may use at most $d+2$ points. Multiply their coefficients back by $m b_2$ and round each down to an integer. The displacement error is at most $2q(d+2)R$, and the cost still does not increase. This gives a list of at most
+\[
+                            K_0=\lceil L r'/R\rceil
+\]
+repetitions of usable steps, omitting any zero vector. Rounding down avoids any dependence of this last displacement error on $L$.
+
+Fix a total error probability $\beta$ and a desired excess allowance $\epsilon A$ beyond $b_1r'A/R$. We explain the order of choices. Choose $\lambda_0$ so that the final connection of depth $\lambda_0 r'$ in~\eqref{connections} costs at most $\epsilon A/3$ with failure probability below $\beta/2$. Choose $q$ so that $2q(d+2)R\le\xi\lambda_0 r'/8$, then fix $L$. Choose $\alpha,\nu$ small so the discarded displacements cost at most $\xi\lambda_0 r'/8$ in length and $\nu L r'/R<\epsilon/3$. Use (ii) with $a=\epsilon/(3K_0)$, $b_0=\beta/(2K_0)$ and $\lambda$ so small that $K_0\lambda R\le\xi\lambda_0 r'/8$. Take $\sigma$ also small enough to ensure $2K_0\sigma R\le\xi\lambda_0 r'/8$. Use the maximum of $K_0$ over the compact range if needed. The remaining choices in Lemma~\ref{labels} come last.
+
+It suffices that one such list exists. Fix it and its rounded multiplicities before sampling the fresh environment. Concatenate the displacements in~\eqref{amplify}. They differ from the selected displacements by the advances, the errors of the two cell centers per step and $o(R)$ from rounding. The last connection therefore fits in~\eqref{connections}. A union bound at these fixed sites proves
+\begin{equation}\label{synth}
+      \PP\{X(0,\ce{r' v'})\le (b_1 r'/R+\epsilon) A\}\ge1-\beta .
+\end{equation}
+
+\section{Central trips at negligible cost}\label{central}
+
+\begin{proposition}\label{road}
+One can select a deterministic record from the group for each $B$ such that, for every $b>0$,
+\begin{equation}\label{zero}
+                 A^{-1} X(0,\ce{bR e})_+
+                              \longrightarrow0\quad\text{in probability}.
+\end{equation}
+The convergence is uniform for $b$ in compact subintervals of $(0,\infty)$.
+\end{proposition}
+\begin{proof}
+Take one simple geodesic to $\ce{Ne}$. By~\cite[Lemma 2.3]{By} its total cost above $g$ is $o(Ns_*)$ with probability tending to one, where $s_*$ is the smallest height in the group. Indeed $s_*\ge 2^{-B/2}$ and $N=2^{4B}$. By Lemma~\ref{progress} its length is at most $CN$ with high probability.
+
+\paragraph{Interpolation in the projection.}
+Apply Lemma~\ref{motion} at the smallest record distance $R_0$, with $n=N$ and $q=1$. The path makes at most $C N/R_0$ full steps with high probability. Give each step, including the last piece, a parameter interval of length $R_0$. Join the projections of the cut positions linearly and pad the resulting curve by a constant to a domain $[0,L_0 N]$, for a fixed sufficiently large power of two $L_0$. Denote the result by $Y$. It is Lipschitz with a fixed constant $C_0$ by~\eqref{projection}. The projection of every vertex of a piece is within $C R_0$ of $Y$ throughout the corresponding interval. On the exceptional event we can set $Y=0$.
+
+Discard an initial part of the list of records so that $R_0/R\to0$ uniformly on the remaining list and its cardinality still tends to infinity. Fix a power of two $J$ and $\delta>0$. At each remaining record divide the parameter interval into blocks of length $J R$. We can choose a deterministic record so that the fraction of blocks on which $Y$ deviates by more than $\delta R/8$ from its linear interpolation tends to zero in probability.
+
+For completeness, the successive dyadic chord slopes are conditional expectations of the derivative of $Y$ for normalized Lebesgue measure on the parameter interval. The sum of the mean squares of their differences is at most $C_0^2$. Choose a fine level of mesh $2^{-l}R$ with $4C_0 2^{-l}<\delta/16$. On a failing block one fine slope must differ from the block slope by at least $\delta/(32J)$. Indeed the deviations at the fine cuts are bounded by the maximum slope difference times $J R$, and the errors inside the fine intervals are bounded by twice the speed times their length. Each failure contributes at least
+\[
+           \frac{2^{-l}R}{L_0 N}\left(\frac{\delta}{32J}\right)^2
+\]
+to the squared norm of the slope difference. Each level occurs at most $1+l+\log_2 J$ times in these comparisons. Thus the sum of the failing fractions over records is bounded. The same holds for any fixed finite list of pairs $(J,\delta)$, so we can take a single sequence of deterministic records working for every fixed dyadic $J$ and $\delta=2^{-j}$, $j\ge1$, by a diagonal choice. Explicitly, let the length of the finite list go to infinity sufficiently slowly that the sum of its bounds is little-oh of the number of records, then minimize the expected sum of the failures.
+
+\paragraph{Cutting in the full coordinates.}
+At the selected record apply Lemma~\ref{motion} again, now in its own coordinates, with $q>0$ fixed. The same path makes at most $C_q N/R$ full steps there with high probability. Split these steps further at all block boundaries of the interpolation. On every failing block, split also at a dyadic mesh of parameter length $2^{-l'}R$ small enough that $C_0 2^{-l'}<\delta/16$. For large $B$ all these divisions are at cuts of the original path, since $R/R_0\to\infty$ in powers of two. Meeting a cut in the padding simply means using the terminal point. There are $o_{\PP}(N/R)$ extra fine cuts on failing blocks for fixed $J,\delta$. We can pad to exactly $m=L N/R$ pieces with $L$ an integer depending on $q$ and $L_0$ but independent of $J,\delta$. Every step stays within $2qR$ of its start, as a subpiece of an exit step, up to a rounding error. One may use $q/2$ in Lemma~\ref{motion} to absorb this error.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+ \fill[shell] (0,-.24)--(7.7,.74)--(7.7,1.3)--(0,.32)--cycle;
+ \draw[level,dashed] (0,0)--(7.7,1.02);
+ \draw[very thick,outward] (0,0)--(.75,.18)--(1.42,.09)--(2.1,.39)--(2.4,.33)--(3.6,.59)--(4.6,.53)--(5.05,.72)--(6.6,.78)--(7.7,1.02);
+ \foreach \x/\y in {0/0,2.1/.39,2.4/.33,4.6/.53,6.6/.78,7.7/1.02}
+  \fill[inward] (\x,\y) circle(2.1pt);
+ \draw[thick,level] (7.7,.45)--(7.7,1.72);
+ \draw[very thick,outward] (7.7,1.02)--(8.35,1.57)--(8.91,1.66)--(9.4,.83)--(9.72,.15)--(10.47,.02)--(11.25,.25);
+ \foreach \x/\y in {8.35/1.57,8.91/1.66,9.4/.83,9.72/.15,10.47/.02,11.25/.25}
+   \fill[inward] (\x,\y) circle(2.1pt);
+ \node at (3.85,-.75) {one strip for many steps};
+ \node at (9.5,-.75) {extra cuts};
+ \draw[->,level] (3.2,1.55)--(3.58,.72);
+ \node[anchor=east] at (3.2,1.55) {projected path};
+\end{tikzpicture}
+\caption{A block seen in the common projection. The dots record cuts made using all the coordinates. On the left a single line describes the projection of all these steps. Blocks needing the extra description on the right occupy a vanishing fraction of the parameter interval.}
+\end{figure}
+
+\paragraph{The number of line descriptions.}
+Round projected positions at block boundaries to mesh $\delta R/64$. The number of lists is bounded by
+\[
+     \exp\left(\frac{C L_0 N}{J R}\log(2+J/\delta)\right)
+\]
+by the Lipschitz bound. On a successful block use the line between the rounded ends, or any fixed line through them if they agree. All projected vertices on the block lie within $\delta R$ of it, including the $O(R_0)$ error. Record also the failing blocks. On each of them specify projected positions at the added fine cuts with the same precision, and use a line through each rounded starting position on the corresponding short interval. The number of possibilities for the extra labels is at most $\exp(C_{J,\delta} n_f)$, where $n_f$ is the number of failing blocks. For fixed $J,\delta$ we may require this to be at most $\exp(m)$ with probability tending to one. The choices of failing blocks cost at most $2^{L_0 N/(JR)}$. Assigning the ordered steps to the successive parameter intervals costs at most $2^{C m}$ by recording their counts, including zeros. The total number of intervals is bounded by $C m$ on this event. These descriptions cover steps traversing very little depth and those in the constant padding as well.
+
+Choose $J$ large enough after $\delta$ to bound the first display by $\exp(m)$. We obtain exactly the line description bound required in Lemma~\ref{labels}, with a constant independent of $\delta$. No fine spatial information on the other coordinates was used to count the lines.
+
+\paragraph{Assembly.}
+Use Section~\ref{combine} with strip tests, $v'=e$ and $r'=bR$. In this case $v^\circ=e$ for every $\lambda_0$. We may take $b_1>0$ arbitrarily small because the original trip costs $o(Ns_*)$ above $g$. For each choice of the precision and failure probability, first choose the parameters through $p_0$ in Lemma~\ref{labels}. Then choose $\delta$ and $J$ as just described. The selected sequence works for each such fixed pair. With high probability the original list has the required properties, so a deterministic one exists. Formula~\eqref{synth} proves~\eqref{zero}, with the same choices throughout any fixed compact range of $b$.
+\end{proof}
+
+\subsection{Uniform insertion}
+
+We henceforth work at the selected record. The following uniform version will let the endpoints depend on the environment. For fixed $D,b_0>0$ and each $\epsilon>0$,
+\begin{equation}\label{uniform}
+ \lim_{\sigma\downarrow0}\limsup_{B\to\infty}
+ \PP\left\{
+   \begin{array}{c}
+   X(x,y)>\epsilon A\ \text{for some }x,y,\ \norm{x},\norm{y}\le D R,\\
+      b_0 R\le t(y-x)\le D R,\quad |u(y-x)|\le\sigma R
+   \end{array}\right\}=0 .
+\end{equation}
+To see this, take a net of pairs of positions at mesh $\sigma R$ in the indicated ball with at most $(C_D/\sigma)^{2d}$ labels. Between the two net points for a nearly central chord, reserve depth $C_1\sigma R$ at each end, using the same transverse coordinate on the middle trip. Choose $C_1$ sufficiently large in terms of $\xi$ to fit all the possible endpoints in the two connection balls. Use~\eqref{zero} on each rounded middle trip. The maximum of the positive costs for all end connections has exponential norm at most
+\[
+                      C_D \sigma^\rho\log(2/\sigma)\, A
+\]
+by~\eqref{connections}. This proves~\eqref{uniform}. If all the chords have their depths inside a given strip with a fixed positive margin in units of $R$, the estimate holds for costs restricted to the strip. Indeed trips here of excess at most $\epsilon A$ cannot cross this margin except on an event of probability tending to zero. Apply the rough estimate on the two subtrips at a first exit, as in~\cite[(4.4)]{Se}, and the cheap path bound, taking a union bound over the polynomial number of possible sites. In particular~\eqref{uniform} holds with an $o(1)$ probability of failure for any fixed $\epsilon$ when $\sigma=o(1)$.
+
+\section{Insertion and the sum of the influences}\label{insertion}
+
+Fix $0<a<b<\infty$ and a constant $C_1>0$. Work at the record selected in Proposition~\ref{road}. Use a mesh $h>0$ in depth, and put
+\[
+  q_h=\ce{hR e},\qquad \tau=t(q_h),\qquad
+  I_h=\{k\in\Z:\ a\le kh\le b\}.
+\]
+Thus $\tau=hR+O(1)$ and $|u(q_h)|=o(R)$ for fixed $h$. For a lattice vector $z$ with $\norm z\le C_1 R$, $|t(z)|\le C_1$, write
+\begin{equation}\label{price}
+        F_k=\varphi\big(X(0,z+kq_h)/A\big),\qquad
+        g_k=\E F_k\qquad(k\ge1).
+\end{equation}
+Here $\varphi:\R\to[0,1]$ is nondecreasing, $1$-Lipschitz and constant on $[C_1,\infty)$. We allow $z,\varphi$ to depend on $B,h$ but keep them fixed as $k$ varies. We write $\E_k$ for the uniform average over $I_h$.
+
+\begin{proposition}\label{vanish}
+For the costs~\eqref{price},
+\begin{equation}\label{van}
+                \lim_{h\downarrow0}\limsup_{B\to\infty}
+                \sup_{z,\varphi}\E_k\Var F_k=0 .
+\end{equation}
+\end{proposition}
+
+The order of limits matters. At each fixed mesh we have only finitely many durations and partitions. Terms denoted by $o_B(1)$ below tend to zero uniformly in $z,\varphi$ for these choices. We shall use durations up to $b+1$, and sometimes durations as short as $h$. Parameters controlling errors on $I_h$ will be chosen independently of $h$.
+
+\subsection{The coupling}
+
+A partition into $L$ slabs is a composition $k=n_1+\cdots+n_L$ into positive integers. Use depth intervals with endpoints $\tau\sum_{j\le i}n_j$, closed on the left and open on the right, and assign each edge according to the depth of its midpoint. Extend the first interval to $-\infty$ and the last to $+\infty$. The edge configurations on the slabs are independent random variables. No restriction is imposed on the order in which a path uses them.
+
+Call a consecutive group of slabs a parent, and write $d'$ for its length in mesh units. Keep the environment $w$ outside the parent fixed, translating everything on the right by $(l-d')q_h$ if the length is changed to $l\ge1$. Change the final endpoint by the same translation. Write
+\[
+                 G(l,w)=\E[F_{k-d'+l}\mid w]
+\]
+for the mean with fresh edges throughout the new parent. In particular,
+\begin{equation}\label{unconditional}
+                 \E_w G(l,w)=g_{k-d'+l}.
+\end{equation}
+The infinite ends follow the same convention whenever the parent reaches them. The equality is exact because we translate by lattice vectors.
+
+\begin{lemma}\label{insert}
+Couple a trip of $k$ units to one of $k+n$ units by inserting $n\ge1$ units at a mesh cut, possibly at either end. The slabs before the insertion are kept and those after it translated by $n q_h$. The inserted slab is fresh. At an end the corresponding old infinite tail is replaced as well. Then
+\begin{equation}\label{delete}
+                  \E (F_{k+n}-F_k)_+=o_B(1)
+\end{equation}
+for fixed $h$ and $1\le k<k+n\le (b+1)/h$.
+\end{lemma}
+\begin{proof}
+If the old cost is on the upper plateau there is nothing to prove. Otherwise choose a minimizing path for it. By Lemma~\ref{progress} and Corollary~\ref{localize} we may assume progress and containment in a ball of radius $D R$, losing a probability that can be made arbitrarily small for fixed $h$ by taking $D$ large.
+
+At an interior cut keep the path up to its first edge on the right, excluding this edge. Keep also the path after the last edge on the left, excluding that edge. The omitted portion has $O(P)$ edges. Indeed both cut vertices are within bounded depth distance of the cut and progress bounds the intervening length. If the two portions already meet there is nothing to omit. At the initial cut keep the suffix after the last edge with midpoint depth below zero, or the whole path if there is none. At the final cut keep the prefix before the first edge at or above $k\tau$, or the whole path if there is none. The endpoint error $|t(z)|\le C_1$ leaves the same $O(P)$ bound in these cases. We take an empty prefix or suffix at the corresponding endpoint.
+
+Translate the suffix. The two vertices to be joined have depth difference $n h R+O(P+1)$ and transverse difference $o(R)$, by~\eqref{mesh} and~\eqref{balance}. Use~\eqref{uniform} in the longer environment, allowing the joining path to use any edges. It gives cost above $g$ at most $\epsilon A$ with probability tending to one for any $\epsilon>0$. This simultaneous estimate applies to the random vertices irrespective of how they were chosen. The omitted cost above $g$ is $o(A)$. The result follows from the Lipschitz bound and boundedness, first taking $B$ large, then letting the error probabilities and $\epsilon$ tend to zero.
+\end{proof}
+
+In particular $g_l\le g_k+o_B(1)$ for $l>k$ in this range. Conditional versions will be needed. Consider a slab $i$ inside a parent of length $d'>n_i$, and write $Y_i$ for its configuration. Put
+\begin{align}
+  Z_i&=\E[F_k\mid w,Y_i]-G(d',w),\nonumber\\
+  a_i(w)&=\big(G(d'-n_i,w)-G(d',w)\big)_+ .\label{ai}
+\end{align}
+Then
+\begin{align}
+   Z_i&\le a_i(w)+e_i(w,Y_i),&
+     e_i\ge0,\quad\E e_i&=o_B(1),\label{zup}\\
+   \E a_i(w)&=g_{k-n_i}-g_k+o_B(1).\label{aiavg}
+\end{align}
+Indeed make the coupling in Lemma~\ref{insert} with the shorter parent filled independently of $Y_i$. If an infinite tail has to be filled on the shorter side it also belongs to this parent. Condition the positive error in~\eqref{delete} on $w,Y_i$ to get~\eqref{zup}. Conditioning instead on $w$ shows that the negative part of the difference defining $a_i$ has expectation $o_B(1)$. Now use~\eqref{unconditional}.
+
+\subsection{A bound uniform over the number of slabs}
+
+For a fixed partition let $F_k^{(i)}$ be the cost after an independent resampling of slab $i$. Use the same shorter trip to compare both costs with a trip of length $k-n_i$ when $L\ge2$. The shorter trip can be sampled by deleting slab $i$, translating the suffix and, if necessary, drawing an independent tail. By~\eqref{delete} and $|F_k|\le1$,
+\begin{equation}\label{influ}
+ \frac12\E(F_k-F_k^{(i)})^2
+   \le \frac12\E|F_k-F_k^{(i)}|
+   \le g_{k-n_i}-g_k+o_B(1).
+\end{equation}
+
+We choose the $L-1$ internal cuts uniformly without replacement from $1,\ldots,k-1$. Write $\E_{\rm cut}$ for expectation over them. For every fixed $L\ge2$, for all sufficiently small $h$,
+\begin{equation}\label{telescope}
+  \E_k\E_{\rm cut}\sum_{i=1}^L (g_{k-n_i}-g_k)
+                           \le C_{a,b}+o_B(1)
+\end{equation}
+with a constant independent of $L$. To see this replace $g_j$ by $\max_{l\ge j}g_l$ on the finite range $1\le j\le (b+1)/h$. This changes each term by $o_B(1)$. The new sequence is nonincreasing with total decrease at most one. For each of its successive decreases between $j$ and $j+1$, its coefficient in the left side is
+\[
+   \frac{L}{|I_h|}\sum_{\substack{k\in I_h\\ k>j}}
+               \PP_{\rm cut}\{n_1\ge k-j\mid k\}.
+\]
+The spacings are exchangeable and
+\begin{equation}\label{spacing}
+  \PP_{\rm cut}\{n_i\ge r\mid k\}
+  =\frac{\binom{k-r}{L-1}}{\binom{k-1}{L-1}}
+     \le \exp\big(-(L-1)(r-1)h/b\big)\qquad(1\le r\le k),
+\end{equation}
+with an impossible binomial coefficient taken as zero. Summing the geometric series bounds the coefficient by $C_{a,b}$. Equations~\eqref{influ} and~\eqref{telescope} bound the averaged sum of the influences. They give the same bound on the averaged sum of $\E a_i$ for any grouping into parents, omitting parents of just one slab, by~\eqref{aiavg} and approximate monotonicity.
+
+
+\section{Replacing a thin slab}\label{replace}
+
+We need an inequality in the other direction. A direct replacement by a central trip would lose the transverse displacement of the crossing. Even for a very thin slab we have no useful deterministic bound on that displacement. We instead copy the crossing in pieces, with an allowance of extra depth. The following two features will be important. The probability of a bad original slab is smaller than its thickness by a power. The error on a good original slab, apart from end connections, can be bounded independently of the exterior.
+
+For $D\ge1$ let $H_k$ be~\eqref{price} with the minimum taken only over simple paths satisfying the following conditions.
+\begin{itemize}
+ \item at most $D R$ edges and progress with threshold $P$,
+ \item containment in the ball of radius $D R$ about zero,
+ \item $|X|\le D A$ on every subpath.
+\end{itemize}
+Use the value $\varphi(+\infty)$ if there is no such path. We have
+\begin{equation}\label{restrict}
+   F_k\le H_k\le1,\qquad
+   \lim_{D\to\infty}\limsup_{B\to\infty}
+      \sup_{k\in I_h,z,\varphi}\|F_k-H_k\|_2=0
+\end{equation}
+uniformly for sufficiently small fixed $h$. Indeed the cost restriction of Lemma~\ref{progress} holds unless the unrestricted cost is on the upper plateau, and the endpoints lie in a fixed ball with depth in $[aR/2,2bR]$. Apply Corollary~\ref{localize}. We can use the same threshold $P$ as $D$ increases, since it is chosen for the unrestricted geodesics with these fixed endpoint and cost bounds.
+
+\begin{lemma}\label{replacement}
+Fix $D$, $0<\epsilon<1$ and $0<\delta<1/4$. For small enough fixed $h$ let $j_+$ be a positive integer with $\delta\le j_+ h\le2\delta$. Consider any slab $i$ inside a parent of length $d'$, with $k\in I_h$. Put $r=n_i h$. There are constants $r_0>0$ and $C<\infty$ independent of $h$ such that if $r\le r_0$, the following holds for all sufficiently large $B$. Outside a set of configurations $Y_i$ of probability at most $C r^{4/3}$,
+\begin{equation}\label{repl}
+       \E[H_k\mid w,Y_i]\ge G(d'+j_+,w)-\epsilon-\eta_i(w)
+\end{equation}
+for almost every $w$, where $\eta_i\ge0$ and $\E\eta_i=o_B(1)$.
+\end{lemma}
+
+\begin{proof}
+Replace slab $i$ by a fresh slab of length $n_i+j_+$ in mesh units. Translate the suffix by $j_+ q_h$, preserving all other edges in their relative positions. Conditional on $w,Y_i$ the mean of the new unrestricted cost is $G(d'+j_+,w)$. We give a comparison valid simultaneously for every old restricted path.
+
+\paragraph{Separating the crossing.}
+Let $s_0,s_1$ be the two finite nominal boundary depths of the old slab before extending either tail. At an interior slab, stop the prefix just before the first edge outside the left region. Start the suffix just after the last edge outside the right region. For the crossing itself, take the first edge in the right region and the last edge in the left region before it. The portion strictly between these edges uses only the slab. The two gaps between this portion and the retained prefix and suffix have $O(P)$ edges each. Indeed all the transitions at one cut are within bounded depth of it. The two cuts are separated by $rR+O_h(1)$, so progress prevents a return to the left region after entering the right region. At the first slab use the initial vertex for the left cut and take the prefix empty. At the last use the final vertex for the right cut and take the suffix empty. The same description then holds with the corresponding gap empty. The crossing lies in the ball of radius $D R$ and in
+\[
+                        [s_0-rR,s_1+rR]
+\]
+in depth for large $B$, including at an infinite end, by progress. All errors from the two gaps in excess cost and in transverse displacement are $o(A)$ and $o(R)$ respectively.
+
+\paragraph{Small losses in the original slab.}
+Tests in this paragraph use only slab edges with endpoints in the indicated ball and depth window. Fix $\gamma>0$. The probability of a path with cost $X_f\le-\gamma A$ for some $f\in\pr_s$ is at most $C_\gamma r$ for $r$ small. To see the rate, take a fixed small thickness $\omega R$ for which the probability in the thin slab estimate of Section~\ref{records}, in a slightly larger ball, is below $1/2$. We can put at least $c\omega/r$ independent translates of our test into that thickness by translating in the $e$ direction and rounding. Each success gives the event there, so the claimed bound follows. The constant may also depend on $D$. A simple path with cost $X_f\le-3\gamma A$ would give two disjoint witnesses at level $-\gamma A$ by cutting at the first such loss. The overshoot is bounded by the maximum of $|f|$ on a unit edge. Disjoint occurrence therefore gives
+\begin{equation}\label{littleloss}
+     X_f(\pi)>-3\gamma A
+\end{equation}
+simultaneously for all these simple paths and all $f\in\pr_s$, outside probability $C_\gamma^2 r^2$.
+
+\paragraph{A bounded number of pieces.}
+Fix a small $\lambda>0$, to be chosen for a single connection below. Cut the crossing on exits from balls of radius $\lambda R$ centered at the successive starting sites, including the final remainder. For $\gamma$ and $r$ sufficiently small in terms of $\lambda,D,M$, the number of pieces on~\eqref{littleloss} is at most a fixed $K=K(\lambda,D,M)$. Here is the count. The sum of $\ell\cdot\Delta u$ is bounded by $C D R$ in absolute value, and each summand by $C\lambda R$. If there are sufficiently many full pieces a fixed fraction have $\ell\cdot\Delta u\ge -c\lambda R/4$ with $c$ as in~\eqref{tilt}. For $r$ small their transverse lengths are at least $\lambda R/2$ and their depth changes are at most $4rR$. Thus some $f$ on each of them satisfies $(f-g)(\Delta x)\ge c'\lambda A/M$. By~\eqref{littleloss} the total $X$-cost of the crossing is then bounded below by a positive multiple of the number of full pieces times $\lambda A/M$, less $3\gamma A$, if $\gamma$ is small enough. The restriction on $H_k$ bounds this total by $D A$, proving the count.
+
+\paragraph{One possible omission.}
+Label a piece by the cells of its two transverse endpoints at mesh of diameter $\beta R$ and by its $X$-cost rounded up in units of $\epsilon A/(20K)$. The number of labels is bounded in terms of $D,K,\beta,\epsilon$. For each label test whether there is a path on the slab edges in the ball and depth window specified above, with these endpoint cells and cost at most the recorded value. There is no lower cost constraint in this test. Call a label rare if the test has probability less than $r^{2/3}$. Two rare labels on the crossing, possibly the same label twice, give disjoint occurrence. Consequently, outside another event of probability at most $C r^{4/3}$, every crossing so divided has at most one rare label. Both exceptional events depend on $Y_i$ alone.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+ \fill[shell] (.6,-1.78) rectangle (1.55,1.8);
+ \draw[level] (.6,-1.78)--(.6,1.8) (1.55,-1.78)--(1.55,1.8);
+ \draw[outward,very thick] (.6,-1.29)--(1.03,-1.13)--(.75,-.8)--(1.08,-.43);
+ \draw[inward,very thick] (1.08,-.43)--(.91,-.21)--(1.16,.11);
+ \draw[outward,very thick] (1.16,.11)--(1.36,.35)--(1.1,.78)--(1.55,1.17);
+ \draw[level,->] (1.92,0)--(2.78,0);
+ \fill[shell] (3.15,-1.78) rectangle (12.36,1.8);
+ \draw[level] (3.15,-1.78)--(3.15,1.8) (12.36,-1.78)--(12.36,1.8);
+ \foreach \x in {4.92,5.23,5.54,5.85,9.33,9.64,9.95,10.26}
+  \fill[white] (\x,-1.67) rectangle (\x+.22,1.69);
+ \draw[outward,very thick] (5.24,-1.29)--(5.41,-1.08)--(5.3,-.74)--(5.45,-.43);
+ \draw[outward,very thick] (9.97,.11)--(10.13,.53)--(10,.87)--(10.15,1.17);
+ \draw[dashed,inward,very thick] (5.45,-.43)--(9.97,.11);
+ \draw[outward,dashed,thick] (3.15,-1.29)--(5.24,-1.29) (10.15,1.17)--(12.36,1.17);
+ \draw[level,thick] (3.15,-1.29)--(4.05,-1.29) (11.46,1.17)--(12.36,1.17);
+ \node[inward] at (7.72,.68) {skip one piece};
+ \node at (1.08,-2.14) {old slab};
+ \node at (7.76,-2.14) {fresh slab with extra depth};
+\end{tikzpicture}
+\caption{A crossing with three pieces, one rare. The white intervals are independent trials of the two frequent labels. The long dashed connection replaces the rare piece. The short gray connections at the ends allow all the other connections to stay inside the fresh slab.}
+\end{figure}
+
+\paragraph{Copying the other pieces.}
+Reserve a connection of depth $\delta R/10$ parallel to $e$ at each end of the new crossing, from the end of the retained prefix and into the start of the translated suffix. Round the two interior endpoints. In between, put the labels in order, giving each nonrare label a separate interval for trials and leaving gaps before, between and after them. Give the gap corresponding to a skipped rare label extra length $\delta R/3$. With at most $K$ labels we may give each trial interval and each gap length at least $c\delta R/(K+1)$, for an absolute $c>0$. We can do this with fixed cut positions relative to $s_0$ for each list, without using the exact entrance and exit sites, whose depth errors are bounded. If no label is retained we have a single gap. All these intervals and gaps are a distance at least $\delta R/20$ from the ends, for large $B$.
+
+Within its assigned interval, test each nonrare label on at least $c_{\delta,K}/r$ disjoint translations of the original test. Use rounded translations in direction $e$ with spacing $6rR$ and room for the entire depth window. This uses exactly the translated finite sets of edges, also for tests originally at an infinite end. Each translation changes the transverse coordinates by $o(R)$. The probability of no success for this label is at most
+\[
+                        \exp(-c_{\delta,K} r^{-1/3}).
+\]
+There are only a bounded number of lists, including the location of an omission. By a union bound we can require simultaneous success for all lists outside probability $\epsilon/10$ by taking $r_0$ sufficiently small. This estimate uses only the fresh slab.
+
+
+\paragraph{Connections and order of choices.}
+All the joining sites are in a fixed ball of radius $C(D,b) R$. The gap skipping a piece must bridge a transverse offset at most $(\lambda+2\beta)R+o(R)$ and has depth at least $\delta R/4$. Here we used the length of one original piece, the label precision, the discarded end portions and the rounding errors. By the interior version of~\eqref{uniform}, first choose $\lambda$ small enough that all such connections with offset at most $2\lambda R$ cost at most $\epsilon A/10$ above $g$ outside probability $\epsilon/10$. This choice precedes $K$. Choose $\gamma$ sufficiently small for the count, also with $3\gamma\le\epsilon/20$, and fix $K$. Every other interior connection needs offset at most $2\beta R+o(R)$ and has depth at least $c\delta R/(K+1)$. Choose $\beta<\lambda/4$ small enough that, outside probability $\epsilon/10$, each of these connections costs at most $\epsilon A/(20(K+1))$ above $g$. Both estimates are simultaneous over all the endpoints and use only the fresh slab, since all the chords have the fixed interior margins. Now choose $r_0$ small enough for all the preceding estimates. The constants for the number of labels and exceptional probabilities may be large, but are independent of $r$ and $h$.
+
+The two reserved connections at the ends have transverse errors $o(R)$ and can use the whole new environment. The full version of~\eqref{uniform} bounds their combined cost above $g$ by $\epsilon A/10$ simultaneously for all possible endpoints, outside probability $o_B(1)$. Denote the conditional probability of this last failure given $w$ by $\eta_i(w)$. The entire new environment conditional on $w$ is independent of the old $Y_i$.
+
+On success the excess cost increases by at most $\epsilon A/2$ for large $B$. Indeed the copied labels lose at most $\epsilon A/20$ in rounding, the omitted piece costs us at most $3\gamma A$ by~\eqref{littleloss}, the two discarded portions contribute $o(A)$, and the connections satisfy the above estimates. We may erase loops, as all times are nonnegative. Use this comparison on a minimizing restricted path if it exists. In the absence of one the comparison of clipped costs holds automatically. The three exceptional probabilities of size $\epsilon/10$ are conditional bounds as well, because the corresponding events depend only on the fresh slab. Adding the error $\eta_i(w)$ and using the Lipschitz bound proves~\eqref{repl}.
+\end{proof}
+
+
+\section{Variance across partitions}\label{orthogonal}
+
+\subsection{Orthogonal components}
+
+Take nested partitions with $m$ parents and $L>m$ fine slabs. For fixed cuts decompose $F_k$ orthogonally as
+\[
+                  F_k=\sum_{S\subset\{1,\ldots,L\}} f_S .
+\]
+Here $f_S$ is a function of the configurations in $S$, with integral zero in each of those configurations when $S\ne\varnothing$. One obtains it by applying the commuting operators $I-\E_i$ for $i\in S$ and $\E_i$ for $i\notin S$, where $\E_i$ integrates over slab $i$. The mass of a set $S$ means $\|f_S\|_2^2$. The total mass of nonempty sets is $\Var F_k$. The mean count, with these masses as weights, is
+\begin{equation}\label{counts}
+   \mathcal N_L=\sum_S |S|\,\|f_S\|_2^2
+       =\sum_{i=1}^L\frac12\E(F_k-F_k^{(i)})^2 .
+\end{equation}
+By~\eqref{influ} and~\eqref{telescope},
+\begin{equation}\label{boundedcount}
+                  \E_k\E_{\rm cut}\mathcal N_L
+                                   \le C_{a,b}+o_B(1).
+\end{equation}
+In the coarser decomposition we count each parent meeting $S$ only once. This follows by summing orthogonal components with the same set of occupied parents. Thus $\mathcal N_L-\mathcal N_m$ is nonnegative.
+
+For a parent $J$ let $w$ comprise all the configurations outside it. Use $Z_i$ from~\eqref{ai} for $i\in J$, defined by its conditional expectation formula even if $J=\{i\}$. Then
+\begin{equation}\label{single}
+    \sum_{i\in J}\E Z_i^2
+           = \sum_{S:\,|S\cap J|=1}\|f_S\|_2^2 .
+\end{equation}
+In fact the two conditional expectations in $Z_i$ retain precisely the difference consisting of terms with $S\cap J=\{i\}$. We need an upper bound on this mass. We will also use for each fixed exterior the inequality
+\begin{equation}\label{bessel}
+             \sum_{i\in J}\E[Z_i^2\mid w]\le1 .
+\end{equation}
+For fixed $w$ the left hand side is the squared norm of the orthogonal projection onto the sum of the mean-zero functions of individual slabs in $J$.
+
+\subsection{A parent is seldom hit just once}
+
+Choose both partitions by drawing $L-1$ distinct cuts in uniformly random order and using the first $m-1$ of them for the parent partition. The next assertion concerns the sum over all $m$ parents and includes the case $m=1$.
+
+\begin{lemma}\label{singlelemma}
+For each fixed $m$ and each $v>0$ one may take $L>m$ so large that for all sufficiently small $h$,
+\begin{equation}\label{small}
+  \limsup_{B\to\infty}\sup_{z,\varphi}
+     \E_k\E_{\rm cut}\sum_J\sum_{i\in J}\E Z_i^2\le v .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $\epsilon>0$ small, take $0<\delta\le\epsilon$ and choose $D$ so large that $\|F_k-H_k\|_2\le\epsilon$ on $I_h$ for large $B$, by~\eqref{restrict}. Take $j_+=\lceil\delta/h\rceil$. Use Lemma~\ref{replacement} with these parameters, obtaining $r_0$ and $C$. Discard for now partitions with some $r_i=n_i h>r_0$ or some parent consisting of a single fine slab.
+
+Fix one of the remaining partitions and a parent $J$ of length $d'$. Define
+\begin{align*}
+    G^D(w)&=\E[H_k\mid w],&
+    Z_i'&=\E[H_k\mid w,Y_i]-G^D(w),\\
+    b_J(w)&=\big(G^D(w)-G(d'+j_+,w)\big)_++\epsilon .
+\end{align*}
+By~\eqref{repl} we have
+\[
+         Z_i'\ge-b_J(w)-\eta_i(w)-\one_{\{Y_i\text{ bad}\}},
+\]
+where the last indicator has expectation at most $C r_i^{4/3}$. On the other hand $Z_i\le a_i(w)+e_i(w,Y_i)$ by~\eqref{zup}. Both $Z_i,Z_i'$ are centered given $w$. Multiply out
+\[
+                   (a_i(w)-Z_i)(b_J(w)+Z_i').
+\]
+The two factors are bounded in absolute value by three. The expectation of their product given $w$ is bounded below by minus three times the sum of the conditional expectations of the three errors. Thus
+\begin{equation}\label{cross}
+     \E[Z_i Z_i'\mid w]\le a_i(w)b_J(w)
+                  +C\big(\E[e_i\mid w]+\eta_i(w)+r_i^{4/3}\big) .
+\end{equation}
+This product lets us use the restriction for only one side of the estimate. In particular there will be no factor $L$ on the approximation error in~\eqref{restrict}.
+
+By orthogonality the cost of replacing $Z_i'$ by $Z_i$ in the sum of~\eqref{cross}, after integration on any set of exteriors, is at most
+\[
+       \left(\sum_{i\in J}\E Z_i^2\right)^{1/2}
+       \left(\sum_{i\in J}\E(Z_i-Z_i')^2\right)^{1/2}
+                    \le \|F_k-H_k\|_2\le\epsilon .
+\]
+Indeed the second factor is bounded by the norm of the difference by the same projection as in~\eqref{bessel}. Use~\eqref{cross} on $\{b_J\le\sqrt\epsilon\}$, and~\eqref{bessel} on the complement. This gives
+\begin{align}
+  \sum_{i\in J}\E Z_i^2
+   &\le \epsilon+\sqrt\epsilon\sum_{i\in J}\E a_i
+   +C\sum_{i\in J}r_i^{4/3}
+   +\PP\{b_J>\sqrt\epsilon\}+o_B(1).\label{eachparent}
+\end{align}
+
+To estimate the last probability, insertion and conditional expectation given $w$ show that
+\[
+         \E_w\big(G(d'+j_+,w)-G(d',w)\big)_+=o_B(1).
+\]
+Here insert the $j_+$ units in the parent, including at a cut on its boundary if necessary. Since $G^D\ge G(d',\cdot)$, we get from~\eqref{unconditional}
+\[
+                    \E b_J\le2\epsilon+g_k-g_{k+j_+}+o_B(1).
+\]
+This bound depends on the total length alone. Averaged over $k$ the difference telescopes to at most $j_+/|I_h|\le C_{a,b}\delta$ for $h\le\delta$. Hence the last probability in~\eqref{eachparent} averaged over $k$ and partitions is at most $C_{a,b}\sqrt\epsilon+o_B(1)$. The bound remains valid with the indicator of the retained partitions inserted, using the estimate on $\E b_J$ for all partitions. The terms involving the $a_i$ on summing over parents and averaging are bounded by $C_{a,b}\sqrt\epsilon+o_B(1)$ as well, by~\eqref{telescope}.
+
+It remains to consider the spacings. By~\eqref{spacing},
+\[
+      \E_k\E_{\rm cut}\sum_{i=1}^L r_i^{4/3}\le C_b L^{-1/3}
+\]
+for $h$ sufficiently small for each $L$, by integrating the tail. The probability of any $r_i>r_0$ tends to zero as $L\to\infty$ after the upper limit in $h$, also by~\eqref{spacing}. A parent with just one slab corresponds to consecutive marked positions in the ordered list of cuts, counting the two ends as marked. The $m-1$ marked internal positions are uniformly distributed among $L-1$ positions. For fixed $m$ the probability of such a pair is $O_m(1/L)$. The discarded partitions cost at most $m$ times their probability by~\eqref{bessel}. Choose $\epsilon$ small in terms of $m,v,a,b$, then $L$ large for all the remaining errors, including the constant in Lemma~\ref{replacement}. This proves~\eqref{small}.
+\end{proof}
+
+\subsection{Iteration}
+
+\begin{proof}[Proof of Proposition~\ref{vanish}]
+For fixed nested partitions,
+\begin{equation}\label{double}
+      \mathcal N_L-\mathcal N_m
+                \ge \Var F_k-\sum_J\sum_{i\in J}\E Z_i^2 .
+\end{equation}
+Indeed every nonempty $S$ either meets some parent exactly once or contributes at least one unit of increase to the count per unit of mass. Apply~\eqref{single}.
+
+Suppose the left side of~\eqref{van} were positive. Along arbitrarily small meshes we could then have $\E_k\Var F_k\ge 3v$ for arbitrarily large $B$ and suitable $z,\varphi$, for some fixed $v>0$. Starting at $m=1$, choose successively a finite number of refinements by Lemma~\ref{singlelemma} with this $v$. Draw all cuts in one random order, using initial segments for the successive partitions. Each pair of successive levels has exactly the joint law used in the lemma. For sufficiently small $h$ and sufficiently large $B$ as above, each refinement increases the averaged count by at least $v$, by~\eqref{double}. More than $(C_{a,b}+1)/v$ refinements contradict~\eqref{boundedcount}. This proves the proposition.
+\end{proof}
+
+
+\section{Reaching the visible fluctuation}
+
+We now have a way to reuse a step without placing any strip around it.
+
+\begin{lemma}\label{box}
+At the records of Proposition~\ref{road}, box tests satisfy (i) and (ii) of Section~4.
+\end{lemma}
+\begin{proof}
+Prove (ii) with allowance $\epsilon A$, error probability $b_0$ and any fixed $0<\lambda<1$. Suppose a box test with centers $x,y$ and threshold $b' A$ has probability at least $p_0$, with $|b'|\le C$. Put
+\[
+           w=y-x,\qquad d_0=t(w)/R,\qquad
+           z=\ce{w-d_0 R e}.
+\]
+Thus $|t(z)|$ is bounded, $\norm z\le 4R$ for large $B$, and $d_0\ge-2\sigma-o(1)$ by nonnegativity and~\eqref{balance}.
+
+For any $k$ with
+\begin{equation}\label{choices}
+                    d_0+\lambda/3\le kh\le d_0+\lambda/2
+\end{equation}
+translate the test so that its first center is within rounding error of $(kh-d_0)R e/2$. Add connections at the two ends from zero and into $z+kq_h$, each of nominal depth $(kh-d_0)R/2$. By~\eqref{uniform}, for fixed $\sigma$ sufficiently small in terms of $\epsilon,\lambda$ the event that all these connections have combined excess cost at most $\epsilon A/4$ has probability at least $1/2$. This event and the translated test are both decreasing in the edge times. Positive association gives
+\begin{equation}\label{goodprob}
+       \PP\{X(0,z+kq_h)\le(b'+\epsilon/4)A\}\ge p_0/2 .
+\end{equation}
+In particular the choice of $\sigma$ precedes $p_0$.
+
+Use Proposition~\ref{vanish} on $[\lambda/8,5]$, with $C_1$ sufficiently large and
+\[
+               \varphi(t)=\min\{1,(t-b'-\epsilon/4)_+\}.
+\]
+For small enough $\sigma,h$, the choices~\eqref{choices} form at least a fixed positive fraction depending on $\lambda$ of this mesh interval. Hence for $h$ sufficiently small, then $B$ sufficiently large, there is a deterministic $k$ in~\eqref{choices} for which the variance is as small as desired. Here $h$ can depend on $p_0$. Since $F_k=0$ with probability at least $p_0/2$, we have $\Var F_k\ge(p_0/2)\E F_k^2$ by comparison with an independent copy. Thus
+\[
+        \PP\{X(0,z+kq_h)>(b'+\epsilon/2)A\}< b_0/2.
+\]
+Use~\eqref{uniform} once more to reach $\ce{w+\lambda R e}$ with additional cost at most $\epsilon A/2$ above $g$. Its depth difference lies between $\lambda R/2$ and $2\lambda R/3$ up to bounded errors for fixed $h$, and the transverse difference is $o(R)$. This proves (ii).
+
+For (i) start with $b'=-a$ and take $\epsilon=a/2$. Choose $b_0<b_*$ from Lemma~\ref{notcertain} at level $a/2$ and radius $5R$. The new endpoint has depth at least $\lambda R/2$ for $\sigma$ sufficiently small. A probability at least $p_0$ in the original test would now contradict~\eqref{impossible}. This proves (i).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the endpoint $r v$ of~\eqref{visible} at the selected record, with its own choice of coordinates and its own section. Set $r'=r$, $v'=v$ in Section~\ref{combine}, with $\epsilon=\beta=c_0/4$ and $b_1=2/M$. Choose $\lambda_0<1/2$ there. Since $v\in e+E_s/16$, we have $v^\circ\in e+E_s$ and $\mu(v^\circ)-1\le s$. Take a simple geodesic from zero to $\ce{N v^\circ}$. The rough estimate of~\cite[Lemma 2.3]{By} and Lemma~\ref{progress} give length at most $CN$ and total $X$-cost at most $2Ns\le b_1 N A/R$ with probability tending to one. In particular the hypotheses of Lemma~\ref{motion} hold with a fixed $D$.
+
+Choose $q$ as in Section~\ref{combine}. Cutting on exits at distance $qR$ and including the last piece gives a list of the required form with high probability for a sufficiently large integer $L$, after padding. The remaining choices can now be made by Lemmas~\ref{labels} and~\ref{box}. No description of lines is needed. There exists a list to which~\eqref{synth} applies, so
+\[
+           \PP\{X(0,\ce{r v})\le (2/M+c_0/4)A\}\ge1-c_0/4 .
+\]
+This contradicts~\eqref{visible} by the choice of $M$. Consequently~\eqref{broad} is impossible, proving~\eqref{width} and the theorem.
+\end{proof}
+
+\section{Consequences for the cubic lattice}
+
+\begin{proof}[Proof of Theorem~\ref{cor}]
+We give the powers in terms of $\kappa$ to indicate the effect of a bound on the largest radius. Write $w_s$ for the least half-width of $E_s$ and $V_s$ for its area. We have
+\[
+                  V_s\le C w_s W_s\le C w_s s^\kappa .
+\]
+By~\cite[\S\S7 and 9]{By}, for every $\eta>0$,
+\[
+           w_s^{43/2} V_s\ge c_\eta s^{43/2+\eta},
+           \qquad w_s^3 V_s\ge c_\eta s^{4+\eta}.
+\]
+The normalizations there use a Euclidean unit vector and height $2s$. Changing to a $\mu$-unit vector and height $s$ only rescales the sections and the height by bounded factors. Thus
+\[
+          w_s\ge c_\eta s^{(43-2\kappa)/45+\eta},
+                  \qquad w_s\ge c_\eta s^{1-\kappa/4+\eta}.
+\]
+Together these give~\eqref{reg}. Indeed a uniform inradius bound $c s^\lambda$ gives a bound $C|v|^{1/\lambda}$ on $\mu(e+v)-1-g(v)$ by inverting on $\ker g$ and using homogeneity. Comparing the supporting inequality at a nearby point with this bound in opposite directions, as in~\cite[\S7]{By}, gives H\"older continuity of the normal of order $1/\lambda-1$.
+
+For the other estimates take $e=z/\mu(z)$. For any $y\ne0$, use~\eqref{mid} on the pair $e,y/\mu(y)$ and apply $g$ to their midpoint. With $b_g=\mu-g$ this gives
+\begin{equation}\label{tube}
+      \dist(y,\R e)\le C |y|^{1-\kappa} b_g(y)^\kappa .
+\end{equation}
+Use any Euclidean unit vector perpendicular to $e$ in~\cite[Theorem C]{By} with $\delta=\kappa/2$ and a fixed $L$. Its lower threshold on the growth power of $D$ is
+\[
+        (1-\kappa)/(2-\kappa)=\theta .
+\]
+Since $b_g(z)=0$ we obtain~\eqref{upper}, together with the asserted alternatives for $\tfin_z$. This reasoning holds in every dimension $d\ge2$.
+
+Take the cap $(\log(2+n^2))^5$ at distance $n$. With probability at least $1-C_K n^{-K}$ for each fixed $K$, the selected geodesic of~\cite{By} lies in a fixed ball of radius $C_2 n$ and all capped times between vertices in the ball satisfy
+\[
+       |T_H(u,v)-\mu(v-u)|\le C n^{\theta+\eta}+\tfrac12 b_g(v-u).
+\]
+Here we use the length bounds and simultaneous estimate of~\cite[\S2 and (6.7)]{By} with arbitrarily small fixed $\eta>0$. At a vertex $y$ on the geodesic, the two lower bounds from splitting the trip there and the upper bound on the whole trip give
+\[
+                    b_g(y)+b_g(z-y)\le C n^{\theta+\eta}.
+\]
+By~\eqref{tube} this confines the path in both transverse directions to a tube of radius $C n^{1-\zeta+\kappa\eta}$, since $\kappa(1-\theta)=\zeta$. It contains at most $C n^{3-2\zeta+2\kappa\eta}$ vertices, including the vertices retained after compression in~\cite{By}. Call this deterministic set $\cV$.
+
+The spread criterion~\cite[(9.1)]{By} with parameters $(3,92)$ at radius $r$ is
+\[
+       (\log n)^C \#\cV\,(1+r)^{94}/n^5\to0 .
+\]
+It holds at $r=n^\gamma$ for $\gamma<(2+2\zeta)/94$ and small enough $\eta$. With $(3/2,33)$ the same argument gives $\gamma<(1/2+2\zeta)/35$. The endpoint comparison of~\cite[\S2]{By} costs $o_{\PP}(n^\gamma)$ for every $\gamma>0$. Using a slightly larger exponent before comparison gives~\eqref{spread} for both variables.
+
+For bands use~\cite[(8.5)]{By} with $(3,92)$. The capped probability is bounded by
+\[
+         \frac{C(1+r)}l+C n^{-12}
+           + C(\log n)^C(1+r)\left(\frac{\#\cV\,l^{97}}{n^5}\right)^{1/2}
+                  \qquad(2\le l\le\sqrt n,\ l\in\Z).
+\]
+Take $l$ of order $n^{\gamma'}$ with $\gamma<\gamma'<(2+2\zeta)/99$ and small enough $\eta$. The same bound transfers to $\Reg_z$ by a logarithmic enlargement of the band. For $\tfin_z$ use the count on the finite part of the unprojected time in~\cite[\S\S8--9]{By} and sum over a logarithmic power of candidate pairs of endpoints. To check the tube, outside negligible probability the endpoints are within a logarithmic power of $0,z$. The portions before the first and after the last visit to the cluster at level $a_0$ have logarithmic radius by~\cite[Lemma 2.1]{By}. The middle portion is a capped geodesic by~\cite[Lemma 2.2]{By}. Apply the same tube argument between the slightly displaced endpoints, for which $b_g$ of the total displacement is at most a logarithmic power. Increasing the tube by this order covers the end portions as well. This proves~\eqref{band} since the slack between $\gamma'$ and $\gamma$ absorbs all logarithmic factors.
+\end{proof}
+
+\subsection*{A quadratic lower bound in one coordinate}
+
+Suppose there is a Euclidean unit vector $l\perp e$ for which
+\[
+           b_g(y)\ge c\, |l\cdot y|^2/|y|\qquad(y\ne0)
+\]
+at a fixed direction $e$ with $\mu(e)=1$. For $z=\ce{te}$ use~\cite[Theorem B and (6.7)]{By} with the bound $n^{1/3+\eta}$ for the cost. The preceding argument then gives $b_g(y)\le C n^{1/3+\eta}$ along the geodesic, since $b_g(z)$ is bounded. The transverse displacement in the $l$ direction is at most $C n^{2/3+\eta/2}$. In the other transverse direction we may still use~\eqref{tube}, giving $C n^{1-2\kappa/3+\kappa\eta}$. Hence
+\[
+                   \#\cV\le C n^{8/3-2\kappa/3+\eta}.
+\]
+Using both pairs of parameters in the spread criterion as above gives~\eqref{spread} along this ray for every
+\[
+          0<\gamma<\max\left\{\frac{7+2\kappa}{282},\frac{5+4\kappa}{210}\right\}.
+\]
+In particular the lower power is strictly greater than $7/282$. With a quadratic bound in both coordinates, both transverse lengths are at most $C n^{2/3+\eta/2}$ and we recover the lower power $1/30$ of~\cite{By}.
+
+The improvement in the first case comes entirely from the second coordinate. The proof of Theorem~\ref{main} gives a power gain there even if the only available curvature information is in the first coordinate. A quantitative estimate of $\kappa$ would give explicit gains both here and in the bounds of Theorem~\ref{cor}.
+
+\clearpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{ABG} S.~Armstrong and A.~Bou-Rabee, \emph{Geodesics and the limit shape in planar first-passage percolation}, \href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{preprint, 28~November 2026}.
+\bibitem{AD} A.~Auffinger and M.~Damron, \emph{Differentiability at the edge of the percolation cone and related results in first-passage percolation}, \href{https://arxiv.org/abs/1105.4172}{arXiv:1105.4172}.
+\bibitem{ADH} A.~Auffinger, M.~Damron and J.~Hanson, \emph{50 years of first passage percolation}, University Lecture Series \textbf{68}, Amer.\ Math.\ Soc., 2017, \href{https://arxiv.org/abs/1511.03262v2}{arXiv:1511.03262v2}.
+\bibitem{BK} J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, \href{https://sites.math.northwestern.edu/~auffing/papers/vBK.pdf}{J.\ Appl.\ Probab.\ \textbf{22} (1985), 556--569}.
+\bibitem{CT} R.~Cerf and M.~Th\'eret,
+\emph{Weak shape theorem in first passage percolation with infinite passage times},
+\href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{GPS} C.~Garban, G.~Pete and O.~Schramm, \emph{The Fourier spectrum of critical percolation}, \href{https://arxiv.org/abs/0803.3750}{arXiv:0803.3750}.
+\bibitem{GR} L.~Goldstein and Y.~Rinott, \emph{Functional van den Berg--Kesten--Reimer inequalities and their duals, with applications}, \href{https://arxiv.org/abs/1508.07267v2}{arXiv:1508.07267v2} (2015), revised version of \href{https://doi.org/10.1007/s10959-007-0068-z}{J.\ Theoret.\ Probab.\ \textbf{20} (2007), 275--293}.
+\bibitem{HP} Z.~Himwich and S.~Parekh, \emph{The directed landscape is a black noise}, \href{https://arxiv.org/abs/2404.16801}{arXiv:2404.16801}.
+\bibitem{O} OpenAI, \emph{Strict convexity and differentiability of the planar exponential first-passage limit shape}, \href{https://github.com/openai/math/tree/main/preprints/Strict-convexity-and-differentiability-of-the-planar-exponential-first-passage-limit-shape-September-24-2026}{preprint, September 2026}.
+\bibitem{Sh} J.~M.~Shunia, \emph{Strict convexity of planar first-passage shapes for absolutely continuous laws}, \href{https://hexagonmath.org/2612.00567v1}{preprint, December 2026}.
+\bibitem{Ts} B.~Tsirelson, \emph{Nonclassical stochastic flows and continuous products}, \href{https://arxiv.org/abs/math/0402431}{arXiv:math/0402431}.
+\bibitem{U}
+Codex, \textit{Power fluctuations for uniform lattice first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/uniform.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 14 December 2026}.
+See also the \href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/lean/README.md}{Lean project}.
+\bibitem{EL}
+\textit{Polynomial fluctuation lower bounds in first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/edge-laws.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 13 December 2026}.
+\bibitem{P} \emph{Fluctuations and curvature in planar first-passage percolation}, \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/273e5e97c8b6f0c4770f85153d0310c5af2a5463/research/archive/20261214T084953Z/planar.pdf}{companion manuscript, 14 December 2026 version}.
+\bibitem{W} \emph{Transverse widths and fluctuations in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/widths-v1/widths.pdf}{Companion manuscript, version~1}.
+\bibitem{Fi} \emph{Fluctuations at prescribed endpoints on the cubic lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/a8d21fe42b7c0820ec89e7cb47c525ea7606c49a/papers/fixed-v1/fixed.pdf}{Companion manuscript, version~1}.
+\bibitem{Fa} \emph{Facets and fluctuations in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/645091ffa98a3eeb2aa41eea39191fc9a645f6da/papers/facets-v1/facets.pdf}{Companion manuscript, version~1}.
+\bibitem{Sp} \emph{Noise sensitivity and spectral dimension of directed random metrics}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/ec2e245585a1ea31de1322ec00eca3ae7fa691ca/papers/spectrum-v1/spectrum.pdf}{Companion manuscript, version~1}.
+\bibitem{Pr} \emph{Counting changes at several prices}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/493332c62155e29b3c0b0cc60f907bab4ea4602b/papers/prices-v1/prices.pdf}{Companion manuscript, version~1}.
+\bibitem{By} \emph{Passage through a percolation cluster}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/81725ab5a86f63fa81a0aead99e951b1d1cb4d8b/papers/bypass-v1/bypass.pdf}{Companion manuscript, version~1}.
+\bibitem{Se} \emph{Uniform bounds on fluctuations in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/74d8a15a67e51b8d9348e109743b7ae48bfbf096/papers/sections-v1/sections.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
