@@ -2,6 +2,25 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Excluding facets of the lattice limit shape
+
+[Facets v1](papers/facets-v1/facets.pdf) · [TeX](papers/facets-v1/facets.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+Let $\mu$ be the time constant on $\mathbb Z^d$, $d\ge 2$. With an exponential moment and $\mathbb P(\tau_e=0)<p_c(d)$, suppose some supporting plane contains a facet. Inside each compact subset of its relative interior, Theorem A proposes that for every $\epsilon>0$ the exponential norm of $T(0,[nu])-n$ is $o(n^\epsilon)$ uniformly in $u$ on that subset. Here $\mu(u)=1$.
+
+Theorem B uses the lower bound of [Tilts](papers/tilts-v1/tilts.pdf) at zero tilt, based on the [counting method in fpp-agents](AGENT-PAPERS.md). It excludes facets for useful laws with an exponential moment. In three dimensions this leaves open a line segment in a supporting plane. There is no quantitative lower curvature bound.
+
+### How to check the proof
+
+* Lemma 2.2 needs an estimate on the negative part when doubling distance. It uses short portions of a geodesic, each in a fixed ball.
+* Lemma 3.2 lets a path choose one of two endpoints. The choice can use the current strip. The next connecting path can also see the following strip. Its cost is kept out of the endpoint decision.
+* In Section 4 check the two different counting estimates. For exceptional steps one records only their coarse positions. For almost straight blocks one records two more precise positions for a whole block. The number of records must tend to infinity before the straightness argument can be used.
+* Section 5 reserves a small portion of the total depth for the last connection. It absorbs rounding the convex coefficients of the velocities that are cheap to travel.
+
+### Checks and limitations
+
+[Exact finite checks](checks/facets.py) cover 4,096 three-strip environments with two possible positions and 273 observed prefixes. A fixed exit gives mean connector cost $1$ in the example, and choosing the cheaper trip raises it to $5/4$. Conditioning on the connector can change the next strip's law. The script also checks the energy identity on 6,561 arrays. The checks concern these examples only. This is an AI-written research manuscript under review, with no independent referee report or Lean verification.
+
 ## Fans v1
 
 [Paper](papers/fans-v1/fans.pdf) · [Source](papers/fans-v1/fans.tex) · [Checks of the constants](checks/fans.py)
