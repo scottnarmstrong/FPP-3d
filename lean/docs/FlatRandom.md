@@ -23,5 +23,6 @@ nondegeneracy](UnitVariance.md).
 Theorem `rational_random_limit` includes the corresponding positive
 variance statement for any square-integrable representative of the
 flat infimum. This is the deterministic endpoint of the contradiction
-in *Braids*. The covariance estimates needed to force zero variance
-remain open in Lean.
+in *Braids*.
+
+The [upper proof guide](UpperGuide.md) gives the covariance and cancellation argument.

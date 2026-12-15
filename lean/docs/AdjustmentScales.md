@@ -46,6 +46,4 @@ triangle inequality. This costs a factor of two in the probability
 bound and allows exact endpoints without a separate grid in the
 matching argument.
 
-The remaining steps are matching, exchanging the bands and deriving
-the contradiction with the signed site sum. The strict upper bound
-remains open in the formalization.
+See the [matching argument](PathReturn.md) and [cancellation](DelayedCancellation.md).

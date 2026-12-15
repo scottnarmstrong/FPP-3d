@@ -43,5 +43,6 @@ It also preserves its reference mean exactly. The redrawn variable on
 the actual side uses precisely the strip sample of [the saving
 estimate](TripSaving.md).
 
-The row comparison controls values. The separate estimate for the
-sum of the contact regrets over different rows remains open in Lean.
+The row comparison controls values.
+
+The [absolute regret bound](SubpowerRegret.md) handles the sum over rows.

@@ -4,4 +4,6 @@ Theorem `mesh_shell_frequency` proves the frequency estimate in the first lemma 
 
 The proof tests each dyadic shell for both original and renewed failures. It charges an exponential weight to the most distant failed scale of each shell. Independence of the time restrictions controls the exponential moment of the total charge, even with arbitrarily many shells. The deterministic estimate `meshSite_card` bounds the catalogue size by $h^{-6}$ for all sufficiently fine meshes.
 
-The condition on a kernel is stationarity together with the following locality. For each dyadic shell, the conditional law of the renewed restriction given the whole field must be a kernel applied to the original restriction to that shell. This holds for the identity and independent replacement by `shellLocal_id` and `shellLocal_independent`. The construction and verification of the particular cylinder renewals used later remain separate tasks. The strict upper bound on the exponent is still open in this formalization.
+The condition on a kernel is stationarity together with the following locality. For each dyadic shell, the conditional law of the renewed restriction given the whole field must be a kernel applied to the original restriction to that shell. This holds for the identity and independent replacement by `shellLocal_id` and `shellLocal_independent`.
+
+The [conditional cylinder law](ExteriorRenewal.md) verifies locality for the renewals used in the proof.

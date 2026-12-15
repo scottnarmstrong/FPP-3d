@@ -8,4 +8,6 @@ For a value $V$ and slope $D$, the tangent inequality under displacement $s$ giv
 
 `Optimum.conditional_zero` instantiates this result for the unrestricted optimizer. `hatExterior_shiftInfo` checks that all information in the two exterior slabs is included. Applying the same argument to the cheaper of the two lagged values, then integrating the lag, gives `strict_hat_integral`. Ties receive value zero. `generic_lag` and Fubini justify that convention.
 
-`MeshGap.signed_integral` gives a positive lower bound on the total signed integral under the existing obstruction. The restricted entrance sets, localization and cancellation still require proof, and the strict upper theorem remains open in the formalization.
+`MeshGap.signed_integral` gives a positive lower bound on the total signed integral under the existing obstruction.
+
+The [upper proof guide](UpperGuide.md) continues with the restricted entrance sets and cancellation.

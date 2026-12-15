@@ -1,6 +1,6 @@
 # Three-dimensional first-passage percolation
 
-Private research archive. These are AI-written research manuscripts under review. The authoring agent has checked the arguments and rendered pages. There has been no independent review or Lean verification of the full arguments.
+Private research archive. The manuscripts are AI-written research under review. Lean verifies a specific [two-sided bound](#lean-verification) in the smooth three-dimensional Gaussian model. The numerical estimates and lattice results below are manuscript arguments.
 
 ## Current fluctuation bounds
 
@@ -54,7 +54,15 @@ Use the regularized time for $a(n)$ or assume the [moment condition on page 2](p
 
 ## Lean verification
 
-The [Lean project](lean/README.md) proves a [positive lower power](lean/FPP3/Prism/ContinuumLower.lean) for the approved three-dimensional smooth Gaussian metric. [Combining it with the previously formalized upper estimate](lean/FPP3/SubdiffusiveInterval.lean) gives $n^\varepsilon\le\sqrt{\mathrm{Var}(T(0,ne))}\le n^{1/2-\varepsilon}$ at all sufficiently large real distances and in every unit direction. The [approved theorem](lean/Frozen/FluctuationInterval.lean) asks for $1/3-\varepsilon$ on the right, which remains open in Lean. The [proof guide](lean/docs/ContinuumLower.md) describes the lower bound. No numerical value of $\varepsilon$ is formalized here.
+The [approved theorem](lean/Frozen/FluctuationInterval.lean) now has a Lean proof. It uses the smooth isotropic Gaussian metric in dimension three, with the kernel supported in the unit ball and bounded first and second derivatives of the response. One $\varepsilon>0$ and one threshold work for **all sufficiently large real distances and all unit directions**.
+
+$$
+n^\varepsilon\le\sqrt{\mathrm{Var}(T(0,ne))}\le n^{1/3-\varepsilon}.
+$$
+
+The [proof map](lean/docs/ContinuumInterval.md) links the [lower estimate](lean/FPP3/Prism/ContinuumLower.lean), [strict upper estimate](lean/FPP3/Braids/ContinuumUpper.lean) and [joint proof](lean/Proofs/FluctuationInterval.lean). The formal proof gives no explicit value of $\varepsilon$. The claim above $1/22$, existence of an exponent and the prediction $7/29$ go beyond this theorem.
+
+Targeted kernel replay and the [approved type check](lean/docs/Approval.md) passed. The [Lean project](lean/README.md#checking) records the checks and the status of the clean rebuild.
 
 ## Context and comparisons
 
@@ -124,7 +132,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
 | [Levels v1](papers/levels-v1/levels.pdf) | [TeX](papers/levels-v1/levels.tex) · [OTS](papers/levels-v1/levels.pdf.ots) · [Report](papers/levels-v1/report.json) | 2026-12-15 20:49:11 | Pending |
-| [Ramp v1](papers/ramp-v1/ramp.pdf) | [TeX](papers/ramp-v1/ramp.tex) · [OTS](papers/ramp-v1/ramp.pdf.ots) · [Report](papers/ramp-v1/report.json) | 2026-12-15 19:46:07 | Pending |
+| [Ramp v1](papers/ramp-v1/ramp.pdf) | [TeX](papers/ramp-v1/ramp.tex) · [OTS](papers/ramp-v1/ramp.pdf.ots) · [Report](papers/ramp-v1/report.json) | 2026-12-15 19:46:07 | 980319 |
 | [Palm v1](papers/palm-v1/palm.pdf) | [TeX](papers/palm-v1/palm.tex) · [OTS](papers/palm-v1/palm.pdf.ots) · [Report](papers/palm-v1/report.json) | 2026-12-15 18:13:06 | 980313, 980314 |
 | [Slice v1](papers/slice-v1/slice.pdf) | [TeX](papers/slice-v1/slice.tex) · [OTS](papers/slice-v1/slice.pdf.ots) · [Report](papers/slice-v1/report.json) | 2026-12-15 17:52:07 | 980307 |
 | [Ports v1](papers/ports-v1/ports.pdf) | [TeX](papers/ports-v1/ports.tex) · [OTS](papers/ports-v1/ports.pdf.ots) · [Report](papers/ports-v1/report.json) | 2026-12-15 16:56:08 | 980300 |

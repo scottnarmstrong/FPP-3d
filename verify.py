@@ -73,7 +73,9 @@ def proof(path, record, headers):
 
 
 def verify(replay):
-    for path in (BASE / "README.md", BASE / "lean" / "README.md"):
+    markdown = [*BASE.glob("*.md"), *(BASE / "lean").glob("*.md"),
+                *(BASE / "lean" / "docs").glob("*.md")]
+    for path in markdown:
         if path.is_file():
             text = path.read_text()
             check(r"\operatorname" not in text, "Unsupported GitHub math macro", path)

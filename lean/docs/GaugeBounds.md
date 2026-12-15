@@ -15,4 +15,6 @@ $$
 
 Here $R$ is the envelope of the origin exponential gauge. A near record is a rational step at which the gauge is at least half the envelope. This formulation allows a supremum over rational durations with no assumption that the supremum is attained.
 
-These bounds concern the limiting rational fields. The contradiction for the strict upper exponent on the original passage times remains to be formalized.
+These bounds concern the limiting rational fields.
+
+See the [upper proof guide](UpperGuide.md) for the contradiction in the original metric.

@@ -2,7 +2,7 @@
 
 The [source map](Dependencies.md) gives the full list of obligations. The
 files below are kernel-checked components of the lower-bound argument.
-**The positive exponent in Theorem C remains open in Lean.**
+See the [complete lower-bound argument](ContinuumLower.md) for Theorem C.
 
 ## The actual continuum model
 

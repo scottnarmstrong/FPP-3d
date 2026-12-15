@@ -49,5 +49,5 @@ $$
 n^{\varepsilon}\le\sqrt{\mathrm{Var}(T(0,ne))}
 \le n^{1/2-\varepsilon}.
 $$
-The strict upper exponent below one third remains a separate proof
-obligation. The frozen theorem is still unproved.
+The [strict upper estimate](UpperGuide.md) gives the sharper
+[combined bound](ContinuumInterval.md) below one third.

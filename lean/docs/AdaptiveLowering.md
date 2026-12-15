@@ -56,7 +56,6 @@ schedule and family of decision tests. `BoxOutcome` includes the
 crossing, the lower price bound inside the wider ball, the monotone
 change of all actions and the unchanged exterior.
 
-This proves the probabilistic part of the adjustment. The geometric
-construction of the tubes, the cost tracking and the comparison of
-paths that visit several boxes still require separate arguments. The
-strict upper fluctuation bound remains open in Lean.
+This proves the probabilistic part of the adjustment.
+
+The [two-tube construction](GuideTracking.md) and [conditional adjustment](ConditionalAdjustment.md) complete this part of the proof.

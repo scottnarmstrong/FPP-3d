@@ -1,7 +1,7 @@
 # Source map for the continuum interval
 
 The single approved target is [FPP3.fluctuation_interval](../Frozen/FluctuationInterval.lean).
-Its state is **FROZEN_UNPROVED**. The [manifest](../manifests/anchors.json)
+Its state is **SEALED**. The [manifest](../manifests/anchors.json)
 records its identity. The table gives coarse dependencies, with proof obligations
 listed after their inputs. Each ID denotes a mathematical task, regardless of
 whether there is already any Lean code. No source result in the table has
@@ -74,4 +74,4 @@ on the same sequence as the [two endpoint estimates](EndpointCharge.md).
 The [Gaussian estimates](GaussianLinear.md) and the [sum over the actual
 records](ContinuumLower.md) control the signed discrepancy in L10–L11 and
 close L12. The Lean proof uses discrete Gaussian observations.
-The upper-bound branch remains open.
+The [upper proof guide](UpperGuide.md) follows U1 through U12. The [delayed recurrence](DelayedCancellation.md) replaces the selection argument in U11. The [provider](../Proofs/FluctuationInterval.lean) uses both bounds to give the common exponent and threshold.

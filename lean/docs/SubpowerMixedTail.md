@@ -37,5 +37,6 @@ $$
 $$
 Choose $d$ first and then $T$. Together with
 `subpower_column_moments`, this establishes the three remainder
-estimates in the continuum model. The subsequent comparison of
-the actual and fresh laws of the cosine remains open in Lean.
+estimates in the continuum model.
+
+See [the lower proof](ContinuumLower.md) for the cosine comparison.

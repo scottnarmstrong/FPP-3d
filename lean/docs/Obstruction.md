@@ -55,4 +55,5 @@ the obstruction above without assuming either remaining estimate.
 A contradiction would follow from \(\mathcal R\to0\) and
 \(\limsup_{T\to\infty}\limsup_n \mathcal F_T\le0\) on this sequence.
 The [absolute regret estimate](SubpowerRegret.md) now gives the first limit.
-The second remains open in Lean.
+
+See [the lower proof guide](ContinuumLower.md) for the second estimate.

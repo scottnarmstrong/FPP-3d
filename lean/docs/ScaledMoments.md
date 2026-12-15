@@ -8,4 +8,6 @@ For higher moments, `double_cell_bound` splits a step in half. For the upper tai
 
 Finally, `ScaledModel.shrink` proves that the hypotheses persist under a further change of units by any positive rational time factor at most one. Applying the unit-time estimate after this change removes the lower cutoff on $s$. Separately, `uniform_interpolation` gives a simultaneous rational-time estimate throughout a unit interval, with an exponential tail for its random bound.
 
-These estimates concern the rescaled rational fields. The strict upper bound on the original passage times remains open in this formalization.
+These estimates concern the rescaled rational fields.
+
+The [upper proof guide](UpperGuide.md) explains the return to the original metric.
