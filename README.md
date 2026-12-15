@@ -51,8 +51,8 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 |---|---|---|---|
 | [Flux v1](papers/flux-v1/flux.pdf) | [TeX](papers/flux-v1/flux.tex) · [OTS](papers/flux-v1/flux.pdf.ots) · [Report](papers/flux-v1/report.json) | 2026-12-15 04:50:45 | Pending |
 | [Tangent v1](papers/tangent-v1/tangent.pdf) | [TeX](papers/tangent-v1/tangent.tex) · [OTS](papers/tangent-v1/tangent.pdf.ots) · [Report](papers/tangent-v1/report.json) | 2026-12-15 04:26:38 | Pending |
-| [Holes v1](papers/holes-v1/holes.pdf) | [TeX](papers/holes-v1/holes.tex) · [OTS](papers/holes-v1/holes.pdf.ots) · [Report](papers/holes-v1/report.json) | 2026-12-15 03:41:22 | Pending |
-| [Spectrum v1](papers/spectrum-v1/spectrum.pdf) | [TeX](papers/spectrum-v1/spectrum.tex) · [OTS](papers/spectrum-v1/spectrum.pdf.ots) · [Report](papers/spectrum-v1/report.json) | 2026-12-15 03:25:10 | Pending |
+| [Holes v1](papers/holes-v1/holes.pdf) | [TeX](papers/holes-v1/holes.tex) · [OTS](papers/holes-v1/holes.pdf.ots) · [Report](papers/holes-v1/report.json) | 2026-12-15 03:41:22 | 980230 |
+| [Spectrum v1](papers/spectrum-v1/spectrum.pdf) | [TeX](papers/spectrum-v1/spectrum.tex) · [OTS](papers/spectrum-v1/spectrum.pdf.ots) · [Report](papers/spectrum-v1/report.json) | 2026-12-15 03:25:10 | 980230 |
 | [Budget v1](papers/budget-v1/budget.pdf) | [TeX](papers/budget-v1/budget.tex) · [OTS](papers/budget-v1/budget.pdf.ots) · [Report](papers/budget-v1/report.json) | 2026-12-15 02:46:34 | 980223 |
 | [Rays v1](papers/rays-v1/rays.pdf) | [TeX](papers/rays-v1/rays.tex) · [OTS](papers/rays-v1/rays.pdf.ots) · [Report](papers/rays-v1/report.json) | 2026-12-15 02:14:48 | 980216, 980221 |
 | [Spokes v1](papers/spokes-v1/spokes.pdf) | [TeX](papers/spokes-v1/spokes.tex) · [OTS](papers/spokes-v1/spokes.pdf.ots) · [Report](papers/spokes-v1/report.json) | 2026-12-15 01:52:09 | 980211 |
