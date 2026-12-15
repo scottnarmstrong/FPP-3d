@@ -101,10 +101,10 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
 | [Ladders v1](papers/ladders-v1/ladders.pdf) | [TeX](papers/ladders-v1/ladders.tex) · [OTS](papers/ladders-v1/ladders.pdf.ots) · [Report](papers/ladders-v1/report.json) | 2026-12-15 13:02:51 | Pending |
-| [Windows v1](papers/windows-v1/windows.pdf) | [TeX](papers/windows-v1/windows.tex) · [OTS](papers/windows-v1/windows.pdf.ots) · [Report](papers/windows-v1/report.json) | 2026-12-15 12:17:50 | Pending |
-| [Breadth v1](papers/breadth-v1/breadth.pdf) | [TeX](papers/breadth-v1/breadth.tex) · [OTS](papers/breadth-v1/breadth.pdf.ots) · [Report](papers/breadth-v1/report.json) | 2026-12-15 11:56:35 | Pending |
-| [Sections v1](papers/sections-v1/sections.pdf) | [TeX](papers/sections-v1/sections.tex) · [OTS](papers/sections-v1/sections.pdf.ots) · [Report](papers/sections-v1/report.json) | 2026-12-15 11:23:56 | Pending |
-| [Bypass v1](papers/bypass-v1/bypass.pdf) | [TeX](papers/bypass-v1/bypass.tex) · [OTS](papers/bypass-v1/bypass.pdf.ots) · [Report](papers/bypass-v1/report.json) | 2026-12-15 10:46:07 | Pending |
+| [Windows v1](papers/windows-v1/windows.pdf) | [TeX](papers/windows-v1/windows.tex) · [OTS](papers/windows-v1/windows.pdf.ots) · [Report](papers/windows-v1/report.json) | 2026-12-15 12:17:50 | 980275 |
+| [Breadth v1](papers/breadth-v1/breadth.pdf) | [TeX](papers/breadth-v1/breadth.tex) · [OTS](papers/breadth-v1/breadth.pdf.ots) · [Report](papers/breadth-v1/report.json) | 2026-12-15 11:56:35 | 980275 |
+| [Sections v1](papers/sections-v1/sections.pdf) | [TeX](papers/sections-v1/sections.tex) · [OTS](papers/sections-v1/sections.pdf.ots) · [Report](papers/sections-v1/report.json) | 2026-12-15 11:23:56 | 980275 |
+| [Bypass v1](papers/bypass-v1/bypass.pdf) | [TeX](papers/bypass-v1/bypass.tex) · [OTS](papers/bypass-v1/bypass.pdf.ots) · [Report](papers/bypass-v1/report.json) | 2026-12-15 10:46:07 | 980275 |
 | [Prices v1](papers/prices-v1/prices.pdf) | [TeX](papers/prices-v1/prices.tex) · [OTS](papers/prices-v1/prices.pdf.ots) · [Report](papers/prices-v1/report.json) | 2026-12-15 10:23:41 | 980269 |
 | [Aperture v1](papers/aperture-v1/aperture.pdf) | [TeX](papers/aperture-v1/aperture.tex) · [OTS](papers/aperture-v1/aperture.pdf.ots) · [Report](papers/aperture-v1/report.json) | 2026-12-15 09:37:16 | 980264 |
 | [Bearings v1](papers/bearings-v1/bearings.pdf) | [TeX](papers/bearings-v1/bearings.tex) · [OTS](papers/bearings-v1/bearings.pdf.ots) · [Report](papers/bearings-v1/report.json) | 2026-12-15 08:37:34 | 980259 |
