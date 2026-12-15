@@ -82,7 +82,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
 | [Aperture v1](papers/aperture-v1/aperture.pdf) | [TeX](papers/aperture-v1/aperture.tex) · [OTS](papers/aperture-v1/aperture.pdf.ots) · [Report](papers/aperture-v1/report.json) | 2026-12-15 09:37:16 | Pending |
-| [Bearings v1](papers/bearings-v1/bearings.pdf) | [TeX](papers/bearings-v1/bearings.tex) · [OTS](papers/bearings-v1/bearings.pdf.ots) · [Report](papers/bearings-v1/report.json) | 2026-12-15 08:37:34 | Pending |
+| [Bearings v1](papers/bearings-v1/bearings.pdf) | [TeX](papers/bearings-v1/bearings.tex) · [OTS](papers/bearings-v1/bearings.pdf.ots) · [Report](papers/bearings-v1/report.json) | 2026-12-15 08:37:34 | 980259 |
 | [Edge v1](papers/edge-v1/edge.pdf) | [TeX](papers/edge-v1/edge.tex) · [OTS](papers/edge-v1/edge.pdf.ots) · [Report](papers/edge-v1/report.json) | 2026-12-15 07:40:37 | 980250, 980251 |
 | [Hills v1](papers/hills-v1/hills.pdf) | [TeX](papers/hills-v1/hills.tex) · [OTS](papers/hills-v1/hills.pdf.ots) · [Report](papers/hills-v1/report.json) | 2026-12-15 06:31:49 | 980245 |
 | [Forks v1](papers/forks-v1/forks.pdf) | [TeX](papers/forks-v1/forks.tex) · [OTS](papers/forks-v1/forks.pdf.ots) · [Report](papers/forks-v1/report.json) | 2026-12-15 06:05:53 | 980245 |
