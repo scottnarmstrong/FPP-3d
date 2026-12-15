@@ -106,6 +106,8 @@ A [flat endpoint condition](docs/FlatRandom.md) also has positive variance whene
 
 Finiteness of the same sum confines [all terminal sublevel sets](docs/CoerciveField.md) from bounded initial sets, simultaneously over rational steps and real cost thresholds.
 
+The [free-endpoint price](docs/FlatAttainment.md) is measurable. On the coercivity event the minimum is attained and the price is continuous in the starting point.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -137,8 +139,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 278 additional modules and axiom checks of their
-693 public declarations bring the totals to 1,085 and 3,880.
+Targeted replay of 282 additional modules and axiom checks of their
+700 public declarations bring the totals to 1,089 and 3,887.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
