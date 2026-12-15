@@ -219,6 +219,8 @@ The [shell frequency estimate](docs/ShellFrequency.md) proves the first lemma of
 
 The [local correction estimate](docs/LocalCorrection.md) sums the bounds on the shells and controls all chords on each certified scale, in the original field and with high conditional probability after renewal.
 
+The [path displacement bounds](docs/PathDisplacement.md) in Section 7 control the position and action of near minimizers on short intervals. The proof bounds a single supremum, including when a time boundary prevents a longer comparison.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -265,8 +267,8 @@ and compiled fingerprints matched. All 365 additional modules compiled
 and passed kernel replay. A single import of all 1,592 modules checked
 the axiom dependencies of 6,326 declarations.
 
-Targeted replay of 241 additional modules and axiom checks of their
-904 public declarations bring the totals to 1,833 and 7,230.
+Targeted replay of 272 additional modules and axiom checks of their
+1,060 public declarations bring the totals to 1,864 and 7,386.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
