@@ -191,11 +191,16 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 465 additional modules and axiom checks of their
-1,558 public declarations bring the totals to 1,272 and 4,745.
-The separate replays preceded a change of names in the upper-bound branch.
-Two declarations shared names with the lower-bound branch. The static check
-now rejects such duplicates. A joint replay with the new names is pending.
+At [d14413b](https://github.com/scottnarmstrong/FPP-3d/tree/d14413bc2835f86bfab7ceea5f79643483edcfe8/lean)
+the [joint check](docs/replay-d14413b.txt) imported 1,227 modules and
+checked the axioms of 4,405 public declarations together. For the 807 modules
+above, both the sources and the fingerprints of the compiled files matched
+the earlier replay. All 420 additional modules compiled and passed kernel
+replay, including the renamed declarations in the upper-bound branch.
+The static check now rejects duplicate names across branches.
+
+Targeted replay of 45 additional modules and axiom checks of their
+340 public declarations bring the totals to 1,272 and 4,745.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
