@@ -56,6 +56,8 @@ The [mesh estimate](docs/ShortFailure.md) makes the short-step error small in pr
 
 The [comparison for moving endpoints](docs/MovingComparison.md) uses two common time planes to bound the change in cost when both endpoints move.
 
+The [equicontinuity estimate](docs/EndpointModulus.md) holds simultaneously over the spatial window for each deterministic pair of nearby time intervals.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -87,8 +89,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 383 additional modules and axiom checks of their
-1,351 public declarations bring the totals to 916 and 3,501.
+Targeted replay of 391 additional modules and axiom checks of their
+1,369 public declarations bring the totals to 924 and 3,519.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
