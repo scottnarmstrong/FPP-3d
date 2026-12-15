@@ -213,6 +213,8 @@ The [motion and profile estimates](docs/ProfileMotion.md) control the endpoints 
 
 The [signed derivative decomposition](docs/SignedSites.md) locates the remaining response at sites with two disjoint near-minimizing prefixes. Under the limit-law hypotheses a positive signed sum persists on every sufficiently fine mesh. The argument still needs an estimate in the opposite direction from exchanges of the two profiles.
 
+[Matching through an earlier window](docs/CutTransfer.md) proves the deterministic transfer and exchange identities. Exchanging the profiles reverses the signed contribution and preserves its absolute mass when both window hypotheses hold. The probabilistic construction of the windows remains open.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -259,8 +261,8 @@ and compiled fingerprints matched. All 365 additional modules compiled
 and passed kernel replay. A single import of all 1,592 modules checked
 the axiom dependencies of 6,326 declarations.
 
-Targeted replay of 177 additional modules and axiom checks of their
-664 public declarations bring the totals to 1,769 and 6,990.
+Targeted replay of 194 additional modules and axiom checks of their
+710 public declarations bring the totals to 1,786 and 7,036.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
