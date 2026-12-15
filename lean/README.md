@@ -84,6 +84,8 @@ Every fixed cost has a [measurable approximation](docs/SlabCoordinates.md) using
 
 The [joint limit theorem](docs/IndependentSkeleton.md) now constructs a single field with all these properties and independence of the restrictions to any finite family of real time windows with disjoint interiors. The time pairs kept in each window are rational.
 
+The [finite-chain inequality](docs/RowPressure.md) controls a sum over possible transverse increments. The [choice of chain length](docs/ChainAllowance.md) makes the mean error per step tend to zero in the record units.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -115,8 +117,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 208 additional modules and axiom checks of their
-558 public declarations bring the totals to 1,015 and 3,745.
+Targeted replay of 217 additional modules and axiom checks of their
+570 public declarations bring the totals to 1,024 and 3,757.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
