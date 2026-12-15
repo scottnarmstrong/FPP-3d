@@ -189,6 +189,8 @@ The [path perturbation argument](docs/PathPerturbation.md) gives uniform agreeme
 
 [Stability with random endpoint prices](docs/RecordStability.md) proves that two nearly optimal tracks stay close and meet on each long subinterval. The estimate holds after conditioning on exterior observations for the rational time model.
 
+[The optimizer with a smooth starting price](docs/FreeOptimizer.md) gives a measurable minimizing path, uniqueness on the interval and a quantitative bound on the diameter of all nearly minimizing paths.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -228,8 +230,8 @@ the earlier replay. All 420 additional modules compiled and passed kernel
 replay, including the renamed declarations in the upper-bound branch.
 The static check now rejects duplicate names across branches.
 
-Targeted replay of 315 additional modules and axiom checks of their
-1,678 public declarations bring the totals to 1,542 and 6,083.
+Targeted replay of 340 additional modules and axiom checks of their
+1,817 public declarations bring the totals to 1,567 and 6,222.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
