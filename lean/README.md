@@ -88,6 +88,8 @@ The [finite-chain inequality](docs/RowPressure.md) controls a sum over possible 
 
 A [minimizing chain](docs/ChainWitness.md) supplies a candidate path whose product of grid weights dominates the exponential reward, including when a minimizing point lies on a cell boundary.
 
+The [finite-record pressure inequality](docs/CriticalPressure.md) applies to any summable upper bound for the expected free cell weights. Using the independent slab versions keeps the full exponent on each summand.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -119,8 +121,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 222 additional modules and axiom checks of their
-580 public declarations bring the totals to 1,029 and 3,767.
+Targeted replay of 226 additional modules and axiom checks of their
+586 public declarations bring the totals to 1,033 and 3,773.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
