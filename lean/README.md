@@ -82,6 +82,8 @@ The [noise slabs](docs/ScaledSlabs.md) are independent even for adjacent time in
 
 Every fixed cost has a [measurable approximation](docs/SlabCoordinates.md) using only its own noise slab. Its error tends to zero in probability.
 
+The [joint limit theorem](docs/IndependentSkeleton.md) now constructs a single field with all these properties and independence of the restrictions to any finite family of real time windows with disjoint interiors. The time pairs kept in each window are rational.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -113,8 +115,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 202 additional modules and axiom checks of their
-547 public declarations bring the totals to 1,009 and 3,734.
+Targeted replay of 208 additional modules and axiom checks of their
+558 public declarations bring the totals to 1,015 and 3,745.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
