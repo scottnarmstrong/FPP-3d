@@ -43,8 +43,8 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 | [Fans v1](papers/fans-v1/fans.pdf) | [TeX](papers/fans-v1/fans.tex) · [OTS](papers/fans-v1/fans.pdf.ots) · [Report](papers/fans-v1/report.json) | 2026-12-15 00:14:57 | Pending |
 | [Routes v1](papers/routes-v1/routes.pdf) | [TeX](papers/routes-v1/routes.tex) · [OTS](papers/routes-v1/routes.pdf.ots) · [Report](papers/routes-v1/report.json) | 2026-12-14 23:45:05 | Pending |
 | [Tilts v1](papers/tilts-v1/tilts.pdf) | [TeX](papers/tilts-v1/tilts.tex) · [OTS](papers/tilts-v1/tilts.pdf.ots) · [Report](papers/tilts-v1/report.json) | 2026-12-14 23:26:20 | Pending |
-| [Wedges v1](papers/wedges-v1/wedges.pdf) | [TeX](papers/wedges-v1/wedges.tex) · [OTS](papers/wedges-v1/wedges.pdf.ots) · [Report](papers/wedges-v1/report.json) | 2026-12-14 23:03:29 | Pending |
-| [Hinges v1](papers/hinges-v1/hinges.pdf) | [TeX](papers/hinges-v1/hinges.tex) · [OTS](papers/hinges-v1/hinges.pdf.ots) · [Report](papers/hinges-v1/report.json) | 2026-12-14 22:28:40 | Pending |
+| [Wedges v1](papers/wedges-v1/wedges.pdf) | [TeX](papers/wedges-v1/wedges.tex) · [OTS](papers/wedges-v1/wedges.pdf.ots) · [Report](papers/wedges-v1/report.json) | 2026-12-14 23:03:29 | 980199 |
+| [Hinges v1](papers/hinges-v1/hinges.pdf) | [TeX](papers/hinges-v1/hinges.tex) · [OTS](papers/hinges-v1/hinges.pdf.ots) · [Report](papers/hinges-v1/report.json) | 2026-12-14 22:28:40 | 980199 |
 | [Bridges v1](papers/bridges-v1/bridges.pdf) | [TeX](papers/bridges-v1/bridges.tex) · [OTS](papers/bridges-v1/bridges.pdf.ots) · [Report](papers/bridges-v1/report.json) | 2026-12-14 22:06:50 | 980194 |
 | [Switches v1](papers/switches-v1/switches.pdf) | [TeX](papers/switches-v1/switches.tex) · [OTS](papers/switches-v1/switches.pdf.ots) · [Report](papers/switches-v1/report.json) | 2026-12-14 21:50:31 | 980194 |
 | [Cuts v1](papers/cuts-v1/cuts.pdf) | [TeX](papers/cuts-v1/cuts.tex) · [OTS](papers/cuts-v1/cuts.pdf.ots) · [Report](papers/cuts-v1/report.json) | 2026-12-14 21:32:17 | 980194 |
