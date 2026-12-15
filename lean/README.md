@@ -141,6 +141,10 @@ the information terms uniformly in that parameter.
 The [sum over the full trip](docs/SubpowerRegret.md) now tends to zero
 on the hypothetical sequence. Consequently the [remaining obstruction](docs/Obstruction.md)
 involves only the signed discrepancy between second moments and cosine tests.
+The [change of measure for squared heat gradients](docs/WindowHeatTransfer.md)
+uses conditional variance and the window information.
+The [dyadic estimates](docs/HeatWindowDecay.md) turn an assumed bound on
+the energy in each age strip into decay of the unexplained variance.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -171,8 +175,8 @@ production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/7
 passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
 modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
-Targeted replay of 311 additional modules and axiom checks of their
-1234 public declarations bring the totals to 533 and 2,150.
+Targeted replay of 337 additional modules and axiom checks of their
+1353 public declarations bring the totals to 559 and 2,269.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
