@@ -1,0 +1,1077 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={An Airy correction for a large spatial increment}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small An Airy correction for a large spatial increment}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+
+\allowdisplaybreaks[1]
+
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\W}{\mathcal W}
+\newcommand{\law}{\overset{\mathrm{law}}=}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\Ai}{\mathrm{Ai}}
+\newcommand{\br}{\mathrm{br}}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\emp}{\mathrm{emp}}
+\newcommand{\rate}{\mathfrak a}
+\newcommand{\til}{\widetilde}
+\newcommand{\lawof}{\mathrm{Law}}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE An Airy correction for a large spatial increment\par}
+\end{center}
+\begin{abstract}
+Consider a stationary height profile in a directed limit of three-dimensional first-passage percolation. The log probability of a height difference of order $R$ at distance $R$ has a second term of order $R^{1/3}$. We compute its coefficient from the pressure of a fast trip. A path reaching the lower point must survive a continuum of comparisons with routes to the higher one. On windows of length $R^{2/3}$ its excess above the resulting barrier has the empirical law of a Ferrari--Spohn diffusion. The two spatial components of the path have different variances on longer windows. We relate their ratio to the exponent of ordinary fluctuations, whose value remains open. The arguments use proposed results for smooth isotropic Gaussian metrics.
+\end{abstract}
+\tableofcontents
+
+\section{The cost of staying above the barrier}\label{intro}
+
+\subsection{Two terms in the probability}
+
+Let $\tau$ be passage time for the length density $g(f*\W)$ on $\R\times\R^2$, with $\W$ white noise. The kernel $f$ is smooth, radial, nonnegative, supported in the unit ball and of positive integral. The response $g$ is positive, bounded and bounded away from zero, with bounded continuous first and second derivatives and with first derivative everywhere positive or everywhere negative. Normalize the time constant to one and put
+\[
+           a_n=\svar{\tau(0,(n,0))},\qquad w_n=\sqrt{na_n}.
+\]
+Write $\cD$ for the class of subsequential limits $D$, in law locally uniformly at positive time gaps, of
+\begin{equation}\label{limits}
+       \frac{\tau((ns,w_n x),(nt,w_n y))-n(t-s)}{a_n},
+                  \qquad s<t,\quad x,y\in\R^2.
+\end{equation}
+Use the height process of slope zero with stationary increments,
+\[
+           H(t,y)=\min_x\big(H(s,x)+D_{s,t}(x,y)\big),\qquad s<t .
+\]
+It is determined up to a constant by the field in the past. Section~\ref{inputs} specifies the results used here from the companion manuscripts.
+
+For a unit vector $e$ in the transverse plane set
+\[
+           \Delta_R=H(0,Re)-H(0,0),\qquad Z_t=D_{0,t}(0,0).
+\]
+Our input from fast trips is the function
+\[
+                p(a)=\lim_{t\to\infty}\frac1t\log\E\exp(-a Z_t).
+\]
+It is analytic with $p',p''>0$ on $(0,\infty)$. Define, for $a>0$,
+\begin{equation}\label{functions}
+ u_a=\sqrt{2p'(a)},\qquad K_a=\int_0^a u_c\,\frac{\dd c}{c},\qquad
+ b_a=u_a+K_a,\qquad F(a)=aK_a,\qquad J(b_a)=a u_a .
+\end{equation}
+Here $F'=b$ and $J$ is the Legendre transform of $F$. The first-order rates in the next theorem are from~\cite{Hi}. Write $\kappa=2^{-1/3}|z_1|$, where $z_1$ is the largest zero of $\Ai$, the decaying Airy function. Put
+\begin{equation}\label{coefficient}
+ r_c=\frac{c u'_c}{u_c},\qquad
+ \cA(a)=\kappa a^{1/3}\int_0^a u_c^{1/3}(1+r_c)^{2/3}\,\frac{\dd c}{c}.
+\end{equation}
+
+\begin{main}\label{two}
+Uniformly over $D\in\cD$ and $a$ in compact subintervals of $(0,\infty)$,
+\begin{align}
+  \log\E\exp(a\Delta_R)&=R F(a)-R^{1/3}\cA(a)+o(R^{1/3}),\label{moment}\\
+  \log\PP(\Delta_R\ge R b_a)&=-R J(b_a)-R^{1/3}\cA(a)+o(R^{1/3}).\label{prob}
+\end{align}
+The coefficient $\cA(a)$ is bounded above and away from zero on these sets.
+\end{main}
+
+The power $1/3$ in this theorem comes from a constraint on an unusually fast path. For ordinary fluctuations we use the strict upper power $\beta<1/3$ in~\eqref{powers} below. This strict inequality is important even to identify the coefficient. At equality the ordinary costs of the competing routes could affect the barrier on the scale of its fluctuations.
+
+Here is the constraint. We measure depth $t$ into the past and write $E=Re$. Let $X(t)$ be the backward ray from zero which gives equality in the height evolution. Put
+\begin{equation}\label{barrier}
+ V(t)=-D_{-t,0}(X(t),0),\qquad
+ B(t)=V(t)+\frac{|E-X(t)|^2}{2t},\qquad Y(t)=\frac{E-X(t)}{t}.
+\end{equation}
+Following the ray down from zero and using the other endpoint instead gives
+\begin{equation}\label{detour}
+ \Delta_R\le B(t)+T(t,X(t)),\qquad
+ T(t,x)=D_{-t,0}(x,E)-\frac{|E-x|^2}{2t}.
+\end{equation}
+For $t$ of order $R$ the ordinary size of $T$ is $o(R^{1/3})$. Using this observation in the rare event requires some care. We shall bound an exponential moment of the average over the routes in~\eqref{detour}.
+
+The optimal weight on the ray at depth $Rs$ is
+\begin{equation}\label{schedule}
+ s_*=\frac1{u_a},\qquad c(s)=a \ \ (s\le s_*),\qquad
+                  s c(s)u_{c(s)}=a\ \ (s\ge s_*).
+\end{equation}
+For $s>s_*$, write $c=c(s)$ and set
+\begin{equation}\label{parameters}
+ v(s)=p''(c)+u_c^2/c,\qquad d(s)=-c'(s)=\frac{u_c^2}{s v(s)},\qquad
+ \rate(s)=\kappa\big(v(s)d(s)^2\big)^{1/3}.
+\end{equation}
+We use right limits at $s_*$. Changing variables by~\eqref{schedule} gives
+\begin{equation}\label{integral}
+                       \cA(a)=\int_{s_*}^\infty\rate(s)\,\dd s .
+\end{equation}
+The variance $v$ has two contributions. Even with the saving on a trip fixed, lateral displacement changes the price of reaching $E$. Integrating over displacements turns the bridge on a fast trip into a Brownian motion. The coefficient $d$ charges the area between $B$ and the barrier at height $\Delta_R$. The bottom eigenvalue of
+\begin{equation}\label{ham}
+           \cH_s=-\frac{v(s)}2\frac{\dd^2}{\dd x^2}+d(s)x
+                  \quad (x>0),\qquad \phi(0)=0
+\end{equation}
+is precisely $\rate(s)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.28cm,y=.9cm,>=Latex,font=\small]
+\draw[->,level] (0,-.17)--(0,3.04);
+\draw[->,level] (0,0)--(9.6,0) node[below left]{depth};
+\draw[dashed,level] (2.1,0)--(2.1,2.77);
+\node[below] at (2.1,0){$Rs_*$};
+\draw[thick,level] (.02,.61)--(9.28,.61);
+\node[left] at (0,.61){$\Delta_R$};
+\draw[inward,line width=1.1pt] (.34,3.02) .. controls (.82,1.22) and (1.32,.61) .. (2.1,.61);
+\fill[shell] (2.1,.61)--(2.1,1.2)--(2.45,1.52)--(2.73,1.38)--(3,1.86)--(3.43,1.43)--(3.8,1.53)--(4.05,1.15)--(4.47,1.29)--(4.76,.94)--(5.15,1.11)--(5.6,1.92)--(5.94,1.6)--(6.32,1.72)--(6.6,1.22)--(6.97,1.37)--(7.51,.84)--(7.96,1.26)--(8.13,1.18)--(8.44,1.72)--(8.84,1.55)--(9.2,1.95)--(9.2,.61)--cycle;
+\draw[outward,line width=1.1pt] (.52,3)--(.76,2.46)--(1.05,2.66)--(1.39,1.79)--(1.62,1.92)--(2.1,1.2)--(2.45,1.52)--(2.73,1.38)--(3,1.86)--(3.43,1.43)--(3.8,1.53)--(4.05,1.15)--(4.47,1.29)--(4.76,.94)--(5.15,1.11)--(5.6,1.92)--(5.94,1.6)--(6.32,1.72)--(6.6,1.22)--(6.97,1.37)--(7.51,.84)--(7.96,1.26)--(8.13,1.18)--(8.44,1.72)--(8.84,1.55)--(9.2,1.95);
+\draw[inward,line width=1.1pt] (2.1,.61)--(9.2,.61);
+\draw[<->,level] (3.15,2.38)--(5.35,2.38) node[midway,above] {$R^{2/3}$};
+\draw[<->,level] (5.6,.65)--(5.6,1.86);
+\node[outward,above] at (8.2,2.01) {$B(t)$};
+\node[right] at (5.64,1.04) {$R^{1/3}$};
+\end{tikzpicture}
+\caption{The deterministic cost of a departure (red) first meets the barrier at $Rs_*$. On the active part, the change in weight charges the shaded area. The drawing exaggerates the gap. The constraint uses the small error $T$ in~\eqref{detour}.}
+\end{figure}
+
+\subsection{Observation from a typical depth}
+
+Fix $a>0$, put $h=R^{1/3}$ and consider either of the laws
+\begin{equation}\label{laws}
+ \frac{\exp(a\Delta_R)}{\E\exp(a\Delta_R)}\dd\PP,\qquad
+                   \PP(\,\cdot\mid\Delta_R\ge Rb_a).
+\end{equation}
+For $s>s_*$ and $0\le w\le l$, set $t=Rs$ and define two processes,
+\begin{align}
+ G_R^s(w)&=\frac{B(t+h^2 w)-\Delta_R}{h},\label{gap}\\
+ P_R^s(w)&=\frac1h\left(X(t+h^2w)-X(t)
+          +\int_t^{t+h^2w}\big(Y(j)-u_{c(j/R)}e\big)\,\dd j\right).\label{position}
+\end{align}
+The integral removes the local velocity predicted by the optimal weight. We give a version below that uses positions alone.
+
+Let $\phi_s$ denote the positive $L^2$-normalized ground state of~\eqref{ham}. It is a multiple of $\Ai((2d/v)^{1/3}x+z_1)$. Write $G^s$ for the stationary Ferrari--Spohn diffusion with invariant density $\phi_s^2$ and transition operators
+\[
+           f\longmapsto \phi_s^{-1}\exp\big(-w(\cH_s-\rate(s))\big)(\phi_s f).
+\]
+Choose a unit vector $e^\perp$ perpendicular to $e$. In the basis $(e,e^\perp)$ set
+\begin{equation}\label{rho}
+ \rho(s)=\frac{p''(c)}{v(s)}=\frac{r_c}{1+r_c},\qquad
+ P^s(w)=\frac1{\sqrt c}
+           \begin{pmatrix}\sqrt{\rho(s)}\,W_1(w)\\ W_2(w)\end{pmatrix}
+       -\frac{u_c}{c v(s)}\big(G^s(w)-G^s(0)\big)e ,
+\end{equation}
+where $W_1,W_2$ are independent standard Brownian motions independent of $G^s$.
+
+\begin{main}\label{empirical}
+For any nondegenerate compact interval $I\subset(s_*,\infty)$ and $0<l<\infty$, under either law~\eqref{laws} we have weak convergence in probability,
+\begin{equation}\label{empiricaleq}
+   \frac1{|I|}\int_I \delta_{(s,G_R^s,P_R^s)}\,\dd s
+      \ \longrightarrow\
+   \frac1{|I|}\int_I\lawof(s,G^s,P^s)\,\dd s .
+\end{equation}
+The path coordinates use the uniform topology on $[0,l]$. For any fixed bounded Lipschitz test, deviations of fixed positive size have probability at most $\exp(-c_0 h)$ for all sufficiently large $R$, with $c_0>0$ depending on the test and deviation.
+\end{main}
+
+The observation depth in this theorem is sampled over an interval. Convergence at a fixed depth is a separate question.
+
+\begin{corollary}\label{third}
+Take the third difference of $X$ at $Rs$ with step $l h^2$ and divide by $h\sqrt{6l}$. In the order $R\to\infty$ then $l\to\infty$, the empirical law with the depth coordinate as in~\eqref{empiricaleq} converges to the mixture over $s$ of centered normals with covariance
+\begin{equation}\label{matrix}
+                       \frac1{c(s)}\begin{pmatrix}\rho(s)&0\\0&1\end{pmatrix}.
+\end{equation}
+\end{corollary}
+
+For instance one can use the fraction of third differences whose first component is smaller in absolute value than the second. On shrinking $I$ to a point after the two limits, this fraction tends in probability to $(2/\pi)\arctan(1/\sqrt{\rho(s)})$. Thus neither moment convergence nor observations of the costs are required.
+
+\subsection{Tests for a power law}
+
+Put $P(z)=\lim_{n\to\infty} n^{-1}\log\E\exp(z(n-\tau(0,(n,0))))$.
+For any $0<\chi<1/3$ set $\alpha=2\chi/(1+\chi)$. We obtain three equivalent conditions for regular variation.
+\begin{enumerate}
+\item $P(\lambda z)/P(z)\to\lambda^{1/\chi}$ as $z\downarrow0$, for every $\lambda>0$.
+\item In every $D\in\cD$ with $a=1$, the ratio in~\eqref{matrix} is $1-\alpha$ throughout the active interval.
+\item In every $D\in\cD$ one has
+\begin{equation}\label{scalar}
+            \frac{\cA(1)}{3\kappa F(1)^{1/3}}=(1-\alpha)^{-2/3}.
+\end{equation}
+\end{enumerate}
+They imply $\log a_n/\log n\to\chi$. Section~\ref{tests} proves the equivalence and gives versions for a single limit. The value $7/29$ suggested by Oliveira~\cite{O} gives $\alpha=7/18$ and a variance ratio $11/18$. At $1/4$ this ratio would be $3/5$. We do not know that the ratio is constant or that either value is correct. The regular variation in the first condition is stronger than a logarithmic exponent. Theorem~\ref{average} gives a test for the latter without regular variation. It averages the directional ratio over logarithmic distance scales, allowing the laws to vary.
+
+\paragraph{Related work and argument.}
+Ferrari and Spohn~\cite{FS} obtained the diffusion above for a Brownian path above a curved obstacle. Ioffe, Shlosman and Velenik~\cite{ISV} proved invariance principles for walks subject to an area tilt. Airy operators and corrections of order one third arise in branching models in varying environments, including the work of Maillard and Zeitouni~\cite{MZ} and Mallein~\cite{Mal}. Our use of blocks and Brownian area estimates is close to~\cite[Section 2]{Mal}. Here the independent objects are entire layers of a random metric. One must take minima at their interfaces and account for all the competing routes in~\eqref{detour}.
+
+Section~\ref{inputs} gives the geometry and the estimates on a single fast trip. Section~\ref{upper} divides the comparison into blocks. Section~\ref{fans} controls the costs from $E$ by grouping the corresponding directions. Sections~\ref{gaussian} and~\ref{airy} compute the limiting block integral and assemble the upper bound. The lower bound in Sections~\ref{construction} and~\ref{remote} uses a separated grid of endpoints to recover the full Brownian integral up to polynomial factors in the block length. Finally we use small perturbations of the upper bound to identify the empirical law.
+
+\section{Input estimates and the optimal path}\label{inputs}
+
+\subsection{The cost field}
+
+Write $D^{\leftarrow}_{l,t}(x,y)=D_{-t,-l}(y,x)$ for passage in increasing depth. Hereafter all trips use these coordinates. For a displacement $z$ over time $t$ write $\kin_t(z)=|z|^2/(2t)$. The action of a continuous path is the supremum of the sums of consecutive costs over its finite partitions. Its saving on a piece is minus the action there. A finite action is additive and continuous in the two ends. Optimal paths exist and have action equal to the cost, with uniqueness for a prescribed pair. The ray from a prescribed point in~\eqref{barrier} is almost surely unique. We use completed measures for existence tests over paths and measurable choices as in~\cite[Section 2]{Mi} and~\cite{R}. In particular a finite-action path with prescribed start, bounded range and bounded action belongs to a compact action sublevel on a finite interval.
+
+By~\cite{Pu,Br,Mi,R}, time reversal with endpoint interchange preserves the law, disjoint time layers are independent even with adjacent ends, and the field of costs minus $\kin$ is invariant under adding an affine function of time to the positions. Actions therefore transform under a change of velocity $w$ by adding $w\cdot z+t|w|^2/2$ on a piece of old displacement $z$ in a copy of the field. The costs are positively associated. This follows for finite lists from the monotone Gaussian construction and passes to limits. We use also the independence of confined actions in closed tubes with positive separation at common times, as in~\cite[Section 3]{E}. For straight tubes this follows by time subdivision and independence on spatial sets at positive separation~\cite[Section 3]{B}. All the estimates below are uniform for one fixed original metric unless a dependence is specified.
+
+The class $\cD$ is compact and nonempty. Put $q(t)=\svar{Z_t}$ and $W(t)=\sqrt{t q(t)}$. From~\cite{Pu},
+\begin{equation}\label{powers}
+ c_0(t/j)^\eta\le q(t)/q(j)\le C(t/j)^\beta\quad (0<j\le t),
+ \qquad 0<\eta<\beta<1/3,\qquad
+ \E\exp\left(\frac{|Z_t|}{C q(t)}\right)\le 2 .
+\end{equation}
+Dividing time, space and cost by $t,W(t),q(t)$, respectively, gives another field in $\cD$ with pressure $t p(\lambda/q(t))$. The stationary profile changes in the same units by uniqueness. The continuous function $q$ takes all positive values and $q(1)=1$.
+
+We record two uniform bounds from~\cite[\S\S2,5]{Hi}. The profile at any fixed depth, modulo constants, is independent of the layers at smaller depths and
+\begin{equation}\label{height}
+       \PP(|H(0,x)-H(0,0)|>w)\le C\exp(-c_0 w^{p_0}|x|^{1-p_0})
+                     \quad(w\ge C |x|,\ x\ne 0)
+\end{equation}
+for some $p_0>1$. Thus for any fixed $L$,
+\begin{equation}\label{smallbox}
+   \log\E\exp\big(L\sup_{|z-x|\le1}|H(0,z)-H(0,0)|\big)\le C_L(1+|x|).
+\end{equation}
+Indeed on the ball use meshes $2^{-j}$ with neighbor bounds $w2^{-\gamma j}$ for $0<\gamma<1-1/p_0$, sum~\eqref{height} and integrate. For the other bound, for each fixed $L$ and $m$ the ray from zero out to depth $R^m$ stays inside a deterministic polynomial box except with probability at most $\exp(-LR)$ for large $R$. This is the motion bound of~\cite[Section 2]{Hi} in the units of~\eqref{barrier}.
+
+\subsection{A single weighted trip}
+
+For a tilt $\lambda$ in a compact subinterval of $(0,\infty)$ and a duration $L\ge1$ put
+\[
+           K_L(x,y)=\exp\big(-\lambda D^\leftarrow_{0,L}(x,y)-L p(\lambda)\big).
+\]
+For the estimates in this paragraph use unit squares centered at $i,j,k$, and let $K_L^*(i,j)$ denote the supremum over the corresponding endpoints. By~\cite[Sections 2--3]{Br} and~\cite[Theorem A and Section 2]{W},
+\begin{align}
+  c_0/L&\le \E K_L(0,0)\le C/L,\qquad
+  \E K_L^*(i,j)\le C L^{-1}\exp(-c_0 |j-i|^2/L),\label{cell}\\
+  \E\sqrt{K_L^*(i,j)K_L^*(i,k)}
+       &\le C L^{-1}\exp(-c_0 |j-k|-c_0|j+k-2i|^2/L).\label{tree}
+\end{align}
+The bounds hold for any fixed enlargement of the squares. On compact positive parameter intervals $p,p',p''$ are bounded above and away from zero, and higher derivatives have uniform bounds of each fixed order. Indeed the analytic estimates of~\cite{W} give the upper bounds. By~\eqref{cell} the pressure is a uniform limit of continuous functions of the law, using uniform integrability at fixed $L$ from the estimate at $2\lambda$. Compactness and positivity give the lower bounds, using also convergence of the derivatives.
+
+We use the following form of the weighted path limit~\cite[Theorem B and Sections 3--5]{E}. Weight the field by $K_L(0,0)$ and normalize to probability. If $S(t)$ is the saving up to time $t$ and $Z(t)$ the position on the minimizing path, we have
+\begin{equation}\label{clt}
+  \frac1{\sqrt L}\big(S(Lj)-Lj p'(\lambda),Z(Lj)\big)_{0\le j\le1}
+ \ \Longrightarrow\
+ \left(\sqrt{p''(\lambda)}\,W_0(j),\,\lambda^{-1/2}\mathbf W^\br(j)\right)_{0\le j\le1}
+\end{equation}
+in the uniform topology. The scalar Brownian motion and planar Brownian bridge are independent. Moreover, except on events of probability $O(L^{-m})$ for each fixed $m$, every other path with the same ends and action within $(\log L)^2$ of optimal has both processes within $C_m(1+\log L)^{C_m}$ of the optimizing ones before division by $\sqrt L$.
+
+For clarity, we use~\eqref{clt} also along sequences of fields and tilts, taking limits of the displayed coefficients. In the proof in~\cite{E}, the comparison for near optimizers uses~\eqref{cell}, the displacement estimate of~\cite[Section 3]{Br} and the uniform modulus below. For finite-dimensional distributions the remaining kernel factor in the transform converges uniformly by the exponential convergence of the integrated operator in~\cite[Section 4]{W}, uniformly continuous in the tilt on inputs with bounded sum of square roots of cell suprema. This continuity follows there by stopping at a fixed large time, then using~\eqref{cell} at two neighboring parameters. Taylor remainders for $p$ are uniform. The increment estimates for tightness use these same transform bounds and the near optimizer comparison. Thus no rate of convergence to a particular $D$ enters this application.
+
+For later use the modulus estimate from~\cite[Section 2]{Mi} in units of duration one bounds the absolute correction for gaps $0<j\le1$ and positions of norm at most $M\ge1$ by
+\begin{equation}\label{mod}
+        C U j^\eta(1+|\log j|+\log(2+M))^C,
+                  \qquad \PP(U>w)\le C\exp(-c_0 w^{c_0}).
+\end{equation}
+On gaps $j\ge j_0$ it also gives a positive H\"older exponent with constant at most $C(1+U+M+1/j_0)^C$. A smaller $\eta$ can be used throughout.
+
+\subsection{Geometry and units at large depth}
+
+The deterministic path and its saving in units of $R$ are
+\begin{equation}\label{nominal}
+ X_0(s)=-e\int_0^s K_{c(j)}\,\dd j,\qquad
+ V_0(s)=\int_0^s\left(p'(c(j))-\tfrac12|X_0'(j)|^2\right)\dd j .
+\end{equation}
+Here $K_c$ with one positive subscript and no spatial arguments is as in~\eqref{functions}. Put $b=b_a$, $m(c)=c p'(c)-p(c)$. From~\eqref{schedule},
+\begin{align}
+ \frac{e-X_0(s)}s &=\begin{cases}(1/s+K_a)e,&s\le s_*,\\ b_{c(s)}e,&s\ge s_*,\end{cases}
+                                                    \label{nomy}\\
+ V_0(s)+\frac{|e-X_0(s)|^2}{2s}-b&=\frac{(1-su_a)_+^2}{2s},
+                \qquad \int_0^\infty m(c(s))\,\dd s=a u_a,\label{equality}\\
+ F(a)&=s_*p(a)-\frac a{2s_*}
+        +\int_{s_*}^\infty\left(p(c(s))+\frac{a^2}{2s^2 c(s)}\right)\dd s .
+                                                    \label{value}
+\end{align}
+For~\eqref{nomy} differentiate using $s c u_c=a$. This gives the first identity in~\eqref{equality}. In the second integrate $m'(c)=c p''(c)$ up to $c(s)$ and exchange the order, obtaining $a\int_0^a u'_c\,\dd c$. In~\eqref{value} the pressure terms give $a K_a/2$ by integrating $p'$ the same way. The other terms give the same amount by integrating $1/c^2$ from $c(s)$ to $a$.
+
+We shall use the intervals $[S,2S]$ for $S=2^j s_*$, $j\ge0$, calling them shells. Set
+\begin{equation}\label{units}
+   \lambda_S=c(S),\qquad q(t_S)=1/\lambda_S,\qquad W_S=W(t_S),
+   \qquad N_S=RS/t_S,\qquad H_S=N_S^{1/3}.
+\end{equation}
+Choose any such $t_S$. In the units $t_S,W_S,1/\lambda_S$ a shell has depth range $[N_S,2N_S]$. We have
+\begin{equation}\label{units2}
+ t_S\asymp S^2\lambda_S,\qquad W_S\asymp S,\qquad
+ N_S\asymp R/(S\lambda_S),\qquad
+ N_{2^jS}/N_S\le C 2^{-\eta_0 j}
+\end{equation}
+for some $\eta_0>0$, with the ratio for adjacent shells bounded above and below. In fact $t_S p(\lambda_S)\asymp1$ and $t_S\lambda_S p'(\lambda_S)\asymp1$ by change of units. For $0<c\le a$,
+\[
+ C^{-1}(c/a)^{(1/\eta-1)/2}\le u_c/u_a
+            \le C(c/a)^{(1/\beta-1)/2},\qquad K_c\asymp u_c .
+\]
+This follows by~\eqref{powers} at the two corresponding time units, using $c p'(c)\asymp p(c)$. Now use~\eqref{schedule}. Equivalently, $r_c$ is bounded above and away from zero by rescaling $p''$ at tilt one.
+
+In shell units the tilt $c(s)/\lambda_S$, the nominal velocity and its first two derivatives with respect to $s/S$ are bounded. The tilt and the negative of its derivative in this variable are bounded away from zero. These claims follow from~\eqref{nomy}, \eqref{parameters} and the bounds on pressure derivatives at compact positive tilts. In particular
+\begin{equation}\label{parts}
+  R\int_S^{2S}\left(m(c(s))+p(c(s))+\frac{a^2}{2s^2c(s)}\right)\dd s
+        \asymp N_S,\qquad h\int_S^{2S}\rate(s)\,\dd s\asymp H_S.
+\end{equation}
+This proves the asserted bounds on~\eqref{integral}.
+
+Take $A$ the first shell start with $N_A\le R^{1/5}$. Then $A$ and all the units and their reciprocals through $A$ are polynomially bounded in $R$, $N_A\asymp R^{1/5}$ and $\sum_{S\ge S_0} H_S\le C H_{S_0}$ for each shell start $S_0$. We shall first work sharply through $S_0=2^{j_0}s_*$ for a fixed large $j_0$, with coarser estimates beyond $S_0$. In particular $H_{S_0}/h$ tends to zero uniformly as $j_0\to\infty$.
+
+\section{Breaking up the comparison}\label{upper}
+
+We prove the upper estimate with an additional test of the processes. Fix $I,l$ as in Theorem~\ref{empirical} and a test $f(s,G,P)$ bounded by one and Lipschitz with constant one in the sum of the three distances. Here $f$ is a new function, unrelated to the convolution kernel. Write
+\[
+  \cU_R=h\int_I f(s,G_R^s,P_R^s)\,\dd s,\qquad
+  \mu(s)=\E f(s,G^s,P^s).
+\]
+Our goal for all sufficiently small $|\theta|$ is
+\begin{equation}\label{goal}
+ \limsup_{R\to\infty}
+       \frac{\log\E\exp(a\Delta_R+\theta\cU_R)-R F(a)}h
+ \le -\cA(a)+\theta\int_I\mu(s)\,\dd s+C_I\theta^2 .
+\end{equation}
+We suppress dependence on $l$. Only $\theta=0$ is needed uniformly in $a,D$, in the sense of an upper bound with a uniform $o(1)$ remainder. Take $S_0>\sup I$.
+
+\subsection{Blocks and terminals}
+
+Write $T_*=Rs_*$, $T_A=RA$ and use a single initial interval up to $T_*$. In each shell before $S_0$, take equal blocks of lengths $L$ with $L/h^2\to M$, by rounding the number of blocks. Here $M>2l+1$ is fixed until after $R\to\infty$. In shells from $S_0$ up to $A$, use equal blocks with length in shell units asymptotic to $H_S^2$. A comparison mesh on a block includes both ends and divides the block into $k$ equal parts in the first range and one part thereafter.
+
+On a block with ends $t_-,t_+$ put $c_\pm=c(t_\pm/R)$, $\delta c=c_--c_+$. Use subscripts $\pm$ for evaluations at these times and set
+\begin{equation}\label{blockU}
+\begin{split}
+ C(t)&=p(c(t/R))+\frac{(aR)^2}{2c(t/R)t^2},\qquad
+       B_*=\min_{\text{comparison mesh}} B(t),\\
+ U&=c_+(B_+-B_-)+\delta c(B_*-B_-)
+        +aR e\cdot(Y_--Y_+)-\int_{t_-}^{t_+} C(t)\,\dd t .
+\end{split}
+\end{equation}
+In the block test $U_f$, replace $\Delta_R$ in~\eqref{gap} by $B_*$. Integrate the resulting $f$ against $\dd t/h^2$ for $t/R\in I$ and $t_-\le t\le t_+-l h^2$. Use zero for empty integrals. These two functionals depend only on this piece of the path, since the incoming value $V_-$ cancels. Let $T_+$ in the following estimates denote the positive part of the correction $T$ in~\eqref{detour}, and let $T^*$ be its maximum at the mesh times along the path.
+
+Denote the saving on the initial interval plus $\kin_{T_*}(X(T_*))$ by $S_{\rm in}$. The terminal error is
+\begin{equation}\label{terminal}
+ U_A=c(A)\big(D^\leftarrow_{0,T_A}(E,E)+H(-T_A,E)-H(-T_A,X(T_A))\big)
+       + aR e\cdot Y(T_A)-\frac{c(A)T_A}2|Y(T_A)|^2 .
+\end{equation}
+Then on the actual ray,
+\begin{align}
+  a\Delta_R+\theta\cU_R-R F(a)
+  &\le a S_{\rm in}-T_*p(a)+\sum_{\rm blocks}(U+\theta U_f)
+       + U_A \notag\\
+  &\qquad +2\sum_{\rm blocks}\delta c\,T^*
+           +C_I|\theta| l (1+h/M).                       \label{split}
+\end{align}
+Indeed $\Delta_R\le B_*+T^*$, and replacing $\Delta_R$ by $B_*$ in the test costs at most $|\theta| L|B_*-\Delta_R|/h^3$. For blocks meeting $I$ we have $\delta c\ge c_I L/R$. Thus for $|\theta|\le c_I$ the term $\delta c\Delta_R$ pays for this replacement if $\Delta_R\le B_*$, and otherwise the displayed error suffices. The last part of each tested block loses at most $|\theta|l$. For weight $c(A)$ use the height evolution at $E$ with starting point $E$ at depth $T_A$ and equality along $X$ for zero. Telescope, using
+\[
+        B(T_*)=S_{\rm in}+R e\cdot Y(T_*)-\frac{R^2}{2T_*}.
+\]
+Equation~\eqref{value} leaves only the nonpositive remainder $-\int_{T_A}^\infty C(t)\,\dd t$.
+
+By~\eqref{height}, Cauchy--Schwarz and the motion bound, we can discard rays leaving a fixed sufficiently large polynomial box at cost at most $\exp(-R)$ in the expectation in~\eqref{goal}. Partition positions at block ends into squares of side one before $RS_0$, and of side $W_S$ at the cuts of each remaining shell. At an interface use one of the two neighboring sizes. At $RS_0$ use side one, and at $T_A$ use $W_A$. Viewed in units of the block, sizes are bounded above and away from zero, allowing dependence on $S_0$ at the single change of units. At the end of the last block before $RS_0$ no such dependence is needed.
+
+For a prescribed list of squares, replace the height increment in~\eqref{terminal} by its supremum on the terminal square. The profile is independent of all preceding blocks. In the last units, with $y=(E-X(T_A))/W_A$, the last two terms in~\eqref{terminal} are bounded above by
+\[
+                 C|y|-\frac{|y|^2}{2N_A}
+\]
+by~\eqref{units2}. Thus the expected exponential of the profile and these terms costs at most $\exp(CN_A)$ by~\eqref{smallbox}. There are polynomially many terminal squares. The remaining term in~\eqref{terminal} is bounded above by
+$c(A)T_+(T_A,E)$.
+
+\subsection{Separating the two kinds of weight}
+
+For fixed end squares allow a deterministic compact restriction on the positions at the comparison mesh. Enlarge $T^*$ by taking the supremum over those positions at each of its times, including the end squares. For this paragraph the restrictions are a product over blocks, with separate copies of the positions at shared ends. Replace $U+\theta U_f$ by its supremum over admissible paths in the block. The saving on a general path is minus its action. The exponential of the initial supremum has expectation at most $C/T_*$ by changing velocity to the center chord and using~\eqref{cell}.
+
+We can bound the expectation of the product in~\eqref{split} by the product of the expected initial and block suprema and the single factor
+\begin{equation}\label{fanprice}
+          \cF_R=\E\exp\left(2\sum\delta c\,T^*+c(A)T_+(T_A,E)\right).
+\end{equation}
+Here is a precise finite approximation for this separation. In the test on each block interpolate $X,V-V_-$ from a refining time grid containing the comparison mesh, using the exact deterministic expressions for $B,Y$ on these interpolants. The test on the actual ray converges by continuity. For fixed grid positions an increase $z$ in a single piece saving increases $U$ by at least $c_+ z$. The prefix savings change within $[0,z]$, as does the mesh minimum. Thus the loss in $\theta U_f$ is at most $|\theta|L z/h^3<c_+z$ for large $R$ on any tested block. The maximizing choice at these positions uses optimal trips between consecutive grid points. The resulting supremum is decreasing in costs. Apply positive association against the increasing correction factor, and then independence across blocks. One may use compact position boxes on the grids, finite dense sets and truncation of the weights, followed by exhaustion. For geometric restrictions on a mesh use a dense subset of the full allowed compact set. The bounds below are for the upper limit on refinement. Indeed each grid list can be joined by minimizing paths, and its marked terms use only the interpolated data. In coordinates moving at constant velocity, linear interpolation of positions and cumulative actions commutes with the change of frame since the shear correction is affine in displacement and time. Fatou's lemma on the ray side suffices.
+
+\subsection{A Gaussian bound for the sum over squares}\label{rough}
+
+Use original units first. For centers $x_-,x_+$ of the end squares let
+\[
+ w=(x_+-x_-)/L,\quad D_0=E-x_-+t_-w,\quad
+ \delta=1/t_--1/t_+,\quad c_{\rm m}=c\big((t_-+t_+)/(2R)\big).
+\]
+Write $z(t)$ for the position relative to the center chord, and $S(t)$ for the saving since $t_-$ in coordinates moving along that chord. Direct expansion gives, with $\delta_t=1/t_--1/t$,
+\begin{align}
+ B(t)-B_-&= S(t)-\tfrac12|D_0|^2\delta_t
+        -D_0\cdot\left(\frac{z(t)}t-\frac{z_-}{t_-}\right)
+        +\frac{|z(t)|^2}{2t}-\frac{|z_-|^2}{2t_-},\label{expand}\\
+ Y_--Y_+&=\delta D_0-z_-/t_-+z_+/t_+ .\label{ydiff}
+\end{align}
+For a block in a shell before $S_0$ use
+\begin{equation}\label{r}
+                   r=\frac{h}{t_-}\left(D_0-\frac{aR}{c_{\rm m}} e\right).
+\end{equation}
+The same formulas apply within a later shell in its own units, with $R$ in $t/R$ replaced by $N=N_S$, schedule $c(S\,\cdot)/\lambda_S$, $aR$ in the linear and quadratic terms replaced by $aR W_S/t_S\asymp N$, and $h$ in~\eqref{r} replaced by $H=H_S$. Use the pressure of the changed field. We write $N=R,H=h$ in original units. In either case $t_-\asymp N$ and $L\asymp H^2$ with constants allowed to depend on $S_0,M$ in the first range.
+
+In these respective units, for some $c_1>0$ the expectation of the supremum satisfies
+\begin{equation}\label{roughblock}
+                \E\sup\exp(U+\theta U_f)
+                     \le C L^{-1}\exp(-c_1 |r|^2).
+\end{equation}
+Only in the first range may the constants depend on $S_0,M,l$, except at the one interface. To see the bound, drop $\delta c(B_*-B_-)\le0$, and bound the test by its length. Complete the square at $c_+$. In original units the exponent left after removing $c_+ S(t_+)-L p(c_+)$ is bounded by
+\begin{align}
+ &-\frac{c_+\delta}2\left|D_0-\frac{aR}{c_+}e\right|^2
+  +\int_{t_-}^{t_+}\left(p(c_+)+\frac{(aR)^2}{2c_+t^2}-C(t)\right)\dd t
+       +C(1+|r|/h+|\theta|M).                          \label{quad}
+\end{align}
+The integral is $O(L^3/R^2)$ since $c(t/R)$ minimizes its first two terms as a function of the tilt. The shift of the center in $r$ is bounded, and the same calculation holds in shell units with $L^3/N^2=O(1)$. Now apply~\eqref{cell} in the moving coordinates.
+
+At a fixed end center, $r$ as a function of the start center has derivative $-H t_+/(L t_-)$ times the identity. Consequently the sum of~\eqref{roughblock} over the start squares is bounded by a constant. In the first range, as $R\to\infty$ with unit squares, the measure assigning mass $1/L$ at these $r$ tends locally to $M\,\dd r$. The convergence of Riemann sums is uniform in translations. With a fixed start instead, the derivative in the end center is $H/L$ times the identity.
+
+\section{The routes to the high endpoint}\label{fans}
+
+There are of order $N^{1/3}$ blocks in a shell, with $N$ in shell units. An upper bound for the largest error on a single route gives too much after exponentiation. Instead we will use the separation of the angles in~\eqref{ydiff}. Some of the routes are close to each other near their common end. We group them differently at each distance from this end.
+
+\subsection{Two upper tails}
+
+In any field in $\cD$, write $Z(l,t,x,y)$ for the cost from $(l,x)$ to $(t,y)$ minus $\kin_{t-l}(y-x)$, in increasing depth. All space-time coordinates in this subsection are bounded by a fixed power of $R\ge3$. The symbol $L_R$ denotes a quantity bounded by $C(1+\log R)^C$, which may increase from line to line.
+
+\begin{lemma}\label{tails}
+Let $1\le n\le R^C$. Then
+\begin{equation}\label{ordinary}
+  \log\E\exp\left(L_R\sup_{0<t-l\le 4n} Z(l,t,x,y)_+\right)
+          \le L_R(1+n^{3/7}),
+\end{equation}
+where the supremum also ranges over the positions. For a chord of duration in $[n/2,4n]$, let $Z^\tr$ denote the correction when paths must stay within spatial distance $W(n)$ of the chord at each time. For the supremum over these chords,
+\begin{equation}\label{tube}
+                \PP\big(\sup Z^\tr > x q(n)\big)\le C\exp(-c_0 x)
+                        \quad\text{for }x\ge L_R .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a fixed correction of duration $j\le4n$ the slow-passage estimate of~\cite[Theorem B]{Fa} gives
+\[
+  \PP(Z_j>x)\le C\exp\big(-c_0\min(x^{9/2}n^{-3/2},x^3)\big)\quad (x>0).
+\]
+Indeed, as in~\cite[Section 2]{Hi}, the rate in the cube in that estimate is at least $\lambda x-jp(\lambda)$ in the limit. Use the original length $mj$ and relative delay $x a_m/(mj)$ along~\eqref{limits}, then $mP(\lambda/a_m)\to p(\lambda)$ by~\cite[Section 7]{W}. The strict test passes by weak convergence. For $0<\lambda\le1$ we have $p(\lambda)\le C\lambda^3$ from~\eqref{powers} and rescaling. Use $\lambda$ a small constant times $\min(1,\sqrt{x/n})$.
+
+For $x\ge1$ this tail applies to the supremum with threshold $2x$, a factor $C(Rx)^C$ and an additive error $C\exp(-x^4)$. In units of duration $4n$, cover the time range by overlapping bounded intervals. Use~\eqref{mod} with $U\le C(x+\log R)^C$ on all of them. Discard gaps below an inverse power of $Rx$ by that bound, then use a net of polynomial size in $Rx$ on the other gaps, to accuracy $x$ in the cost. The factors from~\eqref{powers} are polynomial as well. This proves the assertion. Integration gives~\eqref{ordinary}, using
+$\sup_{x\ge0}(b x-c_0 x^{9/2}n^{-3/2})\le C b^{9/7} n^{3/7}$.
+
+Here are details on confinement in~\eqref{tube}, following the subdivision in~\cite[Section 3]{Fa}. Put $k=\lceil x\rceil$ and divide each chord into $k$ equal steps, using units of duration $n/k$ on a step. All marked positions in these units have polynomial bounds in $Rk$. Except with probability $C\exp(-c_0 k)$ all step geodesics stay within distance $W(n)$ of their chords. To check this, at a first exit the kinetic excess of a cut in step units is at least
+\[
+             c_0 W(n)^2/W(n/k)^2\ge c_1 k^{1+\eta}.
+\]
+It must be paid by three corrections of durations bounded by four. The endpoint positions, including that first exit, remain polynomially bounded. By~\eqref{mod} with $U\le C(k+\log R)^C$, discard very small gaps and take a polynomial net as above for error one. Apply~\eqref{powers} to the net for both signs at a sufficiently small multiple of $k^{1+\eta}$. This proves the simultaneous assertion for $k\ge L_R$.
+
+For a fixed chord the $k$ full step corrections are independent and have a bounded exponential moment in the step units. Their sum exceeds $x q(n)$ with probability at most $C^k\exp(-c_0 x k^\eta)$. Again only polynomially many chords in $Rk$ need be tested, now to accuracy one per step in step units. Indeed all step durations in those units lie in $[1/2,4]$ and the endpoints are affine interpolations of the chord ends. The total interpolation error $O(k q(n/k))$ is smaller than $xq(n)/2$ for large $k$. Concatenating the full steps proves~\eqref{tube}. For a supremum of confined costs one may equivalently use the measurable upper bounds obtained by these tests, or use compactness of the confined action sublevels.
+\end{proof}
+
+\subsection{Separated velocities}
+
+We use shell units throughout this subsection, including on the fixed compact range where the change of units has bounded factors. Write $N=N_S$, $H=N^{1/3}$ and $E'$ for the new coordinate of $E$. Each block has duration comparable to $H^2$. Constants may depend on $S_0,M,k$. Call a shell large if $N\ge R^{7/10}$. In a large shell keep only lists of centers for which the velocities $(E'-x_\pm)/t_\pm$ in these units satisfy
+\begin{equation}\label{velocity}
+  \frac{\gamma}{H}\le e\cdot(Y_--Y_+),\qquad |Y_--Y_+|\le\frac{\Gamma}{H},
+\end{equation}
+with small fixed $\gamma>0$ and large fixed $\Gamma$. At every mesh time restrict the position so that its velocity from $E'$ differs from the start center velocity by at most $2\Gamma/H$. Enlarge $\Gamma$ when necessary.
+
+A failure of either test on any one block gives an extra factor $\exp(-c_0 H^2)$ in~\eqref{roughblock}, with a possible reduction of $c_1$. For the centers,~\eqref{ydiff} and~\eqref{r} show that failure requires $|r|\ge c_2 H$. For the interior times, either this again holds or the path at the failing time is at distance at least $c_3 H^2$ from the center chord. Indeed on the chord the velocities vary monotonically along the segment between their endpoint values, and $t\asymp N$. In the second case use~\eqref{quad} and split the tilted kernel at that mesh time. Sum~\eqref{cell} for the two pieces over unit squares at distance at least $c_3 H^2-O(1)$ in the moving coordinates. The Gaussian tail supplies the extra factor, since the mesh is fixed. These restrictions are deterministic in the separation argument of Section~\ref{upper}.
+
+Without any restrictions the logarithm of~\eqref{fanprice} is at most $L_R R^{3/7}$ by~\eqref{ordinary}. Indeed in shell units costs are multiplied by $\lambda_S$ and $\sum\delta c/\lambda_S\le1$ on a shell. Use H\"older's inequality over the $O(\log R)$ shells and the last term. Thus a failure in a large shell is negligible even at the required precision. Sum the rough bounds over the start squares backwards, retain the extra factor, and sum over a possible failing block and test. The result after~\eqref{split} is at most
+\[
+            \exp\big(C h+L_R R^{3/7}-c_0 R^{7/15}\big)
+\]
+for the normalized expectation. The constants for this estimate may depend on the fixed meshes. For $N<R^{7/10}$ the contribution to the logarithm from~\eqref{ordinary} is at most $L_R R^{3/10}=o(h)$, including the terminal correction. This leaves only the large shells satisfying~\eqref{velocity}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.4cm,y=1cm,>=Latex,font=\small]
+\fill[shell] (4,-1.89) rectangle (7,1.89);
+\foreach \x in {1,2,4,7}{\draw[dashed,level] (\x,-1.96)--(\x,2);}
+\foreach \i in {-5,-4,...,5}{\draw[level!54] (0,0)--(7,{.36*\i});}
+\foreach \i in {-4,0,4}{\draw[inward,line width=1.3pt] (1,{.36*\i/7})--(2,{.72*\i/7});}
+\foreach \i in {-4,-2,0,2,4}{\draw[outward,line width=1.3pt] (4,{1.44*\i/7})--(7,{.36*\i});}
+\fill (0,0) circle(1.6pt) node[left] {$E'$};
+\node[below] at (1,-2) {$n$};
+\node[below] at (2,-2) {$2n$};
+\node[below] at (4,-2) {$4n$};
+\node[below] at (7,-2) {$7n$};
+\node[inward] at (1.52,1.64) {sparser};
+\node[outward,fill=white,inner sep=2pt] at (5.45,0) {denser};
+\end{tikzpicture}
+\caption{At each distance from $E'$ use corrections confined to narrow tubes. The colored segments in each strip illustrate one group in which the tubes are disjoint. Farther from $E'$ more directions can be used together.}
+\end{figure}
+
+\begin{lemma}\label{smallfan}
+Uniformly over the retained lists and mesh restrictions,
+\[
+                     \log\cF_R=o(h).
+\]
+\end{lemma}
+\begin{proof}
+In one large shell bound $T^*$ for each block by using the straight chord from $E'$ to each permitted position at its specified time. Break it at depths $N/2,N/4,\ldots$ down to a depth between $(\log R)^D$ and $2(\log R)^D$ for a large fixed $D$. The final piece in increasing depth has duration in $[N/2,3N/2]$. At every stage the correction is bounded above by the sum of corrections on the pieces, since the kinetic costs add. For the piece at the origin use~\eqref{ordinary}, costing only $L_R$ in the log moment even after H\"older over shells and scales.
+
+On a piece at depths $[n,2n]$, or $[n,t]$ with $n=N/2$ and $t\in[N,2N]$, use paths confined within $W(n)$ of the chord. Let $Z_i$ be the supremum of the positive confined corrections for block $i$ there. By~\eqref{tube} and interpolation at zero of the exponential moment,
+\begin{equation}\label{tubeexp}
+     \log\E\exp(b Z_i)\le C b L_R q_{\rm loc}(n)
+             \quad (0\le b\le c_0/q_{\rm loc}(n)),
+\end{equation}
+where $q_{\rm loc}$ and $W$ refer to the current field in shell units. Number the blocks in order. Their center velocities projected on $e$ decrease by at least $\gamma/H$ per block, using the common centers at shared ends. The allowed velocities have error at most $2\Gamma/H$. Thus taking residue classes of step
+\[
+                 \left\lceil C_1(1+H W(n)/n)\right\rceil
+\]
+gives independent $Z_i$ within each class for large $C_1$, by separation of the full allowed tubes at equal depths. One may take their closed envelopes in the velocity interval thickened by the indicated radius.
+
+The block weights $\delta c/\lambda_S$ are at most $C/H$. Use H\"older across the classes, then independence within each class. Even including factors from H\"older over shells and scales, the parameter for an individual $Z_i$ is at most $C(1+\log R)^2(H^{-1}+W(n)/n)$. This lies in the range of~\eqref{tubeexp}, since
+\[
+ q_{\rm loc}(n)(H^{-1}+W(n)/n)
+       \le C\big(N^{\beta-1/3}+n^{(3\beta-1)/2}\big)
+\]
+and $D$ can be taken large. Summing~\eqref{tubeexp} now costs at most $L_R R^\beta$ in the log moment. This is $o(h)$ and proves the lemma.
+\end{proof}
+
+\section{The integral on one block}\label{gaussian}
+
+We work before $RS_0$, keeping $M$ fixed as $R\to\infty$. This calculation is the same in both bounds. A Gaussian variable for the change in angle supplies the missing endpoint of the Brownian bridge. The mean of the process that results is parabolic. A linear change of measure cancels this parabola exactly.
+
+\subsection{Expansion about a chord}
+
+Use the original coordinates of Section~\ref{rough}. Put $s=t_-/R$, $c=c(s)$, $u=u_c$, $v=v(s)$, $d=d(s)$. In limits these symbols stand for the limiting parameters along any sequence on the compact range. Write $M_R=L/h^2$. For the moment use fixed endpoints equal to the centers in~\eqref{r}. On the minimizing trip give the field probability weight proportional to
+\begin{equation}\label{ref}
+                    K=\exp\big(c_{\rm m} S(t_+)-L p(c_{\rm m})\big)
+\end{equation}
+in the moving coordinates of~\eqref{expand}, with $c_{\rm m}$ the midpoint tilt. Let $G(j)=(B(t_-+h^2j)-B_-)/h$, $0\le j\le M_R$, and use $P(j)$ from~\eqref{position} starting at $t_-$. Here these symbols denote block quantities, so $G(0)=0$.
+
+\begin{lemma}\label{blocklaw}
+If $r$ in~\eqref{r} converges to a finite vector, then under this probability weight the uniform limit in law of $(G,P)$ on $[0,M]$, after a linear time adjustment, is
+\begin{align}
+  Z(j)&=c^{-1/2}\mathbf W^\br(j)+rj,\qquad
+  G_0(j)=\sqrt{p''(c)}\,W_0(j)-u e\cdot Z(j),\notag\\
+  G(j)&=G_0(j)-\tfrac12 v d j(M-j),\qquad
+  P(j)=Z(j)+\tfrac{u d}{2c}j(M-j)e .                    \label{blockpath}
+\end{align}
+The bridge now has length $M$, and $W_0$ is independent of it. With $G_*$ the minimum of the block $G$ on the $k$-mesh, we have
+\begin{equation}\label{upperexp}
+ U-\log K=-\tfrac12 c M |r|^2+\frac{v d^2 M^3}{24}
+              + d M (G_*-G(M_R)/2)+o(1).
+\end{equation}
+The expansion is deterministic and uniform on bounded sets of the rescaled paths and $r$, with the parameters at the current block. For the weight
+\begin{equation}\label{lowerW}
+ \log K^b=c_+(B_+-Rb)-c_-(B_--Rb)
+         +aR e\cdot(Y_--Y_+)-\int_{t_-}^{t_+} C(t)\,\dd t
+\end{equation}
+the same expansion holds for $\log K^b-\log K$ with $G_*$ replaced by $-x$, where $x=(B_--Rb)/h$ is bounded.
+\end{lemma}
+
+\begin{proof}
+Under~\eqref{ref} use~\eqref{clt} on $z/h$ and $(S(t)-c_{\rm av}(t-t_-))/h$ with $c_{\rm av}=p'(c_{\rm m})$. At $t=t_-+h^2j$,
+\begin{align*}
+ \frac1h\left(\frac{|D_0|^2\delta_t}2-p'(c_{\rm m})h^2 j\right)
+           &= u(e\cdot r)j+\frac{u^2}{2s}j(M-j)+o(1),\\
+ h\left(\frac{D_0}t-u_{c(t/R)}e\right)
+           &= r+\frac{u d}{c}(M/2-j)e+o(1).
+\end{align*}
+For the first line use $aR/c_{\rm m}=(t_-+L/2)u_{c_{\rm m}}$. For the second use $aR/t=c(t/R)u_{c(t/R)}$. In~\eqref{expand} the term linear in the position contributes $-u e\cdot z/h+o(1)$. In~\eqref{position} the integrand after adding the chord velocity is $(D_0-z(t))/t-u_{c(t/R)}e$. Since $u^2/s=v d$, this proves~\eqref{blockpath}.
+
+In~\eqref{blockU} first give the whole increment of $B$ weight $c_{\rm m}$. After completion of the square and removal of $\log K$ we obtain
+\[
+ -\tfrac12 c_{\rm m}\delta |D_0-aR e/c_{\rm m}|^2+
+ \int_{t_-}^{t_+}\left(p(c_{\rm m})+\frac{(aR)^2}{2 c_{\rm m} t^2}-C(t)\right)\dd t .
+\]
+The second derivative in the tilt at the minimum of the integrand tends uniformly to $p''(c)+u^2/c=v$. Integrating the quadratic term in $c_{\rm m}-c(t/R)$ gives $v d^2 M^3/24+o(1)$. Finally $h(c_+-c_{\rm m})=-d M/2+o(1)$ and $h\delta c=d M+o(1)$. This proves both formulas. For endpoints displaced by bounded amounts from the centers the extra terms at weight $c_{\rm m}$ are bounded by $C(1+|r|)/h+O(1/R)$, by~\eqref{expand}--\eqref{ydiff}.
+\end{proof}
+
+\subsection{Integrating the change of angle}
+
+Use $M\,\dd r$ from the sum over centers. Combining with $\exp(-cM|r|^2/2)$ gives a constant $2\pi/c$ times the law of a normal variable with covariance $(cM)^{-1}$ times the identity, independent of the two processes in~\eqref{blockpath}. Thus $Z$ is now ordinary planar Brownian motion of covariance rate $1/c$ per coordinate. The pair $(G_0,Z)$ is Brownian, with
+\[
+          \Var G_0(1)=v,\qquad \E Z(1)G_0(1)=-u e/c .
+\]
+In particular, given $G_0$, the process $Z$ has the form in~\eqref{rho} with $G_0$ in place of $G^s$.
+
+For a real path $g$ on $[0,M]$, let $m_k(g)$ denote its mesh minimum and $m(g)$ its minimum. For either $b_0=m_k(G)$ or $b_0=-x$, the last term of~\eqref{upperexp} before the remainder is
+\begin{equation}\label{change}
+        d\int_0^M(G(j)-G(M)/2)\,\dd j
+          -d\int_0^M (G(j)-b_0)\,\dd j .
+\end{equation}
+Substituting the parabola of~\eqref{blockpath} in the first integral contributes $-v d^2 M^3/12$. The log moment of the remaining centered Gaussian integral is $v d^2 M^3/24$. Together these cancel the constant in~\eqref{upperexp}. Moreover the change in mean under that Gaussian exponential is
+\[
+         \left(\tfrac12 v d j(M-j),\,-\tfrac{u d}{2c}j(M-j)e\right)
+\]
+for $(G_0,Z)$, as is seen by integrating the Brownian covariance. Thus the two parabolas in~\eqref{blockpath} disappear as well. The remaining law is the pair $(G_0,Z)$ weighted by
+\begin{equation}\label{remaining}
+       \exp\left(-d\int_0^M(G_0(j)-b_0)\,\dd j\right),
+       \qquad b_0=m_k(G_0)\ \text{or}\ -x .
+\end{equation}
+The variable $M r$ is $Z(M)$, since the displacement of its mean vanishes at the end. The same calculation works with any extra bounded measurable functional of the pair and $M r$ in the Gaussian integral.
+
+\subsection{The upper integral with free ends}
+
+Write $g_{[j]}(w)=g(j+w)$, $p_{[j]}^0(w)=p(j+w)-p(j)$, $0\le w\le l$, and
+\[
+             \Psi_s(g,p)=\int_0^{M-l}
+                          f(s,g_{[j]},p_{[j]}^0)\,\dd j .
+\]
+Set
+\begin{equation}\label{intmark}
+ \cI_k(s,\theta)=
+  \E\exp\left(-d\int_0^M (G_0-m_k(G_0))\,\dd j
+      +\theta\Psi_s(G_0-m_k(G_0),Z)\right),
+\end{equation}
+where the pair is Brownian as above. Use $\theta=0$ outside $I$.
+
+\begin{lemma}\label{upperint}
+For a block in the compact range which is entirely inside or outside $RI$, at fixed end square,
+\begin{equation}\label{sumint}
+        \sum_{\text{start squares}}\E\sup\exp(U+\theta U_f)
+                       \le C\cI_k(s,\theta)+o(1)
+\end{equation}
+as $R\to\infty$ after grid refinement. The constant $C$ may depend on $S_0$, and is independent of $M,k$. The bound is uniform over the blocks for fixed $M,k$. Blocks straddling a boundary of $RI$ may use~\eqref{roughblock}.
+\end{lemma}
+\begin{proof}
+By~\eqref{roughblock} we may first work with bounded $r$ and then exhaust the plane. In moving coordinates append an independent unit interval at either end. With probability at least $c_1>0$, all costs between the new fixed end at zero and the corresponding unit square are bounded by a fixed constant in absolute value, by~\eqref{mod}. Multiply the expectation by the indicator of this event, paying $1/c_1$. Connect each admissible path by these two minimizing trips and let $K'$ be~\eqref{ref} for the optimal extended trip, of length $L+2$. Then $K\le C K'\exp(-c_{\rm m} e')$ where $e'\ge0$ is the excess action on the extended trip and $c_{\rm m}$ here is the midpoint tilt. This applies to every interpolated test in Section~\ref{upper}, since the joining paths give its data at the grid times.
+
+Here are bounds justifying this comparison inside the limit. Dropping the minimum term and using~\eqref{quad} bounds the integrand by a constant depending on $M,S_0$ times the extended weight at $c_+$, times $\exp(-c_+ e')$. The part with $e'>(\log L)^2$ is therefore $o(1/L)$. The ratio of the two extended weights, at $c_+$ and $c_{\rm m}$, is bounded in $L^2$ under normalized $K'$. This follows from~\eqref{cell} at $2c_+-c_{\rm m}$ and $c_{\rm m}$, and $L(c_+-c_{\rm m})^2=O_M(1)$, with dependence on $S_0$ understood. It gives uniform integrability at fixed $M$. For smaller excess all positions and cumulative savings differ by $o(h)$ from the extended optimum uniformly in probability under normalized $K'$, by the near optimizer estimate after~\eqref{clt}. Shortening the trip back to the original times changes the rescaled processes by $o(1)$, by tightness in~\eqref{clt} and the bounds on the connectors. Refining the interpolation likewise gives the same limit, since the interpolated data differ from samples of the same tight continuous process by $o(1)$. One can take arbitrarily fine grids for each $R$, with maximum physical spacing tending to zero.
+
+In~\eqref{upperexp} keep $K\le C K'$ and apply the path limit to all other terms. In particular $P$ on a subwindow is its increment from the left end of that window. The varying depth $t/R$ in $f$ converges uniformly to $s$. This bounds the expected supremum times $L$ by $C$ times the fixed-$r$ Gaussian expectation in~\eqref{upperexp} with its mark, up to $o(1)$. Only the connector constant and $L\E K'\le C$ are used in the limiting multiplicative bound. Uniformity on bounded $r$ follows by taking convergent subsequences of the parameters. Sum using the Riemann measure in Section~\ref{rough} and apply~\eqref{change}--\eqref{remaining}. The factor $2\pi/c$ is bounded on this range. This proves~\eqref{sumint}.
+\end{proof}
+
+\section{Area under the Brownian path}\label{airy}
+
+\subsection{The spectral estimate}
+
+For fixed $M$, $\cI_k$ converges as $k\to\infty$ to the same expectation $\cI$ with $m$ in place of $m_k$. This is uniform in the compact parameter ranges by Brownian continuity and the exponential moments of the supremum on a bounded interval. We need the following two bounds.
+
+\begin{lemma}\label{spectral}
+On $[s_*,S_0]$, with $\theta=0$ off $I$ and $|\theta|$ sufficiently small,
+\begin{equation}\label{specup}
+      \cI(s,\theta)
+      \le C M\exp\big(M(-\rate(s)+\theta\mu(s)+C_I\theta^2)\big).
+\end{equation}
+For $x\in[1,2]$, $0<\eps<1/2$ and $M$ sufficiently large,
+\begin{align}
+ &\E\left[\exp\left(-d\int_0^M (x+G_0(j))\,\dd j\right)
+   \one_{\{\min(x+G_0)>\eps,\ x+G_0(M)\in(1,2)\}}\right]\notag\\
+ &\hspace{35mm}\ge c_1\exp\big(-M(\rate(s)+d\eps)\big).\label{specdown}
+\end{align}
+Here the constants may depend on $S_0$, except that $C_I$ in the exponent depends only on the tested interval and $l$ for fixed $D,a$.
+\end{lemma}
+
+\begin{proof}
+The unmarked estimates are the Brownian area calculation in~\cite[Lemma 2.3 and Appendix A]{Mal}. We include details for the free minimum and the mark. By Feynman--Kac, Brownian motion of variance rate $v$, killed at zero and weighted by the exponential of $-d$ times its area, has operator $T_j=\exp(-j\cH_s)$. The form domain with bounded form and bounded $L^2$ norm has compact embedding into $L^2$ by compactness on bounded intervals and the linear potential. Solving the eigenfunction equation gives the simple bottom eigenvalue and eigenfunction in~\eqref{ham} and the next eigenvalue from the next Airy zero. In particular the gap is uniform on the compact ranges. Also $T_1\one\in L^2$ uniformly, by either staying above half the starting height or paying a Gaussian tail in one unit. The kernels at time one have bounded row $L^2$ norms by domination by the free heat kernel.
+
+Translate the lower wall in~\eqref{specdown} to zero, at cost $\exp(-Md\eps)$. Expand $T_M$ on the indicator of $(1-\eps,2-\eps)$. The ground state contribution is bounded below by $c_1\exp(-M\rate(s))$ at $x-\eps$. The remainder is exponentially smaller by using the row bound for the first unit and the spectral gap. This proves~\eqref{specdown}.
+
+For~\eqref{specup} integrate over all starting heights $x>-m(G_0)$. Write
+\[
+  \cJ=\int_0^\infty \E\left[
+   \one_{\{\min(x+G_0)>0\}}
+   \exp\left(-d\int_0^M(x+G_0(j))\,\dd j
+                         +\theta\Psi_s(x+G_0,Z)\right)\right]\dd x .
+\]
+Translation by $y=x+m(G_0)\ge0$ changes the mark by at most $M y$. Thus $\cI\le M(d+|\theta|)\cJ$. For $\theta=0$ one has equality with $Md\cJ$, and the claimed upper bound follows from the $L^2$ estimate on $T_1\one$.
+
+For a nonzero mark average its starting time modulo $l$. By Jensen's inequality, $\cJ$ is bounded above by the average, over $r$ uniform in $[0,l]$, of the same integral with the exponent from the mark replaced by
+\[
+   \theta l \sum_{j\in (r+l\Z)\cap[0,M-l]}
+                f(s,(x+G_0)_{[j]},Z_{[j]}^0).
+\]
+The indicated intervals have disjoint interiors. Omit those within distance one of either end at bounded multiplicative cost, so the two end operators have lengths in $[1,1+2l]$ for large $M$. On each remaining interval use the operator $T_l^\theta$ obtained by inserting $\exp(\theta l f)$ in the killed Brownian expectation. The path $Z$ is given by the increment of the first Brownian coordinate and an independent planar Brownian motion as in~\eqref{rho}. Thus these operators multiply by the Markov property.
+
+In $L^2$ operator norm,
+\[
+       T_l^\theta=T_l+\theta U_l+O_l(\theta^2),\qquad
+       \langle\phi_s,U_l\phi_s\rangle=l\exp(-l\rate(s))\mu(s).
+\]
+Indeed, the remainder kernel is dominated by $C_l\theta^2 T_l$ and the derivative inserts $lf$. Weighting by the two ground states gives exactly the stationary law in~\eqref{rho}. The squared norm is the top eigenvalue of $(T_l^\theta)^*T_l^\theta$. Its first order expansion follows by splitting a unit vector into its $\phi_s$ component and the orthogonal part. The latter incurs a fixed quadratic loss in its norm at $\theta=0$, absorbing the mixed term to error $O_I(\theta^2)$. Consequently
+\[
+        \log\|T_l^\theta\|_{2\to2}
+              \le l(-\rate(s)+\theta\mu(s)+C_I\theta^2).
+\]
+Apply this to the product with the two end functions in $L^2$. Adjust the constant for bounded $M$. This proves~\eqref{specup}.
+\end{proof}
+
+\subsection{Conclusion of the upper bound}
+
+Combine~\eqref{split} with Lemma~\ref{smallfan}, sum over the start squares backwards, and use~\eqref{sumint} on the compact range. All block bounds are independent of the prescribed end square. On the remaining shells use~\eqref{roughblock} after summation, at log cost $C\sum_{S\ge S_0} H_S\le C' H_{S_0}$ with absolute constants for the model. The change of units at $S_0$ costs an extra bounded factor for fixed $S_0$. More explicitly the sharp part is bounded by the product over compact blocks of the supremum, over end squares, of the left side in~\eqref{sumint}. Shared ends have been summed only once. The error factor in~\eqref{fanprice} was bounded uniformly before dropping the angular restrictions in these sums. The initial interval and the terminal factor have log cost at most $C\log R+C N_A=o(h)$. For clarity, before letting $M$ grow, take $R\to\infty$ and then $k\to\infty$. Each compact block has length $(M+o(1))/h$ in the variable $s$. The bounds in~\eqref{sumint} are continuous in the parameters away from the endpoints of $I$, positive and bounded below for fixed $M$ on compact sets. Thus the log sum divided by $h$ is bounded above in the limit by
+\[
+             \frac1M\int_{s_*}^{S_0}\log(C\cI(s,\theta))\,\dd s .
+\]
+In this expression and below $\theta$ is set to zero in untested blocks. Uniformity for the unmarked bound follows from the uniform bounds on derivatives and the compact ranges at each fixed $j_0$.
+
+By~\eqref{specup} the right side is at most
+\[
+ -\int_{s_*}^{S_0}\rate(s)\,\dd s
+       +\theta\int_I\mu(s)\,\dd s+C_I'\theta^2
+       + C_{S_0}(1+\log M)/M .
+\]
+Send $M\to\infty$, removing also the lost test intervals in~\eqref{split}. Finally let $j_0\to\infty$ and use~\eqref{parts}. This proves~\eqref{goal}. Taking $\theta=0$ gives the upper estimate in~\eqref{moment}, and exponential Markov gives that in~\eqref{prob}.
+
+\section{Building the path through a bounded range}\label{construction}
+
+We prove the reverse estimate in~\eqref{prob}. On a trial path use $V$ for its cumulative saving and use $B,Y$ as in~\eqref{barrier}. The trial need not be a ray. We first keep $B$ above $Rb+\eps h$ up to $RS_0$, with controlled data there for a continuation. Fix $0<\eps<1/2$. Some margins at the last cut will be specified later.
+
+\subsection{The crossing point is free}
+
+For the compact active blocks use the same lengths as in Section~\ref{upper}. Call the state at a cut $t$ admissible if
+\begin{equation}\label{reset}
+   1\le (B(t)-Rb)/h\le 2,\qquad
+                  |X(t)-R X_0(t/R)|\le h .
+\end{equation}
+Use a grid of spacing $M^{12}$ in space at the next cut. For each of its allowed endpoints take a minimizing path in the new block. Retain the weight $K^b$ in~\eqref{lowerW} if the next state is admissible and $B>Rb+\eps h$ throughout the block. Use weight zero otherwise.
+
+\begin{lemma}\label{choose}
+For large enough $M$, then large enough $R$, uniformly in the initial admissible state and block, the expected maximum of the retained weights is at least
+\begin{equation}\label{oneblock}
+               M^{-C}\exp\big(-M(\rate(s)+d(s)\eps)\big),\qquad s=t_-/R .
+\end{equation}
+The constant can depend on $S_0$. The expectation is over the fresh layer only.
+\end{lemma}
+
+\begin{proof}
+Write $\xi_\pm=(X(t_\pm)-R X_0(t_\pm/R))/h$, $x=(B_--Rb)/h$. In~\eqref{r} use the exact endpoints. For bounded $r$,
+\begin{equation}\label{endang}
+                         \xi_+=\xi_-+M r+o(1).
+\end{equation}
+Indeed, for the nominal chord, $D_0$ is the average of $aR e/c(t/R)$ with density proportional to $t^{-2}$ by differentiating~\eqref{nomy}. Its difference from $aR e/c_{\rm m}$ is $O(L^2/R)$ by the midpoint estimate. Perturbing its endpoints adds $-h\xi_-+(t_-h/L)(\xi_+-\xi_-)$ to $D_0$. This gives~\eqref{endang}.
+
+First sum the expected retained weights. We may restrict to $|r|\le M^4$. The measure giving mass $1/L$ at these angles tends to $M^{-24} M\,\dd r$. By~\eqref{cell}, Lemma~\ref{blocklaw} and the Gaussian calculation after it, the lower limit of the sum is at least $c_1 M^{-24}$ times
+\begin{align}
+ \E\bigg[ &\exp\left(-d\int_0^M (x+G_0(j))\,\dd j\right)
+     \one_{\{\min(x+G_0)>\eps,\ x+G_0(M)\in(1,2)\}}\notag\\
+    &\hspace{35mm}\cdot\one_{\{|\xi_-+Z(M)|<1,\ |Z(M)|<M^5\}}\bigg].
+                                                        \label{brownlower}
+\end{align}
+For this application use strict tests at the outgoing end. One can first truncate to bounded open sets of rescaled paths and truncate the exponential from above. Weak convergence gives the lower limit for any convergent sequence of incoming data, parameters and angles. Integrate by putting the summand on its angle cell and using Fatou's lemma. Exhaust the truncations. This also proves uniformity by compactness.
+
+Given $G_0$, the conditional law of $Z(M)$ has mean $-u G_0(M)e/(cv)$ and covariance $M$ times~\eqref{matrix}. The mean is bounded on the first event in~\eqref{brownlower}, and $|\xi_-|\le1$. Thus the conditional probability of the second event is at least $c_1/M$. Use~\eqref{specdown}.
+
+We must pass from the sum to a maximum without losing an exponential factor in $M$. For a finite list of nonnegative weights $w_y$,
+\begin{equation}\label{summax}
+      \sum_y w_y-\max_y w_y\le\sum_{y\ne y'}\sqrt{w_y w_{y'}} .
+\end{equation}
+On the outgoing reset,~\eqref{lowerW} and completion of the square at $c_{\rm m}$ give $K^b\le \exp(C M^3)K$, since the endpoint heights in~\eqref{upperexp} are bounded. To apply~\eqref{tree} use the same moving coordinates for all endpoints, taking the velocity for which $r=0$ at the given start. The endpoints have norm at most $C M^5 h$ in these coordinates, so the kinetic cost of using $K$ in place of the common kernel is at most $C M^9$ in the exponent. The expected sum on the right of~\eqref{summax} is therefore at most
+\[
+           C(1+M)^C \exp(C M^9-c_1 M^{12}).
+\]
+Indeed there are at most $C(1+M)^C L$ choices of $y$, and for each the exponential in the pair distance in~\eqref{tree} sums to at most $C\exp(-c_1 M^{12})$. This error is smaller than half the lower estimate above for large $M$. The polynomial factors yield~\eqref{oneblock}.
+\end{proof}
+
+A single transition can have different fixed outgoing bounds. At the final cut $RS_0$ we will use a disk around $R X_0(S_0)$ of positive radius in units $h$ and a fixed open interval for $(B-Rb)/h$ above $\eps$, both allowed to depend on $S_0$. For fixed $M,S_0$ we may prescribe the exact center of this disk and use just that endpoint. The lower bound for the expected retained weight becomes $c_{M,S_0}/L$. Indeed at its fixed angle the Brownian path in~\eqref{blockpath} has full support in the scalar coordinate starting at zero, since $p''>0$. Apply~\eqref{lowerW} with the strict constraints in a bounded neighborhood of a continuous successful path. The factor $1/L$ is harmless for a single transition.
+
+\subsection{The initial straight part}
+
+On $[0,T_*]$ take equal blocks of lengths $L$ with $L/h^2\to M$. In coordinates moving at velocity $-K_a e$ let $z(t)$ be the position and $\til S(t)$ the cumulative saving. For each block give the chosen path weight
+\begin{equation}\label{first}
+           \exp\big(a(\til S(t_+)-\til S(t_-))-L p(a)\big).
+\end{equation}
+At every cut other than zero require
+\[
+      \frac{\til S(t)-tp'(a)}h\in[1.4,1.6],\qquad |z(t)|\le\delta_0 h
+\]
+for a sufficiently small fixed $\delta_0>0$. On a usual block bound both absolute errors by $M^2h$ throughout. On a fixed number of final blocks depending on $M$ require instead the interval $[1.2,1.8]$ for the scalar error in units $h$ and $|z|\le2\delta_0 h$ throughout. These conditions give~\eqref{reset} at $T_*$ and keep the path above the required floor. In fact
+\begin{equation}\label{gapinitial}
+ B(t)-Rb=\til S(t)-tp'(a)+\frac{(R-tu_a)^2}{2t}
+               -\frac Rt e\cdot z(t)+\frac{|z(t)|^2}{2t}.
+\end{equation}
+Up to $T_*/2$ the square dominates all errors for large $R$. Later it dominates the usual errors except within $C M h^2$ of the end. Use the tighter constraints there.
+
+For a usual block the expected maximum of~\eqref{first} among successful endpoints on the grid of spacing $M^{12}$ is at least $M^{-C}$. Here are details. In the moving coordinates there are at least $c_1 h^2/M^{24}$ endpoints in the outgoing disk. Each has expected weight at least $c_1/L$ by~\eqref{cell} and the exact kinetic factor $\exp(-a|z_+-z_-|^2/(2L))$. At a fixed such end the tilt on subtracting this chord is exactly~\eqref{clt}. In units $h$ the limiting centered saving is Brownian of variance rate $p''(a)$ added to its incoming value. The change back from the endpoint chord contributes $o(1)$ in these units, since its speed is $O(h/L)$. The position is a planar bridge about the linear interpolation. Thus the scalar reset costs at most a factor $C\sqrt M$ in probability by the normal density. The probability of violating the interior bounds in the limit is at most $C\exp(-c_1 M^3)$ by Brownian tails. This also works for the first block starting at zero. Sum and use~\eqref{summax} and~\eqref{tree} as above. For each exceptional final block, one fixed endpoint at the nominal position suffices, with a factor $c_M/L$ by the same full support argument as for the last compact transition.
+
+\subsection{Cost through the last compact cut}
+
+At each step choose an endpoint attaining the largest retained weight, stopping on failure. Ties on finite lists can be settled in grid order. The conditional estimates multiply by independence of the next layer. Write $K_{\rm tot}$ for the product of~\eqref{first} and~\eqref{lowerW} over the two successive ranges, zero on failure. Then for fixed $M,S_0,\eps$,
+\begin{align}
+ \log\E K_{\rm tot}
+    \ge -h\int_{s_*}^{S_0}\big(\rate(s)+d(s)\eps\big)\,\dd s
+            - C_{S_0}h\frac{\log M}{M}-o(h).                 \label{product}
+\end{align}
+The loss for each of the bounded number of exceptional cuts is $O_{M,S_0}(\log R)$.
+
+There is an exact cancellation in the log weight. On success, using~\eqref{gapinitial} at $T_*$ or the initial identity before~\eqref{split},
+\begin{align}
+ \log K_{\rm tot}
+  &= Ra b-T_*p(a)+\frac{aR^2}{2T_*}
+      -\int_{T_*}^{RS_0}C(t)\,\dd t -aR e\cdot Y(RS_0)\notag\\
+  &\qquad +\lambda_{S_0}\big(B(RS_0)-Rb\big)
+           -\frac{a|z(T_*)|^2}{2T_*}.                         \label{telescope}
+\end{align}
+At $Y(RS_0)=b_{\lambda_{S_0}}e$, the first line equals
+$R\int_0^{S_0}m(c(s))\,\dd s$. Indeed this holds at $S_0=s_*$. The derivative of the first line divided by $R$ is $-p(c)-a^2/(2cS_0^2)+a^2/(cS_0^2)=m(c)$ at $c=c(S_0)$ by~\eqref{nomy}. Consequently if the final bounds are
+\begin{equation}\label{tolerances}
+    |X(RS_0)-R X_0(S_0)|\le C W_{S_0} H_{S_0},\qquad
+    |B(RS_0)-Rb|\le C H_{S_0}/\lambda_{S_0},
+\end{equation}
+the log weight is at most $R\int_0^{S_0}m(c(s))\,\dd s+C' H_{S_0}$, with $C'$ independent of $S_0$ for fixed $C$. Dividing~\eqref{product} in exponential form by this upper bound on the weight gives the probability lower bound for the compact construction.
+
+\section{Large depths and competing paths}\label{remote}
+
+\subsection{Continuing the trial}
+
+A uniform error of order $h$ in the original coordinates is inconvenient at very large depths. We now use one error allowance per shell, measured in the units~\eqref{units}. Their total price in the logarithm is $O(H_{S_0})$.
+
+\begin{lemma}\label{continue}
+Given a sufficiently large fixed $D_1$, one can choose the final transition in Section~\ref{construction} within~\eqref{tolerances} so that with conditional probability at least
+\begin{equation}\label{continuation}
+        \exp\left(-R\int_{S_0}^A m(c(s))\,\dd s-C H_{S_0}-C N_A\right)
+\end{equation}
+there is a continuation to depth $2RA$ satisfying
+\begin{align}
+ B(t)&\ge Rb+H_S/\lambda_S
+          &&(RS\le t\le 2RS,\ S_0\le S\le A),\label{margins}\\
+ V(2RA)&\ge Rb+D_1 N_A/\lambda_A,\qquad
+ |X(2RA)-E|\le C_0 W_A N_A .                           \label{last}
+\end{align}
+The trial remains in a fixed polynomial box. Here $C_0$ is independent of $D_1$ and $C$ may depend on $D_1$ but is independent of $S_0$. Take $\eps$ sufficiently small for fixed $S_0$.
+\end{lemma}
+
+\begin{proof}
+Use the nominal location and saving $\bar X(t)=R X_0(t/R)$, $\bar V(t)=R V_0(t/R)$ up to $RA$. On the last shell $[RA,2RA]$ keep the location constant. In the units of that shell continue the saving linearly at rate $p_{\rm loc}'(\lambda)$ for a large fixed $\lambda$, where $p_{\rm loc}$ is the pressure in those units. At the start of this shell we have $|E-\bar X(RA)|/W_A\le C N_A$ by~\eqref{nomy} and~\eqref{units2}. The corresponding kinetic term is at most $C N_A$ in the new units and its rate of decrease is bounded. Choose the saving rate to dominate this decrease and give at least $D_1 N_A+N_A$ excess over the desired level $\lambda_A Rb$ at the last cut. This is possible uniformly by the pressure growth from~\eqref{powers}. Thus the nominal $B$ stays at least $Rb$ throughout.
+
+Add to $\bar V$ a continuous function $g_0$ which at every shell start $RS$ has value $D_2 H_S/\lambda_S$, is linear between these points and constant on the last shell. Here $D_2$ will be large but fixed. In the units of a shell put $N=N_S$, $H=N^{1/3}$ and use the same letters for the converted functions. Then
+\[
+    c_1 D_2 H\le g_0\le C D_2 H,\qquad |g_0'|\le C D_2 H/N .
+\]
+Prescribe the exact center position at $RS_0$ and saving within $H_{S_0}/(2\lambda_{S_0})$ of the shifted target in original units. This is an allowed last transition with~\eqref{tolerances}, since $H_{S_0}/(\lambda_{S_0}h)$ is bounded above and away from zero for fixed $S_0$. In particular the interval is above $\eps h$ in excess of the barrier if $\eps$ is sufficiently small.
+
+Divide a shell in its own units into equal blocks with length $L\sim H^2$. At block ends require location and saving to be within $H$ of $\bar X,\bar V+g_0$, respectively, using a unit grid for locations. At the initial cut of a new shell the errors are at most $C H$ by comparability of adjacent units. Throughout each block allow errors $D_3 H$ in the same quantities. The kinetic term in $B$ changes by at most $C D_3 H$ for large $R$, since $|E'-\bar X(t)|\le C N$ in these units. We will choose $D_3$ independently of $D_2$. Taking $D_2$ large afterwards ensures~\eqref{margins} and~\eqref{last}, including the allowance at the final cut.
+
+Write $w$ for the tilt schedule in shell units, constant at $\lambda$ on the last shell. Thus $\bar V'=p_{\rm loc}'(w)-|\bar X'|^2/2$. For a start $x$ and an allowed end $y$ in the block let $\nu$ be the value of $w$ at the midpoint. Take a minimizing path between them with weight
+\begin{equation}\label{tailweight}
+       K_y=\exp\big(\nu(\Delta V+\kin_L(y-x))-L p_{\rm loc}(\nu)\big)
+\end{equation}
+where $\Delta V$ is its saving. Under this weight normalized to probability the required bounds have probability at least a fixed $c_1>0$. We justify uniformity. The end errors in position in units $H$ are bounded, as are the errors of the center chord from $\bar X$ throughout since $L^2/N=O(H)$. The tilt and nominal velocity change by at most $C L/N$. The mean linear saving in the chord coordinates after restoring the velocity therefore differs from the target by at most $C H+C D_2$ throughout the block, including incoming and endpoint effects. In particular the interval of acceptable final savings has length $2H$ and its center is within $C H$ of the linear prediction for large $R$ at fixed $D_2$. Apply~\eqref{clt} after subtracting the chord. The terminal scalar normal has variance bounded above and away from zero in units $H^2$. The centered saving process in the old coordinates also includes the bounded velocity times the bridge. Tightness permits a choice of $D_3$ independent of $D_2$ after first bounding the probability at the terminal time from below. This proves the assertion.
+
+If $w_y$ equals $K_y$ on success and zero otherwise, $\E\sum_y w_y\ge c_1$ by~\eqref{cell} and the order $H^2$ choices. Also
+\[
+                 \E\left(\sum_y\sqrt{K_y}\right)^2\le C .
+\]
+Indeed use the coordinates moving along the chord to the center of the target disk. All kinetic factors for the other ends are bounded since $H^2/L$ is bounded, and~\eqref{tree} sums to the claimed bound. By Cauchy--Schwarz applied to $\sum w_y\le\sqrt{\max w_y}\sum\sqrt{K_y}$ the expected maximum is at least $c_1'>0$. Select as before. The log cost for these factors over one shell is $O(H)$.
+
+It remains to control the product of the selected weights on success. Write the saving as $\bar V+g_0+e_V$ and the position as $\bar X+e_X$ at block ends. In the log sum the terms $\sum\nu\Delta e_V$ are $O(H)$ by summation by parts since $\nu$ has bounded variation. Also $\sum\nu\Delta g_0=O(D_2 H)$. In the kinetic terms the cross terms are
+\[
+             \sum \nu\,(\Delta\bar X/L)\cdot\Delta e_X=O(H)
+\]
+for the same reason, and the quadratic errors are $O(H^2/L)=O(1)$ per block. The nominal chord costs are at most the integrated kinetic costs, and
+\[
+                    \nu p_{\rm loc}'(w)-p_{\rm loc}(\nu)
+                            \le w p_{\rm loc}'(w)-p_{\rm loc}(w)
+\]
+by convexity. Thus on a nonterminal shell the log sum is at most $R\int_S^{2S}m(c(s))\,\dd s+C H_S$ on returning to original units. The last shell costs $O(N_A)$. Multiply the conditional estimates, use the upper bound on the weights and sum~\eqref{units2}. This proves~\eqref{continuation}.
+\end{proof}
+
+\subsection{A comparison with all prefix constraints}
+
+We use the following extension of the disjoint path comparison. Its purpose is to keep the entire probability of producing a trial as a factor, even if the estimates on that probability have errors larger than the probability cost of a competing route.
+
+\begin{lemma}\label{prefix}
+Let $\cT$ require the existence of a continuous path in a fixed compact space-time box with given initial point and fixed time ends. Impose closed position conditions at finitely or countably many specified times and upper bounds on its prefix actions by continuous functions of its position at those times, including a finite upper bound at the last time. For a second path prescribe a start and allow a compact set of final space-time points of positive duration, with action strictly less than a continuous function of its endpoint. The probability of witnesses having disjoint graphs is at most
+\begin{equation}\label{prefixeq}
+     \PP(\cT)\,
+     \PP(\text{some unrestricted second trip passes the relaxed test}).
+\end{equation}
+In the second probability one may relax the action threshold and enlarge the endpoint set by arbitrarily small positive amounts. One can allow a common final point of the second path on the first by approaching it from within the disjoint portion.
+\end{lemma}
+
+\begin{proof}
+We detail how to keep the first factor unchanged in the argument of~\cite[Section 3.1]{Br}. First impose finitely many of the first-path tests, always including the last, and restrict to a large box for both paths and separation at least $\delta>0$. Use a time subdivision of mesh tending to zero, including all prescribed first-path times. At the second end one can cut inwards to a mesh time. Approximate the positions by finite or countable dense sets with a small open slack in position and action, using the exact start. On the first path impose the tests on sums of step costs through each marked time. These sums are bounded above by the corresponding actions before approximation. Require the polygonal lists to be separated by $\delta/2$ and the step displacements less than a small fixed multiple of $\delta$. Any witnessing pair supplies such lists for all sufficiently fine subdivisions. The costs of the second path up to a shortened end converge to its full action. One can use separate meshes for the two lists.
+
+For completeness, this open union of list tests is bounded in probability by the lower limit in the original approximating metrics. Confine each step there to a small neighborhood of its segment. The probability of changing any step cost in the box tends to zero as the mesh tends to zero after the original limit, by the short-interval localization estimate in~\cite[Section 3.1]{Br}. Subdivisions between the fixed prescribed times can have all their lengths comparable to the mesh. The white noise regions used by the two lists of a pair are now disjoint. Split each noise coordinate into two independent copies as in that proof. For a fixed tuple of lists, all tests for the first path, including every prefix sum, are monotone in the same direction. Each coordinate is used on at most one side of the tuple. Conditional on the other coordinates, the sets passing a nonconstant test are nested before splitting. Splitting cannot decrease the probability of the union. As in~\cite{Br}, one first uses a finite union and independent noise integrals over small cubes, thresholding conditional probabilities, then exhausts the lists.
+
+After splitting, remove confinement and the separation constraint. The second side reduces to the stated unrestricted test. On the first side keep the prefix sums. With closed bounds at slightly larger slack the finite-mesh tests on compact sets pass to the upper limit in the approximating sequence. In the limiting field join successive positions of each list by minimizing paths. Their prefix actions at marked times are exactly the tested sums. For fixed mesh slack the paths have a uniform total action bound. They are precompact, and as the mesh goes to zero their limits stay in the enlarged box. Indeed bounded action and bounded endpoints give a common position bound by the kinetic cut estimate and~\eqref{mod} on growing boxes. Cutting at any two times gives a common modulus by the same estimate, using the lower bounds on the two outside actions. Prefix actions are lower semicontinuous by their partition definition. Hence on letting the first-path slack decrease to zero the probability on that side is at most the probability of the original closed tests. Equivalently, take a path along any subsequence of successful tests, then a uniformly convergent subsequence. This argument also permits increasing the list of prescribed times to the full countable set, since all the compact sublevels use the same final bound. Exhaust the boxes and decrease the separation. For a common end, first shorten the second path with part of its slack, and use continuity of position and action. This proves~\eqref{prefixeq}.
+\end{proof}
+
+\subsection{Excluding a cheap competing route}
+
+Let $\cT$ require just a trial from zero in the fixed polynomial box, the inequalities $B(t)\ge Rb+\eps h$ for $0<t\le RS_0$, and~\eqref{margins}--\eqref{last}. These are tests of Lemma~\ref{prefix}. Impose the prefix bounds at dense countable sets on each interval and include the ends. They are upper bounds on actions depending continuously on the current position. Continuity on positive times gives all the inequalities. In particular we have discarded every lower bound on action used in selecting the trial.
+
+At the last depth $t_f=2RA$ use the event that, for every $z$ and all $|y-E|\le C_0 W_A N_A$,
+\begin{equation}\label{lastprofile}
+ \lambda_A\big(H(-t_f,z)-H(-t_f,y)\big)
+            \ge -C_2(N_A+|z-E|/W_A).
+\end{equation}
+By~\eqref{smallbox} in the last units, summing over unit squares, this has probability tending to one for sufficiently large $C_2$. It is independent of $\cT$. Fix $D_1$ in~\eqref{last} so large that
+\[
+             D_1 N_A-C_2(N_A+r)+r^2/(4N_A)
+                 \ge c_1(N_A+r^2/N_A)\qquad(r\ge0).
+\]
+
+Suppose $\Delta_R<Rb$ on these events. Follow the backward ray from $E$ until its first meeting with a trial at depth $t\le t_f$, if there is one. At that meeting the height evolution gives
+\[
+                 \Delta_R\ge V(t)+D^\leftarrow_{0,t}(E,X(t)).
+\]
+The ray from $E$ must therefore save, relative to its chord, more than $\eps h$ on the compact range or $H_S/\lambda_S$ on a later shell. The graph up to the meeting, apart from the last point, is disjoint from the trial. If the ray has not met the trial by $t_f$, compare the two endpoints there using~\eqref{lastprofile} and~\eqref{last}. The ray to some $z$ must have saved more than
+\[
+                  c_1(N_A+r^2/N_A)/\lambda_A,\qquad
+                  r=|z-E|/W_A
+\]
+relative to its chord, again on a disjoint piece.
+
+Apply Lemma~\ref{prefix} with half of each required saving. The sum of the ordinary probabilities on its right tends to zero. On the compact range use units of duration $RS_0$ in~\eqref{mod}, giving an ordinary error at most $q(RS_0)L_R=o(h)$ except with probability less than any inverse power of $R$ by increasing the log power. This includes arbitrarily short durations, which can first be bounded below and then exhausted. On a later shell use first the units of the shell, then duration $2N_S$ in those units. The corresponding ordinary bound $C N_S^\beta L_R=o(H_S)$ is uniform since $N_S\ge c_1 R^{1/5}$. Small relaxations of the time and space windows are harmless. Finally, for the case without a meeting use $r\le N_A$ and dyadic annuli beyond that range. On $2^j N_A\le r\le 2^{j+1}N_A$ the bound becomes $C N_A^\beta(1+\log R+j)^C$, with failure at most $R^{-2}2^{-j}$. It is smaller than the available margin uniformly in $j$. This proves
+\begin{equation}\label{realized}
+                  \PP(\Delta_R\ge Rb)\ge (1-o(1))\PP(\cT).
+\end{equation}
+
+\begin{proof}[Conclusion of Theorem~\ref{two}]
+By~\eqref{product}, \eqref{telescope}, Lemma~\ref{continue} and~\eqref{realized},
+\begin{align*}
+ \log\PP(\Delta_R\ge Rb)
+  &\ge -R a u_a-h\int_{s_*}^{S_0}(\rate(s)+d(s)\eps)\,\dd s\\
+  &\hspace{12mm}- C_{S_0}h\frac{\log M}{M}
+               - C H_{S_0}-C N_A-o(h).
+\end{align*}
+Here we used~\eqref{equality} to bound the nominal price through $A$ by the full price. First send $R\to\infty$ at fixed $S_0,M,\eps$ in the scaled estimate, then $M\to\infty$, then $\eps\downarrow0$, and finally $j_0\to\infty$. Equation~\eqref{parts} gives~\eqref{prob}. The contribution from this event to the moment is at least $\exp(a R b)$ times its probability, giving~\eqref{moment}. All estimates in this order are uniform as specified in the theorem.
+\end{proof}
+
+\section{The observed path and the exponent}\label{tests}
+
+\subsection{Empirical convergence}
+
+\begin{proof}[Proof of Theorem~\ref{empirical}]
+Under the first law of~\eqref{laws}, subtract~\eqref{moment} from~\eqref{goal}. Under the second law use $\one_{\{\Delta_R\ge Rb\}}\le\exp(a\Delta_R-aRb)$ and subtract~\eqref{prob}. In both cases the log moment of $\theta(\cU_R-h\int_I\mu(s)\,\dd s)$ divided by $h$ has upper limit at most $C_I\theta^2$. Apply exponential Markov with a sufficiently small fixed $\theta$ of either sign. This proves the claimed deviation bounds. The state space is separable and complete. A countable convergence-determining set of bounded Lipschitz tests gives the weak convergence in probability, for instance by almost sure convergence on further subsequences.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{third}]
+For fixed $l$ use windows of length $3l$. Let $D_l^3 z=z(3l)-3z(2l)+3z(l)-z(0)$. We show that the third difference removes the integral correction in~\eqref{position}. Write $t=Rs$ and $U(j)=u_{c(j/R)}e$. The defining identity for $Y$ gives exactly
+\[
+ Y(t+h^2 w)-Y(t)=-\int_t^{t+h^2w} U(j)\,\frac{\dd j}{j}
+            -h\int_0^w\frac{\dd P_R^s(v)}{t+h^2 v}.
+\]
+The last integral is defined by integration by parts and the identity follows by the product rule with the deterministic smooth factor. Thus on $0\le w\le 3l$,
+\[
+ Y(t+h^2 w)-U(t+h^2 w)
+    =Y(t)-U(t)-\left(\frac{U(t)}s+R U'(t)\right)\frac{w}{h}
+         +O_{I,l}\left(\frac{1+\sup|P_R^s|}{h^2}\right).
+\]
+After integration and division by $h$ the two leading terms give a polynomial of degree at most two in $w$, killed by $D_l^3$. The error vanishes in probability at a uniform sampled depth by Theorem~\ref{empirical}. It follows also that the empirical fraction of windows with error above a fixed positive number tends to zero in probability, by boundedness.
+
+In~\eqref{rho} the Brownian component of $D_l^3P^s/\sqrt{6l}$ has covariance~\eqref{matrix}, since the successive increments have coefficients $1,-2,1$. The remaining term goes to zero in probability as $l\to\infty$ by stationarity of $G^s$. Integrate over $I$ to conclude. The comparison of absolute components follows from the uniform angle of a standard planar normal and continuity of~\eqref{matrix} in $s$.
+\end{proof}
+
+\subsection{The coefficient and the pressure}
+
+We prove the equivalence in Section~\ref{intro}. By~\cite[Theorem B]{W}, regular variation of $P$ of index $1/\chi$ is equivalent to $p_D(a)=C_D a^{1/\chi}$ for every limit $D$, and implies $\log a_n/\log n\to\chi$. For a power, $r=(1-\chi)/(2\chi)$ is constant. Thus
+\[
+ \rho=\frac{r}{1+r}=1-\alpha,\qquad
+ K_a=\frac{u_a}{r},\qquad \frac{\cA(a)}{3\kappa F(a)^{1/3}}
+             =\left(\frac{1+r}{r}\right)^{2/3}.
+\]
+Conversely, the given value of $\rho$ throughout the active interval at $a=1$ makes $r_c$ constant on $0<c<1$. Integrate the defining relation for $r_c$, then use analyticity of $p$ and $p(0)=0$.
+
+For the converse from the coefficient put $m_0=(1-\alpha)^{-2/3}$. In the units of duration $t$ one has
+\begin{equation}\label{newunits}
+     F_*(\lambda)=W(t)F(\lambda/q(t)),\qquad
+     \cA_*(\lambda)=W(t)^{1/3}\cA(\lambda/q(t)).
+\end{equation}
+Thus~\eqref{scalar} holds at every $a>0$, since $q$ is onto. Cancelling $a^{1/3}$ and differentiating the integral in~\eqref{coefficient} gives, with $y=u_a/K_a$,
+\[
+           1+r_a=m_0^{3/2}y,\qquad
+        \frac{\dd\log y}{\dd\log a}=(m_0^{3/2}-1)y-1 .
+\]
+The only solution bounded above and away from zero for all $a>0$ is $y=1/(m_0^{3/2}-1)$, as is also seen by solving the linear equation for $1/y$. Hence $r_a$ is the required constant.
+
+At a fixed spatial distance, large tilts also reveal the correction. Uniformly as $\lambda\to\infty$,
+\begin{equation}\label{fixedspace}
+ F(\lambda)-\log\E\exp(\lambda\Delta_1)
+       =\cA(\lambda)+o(F(\lambda)^{1/3}),\qquad
+                        \cA(\lambda)\asymp F(\lambda)^{1/3}.
+\end{equation}
+Choose $q(t)=1/\lambda$ and apply Theorem~\ref{two} at tilt one and distance $1/W(t)$ in the new units. Use~\eqref{newunits}. If $q(t)=t^{\chi+o(1)}$ as $t\downarrow0$, the left side in~\eqref{fixedspace} is $\lambda^{(1+\chi)/(6\chi)+o(1)}$. This is a power $6/7$ at $\chi=7/29$, compared with $5/6$ at $\chi=1/4$. The exponent here concerns short times in a particular limiting field.
+
+\subsection{An average without a common limiting law}
+
+There is a distinction between the regular variation test above and a test for a logarithmic exponent. To see it, first fix a single field. Differentiating~\eqref{schedule} gives
+\begin{equation}\label{transport}
+              -\frac{\dd \log u_{c(s)}}{\dd \log s}=\rho(s).
+\end{equation}
+At $c(s)=1/q(t)$ we have $s\asymp W(t)$, $u_{c(s)}\asymp\sqrt{q(t)/t}$ for fixed $a$. Thus the logarithmic average of $\rho$ from $s_*$ to $S$ tends to $(1-\chi)/(1+\chi)$ as $S\to\infty$ if and only if $\log q(t)/\log t\to\chi$ as $t\to\infty$. This test concerns the behavior of one law over long durations. To pass to the original metric we need only one bounded interval of depths in each of a sequence of laws.
+
+Choose large real $n_j$ with $w_{n_j}=\exp(j)$ for all sufficiently large integers $j$, using continuity. Let $D_j\in\cD$ be any choice whose distance in a metric for weak convergence from the law of~\eqref{limits} at $n_j$ tends to zero. Such choices exist by tightness. Fix a single tilt $a$ so large that $a>1/u_a$ for all laws. For each of these laws use the interval $[a,\exp(1)a]$ and write
+\[
+           L(D)=\int_a^{\exp(1)a}\rho_D(s)\,\frac{\dd s}{s}.
+\]
+It is independent of the particular sufficiently large $a$, by~\eqref{schedule}. This number uses only the ratios in Corollary~\ref{third}. They can first be recovered on shrinking intervals inside the given interval, then integrated by continuity.
+
+\begin{main}\label{average}
+Let $\chi_-,\chi_+$ be the lower and upper limits of $\log a_n/\log n$. For any fixed sufficiently large $j_1$,
+\begin{align}
+  \liminf_{k\to\infty}\frac1k\sum_{j=j_1}^{k-1} L(D_j)
+       &=\frac{1-\chi_+}{1+\chi_+},&
+  \limsup_{k\to\infty}\frac1k\sum_{j=j_1}^{k-1} L(D_j)
+       &=\frac{1-\chi_-}{1+\chi_-}.                        \label{averages}
+\end{align}
+In particular the exponent of the original metric exists and equals $7/29$ if and only if these averages tend to $11/18$.
+\end{main}
+
+\begin{proof}
+Put $U(z)=\sqrt{2P'_+(z)}$ and take $z_j$ to be the first $z>0$ with $zU(z)\ge\exp(-j)$. The function on the left is increasing and right continuous, tends to zero at zero and is positive for $z>0$. We claim
+\begin{equation}\label{telratio}
+              L(D_j)=\log U(z_j)-\log U(z_{j+1})+o(1).
+\end{equation}
+Pass to a subsequence giving a law $D$ at $n=n_j$. Then $D_j\to D$, so $L(D_j)\to L(D)$ by the continuous dependence of the pressure and its derivatives proved in Section~\ref{inputs}. By~\cite[Section 7]{W}, $nP(\lambda/a_n)\to p_D(\lambda)$ locally uniformly. Hence
+\[
+        U_n(\lambda)=\sqrt{n/a_n}\,U(\lambda/a_n)
+                  \longrightarrow u_\lambda
+\]
+locally uniformly on positive intervals, by the secant bounds on one-sided derivatives. In particular no differentiability of $P$ at a chosen crossing is required. Since
+$\lambda U_n(\lambda)=w_n (\lambda/a_n)U(\lambda/a_n)$, the points $a_n z_j,a_n z_{j+1}$ are the first crossings of levels one and $\exp(-1)$ for $\lambda U_n(\lambda)$. They converge to the unique solutions of $\lambda u_\lambda=1,\exp(-1)$, respectively. These are precisely $c(a),c(\exp(1)a)$. Take the ratio and apply~\eqref{transport} to prove~\eqref{telratio}. The argument on every convergent subsequence proves the claim without choosing a common limit. It also gives $U(z_j)\asymp\sqrt{a_{n_j}/n_j}$.
+
+Summation yields
+\[
+     \frac1k\sum_{j=j_1}^{k-1} L(D_j)
+       =\frac{\log n_k-\log a_{n_k}}{\log n_k+\log a_{n_k}}+o(1)
+\]
+because $2k=\log n_k+\log a_{n_k}$. The powers in~\eqref{powers} also hold for $a_n$ at sufficiently large distances by~\cite[Theorem A]{Pu}. If $\exp(k)\le w_n<\exp(k+1)$, they give bounded ratios between $n$ and $n_k$, in either order, and between their fluctuations. The lower and upper limits therefore give~\eqref{averages}.
+\end{proof}
+
+The theorem uses approximating limit laws. It does not assert a Brownian or diffusion approximation in the original metric with $R$ growing at a prescribed rate with $n$. Such an estimate would allow the averaging test to use one finite distance at each scale.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{FS} P.~L.~Ferrari and H.~Spohn, \emph{Constrained Brownian motion: Fluctuations away from circular and parabolic barriers}, \href{https://arxiv.org/abs/math/0308242}{arXiv:math/0308242}.
+\bibitem{ISV} D.~Ioffe, S.~Shlosman and Y.~Velenik, \emph{An invariance principle to Ferrari--Spohn diffusions}, \href{https://arxiv.org/abs/1403.5073}{arXiv:1403.5073}.
+\bibitem{MZ} P.~Maillard and O.~Zeitouni, \emph{Slowdown in branching Brownian motion with inhomogeneous variance}, \href{https://arxiv.org/abs/1307.3583}{arXiv:1307.3583}.
+\bibitem{Mal} B.~Mallein, \emph{Maximal displacement of a branching random walk in time-inhomogeneous environment}, \href{https://arxiv.org/abs/1307.4496}{arXiv:1307.4496}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{Br} \emph{Brownian bridges for unusually fast trips}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/2644206dadf212aabce676833e4053604f744331/papers/bridges-v1/bridges.pdf}{Companion manuscript, version~1}.
+\bibitem{Mi} \emph{Geodesic midpoints in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/c0710d483dc9549418ae42d5779513ec1088750e/papers/midpoints-v1/midpoints.pdf}{Companion manuscript, version~1}.
+\bibitem{W} \emph{Sharp probabilities of early arrival}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/1a7da77aa12bee576e9f63fe933d19315277c42a/papers/wedges-v1/wedges.pdf}{Companion manuscript, version~1}.
+\bibitem{E} \emph{Fluctuations at the edge of a fast trip}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/27cfe4e9be084fbbb69d1ff7d3c4137bf68a5e42/papers/edge-v1/edge.pdf}{Companion manuscript, version~1}.
+\bibitem{R} \emph{Stationary profiles and directions in two transverse dimensions}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/ef9522f87d388999730040fd5ab39b5c5dcadcf6/papers/rays-v1/rays.pdf}{Companion manuscript, version~1}.
+\bibitem{Hi} \emph{A large spatial increment of a stationary profile}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/bc63fef46d6f40591d52fc75b242c282a1c680d4/papers/hills-v1/hills.pdf}{Companion manuscript, version~1}.
+\bibitem{Fa} \emph{Slow passage and the cost of a slope}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/762e185db8d6720d2ea0fd798a6b657341d7f921/papers/fans-v1/fans.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -2,6 +2,14 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## A correction to the cost of a rare height difference
+
+[Ramp v1](papers/ramp-v1/ramp.pdf) takes the setting of [Hills](papers/hills-v1/hills.pdf). In a directed limit, consider a stationary height difference between points at distance $R$. For a difference of order $R$, [Theorem A](papers/ramp-v1/ramp.pdf#page=2) gives the same negative correction to its log probability and its log exponential moment at the corresponding tilt. The correction has order $R^{1/3}$. Its coefficient involves the first Airy zero and the pressure for fast trips. The proof uses the strict upper power below $1/3$ for ordinary fluctuations and the joint path limit in [Edge](papers/edge-v1/edge.pdf#page=4).
+
+The ray reaching the lower endpoint has to win simultaneous comparisons with routes to the higher one. [Theorem B](papers/ramp-v1/ramp.pdf#page=4) proposes a Ferrari–Spohn diffusion for the resulting gap, observed over windows of length $R^{2/3}$ at a sampled depth. This gives an empirical law and leaves convergence at each prescribed depth open.
+
+The two components of a third difference of the position have unequal limiting variances on long windows. [Theorem C](papers/ramp-v1/ramp.pdf#page=27) makes the prediction $7/29$ equivalent to a logarithmic average of $11/18$ for the resulting ratio, allowing different directed limits at different scales. Its value is unknown. The [checks](checks/ramp.py) verify the algebra of the changes of coordinates, the finite sums and the Gaussian cancellation. The stochastic estimates remain manuscript arguments.
+
 ## Two late arrivals and the stationary profile
 
 [Palm v1](papers/palm-v1/palm.pdf) uses a source at distance $N$ with $N/n\to\infty$ and a transverse observation scale $\ell_n=\sqrt{na_n}$. In the smooth isotropic Gaussian model take the difference between arrival times at $(N,\ell_n x)$ and $(N,\ell_n y)$, divided by $a_n$. The proposed [Theorem A](papers/palm-v1/palm.pdf#page=1) says that convergence in law for just one pair of distinct fixed positions would give $a_{sn}/a_n\to s^\chi$ at every $s>0$. Under this convergence hypothesis, $7/29$ is equivalent to a limiting tail with negative log asymptotic to a positive constant times $u^{18/11}$. [Theorem D](papers/palm-v1/palm.pdf#page=7) gives a related test in terms of all subsequential laws, without a convergence assumption.
