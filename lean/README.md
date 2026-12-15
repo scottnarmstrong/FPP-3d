@@ -28,6 +28,8 @@ See the [detailed guide](docs/LowerGuide.md), [dependency map](docs/Dependencies
 
 The [critical sequence](docs/CriticalRecords.md) is now formalized. If every upper power below $1/3$ fails, the normalized Gaussian metric has first crossings for a sequence of exponents tending to $1/3$. The spatial scale divided by the record distance tends to zero.
 
+At the first crossing the [connection bound](docs/CriticalTree.md) controls every endpoint in a box by one random variable. Its exponential tail estimate is uniform as the trial exponent approaches $1/3$.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -59,8 +61,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 283 additional modules and axiom checks of their
-1,083 public declarations bring the totals to 816 and 3,233.
+Targeted replay of 290 additional modules and axiom checks of their
+1,109 public declarations bring the totals to 823 and 3,259.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
