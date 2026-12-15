@@ -12,6 +12,7 @@ The [Lean project](lean/README.md) records the [approved interval theorem](lean/
 
 ## Reading guide
 
+- [Budget v1](papers/budget-v1/budget.pdf) combines the collision estimate with the count of changes. It proposes a lower growth index of $1/33$ in the smooth isotropic Gaussian model, a lower exponent of $1/61$ on the cubic lattice with an exponential moment, and $C^{1,\alpha}$ regularity for $\alpha<1/32$.
 - [Rays v1](papers/rays-v1/rays.pdf) constructs the stationary profiles of each proposed directed limit. It compares changes in position and direction, gives a conditional density bound and studies exceptional directions.
 - [Spokes v1](papers/spokes-v1/spokes.pdf) estimates the chance of hitting a ball at the midpoint in the original isotropic Gaussian metric and excludes doubly infinite geodesics, using the proposed directed limit estimates.
 - [Midpoints](papers/midpoints-v1/midpoints.pdf) counts which directions can send a geodesic through a small disk in a directed scaling limit. For a unit disk and all bounded slopes it gives the reciprocal variance up to constants, excluding doubly infinite geodesics in those limits.
@@ -44,6 +45,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Budget v1](papers/budget-v1/budget.pdf) | [TeX](papers/budget-v1/budget.tex) · [OTS](papers/budget-v1/budget.pdf.ots) · [Report](papers/budget-v1/report.json) | 2026-12-15 02:46:34 | Pending |
 | [Rays v1](papers/rays-v1/rays.pdf) | [TeX](papers/rays-v1/rays.tex) · [OTS](papers/rays-v1/rays.pdf.ots) · [Report](papers/rays-v1/report.json) | 2026-12-15 02:14:48 | Pending |
 | [Spokes v1](papers/spokes-v1/spokes.pdf) | [TeX](papers/spokes-v1/spokes.tex) · [OTS](papers/spokes-v1/spokes.pdf.ots) · [Report](papers/spokes-v1/report.json) | 2026-12-15 01:52:09 | 980211 |
 | [Midpoints v1](papers/midpoints-v1/midpoints.pdf) | [TeX](papers/midpoints-v1/midpoints.tex) · [OTS](papers/midpoints-v1/midpoints.pdf.ots) · [Report](papers/midpoints-v1/report.json) | 2026-12-15 01:31:05 | 980211 |
@@ -77,6 +79,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+1fc71e1ddc2b2a2226b519ffc675d8b3eeb899e2178055abd9c5a72d0863d821  papers/budget-v1/budget.pdf
 aaad35076f1eeea3e51ef53446b575faf802d3e2d1da78907585316d7e146ead  papers/rays-v1/rays.pdf
 5bc810750f13f6f10d5d6d04c2c584be4465c6f070e95053abba77ee1554a525  papers/spokes-v1/spokes.pdf
 3d04927da0dfca447b1cb8401ff124dc8db0e6ae7a69af30d5e08552c204371b  papers/midpoints-v1/midpoints.pdf

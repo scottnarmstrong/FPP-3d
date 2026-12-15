@@ -2,6 +2,31 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Lower bounds from a sum of collision probabilities
+
+[Budget v1](papers/budget-v1/budget.pdf) · [TeX](papers/budget-v1/budget.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+Theorem A proposes that in the smooth isotropic Gaussian metric the ratio of the square roots of the variances at any two large distances $N\ge n$ is at least $c_\gamma (N/n)^\gamma$ for every $\gamma<1/33$. This improves on $1/48$ in [Switches](papers/switches-v1/switches.pdf). The upper bound and the question of existence of an exponent are unchanged.
+
+Theorems B and C concern useful independent identically distributed edge times with an exponential moment on the cubic lattice. Their proposed lower exponents for the square root of the variance are as follows.
+
+| Assumptions | Lower exponent |
+|---|---|
+| All directions, uniform in the endpoint | $1/61$ |
+| A ray with outward quadratic support | $5/213$ |
+| Local two-sided quadratic bounds and a law dominating uniform density on an interval | $1/33$ |
+
+The bound on the concentration function has exponent $2/127$ up to logarithmic factors in general, and $1/61$ if the law has two atoms or a nonzero absolutely continuous component. The proposed global regularity of the limit shape improves from $\alpha<2/93$ in [Cuts](papers/cuts-v1/cuts.pdf) to $\alpha<1/32$ for the Hölder continuity of the normal.
+
+### How to check the proof
+
+* Theorem D gives a counting inequality using squared densities. In Lemma 2.1 the cutoff in a sum of densities can be applied inside the integral because earlier keys are determined by later keys. Lemma 2.2 assigns lengths according to where this sum is large.
+* Section 4 uses the deterministic times in [Delta](papers/delta-v1/delta.pdf) before summing over the markers in Switches. The two paths have the same physical past through the end of the slot.
+* Section 5 uses the earlier regularity result in Cuts. A short margin beyond the marked vertex suffices to recover the prefix. Clipping the time before comparing the two possible weights of a future edge bounds the sum of squares in terms of the interval radius.
+* Section 6 counts the mass of all possible labels over both bins and positions. The last edge of the recovered prefix identifies its bin, even for an input changed earlier on the path.
+
+The [rational check](checks/budget.py) covers 2,042 subintervals in Section 8. The [small examples](checks/budget_paths.py) test 4,355 simultaneous changes, 22,890 prefix recoveries, 25,920 signed projections and 882 stopped comparisons. These checks cover separate parts of the argument. There has been no independent review or Lean verification of the full proof.
+
 ## A stationary profile for each slope
 
 [Rays v1](papers/rays-v1/rays.pdf) · [TeX](papers/rays-v1/rays.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
