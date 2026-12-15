@@ -24,19 +24,27 @@ The threshold may depend on the metric. The random metric integrates $\sigma(f*\
 
 **Open questions.** Do the two limits agree? Is their common value $7/29$? [Bearings, Theorem A](papers/bearings-v1/bearings.pdf) reduces that prediction to a logarithmic average of $7/22$ for a ratio measured along unusually fast trips. The value of that average is unknown.
 
-**Cubic lattice.** Assume independent, identically distributed useful edge times with a supercritical proportion of finite edges. Write $\chi_-$ and $\chi_+$ for the lower and upper limits of $\log a(n)/\log n$ in a fixed direction. The proposed bounds come from [Relays, Theorem B](papers/relays-v1/relays.pdf#page=2), [Dual, Theorem B](papers/dual-v1/dual.pdf#page=2) and [Typical, Theorem A](papers/typical-v1/typical.pdf#page=2).
+**Cubic lattice.** Assume independent, identically distributed useful edge times with a supercritical proportion of finite edges. Write $\chi_-$ and $\chi_+$ for the lower and upper limits of $\log a(n)/\log n$ in a fixed direction. The proposed bounds come from [Relays, Theorem B](papers/relays-v1/relays.pdf#page=2), [Dual, Theorem B](papers/dual-v1/dual.pdf#page=2), [Typical, Theorem A](papers/typical-v1/typical.pdf#page=2) and [Ports, Theorems A and B](papers/ports-v1/ports.pdf#page=2).
 
 | Direction | Lower bound on $\chi_-$ | Lower bound on $\chi_+$ | Upper bound on $\chi_+$ |
 | --- | ---: | ---: | ---: |
 | Any | $>2/91$ | $>2/91$ | $<1/2$ |
 | Contact direction of almost every normal | $\ge 40000/879999$ | $\ge 40000/879999$ | $\le 1/3$ |
-| Quadratic lower support in one transverse coordinate | $>4/149$ | $>7/235$ | $\le 1/3$ |
-| Full quadratic lower support | $>1/29$ | $>1/22$ | $\le 1/3$ |
-| One quadratic lower bound and bounded asymmetry | $>7/235$ | $>7/235$ | $\le 1/3$ |
-| Full quadratic lower support and bounded asymmetry | $>1/22$ | $>1/22$ | $\le 1/3$ |
-| Two-sided quadratic growth | $>1/22$ | $>1/22$ | $\le 1/3$ |
+| One quadratic lower bound, or $\theta\ge 1/2$ | $>4/149$ | $>7/235$ | $\le 1/3$ |
+| Full quadratic lower support, or $\Delta\ge 1$ | $>1/29$ | $>1/22$ | $\le 1/3$ |
+| $\theta\ge 1/2$ and comparison with earlier distances | $\ge 56000/1879999$ | $\ge 56000/1879999$ | $\le 1/3$ |
+| $\Delta\ge 1$ and comparison with earlier distances | $\ge 40000/879999$ | $\ge 40000/879999$ | $\le 1/3$ |
+| Two-sided quadratic growth | $\ge 40000/879999$ | $\ge 40000/879999$ | $\le 1/3$ |
 
-Bounded asymmetry means that the gaps above the tangent plane at equal and opposite transverse displacements are comparable near the given direction. This holds on every coordinate axis by symmetry. [Dual, Theorem A](papers/dual-v1/dual.pdf#page=2) gives $a(n)\ge n^{-\eta}\sup_{1\le t\le n}a(t)$ there for each $\eta>0$ and all sufficiently large $n$. Whether there is quadratic lower support on an axis is open here.
+Write $F(v)$ for the gap above the tangent plane at transverse displacement $v$. The symmetric section is given by $F(v)+F(-v)\le s$. The numbers $\theta$ and $\Delta$ are the lower limits of the logarithms of its inradius and area, respectively, divided by $\log s$ as $s$ decreases to zero. [Ports, Theorem B](papers/ports-v1/ports.pdf#page=2) gives $\chi_+\le (1-\theta)/(2-\theta)$ even if the narrowest direction changes with scale. Combine this with [the lower bounds on page 12 of Relays](papers/relays-v1/relays.pdf#page=12) and $\Delta\ge\theta$.
+
+**Comparison with earlier distances** means that $a(n)\ge n^{-\eta}\sup_{1\le t\le n}a(t)$ for each $\eta>0$ and all sufficiently large $n$. [Dual, Theorem A](papers/dual-v1/dual.pdf#page=2) gives this if $F(-v)\le C F(v)$ near zero. This holds on every coordinate axis by symmetry. [Ports, Theorem A](papers/ports-v1/ports.pdf#page=2) adds three separate sufficient conditions. Any one suffices.
+
+* The symmetric sections have bounded ratio of largest to smallest radius.
+* $F(2v)\le C F(v)$ for all sufficiently small $v$.
+* For some $p>1$ and transverse linear form $l$, one has $F(v)\ge c |l(v)|^p$ near zero and $F(t v_0)\le C |t|^p$ for small real $t$ on one line with $l(v_0)=1$.
+
+The last condition with $p=2$ gives $\theta\ge 1/2$ as well. Whether there is quadratic lower support on an axis is open here.
 
 The shape result in [Relays](papers/relays-v1/relays.pdf#page=12) gives $C^{1,\alpha}$ regularity for some $\alpha>1/21$. [Breadth, Theorem A](papers/breadth-v1/breadth.pdf#page=2) proposes uniform convexity with a power modulus in every $d\ge2$. The proof gives no numerical value for the modulus exponent.
 
@@ -56,6 +64,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Ports v1](papers/ports-v1/ports.pdf) matches crossings of adjacent lattice slabs. The proposed comparison with earlier distances holds if the symmetric sections have bounded eccentricity, if the cost of turning satisfies a doubling bound, or if one transverse coordinate has matching upper and lower powers. The upper bound from the inradius needs none of these assumptions. See the [finite checks](checks/ports.py).
 - [Inside v1](papers/inside-v1/inside.pdf) proposes a solution to [Rahman’s local reconstruction conjecture](https://arxiv.org/pdf/2612.22005#page=6) for the directed landscape. It also recovers a directed limit of three-dimensional passage times from spatial differences of one evolving height profile. [Theorem C](papers/inside-v1/inside.pdf#page=3) relates the times when geodesics meet to the two short-time exponents.
 - [Typical v1](papers/typical-v1/typical.pdf) removes the bounded asymmetry assumption for almost every travel direction and separately for the contact direction of almost every normal. For the latter the proposed interval is $[40000/879999,1/3]$ in dimension three. See the [finite checks](checks/typical.py).
 - [Dual v1](papers/dual-v1/dual.pdf) controls the growth of symmetric tangent sections at fluctuation records. Under bounded asymmetry alone, fluctuations at every distance match their earlier maximum up to an arbitrarily small power. This holds on a coordinate axis without a shape assumption. See the [finite checks](checks/dual.py).
@@ -110,10 +119,11 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Ports v1](papers/ports-v1/ports.pdf) | [TeX](papers/ports-v1/ports.tex) · [OTS](papers/ports-v1/ports.pdf.ots) · [Report](papers/ports-v1/report.json) | 2026-12-15 16:56:08 | Pending |
 | [Inside v1](papers/inside-v1/inside.pdf) | [TeX](papers/inside-v1/inside.tex) · [OTS](papers/inside-v1/inside.pdf.ots) · [Report](papers/inside-v1/report.json) | 2026-12-15 16:05:19 | Pending |
-| [Typical v1](papers/typical-v1/typical.pdf) | [TeX](papers/typical-v1/typical.tex) · [OTS](papers/typical-v1/typical.pdf.ots) · [Report](papers/typical-v1/report.json) | 2026-12-15 15:15:50 | Pending |
-| [Dual v1](papers/dual-v1/dual.pdf) | [TeX](papers/dual-v1/dual.tex) · [OTS](papers/dual-v1/dual.pdf.ots) · [Report](papers/dual-v1/report.json) | 2026-12-15 15:02:24 | Pending |
-| [Relays v1](papers/relays-v1/relays.pdf) | [TeX](papers/relays-v1/relays.tex) · [OTS](papers/relays-v1/relays.pdf.ots) · [Report](papers/relays-v1/report.json) | 2026-12-15 14:31:11 | Pending |
+| [Typical v1](papers/typical-v1/typical.pdf) | [TeX](papers/typical-v1/typical.tex) · [OTS](papers/typical-v1/typical.pdf.ots) · [Report](papers/typical-v1/report.json) | 2026-12-15 15:15:50 | 980292 |
+| [Dual v1](papers/dual-v1/dual.pdf) | [TeX](papers/dual-v1/dual.tex) · [OTS](papers/dual-v1/dual.pdf.ots) · [Report](papers/dual-v1/report.json) | 2026-12-15 15:02:24 | 980292 |
+| [Relays v1](papers/relays-v1/relays.pdf) | [TeX](papers/relays-v1/relays.tex) · [OTS](papers/relays-v1/relays.pdf.ots) · [Report](papers/relays-v1/report.json) | 2026-12-15 14:31:11 | 980292 |
 | [Traces v1](papers/traces-v1/traces.pdf) | [TeX](papers/traces-v1/traces.tex) · [OTS](papers/traces-v1/traces.pdf.ots) · [Report](papers/traces-v1/report.json) | 2026-12-15 13:51:24 | 980284 |
 | [Ladders v1](papers/ladders-v1/ladders.pdf) | [TeX](papers/ladders-v1/ladders.tex) · [OTS](papers/ladders-v1/ladders.pdf.ots) · [Report](papers/ladders-v1/report.json) | 2026-12-15 13:02:51 | 980284 |
 | [Windows v1](papers/windows-v1/windows.pdf) | [TeX](papers/windows-v1/windows.tex) · [OTS](papers/windows-v1/windows.pdf.ots) · [Report](papers/windows-v1/report.json) | 2026-12-15 12:17:50 | 980275 |
@@ -165,6 +175,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+4e46306c713585d33886221a44bb6672077e4f370cde01acc59c93c5bdb6d673  papers/ports-v1/ports.pdf
 e06e04742271d37668816a6b8679acadca93fc03623a074c7dbff28644827ffd  papers/inside-v1/inside.pdf
 5a0245f784f5fd9f146e4b8976aa0ceca5f3f898fb730990fc07736b9457d3a7  papers/typical-v1/typical.pdf
 1322b366b10198dfc7bb383477c9714c13cac62628c4abe2a9d86166ebf8be94  papers/dual-v1/dual.pdf

@@ -1,0 +1,795 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Matching crossings in a tangent section}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Matching crossings in a tangent section}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\tfin}{T^{\mathrm{fin}}}
+\newcommand{\Reg}{T^*}
+
+\newcommand{\env}{\mathcal A}
+\newcommand{\high}{\mathsf H}
+\newcommand{\norm}[1]{\lvert #1\rvert_*}
+\newcommand{\size}[2]{\lvert #2\rvert_{#1}}
+\newcommand{\gap}{\mathcal N}
+\newcommand{\vol}{\mathcal L^m}
+\newcommand{\B}{\mathbb B}
+\newcommand{\grad}{\nabla}
+\newcommand{\bbS}{\mathbb S}
+\newcommand{\pr}{\mathsf P}
+\newcommand{\sym}{\mathcal S}
+\newcommand{\rec}{\mathcal R}
+\newcommand{\area}{\mathcal H}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Matching crossings in a tangent section\par}
+\end{center}
+
+\begin{abstract}
+We study the cost of turning through a small angle in lattice first-passage percolation. At a distance where the fluctuations set a record, normalize the symmetric section of the limit shape and measure the cost in units of its height. In a limit the cost can vanish in some directions. We show that if it vanishes on a ray, no supporting hyperplane of the zero set at the origin contains that ray. The proof matches random crossings of adjacent slabs. A finite cut in a directed graph lets us choose the entrance to a crossing before we know which exit will work. We apply the result in dimensions at least three to compare fluctuations at a prescribed distance with their maximum up to that distance. One sufficient hypothesis is bounded eccentricity of the symmetric sections. We use passage estimates from companion papers.
+\end{abstract}
+\tableofcontents
+
+\section{Results}
+
+Let $d\ge3$ and $m=d-1$. Use independent edge times on the unoriented edges of $\Z^d$ with common law $\nu$ on $[0,\infty]$. With $a=\inf\supp\nu$, assume
+\begin{equation}\label{law}
+ \nu([0,\infty))>p_c,\qquad
+ \nu(\{a\})<
+ \begin{cases}
+  p_c & a=0,\\
+  \vec p_c & a>0.
+ \end{cases}
+\end{equation}
+The thresholds are for bond and oriented bond percolation. The second condition is usefulness.
+
+Let $T(x,y)$ be the infimum of path times from $x$ to $y$. For a sufficiently large fixed $B$ let $x^*$ be the nearest site to $x$ on the infinite cluster of edges with times at most $B$, using lattice distance and lexicographic ties. Define $x^{\rm fin}$ in the same way using all finite edges and put
+\[
+          \Reg_z=T(0^*,z^*),\qquad \tfin_z=T(0^{\rm fin},z^{\rm fin}).
+\]
+For a law on $[0,\infty)$ the second time equals $T(0,z)$. Write $\mu$ for the time constant, given on lattice vectors by $\lim_{k\to\infty}\E\Reg_{k z}/k$. See Cerf and Th\'eret~\cite{CT} and~\cite{By} for the regularization. We use strict convexity and differentiability of the norm from~\cite{Br,By}.
+
+Fix $\mu(e)=1$ and put $g=\nabla\mu(e)$. With a nearest-site rounding convention set
+\[
+  z_t=\ce{te},\qquad a_e(t)=\svar{\Reg_{z_t}},\qquad
+  Q_e(n)=\sup_{1\le t\le n}(1+a_e(t)).
+\]
+Write $\chi_-,\chi_+$ for the lower and upper limits of $\log a_e(n)/\log n$. On $\ker g$ define
+\[
+       F(v)=\mu(e+v)-1,\qquad
+       E_s=\{v:F(v)+F(-v)\le s\}.
+\]
+Write $r_s$ for the inradius of $E_s$ and $V_s$ for its $m$-dimensional volume. Put
+\begin{equation}\label{indices}
+  \theta=\liminf_{s\downarrow0}\frac{\log r_s}{\log s},
+  \qquad
+  \Delta=\liminf_{s\downarrow0}\frac{\log V_s}{\log s}.
+\end{equation}
+
+\subsection{Comparison with the previous maximum}
+
+The following are three separate hypotheses, each local at $e$. In each one $c,C$ are positive constants.
+\begin{enumerate}
+\item[(i)] The diameter of $E_s$ is at most $C r_s$ for all small $s>0$.
+\item[(ii)] $F(2v)\le C F(v)$ for all small $v$.
+\item[(iii)] There are a linear form $l$ on $\ker g$, a vector $v_0$ with $l(v_0)=1$ and $p>1$ such that
+\[
+           F(v)\ge c |l(v)|^p,\qquad
+           F(t v_0)\le C |t|^p
+\]
+for all small $v$ and all small real $t$.
+\end{enumerate}
+
+\begin{main}\label{comparison}
+Under~\eqref{law}, assume any one of \textup{(i)}--\textup{(iii)}. For $Y_n=\Reg_{z_n}$ or $\tfin_{z_n}$ and every $\eta>0$,
+\begin{equation}\label{band}
+       \lim_{n\to\infty}\sup_{c\in\R}\PP\{|Y_n-c|\le n^{-\eta} Q_e(n)\}=0 .
+\end{equation}
+For $1\le b<\infty$ and all sufficiently large $n$,
+\begin{equation}\label{mean}
+   n^{-\eta}Q_e(n)\le \E\Reg_{z_n}-\mu(z_n)
+            \le \|\Reg_{z_n}-\mu(z_n)\|_{L^b}
+            \le n^\eta Q_e(n).
+\end{equation}
+\end{main}
+
+The comparison also holds with the hypothesis $F(-v)\le C F(v)$ by~\cite[Theorem A]{Du}, and for almost every direction and the contact direction of almost every normal by~\cite[Theorem B]{Ty}. In particular the symmetry of the lattice suffices along a coordinate axis. Each of (i)--(iii) allows $F(-v)/F(v)$ to be unbounded. For instance the convex function
+\[
+                   (x_+)^2+(x_-)^3+|y|^2
+                      \qquad (x\in\R,\ y\in\R^{m-1})
+\]
+satisfies all three near the origin. This example illustrates the hypotheses on a function. We make no assertion that this is a passage-time profile.
+
+\subsection{Powers in terms of the section}
+
+\begin{main}\label{powers}
+Under~\eqref{law} alone,
+\begin{equation}\label{top}
+              \chi_+\le \frac{1-\theta}{2-\theta}
+                 \le \frac{m-\Delta}{2m-\Delta}.
+\end{equation}
+In dimension three, if the conclusion of Theorem~\ref{comparison} holds, then
+\begin{equation}\label{bottom}
+                  \chi_-\ge\frac{b-1+\Delta}{L+2+\Delta-1/40000}
+\end{equation}
+for each of the pairs
+\[
+  (b,L)=(1,19),\ (3/2,191/6),\ (19/10,89/2),\ (17/8,5023/96),\
+  (14/5,799/10).
+\]
+For either time in~\eqref{band} the probability of any interval of radius $n^\alpha$ tends uniformly to zero for each $\alpha$ below the right side of~\eqref{bottom}.
+\end{main}
+
+Thus $\Delta\ge1$ in dimension three gives $\chi_+\le1/3$ even when the narrowest direction changes with the scale. With any one of (i)--(iii) it also gives $\chi_-\ge40000/879999>1/22$. Under (iii) with $p=2$ alone we have $\theta,\Delta\ge1/2$. This gives
+\[
+           \frac7{235}<\frac{56000}{1879999}\le\chi_-\le\chi_+\le\frac13 .
+\]
+Under the moment condition of~\cite[(1.5)]{By} the two projected times differ by a bounded amount in $L^2$. The same exponents then apply to the square root of the variance of $\tfin_{z_n}$.
+
+\begin{proof}[Proof of Theorem~\ref{powers}]
+Take $v\in\partial E_s$ with $|v|=r_s$ and choose its sign so $F(v)\ge s/2$. Along the segment from $e$ to $e+v$ the derivative in direction $v$ increases continuously from zero to at least $s/2$. Take $f=\nabla\mu(e+t v)$ at a point where $f(v)=s/2$. Then
+\[
+        0\le 1-f(e)=t f(v)-F(t v)\le s/2,\qquad
+        |f-g|\ge s/(2r_s).
+\]
+Set $h=(f+g)/2$. For every $x$ we have $\mu(x)-h(x)\ge|(f-g)(x)|/2$. Apply~\cite[Theorem C]{By} with $\delta=1/2$, the form $h$, the unit form parallel to $f-g$, and $L=\max(1,4r_s/s)$. Its constant is uniform in these choices. Since $\mu(z_n)-h(z_n)\le ns/4+O(1)$ and $r_s\ge c s$, for every small $\epsilon>0$ we obtain
+\begin{equation}\label{radius}
+                   a_e(n)\le C_\epsilon (n^\epsilon r_s/s+n s).
+\end{equation}
+For $0\le u<\theta$ take $s=n^{-1/(2-u)}$ and use $r_s\le s^u$. Let $\epsilon$ decrease to zero and $u$ increase to $\theta$. When $\theta=0$ use boundedness of the sections. This proves~\eqref{top} since $0\le\Delta\le m\theta\le m$ by $V_s\ge c r_s^m$.
+
+For~\eqref{bottom} use the last proof of~\cite[\S8]{Du}, which only needs~\eqref{band} for the direction in question. In detail the counting estimate from~\cite{Re,Wi} there gives
+\[
+        n^{b-1}\le C(\log(2+n))^C V_s(1+a_e(n))^{L+2-1/40000}
+\]
+at a height $s\le C n^{\rho-1}Q_e(n)$ for every sufficiently small fixed $\rho>0$. By~\eqref{band} and Chebyshev's inequality, $Q_e(n)\le n^{o(1)}a_e(n)$. On a sequence attaining the lower limit, use $s\le n^{\rho-1+\chi_-+o(1)}$ and $V_s\le s^{\Delta-o(1)}$. Let $\rho$ tend to zero to obtain~\eqref{bottom}. The last claim follows from~\eqref{band}.
+\end{proof}
+
+\section{A restriction on limiting profiles}\label{geometry}
+
+\subsection{The choice of scales}
+
+Here is the record construction of~\cite[\S2]{Wi} in the notation of~\cite[\S2]{Du}. Take a large integer $J$, $N=2^{8J}$ and $H=(\log(2+N))^5$. Use the metric $T_H$ in which each time is capped at $H$. Write
+\[
+ X(x,y)=T_H(x,y)-g(y-x),\qquad
+ X(\pi)=T_H(\pi)-g(y-x)
+\]
+for a path $\pi$ from $x$ to $y$, with $T_H(\pi)$ the sum of its edge times. Use $\ps{Y}$ for the least $b>0$ with $\E\exp(|Y|/b)\le2$, taking zero for a zero variable. With $R_i=2^i$ put
+\[
+ B_{ik}=H^2+\sup_{\substack{R_i/2\le u\le R_i\\ v\in E_{2^{-k}}/16}}
+                     \ps{X(0,\ce{u(e+v)})_+},\qquad
+ A_{ik}=\max_{0\le j\le i}2^{\rho(i-j)} B_{jk}.
+\]
+Take the least integer $k\ge0$ with $A_{ik}\ge M 2^{i-k}$ and write $s_i=2^{-k}$, $A_i=A_{ik}$. A record is an index $i$ with $B_{ik}=A_i$ at this $k$.
+
+Choose $\gamma>0$ small, $0<\rho<\gamma/8$ and $M$ sufficiently large as in~\cite{Wi}. Take indices between $\lambda J$ and $J$ for a fixed $0<\lambda<1$. Write
+\[
+                   \env_e(r)=\sup_{1\le u\le r}(r/u)^\rho (1+a_e(u)).
+\]
+By~\cite[(2.2)--(2.5)]{Du}, from~\cite{Wi,La}, for some $\beta<1$,
+\begin{align}
+  M R_i s_i&\le A_i\le 2M R_i s_i,\qquad
+             R_i^\gamma\le A_i\le C H^4\sqrt{R_i},\label{balance}\\
+ A_i&\le2 A_{i-1},\qquad
+ A_i\le2^\rho A_{i-1}\quad\text{off records},\label{successive}\\
+ A_i&\asymp\env_e(R_i),\qquad a_e(R_i)\ge c A_i\quad\text{on records},\label{compare}\\
+ (t/u)^\rho&\le\env_e(t)/\env_e(u)\le C(t/u)^\beta\qquad(1\le u\le t).
+ \label{ratio}
+\end{align}
+The first comparison in~\eqref{compare} holds at every index. The heights are nonincreasing. At a record, by~\cite[Theorem C]{Du}, for some $\alpha>0$,
+\begin{equation}\label{widen}
+ c(u/s_i)^\alpha E_{s_i}\subset E_u
+       \subset C(u/s_i)^{1-\alpha}E_{s_i}
+                         \qquad(s_i\le u\le1).
+\end{equation}
+For this application, changing a height by a bounded factor changes the section by at most that factor, by convexity.
+
+Choose linear isomorphisms $U_i\colon\ker g\to\R^m$ such that
+\[
+          \B\subset U_i E_{s_i}\subset C_0\B,
+                 \qquad G_i(v)=F(U_i^{-1}v)/s_i ,
+\]
+where $\B$ is the Euclidean unit ball. One can use the ellipsoid of maximal volume, or use any fixed larger $C_0$ when choosing the coordinates. At records the functions $G_i$ are locally uniformly bounded by~\eqref{widen} and hence locally equicontinuous by convexity. Here and below bounds on a fixed ball are required only for $J$ sufficiently large.
+
+\subsection{The zero set}
+
+Take any sequence of records with $J\to\infty$ and $J-i\to\infty$. Allow $e$ and the frames to vary. Pass to a locally uniform limit $G$ of the $G_i$. Set
+\[
+        Z=\{v:G(v)=0\},\qquad
+        K=\{z:a z\in Z\text{ for every }a\ge0\}.
+\]
+The function $G$ is convex, nonnegative and zero at zero. $K$ is a closed convex cone containing no line, since $G(v)+G(-v)\ge |v|/C_0$ for $|v|>C_0$ by convexity.
+
+\begin{main}\label{ray}
+Under~\eqref{law}, if $z\in K\setminus\{0\}$ and $\ell$ is a nonzero linear form nonnegative on $Z$, then $\ell(z)>0$.
+\end{main}
+
+Equivalently each such $z$ is interior to the closed convex cone generated by $Z$. In particular $Z$ cannot itself be a nontrivial cone. Indeed a nonzero pointed closed convex cone in dimension $m\ge2$ has a nonzero boundary point and a supporting hyperplane there through the origin. Figure~\ref{fig:sets} shows the distinction between the two cones.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.95cm,>=Latex,font=\small]
+\begin{scope}
+\fill[shell] (0,0)--(4,1.12)--(4,-1.7)--cycle;
+\draw[level,->] (-.45,0)--(4.5,0);
+\draw[level,->] (0,-2)--(0,1.75);
+\draw[outward,very thick,->] (0,0)--(4,1.12) node[above left] {$z$};
+\draw[outward] (0,0)--(4,-1.7);
+\draw[inward,dashed] (-.62,-.174)--(0,0) (4,1.12)--(4.7,1.316);
+\node[inward] at (1.3,1) {$\ell=0$};
+\node[outward] at (2.43,-.55) {$K=Z$};
+\fill (0,0) circle(1.7pt);
+\node at (2,-2.36) {excluded};
+\end{scope}
+\begin{scope}[xshift=7.1cm]
+\fill[shell] (4,-1.7) .. controls (-1.33333,-.56667) and (-1.33333,.56667) .. (4,1.7)--cycle;
+\draw[level,->] (-.45,0)--(4.5,0);
+\draw[inward,dashed] (0,-2)--(0,1.92);
+\draw[outward] (4,-1.7) .. controls (-1.33333,-.56667) and (-1.33333,.56667) .. (4,1.7);
+\draw[outward,very thick,->] (0,0)--(4,0) node[below right] {$z$};
+\node[outward,above] at (2.2,0) {$K$};
+\node[outward] at (3,.88) {$Z$};
+\fill (0,0) circle(1.7pt);
+\node at (2,-2.36) {not excluded};
+\end{scope}
+\end{tikzpicture}
+\caption{A supporting line through the origin cannot contain a ray of $Z$. For a parabolic region the only ray points into the open half-plane bounded by the supporting line.}
+\label{fig:sets}
+\end{figure}
+
+Here is the idea. Along $z$ a transverse displacement of fixed size can be made in arbitrarily little depth at negligible excess cost. This permits many independent attempts at a crossing. To use them we have to join the crossings, and we have no cheap way of correcting a mismatch in the coordinate $\ell$.
+
+A long central trip supplies a stationary law of matching crossings. Its entrance and exit pairs in each box form a finite union of products in the limit. Within one product we can choose the exit after seeing the next box. The stationary law gives a cycle whose net displacement has negative $\ell$-coordinate. We repeat that cycle, using translations along $z$ to find each successive match. This produces long trips of negligible excess outside $Z$.
+
+We first apply Theorem~\ref{ray}. The remainder of the paper proves it.
+
+\section{Returning to a similar section}\label{recurrence}
+
+We show why it suffices to exclude a ray in a supporting plane, even though a single limiting profile might have a bounded segment in its zero set. We use a recurrence argument on the logarithmic scale of distance.
+
+\begin{proposition}\label{freq}
+Under the hypotheses of Theorem~\ref{comparison}, fix the parameters of Section~\ref{geometry}. Given $\tau>0$, there is $b_0>0$ such that, for all large $J$, fewer than $\tau J$ records $i$ in $[\lambda J,J]$ have
+\begin{equation}\label{bad}
+                     \min_{\partial E_{s_i}} F<b_0 s_i .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Assume the contrary and take a sequence of arrays violating the assertion with $b_0\downarrow0$. At each position record whether it is a record and, if so, the function $G_i$. Use a single isolated symbol for other positions, including all positions outside the interval. Use the topology of local uniform convergence for functions.
+
+Center the sequence at an index chosen uniformly from $[\lceil\lambda J\rceil,J]$. Take a subsequential limit of its law on two-sided sequences. The possible functions have compact closure by the bounds after~\eqref{widen}. The limit is stationary, since translating the center changes the average of each bounded test by $O(1/J)$. At position zero with positive probability we have a record with
+\begin{equation}\label{zero}
+              G_0(v)=0 \quad\text{for some }1\le |v|\le C_0 .
+\end{equation}
+Indeed this is the intersection of closed events requiring the minimum on the indicated annulus to be at most $1/k$. Each has limit probability at least $\tau$. The subscript now denotes position in the limiting sequence.
+
+Almost surely every realized record at a fixed position is a limit as in Theorem~\ref{ray}. More precisely, we may approximate the whole sequence by centered arrays with distances of the center from both ends tending to infinity. To see this, take a point in the support of the limiting law. Each open neighborhood has positive lower limiting probability, and omitting any fixed number of positions at either end changes that probability by $o(1)$. Now use a countable neighborhood base.
+
+For each pair of records at positions $0,n$ with $n>0$, there are an invertible linear map $D_n$ and $a_n>0$ such that
+\begin{equation}\label{renorm}
+             G_n(u)=a_n G_0(D_n u),\qquad
+             \|D_n\|\le C 2^{-\alpha(1-\beta)n}.
+\end{equation}
+Indeed in the arrays centered at $i$ use $D_n=U_i U_{i+n}^{-1}$ and $a_n=s_i/s_{i+n}$. By~\eqref{balance}--\eqref{ratio},
+\[
+         c 2^{(1-\beta)n}\le a_n\le C 2^n .
+\]
+Apply the first inclusion in~\eqref{widen} at $i+n$ with $u=s_i$ to bound $\|D_n\|$. By convexity $E_{s_{i+n}}\supset a_n^{-1} E_{s_i}$, giving $\|D_n^{-1}\|\le C a_n$. Pass to limits for each fixed $n$. In case (i) we use $U_i$ equal to $1/r_{s_i}$ times the same isometry at all scales, so $D_n$ is a positive scalar times the identity.
+
+By recurrence we may choose a sequence with~\eqref{zero} and arbitrarily late records along which $G_n\to G_0$. For completeness, in each member of a countable base the set of sequences there that never return has measure zero, since its inverse translates are disjoint. Those returning only finitely often form a null set as well. Apply this to successively smaller neighborhoods at the chosen sequence.
+
+In case (i) take any zero $v$ of $G_0$. The functions $G_n$ along these returns vanish at $D_n^{-1}v$ and hence on the entire segment from zero to that point. By~\eqref{renorm} every positive multiple of $v$ is a zero of $G_0$. Thus $Z=K$, impossible by~\eqref{zero} and Theorem~\ref{ray}. In case (ii) this follows directly from $G_0(2v)\le C G_0(v)$.
+
+In case (iii) pass to a limit of the forms
+\[
+                        s_i^{-1/p} l U_i^{-1}
+\]
+in arrays realizing $G_0$. These forms are bounded by the lower bound in (iii) on $E_{s_i}$. Their norms are bounded below since $c' s_i^{1/p}v_0\in E_{s_i}$ for some fixed $c'>0$ by the upper bound. Thus $G_0\ge c |l_*|^p$ for a nonzero limiting form $l_*$. For $v$ from~\eqref{zero}, $|D_n^{-1}v|\to\infty$ along the returns. Pass to a limit $z$ of the corresponding unit vectors. Every point on the ray of $z$ is a limit of points in the zero segments of $G_n$, and hence is in $Z$. Since $Z\subset\ker l_*$, this too contradicts Theorem~\ref{ray}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{comparison}]
+Use the selection in~\cite[\S2.2]{Ty}. We recall the details determining which hypotheses are needed. Take $\eta<\gamma/4$, $\lambda=\gamma/4$, $\rho<\eta/8$, and $\kappa=\tau=\eta/64$. Equations~\eqref{balance} and~\eqref{successive} require at least $\gamma J/2$ records for large $J$. On the interval from the first of the last $q=\lfloor\eta J/4\rfloor$ records through $J$ we have, for $2^{J-1}<n\le2^J$,
+\[
+                 A_i\ge 2^{-q-\rho J}A_J\ge c n^{-\eta/2} Q_e(n)
+\]
+by~\eqref{compare}. Mark the records where~\eqref{bad} fails. Scan from the left. If some interval starting at the current position has marked fraction below $\kappa$, discard it and resume after it. Otherwise retain the position and advance one. At most $\kappa J$ marks are discarded, leaving at least $q-(\kappa+\tau)J$ starting positions $i$. Each interval $[i,i+j]$ in range has at least $\kappa(j+1)$ marks.
+
+This is the input used in the proof of~\cite[Theorem B]{Ty} at its display (2.9), namely the frequency of usable positions. To see the application directly, the descent of~\cite[\S7]{Du} uses, for each sufficiently large $j$, the $\lfloor\kappa\theta' j/2\rfloor$-th mark after $i$, with $\theta'$ the parameter in~\cite[(7.4)]{Du}. That position is at most $i+\theta' j$. The number of records between two such positions is at least the difference of the ordinals. At a selected position $k$ convexity gives $F(v)\ge b_0 s_k$ times the gauge of $v$ in $E_{s_k}$ whenever that gauge is at least one. These give~\cite[(7.2)--(7.5)]{Du}, with the estimate for supporting forms there valid on all records. Thus the localization and independent slab estimates of~\cite[\S\S7--8]{Du} apply at a positive multiple of $J$ positions. As in~\cite[\S2.2]{Ty} their covariance bound gives~\eqref{band} for the capped time and then for both projections. The two-row comparison of~\cite[\S8]{Du} uses this with arbitrarily small losses and gives~\eqref{mean}.
+\end{proof}
+
+\section{Moving along a ray}\label{moving}
+
+For the proof of Theorem~\ref{ray} suppose it fails. Fix a limiting sequence as in Section~\ref{geometry}, a unit $z\in K$ and a unit form $\ell$ such that
+\begin{equation}\label{wall}
+                         \ell(z)=0,\qquad \ell\ge0\text{ on }Z .
+\end{equation}
+We suppress the record index and write $R,A,s,U$ for the current quantities. Limits in $J$ are along this sequence. In lattice coordinates set
+\[
+           t(x)=g(x),\qquad w(x)=U(x-t(x)e),\qquad
+           \norm{x}=(t(x)^2+|w(x)|^2)^{1/2}.
+\]
+We call $t$ the depth. Since $E_s$ contains a ball of radius $c s$ and lies in a fixed ball, $c|x|\le\norm{x}\le C|x|/s$. An ordinary rounding error costs $O(H)=o(A)$ and is $o(R)$ in these coordinates.
+
+\subsection{Estimates used below}
+
+We give the passage bounds with their ranges to specify the order of limits. By~\cite[(2.6), (2.7), (2.9)]{Du}, for some $\delta\in(0,1)$ and $\xi>0$,
+\begin{align}
+ \ps{T_H(0,\ce{r f})-r}&\le C\env_f(r)
+     &&(\mu(f)=1), \label{tail}\\
+ \env_{e_v}(r)&\le C\env_e(r)
+       \left[1+\left(\frac{r F(2v)}{\env_e(r)}\right)^\delta\right]
+     &&\left(e_v=\frac{e+v}{\mu(e+v)}\right),\label{ang}\\
+ \left\|\max_{\norm{y-x-hRe}\le \xi hR} X(x,y)_+\right\|_{\psi_1}
+                         &\le C h^\rho A &&(0<h\le1).\label{ends}
+\end{align}
+In~\eqref{tail} take $2^{\lambda J/2}\le r\le 2^J$. This includes every fixed positive multiple of $R$ eventually. In~\eqref{ang} take $v\in\ker g$, $|v|\le1$. In~\eqref{ends} fix $x,h$ before inspecting the environment and take $J$ sufficiently large depending on $h$. The same bound holds into a fixed site. All path and endpoint tests at finite $J$ involve lattice sites. In particular for every fixed $D\ge1$ and $L\ge1$,
+\begin{equation}\label{chord}
+       \ps{T_H(x,y)-\mu(y-x)}\le C_D L^\beta A
+\end{equation}
+if $LR/D\le t(y-x)\le DLR$, $|w(y-x)|\le DLR$. Indeed~\eqref{widen} bounds $F(2v)$ by $C_D s$ at the slope $v=(y-x)/t(y-x)-e$, so apply~\eqref{ang} at $R$, then~\eqref{ratio} and~\eqref{tail}. The constant in~\eqref{chord} is independent of $L$, with $J$ sufficiently large depending on $D,L$.
+
+We use the simultaneous version~\cite[Lemma 6.1]{Du}. Fix $\beta<\beta_1<1$. Except with probability at most $C_D L^{-c}$,
+\begin{equation}\label{sim}
+   |T_H(x,y)-\mu(y-x)|\le C_D L^{\beta_1} A
+\end{equation}
+for all $\norm{x},\norm{y}\le DLR$ with $t(y-x)\ge R$ and $|w(y-x)|\le D t(y-x)$. Enlarging $D$ by a fixed factor is harmless. Finally by~\cite[(2.11)]{Du}, for each fixed $a,b,D>0$,
+\begin{equation}\label{high}
+ \PP\{X(x,y)>b A\text{ whenever }\norm{x},\norm{y}\le D R,\
+                t(y-x)\ge a R\}\ge p(a,b,D)>0 .
+\end{equation}
+This simultaneous high cost is where the use of records is essential.
+
+\subsection{Short connections}
+
+\begin{lemma}\label{jump}
+For any fixed $D$ there is $c_1>0$ such that
+\begin{equation}\label{short}
+ \lim_{h\downarrow0}\limsup_{J\to\infty}
+       \frac1A\left\|\max_{x,y} X(x,y)_+\right\|_2=0 ,
+\end{equation}
+where $\norm{x},\norm{y}\le DR$ and
+\[
+      |t(y-x)/R-h|+\min_{0\le a\le D}|w(y-x)/R-a z|\le c_1 h .
+\]
+Moreover, for every fixed $D$,
+\begin{equation}\label{noneg}
+           \inf_{\pi\subset\{\norm{x}\le DR\}} X(\pi)/A
+                                      \ \longrightarrow\ 0
+                        \qquad\text{in probability}.
+\end{equation}
+We allow a path of length zero.
+\end{lemma}
+
+\begin{proof}
+For a fixed displacement $R(h e+a U^{-1}z)$ up to ordinary rounding, with fixed $h>0$ and $0\le a\le D$, the norm minus depth is $o(A)$ by $G(a z/h)=0$. At twice the slope we also have $F(2a U^{-1}z/h)=o(s)$. By~\eqref{tail},~\eqref{ang} and~\eqref{ratio} the upper limit of the exponential norm of $X$ divided by $A$ is at most $C h^\rho$ for $0<h\le1$. Indeed the norm of the unrounded vector divided by $R$ tends to $h$.
+
+Cover the ball of starts in units of $R$ by a mesh of width $c_2 h$, and $[0,D]$ by such a mesh for $a$. From the center of the starting cell advanced by $h/4$ in depth, use the fixed displacement just considered with depth $h/2$ and the nearest mesh value of $a$. Round both sites. The two remaining connections fall under~\eqref{ends} with depth $h/4$ for small enough $c_1,c_2$. Taking the maximum over $O_D(h^{-d-1})$ tests costs a factor $C_D\log(2/h)$ by the exponential bound. This proves~\eqref{short}. The mesh is finite before taking the limit in $J$.
+
+For~\eqref{noneg} we use the proof of~\cite[Proposition 3.2]{Du} with the supporting form $g$ throughout. We include the argument since the form at $e+U^{-1}z$ need not be used. If a cost below $-\epsilon A$ occurred with probability bounded below, there would be a deterministic lattice displacement $y$ with $\norm{y}\le C_D R$, $t(y)\ge c_\epsilon R$, and
+\[
+                         \PP\{X(0,y)<-\epsilon A/2\}\ge p>0
+\]
+on a subsequence. Indeed cover the endpoints by cells of diameter $\sigma R$, move the first center back and the second forward by $\eta R$ along $e$, and round. Choose $\eta$ small and then $\sigma$ small enough for~\eqref{ends}. Each pair of connections for all endpoints in those cells costs at most $\epsilon A/2$ above $g$ with probability at least $1/2$. For a cell pair with path probability bounded below, use positive association of decreasing events. The original witness has positive depth gain by nonnegativity of edge times.
+
+By~\cite[(2.10)]{Du} and the length bound there, one can further require the witnessing path to stay in a ball of fixed radius $D'R$, with probability at least $p/2$. Take $k$ disjoint translates of this test, centered at
+\[
+          x_j=\ce{R(h e+j b U^{-1}z)},\qquad
+                  1\le j\le k,\quad b>3D'+1 .
+\]
+Travel from zero to $y+\ce{R(2h e+(k+1)b U^{-1}z)}$ through any success. Both connecting moves are allowed in~\eqref{short}. On total failure use the unrestricted cost from $x_1$ to $x_1+y$, which has $\|X(x_1,x_1+y)\|_2\le C_{\epsilon,D}A$ by~\eqref{chord} and~\eqref{widen}. The failures have joint probability at most $q_k=(1-p/2)^k$. By Cauchy--Schwarz, after taking the upper limits in $J$ and then as $h\downarrow0$, the expected excess for the trip divided by $A$ is at most
+\[
+                  -(\epsilon/2)(1-q_k)+C_{\epsilon,D}\sqrt{q_k} .
+\]
+This is negative for large $k$. The capped norm comparison~\cite[(2.1)]{Du} gives $\E T_H(0,x)\ge\mu(x)-C|x|\exp(-cH^{1/4})$, a contradiction.
+\end{proof}
+
+\section{The entrances and exits of a crossing}\label{crossings}
+
+Fix a constant $c_0$ larger than twice the maximum depth error in rounding, plus two. Let $P=(\log N)^C$ be sufficiently large for the progress estimate used in Section~\ref{sample}. All fixed powers of $\log N$ are $o(A)$. For an integer $D\ge1$ consider the box
+\[
+             c_0\le t(x)\le R-c_0,\qquad |w(x)|\le DR .
+\]
+Use all simple paths $\pi$ in the box from a site $x$ of depth at most $P$ to a site $y$ of depth at least $R-P$. For each such path include the triple
+\begin{equation}\label{triple}
+      \left(\frac{w(x)}R,\frac{w(y)}R,\
+                 \min\{1,\max\{0,X(\pi)/A\}\}\right)
+\end{equation}
+in a random compact set $\mathcal C_D^J$. Use the Hausdorff metric on compact subsets of $D\B\times D\B\times[0,1]$ with the empty set isolated. This is a compact metric space. Pass to a subsequence so that for every integer $D$ the law converges to a law of $\mathcal C_D$. Only the separate laws are needed. Write
+\[
+                  \mathcal R_D=\{(u,v):(u,v,0)\in\mathcal C_D\}.
+\]
+It is the limiting relation between entrances and exits at vanishing excess. Because of~\eqref{noneg}, prices clipped to zero cause no ambiguity.
+
+\begin{proposition}\label{products}
+Almost surely $\mathcal R_D$ is a finite union of products of compact sets. One can choose such a representation measurably from $\mathcal C_D$.
+\end{proposition}
+
+\begin{proof}
+Let $L_J$ be the maximum number of pairwise edge-disjoint crossings in the box at excess at most $A$. By~\eqref{high} the probability of one such crossing is at most $1-p_D$ with $p_D>0$. By the van den Berg--Kesten inequality~\cite{BK,GR}, in the form used for passage times in~\cite[\S3.1]{Se},
+\begin{equation}\label{packing}
+                         \PP\{L_J\ge k\}\le(1-p_D)^k .
+\end{equation}
+The test is decreasing in the edge times and each crossing witnesses it on its own edges. Include in the convergence the variable $L_J$ and the minimum in~\eqref{noneg} for the box. By tightness and the representation theorem for weak convergence, along a further subsequence we may work with almost sure convergence, with $L_J$ eventually equal to a finite $L$ and the minimum tending to zero. The finite environments can be carried along by conditioning on the displayed data.
+
+Take any finite list of pairs in $\mathcal R_D$. Approximate each by a crossing as in~\eqref{triple}, with excess $o(A)$, and form the union of their edges, keeping the orientations in which they were traversed. We claim that every simple directed path in this union has excess at most $o(A)$ uniformly, for the fixed list. For vertices $v$ of the box put
+\[
+              h(v)=\min\{X(\pi):\pi\text{ is in the box and ends at }v\}.
+\]
+All starts are allowed, including $v$. Since cycles have nonnegative cost, the minimum exists and $-o(A)\le h(v)\le0$ uniformly. For the edge from $v$ to $w$ use weight
+\[
+                      \tau^H_{vw}-g(w-v)+h(v)-h(w)\ge0
+\]
+where $\tau^H$ is its capped time. On every listed crossing these weights sum to $o(A)$ by telescoping. Thus their sum over the union of directed edges is $o(A)$. Every simple directed path uses each directed edge at most once. Telescoping again proves the claim. It is important here that a path may change from one listed crossing to another many times.
+
+In this union there are at most $L$ vertex-disjoint directed paths from the set of starts to the set of ends of the list. Otherwise by the claim there would be more than $L$ edge-disjoint crossings of excess at most $A$. Hence at most $L$ vertices meet all such paths. For this finite cut assertion, split each vertex into two with a unit-capacity edge between them. Give all original directed edges, and the links to the source and sink, capacities larger than the number of vertices. The integral flow and cut theorem~\cite{FF} gives the assertion, allowing starts and ends in the cut.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.73cm,>=Latex,font=\small]
+\draw[level] (0,-.45)--(0,4.55) (5.4,-.45)--(5.4,4.55);
+\foreach \y/\u/\v in {0/1/1,1/2/2,2.7/3/3,4/4/4}{
+  \fill (0,\y) circle(1.6pt) node[left] {$u_{\u}$};
+  \fill (5.4,\y) circle(1.6pt) node[right] {$v_{\v}$};
+}
+\foreach \y in {0,1}{
+ \draw[outward,thick,->] (0,\y)--(2.14,.47);
+ \draw[outward,thick,->] (2.14,.47)--(3.75,\y)--(5.4,\y);
+}
+\foreach \y in {2.7,4}{
+ \draw[inward,thick,->] (0,\y)--(1.35,\y)--(3.04,3.39);
+ \draw[inward,thick,->] (3.04,3.39)--(5.4,\y);
+}
+\fill[outward] (2.14,.47) circle(3pt);
+\fill[inward] (3.04,3.39) circle(3pt);
+\draw[->,level] (6.28,1.96)--(7.5,1.96);
+\begin{scope}[xshift=8.5cm]
+\fill[shell] (0,0) rectangle (2,2);
+\fill[inward!15] (2,2) rectangle (4,4);
+\draw[level!65] (0,0) grid[step=1] (4,4);
+\foreach \i in {1,2,3,4}{
+ \node[below] at (\i-.5,0) {$u_\i$};
+ \node[left] at (0,\i-.5) {$v_\i$};
+}
+\foreach \i in {1,2}\foreach \j in {1,2}{
+  \fill[outward] (\i-.5,\j-.5) circle(1.6pt);
+  \fill[inward] (\i+1.5,\j+1.5) circle(1.6pt);
+}
+\end{scope}
+\end{tikzpicture}
+\caption{A cut with two vertices. At a common vertex we can join either incoming path to either outgoing one. The products on the right allow the exit to be chosen after the entrance.}
+\label{fig:products}
+\end{figure}
+
+Color each listed pair by any one of the cut vertices on its crossing. Within a color we can join any of the starts to any of the ends through that vertex. Erasing loops gives a simple directed crossing. Pass to a subsequence on which the coloring is fixed. The claim shows that all these cross pairs belong to $\mathcal R_D$.
+
+Apply this conclusion to increasing finite subsets of a countable dense list. By a diagonal subsequence choose one coloring of the list by at most $L$ colors with the same property. In each color take the closures of the sets of entrances and exits separately. Their product lies in $\mathcal R_D$ by closedness. The finite union of these products is closed and contains the dense list, proving equality.
+
+For measurability, taking the zero slice is Borel, as can be checked by testing intersection with each compact set. For fixed $k$ the map from $k$ pairs of compact sets to the union of their products is continuous on compact spaces with the empty sets isolated. Its image is compact, so the least admissible $k$ is measurable. In the compact fiber choose a point by successively intersecting with the first closed ball of a finite cover of radius $2^{-j}$ that keeps the intersection nonempty. These tests are Borel since the image of each fixed compact intersection is closed. Take the empty union if the relation is empty.
+\end{proof}
+
+\section{Sampling two consecutive boxes}\label{sample}
+
+Let $P_0$ be a reference law on box data $(D,\mathcal C_D)$, with $\PP(D=k)=2^{-k}$ for $k\ge1$ and the limiting box law given $D$. It is a probability on a countable union of compact metric spaces, with different integers in separate components. Append an independent positive integer with the same geometric law to select a product from Proposition~\ref{products}, taking both factors empty if the index is too large. Write $P_*$ for this law and
+\[
+           I(x),\ O(x)
+\]
+for the entrance and exit sets of the selected product at state $x$. We allow empty factors also on the null set where the representation fails. Write $\lambda_m$ for Lebesgue measure on $\R^m$. A triple $(x,y,d)$ is compatible if
+\begin{equation}\label{compat}
+                         O(x)\cap (d+I(y))\ne\varnothing .
+\end{equation}
+This is a Borel test by compactness.
+
+\begin{proposition}\label{stationary}
+There is a probability $Q$ on compatible triples such that
+\begin{enumerate}
+\item the two state marginals coincide,
+\item $Q\ll P_*\otimes P_*\otimes\lambda_m$,
+\item $\int |d|\,dQ<\infty$ and $\int \ell(d)\,dQ\le0$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{The list along a geodesic}
+
+Fix a large integer $n$ and let $J\to\infty$ first. Choose a simple capped geodesic from zero to $z_{nR}$ by any fixed measurable tie rule, for instance by enumerating the finite simple paths. The length bound of~\cite[\S2]{By} gives existence almost surely. With probability at least $1/2$ for all large $J$ we may require all of the following.
+\begin{enumerate}
+\item Its excess is at most $C n^\beta A$, by~\eqref{chord}. The number of full pieces cut on first moving distance $R$ in $\norm{\cdot}$ from the previous cut is at most $C n$, by~\cite[(2.10)]{Du} with length parameter $nR$ and the length bound there. In particular the path stays within $C' n R$ of zero in this norm.
+\item On every subpath of at least $P/C_1$ edges the depth gain is at least a fixed positive multiple of its length. Here $C_1$ is fixed larger than $100$ times one plus the maximal depth of an edge. This follows from~\cite[Lemma 3.2]{Br}, part 2, at the endpoint $z_{nR}$ for fixed $n$. The threshold there is a power of $\log N$. One exponent works for all fixed $n$, since the proof uses rough estimates in a ball of radius $O(N)$ and the normal at $z_{nR}$ tends to $g$.
+\item Every subpath has excess at least $-o_J(A)$ by~\eqref{noneg} in the ball of radius $C'n R$. Here and below a deterministic error tending to zero can be chosen for each fixed $n$.
+\end{enumerate}
+In the first item the constants are independent of $n$. Choose them so the failure probability is below $1/4$. The other two items hold with probability tending to one. Condition on this joint event.
+
+Let $x_i$ be the first site at depth at least $iR$ for $0\le i<n$, and take $x_n=z_{nR}$. Write $k_i=\lfloor w(x_i)/R\rfloor\in\Z^m$ coordinatewise, except that $k_n=0$. Thus $k_0=k_n=0$. For $i<n$ choose an integer $D_i$ larger by at least $4\sqrt m+4$ than
+\[
+                  \max_{y\text{ from }x_i\text{ to }x_{i+1}}
+                                      |w(y-x_i)|/R ,
+\]
+using the least such integer. There is a fixed $C$ with
+\begin{equation}\label{length}
+             \sum_{i=0}^{n-1}(D_i+|k_{i+1}-k_i|)\le C n .
+\end{equation}
+Indeed, for each piece from $x_i$ to $x_{i+1}$ count the first-exit cuts in its half-open index interval. Its maximal displacement in units of $R$ is bounded by twice this count plus four, including the overshoots.
+
+Independently choose $\theta_i$ uniform on $[0,1]^m$ for $0\le i<n$, and let $\theta_n=\theta_0$. Use the centers and shifts
+\begin{equation}\label{shift}
+ y_i=\ce{R\big(i e+U^{-1}(k_i+\theta_i)\big)},\qquad
+ d_i=k_{i+1}-k_i+\theta_{i+1}-\theta_i .
+\end{equation}
+Their shifts sum to zero. Place a box of size $D_i$ at $y_i$, using the exact translate of the lattice test of Section~\ref{crossings}. It lies in the open slab $iR<t<(i+1)R$.
+
+The part of the geodesic from first reaching $iR+P/2$ to first reaching $(i+1)R-P/2$ lies in this box. The earlier threshold protects the left boundary since backtracking in depth is less than $P/50$ by the second item. At the right boundary we used first arrival. The transverse bound follows from the margin in $D_i$. At either end the omitted subpath has $O(P)$ edges by the same progress bound. Its excess in absolute value is $O(HP)=o(A)$ and its displacement in the current norm is $o(R)$.
+
+Let $B_i$ consist of the integer $D_i$ and the random compact set in this translated box. Retain the triple $(u_i,v_i,b_i)$ for the indicated middle path. By the preceding estimates
+\begin{equation}\label{match}
+       \sum_i b_i\le C n^\beta+o_J(1),\qquad
+       v_i-u_{i+1}=d_i+o_J(1)\quad(0\le i<n-1).
+\end{equation}
+For the sum use also the lower bound on all subpath excesses to control clipping at zero.
+
+\subsection{Why two successive states have a density}
+
+For fixed $n$ take a joint weak limit of all the data just listed, including the integer labels, shifts and chosen triples. This is possible by~\eqref{length} and compactness. In this limit the chosen triples belong to the indicated sets and~\eqref{match} holds with zero errors.
+
+Take the law of successive data at a uniform index $0\le i<n$, interpreting the next index cyclically, and pass to a limit as $n\to\infty$. The bounds on the sum of the $D_i$ and of the $|d_i|$ give tightness and a finite first moment in the limit. The two marginals of boxes with triples agree. Each price vanishes almost surely by~\eqref{match} and $\beta<1$. Also $v_i=u_{i+1}+d_i$ in the limit, because the single possibly unmatched pair has mass $1/n$.
+
+We prove absolute continuity for the marginal on the two boxes and the shift. Selection along a geodesic can couple all the boxes. We pay for the integer lists before passing to the marginal. Let $\omega$ be the probability with density proportional to $\exp(-|d|)$ and put $\Pi=P_0\otimes P_0\otimes\omega$. Use $\Pi_J$ for the same construction at finite $J$.
+
+Fix a deterministic list $(D_i,k_i)$ satisfying~\eqref{length} with $k_0=k_n=0$, and for now use the unconditioned environment and independent $\theta_i$. Given these translations the boxes have independent reference laws at their indicated sizes since they lie in disjoint slabs. Their laws are independent of the translations. For a set $S$ of disjoint consecutive pairs of indices, excluding the wraparound, the $d_i$ for $i\in S$ are independent with densities bounded by one and supported within $\sqrt m$ of $k_{i+1}-k_i$. Therefore the joint law of $(B_i,B_{i+1},d_i)_{i\in S}$ is bounded as a measure by
+\[
+                            \exp(C n)\,\Pi_J^{\otimes |S|}.
+\]
+The cost of specifying the integers $D_i$ and the density ratios for the shifts are both covered by~\eqref{length}. The number of possible lists is at most $\exp(C'n)$ by distributing $O(n)$ units among the sizes and absolute coordinate increments and choosing their signs. Summing the upper bounds and dividing by the original event probability, at least $1/2$, proves the same domination with a larger constant for the selected list. It passes to the limit at fixed $n$ by testing with bounded continuous functions.
+
+Use this estimate with $S$ first the even and then the odd starts. For any bounded continuous $\phi$ on the space of two boxes and a shift, Jensen's inequality gives
+\[
+ \frac1{|S|}\sum_{i\in S}\E\phi(B_i,B_{i+1},d_i)
+             \le C n/|S|+\log\int\exp(\phi)\,d\Pi .
+\]
+Indeed apply the domination to the exponential of the sum. Thus the limiting marginal $\Lambda$ satisfies
+\[
+                  \int\phi\,d\Lambda\le C'+\log\int\exp(\phi)\,d\Pi .
+\]
+This implies $\Lambda\ll\Pi$. For a compact $\Pi$-null set, use a continuous function of height $a$ there, between zero and $a$, supported in an open neighborhood of measure below $\exp(-2a)$. Let $a$ increase and use inner regularity.
+
+For each box with its chosen pair of endpoints, select the first product in Proposition~\ref{products} containing that pair. This map is Borel. It gives the same state marginal on both sides and ensures~\eqref{compat}. Since the appended indices are countable and have strictly positive reference probabilities, the resulting law $Q$ satisfies the required absolute continuity. The remaining issue is the sign of the expectation. Bounded first moments alone need not preserve the zero sum in~\eqref{shift}.
+
+\subsection{Long displacements against the supporting form}
+
+Fix $\epsilon>0$. Write $j_i=k_{i+1}-k_i$. Consider increments with
+\begin{equation}\label{sector}
+             L\le |j_i|<2L,\qquad
+             \ell(j_i)\le-\epsilon |j_i| ,
+\end{equation}
+where $L$ is a large dyadic integer. We claim that for deterministic labels satisfying~\eqref{sector} the following test has probability at most
+\begin{equation}\label{small}
+                   C\exp(-c_\epsilon L^{1-\beta})
+\end{equation}
+for all sufficiently large $J$ at fixed $n,L$. The test asks for a path in the open slab $iR<t<(i+1)R$ from within distance $C_m R$ of $R(i e+U^{-1}k_i)$ to within $C_m R$ of $R((i+1)e+U^{-1}k_{i+1})$ in the norm $\norm{\cdot}$, at excess at most $c'_\epsilon L A$. Here $C_m=4\sqrt m+4$ covers the middle paths above and $c'_\epsilon$ is sufficiently small.
+
+To prove this, move the first center back and the second forward by $LR e$, and round. The resulting chord has transverse slope in the normalized coordinates equal to $j_i/(2L+1)+o_J(1)$. These slopes stay in a compact set where $G$ is strictly positive by~\eqref{wall}. Thus its norm exceeds its depth by at least $4c'_\epsilon L A$, by local uniform convergence and~\eqref{balance}. The two connections to all possible endpoints cost together at most $c'_\epsilon L A$ above $g$ with probability at least $1/2$ for large $L$. Indeed at either end one can use a central chord of depth $(L-C')R$ followed by connections of depth about $C'R$, reversing the order at the other end. The first cost above depth has exponential norm at most $C L^\beta A$ by~\eqref{chord}. For the second, take fixed $C'>2C_m+2$ and use a fixed finite mesh on the endpoint ball, with the last links of depth $R/4$ controlled by~\eqref{ends} and the preceding chords by~\eqref{chord} and~\eqref{widen}. This gives a bound $C_{C'} A$ in exponential norm for the maximum.
+
+The connections and the path test are decreasing events. By positive association their intersection has at least half the probability of the test. On the intersection the full chord costs at least $2c'_\epsilon L A$ below its norm. Now~\eqref{chord} gives~\eqref{small}. Positive association applies also to the countable path tests by exhaustion, or by applying it directly in the product law.
+
+For any $k$ distinct indices the tests for prescribed labels are independent, using open slabs. The number of choices of these indices and just their start and end labels compatible with~\eqref{length} is at most
+\[
+                            (C n/k)^{C k}.
+\]
+Indeed list the $2k$ labels in order from zero. The sum of the absolute coordinate changes is at most $C n$, including the jumps across omitted stretches. Count the choices by distributing these units and choosing signs, and multiply by $\binom nk$. Thus, even after conditioning, the probability of at least $k$ selected middle paths satisfying~\eqref{sector} and the cost test is bounded by
+\[
+                  2(C n/k)^{C k}\exp(-c_\epsilon k L^{1-\beta}).
+\]
+The bound does not require independence after selection. For $k\ge n\exp(-c''_\epsilon L^{1-\beta})$ with $c''_\epsilon$ small, the last expression is at most $2\exp(-c_\epsilon k L^{1-\beta}/2)$. Summing the tail in $k$ gives an expected fraction at most $C\exp(-c'''_\epsilon L^{1-\beta})$.
+
+For paths in~\eqref{sector} failing the cost test, charge $|j_i|<2L$ to the positive excess divided by $A$, using a factor $2/c'_\epsilon$. Summed over all dyadic $L$ this costs at most $C_\epsilon n^\beta+o_J(1)$ by the original untruncated cost bound and the subpath lower bound. This step uses the actual excess, since the price in~\eqref{triple} is clipped at one. With $n$ fixed only finitely many $L$ can occur. Passing to the limit in $J$ for the discrete labels, we obtain for a large dyadic $T$
+\begin{align*}
+ \frac1n\E\sum_i \ell(j_i)^-\one_{\{|j_i|\ge T\}}
+       &\le C\epsilon+C_\epsilon n^{\beta-1}
+         +C\sum_{\substack{L\ge T\\L\ \mathrm{dyadic}}}
+                        L\exp(-c'''_\epsilon L^{1-\beta}).
+\end{align*}
+Here $u^-=\max(-u,0)$. The first term covers displacements outside the adverse sector by~\eqref{length}. Let $n$ tend to infinity, then $T$ to infinity and finally $\epsilon$ to zero. Since $|d_i-j_i|\le\sqrt m$, the negative parts of $\ell(d_i)$ in the averaged laws are uniformly integrable. Their integrals converge, while the integral of the positive part can only decrease in the limit. The zero sum in~\eqref{shift} gives $\int\ell(d)\,dQ\le0$, proving Proposition~\ref{stationary}.
+
+\section{A cycle with negative displacement}\label{cycle}
+
+We turn the stationary law into a rule for choosing independent boxes. The next lemma uses only the three conclusions of Proposition~\ref{stationary} and compatibility. Use $\omega$ as in Section~\ref{sample}.
+
+\begin{lemma}\label{trial}
+There are an integer $k\ge2$, measurable sets of states $S_1,\ldots,S_k$ of positive $P_*$-measure, bounded cubes $J_1,\ldots,J_k$ of positive volume, and constants $B<\infty$, $a,p>0$ with the following properties. All states in these sets have box size at most $B$, and for every $d_j\in J_j$,
+\begin{equation}\label{gain}
+                      \sum_{j=1}^k\ell(d_j)\le -k a .
+\end{equation}
+For each $x\in S_j$, independently sample $y$ with law $P_*$ and $d$ with law $\omega$ conditioned to $J_j$. Then
+\begin{equation}\label{attempt}
+       \PP\{y\in S_{j+1},\ (x,y,d)\text{ compatible}\}\ge p
+                     \qquad(S_{k+1}=S_1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\nu_0$ for the common state marginal. We have
+\[
+           Q(dx,dy,dd)=q(x,y,d)\,\nu_0(dx)\nu_0(dy)\omega(dd).
+\]
+Indeed $\nu_0\ll P_*$ and $Q$ is carried by pairs of states where both marginal densities are positive. Choose a finite version of $q$ vanishing off the compatible set. Put $K(x,y)=\int q(x,y,d)\,\omega(dd)$, a transition density with invariant law $\nu_0$. Here $K(x,y)$ denotes a kernel, distinct from the cone $K$.
+
+\paragraph{Making the mean strictly negative.}
+Conditional on the pair, $\ell(d)$ is nonconstant almost surely because the shift has a density and $\ell\ne0$. Multiply the conditional density by
+\[
+       1+\tfrac14\big(\E[\tanh\ell(d)\mid x,y]-\tanh\ell(d)\big).
+\]
+This leaves the kernel unchanged, keeps the same null sets, and strictly decreases the mean. Indeed the conditional covariance of a nonconstant integrable variable with its hyperbolic tangent is strictly positive by taking two independent copies. Denote the new density by $\widetilde q$ and the new mean by $-2b<0$.
+
+\paragraph{Return paths.}
+We give a measure argument to ensure a positive density of cycles, since a single returning trajectory would not suffice. Let $K_j$ denote the $j$-step densities obtained by convolution and set
+\[
+                       B(x)=\{y:K_j(x,y)>0\text{ for some }j\ge1\}.
+\]
+For almost every adjacent pair in stationarity, $B(y)\subset B(x)$ up to $\nu_0$-null sets. Indeed by Tonelli, for each $j$ the integral of $K(x,y)K_j(y,u)$ over triples with $K_{j+1}(x,u)=0$ is zero. Stationarity gives equality of the two sets modulo null sets by comparison of their expected measures.
+
+The map $x\mapsto\one_{B(x)}$ into the separable space $L^1(\nu_0)$ is measurable by approximation by simple functions on product sets. Its values agree at adjacent states almost surely. Its law must be purely atomic, since the joint law of two successive values is absolutely continuous with respect to the product of their common law and the diagonal over the nonatomic part has product measure zero. Thus, up to null sets, there are countably many classes $C$ of positive measure with common set $B_C$. The chain remains in its class. Since the second state lies in the reachable set of the first and has a conditional density, stationarity yields $\nu_0(C\setminus B_C)=0$. Consequently almost every ordered pair for $\nu_0\otimes\nu_0$ within each class admits a return with positive transition density.
+
+\paragraph{Closing a long path.}
+Take a stationary Markov chain of length $n$ using the density $\widetilde q$ for a new state and a shift given the previous state. Write $X_0,\ldots,X_n$ for its states, $d_1,\ldots,d_n$ for the shifts. For some $p_0>0$, uniformly in $n$,
+\[
+                    \PP\left\{\sum_{i=1}^n\ell(d_i)<-n b\right\}\ge p_0 .
+\]
+Indeed the averages have mean $-2b$ and are uniformly integrable. Truncating each summand to $[-L,L]$ changes the average in $L^1$ by at most the single marginal tail, uniformly in $n$.
+
+The laws of $(X_0,X_n)$ are uniformly absolutely continuous with respect to $\nu_0^{\otimes2}$ for $n\ge1$. On truncating the first transition density at $L$, the mass of any set $E$ is bounded by
+\[
+         L\nu_0^{\otimes2}(E)+\PP\{K(X_0,X_1)>L\},
+\]
+by invariance for the remaining transitions. For an integer $M$ consider returns from $X_n$ to $X_0$ with at most $M$ steps and all shifts of norm at most $M$. The pairs admitting such a return with positive density exhaust almost every pair in the same class. This follows by monotone convergence in the integrals defining the densities. Thus we can choose $M$ independently of $n$ so that these returns are available with probability at least $1-p_0/2$.
+
+Now take $n b>2M^2$. There is positive probability of the negative sum and a return of some fixed length $1\le r\le M$ as above. Integrate the positive return density against the law of the path on this event. Expanding it as an integral over $r-1$ intermediate states and $r$ shifts gives a positive integral of the product of transition densities around a cycle of length $k=n+r$. Every edge is compatible and the total $\ell$-displacement is negative. In particular the set of such cycles has positive measure for
+\[
+                         P_*^{\otimes k}\otimes\omega^{\otimes k}.
+\]
+In this product there are only $k$ state variables. The final state is identified with the first in the formula for the last density. We have not conditioned independent continuous variables to be equal.
+
+\paragraph{Uniform probabilities.}
+Restrict to a positive-measure subset with all box sizes at most $B$ and all shifts bounded. By a countable cover choose cubes $J_j$ and $a>0$ on whose full product~\eqref{gain} holds, retaining positive measure of compatible cycles. We may further restrict to smaller cubes and state sets $T_j$ of positive measure so that in the resulting product of conditional laws the probability of a compatible cycle exceeds $1-1/100$. Indeed partition each state space by increasing finite partitions generating its Borel sets and each cube by dyadic subcubes. Unions of product cells approximate the event in measure, so some cell has the claimed relative measure.
+
+On each edge the conditional failure probability averaged over the current state is at most $1/100$. Remove from $T_j$ the states for which the probability of failure with an independent next state in $T_{j+1}$ and shift in $J_j$ exceeds $1/4$. The remainder $S_j$ has relative mass at least $1-4/100$. Passing to these remainders for the destination costs at most $4/100$ in the original conditional test. Hence~\eqref{attempt} holds with $p=\tfrac12\min_j P_*(T_j)$.
+\end{proof}
+
+\section{Joining the crossings}\label{join}
+
+\begin{proof}[Proof of Theorem~\ref{ray}]
+Take the sets and cubes in Lemma~\ref{trial}, and let $B$ also bound the norms of shifts in the cubes. Fix $b>5B+10$. In units of $R$ in the coordinates $(t,w)$ we use consecutive slabs of depth one separated by gaps of depth $h$, $0<h<1$. A box with nominal base $(u,v)$ uses the lattice translate by
+\[
+                          \ce{R(u e+U^{-1}v)}.
+\]
+We first describe the construction with the limiting box data.
+
+Start with a state sampled from $P_*$ at base $(0,0)$ and require it to lie in $S_1$. This has probability $p_1>0$. Suppose a box at base $(u,v)$ has state $x\in S_j$. In the next slab take independent trials $r=1,2,\ldots$ with bases
+\begin{equation}\label{centers}
+               (u+1+h,\ v+d_r+r b z).
+\end{equation}
+In trial $r$ the shift $d_r$ has law $\omega$ conditioned to $J_j$ and the new state $y_r$ has law $P_*$ independently. Accept the first trial with $y_r\in S_{j+1}$ and $O(x)\cap(d_r+I(y_r))\ne\varnothing$. We may ignore a trial of box size above $B$. Boxes used in these trials are disjoint, since their transverse centers are separated by at least $b-2B$. The expected number of trials conditional on the past is at most $1/p$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.73cm,>=Latex,font=\small]
+\draw[->,level] (-.52,-.65)--(12.1,-.65) node[right] {$t$};
+\draw[->,level] (-.52,-.65)--(-.52,6.43) node[above] {$z$};
+\foreach \x/\y in {0/0,4.35/3,8.7/5.15}{
+ \fill[shell] (\x,\y-.46) rectangle (\x+3.1,\y+.78);
+ \draw[outward] (\x,\y-.46) rectangle (\x+3.1,\y+.78);
+ \draw[outward,very thick,->] (\x,\y+.04) .. controls (\x+1.35,\y+.68) and (\x+1.6,\y-.25) .. (\x+3.1,\y+.25);
+ \fill (\x,\y+.04) circle(1.7pt) (\x+3.1,\y+.25) circle(1.7pt);
+}
+\draw[level,dashed] (4.35,.97) rectangle (7.45,2.21);
+\node[level] at (5.9,1.58) {first trial};
+\node[outward,above] at (5.9,3.8) {second trial};
+\node[outward,above] at (10.25,5.95) {first trial};
+\draw[inward,very thick,->] (3.1,.25)--(4.35,3.04);
+\draw[inward,very thick,->] (7.45,3.25)--(8.7,5.19);
+\draw[<->] (3.1,-1.05)--(4.35,-1.05) node[midway,below] {$h$};
+\draw[<->] (7.45,-1.05)--(8.7,-1.05) node[midway,below] {$h$};
+\node[inward,left] at (3.58,2.42) {$2b z$};
+\node[inward,left] at (8.05,4.85) {$b z$};
+\end{tikzpicture}
+\caption{Projection onto depth and the direction $z$, with the gaps enlarged. Offsets in all transverse coordinates are chosen by matching the exit to the next entrance. Only the displayed multiples of $z$ remain to be crossed in the gaps.}
+\label{fig:join}
+\end{figure}
+
+At a successful trial choose $v'\in O(x)$ and $u'\in I(y_r)$ with $v'=d_r+u'$. The transverse gap from the old exit to the new entrance is exactly $rb z$. The old entrance may already have been chosen when the old box was accepted. Proposition~\ref{products} guarantees that the pair consisting of that entrance and $v'$ is still available at price zero. This is the reason for using products inside the limiting relation. Choices from compact intersections may be made by the nested-ball rule of Section~\ref{crossings}. At the very first and last boxes use any entrance or exit in the selected factor.
+
+Let $n$ be a large multiple of $k$ and take $n$ transitions, hence $n+1$ boxes. By Markov's inequality, with probability at least $p_1/2$ we succeed with at most $2n/p$ trials in total after the first box. Stop and declare failure if the budget is exceeded. On success every chosen point is in a ball of radius $C n$ in our units and the difference $w_{\rm end}-w_{\rm start}$ of the final and initial transverse coordinates in these units satisfies
+\begin{equation}\label{net}
+          \ell(w_{\rm end}-w_{\rm start})\le -a n+2B .
+\end{equation}
+Indeed, the sum of the base increments has this bound without $2B$, since $\ell(z)=0$ and each cycle contributes at most $-k a$ by~\eqref{gain}. Only the two endpoint offsets remain.
+
+\paragraph{One common environment.}
+Here are details on realizing the construction at finite $J$. Keep $n,h$ fixed. Couple each limiting compact set with its finite counterpart of the same size so the sets converge almost surely, by the representation theorem. Use independent copies of these couplings for the bounded list of trials. Sample the geometric size and the index independently as in $P_*$. Conditional on size, use the law of the coupling for that size and, given the finite compact set, the conditional law of the capped edges in the box. All spaces are standard Borel. Take the nominal bases from the construction with limiting data.
+
+This gives the correct product law on the lattice when unused edges are filled independently. Indeed, before a box is revealed its location and size use only past trials and independent auxiliary random variables. Given these, its finite edge marginal is the original product law. In the same slab all trials of size at most $B$ use disjoint boxes, even allowing rounding for large $J$. Distinct slabs have disjoint boxes by the depth margins. One can equivalently start with independent lattice edges and, on revealing a box, sample the limiting data conditionally on the finite data. No edges are inspected to test the connecting passages at this stage. In particular we need no independence between connections and crossings.
+
+On success, for each selected pair in a product choose an approximating triple from the corresponding finite set. Such triples exist with errors tending to zero almost surely. They give paths of excess at most $o_J(A)$, with entrances and exits at the prescribed locations up to $o_J(R)$ in the current norm. Indeed the end depth errors are at most $P+O(1)$ and the limiting price is zero. The $n$ connecting displacements have depth $hR+o_J(R)$ and transverse displacement $rbR z+o_J(R)$, with $r\le 2n/p$. By the simultaneous bound~\eqref{short} with $D$ a large fixed multiple of $n$, the total positive excess of the connections divided by $A$ tends to zero in probability, first as $J\to\infty$ and then as $h\downarrow0$, on the event of success. More precisely, for each fixed $h$ the probability of success with any displacement outside the tolerance $c_1 h$ tends to zero, and~\eqref{short} bounds the remaining sum by $n$ times its maximum. The connecting paths may leave the boxes.
+
+\paragraph{Contradiction.}
+For all sufficiently large $n$, the full displacement $y-x$ on success has, up to errors vanishing as $J\to\infty$,
+\[
+ \norm{x},\norm{y}\le C nR,\qquad
+ nR\le t(y-x)\le 3 nR,\qquad
+ \ell(w(y-x))\le -a n R/2 .
+\]
+The lower depth bound uses the extra box. Its normalized slope $w(y-x)/t(y-x)$ therefore lies in a fixed compact subset of $\{\ell<0\}$, independently of $n,h$. By~\eqref{wall} and~\eqref{balance} there is $c_*>0$ independent of $n,h$ such that
+\[
+                       \mu(y-x)-g(y-x)\ge c_* n A
+\]
+for all large $J$. Apply~\eqref{sim} at $L=n$ with fixed sufficiently large $D$. Choose $n$ so large that its exception has probability below $p_1/8$ and $C_D n^{\beta_1}<c_* n/2$. Thus outside that exception the excess between every such pair is at least $c_* n A/2$. For this fixed $n$, choose $h$ small and then $J$ large. With probability at least $p_1/4$ the construction gives such a pair joined at excess below $c_* n A/2$. This contradiction proves Theorem~\ref{ray}.
+\end{proof}
+
+The remaining case for this method is visible in Figure~\ref{fig:sets}. The permitted translations in~\eqref{centers} can accumulate a positive multiple of $n$ along the ray. A supporting plane containing that ray does not see this displacement. When the ray points strictly into the tangent cone of $Z$, the translations can compensate for the gain in~\eqref{net}. We do not know whether such a limiting zero set occurs in lattice first-passage percolation.
+
+\clearpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{CT} R.~Cerf and M.~Th\'eret,
+\emph{Weak shape theorem in first passage percolation with infinite passage times},
+\href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{BK} J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, \href{https://sites.math.northwestern.edu/~auffing/papers/vBK.pdf}{J.\ Appl.\ Probab.\ \textbf{22} (1985), 556--569}.
+\bibitem{GR} L.~Goldstein and Y.~Rinott, \emph{Functional van den Berg--Kesten--Reimer inequalities and their duals, with applications}, \href{https://arxiv.org/abs/1508.07267v2}{arXiv:1508.07267v2} (2015), revised version of \href{https://doi.org/10.1007/s10959-007-0068-z}{J.\ Theoret.\ Probab.\ \textbf{20} (2007), 275--293}.
+\bibitem{By} \emph{Passage through a percolation cluster}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/81725ab5a86f63fa81a0aead99e951b1d1cb4d8b/papers/bypass-v1/bypass.pdf}{Companion manuscript, version~1}.
+\bibitem{Se} \emph{Uniform bounds on fluctuations in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/74d8a15a67e51b8d9348e109743b7ae48bfbf096/papers/sections-v1/sections.pdf}{Companion manuscript, version~1}.
+\bibitem{Br} \emph{Uniform convexity of the first-passage limit shape}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/903d9cb422ff7f9f9f76d63973f99239dc36f544/papers/breadth-v1/breadth.pdf}{Companion manuscript, version~1}.
+\bibitem{Wi} \emph{Fluctuations and wandering at record distances}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/720b7667e1e74ebd5c9f1219ab0445cfa0fc44da/papers/windows-v1/windows.pdf}{Companion manuscript, version~1}.
+\bibitem{La} \emph{Fluctuations at every distance along a lattice ray}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/6a9cf5b393e1416b64610eaf1efbd2e2e0b07e80/papers/ladders-v1/ladders.pdf}{Companion manuscript, version~1}.
+\bibitem{Re} \emph{Counting changes at several prices}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/4de481e83e514d4b7f264f87dbce093fdf7f633f/papers/relays-v1/relays.pdf}{Companion manuscript, version~1}.
+\bibitem{Du} \emph{Tangent sections at fluctuation records}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/4e2b7f492cbd0fd8daca61c713b691349ff94097/papers/dual-v1/dual.pdf}{Companion manuscript, version~1}.
+\bibitem{Ty} \emph{Fluctuations for almost every direction and normal}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/b7d30aaf0da9d2fcf3380826a7fb016275dd2cc4/papers/typical-v1/typical.pdf}{Companion manuscript, version~1}.
+\bibitem{FF} L.~R.~Ford, Jr.\ and D.~R.~Fulkerson, \emph{Maximal flow through a network}, \href{https://doi.org/10.4153/CJM-1956-045-5}{Canad.\ J.\ Math.\ \textbf{8} (1956), 399--404}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -2,6 +2,14 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Matching crossings in a tangent section
+
+[Ports v1](papers/ports-v1/ports.pdf) studies the cost $F(v)$ above a supporting plane. In dimensions at least three, [Theorem A](papers/ports-v1/ports.pdf#page=2) gives three sufficient conditions for comparing fluctuations with their earlier maximum. They all allow the ratio $F(-v)/F(v)$ to be unbounded. [Theorem B](papers/ports-v1/ports.pdf#page=2) bounds the upper fluctuation exponent by $(1-\theta)/(2-\theta)$, where $\theta$ is the lower logarithmic exponent of the inradius of the symmetric section. The estimate uses two supporting planes and the uniform bound in [Bypass](papers/bypass-v1/bypass.pdf#page=2).
+
+At a fluctuation record, normalize the section to lie between two fixed balls and divide $F$ by its height. If a limiting cost vanishes along a ray, [Theorem C](papers/ports-v1/ports.pdf#page=4) says that no supporting plane of the zero set at the origin contains that ray. A [finite cut](papers/ports-v1/ports.pdf#page=10) lets us choose the exit of a crossing after we have chosen its entrance. [Sections 6–8](papers/ports-v1/ports.pdf#page=11) use this freedom to build a sequence of compatible crossings. The [example on page 5](papers/ports-v1/ports.pdf#page=5) shows why a parabolic zero set is still possible under this restriction.
+
+The [finite checks](checks/ports.py) enumerate 4,096 directed graphs and 36 stationary chains. They also check the exponent calculations. The passage estimates and the arguments about weak limits are manuscript proofs.
+
 ## Reconstructing travel costs from one evolving profile
 
 [Inside v1](papers/inside-v1/inside.pdf) asks what can be learned about a random metric by watching a single height profile evolve inside an open set. [Theorem A](papers/inside-v1/inside.pdf#page=2) gives a proposed proof of [Rahman’s Conjecture 9](https://arxiv.org/pdf/2612.22005#page=6) for the directed landscape. Even if the observer can compare heights only at equal times, the reconstruction gives the best length among paths staying inside the open set. This argument uses the directed landscape literature. The application to subsequential limits of the three-dimensional model in Theorem B also uses the proposed results of [Pulses](papers/pulses-v1/pulses.pdf) and [Midpoints](papers/midpoints-v1/midpoints.pdf).
