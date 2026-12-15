@@ -118,6 +118,8 @@ A [diagonal choice of records](docs/ShiftedSamples.md) and the tube construction
 
 [Spatial mixing](docs/SpatialMixing.md) and [convergence of product moments](docs/PairLimit.md) give [decay of the covariance](docs/FlatDecay.md). Consequently [continuum_critical_covariance](FPP3/Braids/ContinuumMixing.lean) starts with failure of every upper power below $1/3$ in the original model and concludes a [strict covariance drop](docs/CriticalCovariance.md) at two finite separations in every direction. Ruling out this drop still requires the comparison and cancellation arguments.
 
+The [path constraints](docs/BudgetPath.md) extend from any finite mesh to [all rational times](docs/RationalPaths.md). They give [geodesics at rational times](docs/RationalGeodesics.md) simultaneously for every endpoint pair, including a free terminal point.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -149,8 +151,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 336 additional modules and axiom checks of their
-787 public declarations bring the totals to 1,143 and 3,974.
+Targeted replay of 350 additional modules and axiom checks of their
+819 public declarations bring the totals to 1,157 and 4,006.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
