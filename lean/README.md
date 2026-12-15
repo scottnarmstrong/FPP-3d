@@ -186,13 +186,18 @@ The checks trust the installed toolchain and cached dependencies.
 They do not amount to an independent audit of those packages.
 
 The frozen statement has a single approved provisional body. It is
-quarantined outside the production library. On 2026-12-14 a clean compile of the
-production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/78eae730e34aa61636f8bad6ef3bdfd2d837f2cf/lean)
-passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
-modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
-and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
-Targeted replay of 409 additional modules and axiom checks of their
-1614 public declarations bring the totals to 631 and 2,530.
+quarantined outside the production library. On 2026-12-15 a clean compile of the
+production library at [67eaa1d](https://github.com/scottnarmstrong/FPP-3d/tree/67eaa1dc6b59f041474a8c6ae0d27573f94b76ac/lean)
+passed [full kernel replay](docs/replay-67eaa1d.txt) of all 533 local
+modules. After interruptions by signal 15, the replay ran in batches
+of at most 25 modules on the same freshly compiled objects. The log
+combines the compile list and the completed batches. All 589 project
+files in the build snapshot matched the Git archive. The 2,150 public
+declarations checked used at most `propext`, `Classical.choice`
+and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
+and [118 modules](docs/replay-98f0740.txt).
+Targeted replay of 98 additional modules and axiom checks of their
+380 public declarations bring the totals to 631 and 2,530.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
