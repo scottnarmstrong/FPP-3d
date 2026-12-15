@@ -181,6 +181,8 @@ The [slab exchange argument](docs/RemoteExchange.md) protects the local cost und
 
 The [finite exchange lemma](docs/UniformExchange.md) gives a common subdivision for the short steps and a gain uniform over every list of nodes in the ball. A direct kinetic estimate controls exits.
 
+The [common exchange comparison](docs/CommonExchange.md) uses one exchange pattern in all blocks for a pair of close paths. The bound involves the costs of discounted detours and a quantitative modulus of continuity.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -220,8 +222,8 @@ the earlier replay. All 420 additional modules compiled and passed kernel
 replay, including the renamed declarations in the upper-bound branch.
 The static check now rejects duplicate names across branches.
 
-Targeted replay of 230 additional modules and axiom checks of their
-1,271 public declarations bring the totals to 1,457 and 5,676.
+Targeted replay of 250 additional modules and axiom checks of their
+1,378 public declarations bring the totals to 1,477 and 5,783.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
