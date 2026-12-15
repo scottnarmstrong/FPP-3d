@@ -2,6 +2,27 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## A stationary profile for each slope
+
+[Rays v1](papers/rays-v1/rays.pdf) · [TeX](papers/rays-v1/rays.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+In a single directed limit from [Pulses](papers/pulses-v1/pulses.pdf), choose a slope $v$ before sampling. Theorem A proposes that there is a unique eternal solution of that slope, up to a constant. Starting from any profile of that asymptotic slope in the distant past gives eventual exact agreement on compact sets after adjusting the height origin. This identifies the invariant law separately for each limiting field. Uniqueness of the limiting field remains open.
+
+Theorem B gives coalescence for each prescribed direction, while the exceptional directions in a single sample have Hausdorff dimension at least one and strictly below two. From a fixed point there are three distinct rays of the same direction for a dense set of directions.
+
+Proposition 6.1 bounds the conditional density of the center height given the entire profile outside a disk and the field up to one earlier time. For a disk of radius $\sqrt{r q(r)}$, the natural height unit is $q(r)=\sqrt{\operatorname{Var}D_{0,r}(0,0)}$. The bound on the density in these units has a stretched exponential tail.
+
+Theorem C uses the probability of observing a nonconstant difference between profiles in a spatial disk as the slopes vary in a second disk. Shrinking just the first disk or just the second gives two rates. Their ratio, averaged as in Section 8, measures $(1-\kappa)/(1+\kappa)$ for each extremal growth index $\kappa$. The target ratio $11/18$ is equivalent in these tests to $7/29$. No numerical value is established.
+
+### How to check the proof
+
+* Section 3 controls the cost of excursions on both sides of two fast crossings. The saving cancels before the velocity is bounded at the selected depth.
+* Section 4 uses a time slice strictly earlier than the compact set. A finite list of positions on that slice suffices for the representation there.
+* Section 6 uses disjoint pairs of time windows. An exception on one scale can be detected outside one window on the next scale. This preserves the conditional short-interval estimate.
+* Section 7 uses a finite closed cover of the direction disk. The overlapping sets can have arbitrarily complicated boundaries.
+
+[Exact finite checks](checks/rays.py) exercise 19,683 envelope comparisons including ties, and 1,260 assignments of exceptions to windows. The proofs use [Midpoints](papers/midpoints-v1/midpoints.pdf) and the companion manuscripts there. They have not been independently reviewed or verified in Lean.
+
 ## A microscopic ball in the original metric
 
 [Spokes v1](papers/spokes-v1/spokes.pdf) · [TeX](papers/spokes-v1/spokes.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
