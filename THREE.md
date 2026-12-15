@@ -2,6 +2,21 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Fluctuations at the edge of a fast trip
+
+[Edge v1](papers/edge-v1/edge.pdf) uses an event of early arrival in a directed limit of the isotropic smooth Gaussian model. At the boundary of the region influenced by the fast trip, the cost changes on two scales. The choice of when to leave the fast path contributes a Brownian minimum of order $T^{1/3}$. Its contribution is common along a tangent segment of length $T^{2/3}$ after subtraction of a deterministic parabola. The smaller fluctuations along this segment have the ordinary scale $q(T)$. The proof uses a spatial shift on two short intervals to bound near ties between departure times.
+
+Theorem F returns to the original metric with time constant one. Point $nT$ must be reached by time $nT-Ta_n$, where $a_n$ is the unconditioned standard deviation at distance $n$. An empirical variance estimates $a_{nT}^2$ in relative error from one such sample and the known $a_n$. The empirical law of profiles along the estimated directions estimates the unconditioned joint law of relative profiles. The limit first sends $n$ to infinity for fixed $T$, then sends $T$ to infinity.
+
+Theorem G gives a test for the conjectured exponent. For pressure $p$ and positive tilt $\lambda$, the two Brownian motions at opposite edges have correlation
+
+$$
+\frac{\lambda p''(\lambda)-2p'(\lambda)}
+{\lambda p''(\lambda)+2p'(\lambda)}.
+$$
+
+Regular variation of the original pressure with index $29/7$ would give correlation $2/9$ in every limit. The converse holds too. A uniform lower bound of $1/5$ on this correlation would imply a fluctuation exponent at most $1/4$. The numerical bound and the conjecture remain open. The [checks](checks/edge.py) verify algebraic identities and powers only.
+
 ## A large spatial increment of a stationary profile
 
 [Hills v1](papers/hills-v1/hills.pdf) uses the stationary profile $H$ of [Rays](papers/rays-v1/rays.pdf) in a directed subsequential limit $D$ of the smooth isotropic Gaussian model. Write $p(a)$ for the limiting log moment per unit time at the weight $\exp(-aD_{0,t}(0,0))$. Theorem A gives the proposed identity
