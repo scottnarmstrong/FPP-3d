@@ -171,6 +171,8 @@ at near records.
 
 [Variance and changes of scale](docs/GaugeBounds.md) gives the two-sided comparison for the fluctuation scale of the limiting rational fields. The lower estimate uses a uniform chance of negative cost at near records. The upper estimate uses resampling in disjoint time intervals.
 
+[Fast paths and level selection](docs/RecordLevels.md) gives a polynomial bound on the negative logarithm of the probability of a fast confined crossing. It also simplifies the choice of the level used in the meeting argument.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -210,8 +212,8 @@ the earlier replay. All 420 additional modules compiled and passed kernel
 replay, including the renamed declarations in the upper-bound branch.
 The static check now rejects duplicate names across branches.
 
-Targeted replay of 122 additional modules and axiom checks of their
-770 public declarations bring the totals to 1,349 and 5,175.
+Targeted replay of 143 additional modules and axiom checks of their
+846 public declarations bring the totals to 1,370 and 5,251.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
