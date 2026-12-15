@@ -54,8 +54,8 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
 | [Edge v1](papers/edge-v1/edge.pdf) | [TeX](papers/edge-v1/edge.tex) · [OTS](papers/edge-v1/edge.pdf.ots) · [Report](papers/edge-v1/report.json) | 2026-12-15 07:40:37 | Pending |
-| [Hills v1](papers/hills-v1/hills.pdf) | [TeX](papers/hills-v1/hills.tex) · [OTS](papers/hills-v1/hills.pdf.ots) · [Report](papers/hills-v1/report.json) | 2026-12-15 06:31:49 | Pending |
-| [Forks v1](papers/forks-v1/forks.pdf) | [TeX](papers/forks-v1/forks.tex) · [OTS](papers/forks-v1/forks.pdf.ots) · [Report](papers/forks-v1/report.json) | 2026-12-15 06:05:53 | Pending |
+| [Hills v1](papers/hills-v1/hills.pdf) | [TeX](papers/hills-v1/hills.tex) · [OTS](papers/hills-v1/hills.pdf.ots) · [Report](papers/hills-v1/report.json) | 2026-12-15 06:31:49 | 980245 |
+| [Forks v1](papers/forks-v1/forks.pdf) | [TeX](papers/forks-v1/forks.tex) · [OTS](papers/forks-v1/forks.pdf.ots) · [Report](papers/forks-v1/report.json) | 2026-12-15 06:05:53 | 980245 |
 | [Pairs v1](papers/pairs-v1/pairs.pdf) | [TeX](papers/pairs-v1/pairs.tex) · [OTS](papers/pairs-v1/pairs.pdf.ots) · [Report](papers/pairs-v1/report.json) | 2026-12-15 05:12:09 | 980238 |
 | [Flux v1](papers/flux-v1/flux.pdf) | [TeX](papers/flux-v1/flux.tex) · [OTS](papers/flux-v1/flux.pdf.ots) · [Report](papers/flux-v1/report.json) | 2026-12-15 04:50:45 | 980236 |
 | [Tangent v1](papers/tangent-v1/tangent.pdf) | [TeX](papers/tangent-v1/tangent.tex) · [OTS](papers/tangent-v1/tangent.pdf.ots) · [Report](papers/tangent-v1/report.json) | 2026-12-15 04:26:38 | 980236 |
