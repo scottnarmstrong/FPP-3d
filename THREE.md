@@ -2,6 +2,12 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Fluctuations for almost every direction and normal
+
+[Typical v1](papers/typical-v1/typical.pdf) uses two parametrizations of the boundary. Choose a direction from the origin to the contact point, or choose the outward normal there. The proposed comparison with earlier distances holds almost everywhere in either choice, using ordinary surface measure on each unit sphere. The second choice also gives a quadratic lower bound on the tangent profile almost everywhere. In dimension three this gives $40000/879999\le\chi_-\le\chi_+\le1/3$ for the contact direction of almost every normal. For any fixed positive loss in both endpoints the exception has Hausdorff dimension strictly less than two.
+
+The [covering argument](papers/typical-v1/typical.pdf#page=7) counts sections that are very asymmetric at too many record heights. In a limiting convex graph, the troublesome slopes give multiple contact points. The troublesome positions lie on the relative boundaries of exposed faces, where the proof uses [Larman’s theorem](https://arxiv.org/pdf/1005.1082#page=6). [Section 5](papers/typical-v1/typical.pdf#page=9) gives separate bounds for the sizes of these two exceptional sets. Run [the finite checks](checks/typical.py) with `python3 checks/typical.py` from the repository root.
+
 ## Tangent sections at fluctuation records
 
 [Dual v1](papers/dual-v1/dual.pdf) removes the two power bounds on the tangent profile used in [Ladders](papers/ladders-v1/ladders.pdf). Theorem A assumes only that the costs $F(v)$ and $F(-v)$ above the tangent are comparable. Symmetry gives this on the coordinate axes. Theorem B upgrades the lower bounds on the upper exponent from [Relays](papers/relays-v1/relays.pdf) to lower bounds on the lower exponent, under the same comparison. It gives $40000/879999$ for full quadratic lower support and $56000/1879999$ with one quadratic lower bound.

@@ -1,0 +1,625 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Fluctuations for almost every direction and normal}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Fluctuations for almost every direction and normal}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\tfin}{T^{\mathrm{fin}}}
+\newcommand{\Reg}{T^*}
+
+\newcommand{\env}{\mathcal A}
+\newcommand{\high}{\mathsf H}
+\newcommand{\norm}[1]{\lvert #1\rvert_*}
+\newcommand{\size}[2]{\lvert #2\rvert_{#1}}
+\newcommand{\gap}{\mathcal N}
+\newcommand{\vol}{\mathcal L^m}
+\newcommand{\B}{\mathbb B}
+\newcommand{\grad}{\nabla}
+\newcommand{\bbS}{\mathbb S}
+\newcommand{\pr}{\mathsf P}
+\newcommand{\sym}{\mathcal S}
+\newcommand{\rec}{\mathcal R}
+\newcommand{\area}{\mathcal H}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Fluctuations for almost every direction and normal\par}
+\end{center}
+
+\begin{abstract}
+We study lattice first-passage percolation with independent edge times of a useful law and a supercritical proportion of finite edges. We compare fluctuations at a prescribed distance with their maximum up to that distance, with an arbitrarily small power loss. We give an argument for almost every direction of travel and a separate one for the contact direction of almost every supporting normal. In dimension three the second statement gives a lower fluctuation exponent strictly greater than $1/22$ and an upper exponent at most $1/3$. The comparison uses estimates from companion papers. The new step is a covering argument that measures how often the two sides of a tangent section can be very different at scales selected by the fluctuations.
+\end{abstract}
+\tableofcontents
+
+\section{Results}
+
+Let $d\ge2$ and $m=d-1$. Use independent edge times on the unoriented edges of $\Z^d$ with common law $\nu$ on $[0,\infty]$. With $a=\inf\supp\nu$, assume
+\begin{equation}\label{law}
+ \nu([0,\infty))>p_c,\qquad
+ \nu(\{a\})<
+ \begin{cases}
+  p_c & a=0,\\
+  \vec p_c & a>0.
+ \end{cases}
+\end{equation}
+The thresholds are for bond and oriented bond percolation. The second condition is usefulness.
+
+Let $T(x,y)$ be the infimum of path times from $x$ to $y$. For a sufficiently large fixed $B$ let $x^*$ be the nearest site to $x$ on the infinite cluster of edges with times at most $B$, using lattice distance and lexicographic ties. Define $x^{\rm fin}$ in the same way using all finite edges and put
+\[
+          \Reg_z=T(0^*,z^*),\qquad \tfin_z=T(0^{\rm fin},z^{\rm fin}).
+\]
+For a law on $[0,\infty)$ the second time equals $T(0,z)$. Write $\mu$ for the time constant, given on lattice vectors by $\lim_{k\to\infty}\E\Reg_{k z}/k$. See Cerf and Th\'eret~\cite{CT} and~\cite{By} for the regularization. We use strict convexity and differentiability of the norm from~\cite{Br,By}.
+
+Take $\mu(e)=1$ and write $g=\nabla\mu(e)$. There are two ways to specify $e$ by a point of the Euclidean unit sphere $\bbS^m$,
+\begin{equation}\label{choices}
+       u=\frac{e}{|e|}\quad\text{or}\quad
+       \omega=\frac{g}{|g|}.
+\end{equation}
+The first specifies a direction of travel. The second specifies the outward normal at the contact point $e$ on the limit shape. Each choice gives a unique point. We use ordinary surface measure on each sphere. For a general strictly convex body with $C^1$ boundary the two resulting measures on the boundary need not be equivalent.
+
+Using a fixed nearest-site rounding set
+\[
+   z_n=\ce{ne},\qquad a_e(n)=\svar{\Reg_{z_n}},\qquad
+   Q_e(n)=\sup_{1\le t\le n}(1+a_e(t)).
+\]
+Write $\chi_-,\chi_+$ for the lower and upper limits of $\log a_e(n)/\log n$.
+
+\begin{main}\label{normal}
+Assume~\eqref{law} in dimension three. For almost every normal $\omega$,
+\begin{equation}\label{interval}
+               \frac1{22}<\frac{40000}{879999}
+                 \le\chi_-\le\chi_+\le\frac13 .
+\end{equation}
+For $Y_n=\Reg_{z_n}$ or $\tfin_{z_n}$ and every $\alpha<40000/879999$,
+\begin{equation}\label{spread}
+             \lim_{n\to\infty}\sup_{c\in\R}
+                 \PP\{|Y_n-c|\le n^\alpha\}=0 .
+\end{equation}
+For each $\epsilon>0$ the conclusions with lower endpoint $40000/879999-\epsilon$ and upper endpoint $1/3+\epsilon$ hold outside a set of normals of Hausdorff dimension strictly less than two.
+\end{main}
+
+The endpoints in~\eqref{interval} agree with the bounds of~\cite{Re} under two-sided quadratic growth at a prescribed direction. We only need a quadratic lower bound at the typical normal. The asymmetry of the shape presents a separate difficulty.
+
+\begin{main}\label{anti}
+Assume~\eqref{law} in any $d\ge2$. Both for almost every $u$ and for almost every $\omega$, for every $\eta>0$ and either choice of $Y_n$,
+\begin{equation}\label{band}
+       \lim_{n\to\infty}\sup_{c\in\R}\PP\{|Y_n-c|\le n^{-\eta}Q_e(n)\}=0.
+\end{equation}
+For $1\le b<\infty$ and all sufficiently large $n$,
+\begin{equation}\label{mean}
+   n^{-\eta}Q_e(n)\le \E\Reg_{z_n}-\mu(z_n)
+            \le \|\Reg_{z_n}-\mu(z_n)\|_{L^b}
+            \le n^\eta Q_e(n).
+\end{equation}
+For fixed $\eta$ the two exceptional sets in~\eqref{band} and~\eqref{mean} can be taken to have Hausdorff dimension strictly less than $m$.
+\end{main}
+
+In particular $Q_e$ and the mean error have exponents $\chi_-,\chi_+$ in both assertions. The same exponents hold for $\svar{\tfin_{z_n}}$ under the moment condition of~\cite[(1.5)]{By}, since then the difference of the times is bounded in $L^2$. The condition is $\E\min(\tau_1,\ldots,\tau_{2d})^2<\infty$ for independent samples from a law on $[0,\infty)$, and $\E[\tau^2\mid\tau<\infty]<\infty$ otherwise.
+
+\subsection{The geometric issue}
+
+On $\ker g$ set
+\[
+ F_e(v)=\mu(e+v)-1,\qquad
+ E_s(e)=\{v:F_e(v)+F_e(-v)\le s\}.
+\]
+The comparison in~\cite[Theorem A]{Du} assumed $F_e(-v)\le C F_e(v)$ near zero. We will need this only on a selection of section boundaries. We show that among the heights used in the proof there, a very small fraction can have
+\begin{equation}\label{bad}
+             F_e(v)\le b_0 s\quad\text{at some }v\in\partial E_s(e)
+\end{equation}
+if $b_0$ is sufficiently small. The boundary is relative to $\ker g$.
+
+In coordinates scaled to the section, a limit of~\eqref{bad} as $b_0\to0$ gives a supporting plane touching at two distinct points. This is exceptional in the space of slopes by differentiability of a convex conjugate. For the space of velocities it matters where the first point is on the face. The availability of many records at smaller heights puts it on the relative boundary. We then apply a theorem of Larman~\cite{L,DL}.
+
+Neither null set argument alone controls how often a given point can have a very asymmetric section. The main work is to arrange coverings at different heights that can be used successively, even when the sections are very eccentric. Each covering uses disjoint sets on the velocity side. To count normals we give each set a weight comparable to the volume of its gradient image after a fixed enlargement.
+
+The exceptional normals considered in~\cite{Bo} concern the probability of a fast trip and use a different estimate on the shape. Here we rely on the fluctuation and section estimates of~\cite{By,Wi,Du} and the count in~\cite{Re}. No assertion is made about equality of $\chi_-$ and $\chi_+$.
+
+\section{Which heights are needed?}\label{heights}
+
+We specify the inputs from the comparison with earlier distances. We use arrays for a fixed direction and an integer $J$ with $2^{J-1}<n\le2^J$. All estimates below are uniform in this range and in $e$. Put
+\[
+             \env_e(r)=\sup_{1\le t\le r}(r/t)^\rho(1+a_e(t))
+\]
+for a sufficiently small fixed $\rho>0$. By~\cite[Theorem C]{La}, for some $\beta<1$,
+\begin{equation}\label{growth}
+        (r/t)^\rho\le\env_e(r)/\env_e(t)\le C(r/t)^\beta
+                        \qquad(1\le t\le r).
+\end{equation}
+
+\subsection{Records}
+
+We use exactly the heights $s_i$, amplitudes $A_i$ and records of~\cite[\S2]{Du}. To recall the definition, cap the edge times at $H=(\log(2+2^{8J}))^5$, denote the resulting metric by $T_H$ and put $R_i=2^i$,
+\begin{align*}
+ B_{ik}&=H^2+\sup_{\substack{R_i/2\le u\le R_i\\
+                       v\in E_{2^{-k}}(e)/16}}
+          \ps{\left(T_H(0,\ce{u(e+v)})-g(\ce{u(e+v)})\right)_+},\\
+ A_{ik}&=\max_{0\le l\le i}2^{\rho(i-l)}B_{lk}.
+\end{align*}
+The norm $\ps{Y}$ is the least $b>0$ with $\E\exp(|Y|/b)\le2$, with value zero for the zero variable. Use the least $k\ge0$ for which $A_{ik}\ge M 2^{i-k}$ with the fixed large $M$ of~\cite{Wi}. Set $s_i=2^{-k}$ and $A_i=A_{ik}$. A record means $A_i=B_{ik}$.
+
+With $\gamma>0$ fixed sufficiently small and $0<\rho<\gamma/8$, the inputs we use for $\gamma J/4\le i\le J$ are
+\begin{align}
+  s_i&\asymp A_i/R_i,\qquad A_i\asymp\env_e(R_i),\qquad
+   R_i^\gamma\le A_i\le C H^4\sqrt{R_i},\label{balance}\\
+ A_i&\le2 A_{i-1},\qquad
+ A_i\le2^\rho A_{i-1}\quad\text{off records}.\label{successive}
+\end{align}
+The heights are nonincreasing and dyadic. By~\eqref{growth}--\eqref{balance} each height occurs at most a bounded number of times, and the heights are in $[2^{-J},2^{-cJ}]$ for all large $J$.
+
+By~\cite[Theorem C and (2.4)]{Du}, at each record $i$ there is the two-sided inclusion
+\begin{equation}\label{large}
+      c(t/s_i)^\alpha E_{s_i}(e)\subset E_t(e)
+        \subset C(t/s_i)^{1-\alpha} E_{s_i}(e)\qquad(s_i\le t\le1)
+\end{equation}
+with $0<\alpha<1/2$. Indeed $a_e(R_i)\ge c A_i$ at a record and changing height by a fixed factor gives comparable sections by convexity.
+
+For $\kappa>0$ let $\rec_J$ be the records $i$ in the given range for which
+\begin{equation}\label{rich}
+       \#\{\text{records in }[i,i+j]\}\ge\kappa(j+1)
+                                   \qquad(0\le j\le J-i).
+\end{equation}
+At these records, reducing $\alpha$ if necessary, we have
+\begin{equation}\label{small}
+       E_{2^{-j}s_i}(e)\subset C 2^{-\alpha j} E_{s_i}(e)
+                          \qquad(0\le j\le J-i).
+\end{equation}
+In fact the proof of~\cite[Proposition 8.1]{Wi} bounds every width at $s_{i+j}$ relative to the width at $s_i$ by $C2^{-c l}$, where $l$ counts the records in $(i,i+j]$. This is the estimate before substituting the amplitude ratio there. Now use~\eqref{rich} and $s_{i+j}\ge c 2^{-j}s_i$ by~\eqref{balance} and~\eqref{growth}.
+
+\subsection{The required frequency estimate}
+
+Here is the geometric assertion to be proved. The constants in the definition of $\rec_J$ are held fixed.
+\begin{proposition}\label{freq}
+For each $\tau>0$ there is $b_0>0$ such that outside exceptional sets of Hausdorff dimension strictly less than $m$ in the two spheres~\eqref{choices}, for all sufficiently large $J$,
+\begin{equation}\label{count}
+         \#\{i\in\rec_J:\text{\eqref{bad} holds at }s_i\}<\tau J .
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{anti} assuming Proposition~\ref{freq}]
+First fix $0<\eta<\gamma/4$, $0<\rho<\eta/8$ and $\kappa=\tau=\eta/64$. By~\eqref{balance}--\eqref{successive} there are at least $\gamma J/2$ records in the range, for large $J$. Indeed $\log_2 A_J\ge\gamma J$, the initial value on the logarithmic scale is at most $\gamma J/8+o(J)$ and nonrecords contribute at most $\rho J$ to the increase.
+
+Start the interval of interest at the first of the last $q=\lfloor\eta J/4\rfloor$ records and end it at $J$. On this interval
+\begin{equation}\label{size}
+                    A_i\ge2^{-\rho J-q} A_J\ge c n^{-\eta/2} Q_e(n).
+\end{equation}
+Given any marked subset of the interval, scan from the left. If every interval beginning at the current position has marked fraction at least $\kappa$, retain the position and advance one. Otherwise discard a violating interval beginning there and continue after it. The retained positions are marked and at most $\kappa J$ marked positions are lost.
+
+First mark the records to see that at least $q-\kappa J$ of them belong to $\rec_J$. Next mark just those in $\rec_J$ for which~\eqref{bad} fails. By~\eqref{count}, applying the scan again gives at least $q-2\kappa J-\tau J$ positions $i$ with the property
+\begin{equation}\label{usable}
+  \#\{\text{marked positions in }[i,i+j]\}\ge\kappa(j+1)
+                                   \qquad(0\le j\le J-i).
+\end{equation}
+We can omit the last four indices as starting positions. This still leaves a positive multiple of $J$ positions to test.
+
+We verify that the argument of~\cite[\S\S7--8]{Du} applies. At each retained $i$ take as $k(j)$ in the descent there the $\lfloor\kappa\theta j/2\rfloor$-th \emph{marked} position strictly after $i$, where $\theta$ is chosen as in~\cite[(7.4)]{Du}. The indices are used only for sufficiently large $j$. By~\eqref{usable}, $k(j)\le i+\theta j$. Also $s_{k(j)}\ge c2^{-\theta j}s_i$, and for $j=\lfloor\lambda j'\rfloor$ with the fixed $\lambda<1$ there, the number of records in $(k(j),k(j')]$ is at least the difference of the two ordinals, hence at least $c j'$. These are all three bounds of~\cite[(7.5)]{Du}.
+
+For each selected $k=k(j)$ we have $F_e\ge b_0 s_k$ on $\partial E_{s_k}(e)$. Thus for $t=g(x)>0$ with $P_k(x)$ the gauge of $x-t e$ in $E_{s_k}(e)$,
+\[
+               \mu(x)-g(x)\ge b_0 s_k P_k(x)
+                       \qquad(P_k(x)\ge t)
+\]
+by convexity on rays. This is~\cite[(7.2)]{Du}, the only use there of the comparison of the two sides. In particular, the other support estimate~\cite[(7.3)]{Du} counts \emph{all} records between the selected ones and is valid unchanged.
+
+Consequently~\cite[Proposition 7.1 and (8.2)]{Du} give the independent slab tests at the retained $i$, with amplitudes bounded below by~\eqref{size}. The covariance estimate there gives, for any fixed $\epsilon>0$, an upper bound $\epsilon+C_\epsilon J^{-1/2}$ on the mass of any interval of length $\min_i A_i$ for the capped time. Here $C_\epsilon$ may depend on $b_0$. Transfer to the two projected times as in~\cite[\S8]{Du} gives~\eqref{band}. For the lower bound on the mean use the same conclusion with a smaller band exponent and take $\rho$ sufficiently small in the two-row comparison of~\cite[\S7.1]{La}, as in the proof of~\cite[Theorem A]{Du}. For each target $\eta$ this needs only finitely many choices of parameters. The upper moment estimate uses~\eqref{balance} and the tail estimate~\cite[(2.6)]{Du}. This proves the dimension assertion at fixed $\eta$. Taking a sequence of positive $\eta$ decreasing to zero gives the almost everywhere assertions.
+\end{proof}
+
+\section{Coordinates for the covering}\label{charts}
+
+Up to permuting and reflecting coordinates, take
+\[
+           f(x)=\mu(1,x),\qquad e=(1,x)/f(x),
+           \qquad p(x)=\nabla f(x),\qquad x\in[-1,1]^m .
+\]
+These charts cover all directions. Use $f$ on all of $\R^m$. It is strictly convex, continuously differentiable and globally Lipschitz. Thus $p$ is injective. The coordinates of the supporting form are
+\[
+                 g=(f(x)-p(x)\cdot x,p(x)).
+\]
+The intercept as a function of $p$ is Lipschitz on the image of the chart. Indeed the two supporting inequalities bound its variation by $\sqrt m$ times the variation in $p$. As $|g|$ is bounded below, $\omega$ is Lipschitz in $p$ on this image. Also $u$ is Lipschitz in $x$. We will bound Hausdorff dimension separately in the $x$ and $p$ coordinates.
+
+Let $\B$ denote the closed Euclidean unit ball in $\R^m$. Put
+\begin{equation}\label{chart}
+     G_x(v)=f(x+v)-f(x)-p(x)\cdot v,\qquad
+     S_s(x)=\{v:G_x(v)+G_x(-v)\le s\}.
+\end{equation}
+On compact sets of base points these bodies contain $c s\B$ and their diameters tend uniformly to zero as $s\downarrow0$. This follows from the Lipschitz bound and strict convexity, using compactness on each sphere of fixed positive radius.
+
+\begin{lemma}\label{change}
+Let $P v=(0,v)-(p(x)\cdot v)e$. This linear isomorphism onto $\ker g$ satisfies
+\[
+             c E_s(e)\subset P S_s(x)\subset C E_s(e)
+\]
+for small $s$, uniformly on the chart. If~\eqref{bad} holds, there is $v$ with
+\begin{equation}\label{cheap}
+   c\le \inf\{b\ge0:v\in b S_s(x)\}\le C,\qquad G_x(v)\le C b_0 s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The operator norms of $P$ and its inverse are uniformly bounded. For small $v$ put $r(v)=f(x)+p(x)\cdot v$. Then $c\le r(v)\le C$ and
+\begin{equation}\label{identity}
+                       G_x(v)=r(v)F_e(P v/r(v)).
+\end{equation}
+For $v\in S_s(x)$ use~\eqref{identity} at $v,-v$ and convexity to shrink both arguments to $\pm P v/C$ with a common constant. This places $P v/C$ in $E_s(e)$. Conversely for $w\in E_s(e)$ use~\eqref{identity} at $\pm c P^{-1}w$ with $c$ small. Finally if $w$ witnesses~\eqref{bad}, take
+\[
+                v=\frac{f(x)P^{-1}w}{1-p(x)\cdot P^{-1}w}.
+\]
+Then $P v/r(v)=w$, and the comparison of the two bodies gives~\eqref{cheap}.
+\end{proof}
+
+\subsection{The two systems of units}
+
+At any record with base $x$ and height $s$ choose an invertible linear map $L$ with
+\begin{equation}\label{john}
+                  L\B\subset S_s(x)\subset C_m L\B .
+\end{equation}
+For instance take the columns first to maximize the absolute determinant among vectors of $S_s(x)$, then divide them by $\sqrt m$. In those original coordinates the body contains the unit ball of the sum norm and lies in the unit cube. In the rest of the proof the datum $(x,s,L)$ includes the record and array from which it was chosen. To it associate the two maps
+\begin{equation}\label{matrices}
+                   L_1=L,\qquad L_2=s L^{-T}
+\end{equation}
+and the two coordinates $\pi_1(x)=x$, $\pi_2(x)=p(x)$. In the corresponding units the function
+\[
+                    H(z)=G_x(L z)/s
+\]
+is nonnegative, convex and has
+\begin{equation}\label{gradient}
+                   \nabla H(z)=L_2^{-1}\big(p(x+L z)-p(x)\big).
+\end{equation}
+The normalization is illustrated in Figure~\ref{fig:units}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.18cm,y=.96cm,>=Latex,font=\small]
+\draw[level,->] (-2.25,0)--(2.4,0);
+\draw[level,->] (0,-1.45)--(0,1.56);
+\draw[outward,very thick,fill=shell,fill opacity=.72] (0,0) ellipse (1.8 and .72);
+\fill (0,0) circle(1.7pt) node[above right] {$x$};
+\draw[outward,<->] (0,-.96)--(1.8,-.96) node[midway,below] {$a$};
+\draw[outward,<->] (-.45,0)--(-.45,.72) node[midway,left] {$b$};
+\begin{scope}[xshift=6.9cm]
+\draw[level,->] (-2.25,0)--(2.4,0);
+\draw[level,->] (0,-1.45)--(0,1.56);
+\draw[inward,very thick,fill=inward,fill opacity=.09] (0,0) ellipse (.53 and 1.325);
+\fill (0,0) circle(1.7pt);
+\draw[thin,level] (.06,.06)--(.93,.65) node[right,black] {$p(x)$};
+\draw[inward,<->] (0,-.44)--(.53,-.44) node[right] {$s/a$};
+\draw[inward,<->] (-.93,0)--(-.93,1.325) node[midway,left] {$s/b$};
+\end{scope}
+\end{tikzpicture}
+\caption{For a section with principal radii $a,b$, the corresponding units in slope space have radii $s/a,s/b$. We will obtain a lower bound for the volume occupied by slopes. Their set need not contain a ball centered at $p(x)$ in the indicated units.}
+\label{fig:units}
+\end{figure}
+
+
+\begin{lemma}\label{units}
+The following estimates hold uniformly for sufficiently small record heights $s$, with the threshold allowed to depend on a fixed $D\ge1$.
+\begin{enumerate}
+\item On $D\B$ both $H$ and $|\nabla H|$ are bounded by $C_D$.
+\item If $x'\in x+L D\B$, then
+\begin{equation}\label{nearby}
+                   c_D L\B\subset S_s(x')\subset C_D L\B .
+\end{equation}
+If $(x',t,L')$ is another record with $t\le s$, then for $j=1,2$,
+\begin{equation}\label{nested}
+                    L'_j\B\subset C_D(t/s)^\alpha L_j\B .
+\end{equation}
+\item There is a fixed $D_0\ge1$ such that
+\begin{equation}\label{vol}
+        \vol\big(\pi_j(x+L D_0\B)\big)\ge c|\det L_j|\qquad(j=1,2)
+\end{equation}
+where $\vol$ denotes Lebesgue measure on $\R^m$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Lemma~\ref{change} transfers~\eqref{large} to $S_s(x)$ up to constants. Thus $L(2D+1)\B\subset S_{C_D s}(x)$ for a fixed sufficiently large $C_D$. This bounds $H$ and hence by convexity its gradient on $D\B$.
+
+Write $x'=x+L z$, $|z|\le D$. In the original units of $(x,s,L)$, the sum defining $S_s(x')$ divided by $s$ is
+\[
+                       H(z+v)+H(z-v)-2H(z)
+\]
+for displacement $L v$. The gradient bound gives the lower inclusion in~\eqref{nearby}. For the upper one, by convexity
+\[
+         H(z+v)+H(z-v)\ge 2H(v/2)+2H(-v/2)-2H(-z).
+\]
+The right hand side tends uniformly above any fixed level as $|v|$ increases. Indeed $H(w)+H(-w)\ge1$ on $|w|=C_m$ by~\eqref{john}, so use linear growth beyond that sphere. This proves~\eqref{nearby}. Use~\eqref{large} at $x'$ from $t$ to $s$ and~\eqref{nearby} to get both
+\[
+        c_D(t/s)^{1-\alpha}L\B\subset L'\B
+                           \subset C_D(t/s)^\alpha L\B.
+\]
+Taking polars and multiplying by $t$ gives~\eqref{nested} in the other units.
+
+For~\eqref{vol} only the gradient image requires proof. The convex hull of $\nabla H(C_m\B)$ has width at least $1/C_m$ in every direction. This follows by testing the two gradients at $\pm C_m v$ against a unit vector $v$, since the sum of the two values of $H$ is at least one and $H(0)=0$. This bounded convex hull contains a ball $p_0+2c\B$ with $c>0$ uniform. For example, choose successive vertices of a simplex at distance at least $1/(2C_m)$ from the affine span of the previous vertices. The volume is bounded below and all face areas are bounded above.
+
+The supports at points of $C_m\B$ have intercepts bounded below by $-C$. Taking convex combinations gives, for $q\in p_0+c\B$,
+\[
+                       H(v)-q\cdot v\ge c |v|-C .
+\]
+Thus $H(v)-q\cdot v$ attains a minimum in a fixed ball $D_0\B$, and $\nabla H$ takes the value $q$ there. Use~\eqref{gradient} to obtain~\eqref{vol}.
+\end{proof}
+
+All volume estimates below use ordinary Lebesgue measure on one copy of $\R^m$ at a time. We abbreviate $|\det L_j|$ by $w_j$. The estimates hold for any choice of the normalizing matrices satisfying~\eqref{john}.
+
+\section{Rare positions inside a fixed ball}\label{rare}
+
+We first prove a local statement. In a ball of fixed size in the units at one record, we consider all points satisfying~\eqref{bad} at records of the same height. We allow different arrays for these points, keeping $\rho,\gamma,\kappa,M$ fixed. For $r>0$ write $[A]_r$ for the open $r$-neighborhood of a set $A$.
+
+\begin{lemma}\label{smallset}
+Fix $D\ge1$ and $\epsilon>0$. There exist $\delta,b_0>0$, $s_0>0$ and an integer $l_0$ with the following property. At a record $(x,s,L)$, $s\le s_0$, take the set $Y$ of $x'\in x+L D\B$ in the chart which have a record $i\in\rec_J$ of height $s$ with $J-i\ge l_0$ and satisfying~\eqref{bad}. Then, for $j=1,2$,
+\begin{equation}\label{null}
+      \vol\left(\left[L_j^{-1}\big(\pi_j(Y)-\pi_j(x)\big)\right]_\delta\right)
+                                      \le\epsilon .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose this fails along a sequence with $\delta,b_0,s_0\downarrow0$, $l_0\to\infty$ and one fixed choice of $j$. By Lemma~\ref{units} take a subsequence so that the normalized functions $H$ converge uniformly on compact sets to a finite convex function $H_\infty$.
+
+Consider the pairs
+\[
+           (z,q)=\big(L^{-1}(x'-x), L_2^{-1}(p(x')-p(x))\big),
+                                \qquad x'\in Y.
+\]
+They stay in a compact set and $q=\nabla H(z)$. Let $K$ be the set of all subsequential limits of these pairs, allowing $x'$ to vary. It is compact, and every open neighborhood of $K$ contains all the pairs for all sufficiently late members of the sequence.
+
+For a pair $(z,q)\in K$, pass to a realizing subsequence. By Lemma~\ref{change} applied at $x'$ and~\eqref{nearby}, the normalized cheap displacements have length between two fixed positive constants. Passing to a further subsequence gives a displacement $v$ with $c_D\le|v|\le C_D$ such that
+\begin{equation}\label{touch}
+ \begin{split}
+   H_\infty(w)&\ge H_\infty(z)+q\cdot(w-z)\qquad(w\in\R^m),\\
+   H_\infty(z+v)&=H_\infty(z)+q\cdot v .
+ \end{split}
+\end{equation}
+These follow by passing to the support inequalities and to~\eqref{cheap} after subtracting the tangent at $z$.
+
+In addition,
+\begin{equation}\label{extreme}
+           H_\infty(z+w)+H_\infty(z-w)>2H_\infty(z)
+                                     \qquad(w\ne0).
+\end{equation}
+Indeed, for each fixed integer $r\ge1$,~\eqref{small} holds at $x'$ up through $r$ for all late members. Lemma~\ref{change} and~\eqref{nearby} give
+\[
+                  S_{2^{-r}s}(x')\subset C_D 2^{-\alpha r} L\B .
+\]
+Given $w\ne0$, take $r$ so large that $C_D2^{-\alpha r}<|w|$. The difference on the two sides of~\eqref{extreme} is at least $2^{-r}$ by passage to the limit.
+
+\paragraph{Projection to slopes.}
+Choose a ball $B_*$ large enough that all $z,z+v$ above lie in its interior, and put
+\[
+                     H^*(p)=\max_{w\in B_*}\{p\cdot w-H_\infty(w)\}
+\]
+using a closed ball. For every $q$ in the second projection of $K$ the maximum is attained at two distinct points by~\eqref{touch}. They both belong to the subdifferential of $H^*$ at $q$. The projection thus has measure zero. Indeed $H^*$ is convex and Lipschitz, and at least one of its coordinate derivatives fails to exist at each such $q$. Use one-dimensional convexity on lines and Fubini.
+
+\paragraph{Projection to positions.}
+In $\R^{m+1}$ take the compact convex body
+\[
+                \{(w,t):w\in B_*,\ H_\infty(w)\le t\le T\},
+                        \qquad T>\max_{B_*}H_\infty .
+\]
+By~\eqref{touch} the point $(z,H_\infty(z))$ lies on a proper exposed face containing at least two points. It cannot be in the relative interior of that face by~\eqref{extreme}, since then a nontrivial segment in the face would have it as midpoint. By Larman's theorem~\cite{L}, in the form of~\cite[Theorem 2.16]{DL}, the union of the relative boundaries of the proper exposed faces has zero $m$-dimensional Hausdorff measure. Projection onto the first $m$ coordinates is Lipschitz. Thus the first projection of $K$ also has measure zero.
+
+For either choice, the projection is compact and its neighborhoods have volume tending to zero. This contradicts the assumed failure of~\eqref{null}.
+\end{proof}
+
+For the estimate in slope space the proof only used~\eqref{touch}. The future records in~\eqref{rich} served to establish~\eqref{extreme} for the position estimate.
+
+
+\section{Coverings at successive heights}\label{pack}
+
+We prove Proposition~\ref{freq}. Work on one chart and fix $j=1$ or $2$. We measure covering costs in that projection throughout.
+
+\subsection{Packing at one height}
+
+At a fixed small height $t$, two record ellipsoids $x+L\B$ and $x'+L'\B$ that meet have comparable shapes in the sense that
+\[
+                        c L\B\subset L'\B\subset C L\B .
+\]
+Apply~\eqref{nearby} at the point of intersection with each center in turn. The same holds for intersection after any fixed enlargement, with constants depending on the enlargement. In particular any family of disjoint unit ellipsoids at this height has bounded overlap after a fixed enlargement. Indeed all the ellipsoids whose enlargements contain a given point have comparable shapes and lie in a fixed multiple of any one of them around that point. Use disjointness and volume.
+
+For any collection of centers at this height choose a maximal disjoint family of unit ellipsoids centered there. It is finite, since $S_t(x)$ contains $c t\B$ and the chart is bounded. The selected ellipsoids, enlarged by a fixed factor $D\ge1$, cover all the centers. Fix this $D$ from now on.
+
+Let the selected records be $(x_a,t,L^a)$. For any region containing the images $\pi_j(x_a+L^a D_0\B)$, the sum of the weights $w_j^a$ is at most a fixed multiple of the volume of the region. This follows by~\eqref{vol} and bounded overlap. For $j=2$ we use that $p$ is injective, so bounded overlap carries over to the images. We do not require disjointness of centered ellipsoids in slope space.
+
+\subsection{One step of the covering}
+
+Let $\epsilon>0$ be small and take $\delta,b_0,s_0,l_0$ from Lemma~\ref{smallset} with this $D$, decreasing $\delta,s_0$ if necessary. At each dyadic height $t\le s_0$ let $\mathcal B_t$ be all points of the chart which satisfy~\eqref{bad} at some record $i\in\rec_J$ of height $t$ with $J-i\ge l_0$, allowing any $J$.
+
+For a record $(x,s,L)$, a point $z\in\R^m$ and the fixed projection, consider the set of chart points $x'$ satisfying
+\begin{equation}\label{parent}
+       x'\in x+L D\B,\qquad
+       \pi_j(x')\in z+\delta L_j\B .
+\end{equation}
+Assign it cost $\delta^m w_j$. The second condition permits a center different from $\pi_j(x)$. The whole chart serves as an initial set of cost one.
+
+\begin{lemma}\label{step}
+Let $t\le 2^{-K}s$ be dyadic, with $K$ sufficiently large depending on $\delta$. The part of~\eqref{parent} in $\mathcal B_t$ can be covered by sets of the same form at height $t$ with total cost at most $C\epsilon$ times the original cost. The constant $C$ is independent of $\epsilon,\delta,K$. This holds also for the initial set at any dyadic $t\le s_0$.
+\end{lemma}
+\begin{proof}
+At height $t$ take the maximal family from the preceding subsection among the points in question, using one witnessing record for each point. For each selected center $x_a$,
+\begin{equation}\label{inside}
+                 \pi_j(x_a+L^a D_0\B)\subset z+2\delta L_j\B .
+\end{equation}
+Indeed, by Lemma~\ref{units} at $x_a$ the image lies in $\pi_j(x_a)+C L^a_j\B$. Use~\eqref{nested} from the parent to this center, taking $K$ with $C'2^{-\alpha K}\le\delta$. Thus the packing estimate gives
+\begin{equation}\label{mass}
+                      \sum_a w_j^a\le C \delta^m w_j .
+\end{equation}
+For an initial step all the enlarged images lie in a fixed ball and the bound is $C$ instead.
+
+Inside each $x_a+L^a D\B$ apply Lemma~\ref{smallset}. The projected centers of $\mathcal B_t$ in this region, in units of $L^a_j$, have a $\delta$-neighborhood of volume at most $\epsilon$. A maximal $\delta$-separated selection has at most $C_m\epsilon\delta^{-m}$ elements, by disjointness of the balls of radius $\delta/2$. Balls of radius $\delta$ at these points cover the projected centers. Together with the restriction to $x_a+L^a D\B$ they define sets of the form~\eqref{parent} of total cost at most $C_m\epsilon w_j^a$. Sum and apply~\eqref{mass}.
+\end{proof}
+
+\subsection{From a prescribed list to a frequency}
+
+For indices $k_1<\cdots<k_l$ with $2^{-k_1}\le s_0$ and gaps at least $K$, the projected points of
+\[
+                        \bigcap_{a=1}^l \mathcal B_{2^{-k_a}}
+\]
+have a covering by the final projected ellipsoids of total volume at most $C(C_1\epsilon)^l$. Indeed iterate Lemma~\ref{step}. Each cost at the end agrees with the volume up to the volume of $\B$. The constant $C_1$ is fixed before $\epsilon$.
+
+Let $B$ be the uniform bound on the number of occurrences of one dyadic height from~\eqref{growth}--\eqref{balance}. If~\eqref{count} fails at a large $J$, discard the last $l_0$ indices. At least $\xi J$ distinct $k\le J$, $\xi=\tau/(2B)$, then have the chart point in $\mathcal B_{2^{-k}}$. All relevant heights are at most $s_0$ by~\eqref{balance}. Some residue class modulo $K$ contains at least $\xi J/K$ such $k$. Within that class all gaps are at least $K$ and there are at most $2^{1+J/K}$ choices of the subset. Consequently the projection of all these failures admits a covering of total volume at most
+\begin{equation}\label{exp}
+             C K\,2^{1+J/K}(C_1\epsilon)^{\xi J/K}
+                         \le C_K 2^{-c J/K}.
+\end{equation}
+Choose $\epsilon$ so small that $2(C_1\epsilon)^\xi<1$ and then fix the parameters of Lemmas~\ref{smallset} and~\ref{step}. The choice of a residue class keeps the factor $1/K$ in both exponents of~\eqref{exp}.
+
+Each final ellipsoid contains a ball of radius $c\delta 2^{-J}$. For $L_1$ use $S_t(x)\supset c t\B$ and~\eqref{john}, and for $L_2$ use that $S_t(x)$ is bounded. Cover each by cubes of side $c'\delta 2^{-J}$ whose total volume is at most a constant times its own. For instance the cubes of a grid meeting the ellipsoid lie in its doubled copy about the center. For sufficiently small $\zeta>0$ the sum of the $(m-\zeta)$-powers of their diameters is bounded by
+\[
+                     C_{K,\delta}2^{\zeta J-cJ/K}.
+\]
+It is summable in $J$. Taking the union over all $J$ beyond a threshold and then sending the threshold to infinity proves the Hausdorff dimension bound for failures infinitely often. This argument uses coverings only and does not require measurability of the chosen records as functions of the direction. Apply the Lipschitz maps of Section~\ref{charts} and take the finite union over charts. This completes the proof of Proposition~\ref{freq}. \qed
+
+\section{The exponents for typical normals}\label{last}
+
+We first give the elementary convex estimates used to pass from a normal to a lower bound on the shape. Write
+\[
+                   \mu^*(y)=\max_{\mu(x)\le1}y\cdot x
+\]
+for the dual norm. By strict convexity it is differentiable away from zero with gradient the unique maximizing point.
+
+\begin{lemma}\label{quad}
+For almost every $\omega\in\bbS^m$ we have for all sufficiently small $v\in\ker g$
+\[
+                           F_e(v)\ge c_\omega |v|^2 .
+\]
+For each $0<\lambda<1$ there is an exceptional set of normals of Hausdorff dimension at most $m-\lambda$ outside which we have
+\begin{equation}\label{loss}
+        F_e(v)\ge c_{\omega,\lambda}|v|^{p},\qquad
+                      p=(2-\lambda)/(1-\lambda)
+\end{equation}
+for small $v$.
+\end{lemma}
+\begin{proof}
+Take a chart for the normal ray with representative $(1,x)$ and let $h(x)=\mu^*(1,x)$. Put
+\[
+            D_x(v)=h(x+v)-h(x)-\nabla h(x)\cdot v .
+\]
+For almost every $x$ we have $0\le D_x(v)\le C_x|v|^2$ for all small $v$. Indeed, on lines parallel to each coordinate axis the derivative is monotone and has a finite derivative almost everywhere. Integrate along the line and use Fubini, then convexity in
+\[
+                  D_x(v)\le m^{-1}\sum_{a=1}^m D_x(m v_a e_a)
+\]
+where $e_a$ are the coordinate vectors in the chart.
+
+For the exceptional dimension bound set
+\[
+        U_r(x)=\sup_{|v|\le r}D_x(v).
+\]
+Its integral over the chart enlarged by a fixed margin is $O(r^2)$. In fact $U_r$ is bounded above by the sum of the centered second differences at $x$ along all axes with step $m r$, by the same convexity inequality and nonnegativity. Each integral is $O(r^2)$ by translation on lines, since only boundary intervals of length $O(r)$ remain and $h$ is Lipschitz.
+
+If $|y-x|\le r$, then $U_r(x)\le C U_{3r}(y)$. To see this subtract the tangent at $y$. The resulting function takes values in $[0,U_{3r}(y)]$ on the ball of radius $3r$ there, so its gradient at $x$ has norm at most $U_{3r}(y)/r$. This proves the claimed bound. Thus the $r$-neighborhood of the set $U_r(x)>r^{2-\lambda}$ in the chart has volume at most $C r^\lambda$. It can be covered by $C r^{\lambda-m}$ balls of radius $2r$. Sum the Hausdorff costs at dyadic $r$ to obtain $U_r(x)\le C_x r^{2-\lambda}$ for all sufficiently small $r$ outside a set of dimension at most $m-\lambda$. Normalization onto the sphere is Lipschitz on each chart.
+
+In both cases, with $\lambda=0$ for the almost everywhere assertion, homogeneity gives
+\begin{equation}\label{polar}
+           \mu^*(g+h')\le1+e\cdot h'+C |h'|^{2-\lambda}
+\end{equation}
+for small $h'\in\R^d$. Indeed divide by the first coordinate in the chart, bounded away from zero near $g$, and use the exact linear term given by the support at $g$. For $v\in\ker g$ test $e+v$ against $g+h'$ with $h'$ parallel to the projection of $v$ onto $e^\perp$. This projection has length at least $c|v|$ since $g(e)=1$ and $e,g$ are bounded. Hence
+\[
+           \mu(e+v)\ge\frac{1+c |h'||v|}{1+C |h'|^{2-\lambda}} .
+\]
+Take $|h'|$ a sufficiently small fixed multiple of $|v|^{1/(1-\lambda)}$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{normal}]
+Take $d=3$. First use the conclusion of Lemma~\ref{quad} at a fixed $\lambda\in[0,1)$, with $p=2$ if $\lambda=0$. By homogeneity, strict convexity and compactness away from the contact ray,
+\[
+   \mu(y)-g(y)\ge c\,\frac{{\rm dist}(y,\R e)^p}{|y|^{p-1}}
+                                     \qquad(y\ne0).
+\]
+Thus~\cite[Theorem C, (1.7)--(1.8)]{By} applies with $\delta=1/(2p)$ there and any unit transverse linear form vanishing on $e$. Since the defect at $z_n$ is bounded, this gives
+\begin{equation}\label{top}
+              \chi_+\le \frac{p-1}{2p-1}=\frac1{3-\lambda}.
+\end{equation}
+
+For the lower bound write $V_s$ for the area of $E_s(e)$. We have
+\[
+            V_s\le C s^{\Delta_\lambda},\qquad
+            \Delta_\lambda=2/p=2(1-\lambda)/(2-\lambda).
+\]
+Use the first pair in~\cite[Theorem C]{Re} with the confinement estimate of~\cite[\S8]{Wi}. As in~\cite[(8.6)]{Du}, for all sufficiently large $n$,
+\begin{equation}\label{counting}
+             1\le C(\log(2+n))^C V_{s_J}
+                        (1+a_e(n))^{21-1/40000}.
+\end{equation}
+This inequality itself uses no comparison of the two sides. In the counting estimate~\cite[(5.4)]{Re} one takes a set of at most $C n^3 V_{s_J}$ vertices and a band of sufficiently high probability by Chebyshev.
+
+Fix $\eta>0$ small and take $\rho<\eta/8$. From~\eqref{band} at this $\eta$,
+\[
+                       Q_e(n)\le C n^\eta a_e(n)
+\]
+for all large $n$, again by Chebyshev. Thus~\eqref{balance} and~\eqref{growth} give $s_J\le C n^{\eta+\rho-1}a_e(n)$. Substitute in~\eqref{counting} and take the lower limit to obtain
+\begin{equation}\label{bottom}
+          \chi_-\ge
+          \frac{\Delta_\lambda(1-\eta-\rho)}
+                       {21-1/40000+\Delta_\lambda}.
+\end{equation}
+The same calculation applies with any area upper bound $C s^\Delta$ by replacing $\Delta_\lambda$ by $\Delta$.
+
+For almost every $\omega$ take $\lambda=0$ and let $\eta,\rho$ tend to zero to get~\eqref{interval}. Use~\eqref{band} with arbitrarily small losses for~\eqref{spread}. For the exceptional dimension assertion choose positive $\lambda,\eta,\rho$ so small that the right side of~\eqref{top} is below $1/3+\epsilon$ and that of~\eqref{bottom} exceeds $40000/879999-\epsilon+\eta$. Then~\eqref{band} at the single value $\eta$ gives~\eqref{spread} with the stated loss. The union of the exceptions in Lemma~\ref{quad} and Theorem~\ref{anti} has dimension strictly less than two.
+\end{proof}
+
+The distinction in~\eqref{choices} persists in the numerical estimate. At almost every direction $u$ the comparison with $Q_e$ holds, but the quadratic lower bound used in~\eqref{top} and the area estimate above are assertions for typical normals. A bound for the surface measure in one parameter does not give one in the other without additional information on the normal map.
+
+\clearpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{L} D.~G.~Larman, \emph{On a conjecture of Klee and Martin for convex bodies}, \href{https://doi.org/10.1112/plms/s3-23.4.668}{Proc.\ London Math.\ Soc.\ (3) \textbf{23} (1971), 668--682}.
+\bibitem{DL} D.~Drusvyatskiy and A.~S.~Lewis, \emph{Generic nondegeneracy in convex optimization}, \href{https://arxiv.org/pdf/1005.1082#page=6}{Theorem 2.16, arXiv:1005.1082}.
+\bibitem{CT} R.~Cerf and M.~Th\'eret,
+\emph{Weak shape theorem in first passage percolation with infinite passage times},
+\href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{By} \emph{Passage through a percolation cluster}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/81725ab5a86f63fa81a0aead99e951b1d1cb4d8b/papers/bypass-v1/bypass.pdf}{Companion manuscript, version~1}.
+\bibitem{Br} \emph{Uniform convexity of the first-passage limit shape}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/903d9cb422ff7f9f9f76d63973f99239dc36f544/papers/breadth-v1/breadth.pdf}{Companion manuscript, version~1}.
+\bibitem{Wi} \emph{Fluctuations and wandering at record distances}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/720b7667e1e74ebd5c9f1219ab0445cfa0fc44da/papers/windows-v1/windows.pdf}{Companion manuscript, version~1}.
+\bibitem{La} \emph{Fluctuations at every distance along a lattice ray}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/6a9cf5b393e1416b64610eaf1efbd2e2e0b07e80/papers/ladders-v1/ladders.pdf}{Companion manuscript, version~1}.
+\bibitem{Re} \emph{Counting changes at several prices}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/4de481e83e514d4b7f264f87dbce093fdf7f633f/papers/relays-v1/relays.pdf}{Companion manuscript, version~1}.
+\bibitem{Du} \emph{Tangent sections at fluctuation records}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/4e2b7f492cbd0fd8daca61c713b691349ff94097/papers/dual-v1/dual.pdf}{Companion manuscript, version~1}.
+\bibitem{Bo} \emph{Fast passage in a prescribed direction on the cubic lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d68461066e7e3aa1a50760c1b90a907da9ef5177/papers/boxes-v1/boxes.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
