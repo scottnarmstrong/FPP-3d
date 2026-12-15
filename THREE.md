@@ -2,6 +2,19 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Fluctuations at every distance along a lattice ray
+
+[Ladders v1](papers/ladders-v1/ladders.pdf) treats the useful laws of Bypass. Write $a_e(n)$ for the square root of the variance of the regularized passage time along a ray and $Q_e(n)$ for the supremum of $1+a_e(t)$ over $1\le t\le n$. Under the growth condition (1.2) at the given direction, Theorem A gives
+
+$$
+\lim_{n\to\infty}\sup_c \mathbb P\bigl(|T_n-c|\le n^{-\eta} Q_e(n)\bigr)=0
+\qquad(\eta>0).
+$$
+
+The result holds for either projection specified on page 1. The error in the mean for the regularized time has the same lower and upper growth exponents as $Q_e(n)$. In dimension three Theorem B gives $\chi_-\ge 2/45$ at directions with a two-sided quadratic estimate. More generally, if $F(v)$ is comparable to $|v_1|^{p_1}+|v_2|^{p_2}$ with $1<p_i<\infty$, one may use $\Delta=1/p_1+1/p_2$ in (1.6).
+
+Theorem C needs no shape assumption. It gives a bound for the change in a weighted maximum of the fluctuations as the direction varies. Under (1.2) this permits localization at a small fraction of a long trip. If a short interval carried substantial probability, the event of exceeding its upper endpoint would then correlate with an event on each of many disjoint slabs. Orthogonality bounds the number of such correlations. The [finite checks](checks/ladders.py) exercise the conditional inequalities on 209,400 cases, orthogonality on all 65,535 nonempty events on four bits and the exponent identities.
+
 ## Fluctuations and wandering at record distances
 
 [Windows v1](papers/windows-v1/windows.pdf) uses the hypotheses of Bypass. It compares costs in a fixed direction with the largest excess seen in a small cone about it. At a record distance a large cost is visible somewhere in the cone. Theorem D gives a positive probability that all trips of appreciable depth with endpoints in a fixed rescaled window are expensive. This extends the variance argument of Breadth. It uses two directions for inserting short trips and averages over transverse position as well as over depth.
