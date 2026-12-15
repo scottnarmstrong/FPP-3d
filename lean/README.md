@@ -90,6 +90,8 @@ A [minimizing chain](docs/ChainWitness.md) supplies a candidate path whose produ
 
 The [finite-record pressure inequality](docs/CriticalPressure.md) applies to any summable upper bound for the expected free cell weights. Using the independent slab versions keeps the full exponent on each summand.
 
+The [continuous free-endpoint weights](docs/JumpReward.md) on scaled cubes correspond to the [physical grid pairs](docs/GridPlacement.md) after a common translation at the two ends.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -121,8 +123,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 226 additional modules and axiom checks of their
-586 public declarations bring the totals to 1,033 and 3,773.
+Targeted replay of 234 additional modules and axiom checks of their
+618 public declarations bring the totals to 1,041 and 3,805.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
