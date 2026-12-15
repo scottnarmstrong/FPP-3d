@@ -2,6 +2,12 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Tangent sections at fluctuation records
+
+[Dual v1](papers/dual-v1/dual.pdf) removes the two power bounds on the tangent profile used in [Ladders](papers/ladders-v1/ladders.pdf). Theorem A assumes only that the costs $F(v)$ and $F(-v)$ above the tangent are comparable. Symmetry gives this on the coordinate axes. Theorem B upgrades the lower bounds on the upper exponent from [Relays](papers/relays-v1/relays.pdf) to lower bounds on the lower exponent, under the same comparison. It gives $40000/879999$ for full quadratic lower support and $56000/1879999$ with one quadratic lower bound.
+
+[Theorem C](papers/dual-v1/dual.pdf#page=3) uses only the law assumptions. It gives two power bounds on how a symmetric tangent section widens from the height selected by a large fluctuation. [Sections 3 and 4](papers/dual-v1/dual.pdf#page=5) show that nearly linear widening would confine too many portions of a long path to arbitrarily thin strips. [Section 7](papers/dual-v1/dual.pdf#page=11) compares distant crossings using different scales for the depth and the tangent section. The [checks](checks/dual.py) test the selection of records, scale ordering, count of possible lists and numerical exponents. Whether the two sides of the tangent profile are always comparable is open.
+
 ## Counting changes along a geodesic by reusing the last interval
 
 [Relays v1](papers/relays-v1/relays.pdf) improves the lower powers in [Prices](papers/prices-v1/prices.pdf). See the [table of current bounds](README.md#current-fluctuation-bounds). In Figure 1 the last interval supplies some of the changes for the earlier two intervals. A separate test makes every change in the last interval from the original inputs. Passing only the mass supported by the original records to the earlier intervals keeps the same collision estimate available in both tests.
