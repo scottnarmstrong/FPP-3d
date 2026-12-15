@@ -1,0 +1,513 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Which sets can be removed from a random metric?}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Which sets can be removed from a random metric?}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\W}{\mathcal W}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\Dya}{\mathcal I}
+\newcommand{\pp}{\mathsf P}
+\newcommand{\ee}{\mathsf E}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\Logg}{\mathcal L}
+\newcommand{\Hd}{\dim_{\mathrm H}}
+\newcommand{\Pd}{\dim_{\mathrm P}}
+\newcommand{\bdim}{\dim_{\mathrm B}}
+\newcommand{\obs}{\mathcal A}
+\newcommand{\Vis}{\mathcal V}
+\newcommand{\ux}{\mathrm{up}}
+\newcommand{\dstar}{a_*}
+\newcommand{\hl}{\mathsf H}
+\DeclareMathOperator{\area}{area}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Which sets can be removed\\[4pt] from a random metric?\par}
+\end{center}
+\begin{abstract}
+Suppose we observe a directed random metric in two transverse dimensions only along paths staying away from a closed spatial set. When can we recover the full metric? In the limits considered here, if the fluctuation exponent at small times is $\chi$, the critical dimension of the set is $6\chi/(1+\chi)$. For a line this gives the threshold $\chi=1/5$ for joining the two sides. We bound the mean square prediction error for holes of positive thickness. To prove that information is lost, we locate part of a time spectrum in space, using a separate orthogonal projection for each square in a random grid. The argument allows a part of the noise that is invisible on all these squares. It uses proposed results on limits of first-passage percolation from companion manuscripts.
+\end{abstract}
+\tableofcontents
+
+\section{Reconstruction from a punctured region}\label{intro}
+
+Write $D_{u,v}(x,y)$ for the cost from $(u,x)$ to $(v,y)$, with $u<v$ and $x,y\in\R^2$. The fields are directed limits of a smooth isotropic random metric in three dimensions. We specify them in Section~\ref{inputs}. Put
+\[
+  Z_t=D_{0,t}(0,0),\qquad q(t)=\svar{Z_t},\qquad
+  W(t)=\sqrt{tq(t)},\qquad b_t=t/q(t)^2 .
+\]
+Time one is normalized by $q(1)=1$. For a closed spatial set $K$ observe the actions of paths at positive distance from $K$ during any subinterval of $[0,1]$. Write $\obs(K)$ for these data. We call $K$ \emph{removable} if $\obs(K)$ determines the whole field on $[0,1]$, up to null events. The observation includes all local costs in the complement. It does not include the unrestricted cost between two points just because both are outside $K$.
+
+\begin{main}\label{rem}
+Define
+\begin{equation}\label{star}
+ \chi_0^+=\limsup_{t\downarrow0}\frac{\log q(t)}{\log t},\qquad
+ \dstar=\frac{6\chi_0^+}{1+\chi_0^+}
+        =\limsup_{t\downarrow0}\frac{\log q(t)^3}{\log W(t)} .
+\end{equation}
+For every nonempty compact $K\subset\R^2$,
+\begin{align*}
+ \overline{\dim}_{\mathrm B}K<\dstar &\quad\Longrightarrow\quad K\text{ is removable},\\
+ \Hd K>\dstar &\quad\Longrightarrow\quad K\text{ is not removable}.
+\end{align*}
+In particular the threshold is sharp on sets of equal Hausdorff and upper box dimensions. For a full straight line, removability holds if $\chi_0^+>1/5$ and fails if $\chi_0^+<1/5$.
+\end{main}
+
+For a line the data are the two independent families of actions in the two open half-planes. Thus the question is whether the entire field can be assembled from these two families. To obtain the lower bound $1/5$ on the lower growth index of the original fluctuations, it would suffice to prove removability of a line in the lower extremal limit of~\cite{Pu}. The value $7/29$ suggested by Oliveira~\cite{O} would give a critical dimension $7/6$. If both extremal limits have this critical dimension, both growth indices and hence the fluctuation exponent equal $7/29$. We leave the numerical value, the reconstruction question for a line without an exponent hypothesis and the equality cases open.
+
+\subsection{The cost of a hole}
+
+Put $K_\epsilon=\{x:\dist(x,K)\le\epsilon\}$, and for compact $K$ define
+\begin{equation}\label{V}
+     \Vis_\epsilon(K)=\int_{\R^2}
+       \E\Var(Z_1\mid\obs(z+K_\epsilon))\,\dd z .
+\end{equation}
+Use $\epsilon=0$ for the original set. Call $K$ regular of dimension $a$ if it supports a probability measure $\sigma$ with
+\[
+      c u^a\le \sigma(B(x,u))\le C u^a
+          \quad(x\in K,\ 0<u\le1).
+\]
+A singleton is regular of dimension zero. We use dyadic lengths $r\in\{1,1/2,1/4,\ldots\}$. In the estimates below $h$ is a small dyadic length with $W(h)\asymp\epsilon$. Such a length exists, and the constants may depend on the comparison.
+
+\begin{main}\label{width}
+For regular $K$ of dimension $a$, set
+\[
+    m_a(h)=\min_{h\le r\le1}\frac{q(r)^3}{W(r)^a},
+\]
+where the minimum is over dyadic lengths. For small $\epsilon>0$,
+\begin{equation}\label{two}
+    c (1+|\log\epsilon|)^{-C}m_a(h)
+          \le \Vis_\epsilon(K)\le C m_a(h).
+\end{equation}
+For a singleton the sharper estimate is
+\begin{equation}\label{point}
+                     \Vis_\epsilon(\{0\})\asymp q(h)^3 .
+\end{equation}
+More generally $\Vis_\epsilon(K)\asymp q(h)^3/W(h)^a$ for $0\le a<6\alpha/(1+\alpha)$, where $\alpha$ is the lower power in~\eqref{power}. If $q(t)=t^{\chi+o(1)}$ as $t\downarrow0$, then
+\begin{equation}\label{asym}
+       \Vis_\epsilon(K)=\epsilon^{(6\chi/(1+\chi)-a)_++o(1)} .
+\end{equation}
+\end{main}
+
+The inverse $b_r^{-1}$ is the expected number, up to constants, of time intervals of length $r$ in the spectrum of the unit cost~\cite{Sp}. Thicken the obstacle to the spatial scale $W(r)$. For a regular set the area is of order $W(r)^{2-a}$. The product of these two estimates is
+\[
+                    \frac{W(r)^{2-a}}{b_r}
+                           =\frac{q(r)^3}{W(r)^a}.
+\]
+It gives an upper bound on the loss from the obstacle at this resolution. For the reverse inequality one must locate the spectrum and rule out excessive concentration of the locations. We use a spatial translation on one short time interval, leaving a second interval fixed. The variation of the total cost under this translation bounds the probability that the two locations have nearly a prescribed difference.
+
+\paragraph{Related work.}
+Tsirelson~\cite{Ts} considered noise and boundary information in percolation. Schramm and Smirnov~\cite[Theorem~1.5 and pp.~14--16]{SS} prove a gluing result for planar percolation and discuss how the dimension of the spectrum suggests a threshold for such a result. See Garban, Pete and Schramm~\cite{GPS} on spectral samples. Ellis and Feldheim~\cite{EF} prove spatial factorization for the Brownian web. Himwich and Parekh~\cite{HP} prove that the directed landscape is a black noise in time. Ganguly, Ginsburg and Himwich~\cite[\S\S6--7]{GGH} bound the influence of thin strips and establish two-dimensional black noise for that landscape. The upper estimate here uses the same idea of summing over time intervals. We are particularly interested in the reverse estimate in two transverse dimensions, where the answer for a line depends on the unknown exponent.
+
+\section{The fields and the observed data}\label{inputs}
+
+Let $\tau$ be the distance obtained by minimizing the integral of $\sigma_0(f*\W)$ against arclength in $\R^3$. Here $\W$ is white noise, $f$ is a smooth nonnegative radial function of positive integral supported in the unit ball, and $\sigma_0$ is bounded, positive and bounded away from zero, with two bounded continuous derivatives and first derivative of one strict sign. Normalize the time constant to one. With $a_n=\svar{\tau(0,ne_1)}$ and $w_n=\sqrt{na_n}$ consider subsequential limits of
+\[
+        \frac{\tau((nu,w_n x),(nv,w_n y))-n(v-u)}{a_n}
+\]
+in law, locally uniformly at positive time gaps. The two theorems concern each individual limiting law. The inputs below are from~\cite{Pu,Mi,Sp}.
+
+The laws are closed under translation and under changing to units of time $r$, space $W(r)$ and cost $q(r)$. With $0<\alpha<\beta<1/3$,
+\begin{equation}\label{power}
+ c(t/s)^\alpha\le q(t)/q(s)\le C(t/s)^\beta\qquad (s\le t).
+\end{equation}
+In particular $W(t)/W(s)$ lies between constant multiples of $(t/s)^{(1+\alpha)/2}$ and $(t/s)^{(1+\beta)/2}$, and the corresponding powers for $b_t/b_s$ are $1-2\beta$ and $1-2\alpha$. The upper limits in~\eqref{star} can be taken over dyadic times. Changing units by any fixed factor preserves them.
+
+The fields have independent time layers. They compose by minimization at each intermediate time. Action is the supremum of partition sums of costs on a continuous path. It is additive over successive intervals and continuous in the two cut times on a path of finite action. A minimizing path, or geodesic, exists between any two endpoints, and it is unique almost surely for prescribed endpoints. Denote the unit geodesic from $0$ to $0$ by $Y$. Actions in spatial regions at positive distance are independent. In particular we may use the data on any open region $U$ consisting of actions on compact subsets of $U$. For disjoint open regions these data are independent by exhaustion. With this convention $\obs(K)$ is the data on $K^c$.
+
+We recall the countable encoding of~\cite[\S3]{B}. On dyadic time intervals record closed rational action sublevels on compact sets of paths, bounding positions and the square-root modulus by integers, with positions in finite unions of closed rational boxes contained in $U$. These random compact sets are measurable by approximation with finite partition tests. Finite-action paths on compact intervals have a bounded square-root modulus by the kinetic estimate. Subdivision, interior approximation in time and continuity of action on a finite-action path recover the action data, including the cost infima with continuous endpoint prices on compact constraints. For an open square we may take the infimum over its closed inner squares. Conditional expectations can therefore use countably generated data up to completion. The same encoding works for translated open sets, since inclusion of any one compact box in an open translate is an open test on the translation. In particular the integrand in~\eqref{V} is measurable, by first using finite lists and taking limits. In a layer replacement one may use conditional laws for each fixed translate, or use the joint law with a randomly chosen translation and disintegrate for almost every translation.
+
+For later use the correction to the kinetic cost is written
+\[
+   S_{u,v}(x,y)=D_{u,v}(x,y)-|x-y|^2/(2(v-u)).
+\]
+On a bounded time range in the current units it satisfies
+\[
+  |S_{u,v}(x,y)|\le C U q(v-u)
+      (1+|\log(v-u)|+\log(2+|x|+|y|))^C ,
+\]
+where $U$ has a stretched exponential tail. In particular $Y$ has a maximum displacement with such a tail. For the tilting operation used in Section~\ref{shift}, the joint correction law on one layer is invariant under space translation by an affine function of time.
+
+\subsection{Sampling a time interval}
+
+For dyadic length $r$ let $\Dya_r$ be the corresponding time partition. We recall four facts in the form needed here. A bar on $\E$ or $\PP$ includes a uniform independent selection $i$ from $\Dya_r$. Use time $r$, space $W(r)$ and cost $q(r)$ as units. Let $j_i\in\Z^2$ be the unit square label of the starting position on $i$.
+\begin{enumerate}
+\item The oscillation of $Y$ on $i$ has a stretched exponential tail in these units. The same holds for the correction coefficient $U$ about $j_i$ on that layer. By~\cite[Lemmas~3.1--3.2]{Sp} this applies also to any marked replacement indexed by $j_i$, provided the augmented layers are independent over time and the coefficient has the stated uniform tail for every deterministic label. In fact the counting estimate there turns a failure probability $\delta$ at fixed labels into one at most $C\delta^c$ at the selected label.
+\item With $F=Z_1$ in the original units and $\Delta_i F$ the difference on independently refreshing the entire layer $i$,
+\begin{equation}\label{single}
+              \overline{\E}|\Delta_i F|^k\le C_k q(r)^k\quad (k\ge2).
+\end{equation}
+The averaged second moment restricted to $i$ in the middle half is at least $c q(r)^2$ for $r\le1/4$. The proof of~\cite[(3.3)]{Sp} gives this restriction directly. With averaged probability bounded below the old correction on its endpoints is at least $-Cq(r)$, while the independent new correction on this fixed pair is below $-(C+1)q(r)$ with probability bounded below.
+\item For $H$ large, two geodesics of the unit trip differing by a refresh on $i$ meet in an unchanged neighboring $s$-interval on either side with averaged failure probability $C H^{-c}$, where $s=Hr$ and $H$ is a dyadic integer. We use this only for $i$ in the middle half and $s\le1/8$. Take the neighbors of the $s$-interval containing $i$. Reconnect the refreshed optimizer in the old field on $i$. Its excess is at most $H^{-\alpha/2}q(s)$ except with the stated error by~\eqref{single}, its same-endpoint trial bound and~\eqref{power}. On the neighbors the path is unchanged by the reconnection and has the oscillation bound of item~1. Apply~\cite[Lemma~4.1]{Sp} to these two cores, each selected with probabilities at most $Cs$.
+\item Expand $F-\E F$ orthogonally in the independent $r$-layers. A component depends on its occupied layers and integrates to zero on each. Give the set of occupied layers probability equal to its component's squared norm, using $\Var F=1$. Denote expectation for this spectral sample by $\ee$. For $h\le r$, expanding at resolution $h$, let $M_h(I)$ be $b_h$ times the number of occupied $h$-layers in $I\in\Dya_r$. Then for some $\eta>0$,
+\begin{equation}\label{mm}
+   \sum_{I\in\Dya_r}\ee M_h(I)^{1+\eta}\le C b_r^\eta,\qquad
+   \sum_{I\in\Dya_r}\pp(I\text{ occupied})\le C/b_r .
+\end{equation}
+Here a coarser layer is occupied if any child is occupied. These are~\cite[Proposition~5.1]{Sp} and~\eqref{single}. We only need the moment estimate from the first half of that paper.
+\end{enumerate}
+
+\section{An upper bound by resampling in time}\label{upper}
+
+Let $N_u(K)$ be the least number of disks of radius $u$ needed to cover $K$. For every fixed $A$ and dyadic $r$ with $\epsilon\le A W(r)$,
+\begin{equation}\label{up}
+               \Vis_\epsilon(K)\le C_A N_{W(r)}(K) q(r)^3.
+\end{equation}
+For a full line $\ell$ and a unit normal $e$ the corresponding estimate is
+\begin{equation}\label{line}
+  \int_{\R}\E\Var(F\mid\obs(ze+\ell_\epsilon))\,\dd z
+                         \le C_A W(r)/b_r .
+\end{equation}
+
+\begin{proof}
+For each translate use just the exterior data in each individual time layer of length $r$. This gives at least the conditional variance in~\eqref{V}, in expectation. Conditional on the product of these data the layers are independent. The Efron--Stein inequality bounds the expectation of the conditional variance by the sum of the mean squared positive increases on refreshing one layer from its conditional law.
+
+An increase on step $i$ requires the old path to meet the closed translated hole on that step. Otherwise its action on the step is fixed by the data. In case of a hit use the refreshed cost between the old endpoints. The increase is at most the sum of the absolute old and new corrections there, since the kinetic costs cancel.
+
+Cover $K$ by disks as in~\eqref{up} and fix one center $x$. A hit in its enlarged disk requires
+\[
+           |(z+x)/W(r)-j_i|\le C_A+\osc_i Y ,
+\]
+where the oscillation is in $r$ units. To integrate over $z$, separate the possible labels $j_i=j$ and use
+\[
+                  z=W(r)(j+l+v)-x,\qquad
+                  l\in\Z^2,\quad v\in[0,1)^2 .
+\]
+For fixed $l,v$ make the conditional copies for \emph{all} labels $j$ in every layer, using the corresponding translate of the entire hole for each label. They may be taken conditionally independent given their old layer, and independently across layers. Each new layer has the original marginal law for a prescribed label. By item~1 in Section~\ref{inputs}, both corrections in the trial, divided by $q(r)$, have bounded fourth moments averaged over $i$ at the selected label. This uses the logarithmic position dependence with the oscillation bound. For the hit, $|l|\le C'_A+\osc_i Y$. Cauchy--Schwarz gives an averaged contribution at most $C_A q(r)^2\exp(-c|l|^c)$ to the squared increase. Integrating in $v$, summing over $l$ and using the Jacobian $W(r)^2$ gives the bound $C_A W(r)^2 q(r)^2/r$ for each center, as claimed.
+
+For a line take $\ell$ through zero and write $z=W(r)(e\cdot j+l+v)$ with $l\in\Z$, $v\in[0,1)$. The same proof replaces the Jacobian by $W(r)$, giving~\eqref{line}.
+\end{proof}
+
+If $\overline{\dim}_{\mathrm B}K<\dstar$, take an intermediate $a$ and use $N_u(K)\le C u^{-a}$. Along a sequence realizing the upper limit in~\eqref{star}, $q(r)^3 W(r)^{-a}\to0$. Thus $\Vis_0(K)=0$. For a line use $W(r)/b_r=q(r)^3/W(r)$ and the same argument if $\dstar>1$.
+
+We justify the passage to the whole field. By stationarity, for a fixed untranslated obstacle the axial cost from $(0,x)$ to $(1,x)$ is determined for almost every $x$, hence for all prescribed $x$ by continuity. For a trip with a nonzero slope, use the same proof with that slope. In the coordinates subtracting its chord the translated obstacle now moves at constant velocity. Its motion over a step is at most $C r\le C' W(r)$. Use its position at the start of the step in the change of variables, so the estimate is unchanged up to constants. Likewise any fixed subinterval may be put in unit coordinates, with the obstacle dilated by a constant and with the same indices in~\eqref{star}. Countably many times, slopes and starting positions determine the entire field. This proves the assertions of removability in Theorem~\ref{rem}. For regular $K$ a maximal separated set gives $N_u(K)\le C u^{-a}$, proving the upper bound in~\eqref{two} by~\eqref{power} and~\eqref{up}.
+
+\section{Locating an occupied interval}\label{location}
+
+We refine the spectral expansion in time without assuming that spatial squares generate the entire field. Fix a dyadic $h$ and put a square grid of side $L W(h)$ on each $h$-layer, with independent uniform offsets modulo this side length. The constant $L$ will be large and fixed. For a fixed collection of grids split the Hilbert space of a layer as
+\begin{equation}\label{split}
+ \R\one\ \oplus\!
+  \bigoplus_{Q} L^2_0(\text{action data inside } Q)
+               \ \oplus\ \hl_{\rm rem}.
+\end{equation}
+Here $Q$ ranges over the open squares, $L^2_0$ denotes mean zero and the last subspace is the full orthogonal remainder. Spatial independence gives orthogonality. Take tensor products over the time layers. For each outcome $\omega$ of labels, one per layer, let $P_\omega$ be the resulting projection. Give it mass $\|P_\omega(F-\E F)\|_2^2$. The measure first integrates the offsets with their uniform law, then these masses, and we keep the notation $\pp,\ee$ for it. Measurability of the projections follows from the countable encoding, for example by taking finite spans of simple functions of the data. The occupied layers are those with nonconstant label, including the remainder. Their joint law is exactly the one in~\eqref{mm}. For a square label write $x_i$ for the center of the square.
+
+\begin{lemma}\label{bulk}
+For large enough $L,R$ and all small $h$,
+\begin{equation}\label{mass}
+ \ee\, b_h\#\{i\subset[1/4,3/4]:i\text{ has a square label},\
+                              |x_i|\le R\}\ge c .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Condition on all time layers except $i$. Use three independent fillings on $i$, and the corresponding three geodesics. The third gives a square $Q$ containing its starting position on $i$, with null ties. For any $\delta>0$ the first two paths stay inside $Q$ on $i$ and $|x_Q|\le R$ except with averaged probability $\delta$ on the middle half, for suitable fixed $L,R$ and small $h$.
+
+Indeed choose the factor $H$ in item~3 of Section~\ref{inputs} large. Each of the two paths meets the third on the preceding $s$-interval specified there, $s=Hh$, with the required probability. All distances on $i$ from the third starting position are then bounded by the oscillations of the three paths on the two adjacent $s$-intervals. Each selected interval has probability at most $Cs$, so these distances divided by $W(h)$ are tight for fixed $H$ by item~1 and~\eqref{power}. Use the uniform grid offset to avoid a band of this width at the boundary, taking $L$ large. Tightness of the third path bounds the position of the square.
+
+Let $\Delta$ be the difference of the first and second costs. Approximate it by the difference with the portion on $i$ confined to $Q$, clipped symmetrically at $B q(h)$. Set the approximation to zero for a center outside the radius $R$ or either confined cost infinite. For fixed outside layers and third filling the two confined costs are functions of their respective action data in $Q$, by minimization with the two exterior endpoint prices. On the success event these costs agree with the originals. By~\eqref{single}, the average squared error divided by $q(h)^2$ can be made arbitrarily small, first taking $B$ large, then $\delta$ small. More explicitly the clipping loss is $O(B^{-2})$ and the exception contributes at most $C\sqrt\delta+C B^2\delta$.
+
+Average over the second and third fillings, keeping the exterior and first filling. The exact difference becomes the part of $F$ centered on layer $i$. The approximation lies in the sum of the indicated centered square spaces on this layer, with coefficients allowed to depend on the exterior. Centering follows from antisymmetry, or can be imposed by projection. By orthogonality the squared error bounds the mass of all omitted occupied labels. The total occupied mass at $i$ is $\E\Delta^2/2$. Apply the middle-half lower bound in item~2, average over the grids and multiply the sum by $b_h$. This proves~\eqref{mass}.
+\end{proof}
+
+\subsection{Discarding unusually large counts}
+
+For each dyadic $r\in[h,1]$ choose $A_r\ge1$ with
+\begin{equation}\label{caps}
+                 \sum_{h\le r\le1} A_r^{-\eta}\le c_0 ,
+\end{equation}
+where $\eta$ is from~\eqref{mm} and $c_0$ is sufficiently small. From the list in~\eqref{mass} retain only layers $i$ whose every dyadic ancestor $I$, including $i$ itself, satisfies $M_h(I)\le A_{|I|} b_{|I|}$. Form the random spatial measure
+\[
+                       \nu=b_h\sum_{i\text{ retained}}\delta_{x_i}.
+\]
+Its expected mass is bounded below. Indeed the expected loss at level $r$ is at most
+\[
+           \sum_{I\in\Dya_r}\ee\left[M_h(I)
+               \one_{\{M_h(I)> A_r b_r\}}\right]\le C A_r^{-\eta}
+\]
+by~\eqref{mm}. Sum using~\eqref{caps} and choose $c_0$ small in terms of~\eqref{mass}. The mass coming from any one $r$-interval is now at most $A_r b_r$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=1cm,>=Stealth,font=\small]
+ \foreach \x/\n in {0/1,4.2/2,8.4/3} {
+   \begin{scope}[shift={(\x,0)}]
+    \fill[shell!45] (0,0) rectangle (2.8,2.1);
+    \ifnum\n=1 \fill[outward!38] (.7,.7) rectangle (1.4,1.4);\fi
+    \ifnum\n=2 \fill[outward!38] (1.4,.7) rectangle (2.1,1.4);\fi
+    \draw[step=.7,level!70] (0,0) grid (2.8,2.1);
+    \ifnum\n=1 \fill[outward] (1.05,1.05) circle(1.7pt);\fi
+    \ifnum\n=2 \fill[outward] (1.75,1.05) circle(1.7pt);\fi
+    \ifnum\n=3 \node at (1.4,1.05) [fill=white,inner sep=5pt] {$\hl_{\rm rem}$};\fi
+   \end{scope}
+ }
+ \draw[->,inward,thick] (3.03,1.05)--(3.94,1.05);
+ \draw[->,inward,thick] (7.23,1.05)--(8.14,1.05);
+ \node at (1.4,-.36) {square label};
+ \node at (5.6,-.36) {square label};
+ \node at (9.8,-.36) {unlocated};
+\end{tikzpicture}
+\caption{Three occupied layers of a spectral outcome. Only the first two supply spatial locations. A layer in the orthogonal remainder still counts towards every temporal cap.}
+\end{figure}
+
+\section{How a location conceals information}\label{conceal}
+
+Fix a probability measure $\sigma$ on $K$ satisfying $\sigma(B(x,u))\le C u^a$ for $u\le1$ and all centers, with $0\le a\le2$. Let $\phi_\epsilon$ be the uniform probability density on the disk of radius $\epsilon/4$ and write
+\[
+  g(z)=\int\phi_\epsilon(z-x+y)\,\dd\nu(x)\,\dd\sigma(y),
+           \qquad \kappa_\epsilon=(\sigma*\phi_\epsilon)*
+                                     \check{(\sigma*\phi_\epsilon)},
+\]
+where a check denotes reflection. Fix $h$ with $W(h)\le\epsilon/(10L)$ and $W(h)\asymp\epsilon$. For $g(z)>0$ at least one selected square lies entirely in $z+K_\epsilon$. Its centered layer space is orthogonal to the observation on that layer. More precisely, $\obs(z+K_\epsilon)$ is contained in the join of the exterior data on the successive $h$-layers. This follows by cutting each observed path at the grid times and adding actions. On the selected layer these data are independent of the action data in the square, and all other layers are independent of that layer. Hence $P_\omega$ annihilates every function of the observation if the outcome $\omega$ has this label. Summing orthogonal projections for each fixed grid gives
+\[
+                      \pp(g(z)>0)\le\E\Var(F\mid\obs(z+K_\epsilon)).
+\]
+Cauchy--Schwarz in the product of the spectral measure and area now gives
+\begin{equation}\label{lower}
+   \Vis_\epsilon(K)\ge
+       \frac{\big(\ee\int g\big)^2}{\ee\int g^2}
+       \ge\frac{c}{\displaystyle
+          \ee\iint \kappa_\epsilon(x-y)\,\dd\nu(x)\,\dd\nu(y)} .
+\end{equation}
+This direction of the estimate uses no claim that the labels exhaust the layer except for constants. The denominator is an estimate on pairs of locations, which we give next.
+
+\section{Translating one part of a trip}\label{shift}
+
+We first record a two-dimensional trace estimate. Put
+\[
+             L_a(u)=\begin{cases}
+              1 & a>0,\\
+              1+\log_+ u & a=0 .
+             \end{cases}
+\]
+\begin{lemma}\label{trace}
+Let $f$ be a Hilbert space valued $H^1$ function on the ball of radius two in $\R^2$. Uniformly for $d\in\R^2$ and $0<w\le C_0$,
+\begin{equation}\label{tracebound}
+ \int_{|v|\le1}\kappa_\epsilon(d+w v)\|f(v)\|^2\,\dd v
+    \le C w^{a-2} L_a(w/\epsilon)
+         \int_{|v|\le2}\big(\|f(v)\|^2+\|\nabla f(v)\|^2\big)\,\dd v .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The density $\kappa_\epsilon$ is at most $C\epsilon^{a-2}$. Its integral over a disk of radius $t\ge\epsilon$ is at most $C t^a$, by first fixing all but the first sample from $\sigma$. Thus if $w\le\epsilon$ the assertion follows immediately. Otherwise the measure
+$ \dd\lambda(v)=\one_{\{|v|\le1\}}\kappa_\epsilon(d+w v)\,\dd v$
+satisfies
+\[
+       \sup_x\int (1+\log_+(1/|v-x|))\,\dd\lambda(v)
+                  \le C w^{a-2} L_a(w/\epsilon).
+\]
+Indeed sum the disk bounds on dyadic radii down to $\epsilon/w$ and use the density bound thereafter. For a smooth compactly supported scalar function $u$ on the ball of radius two, integrating along rays gives
+\[
+                |u(v)|\le C\int_{|y|\le2}
+                                |\nabla u(y)|\,|y-v|^{-1}\,\dd y .
+\]
+The operator with this kernel from area to $L^2(\lambda)$ has squared norm bounded by a constant times the displayed potential bound. Compose with its adjoint and integrate in $y$. The resulting kernel is bounded by $C(1+\log_+(1/|v-v'|))$ by splitting at distance $2|v-v'|$ from $v$ and summing annuli. Apply the row sum bound also to columns. A cutoff equal to one on the unit disk, approximation, and summation over orthogonal coordinates prove~\eqref{tracebound}.
+\end{proof}
+
+\subsection{The cost of a translation}
+
+Fix a dyadic $r$ and an $r$-interval $I$ in the middle half, with its immediate neighbors in $[0,1]$. Let $\psi_I$ be one on $I$, linear from zero to one on its left neighbor, linear back to zero on the right neighbor and zero elsewhere. Translate space at time $t$ by
+\[
+                           W(r) v\psi_I(t),\qquad v\in\R^2 .
+\]
+More precisely on each affine piece translate the correction with its two endpoints and add the kinetic cost in the new coordinates. Compose across the corners. The new field has the original law by independent time layers. Denote the unit cost after this change by $F_v$ and put $f_v=F_v-\E F$. All these variables can be defined on the original field.
+
+\begin{lemma}\label{deriv}
+The map $v\mapsto f_v$ is locally in $H^1$ with values in $L^2$ of the field. For the intervals just specified,
+\begin{equation}\label{derivineq}
+          \sum_{I}\int_{|v|\le2}\E|\nabla_v f_v|^2\,\dd v
+                               \le C q(r)^2/r .
+\end{equation}
+Here $f_v$ uses the corresponding $I$ in each summand.
+\end{lemma}
+
+\begin{proof}
+For fixed $I$, translate an old path with the field. On a linear piece of slope $w$ the change of action is
+$w\cdot(X_b-X_a)+|w|^2(b-a)/2$.
+This follows by summing the kinetic differences along a partition containing the corners. Thus the new optimum after subtracting the common quadratic is a finite concave function of $v$. At almost every $v$ we may differentiate on an optimizer. In the new coordinates, if $I=[u,u+r]$ and $Y^v$ is the new geodesic, the derivative is
+\[
+ \nabla_v f_v=\frac{W(r)}r
+       \big(Y^v_u-Y^v_{u-r}-Y^v_{u+2r}+Y^v_{u+r}\big).
+\]
+The translation of the optimizer accounts for the derivative of the quadratic. These pathwise assertions also follow by minimizing over the four corner positions. The kinetic bound makes that finite-dimensional minimum coercive locally uniformly in $v$. The pathwise weak derivatives are the $L^2$ weak derivatives by integration against smooth tests and Fubini, using the following estimate. At each fixed $v$ the law of $Y^v$ is the original one. By the averaged motion estimate, the sum of the mean squares of the parenthesis is at most $C W(r)^2/r$. Since $W(r)^2=r q(r)$ this gives~\eqref{derivineq}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.36cm,y=1cm,>=Stealth,font=\small]
+ \fill[outward!12] (1,0) rectangle (2.1,1.48);
+ \fill[inward!12] (4.3,0) rectangle (5.4,1.48);
+ \draw[->,level] (-.35,0)--(6.23,0) node[right] {time};
+ \draw[level,densely dashed] (0,1.48)--(2.1,1.48);
+ \draw[very thick,outward] (0,0)--(1,1.48)--(2.1,1.48)--(3.2,0)--(6.05,0);
+ \draw[<->] (-.22,.04)--node[left]{$W(r)v$}(-.22,1.44);
+ \node at (1.55,.65) {$I$};
+ \node[inward] at (4.85,.65) {$J$};
+ \draw[<->] (1,-.28)--node[below]{$r$}(2.1,-.28);
+ \draw[<->] (4.3,-.28)--node[below]{$r$}(5.4,-.28);
+\end{tikzpicture}
+\caption{A translation with two short ramps. The spectral grid on $I$ translates as a whole. The grid on $J$ stays fixed. On the ramps we only need the labels indicating which time layers are occupied.}
+\end{figure}
+
+\subsection{A pair of locations}
+
+\begin{proposition}\label{pairs}
+For the retained measure of Section~\ref{location},
+\begin{equation}\label{pairineq}
+ \ee\iint \kappa_\epsilon(x-y)\,\dd\nu(x)\,\dd\nu(y)
+ \le C b_h\epsilon^{a-2}
+      +C\sum_{h\le r\le1} A_r^2 b_r W(r)^{a-2} L_a(W(r)/\epsilon).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The pairs of $h$-intervals at index distance at most one contribute at most $C b_h\epsilon^{a-2}$ by the density bound on $\kappa_\epsilon$ and $\ee\nu(\R^2)\le C$. For any other pair use the largest dyadic $r$ at which their ancestors $I,J$ are still nonadjacent. These ancestors have at most two intervening intervals since their parents are adjacent. Each $I$ has a bounded number of possible $J$. Both are contained in the middle half. In fact nonadjacency forces $r\le1/8$ for such pairs. We can bound from above by counting all pairs of fine intervals in each such $I,J$.
+
+Fix the two ancestors. In the upper bound omit the restriction on the radius $R$ of a center. Keep the temporal caps, which depend only on occupation and do not use the spatial labels. It suffices to use the projections in~\eqref{split} inside $I$ and $J$, recording only constant or centered on the other fine intervals. Let $B_I(\omega)$ denote the capped list of square labels in $I$, counted with their time indices, and similarly for $B_J$. Write $x_i$ for their centers as before. With $\E_{\rm grid}$ integration over the offsets, the contribution is bounded by
+\begin{equation}\label{beforetranslate}
+ \E_{\rm grid}\sum_{\omega}
+       \sum_{i\in B_I(\omega),\,j\in B_J(\omega)}
+       b_h^2\,\kappa_\epsilon(x_i-x_j)\|P_\omega f_0\|_2^2 .
+\end{equation}
+
+For each $v$,~\eqref{beforetranslate} is unchanged on replacing the two final factors by
+\begin{equation}\label{translate}
+             \kappa_\epsilon(x_i-x_j+W(r)v)
+                           \|P_\omega f_v\|_2^2 .
+\end{equation}
+Indeed, in the translated field the actions confined to an open square on $I$ pull back to actions in the square translated by $-W(r)v$ in the original field. The projection spaces therefore correspond exactly, including their orthogonal remainders. Translated grids have the same uniform offsets after relabeling the squares. On $J$ nothing changes. Elsewhere only occupation is used, which is invariant under the invertible measure-preserving change on each layer. This proves~\eqref{translate} without any assertion about translating a particular random spectral sample.
+
+Integrate~\eqref{translate} over the unit disk, divide by its area and apply Lemma~\ref{trace} separately at each fixed grid and label outcome to the function $v\mapsto P_\omega f_v$. For each outcome the total coefficient $b_h^2\#B_I\#B_J$ is at most $A_r^2 b_r^2$ and vanishes unless $I$ is occupied. Consequently~\eqref{beforetranslate} is at most
+\[
+ C W(r)^{a-2}L_a(W(r)/\epsilon)\, A_r^2 b_r^2
+       \int_{|v|\le2}\left(\pp(I\text{ occupied})+
+                                          \E|\nabla_v f_v|^2\right)\,\dd v .
+\]
+In the first term we used orthogonality and invariance of the occupation probability under the translation. In the derivative term sum over all label outcomes, using that for the fixed grid the projections do not depend on $v$. Sum over the bounded number of partners and over $I$. By~\eqref{mm} and~\eqref{derivineq} the integrated sum in parentheses is at most $C/b_r$. Summing over $r$ proves~\eqref{pairineq}.
+\end{proof}
+
+\section{The critical dimension}\label{end}
+
+\begin{proof}[Proof of Theorem~\ref{rem}]
+It remains to show that information is lost. If $\Hd K>\dstar$, take $a$ strictly between them. Frostman's lemma gives a probability on $K$ with the upper disk bound used in Section~\ref{conceal}. In particular $a>0$. Use
+\[
+             A_r=A(1+|\log r|)^{2/\eta},
+\]
+with $A$ large so that~\eqref{caps} holds. By~\eqref{star} there exists $\gamma>0$ such that at all small $r$,
+\[
+        b_r W(r)^{a-2}=\frac{W(r)^a}{q(r)^3}
+                                     \le W(r)^\gamma .
+\]
+This is summable over dyadic $r$ even after multiplication by $A_r^2$, by~\eqref{power}. The diagonal term of~\eqref{pairineq} is bounded as well. Equations~\eqref{lower} and~\eqref{pairineq} thus give a positive lower bound independent of $\epsilon$.
+
+As $\epsilon\downarrow0$, the observation fields increase to $\obs(z+K)$, by the definition using compact subsets of the open complement. The expected conditional variances decrease to the corresponding value at zero. Equation~\eqref{up} supplies an integrable majorant by using the integrand at a fixed positive thickness. Consequently $\Vis_0(K)>0$. Some translate leaves a positive conditional variance. By stationarity the cost of a translated trip is then undetermined for $K$ itself. This precludes removability. A line contains a segment of dimension one, so the negative assertion for the line follows by monotonicity when $\dstar<1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{width}]
+Use the same $A_r$ for a regular set of dimension $a$. The denominator in~\eqref{lower} is bounded by the right side of~\eqref{pairineq}. Each $b_r W(r)^{a-2}$ is at most $1/m_a(h)$. The number of terms is logarithmic and so is the extra factor for $a=0$. This gives the lower bound of~\eqref{two}. The choice $W(h)\le\epsilon/(10L)$ may be made by taking the first dyadic crossing as the length decreases. By~\eqref{power} any two choices with $W(h)\asymp\epsilon$ differ by a bounded factor and their values of $m_a$ are comparable.
+
+For $a<6\alpha/(1+\alpha)$,
+\[
+       \frac{b_r W(r)^{a-2}}{b_h W(h)^{a-2}}
+       =(r/h)^{a/2}\big(q(h)/q(r)\big)^{3-a/2}
+                         \le C (h/r)^{\gamma},
+   \quad \gamma=(3-a/2)\alpha-a/2>0 .
+\]
+Use $A_r=A(r/h)^{\gamma/4}$, which still gives~\eqref{caps} with $A$ sufficiently large. The resulting sum is bounded by $C b_h W(h)^{a-2}$ since $L_0(W(r)/\epsilon)\le C(1+\log(r/h))$. This proves the claimed improvement, including~\eqref{point}. Finally, if $q(t)=t^{\chi+o(1)}$, the minimum of $q(r)^3/W(r)^a$ over $r\ge h$ has logarithmic order $(3\chi-a(1+\chi)/2)_+$ in $h$. This follows by bounding each term above and below by powers with an arbitrarily small exponent error and using the two endpoints for the upper estimate on the minimum. Since $\epsilon=h^{(1+\chi)/2+o(1)}$,~\eqref{asym} follows.
+\end{proof}
+
+\subsection{Two tests for the original growth indices}
+
+For each of the two indices $\kappa_-,\kappa_+$ of the original standard deviation,~\cite{Pu} gives a directed limit with $q(t)=t^{\kappa_\pm+o(1)}$ at zero. In either field the critical dimension can be read from sets without estimating a logarithmic slope of a variance. For example take a segment times a regular Cantor set of dimension $s\in(0,1)$, so $a=1+s$. When the critical dimension is greater than one, the transition in $s$ occurs at
+\[
+                         s=\frac{5\kappa_\pm-1}{1+\kappa_\pm}.
+\]
+The conjectured location is $1/6$. Alternatively the exponent of the mean square loss for a shrinking disk alone is $6\kappa_\pm/(1+\kappa_\pm)$. These are exact reductions within the assumptions of the companion results. Neither test supplies an independent estimate of its critical value.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{EF} T.~Ellis and O.~N.~Feldheim, \emph{The Brownian web is a two-dimensional black noise}, \href{https://arxiv.org/abs/1203.3585}{arXiv:1203.3585}.
+\bibitem{GGH} S.~Ganguly, V.~Ginsburg and Z.~Himwich, \emph{Temperature chaos in directed polymers}, \href{https://arxiv.org/abs/2607.18194}{arXiv:2607.18194}.
+\bibitem{GPS} C.~Garban, G.~Pete and O.~Schramm, \emph{The Fourier spectrum of critical percolation}, \href{https://arxiv.org/abs/0803.3750}{arXiv:0803.3750}.
+\bibitem{HP} Z.~Himwich and S.~Parekh, \emph{The directed landscape is a black noise}, \href{https://arxiv.org/abs/2404.16801}{arXiv:2404.16801}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{SS} O.~Schramm and S.~Smirnov, \emph{On the scaling limits of planar percolation}, \href{https://arxiv.org/abs/1101.5820}{arXiv:1101.5820}.
+\bibitem{Ts} B.~Tsirelson, \emph{Percolation, boundary, noise: an experiment}, \href{https://arxiv.org/abs/math/0506269}{arXiv:math/0506269}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{Mi} \emph{Geodesic midpoints in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/c0710d483dc9549418ae42d5779513ec1088750e/papers/midpoints-v1/midpoints.pdf}{Companion manuscript, version~1}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{Sp} \emph{Noise sensitivity and spectral dimension of directed random metrics}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/ec2e245585a1ea31de1322ec00eca3ae7fa691ca/papers/spectrum-v1/spectrum.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

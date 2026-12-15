@@ -2,6 +2,16 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Reconstructing the field outside a spatial obstacle
+
+[Holes v1](papers/holes-v1/holes.pdf) asks which costs can be recovered when only paths at positive distance from a closed spatial set are observed. In each of the directed limits of [Pulses](papers/pulses-v1/pulses.pdf), let $\chi$ be the upper logarithmic order of the square root of the variance as time shrinks to zero. The proposed threshold dimension is $a_*=6\chi/(1+\chi)$. Compact sets of upper box dimension below $a_*$ permit full reconstruction. Compact sets of Hausdorff dimension above it leave uncertainty. The proof does not settle equality.
+
+For a line this compares $\chi$ to $1/5$. Proving that observations on the two open sides always determine the field would imply a lower growth index of at least $1/5$ for the original smooth isotropic Gaussian metric. For a segment times a regular Cantor set the predicted transition for the Cantor dimension is $1/6$ if $\chi=7/29$. Neither numerical test is decided in the paper.
+
+The upper bound follows by resampling time layers while keeping all observations on that layer. For the reverse direction, [Spectrum](papers/spectrum-v1/spectrum.pdf) controls how much spectral mass fits inside a short time interval. Within each fine layer we project onto the actions in separate squares, allowing an orthogonal remainder. A translation on one short interval with two linear ramps controls concentration of the differences of two projected locations. For a disk of radius $\sqrt{h q(h)}$, the spatial integral of the expected conditional variance is comparable to $q(h)^3$, where $q(h)$ is the standard deviation of the duration-$h$ cost.
+
+The [finite checks](checks/holes.py) cover 512 projection inequalities, including 496 where information in the remainder makes the inequality strict, 3,072 relabelings, 85,866 pairs of fine intervals and 1,206 power identities. These tests do not verify the probabilistic limit arguments.
+
 ## Noise sensitivity and the dimension of a time spectrum
 
 [Spectrum v1](papers/spectrum-v1/spectrum.pdf) starts with any of the directed limits of [Pulses](papers/pulses-v1/pulses.pdf) for a fixed smooth isotropic Gaussian metric. Normalize the unit cost $Z_1$ to variance one. In a partition into intervals of length $h$, independently refresh each whole time layer with probability $p$. The proposed threshold is
