@@ -177,6 +177,8 @@ at near records.
 
 [Records and lists of cubes](docs/RecordsAndLists.md) chooses near records in both ranges of scales along one sequence. The path estimates control every admissible list of visited cubes.
 
+The [slab exchange argument](docs/RemoteExchange.md) protects the local cost under adaptive choices and proves a gain proportional to the number of short blocks in the distant region.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -216,8 +218,8 @@ the earlier replay. All 420 additional modules compiled and passed kernel
 replay, including the renamed declarations in the upper-bound branch.
 The static check now rejects duplicate names across branches.
 
-Targeted replay of 190 additional modules and axiom checks of their
-1,109 public declarations bring the totals to 1,417 and 5,514.
+Targeted replay of 210 additional modules and axiom checks of their
+1,188 public declarations bring the totals to 1,437 and 5,593.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
