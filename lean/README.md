@@ -30,6 +30,8 @@ The [critical sequence](docs/CriticalRecords.md) is now formalized. If every upp
 
 At the first crossing the [connection bound](docs/CriticalTree.md) controls every endpoint in a box by one random variable. Its exponential tail estimate is uniform as the trial exponent approaches $1/3$.
 
+The [two-box estimate](docs/CanonicalBoxes.md) controls both endpoints uniformly, including boxes that extend farther along the line of centers than across it.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -61,8 +63,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 290 additional modules and axiom checks of their
-1,109 public declarations bring the totals to 823 and 3,259.
+Targeted replay of 299 additional modules and axiom checks of their
+1,134 public declarations bring the totals to 832 and 3,284.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
