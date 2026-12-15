@@ -229,6 +229,8 @@ The [count of nested failures](docs/ChainCharge.md) now gives a factor $h^{1/(2P
 
 The [conditional law of a cylinder](docs/ExteriorRenewal.md) preserves every exterior path cost and time slice. Its law on a time interval depends only on the current field in that interval. This verifies the locality assumption used in the frequency estimate for the actual mesh centers.
 
+The [conditional crossing estimate](docs/ResampledLowering.md) gives a uniform positive probability for targets forced by a cheap confined crossing at a certified radius. The path argument showing that this forces a meeting is a separate step.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -275,8 +277,8 @@ and compiled fingerprints matched. All 365 additional modules compiled
 and passed kernel replay. A single import of all 1,592 modules checked
 the axiom dependencies of 6,326 declarations.
 
-Targeted replay of 358 additional modules and axiom checks of their
-1,352 public declarations bring the totals to 1,950 and 7,678.
+Targeted replay of 379 additional modules and axiom checks of their
+1,431 public declarations bring the totals to 1,971 and 7,757.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
