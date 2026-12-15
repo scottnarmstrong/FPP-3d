@@ -2,6 +2,20 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Noise sensitivity and the dimension of a time spectrum
+
+[Spectrum v1](papers/spectrum-v1/spectrum.pdf) starts with any of the directed limits of [Pulses](papers/pulses-v1/pulses.pdf) for a fixed smooth isotropic Gaussian metric. Normalize the unit cost $Z_1$ to variance one. In a partition into intervals of length $h$, independently refresh each whole time layer with probability $p$. The proposed threshold is
+
+$$
+ b_h = h/\operatorname{Var}(Z_h).
+$$
+
+Below this scale the mean square cost change is of order $p/b_h$. When $p/b_h$ diverges the joint laws tend to independent copies along any converging sequence of marginals. The proof uses the last occupied interval of a spectral sample. If a substantial part of the cost remains predictable, the [collision argument](papers/delta-v1/delta.pdf) locates the prediction in space. Trips in the next time interval detect it by sharing a piece of the geodesic. This contradicts a bound on how much spectral mass fits inside two adjacent small intervals.
+
+Every nonconstant square integrable function of the time noise has spectral sets of Hausdorff and packing dimensions given by the lower and upper logarithmic orders of $b_h$. If $\sqrt{\operatorname{Var}(Z_h)}=h^{\chi+o(1)}$, the two dimensions are $1-2\chi$. The two extremal laws in Pulses would both have dimension $15/29$ if both growth indices were $7/29$. Section 10 gives a further test by refreshing intervals meeting a randomly shifted and dilated compact set. With a second spectrum for that set, the effect persists for $\chi<1/4$ and vanishes for $\chi>1/4$. We have no estimate deciding that test. These results concern perturbations of directed limits. The analogous joint limit in the original metric at a microscopic refresh scale is open.
+
+The [finite checks](checks/spectrum.py) verify 432 identities in a Walsh expansion, 3,586 nested ring comparisons, and 1,084 instances of the four-path exchange on finite cost arrays. The analytic estimates and the inputs from earlier papers require mathematical review.
+
 ## Lower bounds from a sum of collision probabilities
 
 [Budget v1](papers/budget-v1/budget.pdf) · [TeX](papers/budget-v1/budget.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)

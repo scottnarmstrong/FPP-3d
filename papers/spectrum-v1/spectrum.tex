@@ -1,0 +1,758 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Noise sensitivity and spectral dimension of directed random metrics}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Noise sensitivity and spectral dimension of directed random metrics}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\W}{\mathcal W}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\Dya}{\mathcal I}
+\newcommand{\pp}{\mathsf P}
+\newcommand{\ee}{\mathsf E}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\Logg}{\mathcal L}
+\newcommand{\Hd}{\dim_{\mathrm H}}
+\newcommand{\Pd}{\dim_{\mathrm P}}
+\newcommand{\bdim}{\dim_{\mathrm B}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Noise sensitivity and spectral dimension\\[4pt]
+  of directed random metrics\par}
+\end{center}
+\begin{abstract}
+Divide a unit trip into time intervals of length $h$. Replace the medium on each interval independently with probability $p$. In directed limits of smooth isotropic first-passage percolation in three dimensions, the threshold for decorrelation is $h$ divided by the variance of a trip of duration $h$. Below this scale the cost barely moves. Above it the two fields become independent in the limit. The main step rules out residual correlation by predicting the cost one layer at a time and testing the prediction on the \emph{next} layer. We compute the Hausdorff and packing dimensions of the spectral sets of the time noise, allowing the fluctuation exponent to oscillate. The argument uses proposed results on these fields in companion manuscripts.
+\end{abstract}
+\tableofcontents
+\section{How much of a trip can we replace?}\label{intro}
+Consider a directed travel cost $D_{s,t}(x,y)$ from $(s,x)$ to $(t,y)$ in $\R\times\R^2$, with $s<t$. The field has independent time layers. Knowing the cost functions on successive layers suffices to find the full cost by minimization at the intervening times. Write
+\[
+ Z_t=D_{0,t}(0,0),\qquad q(t)=\svar{Z_t},\qquad
+ W(t)=\sqrt{tq(t)},\qquad b_t=\frac{t}{q(t)^2}.
+\]
+We work with the family specified in Section~\ref{fields}. In particular $q(1)=1$.
+Let $\Dya_h$ denote the partition of $[0,1]$ into intervals of dyadic length $h=2^{-n}$. Form $D^{h,p}$ by replacing each entire layer in $\Dya_h$ with probability $p$, independently, using fresh copies of the original layers. Let $Z_1^{h,p}$ be its unit cost.
+
+\begin{main}\label{noise}
+Uniformly over these fields, for $0\le p\le1$,
+\begin{equation}\label{small}
+ 1-\Cov(Z_1,Z_1^{h,p})
+    =\tfrac12\E(Z_1-Z_1^{h,p})^2\asymp \min\{1,p/b_h\}.
+\end{equation}
+Moreover
+\begin{equation}\label{large}
+ \lim_{A\to\infty}\ \sup_{h,D,\, A b_h\le p\le1}
+                    \Cov(Z_1,Z_1^{h,p})=0.
+\end{equation}
+If $p/b_h\to\infty$ and the marginal laws converge, the two full fields on $[0,1]$ converge jointly to independent copies with the limiting law. For $p/b_h$ bounded above, the covariance stays bounded away from zero as $h\to0$.
+\end{main}
+
+To see the scale, replacing one interval changes the cost by order $q(h)$ in quadratic mean, on average over the intervals. Adding the corresponding variances over $p/h$ changes gives $p/b_h$. Two difficulties intervene. A change of route can make many individual changes irrelevant. Even if the cumulative effect is large, part of the cost might still be predicted from the original medium. We treat these difficulties separately.
+
+\subsection{Spectral sets}
+
+Given a centered square integrable function $F$ of the field on $[0,1]$, expand it in orthogonal components indexed by subsets of $\Dya_h$. The component indexed by $A$ depends on the layers in $A$ and has mean zero on integrating out any one of them. Assign to $A$ the squared norm of this component. On passing to a coarser partition, the induced set of occupied intervals has exactly the coarser measure. This follows by regrouping the expansion. Thus there is a spectral measure $\pp_F$, of mass $\E F^2$, on nested sets of occupied intervals. We use $\ee_F$ for integration against it. For noncentered functions we center first.
+
+Let $\cS$ be the resulting compact set in the unit interval. Almost surely it misses the dyadic endpoints, as explained in Section~\ref{fields}. Write $K_h(I)$ for the number of occupied $h$-intervals in $I$ and $K_h=K_h([0,1])$. By independence,
+\begin{equation}\label{transform}
+ \Cov(F(D),F(D^{h,p}))=\ee_F(1-p)^{K_h}.
+\end{equation}
+In particular~\eqref{large} concerns the lower tail of $b_h K_h$. Small positive values of this product are the main issue.
+
+\begin{main}\label{dimension}
+Put
+\[
+ d_-=\liminf_{t\downarrow0}\frac{\log b_t}{\log t},\qquad
+ d_+=\limsup_{t\downarrow0}\frac{\log b_t}{\log t}.
+\]
+For every $F$ as above, almost everywhere for $\pp_F$,
+\begin{equation}\label{dims}
+ \Hd\cS=\underline{\dim}_{\mathrm B}\cS=d_-,
+ \qquad
+ \Pd\cS=\overline{\dim}_{\mathrm B}\cS=d_+ .
+\end{equation}
+The same holds in every open interval meeting $\cS$. In particular the time noise is black, meaning its first chaos is zero.
+\end{main}
+
+Here the subscripts denote Hausdorff, box and packing dimensions, respectively. If $q(t)=t^{\chi+o(1)}$ at zero, all the dimensions are $1-2\chi$. In the extremal fields of~\cite[Theorem~B]{Pu}, they are $1-2\kappa$ for the two growth indices $\kappa$ of the original fluctuations. A common value $15/29$ in these two fields would force both indices, and hence the fluctuation exponent, to equal $7/29$, the prediction of Oliveira~\cite{O}. We do not determine the dimensions numerically. Section~\ref{geometry} gives a geometric distinction between the two sides of $1/4$.
+
+\paragraph{Related work.}
+The relation between variance and disorder chaos has been studied by Ganguly and Hammond~\cite{GH} in Brownian last-passage percolation and by Ahlberg, Deijfen and Sfragara~\cite{ADS,ADS2} in first- and last-passage percolation. The distinction between chaos of optimizers and noise sensitivity of the optimum is important here. Ahlberg, Hillairet and Toropova~\cite{AHT} prove noise sensitivity for a Bernoulli encoding of geometric last-passage percolation. Our perturbation replaces time layers of a limiting field.
+
+We use the spectral viewpoint of Tsirelson~\cite{Ts}. Sharp lower tails for spectral samples and the resulting noise transitions have a precedent in critical percolation, in the work of Garban, Pete and Schramm~\cite{GPS}. Himwich and Parekh~\cite{HP} prove that the directed landscape is a black noise. Ganguly, Ginsburg and Himwich~\cite{GGH} study temperature chaos and spatial factorization of that landscape. These last two works concern one transverse dimension. We use two transverse dimensions and allow a family of limit laws with no assumed scaling symmetry.
+
+\paragraph{Proof outline.}
+A local change can be tested by asking where the old and new paths meet. Sections~\ref{marks}--\ref{moment} use this to bound a moment slightly above one of the normalized count $b_hK_h$. This produces a diffuse measure on $\cS$, possibly of total mass zero. To show that the total mass is positive we consider the last occupied interval on a coarser grid. If the measure vanishes, a prediction made with a partially refreshed past still has substantial variance. The collision estimate of~\cite{D} locates this variance in space. Short trips in the following interval detect it through their common segments with the original geodesic. This puts positive mass in one of two adjacent intervals and zero mass everywhere else. As the coarse grid shrinks, this contradicts diffuseness. Sections~\ref{energy}--\ref{last} implement the argument.
+
+\section{Fields and inputs}\label{fields}
+
+Fix a smooth isotropic model as in~\cite{Pu}. The travel cost $\tau$ on $\R^3$ is the infimum of the integral of $\sigma(f*\W)$ against Euclidean arclength. Here $\W$ is white noise, $f$ is smooth, nonnegative and radial, supported in the unit ball with positive integral, and $\sigma$ is positive, bounded and bounded away from zero with two bounded continuous derivatives. Assume $\sigma'$ has one strict sign. Normalize the time constant to one, put $a_n=\svar{\tau(0,ne_1)}$ and $w_n=\sqrt{na_n}$. Take all subsequential limits in law of
+\[
+  \frac{\tau((ns,w_n x),(nt,w_n y))-n(t-s)}{a_n}
+                   \qquad(s<t,\ x,y\in\R^2)
+\]
+locally uniformly at positive time gaps. The theorems concern resampling in these limits. They do not address a joint limit of the original microscopic model and a resampling at a shrinking fraction of the microscopic sites.
+
+We collect the inputs to the proof. In particular we use~\cite[Theorems~A--C]{Pu}, \cite[\S\S2--3]{B}, \cite[\S\S2--3]{D} and \cite[\S\S2--5]{Mi}. For each fixed original model the family of laws is compact and closed under changing to the units of any $l>0$, namely time $l$, space $W(l)$ and cost $q(l)$. There are $0<\alpha<\beta<1/3$ such that
+\begin{equation}\label{power}
+ c(t/s)^\alpha\le q(t)/q(s)\le C(t/s)^\beta\quad(0<s\le t),
+ \qquad \ps{Z_t}\le Cq(t).
+\end{equation}
+Here $\ps{U}$ is the least $a$ with $\E\exp(|U|/a)\le2$. Thus $b_s/b_t$ lies between constant multiples of $(s/t)^{1-2\alpha}$ and $(s/t)^{1-2\beta}$. Constants denoted by $C,c$ may change from line to line. A tail of the form $C\exp(-cu^c)$ will be called stretched exponential.
+
+The fields have stationary independent time layers. They compose by minimization at any intermediate time. The action of a continuous path is the supremum of its partition sums of costs. It is additive in time. A geodesic realizes the minimum action, given by $D$, between its endpoints. There is one for every pair and almost surely just one for a prescribed pair. Our unit geodesic is denoted by $Y$. If two geodesics meet at two times interior to the domain of one of them, they coincide in between~\cite[Theorem~B]{Mi}.
+
+Put $\kin_t(x,y)=|x-y|^2/(2t)$ and $S_{a,b}=D_{a,b}-\kin_{b-a}$. The correction $S$ is invariant in law under translating space by an affine function of time. We may translate on successive layers with different velocities. For a continuous piecewise linear translation with velocities $v_i$ between times $t_i,t_{i+1}$ the change of action on translating a path $X$ with the field is
+\begin{equation}\label{shift}
+ \sum_i v_i\cdot(X_{t_{i+1}}-X_{t_i})
+             +\tfrac12\sum_i |v_i|^2(t_{i+1}-t_i).
+\end{equation}
+Costs are associated, since the finite-dimensional inequalities pass from the Gaussian model. Action data on paths staying in spatial sets at positive distance are independent. We take these data in the countable encoding of~\cite[\S3]{B}, by closed sublevels of action on bounded sets of paths with bounded square-root modulus. We use completed probability spaces for existence tests. Bounded action sublevels with bounded endpoints are compact. All minima subject to closed path constraints, with bounded endpoints and continuous endpoint prices, are attained when finite.
+
+On bounded time intervals,
+\begin{equation}\label{cor}
+ |S_{a,b}(x,y)|\le Uq(b-a)
+       (1+|\log(b-a)|+\log(2+|x|+|y|))^C ,
+\end{equation}
+where $U\ge1$ has a stretched exponential tail. On bounded positions with duration bounded away from zero the cost has a H\"older modulus of fixed positive exponent, with constant polynomial in $U$, the position bound and the inverse minimum duration, increasing $U$ if necessary. Across a unit interval the maximum absolute correction between \emph{any} two given unit squares has uniformly bounded exponential norm. For any fixed $A$, a unit trip has cost below $-A$ with probability bounded below uniformly. By translation and a change of velocity the same holds for the correction between any prescribed endpoints. We also use the simultaneous fast crossing in a bounded ball of~\cite[\S\S2--3]{D}.
+
+Here and below, the estimates hold after a deterministic translation. A useful consequence of~\eqref{cor} is the square-root modulus for paths of bounded action. If positions and upper action are bounded by $R$ on a unit interval, the kinetic cost between any two cuts is bounded by $C(R+U)^C$, by subtracting lower bounds on the two complementary pieces. For minimizing paths, a cut at any intermediate time bounds the square of the deviation from linear interpolation by twice the duration times the sum of three absolute corrections. The logarithm of the position at the cut is absorbed by the square. In particular excursions from a chord have stretched exponential tails on any fixed compact set of endpoints. These statements also give tightness of geodesics in varying fields. In a joint limit each limiting path is minimizing, by the defining equalities at rational cuts.
+
+The spectral construction of Section~\ref{intro} gives no mass to an occupied point at a prescribed time $t$. Products of bounded variables on layers strictly to either side of $t$ span a dense subspace. This follows by continuity up to each cut and composition across it. Each finite sum has an empty neighborhood of $t$ in its spectrum. For any spectral event $E$,
+\begin{equation}\label{tv}
+  |\sqrt{\pp_F(E)}-\sqrt{\pp_G(E)}|\le\|F-G\|_2.
+\end{equation}
+Indeed this holds for finite partitions by orthogonal projection and extends by approximation of events for the two finite measures. This proves the assertion, including at the endpoints. Hence we may use the tree of occupied dyadic intervals or its image as a compact subset of $[0,1]$.
+
+\section{Looking at an interval visited by the path}\label{marks}
+
+In the first half of the proof all estimates are for a trip from $(0,0)$ to $(1,0)$. We write $\overline{\PP}$ and $\overline{\E}$ when we also choose a grid interval uniformly and independently. The following observation avoids a logarithm of the total number of intervals in each perturbation estimate.
+
+\begin{lemma}\label{greedy}
+Divide $[0,1]$ into $m$ intervals of length $s=1/m$. Work in units of $s$. Write $j_k\in\Z^2$ for the unit square label of the path at the start of interval $k$. For each $k$ and label $j$ let $E_k(j)$ be a test of probability at most $\delta$ using at most $B$ consecutive layers near $k$, including any extra independent marks on them. Then
+\begin{equation}\label{marked}
+                 \frac1m\sum_k\PP(E_k(j_k))\le C_B\delta^c.
+\end{equation}
+Here the exponent may depend on $B$. The same statement holds if tests are given on a fixed bounded enlargement of the time grid.
+\end{lemma}
+
+\begin{proof}
+Include the terminal label. The squared jump sum $J=\sum_k|j_{k+1}-j_k|^2$ satisfies
+\begin{equation}\label{jump}
+        \PP(J>A m)\le C\exp(-c A m^{1-\beta})\qquad (A\ge C).
+\end{equation}
+Indeed the kinetic sum bounds $c_0 J-Cm$ from below. For every list starting at zero the sum of the suprema of the absolute corrections between successive squares is at most $c_0J/2+C(m+v)$ simultaneously, with failure probability $C\exp(-cv)$. Apply exponential Markov at a small fixed parameter and sum the Gaussian weights in the jumps. Now use~\eqref{power} for the full cost divided by $q(s)$.
+
+On $J\le A m$ the total variation of the labels is at most $A m$, for $A\ge1$. If there are $k$ marked indices in one residue class with disjoint test layers, their times and the list of their labels can be specified in at most
+\[
+               (C m/k)^k(C A m/k)^{2k}
+\]
+ways. This follows by counting the absolute coordinate increments from the initial label by stars and bars, then their signs. For each specification the probability is at most $\delta^k$. Take $A=C(1+|\log\delta|)$. For $k\ge m\delta^{1/6}$ the resulting bound is at most $(C\delta^{1/3})^k$. Summing the tail of the count, allowing the integer part of $m\delta^{1/6}$ below it, proves~\eqref{marked} by~\eqref{jump} and a bounded number of residue classes.
+\end{proof}
+
+\begin{lemma}\label{motion}
+For a uniformly selected dyadic interval of length $s$, the oscillation of $Y$ there divided by $W(s)$ has a stretched exponential tail, uniformly in $s$. This also holds on a fixed number of neighboring intervals together. In their own units~\eqref{cor} and the H\"older bound there have coefficients with stretched exponential tails about the selected starting label, for the original layers and for any replacement using independent marks as in Lemma~\ref{greedy}.
+\end{lemma}
+
+\begin{proof}
+The assertion on coefficients follows immediately from Lemma~\ref{greedy}. To prove the motion estimate choose a large fixed dyadic integer $B$ with $W(Bs)/(B W(s))\le1/4$. For a child interval let $V$ be the length of its endpoint jump in its own space units and let $V'$ be the same quantity on its $B$-fold parent. In parent units use the cut estimate following~\eqref{cor} with origin at the rounded starting point. At every cut the deviation from interpolation is at most $C U^C(1+V')^{1/4}$, by the logarithmic position dependence. Thus
+\[
+             V\le V'/4+C_B U^C(1+V')^{1/4}
+                       \le V'/2+C'_B U^{C'}.
+\]
+At lengths greater than $1/B$ use the whole trip. Every ancestor of a uniform interval is uniform at its level, so the geometric sum of the errors has a stretched exponential tail. For instance bound the $k$th error by $2^{k/2}u$ and sum the exceptional probabilities. Apply the cut estimate once more inside the child. Neighboring intervals have selection probabilities bounded by a fixed multiple of the uniform ones.
+\end{proof}
+
+Write $F=Z_1$ and $\Delta_i F=F-F^i$, with $F^i$ evaluated after an independent replacement of the $h$-interval $i$. For every fixed $k\ge2$,
+\begin{equation}\label{single}
+ \overline{\E}|\Delta_i F|^k\le C_k q(h)^k,\qquad
+                  \overline{\E}|\Delta_i F|^2\ge c q(h)^2.
+\end{equation}
+For an increase, keep the old path up to and after the layer and use the fresh cost between its two positions. Only the two corrections enter and Lemma~\ref{motion} applies. Exchange the fields for a decrease. For the lower bound, with probability at least $1/2$ the old correction is bounded below by $-Cq(h)$ at these positions. Independently there is a probability at least $c$ of a new correction below $-(C+1)q(h)$.
+
+\subsection{Changing a group of layers}
+
+\begin{lemma}\label{chords}
+On a time interval of length $s$ made of $m=s/h$ layers, replace each layer independently with probability $p$. For the change $V$ of the cost between fixed endpoints and every integer $k\ge1$,
+\begin{equation}\label{bdg}
+ \E|V|^{2k}\le C_k q(h)^{2k}
+                  \big(mp+(mp)^k\big).
+\end{equation}
+Here and in uses of this lemma the lengths $s,h$ are dyadic.
+\end{lemma}
+
+\begin{proof}
+A change of velocity, translation and rescaling reduce the one-layer bounds to~\eqref{single}, with average over the $m$ layers. Condition on the replacement set $A$ and on its exterior. The two costs are conditionally independent and identically distributed. In the martingale revealing the layers in $A$, each difference is a conditional expectation of a one-layer difference. The martingale square function inequality followed by H\"older therefore bounds the moment for fixed $A$, after integrating the exterior, by
+\[
+           C_k |A|^{k-1}\sum_{i\in A}\E|\Delta_i F_s|^{2k},
+\]
+where $F_s$ is the unmodified cost for this trip. Conditional on $|A|$ each layer has inclusion probability $|A|/m$. Use the binomial moment bound.
+\end{proof}
+
+We give details about applying~\eqref{bdg} at random locations. Suppose
+\begin{equation}\label{eta}
+          q(h)(1+\sqrt{mp})/q(s)\le C\eta,\qquad 0<\eta<1/2 .
+\end{equation}
+Select an $s$-interval uniformly, or with probabilities at most $C s$. For endpoints within $(1+|\log\eta|)^B W(s)$ of its starting position on the original geodesic, the absolute change is at most $\eta^{1/2}q(s)$, except with averaged probability $C_B\eta^c$. In fact, for a prescribed starting label, use the H\"older bound in $s$ units to pass to a net of mesh $\eta^A$ with $A$ large and fixed. Both H\"older coefficients have stretched exponential tails before their polynomial dependence on the position bound. Taking $k$ large after $A$ in~\eqref{bdg} absorbs the net size. Apply Lemma~\ref{greedy} to this local error test. By exchangeability the same holds at the endpoints on the changed geodesic. For this use, the choice of which layers outside the tested interval were also replaced is immaterial, provided it uses independent marks there. All claims average the individual error probabilities. They require no common choice of the outside replacements for different tests.
+
+\section{When two changes do not interact}\label{meet}
+
+First we give the meeting estimate used to compare four minima. A core will be a whole $s$-interval inside the trip, selected with probabilities at most $Cs$, independently of the field. We use its own units. Suppose a second path has cost for the full trip within $\delta q(s)$ of the optimum in the original field. On the core it is a geodesic of the original field, and its oscillation there in core units is at most
+$R=(1+|\log\delta|)^B$. We allow selection of this path using arbitrary extra information.
+
+\begin{lemma}\label{near}
+The averaged probability that there exists such a path disjoint from the original geodesic on the middle half of the core is at most $C_B\delta^c$, for $0<\delta<1/2$.
+\end{lemma}
+
+\begin{proof}
+We may increase $B$ so the oscillation of the original path is at most $R$ with the required probability. All distances and actions below are in core units.
+
+\emph{Nearby paths.}
+First take paths starting within $10R$ of each other. Let $u\in(0,1)$ and apply a triangular translation of height $\theta e$ at $u$, zero at both ends of the core, in a coordinate direction $e$. Its action change on $X$ is
+\[
+      \theta L_u(X)+\frac{\theta^2}{2u(1-u)},\qquad
+      L_u(X)=e\cdot\frac{X_u-(1-u)X_0-uX_1}{u(1-u)} .
+\]
+Let $V(\theta)$ be the optimum for the entire trip in these units with this translation. It has the same expectation as $V(0)$. For any two competitors of excess at most $\delta$, using them in the better order at $\theta,-\theta$ gives
+\[
+ \theta |L_u(X)-L_u(X')|
+ \le 2V(0)-V(\theta)-V(-\theta)+2\delta+\theta^2/(u(1-u)).
+\]
+The right side is nonnegative, by the trial with the original minimizer twice. With $\theta=\sqrt{\delta}$, multiplication by $u(1-u)$ bounds the expected supremum of the differences of deviations from the chords by $C\sqrt{\delta}$ at a given cut. The estimate applies uniformly to each core location.
+
+Use a mesh of order $\delta^{1/5}$ in time, taking the two coordinates. Except with probability $C\delta^c$, all these deviations differ by at most $C\delta^{1/10}$ at the mesh times. By Lemma~\ref{greedy}, the local estimate~\eqref{cor} has coefficient at most a fixed power of $1+|\log\delta|$ around the original starting label, with the same error bound. This gives bounds of that form on both actions and their square-root moduli. Thus the difference of the paths on the core is within $\delta^{1/20}$ of an affine function, for small $\delta$.
+
+We use the following form of~\cite[Proposition~5.1]{B}. With position and upper action bounds $(1+|\log d|)^A$ in a unit interval, the probability of disjoint paths whose difference is within $d$ of any affine function is at most $C_{A,P}d^P$ for every $P$. Indeed the proof of~\cite[Lemma~3.1]{Mi} gives the bound for close paths in independent fields with these growing bounds. For the affine version take a polynomial size $d$-net on the two endpoint differences. Apply the disjoint occurrence comparison of~\cite[\S3]{B} for each fixed function, then translate the independent second field. Formula~\eqref{shift} increases the bounds by at most a fixed power of $1+|\log d|$. Apply this estimate on the middle half, bounding subinterval actions by~\eqref{cor} on the complementary intervals. At any prescribed label its probability is smaller than every power of $\delta$. Lemma~\ref{greedy} allows use at the chosen label.
+
+\emph{Distant paths.}
+Let $j$ be the original starting label. The old geodesic stays in the ball of radius $3R$ about $j$, and a path in the remaining case avoids the open ball of radius $5R$. For each fixed $j$, let $V_j$ be the optimum with the core confined to the closed ball of radius $4R$, and let $t_j$ be the optimum avoiding the open ball of radius $5R$ on the core. The two endpoints of a core path have a price determined by the two outside time intervals. At a fixed trip endpoint simply restrict to that endpoint. We have
+\[
+                            t_j-\delta\le V_j\le t_j
+\]
+on the event in question, with $V_j$ realized by the original path. If $t_j$ is infinite the event is empty.
+
+By~\cite[Lemma~5.2]{Mi}, except with probability at most $C R^C m^C\exp(-cm)$ for a fixed center, every such geodesic has a bend on a grid of $m$ steps in the second eighth of the core. That is, some coordinate of a second difference divided by the mesh is at least $m^{-C_1}$ in absolute value. Take $m=\lceil(1+|\log\delta|)^2\rceil$ and use Lemma~\ref{greedy} for the original label. On the remaining event, the minimum is regular in the sense of~\cite[Lemma~5.3]{Mi}. That estimate gives
+\begin{equation}\label{discount}
+ \PP(t_j-\delta\le V_j\le t_j,\ V_j\text{ regular})
+       \le C m^C\delta\,\PP(V_j<t_j-\delta)
+\end{equation}
+for small $\delta$. It applies conditionally on the time exterior and the actions avoiding the larger ball. For clarity, translating in the favorable direction at the bend decreases the total by more than $\delta$ for heights from $C\delta m^{C_1}$ up to $c m^{-C_1-1}$. The margin preserves admissibility. The images of the short interval event under equally spaced such translations are disjoint by applying the difference of two heights to the earlier witness. They all give the strict inequality on the right, and one sums over the possible bends and signs.
+
+For the event on the right of~\eqref{discount} the original optimizer enters the larger ball, since any avoiding path costs at least $t_j$. Hence the number of such labels is bounded by $C(R+\osc Y)^2$ in core units, with the oscillation on the core. Its average is at most $C R^2$ by Lemma~\ref{motion}. This permits summation over all locations without a loss depending on $s$.
+\end{proof}
+
+\subsection{The four minima}
+
+Fix $h\le r\le1$ dyadic and $0<u<1/2$. For the $h$-interval $i$ let $I$ be its $r$-interval. Replace the other $h$-layers in $I$ independently with probability
+\[
+                    p=1-\exp(-u b_h/b_r).
+\]
+Let $\Delta_i F'$ be the difference on changing $i$ in this new environment, using the same two fillings of $i$ as in $\Delta_i F$.
+
+\begin{proposition}\label{four}
+Uniformly in $h,r$,
+\begin{equation}\label{stable}
+       \overline{\PP}(\Delta_i F\ne\Delta_i F')\le C u^c .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $h\le s\le r$ dyadic let $N_s$ consist of the $s$-interval containing $i$ and its immediate neighbors, retaining only intervals inside $I$. These neighborhoods are nested. Starting with $N_r=I$, make the replacements in successive rings $N_{2s}\setminus N_s$ in decreasing order of $s$. Stop before the first $s<h u^{-1/2}$. The probability of any remaining replacement is at most $C p u^{-1/2}\le C u^{1/2}$. This includes the case of no rings.
+
+At a given step write $F_{ab}$ for the optimum, where $a=0,1$ chooses the filling of $i$, and $b=0,1$ indicates whether the replacements in the current ring have been made. The preceding replacements are common to all four. A ring consists of at most three $s$-intervals. On each side where the ring is nonempty an unchanged $s$-interval separates it from $i$. Use the immediate neighbor on that side as a core.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.36cm,y=.75cm,>=Stealth,font=\small]
+ \foreach \a in {0,4,5} \fill[inward!18] (\a,-1.05) rectangle +(1,2.1);
+ \foreach \a in {1,3} \fill[outward!12] (\a,-1.05) rectangle +(1,2.1);
+ \fill[level!38] (2.31,-1.05) rectangle (2.51,1.05);
+ \draw[level] (0,-1.05) rectangle (6,1.05);
+ \foreach \a in {1,...,5} \draw[level!75] (\a,-1.05)--(\a,1.05);
+ \draw[very thick,outward] (0,.5)..controls (.7,1) and (1.1,.2)..(1.48,.08)
+  ..controls (1.95,-.1) and (2.35,.8)..(2.94,.42)..controls (3.17,.23) and (3.32,.08)..(3.47,0)
+  ..controls (3.9,-.35) and (4.72,.89)..(6,.3);
+ \draw[very thick,inward,dashed] (0,-.55)..controls (.5,.3) and (1.07,-.15)..(1.48,.08)
+  ..controls (1.87,.31) and (2.2,-.77)..(2.9,-.45)..controls (3.24,-.31) and (3.32,-.1)..(3.47,0)
+  ..controls (4.1,.35) and (4.77,-.82)..(6,-.28);
+ \foreach \a/\b in {1.48/.08,3.47/0} \fill (\a,\b) circle(1.8pt);
+ \node[inward] at (.5,1.4) {ring};
+ \node[outward] at (1.5,1.4) {core};
+ \node at (2.41,1.4) {$i$};
+ \node[outward] at (3.5,1.4) {core};
+ \node[inward] at (5,1.4) {ring};
+ \draw[<->] (1,-1.48)--node[below]{$N_s$}(4,-1.48);
+ \draw[<->] (0,-2.14)--node[below]{$N_{2s}$}(6,-2.14);
+\end{tikzpicture}
+\caption{A single step, projected onto one spatial coordinate. Two paths in opposite configurations meet in the unchanged cores. Exchanging the part between the meetings exchanges the filling at $i$ while keeping the ring fixed for each exterior path.}
+\end{figure}
+
+Set
+\[
+     \eta_s=(h/s)^\alpha+\sqrt u\,(s/r)^{1/2-\beta}.
+\]
+It suffices to consider small $u$, so $\eta_s$ is small on the retained scales. By~\eqref{power},
+\[
+  \frac{q(h)}{q(s)}\big(1+\sqrt{ps/h}\big)\le C\eta_s.
+\]
+Compare configurations $00,11$. The original path of either can be used in the other by reconnecting its endpoints on each ring interval and on $i$ in the other field. For both trials all changes in the cost sum to at most $C\eta_s^{1/2}q(s)$ in absolute value except with averaged probability $C\eta_s^c$. On ring intervals this follows from~\eqref{eta} and Lemma~\ref{motion}, and on $i$ from the trial bound in~\eqref{single}, with Markov's inequality. Indeed each ring interval and core selected by uniform $i$ has mass at most $C s$. For each of the four marginal paths the field has its original law given the index, and the alternative filling on the tested ring interval is a Bernoulli replacement with independent marks given the field. This follows also in the reverse comparison by exchangeability on the ring. At $i$ the alternative layer is independent. These are precisely the marginal pairs used in the averaged bounds.
+
+Thus the trial from $11$ in $00$ has excess at most $C\eta_s^{1/2}q(s)$. It is unchanged in the cores. Its oscillation there obeys the bound of Lemma~\ref{near}, by Lemma~\ref{motion} in its own marginal law. With the stated error the paths therefore meet in both cores when both are needed. The same proof applies to $10,01$ using $10$ as the reference field. If one side has no ring interval, use the common trip endpoint on that side.
+
+Swap the segments between the two meetings in $00,11$ to obtain trials for $10,01$. Their sum is unchanged. The reverse swap on the other diagonal gives the reverse inequality. Consequently
+\[
+                         F_{00}+F_{11}=F_{10}+F_{01}.
+\]
+This is exactly persistence of the difference at $i$. Sum the exceptional probabilities over the retained scales. The geometric sums at the two ends are bounded by $C(u^{\alpha c/2}+u^{c/2})$, proving~\eqref{stable}.
+\end{proof}
+
+\section{The measure on the spectral set}\label{moment}
+
+Define $M_h(I)=b_hK_h(I)$ on intervals of length at least $h$. We can put mass $b_h$ at the midpoint of each occupied $h$-interval, or work on the binary tree and simply keep the masses down to that level.
+
+\begin{proposition}\label{mom}
+For $F=Z_1$,
+\begin{equation}\label{moment1}
+  c\le \ee_F M_h([0,1])\le C,\qquad
+  \sum_{I\in\Dya_r}\ee_F M_h(I)^{1+\epsilon}
+                      \le C b_r^\epsilon\qquad (h\le r\le1)
+\end{equation}
+for some $\epsilon>0$. More precisely
+\begin{equation}\label{deficit}
+ \sum_{I\in\Dya_r}\ee_F\big[M_h(I)(1-\exp(-uM_h(I)/b_r))\big]\le C u^c
+                         \qquad(0<u\le1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For brevity set $(1-p)^0=1$, including for $p=1$. An interval $i$ is occupied with mass $\frac12\E|\Delta_i F|^2$. This gives the first assertion by~\eqref{single}. Orthogonality in the four configurations gives, for $i\subset I$,
+\[
+ \frac14\E|\Delta_i F-\Delta_i F'|^2
+       =\ee_F\left[\one_{\{i\ {\rm occupied}\}}
+                     \big(1-(1-p)^{K_h(I)-1}\big)\right].
+\]
+Indeed a difference kills all components missing $i$. A component containing it has twice its squared norm after differencing and retains its covariance precisely when none of the other occupied layers in $I$ is replaced. By~\eqref{single},~\eqref{stable} and Cauchy--Schwarz the average of the left side is at most $Cq(h)^2u^c$. Multiply by $b_h$ and sum. Removing the minus one in the power costs at most $C p\le C u$ after summation. This proves~\eqref{deficit}. Take $u=2^{-j}$ for $j\ge0$ to bound the first moment on $M_h(I)\ge 2^j b_r$, summed over $I$, by $C 2^{-cj}$. The remaining assertion follows with $0<\epsilon<c$.
+\end{proof}
+
+At $r=1$,~\eqref{moment1} gives $\pp_F(M_h([0,1])\ge c)\ge c$ by H\"older. Together with~\eqref{transform} this proves~\eqref{small}. Jensen also gives a positive lower bound for the covariance for $p\le A b_h$ as $h\to0$, depending on $A$.
+
+For any sequence $h\downarrow0$, allowing varying fields, take a joint subsequential limit of the coarse occupancy indicators and all the masses at fixed dyadic levels under the probability $\pp_F$. The moment bound gives tightness. The limit consists of a nonempty tree $\cS$ and consistent masses defining a measure $M$ on its branches. We take subsequences so that $q(r)$ converges for each dyadic $r$, writing $b_r$ also for the resulting limit. Fatou's lemma gives
+\[
+              \sum_{I\in\Dya_r}\ee M(I)^{1+\epsilon}\le C b_r^\epsilon .
+\]
+In particular $M$ has no atoms, since the right side is summable over dyadic lengths. This includes branches representing dyadic endpoints under either binary expansion. We next show
+\begin{equation}\label{positive}
+                         \pp(M=0)=0
+\end{equation}
+in every such limit. Positive expectation alone would only prove~\eqref{small}.
+
+\section{Energy on common pieces of two trips}\label{energy}
+
+For a dyadic interval $L$ and two variables on one field define
+\begin{equation}\label{dir}
+ \cE_L(U,V)=\frac{b_h}{2}\sum_{i\subset L,\ |i|=h}
+                         \E[\Delta_i U\,\Delta_i V].
+\end{equation}
+This is the bilinear form of the multiplier $M_h(L)$ in the orthogonal expansion. We need the same expression for costs of two trips in fields sharing $L$. In that case the replacement of $i$ is also common. Here $L$ is fixed while $h\downarrow0$.
+
+\begin{lemma}\label{common}
+Take two trips with prescribed endpoints and fixed dyadic time intervals, with a common time interval $J\subset L$ of positive length. Here we may take the two trip durations to be dyadic powers. Assume their fields agree on $L$, independently of their joint time exterior. Let $A\in[0,1]$ be another variable in that exterior, allowing extra randomness independent of $L$. Suppose the two paths and $A$ converge jointly in law to $(X,X',A_*)$ along a sequence, using the same notation $A$ for the varying weight. For their costs $U,V$, put
+\[
+  B_h=\frac{b_h}{2}\sum_{i\subset J,\ |i|=h}
+                           \E[A\,\Delta_i U\,\Delta_i V],
+ \qquad B_*=\E\left[A_*\int_J\one_{\{X_t=X'_t\}}\,\dd t\right].
+\]
+Then
+\begin{equation}\label{energycomparison}
+            c B_*\le\liminf B_h\le\limsup B_h\le C B_* .
+\end{equation}
+Constants are absolute for the family, independent of the fixed times and endpoints. We take $J$ with dyadic endpoints and assume it lies in the domains of both trips. Only the interiors of the shared intervals are used.
+\end{lemma}
+
+We prove the lemma in three steps. For a time $t$ uniform on $J$, independent of the fields, write $i=i(t)$ for its $h$-interval and $G_U=\Delta_i U/q(h)$, with the same convention for $V$. Then $B_h=|J|\E[A G_U G_V]/2$. All fixed moments of either $G$ are bounded along the sequence by~\eqref{single}, changing units to the trip and subtracting the chord. We use the lemma only for trip lengths that are dyadic powers. The moment bounds here may depend on the fixed trip and $J$.
+
+\subsection{The energy seen from the old paths}
+
+We claim that any subsequential limit of the measure weighted by $G_U^2$ on the old variables (both paths, $A$ and $t$) has density between $c$ and $C$ relative to their limiting law. In particular these two constants do not depend on $J$ or the trips.
+
+Here is a useful strengthening of the counting argument. On \emph{each fixed} subinterval $J_0$ of $J$ with dyadic endpoints, with probability tending to one,
+\begin{equation}\label{list}
+     \sum_{i\subset J_0} (1+C_i)^2\le C |J_0|/h ,
+\end{equation}
+where $C_i$ is the maximum absolute correction in $h$ units between the two square labels used by the old optimizer at the ends of $i$. To prove it, put $m=|J_0|/h$. In these units the starting positions have polynomial size in $m$ with probability tending to one, by tightness and~\eqref{power}. The action on $J_0$ divided by $q(h)$ is $o(m)$ in probability. Hence the squared jump sum is at most $C m$ with probability tending to one, by the list estimate in~\eqref{jump} allowing polynomially many starts. For $k$ marked steps, record both labels at each such step. The number of choices is at most $m^{C'}(Cm/k)^{5k}$ by the same increment count. Each given list of $k$ pairs has probability at most $(C\exp(-cu))^k$ of having all its corrections above $u$. Thus for all integers $u$ from a fixed large constant to $C''\log m$, with probability tending to one the number of exceedances is at most
+\[
+                     m\exp(-c' u)+2\sqrt m .
+\]
+Indeed take $c'$ small and use the counting bound for $k$ above this threshold. Above $C''\log m$ there are no exceedances with probability tending to one, by the polynomial range and a union bound, taking $C''$ large. Summing proves~\eqref{list} with a universal main constant. The terms involving $C''$ are $o(m)$.
+
+Condition on the old fields. For an increase in cost, the trial between the old endpoints shows
+\[
+          \E[(G_U)_-^2\mid\text{old data},t]\le C(1+C_i)^2.
+\]
+For a decrease the fast correction offer in~\eqref{single} gives
+\[
+          \E[(G_U)_+^2\mid\text{old data},t]\ge c_K\one_{\{C_i\le K\}}
+\]
+for each fixed $K$. With $K$ large, at least half the layers on $J_0$ satisfy this last test by~\eqref{list}. Multiply by any bounded nonnegative continuous function of the old paths and $A$, and integrate over $t\in J_0$. The exceptions tend to zero in the upper bound by uniform integrability of $G_U^2$. The upper bound for decreases follows from the one for increases by exchanging the two fillings. Indeed replacing a single vanishing interval changes both whole paths by $o(1)$ in probability in uniform distance. To see this, the old and new fields are marginally tight and agree on every time interval staying away from the limit of the replaced intervals. For a random limiting time, first compare on deterministic rational intervals at positive distance from that time. In a joint limit, continuity and composition give agreement everywhere in each pair. The two paths therefore have the same limit by uniqueness at the prescribed endpoints. This argument also applies with random $t$ by taking it along in the joint limit.
+
+Both signs now give the claimed comparison, first on dyadic time rectangles, then for all measurable sets. For example, the weighted laws are tight by the higher moments, and every limit is absolutely continuous by H\"older's inequality. This permits testing on rectangles with null time boundary. It also permits approximation of any fixed event of the limiting variables by continuous functions. The same statements hold with $V$ in place of $U$. In particular the limits weighted by $G_U G_V$ have densities bounded in absolute value by $C$.
+
+\subsection{Separated positions}
+
+These last signed densities vanish off $X_t=X'_t$. To prove it, start with a bounded continuous test vanishing when the positions are within $\delta>0$. Use a third independent filling of $i$ to compute the paths for this test. By the argument above and uniform integrability this costs $o(1)$. Now condition on everything except the two fillings in the differences. Where the test is nonzero, restrict the portion of each trip in $i$ to a closed ball of radius $\delta/3$ about its third position. The two restricted differences are conditionally independent and symmetric, by spatial separation and exchangeability. Take a difference to be zero if either restricted cost is infinite, and clip both normalized differences symmetrically at a fixed level. The conditional expectation of their product vanishes. The restrictions agree with the original differences with probability tending to one on the support of the test, by convergence of the paths and tightness of their moduli. Take the clipping level to infinity after passing to the limit. This proves the assertion.
+
+\subsection{Coincident positions}
+
+In the common interior the limiting paths are geodesics of the same field. By absence of interior bubbles their set of coincidence there is an interval, possibly a single point or empty. The endpoints have zero time measure. At times in the interior of this interval the limiting signed density coincides with the density from $G_U^2$.
+
+Indeed work in a representation of joint convergence of the paths, including those in the refreshed fields, with almost sure uniform convergence. If the limiting paths agree in a neighborhood of $t$, choose two disjoint closed intervals with rational endpoints strictly to the left of $t$ in this neighborhood and two to the right. All four finite paths use the same field on each selected interval for small $h$. On these intervals the paths approach one another uniformly. With probability tending to one on this event, each pair meets on each interval. For rigor, first fix the four intervals and bound the positions and actions by a large constant, with uniformly small error by tightness and~\eqref{cor}. Apply~\cite[Lemma~3.1]{Mi} with a fixed small tolerance, then send the tolerance to zero. A countable exhaustion handles the choices. Between the two left intervals all four paths coincide, and likewise on the right, by absence of interior bubbles. Hence the differences of the two costs are exactly equal. The only contribution in either difference is the change between these two common portions. The higher moments justify the assertion on densities. This proves Lemma~\ref{common}. \qed
+
+\section{Prediction from a partially refreshed past}\label{past}
+
+We use the following consequence of the collision argument in~\cite{D}. For a partition into $n=1/r$ intervals, work temporarily in units of $r$, so the trip runs from $0$ to $n$. Denote the field through step $i$ by $\cF_i$. Let $B_{ij}$ be the event of a visit during step $i$ to the closed ball of radius two about $j\in\Z^2$. Denote the two step endpoints by $x_i,y_i$. Make a copy $D^j$ of this step, conditionally independent given the action data avoiding the open ball, and write $\cG_{ij}$ for $\cF_i$ enlarged by this copy. In the following expression $D_i$ and $D_i^j$ are the step costs in the current units. Put
+\[
+ L_{ij}=1+\sup_{i-1\le t\le i}|Y_t-j|
+       +(-D_i(x_i,y_i))_++(D_i^j(x_i,y_i))_+.
+\]
+
+\begin{lemma}\label{delta}
+For fixed $k\ge0$,
+\begin{equation}\label{weight}
+      \sum_{i,j}\E\left(\E[L_{ij}^k\one_{B_{ij}}\mid\cG_{ij}]\right)^2
+                  \le C_k/q(r)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We detail how to use the constant-weight argument in~\cite[\S\S4--5]{D}, where exact powers were used. Write $Q(l)=q(rl)/q(r)$ and $W_r(l)=\sqrt{lQ(l)}$. Replace $l^\chi,l^\xi$ in the cost and motion bounds there by $Q(l),W_r(l)$. All exponent comparisons needed are strict. Here are the details concerning iteration and summation.
+
+For a uniform contraction in one doubling one may use the equivalent widths
+\[
+   \widehat W(l)=\sup_{v\ge l}(l/v)^\zeta W_r(v),
+          \qquad (1+\beta)/2<\zeta<1 .
+\]
+They satisfy $W_r(l)\le\widehat W(l)\le C W_r(l)$ and $\widehat W(2l)\le2^\zeta\widehat W(l)$. Use these widths in the terminal position test and the good length tests in~\cite[\S4]{D}. In the terminal position proof take $2^{\zeta-1}(1+1/k_0)<1$. In the propagation proof, summing the errors at sublength $a\le l$ now uses
+\[
+ \frac{Q(a)}{Q(l)}(l/a)^\epsilon
+       \left(\frac{\widehat W(l)}{\widehat W(a)}\right)^\tau
+ \le C(a/l)^{\alpha-\epsilon-\zeta\tau}
+\]
+with $\epsilon,\tau$ small. The bound on the deviation follows from $\widehat W(l)^2\asymp lQ(l)$. The interpolation coefficient in the backward recursion is at most $2^{\zeta-1}$. In the iteration the coefficients multiplying the initial distance from the center are bounded by $C 2^{-k(1+\alpha)/2}$ at level $k$. Choose $\kappa\in(2^{\zeta-1},1)$ for the contraction, then decrease $\epsilon$ so that $\kappa 2^{2\epsilon}<1$ and $2\epsilon<(1+\alpha)/2$. The terminal cutoff $2^{\gamma m}$ there still works for $\kappa^{1/2}2^\gamma<1$. These choices give the same probability bounds for the first good length. At that length the improving crossing has a uniform positive probability in its own units, since the width ratio is bounded. The radius $C(S+B)^3$ for the cylinder in~\cite[\S4]{D} still suffices since $\widehat W(S)\le C S^\zeta$ for $S\ge1$. All other losses in the rare-event estimate are polynomial and its failure power is arbitrary.
+
+Consequently the weighted square sum on the left of~\eqref{weight} is at most $C_k V$, with $V$ the same sum for $k=0$, by the exterior conditioning and summation there. For clarity, write $P$ for the sum of expected squares of the conditional exit-square probabilities given $\cF_i$. Truncating $L_{ij}$ at a large $H$ and counting neighboring labels gives $V\le C_H P+C H^{-2}V$. Testing with fast crossings on the next step as in~\cite[\S5]{D} gives
+\[
+ P\le C_H\sqrt{P\Var Z_{n}^{(r)}}+ C H^{-1}\sqrt{PV},
+\]
+where $Z_n^{(r)}$ is the total cost in these units. The sum for entrances equals the sum for exits by reindexing, since both endpoints are fixed. Fix $H$ first in the bound for $V$, then take the threshold large in the second inequality and absorb. The variance here is $1/q(r)^2$. This gives~\eqref{weight}.
+\end{proof}
+
+\subsection{Locating a prediction}
+
+Return to the time and cost units of the unit trip, retaining the step indices, the $\sigma$-fields and the labels in $r$ units. Denote the $i$th interval by $I_i$ and put
+\[
+  P_i=\E[F\mid\cF_i]-\E[F\mid\cF_{i-1}],\qquad
+  p_{ij}=T_i\PP(Y_{ir}/W(r)\in Q_j\mid\cF_i),
+\]
+where $Q_j=j+[-1/2,1/2)^2$. The operator $T_i$ averages over replacements of $h$-layers strictly before $I_i$, with a common retention probability in $[0,1]$. It is a positive, self-adjoint contraction, acting trivially on $I_i$ and later layers. In particular $0\le p_{ij}\le1$.
+
+\begin{lemma}\label{locate}
+For every $m_0>0$, if
+\begin{equation}\label{pastbig}
+                       \sum_i\|T_i P_i\|_2^2\ge m_0 ,
+\end{equation}
+then, for small $r$ depending on $m_0$,
+\begin{equation}\label{plb}
+    c(m_0)q(r)^{-2}\le\sum_{i<n,j}\E p_{ij}^2\le C q(r)^{-2}.
+\end{equation}
+Also
+\begin{equation}\label{HE}
+      \limsup_{h\downarrow0}\sum_{i<n}
+            \cE_{I_{i+1}}(T_i P_{i+1},T_i P_{i+1})
+                                \le C b_r .
+\end{equation}
+In~\eqref{HE} the fields and retention probabilities may vary at fixed $r$. In such inequalities we use the limiting $b_r$ after subselection.
+\end{lemma}
+
+\begin{proof}
+The upper bound in~\eqref{plb} follows by Jensen from~\eqref{weight}. For the lower bound, fix the past before $I_i$ and apply the spatial variance inequality~\cite[Lemma~2.3]{D} to the prediction on $I_i$ after averaging the earlier layers by $T_i$. It gives
+\[
+   \|T_i P_i\|_2^2\le
+      2q(r)^2\sum_j \E
+       \left(T_i\E[L_{ij}\one_{B_{ij}}\mid\cG_{ij}]\right)^2 .
+\]
+Indeed use the same earlier sample and future for the two predictions in the comparison. A miss permits the original trip with unchanged action. For an increase on a hit use the new cost between the old endpoints. The averaging over earlier layers commutes with the conditional replacement on $I_i$. This proves the inequality exactly as in~\cite[\S3]{D}. The part with $L_{ij}>K$ contributes at most $C/K^2$ to the sum over $i$, by~\eqref{weight} at $k=2$ and contraction. On the other part the exiting square has label within $K+2$ of $j$. For this upper bound the extra copy in $\cG_{ij}$ may be forgotten. Positivity of $T_i$ now bounds the sum by $C_K q(r)^2\sum_{i,j}\E p_{ij}^2+C/K^2$. Take $K$ large depending on $m_0$. The last step contributes only one to the square sum, so it can be omitted for small $r$.
+
+For~\eqref{HE}, write $L=I_{i+1}$. In the two factors in~\eqref{dir}, use two earlier samples from the kernel $T_i$ independently given the original past, use identical layers $I_i,L$ and independent futures beyond $L$. The terms measurable before $L$ disappear under differencing. Lemma~\ref{common} bounds the limiting bilinear energy by $Cr$ times the probability that the two paths coincide somewhere in $L$. This probability is at most the lower limit of the probabilities that both visit one closed ball of radius two in $r$ units during $L$, summed over centers. Indeed at a point of coincidence there is a center at distance at most $\sqrt{2}/2$, so uniform convergence of the two paths in a coupling suffices. For each center the joint probability is
+\[
+                \E\left(T_i\PP(B_{i+1,j}\mid\cF_{i+1})\right)^2.
+\]
+Use Jensen and sum~\eqref{weight} with $k=0$. Since $r/q(r)^2=b_r$ this proves~\eqref{HE}.
+\end{proof}
+
+\section{Testing on the next interval}\label{next}
+
+The purpose of passing from $I_i$ to $L=I_{i+1}$ is that $p_{ij}$ is independent of the \emph{whole} field on $L$. We can use it as a coefficient in front of short trips, without differentiating that coefficient in~\eqref{dir}.
+
+\begin{lemma}\label{net}
+For $R<\infty$ and $\delta>0$ there is a finite list of prescribed trips between times $1/4$ and $3/4$ such that with probability at least $1-\delta$, every geodesic on $[0,1]$ staying in the ball of radius $R$ agrees with one listed geodesic throughout $[7/16,9/16]$. The list works uniformly for the family of laws.
+\end{lemma}
+
+\begin{proof}
+Take pairs of points in successively finer nets in the closed ball at the two indicated times. If this fails, take a sequence of fields with failure probabilities bounded below and select a witnessing path on failure. Select also the geodesic between the nearest net points to its two interior positions. On success take any fixed trip and its approximation, enlarging the net range on that event if needed, or argue under the laws conditioned on failure. In the latter case the densities are bounded by $1/\delta$, so all tightness estimates persist and any limiting law is absolutely continuous with respect to the corresponding unconditional limit. The limit of the second path must be the restriction of the first by absence of interior bubbles. Thus their uniform distance tends to zero in probability on the common interval. The bound for close disjoint paths~\cite[Lemma~3.1]{Mi}, on fixed subintervals on both sides of $[7/16,9/16]$, forces meetings with probability tending to one. Use the tight bounds on positions and actions first and then let the distance tolerance decrease. A further use of absence of interior bubbles contradicts failure.
+\end{proof}
+
+Place this list about each $j$ in units of $r$ on $L$ and denote its costs in original units by $G_{ijk}$, where $k$ runs over the fixed list. For finite sets of centers define
+\[
+                        G_L=\sum_{j,k} p_{ij}G_{ijk},\qquad
+                        H_L=T_i P_{i+1}.
+\]
+Centering the individual costs in $G_L$ has no effect on differences inside $L$.
+
+\begin{proposition}\label{proxy}
+Under~\eqref{pastbig} we can choose $R,\delta$ depending on $m_0$, and sufficiently many centers for each fixed $r$, so that
+\begin{align}
+  \liminf_{h\downarrow0}\sum_L\cE_L(H_L,G_L)&\ge c(m_0)b_r ,
+                                                    \label{pair}\\
+  \sum_L\cE_L(G_L,G_L)&\le C(m_0)b_r ,                 \label{gnorm}\\
+  \sum_L\ee_{G_L}\left[M_h(L)
+     \left(1-\exp(-u M_h(L)/b_r)\right)\right]
+                      &\le C(m_0)u^c b_r \quad(0<u\le1). \label{gtail}
+\end{align}
+Here and below the sums over $L$ omit the first interval. In the two upper bounds take $h\le r/4$.
+\end{proposition}
+
+\begin{proof}
+We first prove~\eqref{pair}. Move $T_i$ in each pairing to the other factor. Since the operator acts on the past, it replaces $p_{ij}$ by $A_{ij}=T_i p_{ij}\in[0,1]$. The other factor can now use the actual full trip, with the original field on $L$. More explicitly,
+\begin{equation}\label{moveT}
+ \cE_L(H_L,G_L)=\frac{b_h}{2}\sum_{j,k}
+      \sum_{a\subset L,\ |a|=h} \E[A_{ij}\Delta_a F\,\Delta_a G_{ijk}].
+\end{equation}
+Here the expectation over the future of $F$ can be undone since the test does not use it. By self-adjointness,
+\begin{equation}\label{charge}
+     \E[A_{ij}\one_{\{Y_{ir}/W(r)\in Q_j\}}]=\E p_{ij}^2.
+\end{equation}
+For fixed $r$ truncate the centers to a large finite ball preserving at least half the lower bound in~\eqref{plb}. This is uniform in $h$ by tightness of positions and $A_{ij}\le1$.
+
+On the entrance event in~\eqref{charge} require the path to stay within $R$ of $j$ on $L$ in $r$ units. The sum of the lost expectations is at most $C/(R q(r)^2)$ by Cauchy--Schwarz,~\eqref{plb},~\eqref{weight} at $k=1$ on $L$ and $\sum\E A_{ij}^2\le\sum\E p_{ij}^2$. Indeed an entrance is a visit and an exit from the ball forces $L_{i+1,j}\ge R$. Also require success of Lemma~\ref{net} on this ball. The loss is at most $C\sqrt{\delta}/q(r)^2$. To see this, condition the visit indicator through $L$ and use~\eqref{weight} at $k=0$ on that factor. On the other factor the failure indicator is independent of $A_{ij}$, giving $\sum\E[A_{ij}^2\one_{\rm failure}]\le C\delta/q(r)^2$. Take $R$ large and then $\delta$ small.
+
+The remaining weight is at least $c(m_0)/q(r)^2$. For each contributing entrance at least one listed path agrees on the indicated central interval. Pass to a joint subsequential limit of paths and weights at fixed $r$. Agreement on this closed interval is a closed condition. The expected sum of the weights of agreements in the limit is therefore at least this large. Apply Lemma~\ref{common} on the middle half of each $L$ to~\eqref{moveT}. Each agreement counts at least $r/8$ in the overlap, giving~\eqref{pair}.
+
+For~\eqref{gnorm}--\eqref{gtail}, condition on the past so that the coefficients are fixed. On the $L$ variables consider the matrices of the two multipliers
+\[
+                     M_h(L),\qquad
+      M_h(L)\big(1-\exp(-uM_h(L)/b_r)\big)
+\]
+on the listed costs. By Proposition~\ref{mom} in units of $r/2$, the diagonal entries are bounded by $C r$ and $C r u^c$, respectively. Indeed $q(r/2)^2 b_{r/2}=r/2$ and $b_{r/2}\asymp b_r$. The different prescribed slopes do not affect the scalar spectral estimates by the affine translation of the layers. Positivity of the matrices gives the same bounds on all entries.
+
+We claim that entries between centers $j,j'$ are also bounded, for either matrix, by
+\begin{equation}\label{decay}
+                     C_P r(1+|j-j'|)^{-P}
+\end{equation}
+for any fixed $P$. For the first matrix use~\eqref{dir}. For the part with the exponential in the second, put $\rho=\exp(-u b_h/b_r)$. Its entry is the sum of the same products of differences, with an extra factor $\rho$ and with the second cost evaluated after independently retaining each \emph{other} layer of $L$ with probability $\rho$. This follows by the same orthogonal calculation as~\eqref{deficit}. The two fillings on the differenced layer are common.
+
+For $d=|j-j'|$ sufficiently large restrict the two paths on the differenced layer to the balls of radius $d/3$ about their respective centers in $r$ units. Conditional on the remaining variables, the restricted differences are independent and symmetric. Clip in $q(h)$ units at $d^A$, using the convention in the proof of Lemma~\ref{common}. The expectation of their product vanishes. The probability of changing either cost by the restriction is at most $C\exp(-cd^c)$ uniformly, by the excursion estimate for each marginal trip. By~\eqref{single}, the unclipped normalized differences have all fixed moments averaged over the layer. The clipping and exceptional event therefore cost $O_P(d^{-P})$ in the average product on taking $A$ large. Multiplication by $b_h q(h)^2 r/h$ proves~\eqref{decay}.
+
+Interpolate the two entry bounds for the second matrix by the geometric mean. Both matrices have summable absolute rows, with sums at most $C r$ and $C r u^{c/2}$. The finite multiplicity from the list is fixed. Apply $2|xy|\le x^2+y^2$ to the coefficient products and sum using~\eqref{plb}. This proves both estimates after decreasing $c$.
+\end{proof}
+
+\section{The last occupied interval}\label{last}
+
+We can now finish the proof of~\eqref{positive}. Suppose along the subsequence of Section~\ref{moment} that $\pp(M=0)=2m_0>0$. Fix $r=1/n$ dyadic. For each realization write $j_*$ for the last occupied step on this grid. We use $M_h(< i)$ for the mass strictly before $I_i$, with the convention that it is zero for $i\le1$. In $T_i$ take retention probability $\exp(-\lambda b_h/2)$. Orthogonality gives
+\begin{align}
+  \sum_i\|T_i P_i\|_2^2
+       &=\ee_F\exp(-\lambda M_h(<j_*)),                   \label{last1}\\
+  \sum_{L}\ee_{H_L}\big[1-\exp(-M_h(L)/b_r)\big]
+       &=\ee_F\big[\one_{\{j_*\ge2\}}\exp(-\lambda M_h(<j_*-1))
+                      (1-\exp(-M_h(I_{j_*})/b_r))\big].    \label{last2}
+\end{align}
+Indeed $P_i$ retains precisely the components with last occupied step $i$, and squaring the multiplier of $T_i$ gives the exponential in~\eqref{last1}. In~\eqref{last2} the step before the last is left untouched.
+
+For this fixed $r$ let $\lambda\to\infty$ sufficiently slowly along the subsequence for both expectations to converge to their iterated limits, first $h\downarrow0$, then $\lambda\to\infty$. This is possible by continuity at every fixed $\lambda$ on the finite-level mass and occupancy data. The limit in~\eqref{last1} is at least $2m_0$. The limit in~\eqref{last2} is bounded by
+\begin{equation}\label{shrinks}
+  \eta(r)=\pp\{M\ne0,\ M\text{ is carried by two adjacent }r\text{-intervals}\}.
+\end{equation}
+In fact there is no mass before the penultimate step, and no occupied step after the last. Since $M$ is diffuse, $\eta(r)\to0$ as $r\downarrow0$. One can also see this directly from the maximum mass on a single step tending to zero.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.19cm,y=.73cm,>=Stealth,font=\small]
+ \fill[shell] (0,-.55) rectangle (5,.55);
+ \fill[outward!16] (5,-.55) rectangle (6,.55);
+ \fill[inward!17] (6,-.55) rectangle (7,.55);
+ \draw[level] (0,-.55) rectangle (9,.55);
+ \foreach \a in {1,...,8}\draw[level!70] (\a,-.55)--(\a,.55);
+ \foreach \a in {.1,.32,.49,1.26,1.35,1.39,1.58,2.77,3.54,3.62,3.95,4.07,4.28}
+      \draw[outward!50,thick] (\a,-.25)--(\a,.25);
+ \foreach \a in {5.06,5.2,5.72,5.8,5.87} \draw[outward,very thick] (\a,-.33)--(\a,.33);
+ \foreach \a in {6.03,6.12,6.17,6.33,6.61,6.82,6.92} \draw[inward,very thick] (\a,-.33)--(\a,.33);
+ \node at (2.5,1) {partially refreshed past};
+ \node[outward] at (5.5,1) {$I_i$};
+ \node[inward] at (6.5,1) {$L$};
+ \node at (8,1) {empty};
+ \draw[<->] (5,-.94)--node[below]{$2r$}(7,-.94);
+\end{tikzpicture}
+\caption{Vertical marks show occupied fine intervals. In~\eqref{last2} the last occupied coarse interval is $L$. Its predecessor supplies the location test. Sending the refresh parameter to infinity requires the limiting mass of the shaded past to vanish.}
+\end{figure}
+
+On the other hand~\eqref{pastbig} holds for small $h$. In the pairing~\eqref{pair} split the multiplier $x=M_h(L)$ as
+\[
+           x(1-\exp(-ux/b_r))+x\exp(-ux/b_r).
+\]
+Cauchy--Schwarz in the spectral expansion and over $L$, using~\eqref{HE} and~\eqref{gtail}, bounds the limiting contribution of the first term in absolute value by $C(m_0)u^{c/2}b_r$. For the second term use
+\[
+     x\exp(-ux/b_r)\le C(u)b_r(1-\exp(-x/b_r))
+\]
+on the $H_L$ side and~\eqref{gnorm} on the $G_L$ side. By~\eqref{last2} its limiting contribution is at most $C(m_0,u)\sqrt{\eta(r)}\, b_r$. After division by $b_r$,~\eqref{pair} gives
+\[
+              c(m_0)\le C(m_0)u^{c/2}+C(m_0,u)\sqrt{\eta(r)} .
+\]
+First take $u$ small, then $r$ small. The contradiction proves~\eqref{positive}.
+
+\subsection{From one cost to the field}
+
+If~\eqref{large} fails, take a sequence with $p/b_h\to\infty$ and covariance bounded below. Necessarily $h\to0$. Along a subsequence as above the covariance is at most
+\[
+       \ee_F\exp\big(-(p/b_h)M_h([0,1])\big).
+\]
+Its upper limit is zero by~\eqref{positive}, first restricting to masses above a small fixed threshold. This proves~\eqref{large}.
+
+For any fixed finite vector of point costs on time intervals of dyadic length with dyadic endpoints, each coordinate decorrelates from its copy by the change of units,~\eqref{power} and the affine translation. Cross covariances between any two coordinates in opposite fields tend to zero by Cauchy--Schwarz for the positive noise operator in~\eqref{transform}. For arbitrary fixed dyadic pairs of times with durations that need not be dyadic powers, we may instead use a common subdivision into intervals of equal dyadic length. The collection of costs on those elementary strips suffices, by composition.
+
+To justify independence, conditional on the mask the pair of finite vectors is associated. Indeed on a common strip use the cost variables once or twice according to the mask, with independent layers for different strips. The marginals do not depend on the mask. For two bounded Lipschitz tests $f,g$ on opposite vectors $X,X'$, association bounds
+\[
+        |\Cov(f(X),g(X'))|
+        \le \Lip(f)\Lip(g)\sum_{j,k}\Cov(X_j,X'_k).
+\]
+Apply association to $\Lip(f)\sum X_j\pm f$ and $\Lip(g)\sum X'_k\pm g$, adding the two inequalities with equal signs and then the two with opposite signs. Integrate over the mask. Thus the restrictions to any finite family of elementary strips become independent across copies, using tightness and dense spatial evaluations. Every subsequential joint limit has marginals with the stated composition property. The strips at all dyadic levels generate the full fields by continuity. This proves independence and completes Theorem~\ref{noise}. \qed
+
+\section{The dimension of a time spectrum}\label{geometry}
+
+We now fix a field law. First take a smooth bounded function $U$ with bounded first two derivatives of finitely many point costs on intervals of dyadic length with dyadic endpoints. These functions are dense in $L^2$ by composition and continuity. Each scalar cost $F_j$ has~\eqref{moment1} and~\eqref{deficit}, with constants depending on the fixed trip, for small dyadic $r$ aligned with all endpoints. This follows by rescaling inside the trip. Only the upper bounds are needed. We verify them for $U$ as well.
+
+The first moment is immediate from the Lipschitz bound and the single differences. For~\eqref{deficit}, write $X$ for the vector of costs, and $X'$ for the vector after changing the other layers in the $r$-interval as in Proposition~\ref{four}. By the integral formula for a difference,
+\[
+ |\Delta_i U-\Delta_i U'|\le C\big(
+       |\Delta_i X-\Delta_i X'|
+        +|\Delta_i X'|(|X-X'|+|X^i-(X')^i|)\big).
+\]
+The averaged square of the first term is at most $C q(h)^2u^c$. For the second, the mean square of $X-X'$ averaged over $i$ is at most
+\[
+        C p r\sum_a \E|\Delta_a X|^2
+                         \le C p r/b_h\le C u q(r)^2
+\]
+by the coordinate expansion and $p=1-\exp(-u b_h/b_r)$. Here omitting the selected layer can only decrease the mean square change for each fixed $i$. Replacing $i$ in common on both sides preserves the marginal coupling of the two vectors, so the estimate also holds for $X^i-(X')^i$. The costs have all fixed moments, and the averaged moments of $\Delta_i X'/q(h)$ are bounded by~\eqref{single}. Interpolating and using H\"older gives the required bound with a smaller power of $u$. This proves the upper estimates for $U$.
+
+Normalize the centered $U$ to variance one. In every subsequential limit of the masses under $\pp_U$, $M$ is nonzero almost surely. Indeed choose $p=1-\exp(-A b_h)$. The limit of~\eqref{transform} along this subsequence is $\ee\exp(-A M([0,1]))$. It tends to zero as $A\to\infty$ by Theorem~\ref{noise} and a diagonal choice of $h$. This uses the fixed law and the joint convergence of the two fields. The limiting tree has the original spectral distribution since that distribution is consistent at all fixed levels. Thus for almost every such tree there exists a positive finite measure $M$ supported on it for which
+\begin{equation}\label{frost}
+         \sum_{I\in\Dya_r} M(I)^{1+\epsilon}
+                    \le C(\omega,\delta)b_r^\epsilon r^{-\delta}
+\end{equation}
+for each rational $\delta>0$ at all dyadic lengths. This follows by Markov's inequality and summation using~\eqref{moment1}.
+
+For $M$-almost every $t$, and every $\eta>0$, eventually the mass of its dyadic $r$-interval is at most $b_r r^{-\eta}$. Indeed by~\eqref{frost} the total mass in heavier intervals is at most $C(\omega,\delta) r^{\eta\epsilon-\delta}$. Choose $\delta<\eta\epsilon$. Restrict to a positive mass subset where this upper bound on the interval masses holds from a common scale onwards. Any interval of length $r$ meets at most three dyadic intervals of that length, so the restriction gives Hausdorff dimension at least $d_- -2\eta$. The exponents in the definitions of $d_\pm$ may be computed on dyadic lengths by~\eqref{power}. Along a sequence realizing $d_+$, every positive mass subset of the restriction needs at least $c r^{-d_++2\eta}$ intervals of length $r$ to cover it. The characterization of packing dimension by countable covers and upper box dimension~\cite{Fal} now gives the lower bound $d_+-2\eta$. One may close the covering sets without changing their upper box dimensions. Send $\eta$ to zero.
+
+For the opposite bounds, the first moment estimate gives $K_h\le C(\omega,\eta)b_h^{-1}h^{-\eta}$ by summation, yielding both upper box bounds, including the lower limit along a sequence realizing $d_-$. This proves~\eqref{dims}. Inequality~\eqref{tv} extends the almost sure conclusion to every $L^2$ variable. For localization, split the field into a dyadic interval and its time exterior and expand a variable along an orthonormal basis of the exterior. The spectral measure on nonempty restrictions to this interval is the sum of those of the coefficient functions there, by orthogonality. Change units and apply~\eqref{dims}. The values $d_-,d_+$ are unchanged by this fixed rescaling. Use all dyadic intervals and the fact that dyadic endpoints are missed. Every open interval meeting the set contains one such interval meeting it. This proves the local claim. In particular every nonempty spectrum has positive dimension since $1-2\beta>0$. An additive centered variable would have spectrum on singletons, so the first chaos vanishes. This proves Theorem~\ref{dimension}. \qed
+
+\subsection{Which sets of times carry information?}
+
+Here is a test in which the perturbation is specified by a fixed compact subset $K\subset[0,1]$. Assume $\Hd K=\overline{\dim}_{\mathrm B}K=a$. Choose $v$ uniformly in $[1,2]$ and $z$ uniformly in $[-2,1]$, independently. At mesh $h$ replace every layer whose closed time interval meets $z+vK$, keeping the others fixed. Write $\widetilde F_h$ for the resulting value of any fixed nonconstant square integrable function $F$. Then
+\begin{equation}\label{holes}
+ \lim_{h\downarrow0}\E(F-\widetilde F_h)^2
+ \begin{cases}
+     =0 & a<1-d_-,\\
+     >0 & a>1-d_- .
+ \end{cases}
+\end{equation}
+Indeed, for given $z,v$ the half mean square change is the spectral mass of hitting a replaced layer. The hit events decrease to intersection with $z+vK$ by compactness. Integration in $z$ therefore gives one third of the length of $\cS-vK$, integrated against the spectral measure. If $a+d_-<1$ the product $\cS\times K$ has Hausdorff dimension less than one. Cover $\cS$ by small intervals and use the box bound on $K$ at each of their lengths. If $a+d_->1$, Frostman's lemma applied to both factors gives product dimension greater than one. The projection theorem of Marstrand~\cite{FFJ} now gives positive length for almost every $v$. This proves~\eqref{holes}.
+
+For $q(t)=t^{\chi+o(1)}$ the threshold dimension of $K$ is $2\chi$. In particular use as $K$ an independent spectral set of another nonconstant variable of the same law, sampled from its normalized spectral measure. Its dimension is $1-2\chi$. The change in~\eqref{holes} has positive limiting second moment for $\chi<1/4$ and vanishes for $\chi>1/4$. The conjectured value $7/29$ lies on the former side, with threshold dimension $14/29$. Neither the equality case of~\eqref{holes} nor the side of $1/4$ on which the extremal fields lie is decided here.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{ADS} D.~Ahlberg, M.~Deijfen and M.~Sfragara, \emph{Chaos, concentration and multiple valleys in first-passage percolation}, \href{https://arxiv.org/abs/2302.11367}{arXiv:2302.11367}.
+\bibitem{ADS2} D.~Ahlberg, M.~Deijfen and M.~Sfragara, \emph{From stability to chaos in last-passage percolation}, \href{https://arxiv.org/abs/2302.11379}{arXiv:2302.11379}.
+\bibitem{AHT} D.~Ahlberg, M.~Hillairet and E.~Toropova, \emph{Noise sensitivity in last-passage percolation}, \href{https://arxiv.org/abs/2601.05361}{arXiv:2601.05361}.
+\bibitem{Fal} K.~J.~Falconer, \emph{A capacity approach to box and packing dimensions of projections and other images}, \href{https://arxiv.org/abs/1711.05316}{arXiv:1711.05316}.
+\bibitem{FFJ} K.~Falconer, J.~Fraser and X.~Jin, \emph{Sixty years of fractal projections}, \href{https://arxiv.org/abs/1411.3156}{arXiv:1411.3156}.
+\bibitem{GGH} S.~Ganguly, V.~Ginsburg and Z.~Himwich, \emph{Temperature chaos in directed polymers}, \href{https://arxiv.org/abs/2607.18194}{arXiv:2607.18194}.
+\bibitem{GH} S.~Ganguly and A.~Hammond, \emph{Stability and chaos in dynamical last passage percolation}, \href{https://arxiv.org/abs/2010.05837}{arXiv:2010.05837}.
+\bibitem{GPS} C.~Garban, G.~Pete and O.~Schramm, \emph{The Fourier spectrum of critical percolation}, \href{https://arxiv.org/abs/0803.3750}{arXiv:0803.3750}.
+\bibitem{HP} Z.~Himwich and S.~Parekh, \emph{The directed landscape is a black noise}, \href{https://arxiv.org/abs/2404.16801}{arXiv:2404.16801}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{Ts} B.~Tsirelson, \emph{Nonclassical stochastic flows and continuous products}, \href{https://arxiv.org/abs/math/0402431}{arXiv:math/0402431}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{Mi} \emph{Geodesic midpoints in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/c0710d483dc9549418ae42d5779513ec1088750e/papers/midpoints-v1/midpoints.pdf}{Companion manuscript, version~1}.
+\bibitem{D} \emph{Where two trips cross a plane}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/0c6fa562d6a95608e47fa524fd2e9b1379772716/papers/delta-v1/delta.pdf}{Companion manuscript, version~1}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

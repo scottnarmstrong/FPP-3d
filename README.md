@@ -12,6 +12,7 @@ The [Lean project](lean/README.md) records the [approved interval theorem](lean/
 
 ## Reading guide
 
+- [Spectrum v1](papers/spectrum-v1/spectrum.pdf) proposes a sharp threshold for loss of correlation under resampling time layers of a directed limit. For a cost exponent $\chi$ at small times it gives time spectra of dimension $1-2\chi$. The value $15/29$ is a target, still open.
 - [Budget v1](papers/budget-v1/budget.pdf) combines the collision estimate with the count of changes. It proposes a lower growth index of $1/33$ in the smooth isotropic Gaussian model, a lower exponent of $1/61$ on the cubic lattice with an exponential moment, and $C^{1,\alpha}$ regularity for $\alpha<1/32$.
 - [Rays v1](papers/rays-v1/rays.pdf) constructs the stationary profiles of each proposed directed limit. It compares changes in position and direction, gives a conditional density bound and studies exceptional directions.
 - [Spokes v1](papers/spokes-v1/spokes.pdf) estimates the chance of hitting a ball at the midpoint in the original isotropic Gaussian metric and excludes doubly infinite geodesics, using the proposed directed limit estimates.
@@ -45,8 +46,9 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Spectrum v1](papers/spectrum-v1/spectrum.pdf) | [TeX](papers/spectrum-v1/spectrum.tex) · [OTS](papers/spectrum-v1/spectrum.pdf.ots) · [Report](papers/spectrum-v1/report.json) | 2026-12-15 03:25:10 | Pending |
 | [Budget v1](papers/budget-v1/budget.pdf) | [TeX](papers/budget-v1/budget.tex) · [OTS](papers/budget-v1/budget.pdf.ots) · [Report](papers/budget-v1/report.json) | 2026-12-15 02:46:34 | Pending |
-| [Rays v1](papers/rays-v1/rays.pdf) | [TeX](papers/rays-v1/rays.tex) · [OTS](papers/rays-v1/rays.pdf.ots) · [Report](papers/rays-v1/report.json) | 2026-12-15 02:14:48 | Pending |
+| [Rays v1](papers/rays-v1/rays.pdf) | [TeX](papers/rays-v1/rays.tex) · [OTS](papers/rays-v1/rays.pdf.ots) · [Report](papers/rays-v1/report.json) | 2026-12-15 02:14:48 | 980216, 980221 |
 | [Spokes v1](papers/spokes-v1/spokes.pdf) | [TeX](papers/spokes-v1/spokes.tex) · [OTS](papers/spokes-v1/spokes.pdf.ots) · [Report](papers/spokes-v1/report.json) | 2026-12-15 01:52:09 | 980211 |
 | [Midpoints v1](papers/midpoints-v1/midpoints.pdf) | [TeX](papers/midpoints-v1/midpoints.tex) · [OTS](papers/midpoints-v1/midpoints.pdf.ots) · [Report](papers/midpoints-v1/report.json) | 2026-12-15 01:31:05 | 980211 |
 | [Facets v1](papers/facets-v1/facets.pdf) | [TeX](papers/facets-v1/facets.tex) · [OTS](papers/facets-v1/facets.pdf.ots) · [Report](papers/facets-v1/report.json) | 2026-12-15 00:47:07 | 980211 |
@@ -79,6 +81,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+6479980190123c9c08d59f1013fd20bfaeecebf72c31cbd96d1b3cb52dd2ec00  papers/spectrum-v1/spectrum.pdf
 1fc71e1ddc2b2a2226b519ffc675d8b3eeb899e2178055abd9c5a72d0863d821  papers/budget-v1/budget.pdf
 aaad35076f1eeea3e51ef53446b575faf802d3e2d1da78907585316d7e146ead  papers/rays-v1/rays.pdf
 5bc810750f13f6f10d5d6d04c2c584be4465c6f070e95053abba77ee1554a525  papers/spokes-v1/spokes.pdf
