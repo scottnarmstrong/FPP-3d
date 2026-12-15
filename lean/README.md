@@ -52,6 +52,8 @@ The [confinement bound](docs/RecordConfinement.md) puts every minimizing crossin
 
 The [short-step estimate](docs/RecordCells.md) bounds the kinetic correction on balls of radius $s^{2/3}$ at exponential scale $Cs^{1/3}$ along the hypothetical critical sequence.
 
+The [mesh estimate](docs/ShortFailure.md) makes the short-step error small in probability on a fixed spatial window as the duration goes to zero.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -83,8 +85,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 370 additional modules and axiom checks of their
-1,313 public declarations bring the totals to 903 and 3,463.
+Targeted replay of 377 additional modules and axiom checks of their
+1,335 public declarations bring the totals to 910 and 3,485.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
