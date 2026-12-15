@@ -24,6 +24,8 @@ The threshold may depend on the metric. The random metric integrates $\sigma(f*\
 
 **Open questions.** Do the two limits agree? Is their common value $7/29$? [Bearings, Theorem A](papers/bearings-v1/bearings.pdf) reduces that prediction to a logarithmic average of $7/22$ for a ratio measured along unusually fast trips. The value of that average is unknown.
 
+**Scaling limit.** [Slice, Theorems A and B](papers/slice-v1/slice.pdf) proposes that the joint distribution of relative costs from one point to a single plane determines a subsequential directed limit. Convergence of this one profile would imply convergence of the whole metric and existence of a fluctuation exponent. Proving convergence of the profile remains open.
+
 **Cubic lattice.** Assume independent, identically distributed useful edge times with a supercritical proportion of finite edges. Write $\chi_-$ and $\chi_+$ for the lower and upper limits of $\log a(n)/\log n$ in a fixed direction. The proposed bounds come from [Relays, Theorem B](papers/relays-v1/relays.pdf#page=2), [Dual, Theorem B](papers/dual-v1/dual.pdf#page=2), [Typical, Theorem A](papers/typical-v1/typical.pdf#page=2) and [Ports, Theorems A and B](papers/ports-v1/ports.pdf#page=2).
 
 | Direction | Lower bound on $\chi_-$ | Lower bound on $\chi_+$ | Upper bound on $\chi_+$ |
@@ -64,6 +66,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Slice v1](papers/slice-v1/slice.pdf) proposes that the joint law of relative costs from one point to a single plane determines a subsequential directed limit in full. This reduces convergence of the whole metric to convergence of one spatial profile. See the [finite checks](checks/slice.py).
 - [Ports v1](papers/ports-v1/ports.pdf) matches crossings of adjacent lattice slabs. The proposed comparison with earlier distances holds if the symmetric sections have bounded eccentricity, if the cost of turning satisfies a doubling bound, or if one transverse coordinate has matching upper and lower powers. The upper bound from the inradius needs none of these assumptions. See the [finite checks](checks/ports.py).
 - [Inside v1](papers/inside-v1/inside.pdf) proposes a solution to [Rahman’s local reconstruction conjecture](https://arxiv.org/pdf/2612.22005#page=6) for the directed landscape. It also recovers a directed limit of three-dimensional passage times from spatial differences of one evolving height profile. [Theorem C](papers/inside-v1/inside.pdf#page=3) relates the times when geodesics meet to the two short-time exponents.
 - [Typical v1](papers/typical-v1/typical.pdf) removes the bounded asymmetry assumption for almost every travel direction and separately for the contact direction of almost every normal. For the latter the proposed interval is $[40000/879999,1/3]$ in dimension three. See the [finite checks](checks/typical.py).
@@ -119,8 +122,9 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
-| [Ports v1](papers/ports-v1/ports.pdf) | [TeX](papers/ports-v1/ports.tex) · [OTS](papers/ports-v1/ports.pdf.ots) · [Report](papers/ports-v1/report.json) | 2026-12-15 16:56:08 | Pending |
-| [Inside v1](papers/inside-v1/inside.pdf) | [TeX](papers/inside-v1/inside.tex) · [OTS](papers/inside-v1/inside.pdf.ots) · [Report](papers/inside-v1/report.json) | 2026-12-15 16:05:19 | Pending |
+| [Slice v1](papers/slice-v1/slice.pdf) | [TeX](papers/slice-v1/slice.tex) · [OTS](papers/slice-v1/slice.pdf.ots) · [Report](papers/slice-v1/report.json) | 2026-12-15 17:52:07 | Pending |
+| [Ports v1](papers/ports-v1/ports.pdf) | [TeX](papers/ports-v1/ports.tex) · [OTS](papers/ports-v1/ports.pdf.ots) · [Report](papers/ports-v1/report.json) | 2026-12-15 16:56:08 | 980300 |
+| [Inside v1](papers/inside-v1/inside.pdf) | [TeX](papers/inside-v1/inside.tex) · [OTS](papers/inside-v1/inside.pdf.ots) · [Report](papers/inside-v1/report.json) | 2026-12-15 16:05:19 | 980298 |
 | [Typical v1](papers/typical-v1/typical.pdf) | [TeX](papers/typical-v1/typical.tex) · [OTS](papers/typical-v1/typical.pdf.ots) · [Report](papers/typical-v1/report.json) | 2026-12-15 15:15:50 | 980292 |
 | [Dual v1](papers/dual-v1/dual.pdf) | [TeX](papers/dual-v1/dual.tex) · [OTS](papers/dual-v1/dual.pdf.ots) · [Report](papers/dual-v1/report.json) | 2026-12-15 15:02:24 | 980292 |
 | [Relays v1](papers/relays-v1/relays.pdf) | [TeX](papers/relays-v1/relays.tex) · [OTS](papers/relays-v1/relays.pdf.ots) · [Report](papers/relays-v1/report.json) | 2026-12-15 14:31:11 | 980292 |
@@ -175,6 +179,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+400bc39b3d203a2097a0e5f06f9163d83f0b27bafccd639d3246556f9242ea2b  papers/slice-v1/slice.pdf
 4e46306c713585d33886221a44bb6672077e4f370cde01acc59c93c5bdb6d673  papers/ports-v1/ports.pdf
 e06e04742271d37668816a6b8679acadca93fc03623a074c7dbff28644827ffd  papers/inside-v1/inside.pdf
 5a0245f784f5fd9f146e4b8976aa0ceca5f3f898fb730990fc07736b9457d3a7  papers/typical-v1/typical.pdf
