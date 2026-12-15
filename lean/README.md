@@ -38,6 +38,8 @@ At distances comparable to the record length, [point-to-point errors](docs/Point
 
 The [rectangular supremum](docs/OriginalMoments.md) has all fixed exponential moments in the same units. This controls the random error over every pair of points in two prescribed boxes.
 
+The [quadratic penalty](docs/TubeCurvature.md) bounds the cost of a path through a point away from the straight line between two extended endpoints.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -69,8 +71,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 324 additional modules and axiom checks of their
-1,184 public declarations bring the totals to 857 and 3,334.
+Targeted replay of 332 additional modules and axiom checks of their
+1,202 public declarations bring the totals to 865 and 3,352.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
