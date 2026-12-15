@@ -72,6 +72,8 @@ A [uniform integrability argument](docs/ExpectationTransfer.md) preserves the [t
 
 The rational-time field has a [stationary law](docs/LimitStationarity.md) under all rational time and all spatial translations. The [small rotations](docs/RecordTilt.md) give exact formulas for the change of coordinates and the limiting kinetic cost.
 
+The [comparison under rotation](docs/TiltComparison.md) identifies the change in each random cost after removing the kinetic term, up to convergence in probability.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -103,8 +105,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 171 additional modules and axiom checks of their
-481 public declarations bring the totals to 978 and 3,668.
+Targeted replay of 175 additional modules and axiom checks of their
+485 public declarations bring the totals to 982 and 3,672.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
