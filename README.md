@@ -51,6 +51,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Traces v1](papers/traces-v1/traces.pdf) gives reconstruction from the two sides of a line at the critical one-fifth power, assuming a bounded ratio along a sequence of short times.
 - [Ladders v1](papers/ladders-v1/ladders.pdf) compares nearby lattice directions and tests a short interval of passage times in many independent slabs. Under two-sided quadratic growth the proposed lower exponent is $2/45$ at every large distance. See the [finite checks](checks/ladders.py).
 - [Windows v1](papers/windows-v1/windows.pdf) compares the upper growth exponents of the mean error, the square root of the variance and a fixed quantile of spread. It gives the upper wandering exponent separately in each coordinate whose section width has a power law. See the [finite checks](checks/windows.py).
 - [Breadth v1](papers/breadth-v1/breadth.pdf) proposes a power modulus of convexity in all lattice dimensions $d\ge2$ under the hypotheses of Bypass. It controls the largest width of symmetric sections. The [checks](checks/breadth.py) test the finite variance identities, spacing counts and exponents.
@@ -100,6 +101,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Traces v1](papers/traces-v1/traces.pdf) | [TeX](papers/traces-v1/traces.tex) · [OTS](papers/traces-v1/traces.pdf.ots) · [Report](papers/traces-v1/report.json) | 2026-12-15 13:51:24 | Pending |
 | [Ladders v1](papers/ladders-v1/ladders.pdf) | [TeX](papers/ladders-v1/ladders.tex) · [OTS](papers/ladders-v1/ladders.pdf.ots) · [Report](papers/ladders-v1/report.json) | 2026-12-15 13:02:51 | Pending |
 | [Windows v1](papers/windows-v1/windows.pdf) | [TeX](papers/windows-v1/windows.tex) · [OTS](papers/windows-v1/windows.pdf.ots) · [Report](papers/windows-v1/report.json) | 2026-12-15 12:17:50 | 980275 |
 | [Breadth v1](papers/breadth-v1/breadth.pdf) | [TeX](papers/breadth-v1/breadth.tex) · [OTS](papers/breadth-v1/breadth.pdf.ots) · [Report](papers/breadth-v1/report.json) | 2026-12-15 11:56:35 | 980275 |
@@ -150,6 +152,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+24603b8b39ac9326925ccde7f173e590789e8d4b2d36bca06f87f5e0114b8bc2  papers/traces-v1/traces.pdf
 ad42a9df139214f608098e62459be62032fd594ba02dd12b1c6edb46c93c06fa  papers/ladders-v1/ladders.pdf
 b7c666e2e7892f34914548f2ae6aac88f554f39806d1d1b94305559457feb845  papers/windows-v1/windows.pdf
 8422f3e54ab221093501266fccfa55c79d25e6bfd5520ce5644261694b91f861  papers/breadth-v1/breadth.pdf

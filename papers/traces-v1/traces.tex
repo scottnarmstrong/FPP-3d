@@ -1,0 +1,777 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Reconstruction at the critical dimension}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Reconstruction at the critical dimension}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\W}{\mathcal W}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\Dya}{\mathcal I}
+\newcommand{\pp}{\mathsf P}
+\newcommand{\ee}{\mathsf E}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\Logg}{\mathcal L}
+\newcommand{\Hd}{\dim_{\mathrm H}}
+\newcommand{\Pd}{\dim_{\mathrm P}}
+\newcommand{\bdim}{\dim_{\mathrm B}}
+\newcommand{\obs}{\mathcal A}
+\newcommand{\Vis}{\mathcal V}
+\newcommand{\ux}{\mathrm{up}}
+\newcommand{\dstar}{a_*}
+\newcommand{\hl}{\mathsf H}
+\DeclareMathOperator{\area}{area}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ttt}{\mathsf T}
+\newcommand{\obsP}{\mathsf P}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\hs}{\mathsf H}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\pr}{\mathsf p}
+\newcommand{\eref}{\mathsf E}
+\newcommand{\bad}{\mathrm{bad}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Reconstruction at the critical dimension\par}
+\end{center}
+\begin{abstract}
+Can a directed random metric be recovered from its restrictions to the two sides of a line? For limits of three-dimensional first-passage percolation, an estimate by resampling gives reconstruction above the fluctuation exponent $1/5$. We prove reconstruction also when the standard deviation is bounded by a constant times the one-fifth power along a sequence of short times. More generally we include the critical dimension for regular obstacles under the corresponding one-sided bound. We locate the time spectrum in space. At criticality the resulting measure of translations of the obstacle is singular. The proof moves one short piece of the spectrum in each coordinate direction. Any information missing from the observations would give a time on that piece with an absolutely continuous law of translations. The argument uses proposed results on directed limits and time spectra in companion manuscripts.
+\end{abstract}
+\tableofcontents
+
+\section{The cost of cutting the plane}\label{intro}
+
+Write $D_{s,t}(x,y)$ for the cost of a trip from $(s,x)$ to $(t,y)$ with $s<t$ and $x,y\in\R^2$. We consider the directed limits in Section~\ref{inputs}. Put
+\[
+  Z_t=D_{0,t}(0,0),\qquad q(t)=\svar{Z_t},\qquad
+  W(t)=\sqrt{tq(t)},\qquad b_t=t/q(t)^2 .
+\]
+Our units give $q(1)=1$. For a closed obstacle in space and time, observe the actions of all paths staying a positive distance from it on any subinterval of $[0,1]$. Call the obstacle \emph{removable} if the observations determine all of $D$ on this time interval, up to null events. The path action is the supremum of partition sums of costs. Observing actions in an open region allows minimization confined to that region.
+
+\begin{main}\label{line}
+A straight line in the transverse plane is removable if
+\begin{equation}\label{critline}
+                      \liminf_{t\downarrow0}\frac{q(t)}{t^{1/5}}<\infty .
+\end{equation}
+This holds also for a line moving with bounded speed.
+\end{main}
+
+For a fixed line the data on its two sides are independent. If $q(t)\asymp t^\chi$ at zero, Theorem~\ref{line} and the converse in~\cite{Ho} give reconstruction exactly when $\chi\ge 1/5$. The case of equality is the subject of this paper. Determining on which side the limits of first-passage percolation lie remains open.
+
+\subsection{Regular obstacles}
+
+Let $\pi:\R^2\to\R^m$ be an orthogonal projection in orthonormal coordinates, $m=1$ or $2$. Let $K\subset\R^m$ be a compact set supporting a probability measure $\sigma$ such that
+\begin{equation}\label{regular}
+   c v^p\le \sigma(B(k,v))\le C v^p
+        \qquad(k\in K,\ 0<v\le1),\qquad 0\le p<m .
+\end{equation}
+Set $d=m-p$ and $a=2-d$. Thus $a$ is the spatial dimension of $\pi^{-1}K$. Let $u:[0,1]\to\R^m$ be deterministic with
+\begin{equation}\label{drift}
+              |u(t)-u(s)|\le C W(|t-s|)\qquad(s\ne t).
+\end{equation}
+At time $t$ remove the positions $x$ for which $\pi x+u(t)\in K$.
+
+\begin{main}\label{regularthm}
+This obstacle is removable if
+\begin{equation}\label{critical}
+         \liminf_{r\downarrow0}\frac{W(r)^d}{b_r}
+             =\liminf_{r\downarrow0}\frac{q(r)^3}{W(r)^a}<\infty .
+\end{equation}
+Equivalently, $q(r)\le C r^{a/(6-a)}$ along a sequence tending to zero.
+\end{main}
+
+Take $m=1$ and $K=\{0\}$ for Theorem~\ref{line}. For $q(r)\asymp r^{7/29}$ the dimension included by equality in the power is $7/6$. Examples are the product of a segment and a regular Cantor set of dimension $1/6$, and the union of the parallel lines with offsets in such a Cantor set. For fixed obstacles as above with $a>6\chi/(1+\chi)$ and $q(r)=r^{\chi+o(1)}$, nonremovability follows by applying~\cite[Theorem~A]{Ho} to a compact piece. We make no assumption that the predicted exponent $7/29$ of~\cite{O} holds here. An exponent alone, without control of the factor multiplying the power, need not give the hypothesis at equality.
+
+\subsection{Where information could be lost}
+
+For clarity take a stationary line. Change its normal coordinate $z$ and integrate in $z$. On a time interval of length $r$ the old minimizing path can see a set of lines of length about $W(r)$. Refreshing the field on this interval changes the cost on scale $q(r)$. A bound for the integrated mean square error of prediction is therefore
+\[
+                      C r^{-1} W(r) q(r)^2=C W(r)/b_r .
+\]
+This stays of order one at the critical power. We will use the boundedness of this estimate twice.
+
+First consider the spectrum of the centered unit cost in the independent time layers. A short time interval is occupied with probability equal to half the expected squared change under a fresh filling. We give each occupied interval mass $b_r$. In the limit we obtain a measure $M$ on time and a position $X(t)$ for $M$-almost every $t$. Write $\lambda$ for the image of $M$ under normal projection of $X$. At a typical point of this image a time interval of length $r$ contributes mass of order at least $W(r)$ on a distance of order $W(r)$. We can move that contribution slightly, with a small change in the law. This is inconsistent with a finite positive density that looks constant at small scales. Hence $\lambda$ is singular.
+
+Second, if the observations miss any part of the cost, mark the first time at which this happens in the orthogonal expansion. We construct a measure on the spectral outcome, the marked time and the offset $z$. Given the outcome, the time has law absolutely continuous with respect to $M$, while the offset has law absolutely continuous with respect to length. The time must be one at which the projected position equals $z$. Singularity gives a contradiction. For a general obstacle the equality involves an extra point in $K$. We use an upper density test that works at \emph{every} such point.
+
+
+\paragraph{Related work.}
+Tsirelson~\cite{Ts} studied noise on the boundary of spatial regions. See Schramm and Smirnov~\cite[Theorem~1.5 and the discussion of gluing]{SS} on recovering planar percolation from restrictions, and Garban, Pete and Schramm~\cite{GPS} on spectral samples. Ellis and Feldheim~\cite{EF} proved spatial factorization for the Brownian web. Himwich and Parekh~\cite{HP} proved that the directed landscape is a black noise in time. Ganguly, Ginsburg and Himwich~\cite[\S\S6--7]{GGH} study thin strips and two-dimensional black noise for that landscape. The companion paper~\cite{Ho} uses a finite grid to locate enough of the spectrum to show failure of reconstruction. Here it matters that all of the mass used at a marked time has a spatial location. We do not assume that the full field is generated by its restrictions to grid cells.
+
+\section{The field and its projections}\label{inputs}
+
+Let $\tau$ be the infimum of the integral of $\sigma_0(f*\W)$ against arclength in $\R^3$. Here $\W$ is white noise, $f$ is smooth, radial, nonnegative, of positive integral and supported in the unit ball. The function $\sigma_0$ is bounded, positive and bounded away from zero, with two bounded continuous derivatives and first derivative of one strict sign. Normalize the time constant to one. With $a_n=\svar{\tau(0,ne_1)}$ and $w_n=\sqrt{na_n}$ use any subsequential limit of
+\[
+           \frac{\tau((ns,w_n x),(nt,w_n y))-n(t-s)}{a_n}
+\]
+in law locally uniformly at positive time gaps. We state the inputs to the proof explicitly. Their sources are~\cite{Pu,Mi,Sp,Ho}.
+
+\subsection{Data on open regions}
+
+The family of laws is closed under changes of units of time, space and cost by $r,W(r),q(r)$. For some $0<\alpha<\beta<1/3$,
+\begin{equation}\label{power}
+             c(t/s)^\alpha\le q(t)/q(s)\le C(t/s)^\beta
+                         \qquad(0<s\le t).
+\end{equation}
+Thus changes in time by a bounded factor change each scale by a bounded factor. In~\eqref{critical} we can and do take a sequence of dyadic lengths $h\downarrow0$ with
+\begin{equation}\label{seq}
+                              W(h)^d\le C b_h .
+\end{equation}
+
+The field has independent time layers, composes by minimization at every cut and is stationary in space and time. On any interval the joint law of
+\[
+              S_{s,t}(x,y)=D_{s,t}(x,y)-\frac{|x-y|^2}{2(t-s)}
+\]
+is preserved by spatial translation by an affine function of time, acting on both endpoints. Actions are additive across time cuts. A path of finite action has a bounded square-root modulus and its action is continuous in the cut times. A minimizing path exists and is almost surely unique for each prescribed trip. The actions on disjoint open spatial regions are independent, using paths on compact subsets.
+
+We use the data on any open region in space and time, allowing endpoints on the temporal ends of the interval. Use the relative topology there. As in~\cite[\S3]{B} and~\cite[\S2]{Ho}, record closed rational action sublevels on compact families of paths with an integer bound on positions and square-root modulus. A countable list uses dyadic times, closed rational spatial boxes and finite unions of boxes on successive intervals. Use only tubes compactly contained in the open region. The records are random compact sets by the countable partition tests for action. A compact path graph inside the region admits such a tube, by subdivision. Restriction to inner time intervals and continuity of action on finite-action paths give the observations up to the ends. In particular comparisons of two fillings with the same records may use \emph{all} observed paths of finite action. The data factor over dyadic time cuts, by restriction and addition. The same description works for the open moving complements in Theorem~\ref{regularthm}. Inclusion of a compact tube in an open translate is an open test on the translation, which also gives measurability of the projections below by approximation with finite lists.
+
+In the real Hilbert space $\HH$ of square integrable functions of the field on $[0,1]$ set
+\[
+                   F=Z_1-\E Z_1,\qquad \|F\|_2=1 .
+\]
+Let $\cI_r$ be the dyadic time intervals of length $r$. For a dyadic interval $I$ and open spatial region $U$ write $P_{I,U}$ for the orthogonal projection given by observing all layers outside $I$ and the data in $U$ on $I$. Allow also a moving open region, using its restriction to the interval in question. Write
+\[
+                         O_I=1-P_{I,\varnothing} .
+\]
+Here and below $1$ as an operator denotes the identity. If $I$ has children $I_1,I_2$, then
+\begin{equation}\label{factor}
+ P_{I,U}=P_{I_1,U}P_{I_2,U},\qquad
+ 1-O_I=(1-O_{I_1})(1-O_{I_2}).
+\end{equation}
+Indeed the independent layers give tensor products and conditional expectation is the product projection. In particular $P_{I,U}$ commutes with every $O_J$. For $J\subset I$ factor down to level $|J|$ and use that projection onto constants in a layer commutes with every data projection there. For $I\subset J$ do the same at level $|I|$.
+
+\begin{equation}\label{disjoint}
+         O_I P_{I,U} P_{I,V}=0\qquad (U\cap V=\varnothing).
+\end{equation}
+For fixed spatial regions this follows from independence. It applies also to data carried by disjoint fixed open supersets, as on a short interval after an affine translation. We will not multiply projections for overlapping spatial regions on the assumption that they commute.
+
+\subsection{Time samples}
+
+The commuting occupation projections $O_I$ give a joint projection-valued measure on the binary tree of occupied intervals. A parent is occupied precisely when at least one child is occupied, by~\eqref{factor}. Denote an outcome by $\cS$ and its law in the vector $F$ by $\pp$, with expectation $\ee$. This means that the mass of an event with projection $T$ is $\|TF\|_2^2$. The measure can be constructed first on finite levels, extending scalar measures by consistency and using polarization for matrix elements. We use this convention also after adjoining other commuting projections. A function of $\cS$ acts by spectral multiplication. We allow independent auxiliary variables such as a grid offset, using the same definitions in the direct integral of copies of $\HH$ over those variables. Its constant section $F$ still has norm one. The field probability and expectation are denoted by $\PP,\E$.
+
+Let $Y$ be the minimizing path of the unit trip. Use $\Delta_i F$ for the difference after independently refreshing the layer $i\in\cI_r$, and a bar for integration over a uniform independent choice of $i$. We recall the estimates of~\cite[Lemmas~3.1, 3.2 and 4.1 and Proposition~5.1]{Sp} in the form needed below.
+\begin{enumerate}
+\item In units $r,W(r),q(r)$ the oscillation of $Y$ on $i$ has a stretched exponential tail under the averaged law. The corrections on the step have a bound with a coefficient of the same tail about the integer square label of the starting position. More precisely the unit-time correction for endpoints within distance $R$ of this label is bounded by the coefficient times $C(1+\log(2+R))^C$. We may augment each layer independently with marked copies indexed by the possible starting labels. The assertion holds for the copy at the selected label if for each prescribed label the marginal field is correct. The copies on the same layer may be dependent.
+\item In particular
+\begin{equation}\label{fourth}
+   2\|O_i F\|_2^2=\E|\Delta_i F|^2,\qquad
+   \overline{\E}|\Delta_i F|^4\le C q(r)^4,\qquad
+   b_r\sum_{i\in\cI_r}\pp(i\text{ occupied})\le C .
+\end{equation}
+For the moment bound try the refreshed step at the old endpoints, and exchange the two fields for the opposite inequality.
+\item Give each occupied $h$-interval mass $b_h$. Write $M_h(J)$ for the sum in $J\in\cI_r$ when $h\le r$. For some $\eta>0$,
+\begin{equation}\label{moment}
+          \sum_{J\in\cI_r}\ee M_h(J)^{1+\eta}\le C b_r^\eta .
+\end{equation}
+\end{enumerate}
+
+
+Here is one consequence concerning the position on a refreshed step. Let $Y^*$ be the geodesic with an independent filling on $i$ and the same exterior. Write $y_i^*$ for its starting position on $i$ in the original coordinates.
+
+\begin{lemma}\label{close}
+As $r\downarrow0$, the variables
+\[
+           W(r)^{-1}\sup_{s\in i}|Y_s-y_i^*|
+\]
+are tight under the averaged law.
+\end{lemma}
+
+\begin{proof}
+Take a large fixed dyadic integer $H$, set $s=Hr$ and omit the first $s$-interval at cost $s$ in averaged probability. On the preceding neighbor of the $s$-interval containing $i$, the old and refreshed paths meet except with averaged probability $C H^{-c}$. We detail the uniformity near the ends. Reconnect the refreshed path on $i$ at its own endpoints in the original field. Its excess in that field has averaged first moment at most $Cq(r)$ by the endpoint trial in~\eqref{fourth}. With the stated error it is at most $H^{-\alpha/2}q(s)$. The path on the preceding neighbor is unchanged by reconnection and is a geodesic there. Its oscillation in $s$ units exceeds a fixed large power of $1+\log H$ with probability at most $CH^{-c}$, since the selection probability of any neighbor is at most $s$. Apply the meeting estimate~\cite[Lemma~4.1]{Sp} with this neighbor as the core. That lemma permits any core inside the trip selected independently of the field with probabilities at most $Cs$, including the first core. After a meeting the distance in question is bounded by the oscillations of both paths on the two $s$-intervals. First fix $H$, then use tightness of these oscillations in $s$ units and $W(s)\le C_H W(r)$.
+\end{proof}
+
+\subsection{A measure determined by the time sample}
+
+Along a subsequence in~\eqref{seq}, take simultaneous weak limits in $L^{1+\eta}(\pp)$ of $M_h(J)$ for each fixed dyadic $J$. Denote them by $M(J)$. The probability space of the time projections is fixed throughout. This choice makes $M$ a function of $\cS$ alone. The limits are nonnegative, consistent and zero on unoccupied intervals. By weak lower semicontinuity,
+\begin{equation}\label{momentlim}
+               \sum_{J\in\cI_r}\ee M(J)^{1+\eta}\le C b_r^\eta.
+\end{equation}
+They define a finite measure on the branches of the tree. Since the right side is summable in the dyadic levels by~\eqref{power}, almost surely the largest mass at a level tends to zero. The measure has no atoms. We use its image in $[0,1]$ and ignore the two expansions of dyadic points. We can and do choose a measurable version of the consistent masses on the whole time outcome space, using the zero measure on the exceptional set. All definitions that use the time outcome are made with this version.
+
+For any union $A$ of dyadic intervals,
+\begin{equation}\label{absM}
+                        \ee M(A)\le C|A|^{1/2}.
+\end{equation}
+For finite unions first use~\eqref{fourth} and Cauchy--Schwarz on the corresponding average for $M_h$, then take the weak limit. Also, for any events $E_J$ in an extension of the spectral law,
+\begin{equation}\label{holder}
+ \ee\sum_{J\in\cI_r} M(J)\one_{E_J}
+  \le C\bigg(b_r\sum_{J\in\cI_r}\pp(E_J)\bigg)^{\eta/(1+\eta)}
+\end{equation}
+by~\eqref{momentlim}. One may use different extensions for different $J$.
+
+\section{Spatial positions of the spectrum}\label{positions}
+
+Use a dyadic square grid shifted at every level by the same uniform $\theta\in[0,1)^2$, independent of the time outcome. Squares are open. At side $\ell=2^{-j}$ with $j\ge0$ denote the grid by $\cQ_\ell$. For $J\in\cI_r$ the projections $O_JP_{J,Q}$, $Q\in\cQ_\ell$, are mutually orthogonal by~\eqref{disjoint}. Put
+\[
+               L_{J,\ell}=\sum_{Q\in\cQ_\ell} O_JP_{J,Q},
+           \qquad R_{J,\ell}=O_J-L_{J,\ell}.
+\]
+The norms below include the random offset. For fixed $B\ge1$ and small $r$ use the dyadic side $\ell(r,B)$ in $[BW(r),2BW(r))$.
+
+\begin{lemma}\label{loc}
+One has
+\begin{equation}\label{locbound}
+       \lim_{B\to\infty}\limsup_{r\downarrow0}
+              b_r\sum_{J\in\cI_r}\|R_{J,\ell(r,B)}F\|_2^2=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the approximation of~\cite[\S4]{Ho} for the full mass. For a step $J$ use two independent fillings and an auxiliary third, all with the same time exterior. Let $Q$ be the square containing the starting position on the third path. By Lemma~\ref{close}, except with arbitrarily small averaged probability $\delta$ both of the first two paths stay inside $Q$ during $J$, for $B$ large and $r$ small. Indeed first bound the distance from the third starting position by $A W(r)$, then use the uniform offset to avoid a band of that width at the boundary, with probability cost at most $C A/B$.
+
+Approximate the difference of the first two costs by their difference with the portion on $J$ confined to $Q$, clipped symmetrically at $H q(r)$. Use zero if either confined value is infinite. At fixed exterior and third filling each confined cost uses just the action data in $Q$ on its own step, by minimization with exterior endpoint prices. On success the exact and confined costs agree before clipping. Thus~\eqref{fourth} bounds the averaged squared error divided by $q(r)^2$ by
+\[
+                            C H^{-2}+C\sqrt\delta+C H^2\delta .
+\]
+Average the difference over the second and third fillings. The exact difference becomes $O_J F$. The approximation lies in the range of $L_{J,\ell}$ by antisymmetry for each choice of $Q$ and by independence of the third filling from the first given the exterior. Take $H$ large and then $\delta$ small. Since $b_r q(r)^2=r$, projection and summation give~\eqref{locbound}.
+\end{proof}
+
+\subsection{Reading positions at tagged times}
+
+Given $\cS$, choose a sequence $t_1,t_2,\ldots$ independently with law $M/M([0,1])$, using independent uniforms. On $M=0$ take dummy tags and positions. On positive mass the tags are almost surely distinct, avoid dyadic points and are dense in the support of $M$. The times use the time projections and auxiliary variables alone. In particular this sampling does not change the occupation law.
+
+For each tag $t_l$ use $J_j(t_l)$ for its interval at level $j$. For any grid square $Q$ form
+\begin{equation}\label{infgerm}
+                   P_{t_l,Q}=\lim_{j\to\infty}P_{J_j(t_l),Q} .
+\end{equation}
+For a variable interval the expression on the right at level $j$ is the sum over that level with the corresponding temporal indicators. Work on the event on which the times above are distinct branches in $\cS$, assigning dummy outcomes elsewhere. This event is measurable in the time sample and auxiliary variables. Each $O_{J_j(t_l)}$ is the identity on the event with the indicated choice of interval. The limit in~\eqref{infgerm} exists strongly by increasing ranges, using~\eqref{factor}. Disjoint squares at a tag still give orthogonal projections. Descendant square projections are below the ancestor projections. At different tags the projections commute, as is seen by restriction to the increasing events on which the two tags have already separated at level $j$.
+
+Consequently there is a joint law of $\cS$, the auxiliary variables and the square choices at all the tags. At each side allow also a remainder when there is no square choice. Denote the resulting law again by $\pp$. If there are choices at arbitrarily small sides, the nested closed squares determine a point $x_l$. We use closed squares for this limit only. In particular no convention about the assignment of a point on a grid line is needed.
+
+
+\begin{lemma}\label{marks}
+Almost surely on positive mass every $x_l$ is defined. There is a jointly measurable function $X(t)$ such that $x_l\to X(t)$ as $t_l\to t$ along the tags, for $M$-almost every $t$. Write $I_r(t)$ for the $r$-interval containing $t$, and $I_r^+(t)$ for this interval together with its two immediate neighbors in $[0,1]$. Then
+\begin{equation}\label{tight}
+ \lim_{A\to\infty}\limsup_{r\downarrow0}
+ \ee\int\one\left\{
+   \mathop{\rm ess\,sup}_{s\in I_r^+(t)} |X(s)-X(t)|>A W(r)
+             \right\}\,M(\dd t)=0 ,
+\end{equation}
+where the essential supremum uses $M$.
+\end{lemma}
+
+\begin{proof}
+At side $\ell$, declare success on $J\in\cI_r$ if all its tags choose one and the same square. The empty list counts as success. The failure projection kills the range of $L_{J,\ell}$. Indeed on the event $t_l\in J$, $P_{J,Q}\le P_{t_l,Q}$, and the tag projections commute with one another. This reasoning does not require the projection on $J$ to commute with all the tag projections inside it. Since $M(J)$ vanishes off occupation of $J$, we obtain
+\begin{equation}\label{tagfailure}
+   \ee\sum_J M(J)\one_{\{\text{failure in }J\}}
+          \le C\bigg(b_r\sum_J\|R_{J,\ell}F\|_2^2\bigg)^{\eta/(1+\eta)}
+\end{equation}
+by~\eqref{holder}, intersecting the failure events with occupation.
+
+To see that a specified tag chooses a square at each fixed side $\ell_0$, take $\ell=\ell(r,B)\le \ell_0$. On $t_l\in J$, failure of that tag to choose at $\ell_0$ kills $L_{J,\ell}$. Thus its probability summed over $J$ on $M([0,1])\ge c_0>0$ is at most
+\[
+  \sum_J\ee\left[\one_{\{M([0,1])\ge c_0\}}
+          \frac{M(J)}{M([0,1])}\one_{\{R_{J,\ell}\}}\right]
+ \le \frac C{c_0}\bigg(b_r\sum_J\|R_{J,\ell}F\|_2^2\bigg)^{\eta/(1+\eta)}.
+\]
+The expectation in each summand uses the time projections and that single remainder projection. They commute, and the latter does not use the sampling uniforms. Apply~\eqref{locbound} and let $c_0\downarrow0$.
+
+For $M$-almost every $t$, every interval $I_r(t)$ has positive mass and contains tags. By~\eqref{tagfailure} and~\eqref{locbound} the diameter of their positions tends to zero in measure for $\pp(\dd\omega)M_\omega(\dd t)$, hence almost everywhere by monotonicity. Define $X(t)$ by the limit of the first tagged position in successive intervals, using zero if undefined. All tag sequences approaching such a nondyadic $t$ give the same limit. In particular on success in $J$ the positions $X(s)$ for $M$-almost every $s\in J$ belong to the common closed square.
+
+Finally use the ancestor of length $H r$ for a large fixed dyadic integer $H$. Except within distance $r$ of its ends it contains $I_r^+(t)$. The expected mass of the exceptional strips is at most $C/\sqrt H$ by~\eqref{absM}. Now apply~\eqref{tagfailure} at length $Hr$ and use $W(Hr)\le C_H W(r)$, proving~\eqref{tight}.
+\end{proof}
+
+We will integrate over the finite law
+\begin{equation}\label{palm}
+                   \dd\widehat\pp=\pp(\dd\omega)M_\omega(\dd t)
+                                                      \sigma(\dd k).
+\end{equation}
+Here $\omega$ records $\cS$, the auxiliaries and all tagged positions. Keeping the square codes as well is unnecessary. The following bounds hold at every dyadic length $r$:
+\begin{align}
+  \widehat\pp\{M(I_r(t))<c_0 b_r\}&\le C c_0 ,\label{low}\\
+  \widehat\pp\{M(I_r(t))>A b_r\}&\le C A^{-\eta} .\label{big}
+\end{align}
+For~\eqref{low} sum $c_0 b_r$ over the occupied intervals and use~\eqref{fourth}. For~\eqref{big} use~\eqref{momentlim}.
+
+
+\section{Moving one part of the spectrum}\label{transport}
+
+For an $r$-interval $I$ with both neighbors in the trip, let $\psi_I$ be one on $I$, linear from zero to one on the left neighbor, linear back to zero on the right neighbor and zero elsewhere. For an end interval put $\psi_I=0$. Given $v\in\R^2$, modify the positions in the law~\eqref{palm} by
+\begin{equation}\label{mov}
+     x_l\longmapsto x_l+W(r)v\psi_{I_r(t)}(t_l)\quad(l\ge1)
+\end{equation}
+and leave the rest of the sample fixed. In particular $M$, $t$ and $k$ do not change. By Lemma~\ref{marks} the new function $X$ agrees $M$-almost everywhere with $X(s)+W(r)v\psi_{I_r(t)}(s)$.
+
+\begin{proposition}\label{tv}
+For any measurable event in the variables of~\eqref{palm}, the change of its mass under~\eqref{mov} is bounded by
+\begin{equation}\label{tvbound}
+                      C A|v|+C A^{-\eta}\qquad(A\ge1)
+\end{equation}
+uniformly in $r$.
+\end{proposition}
+
+\begin{proof}
+First fix $I$ and write $g(s)=W(r)v\psi_I(s)$. Translate the field by $g$ on each affine piece and compose across the corners. That is, move the two endpoints of the correction $S$ by $g$ and restore the kinetic cost in the new coordinates. This is an invertible measure-preserving transformation $\Phi_g$ by the affine invariance and independent time layers. It acts separately and invertibly on each dyadic time layer, even if a layer contains a corner. The operator $U_g H=H\circ\Phi_{-g}$ is unitary and commutes with the time projections. An action measured in a region before the change now uses the translated region. Indeed on a linear piece of slope $w$ the action of a translated path changes by
+\[
+                        w\cdot(X_b-X_a)+|w|^2(b-a)/2
+\]
+on $[a,b]$, by the kinetic formula on partitions. Here $X$ denotes the path before translation. Thus conjugation by $U_g$ carries a data projection to the one for the region translated by $g$, with the auxiliary variables unchanged.
+
+\paragraph{Variation of the vector.}
+We have
+\begin{equation}\label{cost}
+          \sum_{I\in\cI_r}\|(U_g-1)F\|_2^2\le C |v|^2/b_r ,
+\end{equation}
+where $g$ uses $I$ in each term. For completeness compare the old optimum and its translation by $-g$ using the old path. For $I=[u,u+r]$ the linear change in absolute value is at most
+\[
+   \frac{W(r)|v|}{r}\left(|Y_u-Y_{u-r}|+
+                                  |Y_{u+2r}-Y_{u+r}|\right).
+\]
+The quadratic is $q(r)|v|^2$. The reverse comparison uses a geodesic of the transformed field with the same marginal law. The motion bound of Section~\ref{inputs} now proves~\eqref{cost} for $|v|\le1$, which suffices. For larger $v$ subdivide the translation and use the triangle inequality in the direct sum over $I$.
+
+\paragraph{Variation of the location law.}
+Consider the original position projections in $F$, and their conjugates in $G=U_g F$, assigning to the latter the positions $x_l+g(t_l)$. The second law is the image of the first by this change of positions. We explain why the two laws can be compared using $\|F-G\|_2$ even though the two systems of projections need not commute.
+
+For each system restrict to complete position outcomes, meaning that a point is defined at every tag when $M$ has positive mass. These exhaust $F$ and $G$ respectively. If two prescribed closed sets of possible positions at one tag have positive distance, the two projections for these alternatives in the respective systems have orthogonal ranges. To see this, use squares with diameter much smaller than the separation and restrict to the temporal event fixing a sufficiently small interval about that tag. The oscillation of $g$ on that interval is arbitrarily small. For a pair of square choices consistent with the separation the original square and the moving square then lie in disjoint fixed open regions throughout the interval. Use~\eqref{disjoint} on shrinking intervals containing the tag, where occupation is imposed by the time sample, and pass to~\eqref{infgerm}. More explicitly, for a given pair of squares restrict the temporal variables to where the closed first square and the closed second square shifted by $g(t_l)$ have a fixed positive gap. This event is the increasing union of tests with a smaller gap throughout the shrinking interval. Sum over the countably many pairs.
+
+It follows that for each Borel event $E$ in the common outcome space the first projection for $E$ and the second for $E^c$ have orthogonal ranges on complete outcomes. Indeed disjoint compact subsets of the product of the time and auxiliary coordinates and the positions can be separated by finitely many pairs of cylinder neighborhoods, each pair disjoint in a common coordinate with a positive gap. A discrepancy in a common auxiliary or temporal coordinate gives orthogonality directly. A discrepancy in one position gives it by the preceding argument, since each joint range is contained in the corresponding one-coordinate range. Subdivide the finite covers into disjoint Borel pieces and approximate using inner regularity of the scalar measures of the two vectors under consideration. One may use the compact binary encoding for the time tree and the usual product topology for all other coordinates. On zero mass the dummy outcome can be kept fixed.
+
+Write $T,T'$ for the two projections of $E$. In the real Hilbert space, the cross terms $\langle TF,G\rangle$ and $\langle F,T'G\rangle$ coincide by the orthogonality just proved. Consequently
+\begin{equation}\label{tvE}
+        |\|TF\|_2^2-\|T'G\|_2^2|
+             \le (\|TF\|_2+\|T'G\|_2)\|F-G\|_2 .
+\end{equation}
+On restricting $E$ to occupation of $I$, both norms in parentheses are at most $\|O_I F\|_2$.
+
+\paragraph{Selecting the interval.}
+Return to~\eqref{palm}. Omit $M(I_r(t))>A b_r$ at cost $CA^{-\eta}$ by~\eqref{big}. For fixed $I$, integrate the indicator of the event in the proposition over $t\in I$ against $M$ and over $k$ against $\sigma$, with this mass cutoff. This gives a measurable function of the common outcome bounded by $A b_r$ and zero off occupation of $I$. Inequality~\eqref{tvE} applies to its level sets. Hence the total change on summing over $I$ is at most
+\[
+          2 A b_r\sum_{I\in\cI_r}\|O_I F\|_2\|(U_g-1)F\|_2
+                     \le C A|v|
+\]
+by~\eqref{cost},~\eqref{fourth} and Cauchy--Schwarz.
+\end{proof}
+
+
+\section{Singularity at the critical dimension}\label{singularity}
+
+Write $y(t)=\pi X(t)+u(t)$, and define the random measure of offsets
+\begin{equation}\label{offset}
+          \lambda=\iint\delta_{y(s)-k'}\,M(\dd s)\,\sigma(\dd k') .
+\end{equation}
+Sampling $(t,k)$ as in~\eqref{palm} gives the location $z=y(t)-k$ distributed according to this measure at each outcome.
+
+\begin{proposition}\label{sing}
+Almost surely $\lambda$ is singular with respect to Lebesgue measure on $\R^m$. Moreover, almost surely for $M$-almost every $t$,
+\begin{equation}\label{density}
+       \limsup_{\rho\downarrow0}\rho^{-m}
+                 \lambda(B(y(t)-k,\rho))>0\qquad\text{for all }k\in K.
+\end{equation}
+\end{proposition}
+
+The mechanism for singularity is the following elementary fact about translations of positive measures. We include the argument since the mass on the two ramps of $\psi_I$ need not be small.
+
+\begin{lemma}\label{current}
+Let $\Gamma$ be a positive, locally finite measure on $\R^m\times[0,1]$ satisfying
+\[
+  \Gamma(B(0,R)\times[0,1])\le C(1+R)^p,\qquad
+  \Gamma(B(0,L)\times\{1\})>0
+\]
+for some $L$ and $p<m$. Fix $0<\delta\le1$. It is impossible that for every coordinate $j$ the signed measure
+\begin{equation}\label{shiftmeasure}
+         \int\big(\delta_{x+\delta w e_j}-\delta_x\big)
+                                                \,\Gamma(\dd x,\dd w)
+\end{equation}
+is a constant multiple of Lebesgue measure.
+\end{lemma}
+
+\begin{proof}
+The growth bound forces each constant to be zero by testing on large balls. Let $\omega$ be the spatial marginal of $w\Gamma$ and set
+\[
+      C_j=\int\int_0^1 w\,\delta_{x+s\delta w e_j}\,\dd s
+                                                   \,\Gamma(\dd x,\dd w).
+\]
+Testing~\eqref{shiftmeasure} on smooth compactly supported functions gives $\partial_j C_j=0$. Hence $C_j$ is invariant under translation along $e_j$, by differentiating the integral of a translated test function. In particular for any bounded Borel set $A$ in the other coordinates, the mass on $[-R,R]\times A$, with the interval in coordinate $j$, is proportional to $R$. For $m=1$ omit $A$.
+
+The passage from $\omega$ to $C_j$ moves the mass by at most one in this coordinate alone. Thus for $R>L+1$,
+\[
+ \omega([-R-1,R+1]\times A)
+  \ge C_j([-R,R]\times A)
+  =\frac R{L+1} C_j([-L-1,L+1]\times A)
+  \ge\frac R{L+1}\omega([-L,L]\times A).
+\]
+Starting with $[-L,L]^m$, enlarge the intervals one coordinate at a time. This gives mass at least $c R^m$ on $[-R-1,R+1]^m$, a contradiction.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=1cm,>=Stealth,font=\small]
+ \fill[shell] (1,0) rectangle (2.35,1.52);
+ \draw[->,level] (-.52,0)--(4.06,0);
+ \draw[very thick,outward] (-.35,0)--(1,1.52)--(2.35,1.52)--(3.7,0);
+ \draw[densely dashed,level] (1,0)--(1,1.52) (2.35,0)--(2.35,1.52);
+ \node at (1.675,.64) {$I$};
+ \node at (1.675,1.86) {$\psi_I=1$};
+ \draw[<->] (1,-.28)--node[below]{$r$}(2.35,-.28);
+ \foreach \x/\y/\a in {.08/.48/.32,1.36/1.52/1,2.1/1.52/1,2.96/.83/.55}
+       \fill[inward] (\x,\y) circle (1.8pt);
+ \begin{scope}[shift={(5.5,-.35)}]
+   \draw[->,level] (0,0)--(4.75,0) node[right] {$e_j$};
+   \draw[->,level] (0,0)--(0,2.45);
+   \foreach \x/\y/\d in {.48/.63/.42,1.5/1.69/1.32,2.66/.94/1.32,3.54/1.93/.72} {
+     \draw[line width=3pt,inward!16] (\x,\y)--+(\d,0);
+     \draw[->,thick,inward] (\x,\y)--+(\d,0);
+     \fill[outward] (\x,\y) circle(1.7pt);
+   }
+   \node[below] at (2.37,0) {motion by $\delta w e_j$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Only one short part of the spectrum moves. In units of $W(r)$ the displacement is $\delta e_j$ on $I$ and a fraction $w$ of it on a ramp. Averaging the transported mass along these arrows gives $C_j$ in Lemma~\ref{current}.}
+\end{figure}
+
+\begin{proof}[Proof of Proposition~\ref{sing}]
+For a finite measure $\lambda$ write
+\[
+           \lambda_{z,\rho}(A)=\rho^{-m}\lambda(z+\rho A).
+\]
+At $\lambda$-almost every $z$ one of two alternatives holds. On the absolutely continuous part $\lambda_{z,\rho}$ converges vaguely to $c(z)\Leb^m$, with $0<c(z)<\infty$ and $\Leb^m$ Lebesgue measure. On the singular part $\lambda_{z,\rho}(B(0,1))\to\infty$. These statements follow by differentiation of measures, in the second case differentiating Lebesgue measure with respect to $\lambda$.
+
+Suppose the first alternative has positive $\widehat\pp$-mass, say $b>0$. Restrict it to $c(z)\in[1/H,H]$ losing less than $b/8$ for large $H$. For $r=h$ along~\eqref{seq}, put $\rho=W(r)$, $I=I_r(t)$ and $I^+=I_r^+(t)$. By~\eqref{tight},~\eqref{drift},~\eqref{power},~\eqref{absM} and~\eqref{low}, we may require that $I$ have both neighbors and that
+\begin{equation}\label{patch}
+        M(I)\ge c_0 b_r,\qquad
+   |y(s)-y(t)|\le L\rho\quad\text{for }M\text{-almost every }s\in I^+
+\end{equation}
+at a further loss less than $b/4$ at every sufficiently small scale. Fix these constants. Move the sample separately for each $j=1,\ldots,m$ by~\eqref{mov} with $v=\delta\pi^*e_j$, where $\pi^*$ is the adjoint. Choose $A$ large, then $\delta\in(0,1)$ small, so that the sum of the $m$ bounds in~\eqref{tvbound} is less than $b/8$.
+
+We may now take a sequence of scales and outcomes, possibly different at each scale, with~\eqref{patch} and
+\begin{equation}\label{flats}
+          \lambda_{z,\rho}\longrightarrow c\Leb^m,\qquad
+          (\lambda^j)_{z,\rho}\longrightarrow c_j\Leb^m
+                     \quad(1\le j\le m)
+\end{equation}
+vaguely, where $\lambda^j$ is the measure after the $j$th move, $0<c<\infty$ and each $c_j$ is finite. We spell out the selection. In the first alternative above, on the restricted range of $c(z)$ the mass $\lambda_{z,\rho}(B(0,4))$ is at most a fixed $H'$ except on a set of mass tending to zero. This bounds the moved mass on the unit ball about the moved center $z^j=z+\rho\delta e_j$, in rescaled units, by $H'$ since all displacements are at most $\rho$. For an ordinary sample the event that the rescaled mass on the unit ball is at most $H'$ yet the rescaled measure is at vague distance at least $\epsilon$ from
+\[
+             \{v\Leb^m:0\le v\le 2H'/\Leb^m(B(0,1))\}
+\]
+has mass tending to zero for each $\epsilon>0$, by the two alternatives. Use any metric for vague convergence of locally finite positive measures. Apply~\eqref{tvbound} to this event for each move, at its own center. For the unmoved measure require distance less than $\epsilon$ from the analogous family with $1/H\le v\le H$. There remains positive mass for small enough scales. Send $\epsilon$ to zero and take a subsequence of the constants in the compact ranges. Translation by $\delta e_j$ in the scaled coordinates preserves each limiting constant measure, which gives~\eqref{flats} at the \emph{same} center.
+
+At each selected outcome form
+\[
+ \Gamma_r=\rho^{-m}\int_{I^+}\int_K
+     \delta_{\left((y(s)-k'-z)/\rho,\,\psi_I(s)\right)}
+                                       \,\sigma(\dd k')\,M(\dd s).
+\]
+The spatial marginal is bounded by $\lambda_{z,\rho}$. Moreover,
+\begin{align*}
+ \Gamma_r(\overline B(0,L+2)\times\{1\})
+     &\ge c \rho^{-d} M(I)\ge c'>0,\\
+ \rho^{-d}M(I^+) &\le C\lambda_{z,\rho}(B(0,L+2))\le C'.
+\end{align*}
+Both follow by taking $|k'-k|<\rho$ and using~\eqref{regular} and~\eqref{patch}, with~\eqref{seq} in the first. In the second, vague convergence on a larger compact neighborhood bounds the right side. Conversely a point over $B(0,R)$ requires $|k'-k|\le(R+L)\rho$. The upper bound in~\eqref{regular} gives
+\[
+                     \Gamma_r(B(0,R)\times[0,1])\le C_L(1+R)^p .
+\]
+Pass to a vague limit $\Gamma$. It retains the lower bound on the compact set and the growth bound. Only $I^+$ moves, so the difference of the two rescaled measures in~\eqref{flats}, moved minus original, is exactly~\eqref{shiftmeasure} with $\Gamma_r$. The maps involved move points by at most one. Testing on compact supports passes to the limit and contradicts Lemma~\ref{current}. This proves singularity.
+
+
+Finally, for every $\epsilon>0$ the two bounds in~\eqref{patch} hold with fixed $c_0,L$ outside a set of $\pp(\dd\omega)M_\omega(\dd t)$-mass at most $\epsilon$ at every sufficiently small selected scale. The set on which they fail eventually has mass at most $\epsilon$. Use a sequence $\epsilon\downarrow0$. Thus almost everywhere there exist $c_0,L$ and infinitely many good scales. For every $k\in K$ at each such scale,
+\[
+   \lambda(B(y(t)-k,(L+2)\rho))
+         \ge c M(I)\rho^p\ge c' b_r\rho^p\ge c''\rho^m .
+\]
+This proves~\eqref{density} simultaneously for all $k$.
+\end{proof}
+
+
+\section{The cost of a missing observation}\label{miss}
+
+For $z\in\R^m$ let $U_z$ denote the moving open region $\pi x+u(s)\notin z+K$. Put
+\[
+                    Q_{i,z}=1-P_{i,U_z}.
+\]
+This projection is below $O_i$. For fixed $z$ all $Q_{i,z}$ commute by~\eqref{factor}. A parent is selected by $Q$ if at least one of its two children is selected. We first estimate the mass of these projections at the fine scales in~\eqref{seq}.
+
+\begin{lemma}\label{budget}
+For $i\in\cI_h$ write $a_i$ for its left endpoint. Adjoin a fresh independent filling on $i$ and use the auxiliary starting point $y_i^*$ of Lemma~\ref{close}. Define
+\[
+   D_{i,z}=\dist(\pi y_i^*+u(a_i),z+K),\qquad \rho=W(h).
+\]
+Along~\eqref{seq},
+\begin{align}
+  &\int_{\R^m}\sum_i\|Q_{i,z}F\|_2^2\,\dd z\le C,\label{boundR}\\
+  &\lim_{A\to\infty}\limsup_{h\downarrow0}
+     \int_{\R^m}\sum_i\|\one_{\{D_{i,z}>A\rho\}} Q_{i,z}F\|_2^2\,\dd z=0 .
+                                                        \label{tailR}
+\end{align}
+The norms in~\eqref{tailR} include the auxiliary filling.
+\end{lemma}
+
+\begin{proof}
+For each $z$ refresh the layer $i$ from its conditional law given its observations in $U_z$. Keep all other layers fixed. The pair is exchangeable conditionally on these layers, the observations and the independent auxiliary filling. The expected squared positive increase of the cost equals $\|Q_{i,z}F\|_2^2$. The same identity with the far indicator holds since $y_i^*$ uses the exterior and the auxiliary filling only. On an increase the old geodesic must hit the closed obstacle on this layer. Otherwise its action on the step is fixed by the observations. Try the new cost between the old endpoints. The increase is at most the sum of the two absolute corrections there, since the kinetic terms cancel.
+
+Here are the integration details, following~\cite[\S3]{Ho}. Cover $K$ by $C\rho^{-p}$ balls of radius $\rho$, using a maximal separated set and~\eqref{regular}. For one center $k_0$, let $j_i\in\Z^2$ be the integer square label of the old starting position divided by $\rho$. On $j_i=j$ use
+\[
+         z=\rho(\pi j+l+v)+u(a_i)-k_0,
+            \qquad l\in\Z^m,\quad v\in[0,1)^m .
+\]
+A hit through this ball requires $|l|\le C+\osc_i Y/\rho$ by~\eqref{drift} and~\eqref{power}. For fixed $l,v$ construct the conditional copies for \emph{each} possible $j$ on each layer, using the corresponding offset of the entire obstacle. This is possible by the countable encoding of Section~\ref{inputs}, or by disintegration jointly with $v$ for almost every $v$. The copies on a layer can be made conditionally independent given the field on it, independently over layers. For each fixed label the marginal law of the new layer is the original one. At the selected label the fourth moment of the sum of the two absolute corrections is therefore at most $Cq(h)^4$ under the averaged law by the marked copy estimate of Section~\ref{inputs} and the motion bound there.
+
+Cauchy--Schwarz and the requirement on $l$ now bound the averaged squared contribution for fixed $l,v$ by $C q(h)^2\exp(-c|l|^c)$. With the far indicator, a hit also requires
+\[
+               \sup_{s\in i}|Y_s-y_i^*|/\rho>A-C .
+\]
+For each fixed $l$ this gives a factor tending to zero as $A\to\infty$ in the upper limit over $h$, uniformly in the center and $v$, by Lemma~\ref{close}. Sum the summable bound over $l$, integrate in $v$ with Jacobian $\rho^m$ and sum over centers and steps. The total factor is at most
+\[
+                      C \rho^{m-p} q(h)^2/h=C\rho^d/b_h ,
+\]
+which is bounded by~\eqref{seq}. This proves both estimates.
+\end{proof}
+
+We use the following consequence in place of a commutation assertion between spatial measurements. The vectors in it may include the independent grid shift and the sampling uniforms.
+
+\begin{lemma}\label{comparison}
+Let $B\subset\R^m$ be Borel. For each $i\in\cI_h$ let $T_i$ be a projection commuting with $Q_{i,z}$ for $z\in B$, and suppose there are vectors $G_i$ independent of the parameter $z$ such that
+\begin{equation}\label{match}
+                      T_i Q_{i,z} F=Q_{i,z}G_i \qquad (z\in B).
+\end{equation}
+Then along~\eqref{seq}
+\begin{equation}\label{test}
+  \int_B\sum_i\|T_i Q_{i,z}F\|_2^2\,\dd z
+       \le e_A(h)+ C_A\left(b_h\sum_i\|G_i\|_2^2\right)^{1/2},
+     \qquad \lim_{A\to\infty}\limsup_{h\downarrow0}e_A(h)=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Pair $Q_{i,z}F$ with $T_i Q_{i,z}F$ and split the first vector according as $D_{i,z}>A\rho$ or $D_{i,z}\le A\rho$. The far part gives the error by~\eqref{boundR},~\eqref{tailR} and Cauchy--Schwarz. On the near part use~\eqref{match} and move $Q_{i,z}$ to the first factor. The near indicator commutes with $Q_{i,z}$ because it uses the time exterior and the independent filling. Thus the near integrand is
+\[
+         \big\langle \one_{\{D_{i,z}\le A\rho\}} Q_{i,z}F,
+                     \one_{\{D_{i,z}\le A\rho\}}G_i\big\rangle .
+\]
+For every fixed value of the reference point the set of near offsets has volume at most $C_A\rho^d$, by the same covering of $K$. This is where $G_i$ must be independent of $z$. Cauchy--Schwarz,~\eqref{boundR} and~\eqref{seq} give~\eqref{test}.
+\end{proof}
+
+
+\section{The first interval with missing information}\label{first}
+
+Fix a bounded Borel set $B_0\subset\R^m$ of offsets. At each dyadic level let
+\begin{equation}\label{firstproj}
+          H_{J,z}=Q_{J,z}\prod_{\substack{J'<J\\ |J'|=|J|}}(1-Q_{J',z}).
+\end{equation}
+The order is from left to right. At this level the projections are mutually orthogonal and sum to $Q_{[0,1],z}$. The projection for $J$ is the sum of those for its children by~\eqref{factor}. This gives a first branch in the time tree on the part of the expansion where some information is missing.
+
+We must couple this branch to the spatial positions from Section~\ref{positions}. The projections~\eqref{firstproj} need not commute with the tag projections. The reason a coupling is still possible is that any fixed finite list of tags almost surely misses the selected branch in the estimates below.
+
+For an event $E$ in the variables $\omega$ of~\eqref{palm}, denote its projection by $T_E$. On the orthogonal remainder where positions are undefined, give the missing positions a dummy value, using a separate symbol. Use all the tag prescriptions of Section~\ref{positions} on the temporal event of valid sampling, and dummy values on its complement. This convention does not affect the law in $F$. For a measurable $E$ in $(\omega,z)$ use $E_z$ for its section. Define
+\begin{equation}\label{measure}
+                    \mu_J(E)=\int_{B_0}\langle T_{E_z}F,H_{J,z} F\rangle
+                                                                \,\dd z .
+\end{equation}
+These are finite signed measures. Countable additivity follows from the projection-valued measure and bounded convergence. Joint measurability follows first on rectangles, then by a monotone class argument.
+
+\begin{lemma}\label{joint}
+The measures~\eqref{measure} are positive and define a finite measure $\mu$ on $(\omega,z,t)$ with $t$ a branch of the time tree, by restriction to $t\in J$. Its marginals satisfy
+\begin{align}
+  \mu_{\omega,z}&\le \pp(\dd\omega)\one_{B_0}(z)\,\dd z ,\label{domz}\\
+  \mu_{\omega,t}&\ll \pp(\dd\omega)M_\omega(\dd t) .\label{domt}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+First test finitely many positions, say the first $N$, allowing arbitrary dependence on $\cS$, the auxiliary variables and $z$. For $i\in\cI_h$ write $B_i$ for the temporal event that a tested time lies in $i$, whether or not its position is defined. Use no tags on the temporal event of invalid sampling or zero mass. We use the same symbol for this event and its projection. For $z$ fixed replace every $Q_{i,z}$ on this level by
+\[
+                            \widetilde Q_{i,z}=(1-B_i)Q_{i,z}.
+\]
+They still commute with one another, since the temporal and auxiliary projections commute with all $Q_{i,z}$. They also commute with all tests of these $N$ positions. Indeed on $1-B_i$ we can read each of those positions by using shrinking time intervals outside $i$. Use~\eqref{infgerm} and time factorization. The same applies to the event that one of these positions is undefined.
+
+This replacement has negligible cost. Apply~\eqref{test} to $T_i=B_i$, $G_i=B_i O_i F$. Write $A_J$ for the event that at least one of the tested times lies in $J$. For each fixed dyadic $r$,
+\[
+ \limsup_{h\downarrow0} b_h\sum_i\|B_i O_i F\|_2^2
+     \le \lim_{h\downarrow0}\sum_{J\in\cI_r}\ee[M_h(J)\one_{A_J}]
+     = \sum_{J\in\cI_r}\ee[M(J)\one_{A_J}] .
+\]
+Indeed $B_i\le\one_{A_J}$ when $i\subset J$. The convergence uses the weak limit defining $M$, after taking the bounded conditional expectation of the indicator given $\cS$. The last sum tends to zero as $r\downarrow0$, by absence of atoms and integrability of the total mass. Hence
+\begin{equation}\label{unused}
+            \lim_{h\downarrow0}\int_{B_0}\sum_i
+                            \|B_i Q_{i,z}F\|_2^2\,\dd z=0 .
+\end{equation}
+
+For $h\le|J|$ compute~\eqref{firstproj} at level $h$ and sum over the first intervals contained in $J$. Make the replacement just described in this expression to obtain $\widetilde H_{J,z}^{h}$. The squared difference of the original and modified projections is bounded in operator order by $\sum_i B_i Q_{i,z}$. Indeed all factors here commute, and the two answers coincide unless a deleted interval was selected. Thus by~\eqref{unused} the modified expression has the same limit in~\eqref{measure}, by Cauchy--Schwarz on the bounded offset set. It commutes with the test projection. Each modified integrand therefore lies between zero and $\|T_{E_z}F\|_2^2$. This proves positivity and the bound in~\eqref{domz} for the first projection on the full trip, initially for finite tests. Positivity for every $J$ and domination extend by the monotone class theorem. Consistency gives a measure on the branches. For example take densities of all the $\mu_J$ with respect to the right side of~\eqref{domz} and use their simultaneous consistency outside one null set to obtain a kernel on binary sequences.
+
+To prove~\eqref{domt}, test an event specified at a fixed level $r$ by $t\in J$ and $\omega\in E_J$, $J\in\cI_r$. Each $E_J$ uses at most the first $N$ positions and is independent of the parameter $z$. Write $J(i)$ for the ancestor at this level. In the modified expression, the condition that $i$ is first is bounded by the condition that $i$ is selected, also after imposing the commuting test. Hence the mass of this event is at most the lower limit of
+\[
+           \int_{B_0}\sum_{i\in\cI_h}
+                               \|T_{E_{J(i)}}(1-B_i)Q_{i,z}F\|_2^2\,\dd z .
+\]
+Apply~\eqref{test} with $T_i=T_{E_{J(i)}}(1-B_i)$ and $G_i=T_i O_i F$. Since the tag projections commute with the time spectrum,
+\[
+       \limsup_{h\downarrow0} b_h\sum_i\|G_i\|_2^2
+          \le \lim_{h\downarrow0}\sum_{J\in\cI_r}\ee[M_h(J)\one_{E_J}]
+          = \sum_{J\in\cI_r}\ee[M(J)\one_{E_J}] .
+\]
+Again, conditioning the indicator on $\cS$ gives a fixed bounded test. Thus for any such event $E$ its mass is at most
+\[
+    \limsup_{h\downarrow0}e_A(h)+ C_A
+            \left(\ee\int\one_{E}(\omega,t)\,M_\omega(\dd t)\right)^{1/2}.
+\]
+The bound does not depend on $r$ or $N$. It extends from this generating algebra to all events by monotone approximation. Letting $A\to\infty$ on null sets gives~\eqref{domt}. In particular we may now regard the marked branch as a nondyadic time.
+\end{proof}
+
+
+\subsection{The marked position}
+
+\begin{lemma}\label{support}
+For $\mu$-almost every $(\omega,z,t)$ one has
+\[
+                               y(t)-z\in K .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $\epsilon>0$. Partition $B_0$ into finitely many Borel sets $B$, each within distance $\epsilon$ of a fixed $z_B$. Work on one such set. At a fixed time length $r$ consider the event
+\begin{equation}\label{farobs}
+    t\in J,\qquad
+    E_J=\left\{\exists l\le N:\ t_l\in J,\
+       \dist(\pi x_l+u(t_l),z_B+K)>4\epsilon\right\},
+                   \qquad J\in\cI_r ,
+\end{equation}
+taking the union over $J$ and testing only defined positions. Use $\ell=\ell(r,L)$ for a fixed large $L$. Take $r$ small so that the diameter of a square of side $\ell$ and the oscillation of $u$ on $J$ are each less than $\epsilon$.
+
+As in the last part of the proof of Lemma~\ref{joint}, for $i\in\cI_h$, $i\subset J$, let $T_i=(1-B_i)T_{E_J}$, with $B_i$ now excluding the first $N$ tags from use on $i$. We claim
+\begin{equation}\label{kill}
+                     T_i Q_{i,z} L_{J,\ell}=0
+                                      \qquad(z\in B).
+\end{equation}
+Consider one square $Q$ in $L_{J,\ell}$. If the square is contained in $U_z$ throughout $i$, then $P_{J,Q}\le P_{i,U_z}$ and $Q_{i,z}$ kills this range. Otherwise some position of $Q$ at a time of $i$ is on the obstacle. Every tagged position in the closed square at any time of $J$ is then within $3\epsilon$ of $z_B+K$ after projection and addition of the drift. On the range of $O_JP_{J,Q}$ any tag in $J$ chooses this square and any defined position is in its closure. Hence $T_i$ kills this range. We may apply $T_i$ first since it commutes with $Q_{i,z}$. This proves~\eqref{kill}.
+
+Consequently~\eqref{match} holds with $G_i=T_i R_{J,\ell}F$. It is important here that $E_J$ uses the fixed center $z_B$ so that $G_i$ is independent of $z$. Since $Q_{i,z}\le O_i$ and $R_{J,\ell}$ commutes with $O_i$, we can use the smaller vector
+\[
+                              G_i=T_i O_i R_{J,\ell}F .
+\]
+By contraction of $T_i$,
+\begin{align*}
+ \limsup_{h\downarrow0} b_h\sum_i\|G_i\|_2^2
+  &\le \lim_{h\downarrow0}
+                 \sum_{J\in\cI_r}\langle M_h(J) R_{J,\ell}F,F\rangle\\
+  &= \sum_{J\in\cI_r}\langle M(J) R_{J,\ell}F,F\rangle\\
+  &\le C\bigg(b_r\sum_{J\in\cI_r}\|R_{J,\ell}F\|_2^2
+                                             \bigg)^{\eta/(1+\eta)}.
+\end{align*}
+The brackets with a nonnegative spectral multiplier mean its integral against the indicated scalar measure, using truncation if necessary. For each fixed remainder projection its measure in the time variables is dominated by $\pp$, since it commutes with the time spectrum. Its density is a bounded test for weak convergence. The last line uses~\eqref{holder}.
+
+Use~\eqref{unused} and~\eqref{test} as in Lemma~\ref{joint}, integrating here over $B$. The upper bound obtained for the mass in~\eqref{farobs} is independent of $N$, so take the union over all tags. For fixed $A$ first let $r$ tend to zero and then $L$ tend to infinity. By~\eqref{locbound} the upper limit of the mass is at most $\limsup_h e_A(h)$. Send $A$ to infinity. The use of $L$ here only estimates the mass of~\eqref{farobs}, whose definition does not involve $L$.
+
+By~\eqref{domt}, at $\mu$-almost every marked time there are tags arbitrarily close inside each of its dyadic intervals, and their positions converge to $X(t)$ as they approach $t$. If $\dist(y(t),z+K)>6\epsilon$ with $z\in B$, the event~\eqref{farobs} with all tags then occurs for every small enough $r$. It follows that this has zero mass. Sum over the finite partition and take $\epsilon\downarrow0$.
+\end{proof}
+
+\section{Reconstruction}\label{conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{regularthm}]
+For each outcome define
+\[
+          E(\omega)=\{z:\limsup_{\rho\downarrow0}
+                           \rho^{-m}\lambda_\omega(B(z,\rho))>0\}.
+\]
+The graph is measurable by using dyadic radii, which give the same positivity test. By singularity in Proposition~\ref{sing} and differentiation, almost surely this is a Lebesgue null set. Hence~\eqref{domz} gives zero $\mu$-mass to its graph. Yet by~\eqref{domt} the simultaneous assertion~\eqref{density} holds at $\mu$-almost every marked time. Lemma~\ref{support} then gives $z\in E(\omega)$ there. Thus $\mu=0$.
+
+Taking the full event in~\eqref{measure} on the whole trip gives
+\[
+                   \int_{B_0}\|Q_{[0,1],z} F\|_2^2\,\dd z=0 .
+\]
+Exhaust $\R^m$ by bounded sets. The unit cost is determined for almost every offset. By spatial stationarity, for a prescribed obstacle the axial unit cost is determined for almost every starting position in $\R^2$, since $\pi$ is onto. Take a countable dense subset of these starts and use continuity. This proves measurability for every prescribed start with the same observations.
+
+For a prescribed velocity subtract the chord, using affine invariance. The correction to path actions is deterministic given their endpoints. In the definition of the moving obstacle one merely adds a linear function to $u$, which still satisfies~\eqref{drift} since $r\le C W(r)$ on $[0,1]$. For any fixed subinterval of length $s$ change units by $s,W(s),q(s)$. The new scales are $W(sr)/W(s)$ and $b_{sr}/b_s$. Condition~\eqref{critical} persists, and the scaled obstacle satisfies~\eqref{regular} and~\eqref{drift} with adjusted constants. We have therefore proved determination of every prescribed trip. Use a countable dense set of endpoints and joint continuity away from zero time gaps to recover the field. The power form of~\eqref{critical} follows by writing $q(r)^3/W(r)^a=q(r)^{3-a/2}r^{-a/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{line}]
+For a line take $\pi$ to be the normal coordinate and $K=\{0\}$. Then $a=1$, and~\eqref{critical} reads $\liminf_{r\downarrow0}q(r)^{5/2}/\sqrt r<\infty$. A bounded speed satisfies~\eqref{drift}.
+\end{proof}
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{EF} T.~Ellis and O.~N.~Feldheim, \emph{The Brownian web is a two-dimensional black noise}, \href{https://arxiv.org/abs/1203.3585}{arXiv:1203.3585}.
+\bibitem{GGH} S.~Ganguly, V.~Ginsburg and Z.~Himwich, \emph{Temperature chaos in directed polymers}, \href{https://arxiv.org/abs/2607.18194}{arXiv:2607.18194}.
+\bibitem{GPS} C.~Garban, G.~Pete and O.~Schramm, \emph{The Fourier spectrum of critical percolation}, \href{https://arxiv.org/abs/0803.3750}{arXiv:0803.3750}.
+\bibitem{HP} Z.~Himwich and S.~Parekh, \emph{The directed landscape is a black noise}, \href{https://arxiv.org/abs/2404.16801}{arXiv:2404.16801}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{SS} O.~Schramm and S.~Smirnov, \emph{On the scaling limits of planar percolation}, \href{https://arxiv.org/abs/1101.5820}{arXiv:1101.5820}.
+\bibitem{Ts} B.~Tsirelson, \emph{Percolation, boundary, noise: an experiment}, \href{https://arxiv.org/abs/math/0506269}{arXiv:math/0506269}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{Mi} \emph{Geodesic midpoints in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/c0710d483dc9549418ae42d5779513ec1088750e/papers/midpoints-v1/midpoints.pdf}{Companion manuscript, version~1}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{Sp} \emph{Noise sensitivity and spectral dimension of directed random metrics}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/ec2e245585a1ea31de1322ec00eca3ae7fa691ca/papers/spectrum-v1/spectrum.pdf}{Companion manuscript, version~1}.
+\bibitem{Ho} \emph{Which sets can be removed from a random metric?} \href{https://github.com/scottnarmstrong/FPP-3d/blob/5a3aa0a948e6019bd45f33b3ffec201c84be0105/papers/holes-v1/holes.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

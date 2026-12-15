@@ -2,6 +2,12 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Reconstruction at the critical dimension
+
+[Traces v1](papers/traces-v1/traces.pdf) considers a directed limit of the isotropic Gaussian metric. Let $q(t)$ be the square root of the variance of the cost of the axial trip of duration $t$. If $q(t)/t^{1/5}$ is bounded along some sequence tending to zero, Theorem A gives reconstruction of the field from the observed actions on the two sides of a fixed line. [Holes](papers/holes-v1/holes.pdf) proved this above the critical power and gave failure below it. Whether reconstruction holds for every such limit is open.
+
+Theorem B treats regular obstacles of dimension $a$ at the critical power $a/(6-a)$. For instance, a two-sided power law with exponent $7/29$ would allow reconstruction at dimension $7/6$. The argument uses the measure of occupied time intervals from [Spectrum](papers/spectrum-v1/spectrum.pdf), assigns spatial positions to that measure and proves singularity of the distribution of offsets for each typical sample. The [finite checks](checks/traces.py) test the projection inequalities when the underlying measurements fail to commute and verify the relations between powers.
+
 ## Fluctuations at every distance along a lattice ray
 
 [Ladders v1](papers/ladders-v1/ladders.pdf) treats the useful laws of Bypass. Write $a_e(n)$ for the square root of the variance of the regularized passage time along a ray and $Q_e(n)$ for the supremum of $1+a_e(t)$ over $1\le t\le n$. Under the growth condition (1.2) at the given direction, Theorem A gives
