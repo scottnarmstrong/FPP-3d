@@ -151,7 +151,11 @@ reduces its heat energy to errors in the slopes, changes of conditional
 marks and information. Completing the signed
 cosine comparison remains open. The [sum over the selected symbol](docs/TripRemainder.md)
 is proved for each crossing. Variation of a fixed conditional mark is
-also controlled when summed over the observation depths.
+also controlled when summed over the observation depths. The
+[heat estimates for the selected experiment](docs/SubpowerHeat.md)
+apply to all age pairs simultaneously along every subpower sequence.
+They include the summed fresh variance and spatial decay for the
+nonlinear price increment.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -182,8 +186,8 @@ production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/7
 passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
 modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
-Targeted replay of 375 additional modules and axiom checks of their
-1498 public declarations bring the totals to 597 and 2,414.
+Targeted replay of 387 additional modules and axiom checks of their
+1533 public declarations bring the totals to 609 and 2,449.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
