@@ -149,6 +149,11 @@ A [local conditioning kernel](docs/LocalLowering.md) now lowers the field
 while preserving both the time exterior and separated spatial actions.
 The conditional density bound uses the probability of the original event.
 
+[Dyadic interpolation](docs/DyadicInterpolation.md) bounds corrections on
+all dyadic subintervals from consecutive steps. The argument controls the
+excursions of the minimizing paths and pays one logarithmic factor in the
+space and time scales.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -180,8 +185,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 429 additional modules and axiom checks of their
-1,312 public declarations bring the totals to 1,236 and 4,499.
+Targeted replay of 437 additional modules and axiom checks of their
+1,405 public declarations bring the totals to 1,244 and 4,592.
 The separate replays preceded a change of names in the upper-bound branch.
 Two declarations shared names with the lower-bound branch. The static check
 now rejects such duplicates. A joint replay with the new names is pending.
