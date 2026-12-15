@@ -249,7 +249,9 @@ The [adaptive lowering estimate](docs/AdaptiveLowering.md) compares conditional 
 
 The [two-tube construction](docs/GuideTracking.md) tracks the targets at every anchor under the layout and cost hypotheses. It treats the two changes at each step in disjoint time intervals. The estimates for paths that move from one tube to the other are separate.
 
-The [conditional adjustment theorem](docs/ConditionalAdjustment.md) bounds the cost of competing routes, including paths that change tubes. Its probability comparison covers every allowed real offset. It still requires the scale conditions and the probability estimate for the original field.
+The [conditional adjustment theorem](docs/ConditionalAdjustment.md) bounds the cost of competing routes, including paths that change tubes. Its probability comparison covers every allowed real offset. It takes scale inequalities and a probability estimate for the original field as hypotheses.
+
+The [adjustment at nested records](docs/AdjustmentScales.md) verifies those hypotheses and proves the comparison simultaneously for all admissible guides and offsets, with a single exceptional event for each band. Matching and exchanging routes remain open in the formalization.
 
 ## Checking
 
@@ -304,8 +306,8 @@ previous sources and compiled fingerprints, then compiled and replayed
 379 additional modules. A single import of all 1,971 modules checked
 the axiom dependencies of 7,757 declarations, including `FPP3.ready_rows`.
 
-Targeted replay of 171 additional modules and axiom checks of their
-608 public declarations bring the totals to 2,142 and 8,365.
+Targeted replay of 196 additional modules and axiom checks of their
+692 public declarations bring the totals to 2,167 and 8,449.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
