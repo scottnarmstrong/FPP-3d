@@ -1,0 +1,587 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Midpoints and geodesic trees on the lattice}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Midpoints and geodesic trees on the lattice}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\setcounter{tocdepth}{1}
+
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tfin}{T^{\mathrm{fin}}}
+\newcommand{\Reg}{T^*}
+\newcommand{\high}{\mathsf H}
+
+\newcommand{\env}{\mathcal A}
+\newcommand{\B}{\mathbb B}
+
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\price}{\mathcal B}
+\newcommand{\oo}{\mathsf O}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\exc}{\mathcal E}
+\newcommand{\vb}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgp}{\log(2+n)}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\buse}{\mathsf B}
+\newcommand{\bbS}{\mathbb S}
+\newcommand{\ang}{\mathsf v}
+\newcommand{\Lg}{\mathsf L}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\rr}{\mathsf R}
+\newcommand{\ZZ}{\mathsf Z}
+\newcommand{\uu}{\mathbf u}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\area}{\mathrm{vol}_m}
+\newcommand{\gm}{\Gamma}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\V}{\mathcal V}
+\newcommand{\chiup}{\chi_+}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Midpoints and geodesic trees on the lattice\par}
+\end{center}
+
+\begin{abstract}
+We estimate the probability that a geodesic with prescribed endpoints passes through a given site near the middle of the trip. It is comparable to the reciprocal of the transverse volume at the fluctuation scale. The same estimate holds for a ray of prescribed direction. We obtain the tails of the height and size of the tree of sites whose rays pass through the origin. We also count the different prefixes of rays from one site as the direction varies. The model is first-passage percolation on $\Z^d$, $d\ge2$, with a useful law and a supercritical proportion of finite times. When there are ties we use a consistent selection. The proof uses shape and geodesic estimates from companion manuscripts.
+\end{abstract}
+\tableofcontents
+
+\section{A site in the middle of a geodesic}
+
+Give the undirected nearest-neighbor edges of $\Z^d$, $d\ge2$, independent times with common law $\nu$ on $[0,\infty]$. With $a=\inf\supp\nu$, assume
+\begin{equation}\label{useful}
+ \nu([0,\infty))>p_c,\qquad
+ \nu(\{a\})<
+ \begin{cases}
+       p_c & a=0,\\
+       \vec p_c & a>0 ,
+ \end{cases}
+\end{equation}
+where $p_c,\vec p_c$ are the bond and oriented bond thresholds. Let $\mc$ denote the infinite cluster of finite edges, and $T$ the passage time.
+
+For finite $T(x,y)$ choose a path $\gm(x,y)$ by minimizing in order the time, the number of edges and the vector of edge counts in a fixed translation-invariant order. We specify the order in Section~\ref{pre}. The selected path is simple and its portions are selected paths. Use the empty set if $T(x,y)=\infty$. Call a one-sided infinite path a selected ray when each of its finite portions is selected. For any direction fixed in advance there is almost surely a unique selected ray in that direction from each site in $\mc$, by~\cite[Theorem A]{Co} and consistency of the selection. Write $\gm_e(x)$ for this ray when its direction is $e$, again using the empty set for $x\notin\mc$. We normalize directions by $\mu(e)=1$ for the time constant $\mu$.
+
+\subsection{The transverse volume}
+
+For a large fixed threshold let $x^*$ be the nearest site to $x$ on the infinite cluster at that threshold, with lattice distance and lexicographic ties. We use the norm $\mu$ given on lattice vectors by
+\[
+           \mu(x)=\lim_{k\to\infty}k^{-1}\E T(0^*,(kx)^*),
+\]
+as in Cerf and Th\'eret~\cite{CT}. Write $g=\nabla\mu(e)$, using differentiability from~\cite{Lo} and its references. Put
+\begin{align}
+ A_e(n)&=\svar{T(0^*,\ce{ne}^*)},\qquad s_e(n)=A_e(n)/n,\label{fluc}\\
+ E_e(s)&=\{v\in\ker g:\mu(e+v)+\mu(e-v)-2\le s\},\label{sec}\\
+ \W_e(n)&=n E_e(s_e(n)),\qquad
+        w_e(n)=\area(\W_e(n)),\qquad m=d-1 .\label{vol}
+\end{align}
+Here $\ce{\cdot}$ denotes a fixed nearest lattice point. We use Euclidean volume in the indicated subspace. Depth is $g(z)$ and position is $\pi z=z-g(z)e$. The position in units of one transverse section has norm
+\[
+                 P_n(z)=|\pi z|_{\W_e(n)}
+\]
+where the subscript denotes the gauge. We suppress $e$ in $A,s,E,\W,w$ when it is fixed.
+
+Let $D\ge1$ and take $x,y$ with
+\begin{equation}\label{box}
+           -Dn\le g(x)\le-n,\qquad n\le g(y)\le Dn,
+                 \qquad P_n(x),P_n(y)\le D .
+\end{equation}
+Choose a coordinate in which $|e_i|$ is largest, and write $\Pi=\{z:z_i=0\}$. Let $Z$ be the first site in $\Pi$ of the indicated path starting at $x$, when such a site exists. If there is no such site the event $Z=0$ is false.
+
+\begin{main}\label{fixed}
+Suppose~\eqref{useful} holds. For either $\gm=\gm(x,y)$ or $\gm=\gm_e(x)$,
+\begin{equation}\label{density}
+                 \frac{c_D}{w(n)}
+        \le \PP(Z=0)\le \PP(0\in\gm)\le\frac{C_D}{w(n)} .
+\end{equation}
+The bounds hold uniformly in $e$, for all sufficiently large $n$ and all prescribed endpoints as in~\eqref{box}. The same holds with the endpoints projected by $x\mapsto x^*$ or to the nearest site on $\mc$. The upper bound on a visit holds even for the event that at least one of the selected paths in the whole family~\eqref{box} visits zero.
+\end{main}
+
+For atomless finite times the finite geodesics are unique almost surely. When there are ties,~\eqref{density} concerns the selected path. An upper bound with a logarithmic loss for the union with no selection follows from~\cite[Theorem B]{Me}. In particular the lower bound above applies to the event of a visit by some minimizer.
+
+With two-sided quadratic growth of $\mu(e+v)-1$ near zero on $\ker g$, the probability in~\eqref{density} has order $(n A(n))^{-m/2}$. The formula in terms of~\eqref{vol} also applies when the transverse widths have different powers.
+
+\subsection{The tree toward a fixed direction}
+
+For fixed $e$ the selected rays agree after meeting and any pair meets by~\cite{Co}. Consider the sites whose rays pass through the origin. Set
+\[
+ \D_e=\{x\in\mc:0\in\gm_e(x)\},\qquad H_e=\sup_{x\in\D_e}|x|,\qquad
+ V_e=\#\D_e,\qquad V_e(n)=\#(\D_e\cap\{|x|\le n\}).
+\]
+Use $H_e=0$ if the set is empty. This is the subtree behind zero, with arrows along the rays toward $e$.
+
+\begin{main}\label{back}
+Under~\eqref{useful}, uniformly in $e$ and for all large $n$,
+\begin{align}
+ \PP(H_e\ge n)&\asymp \frac1{w_e(n)},&
+ \PP(V_e\ge n w_e(n))&\asymp\frac1{w_e(n)}.\label{height}
+\end{align}
+For every fixed $p\ge1$,
+\begin{equation}\label{mom}
+             \E V_e(n)^p\asymp_p n^p w_e(n)^{p-1}.
+\end{equation}
+\end{main}
+
+In particular the subtree is almost surely finite with infinite expected size. If $w_e(n)=n^{\omega+o(1)}$, the height tail has power $-\omega$ and the volume tail has power $-\omega/(1+\omega)$. In dimension three two-sided quadratic growth and an exponent $\chi$ for $A_e$ would give $\omega=1+\chi$. In that case the conjecture $\chi=7/29$ predicts the powers $-36/29$ and $-36/65$ respectively. These numerical conclusions are conditional.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.27cm,y=.86cm,>=Latex,font=\small]
+\fill[shell](-4,-1.7)rectangle(-2.2,1.7);
+\draw[level,dashed](0,-2)--(0,2);
+\foreach \x/\y/\a/\b in {-3.87/1.26/-2.62/.97,-3.87/.54/-2.62/.97,-2.62/.97/-1.17/.31,-3.25/.03/-1.17/.31,-3.96/-.51/-2.71/-1,-3.36/-1.5/-2.71/-1,-2.71/-1/-1.68/-.61,-2.47/-.21/-1.68/-.61,-1.68/-.61/0/0,-1.17/.31/0/0}{
+  \draw[thick,outward,-{Latex[length=2mm]}](\x,\y)--(\a,\b);}
+\draw[very thick,inward,->](0,0)..controls(1,.53)and(1.47,-.5)..(2.49,.18);
+\fill(0,0)circle(2.1pt);
+\node[below right]at (0,-.04){$0$};
+\node[right]at(2.55,.18){toward $e$};
+\draw[<->,level](-4,1.94)--(0,1.94)node[midway,above]{$\asymp n$};
+\node at(-3.1,-2.05){volume $\asymp n w(n)$};
+\end{tikzpicture}
+\caption{A single site can collect rays from a region of depth comparable to $n$ and cross section comparable to $\W(n)$. The probability at a given site is of order $1/w(n)$.}
+\label{fig:tree}
+\end{figure}
+
+\subsection{The tree from a fixed site}
+
+Now fix a root $o\in\mc$ and allow all directions, including exceptional ones. Let $N_o(n)$ count the distinct prefixes of $n$ edges among selected rays from $o$. For $u$ on the Euclidean unit sphere write $e(u)=u/\mu(u)$ and let $\dd u$ be surface measure. Define
+\begin{equation}\label{entropy}
+     M(n)=\int_{\bbS^{d-1}}
+                 \frac{n^m}{w_{e(u)}(n)}\dd u .
+\end{equation}
+
+\begin{main}\label{forward}
+Assume~\eqref{useful}. Given $o\in\mc$ for a fixed site $o$, both $N_o(n)/M(n)$ and $M(n)/N_o(n)$ have moments of every fixed positive order bounded uniformly in integers $n$ sufficiently large. Almost surely from every root in $\mc$,
+\begin{equation}\label{prefix}
+          (\log n)^{-C}M(n)\le N_o(n)\le(\log n)^C M(n)
+\end{equation}
+for all sufficiently large $n$, with deterministic $C$. On $\Z^3$,
+\begin{equation}\label{numerical}
+                          M(n)\le n^{839999/879999+o(1)} .
+\end{equation}
+\end{main}
+
+The number in~\eqref{numerical} is slightly less than $21/22$. If the shape has uniform two-sided quadratic growth and $A_e(n)=n^{\chi+o(1)}$ uniformly in direction, then $M(n)=n^{m(1-\chi)/2+o(1)}$. Under these two assumptions the Hausdorff dimension of the space of selected rays from $o$, for distance $(1+j)^{-1}$ when the common prefix has $j$ edges, is also $m(1-\chi)/2$. We will give the proof in Section~\ref{tree}.
+
+\paragraph{Context.}
+For the BKS midpoint problem in planar first-passage percolation see Dembin, Elboim and Peled~\cite{DEP}. Alexander~\cite[Theorems 1.3 and 1.6]{Al} gives bounds on entry densities and midpoint probabilities in general dimension under hypotheses on curvature and fluctuations. In exponential last-passage percolation, Bal\'azs, Basu and Bhattacharjee~\cite[Theorems 1.1 and 1.3]{BBB} obtain sharp bounds for subtree height and volume, and for passage of a ray through a given site. We use their distinction between the two trees and the idea of averaging the traffic through a region. See also Basu, Hoffman and Sly~\cite{BHS} on the number of crossing geodesics.
+
+\paragraph{Strategy.}
+Our inputs are the estimates in~\cite{By,Lo,Me,Co}. For the upper bounds we strengthen the count in~\cite[\S5]{Me} to a bound on all fixed moments for selected paths. For the lower bound in~\cite[Theorem B]{Me}, translation gave a choice of endpoints. To deal with prescribed endpoints, we find a short segment that can be made common to all the paths. We decrease the times in two small regions so as to attract the paths there, leaving the choice of the intervening segment unchanged. This uses the fast crossings of~\cite{Co}. The analogous lower bound for a prescribed pair in the directed limits of a rotationally invariant model is in~\cite[\S4]{Mi}. Here we work on the original lattice, with no affine symmetry assumption on a limit.
+
+\section{Selection, scales and localization}\label{pre}
+
+\subsection{Which paths to use}
+
+Order an undirected edge by the lexicographically smaller endpoint and then the coordinate in which the two endpoints differ. Use lexicographic order on the lattice sites. Compare the count vectors of two walks at the first differing edge. Only finitely many coordinates can differ, so the order need not be a well-order. The three comparisons in Section~1 are additive on concatenation. Erasing a loop is always a strict improvement, and the edge set of a simple path determines it given its start. Minima for finite times are attained, and there are only finitely many simple minimizers almost surely by the cheap path bound in~\cite[\S2]{By}. Thus we have uniqueness, agreement on subpaths, translation covariance and invariance under reversal, with the path reversed in the last assertion.
+
+For a fixed $e$, take selected paths from $x\in\mc$ to projections of $\ce{ke}$. Limits on finite prefixes give selected rays and every limit has direction $e$ by~\cite[Lemma 2.2]{Co}. Indeed the projection errors are sublinear, and that lemma gives a uniform angular bound from any sufficiently long prefix to the later displacements. The same argument supplies selected rays in every direction simultaneously. For one deterministic direction at a time,~\cite[Theorem A]{Co} gives infinitely many meetings of any two rays with that direction. The selected paths between successive meetings coincide. This proves both the uniqueness from each start and the asserted coalescence. The selected ray in this fixed direction is a measurable limit.
+
+Two properties of this rule will be useful. If all edge times increase, allowing equality, and an entire selected path has unchanged cost, it remains selected. Indeed any better competitor would already have been better before the increase. Also if a selected path meets another selected path in two places, their segments between the two sites coincide up to reversal. Both statements allow ties in the primary criterion.
+
+\subsection{Scale estimates}
+
+Use the projection threshold of~\cite[\S2]{By}, large enough for the comparison of the threshold cluster with the finite cluster. Our estimates will be uniform in direction. In addition to $P_t$ we use
+\[
+  \Q(t)=\{z:|g(z)|\le t,\ P_t(z)\le1\},\qquad
+  X_t(P)=\frac{\mathrm{time}(P)-g(z)}{A(t)}
+\]
+for a path $P$ of displacement $z$. Its cost uses the field under discussion. For $\mu(e)=1$ write $F(v)=\mu(e+v)-1$ on $\ker g$. By~\cite[Theorem A]{Lo} and~\cite[\S2.1]{Co}, for $T\ge t$ sufficiently large and $0<s\le u$ sufficiently small,
+\begin{align}
+  c(T/t)^\sigma\le A(T)/A(t)&\le C(T/t)^\beta,\quad 0<\sigma\le\beta<1,\label{growth}\\
+  c (u/s)^{1/q} E(s)&\subset E(u)\subset C (u/s)^{1/p_0}E(s),
+                        \quad 1<p_0\le q<\infty,\label{nest}\\
+  \W(t)&\subset C(t/T)^\eta\W(T)\qquad(\eta>0).\label{wnest}
+\end{align}
+Section radii are between $c s^{1/p_0}$ and $C s^{1/q}$. In particular the inradius of $\W(t)$ grows at least as a positive power, and its diameter divided by $t$ decays at least as a positive power. All the quantities and bodies at comparable distances are comparable up to fixed factors. On $b E(s)$ with $b\ge1$ and ordinary displacements sufficiently small, $F(v)\le C b^q s$.
+
+We identify $\ker g$ with $\R^m$ using a linear map taking $\W(t)$ to a body between two fixed concentric balls about zero. One may use the coordinates in a basis of maximum absolute determinant chosen from $\W(t)$. In these coordinates the body contains the unit cross-polytope and lies in the unit cube. In giving position bounds we may therefore switch between these coordinates and $P_t$ up to fixed factors. The volume of $\Q(t)$ is comparable to $t w(t)$ and so is its lattice point count. For any fixed $a>0$ the two counts
+\begin{equation}\label{lattice}
+ \#(\Z^d\cap a\Q(t))\asymp_a t w(t),\qquad
+ \#\{z\in\Pi\cap\Z^d:P_t(z)\le a\}\asymp_a w(t)
+\end{equation}
+are uniform, including for translates in the respective spaces. For the second count the projection $\pi$ along $e$ is an isomorphism of $\Pi$ onto $\ker g$ with uniformly bounded norm and inverse since $|e_i|\ge c$. Both estimates follow by inscribing and covering with unit cubes, using the growing inradii.
+
+\subsection{Capped and original paths}
+
+A negligible exception at size $n$ has probability at most $C_P n^{-P}$ for any fixed $P$ requested in advance. We specify the estimates needed in polynomial balls. Constants may depend on the polynomial. Write $L_n=\lgp$. Cap the times from above at $H$ as in~\cite[\S2.1]{Me}, of order $L_n^5$ with the underlying scale taken sufficiently large for the ball in use. Write $T_H$ for this metric.
+
+By~\cite[Lemmas 2.1 and 2.2]{By}, outside a negligible exception every site in the ball is within $L_n^C$ of its threshold projection. Between threshold cluster sites capped and original distances agree, as do the minimizing paths and hence our selections. Every finite original geodesic in the ball can be trimmed at both ends up to threshold sites, leaving a capped geodesic. The trimmed portions have length at most $L_n^C$, allowing deletion of the whole trip for nearby sites. A selected path retains the selection. These assertions for paths with endpoints in the ball use a polynomial enlargement, since path lengths are at most $C$ times the endpoint separation plus $L_n^C$ outside a negligible exception. The nearest site in $\mc$ is at least as close as the threshold projection.
+
+We use progress as in~\cite[\S2.2]{Co}. On any of the capped geodesics with displacement direction sufficiently close to $e$, each portion of $k\ge L_n^C$ steps gains at least $ck$ in depth. Its signed change in the chosen coordinate, with the sign of $e_i$, is also at least $ck$. Indeed the directions of the displacements of the portions approach the overall direction uniformly in the doubling argument there. The lower bound on $|e_i|$ gives the coordinate assertion. These bounds ensure ordering of the first crossings at all fixed relative gaps and allow small returns across a specified level.
+
+For rays we use a cutoff at a fixed large power $n^b$ in steps. With negligible exception the displacement direction of that initial portion differs from the ray direction by at most $n^{-3}$. Its length in Euclidean displacement is at least $c n^b$ and later sites are outside the region of interest. This follows from~\cite[Lemma 2.2]{Co}, increasing $b$ for the starting ball and then choosing the cap for the resulting polynomial ball. Trim the two ends of the initial portion as above. The far endpoint still has slope within $O(n^{-2})$ of the ray direction. These statements allow arbitrary rays from given polynomial balls, without making a choice of one ray in a random direction.
+
+\subsection{Estimates in one region}
+
+A bound said to have a stretched exponential tail satisfies $\PP(U>u)\le C\exp(-c u^c)$ for $u\ge1$. We allow a separate negligible exception in all such bounds for original paths. We record three uses of the estimates of~\cite{Me,Co}. They hold also with the origin of the coordinates at any given site.
+
+\begin{enumerate}
+\item In a fixed multiple of $\Q(n)$, the capped distances with depth gain at least $c_0 n$ differ from the depth gain by at most $U A(n)$ simultaneously, with $U$ having a stretched exponential tail. The lower bound on distances holds without the positive gap. From a unit region in this frame, a simple path gaining depth at most $C_0 n$ and with $X_n\le u$ cannot travel more than $l$ units except with probability $C\exp(-cl)$ for $l\ge C(1+u)$, $u\ge0$. Use~\cite[Lemma 3.1]{Me}. In particular all these trips with bounded endpoints and positive depth gap stay within a random number of units having a stretched exponential tail.
+
+For later use the cost and motion bounds have at most polynomial losses if the positions range up to $D_1\le L_n^{C_1}$, with bounded scaled depths and the same positive minimum depth gap. More precisely, for $1\le u\le L_n^{C_2}$ and suitable fixed exponents, the absolute costs of all minimizing chords and their maximal positions are at most
+\begin{equation}\label{wider}
+                       C(1+D_1)^C(1+u)
+\end{equation}
+except with probability $C\exp(-c u^c)$ plus a negligible exception. For the costs use~\cite[Lemma 3.1]{Co}, giving the simultaneous centered error with a logarithmic loss in the positions and a power less than one of the deterministic excess in units of $A(n)$. This excess is at most $C(1+D_1)^q$ by~\eqref{nest} and the radial power bound. The lemma there assumes small ordinary slopes, automatic here. For motion cover the starting points by $C(1+D_1)^m$ unit regions and use the preceding path estimate with a larger polynomial in~\eqref{wider}.
+
+\item For starts in a fixed multiple of $\Q(n)$ consider paths going much farther, including rays, in a cone of slopes in a fixed multiple of $E(s(n))$. Slope for a finite destination $z$ is $\pi z/g(z)$ and for a ray of direction $e'$ it is $\pi e'/g(e')$, with positive denominator. At a prescribed depth of order $n$ separated from the starts and preceding the destinations by at least $c_0 n$, all first crossings have $P_n\le U$ with the same type of tail. Use~\cite[Lemma 3.4]{Co}, with its fixed-multiple variant. We may use it on capped geodesics in the polynomial ball, since its proof on the retained portion concerns just the capped metric. The estimates for destinations at bounded multiples of $n$ also follow from item 1.
+
+The bound extends to all the sites from the starts up to this crossing. For the capped portion use item 1 with~\eqref{wider}, rounding the bound on the crossing position up to an integer and summing the errors, or testing first for $U\le u$. A fixed power of a variable with a stretched exponential tail still has such a tail. For the original paths the deleted pieces at the start cost a logarithmic error in position, which is negligible in these units. By progress we may include all visits to earlier levels separated by a fixed fraction of $n$ from this cut.
+\item Fix $0<c_1$ and sites $a_-,a_+$ within bounded distance of $-c_1 n e,c_1 n e$ respectively. Given $\epsilon>0$, choose $\delta>0$ sufficiently small. With probability at least $1-\epsilon$ all selected capped paths between
+\begin{equation}\label{caps}
+                 a_-+\delta\Q(n),\qquad a_++\delta\Q(n)
+\end{equation}
+agree on their middle portions, including every visit to $\Pi$. The same is true with the first and last visits to depth zero interpreted with bounded overshoots. Here and below a set of possible endpoints is restricted to lattice sites.
+
+For this assertion use the two meeting strips in~\cite[Theorem D]{Co} at each end. We recall how the capped version follows. Translate to $a_-$, take outer distance $c_1 n/2$ and starting scale $\gamma n$ for a small fixed $\gamma$. The second box lies beyond the required depth and its slopes belong to a fixed multiple of $E(s(c_1 n/2))$. For each $\gamma$,~\eqref{nest}--\eqref{wnest} and comparability at fixed ratios let us choose $\delta$ so that the first box fits the starting region. In the proof of that theorem the intersections in the two strips are proved for capped paths in the polynomial ball, before the final substitution for original paths. The estimate at the last cut used there is item 2, valid also for capped paths. One can thus start with the actual capped endpoints, without trimming. Take $\gamma$ small enough to make the probability of failure less than $\epsilon/3$. Reverse the direction and use the opposite box for starts as well. The two applications give meetings on both sides of the middle of the trip. The meeting regions stay a fixed fraction of $n$ away from depth zero. On these paths all visits to $\Pi$ have depth $o(n)$ by item 1 and the inradius and diameter estimates after~\eqref{wnest}. Agreement between meetings and progress prove the assertion, with the remaining probability allowance.
+\end{enumerate}
+
+\section{Counting middle portions}\label{packing}
+
+\subsection{Finite trips}
+
+Fix $0<\ell<L<\infty$ and $1\le D_1\le L_n^{C_1}$. In the capped metric take all selected trips between the two boxes
+\[
+           \ell n\le \pm g(z)\le Ln,\qquad P_n(z)\le D_1 ,
+\]
+using the negative sign first. Record the path between the first crossings of depths $-\ell n/4$ and $\ell n/4$. We take the first vertex at or beyond a level, with the appropriate bounded overshoot. Let $J$ count the different records.
+
+\begin{lemma}\label{packed}
+For $p\ge1$ fixed,
+\begin{equation}\label{count}
+                 \E J^p\le C_p(1+D_1)^{C_p}.
+\end{equation}
+The same estimate holds in the original metric, including if all starting and ending sites move by a logarithmic error. In each version there are fixed $c,C>0$ such that
+\begin{equation}\label{counttail}
+           \PP(J>M^C)\le C\exp(-cM^c)+C_P n^{-P}
+                  \quad\text{for } C(1+D_1)^C\le M\le L_n^{C_2}.
+\end{equation}
+The logarithmic cutoff exponent $C_2$ can be taken arbitrarily large, with the power $c$ independent of this choice.
+\end{lemma}
+
+\begin{proof}
+We use the labels of~\cite[\S5]{Me} with a variable number of steps. We detail the choice so that integration of the tail does not cost a power of $\log n$. Round $M$ to an integer. Divide each of the intervals
+\begin{equation}\label{pair}
+                      [-3\ell n/4,-\ell n/2],\qquad [\ell n/2,3\ell n/4]
+\end{equation}
+into $M$ steps of length $r=\ell n/(4M)$. Take $\zeta>0$ so small that $\beta+3\zeta<1$ in~\eqref{growth}. Outside the probability in~\eqref{counttail}, the position bound along every path and the upper cost $X_n$ are at most $M^\zeta$, by~\eqref{wider} with a small power of $M$ as parameter, increasing the required lower bound on $M$. The cost of the parts before and after each interval is at least $-M^{2\zeta}$ each, by the low-cost part of the motion estimate in item 1, using $C M^{C\zeta}$ starting regions. Thus for each interval, in the units of $r$, the step costs sum to at most
+\[
+                   C M^{2\zeta} A(n)/A(r)\le C M^{2\zeta+\beta}\le M.
+\]
+The starting range in the units of $r$ is covered by polynomially many unit cubes in $M$, by~\eqref{growth}--\eqref{wnest}. Use the same bound at every cut.
+
+We recall the list estimate of~\cite[Lemma 3.2]{Me}. In $M$ steps with this cost bound, the sum of the absolute step costs and the maximal motions from the start on each step is at most $C M$ on every simple path, except with probability at most $C M^C\exp(-cM)$. Moreover, tests of sufficiently small failure probability placed at each step and initial cube can fail on fewer than $M/4$ of the steps of every such path, with the same form of exception. For the latter assertion independence along each prescribed list of initial cubes is enough, separately on even and odd steps. The first estimate bounds the total jump size of the list, hence gives at most $C M^C\exp(C M)$ lists. No independence of a test and the minimizing path is required.
+
+Consequently on at least $3M/4$ steps of each path the absolute cost and the maximal motion are at most a fixed constant. At each initial cube test~\cite[Proposition 4.1]{Me} in a sufficiently large ball about the cube. It assigns one of a fixed finite number of labels to each path portion in this range satisfying progress. On success, two with the same label share an edge. Take the failure probability small enough for the list estimate. The tests use strips enlarged by one quarter of their depth at either end, so the two parity classes suffice.
+
+In each interval of~\eqref{pair} record a good step of the particular path, its initial cube and its label. There are at most $C M^{C'}$ pairs of these records. Paths with the same pair meet on each side of the middle interval, with the meetings in order by progress. Since selected paths agree between meetings they have the same middle portion. All visits to the recording depths are between the meetings, again by progress. This gives~\eqref{counttail} for capped trips. For original trips use trimming and fixed enlargements of the boxes, choosing the two intervals in~\eqref{pair} with room for the trimming. One may for example use the same intervals with the original lower depth bound relaxed to $7\ell n/8$ at the endpoints.
+
+Finally the number of records is deterministically at most the number of endpoint pairs in the enlarged polynomial ball. Use a cutoff power $C_2$ so that $\exp(-c L_n^{c C_2})$ beats every inverse power of $n$, and take $P$ large compared with the moment and the deterministic polynomial. These choices do not affect the stretched exponential power, which comes from the fixed scale and motion bounds and the list estimate. Integration proves~\eqref{count}.
+\end{proof}
+
+\subsection{Starts going to a remote destination}
+
+We will use two extensions. First, allow the right destination to be much farther out, with slope in a fixed multiple of $E(s(n))$, or use rays in this cone. Suppose the left starts are in a fixed box as above and the recording depths are still $\pm \ell n/4$. For sufficiently distant destinations, cut at a fixed depth beyond $\ell n$ and use item 2 of Section~\ref{pre}. For any integer $B\ge1$, the probability of a cut position outside $B\W(n)$ is at most $C\exp(-c B^c)$ plus a negligible exception. The cut is itself on a selected path. In particular this extension has a bound as in~\eqref{counttail} with constant lower threshold for $M$. Indeed first bound the position by $M^\xi$ with $\xi$ small enough to apply that estimate to the enlarged boxes. As before the moments are bounded, since the cut endpoints on the good event range over a polynomial ball. For rays in a whole cone one can make this last bound deterministic for the variable being estimated by counting prefixes ending within a fixed number $C n$ of steps. On the good event that number suffices for the cut, by progress and rough straightness. We use this convention when there are infinitely many rays.
+
+Second, consider just the rays of one prescribed direction from the entire shell
+\[
+                       b n\le |x|\le B_0 n
+\]
+for fixed $0<b<B_0$. Write $\Q_\epsilon=\epsilon\Q(n)$ for a small fixed $\epsilon>0$. We claim that all starts of rays visiting $\Q_\epsilon$ satisfy
+\begin{equation}\label{shellpos}
+             -C n\le g(x)\le -c n,\qquad P_n(x)\le U ,
+\end{equation}
+with a common bound $U$ having a stretched exponential tail plus a negligible exception. Indeed choose $\epsilon$ so small that the distance of each visiting point from the start is at least $bn/2$. By~\cite[Lemma 2.2]{Co} all the corresponding displacements have directions tending uniformly to $e$, giving the depth bound if $\epsilon$ is sufficiently small.
+
+For the position bound cover the depth range with a bounded number of intervals of length $n$ and the positions with cubes in the units of $\W(n)$. The number of cubes at distance between $j$ and $j+1$ from the central position is at most $C(1+j)^m$. For each such starting box apply the translated version of item 2 to the rays up to a common depth beyond the possible visits. One can choose this depth to be a sufficiently large fixed multiple of $n$, and use the extension to all earlier visits by progress. The displacement in position from the box center must be at least $c j-C$ for a visit. Sum the stretched exponential bounds for $j$ larger than a threshold. Only polynomially many boxes enter, since the starting sites are in the shell. This proves~\eqref{shellpos}.
+
+The positions of the same rays at a common later cut also have a bound with this tail. Use the same translated estimates up to that cut over the boxes of position at most $u$, at cost polynomial in $u$ in the tail bound. Take $\epsilon$ smaller than one eighth of the lower depth constant in~\eqref{shellpos}. Applying Lemma~\ref{packed} as in the first extension proves the following conclusion. There is a variable $J_*$ with moments of every fixed order bounded uniformly in $e,n$ such that the portions of all visiting rays in $\Q_\epsilon$ are contained in at most $J_*$ selected arcs of at most $Cn$ steps each, outside a negligible exception. The statement concerns the union of the portions and permits returns. Indeed the recording depths in the lemma straddle the full region by a gap of order $n$.
+
+\subsection{Upper bounds by translation}\label{upper}
+
+For the finite family in~\eqref{box}, Lemma~\ref{packed} bounds the expected number of sites of $\Q_\epsilon$ on any of the paths by $Cn$. The same follows for selected rays by the second extension. This also applies if we enlarge the endpoint bounds by a fixed small multiple of $\Q(n)$, relaxing the depth limits. Endpoints projected as in the theorem are covered by another such enlargement off a negligible event. Exceptional events cost at most $\#(\Q_\epsilon\cap\Z^d)$ times their probabilities in expectation.
+
+Now translate all data of the visit event at zero by each $z\in\Q_\epsilon\cap\Z^d$. Translation preserves the probability. Each success gives a visit to $z$ in a single enlarged family. By~\eqref{lattice} the result is at most $C n/(n w(n))$, proving the upper bound of Theorem~\ref{fixed}.
+
+We record the analogous shell estimate with multiplicity. For $p\ge1$ put
+\[
+     Y_n(z)=\#\{x\in\mc:n\le |x-z|\le 2n,\ z\in\gm_e(x)\}.
+\]
+\begin{lemma}\label{shell}
+Uniformly in $n$ sufficiently large and $e$,
+\begin{align}
+                  \PP(Y_n(0)>0)&\le C/w(n),\label{yshell}\\
+                     \E Y_n(0)^p&\le C_p n^p w(n)^{p-1}.\label{ymoment}
+\end{align}
+\end{lemma}
+\begin{proof}
+Sum over translates $z\in\Q_\epsilon\cap\Z^d$. Use the enlarged shell $n/2\le |x|\le 3n$ about zero. At most $C n J_*$ sites are visited, and the total number of possible starts of visiting rays is at most $C(1+U)^m n w(n)$ by~\eqref{shellpos} and lattice counting. Thus the sum of the $p$th powers is bounded by
+\[
+                       C n J_* \big(C(1+U)^m n w(n)\big)^p
+\]
+apart from a negligible exception. We may truncate $U$ at a large logarithmic power, including the tail above the truncation in the exception. The deterministic polynomial bounds on the sum handle the exception. Take expectations, using Cauchy--Schwarz, and divide by the number of translates. For~\eqref{yshell} use just the count of sites visited.
+\end{proof}
+
+\section{Moving the crossing to the origin}\label{lower}
+
+To obtain the lower bound for prescribed endpoints we first make the crossing stable under changes of those endpoints. This is the role of the two small boxes in Figure~\ref{fig:middle}. We use an ordered coupling so that between the boxes it suffices to study the old selected paths.
+
+\subsection{The reference path and its connections}
+
+Take $a_\pm=\ce{\pm n e/3}$ and write $B_\pm$ for the boxes in~\eqref{caps}. Let $\theta>0$ denote the probability that a given site is on the infinite cluster at the projection threshold. Fix $\epsilon<\theta^2/20$. Take $\delta<1/40$ sufficiently small for item 3 of Section~\ref{pre}, with exception of probability at most $\epsilon$.
+
+In the original sample, which we call the old field, take the selected capped path between $a_-,a_+$, using only the edges in the slab $|g|\le n/2$. Let $z$ be its first site in $\Pi$. If the restricted connection fails put $z=0$. This definition uses just the slab. By progress, with negligible exception the path is the unrestricted selected capped path. We can choose $D_2$ so that $P_n(z)\le D_2$ with probability at least $1-\epsilon$, by item 1. In that case $|z|=o(n)$ by the projection estimate on $\Pi$. On both good events all the old selected capped paths between $B_-,B_+$ have first crossing $z$.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm,font=\small,>=Latex]
+\fill[shell] (-2.82,-1.62)rectangle(2.82,1.67);
+\foreach \x in {-1.86,1.86}{
+\filldraw[fill=inward!14,draw=inward] (\x-.31,-.58)rectangle(\x+.31,.58);
+}
+\draw[level,dashed] (-.23,-1.51)--(.23,1.55) node[above]{$\Pi$};
+\draw[thick,outward] (-1.71,.19)..controls(-1.24,.5) and(-1.06,.16)..(-.84,.22)
+ ..controls(-.56,.3)and(.25,.36)..(.59,.17)
+ ..controls(.99,-.06)and(1.42,.09)..(1.65,-.26);
+\draw[thick,outward](-1.61,-.32)..controls(-1.25,-.27)and(-1.09,.16)..(-.84,.22);
+\draw[thick,outward](.59,.17)..controls(.92,.03)and(1.44,.47)..(1.71,.25);
+\fill(.047,.299)circle(2pt)node[above left]{$z$};
+\draw[very thick,inward](-2.11,-.08)--(-1.92,.17)--(-1.71,.19);
+\draw[very thick,inward](1.65,-.26)--(1.78,-.18)--(1.91,-.27)--(2.1,-.01);
+\draw[thick,outward](-5.4,.85) to[out=-9,in=175](-2.11,-.08)
+ (2.1,-.01)to[out=3,in=159](5.4,-.78);
+\foreach \x/\y/\s in {-5.4/.85/{x+z},5.4/-.78/{y+z}}{
+ \fill(\x,\y)circle(1.9pt)node[above]{$\s$};}
+\node[above] at(-1.86,.64){$B_-$};
+\node[above] at(1.86,.64){$B_+$};
+\node at (0,-1.21) {slab used to define $z$};
+\end{tikzpicture}
+\caption{The reference crossing uses only the shaded slab. Decreasing the times in the two smaller boxes forces visits to both boxes. The chosen portion between the visits remains a selected path in the old field.}
+\label{fig:middle}
+\end{figure}
+
+Consider exterior starts $u$ with
+\[
+  -(D+1)n\le g(u)\le-9n/10,\qquad P_n(u)\le D+D_2+2.
+\]
+Use either ends $v$ in the opposite box or ends in the polynomial ball with $g(v)\ge (D+2)n$ and slope in $E(s(n))$. The latter range is for the finite cutoffs of rays. All statements in the next two paragraphs concern capped distances.
+
+We impose two more requirements on the old field, together with failure probability at most $2\epsilon$.
+\begin{enumerate}
+\item Every selected path from an exterior start or either small box to a far end in the second range has position bounded by a fixed $D_3$ at its first crossing of depth $4n/5$.
+\item In the resulting fixed bounded region, all chords with depth gap at least $n/20$ have cost $X_n$ between $-K$ and $K$. Include the small boxes, both exterior boxes, and the possible crossing sites at depth $4n/5$, with bounded overshoots.
+\end{enumerate}
+Choose $D_3$ by item 2 of Section~\ref{pre}, then $K\ge1$ by item 1 there. These constants are fixed before any decrease of the times.
+
+\subsection{An ordered coupling}
+
+In each $B_\pm$ require a walk wholly inside it, with endpoints $b,b'$ in increasing depth order, whose capped time is at most
+\begin{equation}\label{reward}
+                   g(b'-b)-5 K A(n).
+\end{equation}
+This is a decreasing event of the original edge times within the box and has probability bounded below by a positive constant independent of $e,n$. Here are details of the confinement in this assertion. Take $k$ successive trips at distance $t=\delta n/(2k)$, rounding the endpoints on a central segment parallel to $e$ and symmetric about $a_\pm$. For each trip a saving $A(t)$ has probability bounded below by~\cite[(3.9)]{Me}. Require also that the path stay in a sufficiently large fixed box in the units of $\Q(t)$ around its start, retaining at least half the lower bound by the motion estimate. For fixed $k$ all rounding errors tend to zero in those units. Choose $k$ so large that these boxes fit, by~\eqref{wnest}, and $k A(t)\ge 5K A(n)$, by~\eqref{growth} and $\beta<1$. Positive association for the restricted existence events gives the assertion.
+
+Condition on both requirements~\eqref{reward}. Couple this new field below the old one, changing times only on edges internal to $B_-$ or $B_+$. Indeed, expose these finitely many edges in order. Given the earlier conditioned values the probability of the requirement as a function of the next time is nonincreasing, after averaging over later times. The next conditional distribution is thus stochastically smaller than the original law. Use the same independent uniform variable for both quantiles at this step. This works also for masses at zero and infinity. The new marginal has density at most a fixed constant with respect to the old marginal. Hence we may impose all the negligible-exception conclusions, including progress and trimming, in both fields at negligible cost.
+
+\begin{lemma}\label{attract}
+On the old good events just described and the progress events, every new selected capped path from $u$ to $v$ as above has first crossing $z$.
+\end{lemma}
+\begin{proof}
+Call an edge changed if its capped time has strictly decreased. By progress all uses of changed edges on the left must precede all uses on the right. Every unchanged portion of the path is an old selected capped path by the increase property of Section~\ref{pre}.
+
+Suppose the left box contributes no changed edge. Take the unchanged initial portion up to the tail of the first changed edge in the right box, or the whole path if there is none. If its endpoint is a far end, stop it instead at the first crossing of $4n/5$. The old localization requirement applies to this cut. In each case we have an old selected portion of cost at least $-K$ in units of $X_n$. We can go from the same start to $b$ in the left box, use~\eqref{reward}, then go from $b'$ to the end of the portion. Both connections have depth gap at least $n/20$ and each can be made with cost at most $K$ by using the old paths. Additivity gives new cost at most $-3K$, a contradiction.
+
+If the right box contributes no changed edge, use the unchanged suffix starting just after the last changed edge on the left. For a far end cut this suffix at $4n/5$, using old localization from the left box. The two connections and~\eqref{reward} in the right box give the same contradiction.
+
+The path between the head of the last changed edge on the left and the tail of the first one on the right is therefore an old selected path between the small boxes. Its first visit to $\Pi$ is $z$. In the signed coordinate $\operatorname{sgn}(e_i)x_i$, the left box is below $-cn$ and the right box above $cn$ because the position diameters are $o(n)$. Progress in that coordinate excludes an earlier visit before this portion or any later return after it. This proves the lemma.
+\end{proof}
+
+\subsection{Access at the translated endpoints}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{fixed}]
+Take the prescribed $x,y$ in~\eqref{box}. Test in the old field for connections from $x+z,y+z$ to distance $\lfloor\sqrt n\rfloor$ at the projection threshold. For this test use zero in place of $z$ if $P_n(z)>D_2$. Conditional on the reference slab, these are two independent tests with probabilities at least $\theta$ each. Indeed the two testing regions are disjoint from one another and from the slab. By~\cite[Lemma 2.1]{By} both sites on success belong to the infinite threshold cluster, except on a negligible event. A threshold path of this diameter must meet the cluster, simultaneously for all possible sites. In the case of a ray use only the test at $x+z$.
+
+It follows by subtraction of the old failures that with probability at least $\theta^2/2$ in the coupling, all required events hold, $P_n(z)\le D_2$, and the shifted endpoints are on the infinite threshold cluster in both fields. Here we used the monotonicity of cluster membership and took $n$ sufficiently large. In particular neither kind of projection moves the shifted endpoints. For a finite trip the new original selected path is the new capped selection, so Lemma~\ref{attract} applies. For a ray take its long initial portion in the new field and trim at the far end. Its retained endpoint meets the far-end conditions, since $E(s(n))$ contains a ball of radius $c/n$. There is no need to trim at the start. The selected capped portion contains the first crossing by the lemma.
+
+Consequently, in the unconditioned law, with probability bounded below by a positive constant there exists some $z'\in\Pi\cap\Z^d$, $P_n(z')\le D_2$, for which the shifted path with shift $z'$ has first crossing $z'$. This uses the bounded marginal density and no estimate on the distribution of $z$. The number of shifts is at most $C w(n)$ by~\eqref{lattice}. For each given shift the event has probability $\PP(Z=0)$ by translation covariance, since the shift preserves $\Pi$. A union bound proves the lower estimate. The upper bound was proved in Section~\ref{upper}.
+\end{proof}
+
+\section{The sites behind the origin}
+
+\begin{proof}[Proof of Theorem~\ref{back}]
+Use the shell count $Y_n$ of Lemma~\ref{shell}. Reversing the sum over starting sites by translation gives
+\begin{equation}\label{mt}
+    \E Y_n(0)=\E\#\{z\in\gm_e(0):n\le |z|\le 2n\}\ge c n .
+\end{equation}
+Indeed, on $0\in\mc$ the ray must traverse this shell. If $H_e\ge n$, the part of the ray coming in from distance at least $n$ contains a site of this shell. Its suffix is the selected ray from that site. Hence $\{H_e\ge n\}=\{Y_n(0)>0\}$ for $n$ large. This gives the upper height bound.
+
+By~\eqref{yshell}, for sufficiently small constant $\tau>0$,
+\[
+   \E\big[Y_n(0)\one_{\{Y_n(0)<\tau n w(n)\}}\big]\le C\tau n.
+\]
+Subtract from~\eqref{mt} and apply Cauchy--Schwarz using~\eqref{ymoment} at $p=2$. This gives
+\begin{equation}\label{large}
+              \PP(Y_n(0)\ge\tau n w(n))\ge c/w(n).
+\end{equation}
+It proves the reverse height bound. It also proves the volume lower bound by applying it at $K n$ for a fixed sufficiently large $K$, since by~\eqref{wnest} and comparability,
+$\tau K w(K n)\ge w(n)$ and $w(K n)\le C_K w(n)$.
+
+For the lower bound in~\eqref{mom} use~\eqref{large} at $n/2$. For the upper bound sum~\eqref{ymoment} in $L^p$ over the shells at distances $n/2,n/4,\ldots$ down to a fixed bounded range. The sum of the norms is at most $C_p n w(n)^{1-1/p}$ by~\eqref{wnest}. Finally $\{V_e\ge n w(n)\}$ implies $H_e\ge n$ or $V_e(n)\ge n w(n)$. Use the height estimate and the first moment just proved.
+\end{proof}
+
+
+\section{Counting prefixes as the direction varies}\label{tree}
+
+\subsection{The covering number}
+
+We give details about the variable sizes of the angular regions. They matter for the numerical power even if one just wants an upper bound. Use the charts of~\cite[\S6.1]{Me}. In one chart let $u(x)$ have one coordinate fixed at $1$ or $-1$ and the remaining coordinates $x\in[-1,1]^m$. Write $f(x)=\mu(u(x))$ and $e_x=u(x)/f(x)$. Work with a fixed enlargement of the chart. Set
+\[
+  D(y,x)=f(y)-f(x)-\nabla f(x)\cdot(y-x),\qquad
+  S_x(t)=\{h:D(x+h,x)+D(x-h,x)\le t\}.
+\]
+In this subsection write $A_x=A_{e_x}(n)$, $s_x=A_x/n$, $S_x=S_x(s_x)$ and $V_x=w_{e_x}(n)/n^m$.
+
+For $\widetilde h$ the inclusion with zero fixed coordinate, the perspective formula is
+\begin{equation}\label{persp}
+     D(x+h,x)=g(u(x+h))F\left(\frac{\pi\widetilde h}{g(u(x+h))}\right)
+\end{equation}
+in the frame of $e_x$, for small $h$. The factors $g(u(x+h))$ and the isomorphism $h\mapsto\pi\widetilde h$ and its inverse are uniformly bounded, with the factors bounded away from zero. Thus $D(x+h,x)$ satisfies the radial power bounds and the comparison of the two signs from~\cite[(2.2)]{Co}. In particular
+\begin{equation}\label{comparison}
+   |S_x|\asymp V_x,\qquad
+    c\min\{\rho^{p_0},\rho^q\}\le D(x+h,x)/t
+                         \le C\max\{\rho^{p_0},\rho^q\},
+                  \quad \rho=|h|_{S_x(t)}
+\end{equation}
+for small $t,|h|$. Volume here is ordinary $m$-dimensional volume. A multiple of the slope region used at $e_x$ therefore corresponds to a comparable multiple of $S_x$. Spherical measure in the chart has density bounded above and below.
+
+\begin{lemma}\label{net}
+One can choose centers $x_i$ across the finitely many charts, indexed by a finite set $I_n$, with the following properties.
+\begin{enumerate}
+\item In each chart the $x_i+S_{x_i}$ are disjoint and fixed dilates cover the chart. The number of $B$-fold dilates containing any one slope is at most $C B^C$ for $1\le B\le L_n^{C_0}$, for any fixed $C_0$. Here dilation is about the indicated centers.
+\item With $V_i=V_{x_i}, A_i=A_{x_i}, s_i=s_{x_i}$,
+\begin{equation}\label{costs}
+        M(n)\asymp\# I_n,\qquad
+        \sum_{i\in I_n}V_i\le C,\qquad
+        \sum_{i\in I_n}s_i^m/V_i\le C.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First suppose the $B$-fold dilates at $x,y$ intersect. Take $t=\max(s_x,s_y)$. We claim that $S_x(t),S_y(t)$ are comparable up to factors at most $C B^C$ and the displacement $y-x$ lies in $C B^C S_x(t)$. To see this, for any $z\in x+B S_x(t)$ the supporting plane at $x$ is within $C B^q t$ of $f(z)$ by~\eqref{comparison}. Testing the support at $z$ on $z\pm S_x(t)$ gives
+\[
+         \nabla f(z)-\nabla f(x)\in C B^q t S_x(t)^\circ ,
+\]
+where the superscript denotes the polar. Use a common $z$ for $x,y$. Put $\rho=\max(|y-x|_{S_x(t)},|y-x|_{S_y(t)})$. Then
+\begin{equation}\label{two}
+ D(y,x)+D(x,y)=(\nabla f(y)-\nabla f(x))\cdot(y-x)
+                                      \le C B^q t\rho .
+\end{equation}
+The left side for $\rho\ge1$ is at least $c t\rho^{p_0}$ since $|y-x|=o(1)$. Thus $\rho\le C B^C$. To compare the shapes, use $f$ minus its support at $x$ on $y+S_x(t)$ and at $y$, and use the same gradient estimate at $y$. This bounds $D(y+h,y)$ by $C B^C t$ for $h\in S_x(t)$. Apply~\eqref{comparison} and exchange $x,y$.
+
+The angular estimate~\cite[(3.7)]{Me} and~\eqref{persp} give
+\[
+           A_x\le C A_y\big(1+(D(x,y)/s_y)^\zeta\big),
+                            \qquad 0<\zeta<1 .
+\]
+If $t=s_x$,~\eqref{two} bounds $A_x/A_y$ by $C B^C(1+(A_x/A_y)^\zeta)$. So $s_x,s_y$ are comparable up to polynomial factors in $B$, and likewise $S_x,S_y$ by~\eqref{nest}. This also proves the same comparisons between $x$ and any $z\in x+B S_x$.
+
+Take a maximal disjoint family in each chart. Its finiteness follows from the uniform inradius bound at fixed $n$. The comparison just proved gives the covering, and also the overlap estimate by comparing the volumes of disjoint regions meeting a common dilate after enlargement. Explicitly, if the enlarged regions share a point then all the original regions fit in a $C B^C$-fold dilate of one of them, with volumes within polynomial factors of its volume. Integrating $V_x^{-1}$ over the cover gives the upper bound on $M(n)$ by the number of centers. Integration on the disjoint regions, using the enlarged chart in the sphere, gives the reverse bound. The sum of $V_i$ is bounded by disjointness.
+
+Finally the bodies $\nabla f(x_i)+s_i S_{x_i}^\circ$ have bounded overlap. For if two meet, their sizes at height $t=\max(s_i,s_j)$ include both corresponding polar bodies up to a constant by~\eqref{nest}. The contact bound~\eqref{two} holds with $B=1$ and an adjusted constant. Here $|x_i-x_j|=o(1)$ follows first by strict convexity since the right side is at most $C t^{1-1/p_0}$. The same comparisons apply, so the two primal centers are in a fixed dilate of each other's regions. Disjointness bounds the number at any common dual point. The polar volumes are comparable to $s_i^m/V_i$ by the basis comparison in Section~\ref{pre}, and the bodies lie in a fixed bounded set. This proves~\eqref{costs}.
+\end{proof}
+
+For $m=2$, put $P=21-1/40000$. By~\cite[Theorem C]{Lo}, applied with the lower distance fixed as in~\cite[(6.7)]{Me},
+\[
+                      V_i A_i^P\ge c_\epsilon n^{-\epsilon}.
+\]
+Thus the number of centers with $A_i\le a$ is at most $C_\epsilon n^\epsilon a^P$. The number of others is at most $C n/a$, by Cauchy--Schwarz on the last two sums of~\eqref{costs}. Taking $a=n^{1/(P+1)}$ and letting $\epsilon$ decrease gives~\eqref{numerical}.
+
+\subsection{From the cover to a tree}
+
+\begin{proof}[Proof of Theorem~\ref{forward}]
+By translation take $o=0$ and condition on $0\in\mc$. All unconditional error bounds are increased by at most a fixed factor. For each center take all selected rays in the corresponding covering region. The number $N_i$ of their $n$-edge prefixes has uniformly bounded moments of every fixed order. Indeed take the frame of $e_{x_i}$ and a recording interval so far forward that even its first level is beyond all sites reachable in $n$ steps. One can translate the origin in Lemma~\ref{packed} to $\ce{K n e_{x_i}}$ with fixed $K$ larger than $4+4\sup_e\|\nabla\mu(e)\|$. Use a cut at depth $2K n$ in the original frame. Item 2 of Section~\ref{pre} gives the required tail for the cut positions. As in the first extension of Lemma~\ref{packed}, we get a stretched exponential tail up to a logarithmic power with a negligible exception. Each record can give only one prefix, since a selected path to a common site after $n$ steps determines this prefix. On the exceptional event $N_i\le C n^d$ deterministically by the number of possible sites after $n$ steps. Summing the $L^p$ bounds and using~\eqref{costs} proves the assertion for $N_o(n)/M(n)$.
+
+For the other direction, take a selected ray at each center, which exists simultaneously by Section~\ref{pre}. With exception of probability $C\exp(-c B^c)+C_P n^{-P}$ for a given center, the direction of the site at step $n$ on every such ray belongs to the $C B$-fold enlargement of that region. In fact the position of this site is bounded by $B$ in the transverse units, by item 2 of Section~\ref{pre} up to the same cut. Its depth is at least $cn$ by rough straightness. Use~\eqref{persp} to pass to the direction chart. This argument also applies to every ray in the covering region. Take $1\le B\le L_n^{C_0}$ with $C_0$ arbitrarily large.
+
+By Markov's inequality for the number of bad centers, outside an exception of the same form at least half the centers have this conclusion. A given prefix from those centers can occur at most $C B^C$ times by the overlap estimate. Therefore
+\[
+      \PP\big(M(n)/N_o(n)>C B^C\mid 0\in\mc\big)
+              \le C\exp(-c B^c)+C_P n^{-P}.
+\]
+Since $M(n)$ is at most polynomial and $N_o(n)\ge1$, integration gives all the claimed moments. The counts are measurable in the completed law. For instance existence of a ray extending a specified prefix with a direction in a given closed region is projection of a Borel path event in the product with the sequence space, hence universally measurable.
+
+Apply the first moments of the two ratios on dyadic $n$ and use a summable inverse logarithmic power. The count $N_o(n)$ is nondecreasing. By~\eqref{growth}--\eqref{wnest}, $M(n)$ is comparable at distances within fixed factors. Interpolation gives~\eqref{prefix} almost surely, and a countable intersection allows every root.
+\end{proof}
+
+\paragraph{Dimension.}
+Under the uniform quadratic and power assumptions following Theorem~\ref{forward}, put $b=m(1-\chi)/2$. The upper bound on Hausdorff dimension follows by covering by all $N_o(n)=n^{b+o(1)}$ prefix sets. For the reverse bound, take $B$ equal to a sufficiently large logarithmic power and use a union bound over the polynomially many centers at each $n$. Almost surely, for all large $n$ the directions of the rays of any one prefix belong to a spherical ball of radius $n^{-(1-\chi)/2+o(1)}$ about the direction of the last site relative to the root. This follows from the position conclusion in the proof and the uniform bound on the angular diameters. Every non-singleton set of rays of diameter $(1+j)^{-1}$ is contained in a single prefix set at length $j$. Its image has spherical outer measure at most $j^{-b+o(1)}$, uniformly. Since the image of the whole space is the sphere, subadditivity over any countable cover proves the lower bound. This uses all rays, including those in exceptional directions.
+
+\begingroup
+\small
+\begin{thebibliography}{MMM}
+\bibitem{Al} K.~S.~Alexander, \emph{Geodesics, bigeodesics, and coalescence in first passage percolation in general dimension}, \href{https://arxiv.org/abs/2001.08736}{arXiv:2001.08736}.
+\bibitem{BBB} M.~Bal\'azs, R.~Basu and S.~Bhattacharjee, \emph{Geodesic trees in last passage percolation and some related problems}, \href{https://arxiv.org/abs/2308.07312}{arXiv:2308.07312}.
+\bibitem{BHS} R.~Basu, C.~Hoffman and A.~Sly, \emph{Nonexistence of bigeodesics in integrable models of last passage percolation}, \href{https://arxiv.org/abs/1811.04908}{arXiv:1811.04908}.
+\bibitem{CT} R.~Cerf and M.~Th\'eret, \emph{Weak shape theorem in first passage percolation with infinite passage times}, \href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{DEP} B.~Dembin, D.~Elboim and R.~Peled, \emph{Coalescence of geodesics and the BKS midpoint problem in planar first-passage percolation}, \href{https://doi.org/10.1007/s00039-024-00672-z}{Geom. Funct. Anal. 34 (2024), 733--797}.
+\bibitem{By} \emph{Passage through a percolation cluster}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/81725ab5a86f63fa81a0aead99e951b1d1cb4d8b/papers/bypass-v1/bypass.pdf}{Companion manuscript, version~1}.
+\bibitem{Co} \emph{Geodesic rays and Busemann functions in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/dd3af2ab063d45182b5fb525c4413c1efb193201/papers/compass-v1/compass.pdf}{Companion manuscript, version~1}.
+\bibitem{Lo} \emph{Growth of fluctuations between arbitrary distances in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/875a0aea36e776523476d1998986d77df3f5dbfc/papers/locks-v1/locks.pdf}{Companion manuscript, version~1}.
+\bibitem{Me} \emph{Geodesics through a site in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/169d7d546973d68fa1e54bc9b4a12d846129bc8f/papers/meridians-v1/meridians.pdf}{Companion manuscript, version~1}.
+\bibitem{Mi} \emph{Geodesic midpoints in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/c0710d483dc9549418ae42d5779513ec1088750e/papers/midpoints-v1/midpoints.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

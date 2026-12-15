@@ -2,6 +2,14 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## A prescribed midpoint and the two geodesic trees
+
+[Rails v1](papers/rails-v1/rails.pdf) uses a consistent choice of geodesics when there are ties. First minimize time, then length, then the vector of edge counts in a fixed order. In [Theorem A](papers/rails-v1/rails.pdf#page=2) the endpoints are prescribed on opposite sides of the origin at distances of order $n$ and transverse displacements within a fixed multiple of the expected wandering region. The probability of passing through zero is comparable to $1/w_e(n)$, where $w_e(n)$ is the volume of the transverse section at depth $n$. This holds also for the ray from a prescribed site toward $e$. Section 4 makes the middle portion common to all these selected paths while retaining access to the infinite cluster.
+
+For the tree of sites whose rays toward $e$ pass through zero, [Theorem B](papers/rails-v1/rails.pdf#page=2) estimates the two tails at height $n$ and volume $n w_e(n)$. Both are comparable to $1/w_e(n)$. For the tree of rays from a given site on the infinite cluster, [Theorem C](papers/rails-v1/rails.pdf#page=3) compares the number of distinct prefixes of length $n$ with the integral of $n^{d-1}/w_e(n)$ over travel directions. The cubic lattice upper bound for the growth exponent of that count is $839999/879999$.
+
+The proof uses [Meridians](papers/meridians-v1/meridians.pdf), [Compass](papers/compass-v1/compass.pdf) and [Locks](papers/locks-v1/locks.pdf). [Finite checks](checks/rails.py) cover 133,450 unchanged segments in six-site ladders and the two marginals of an ordered coupling with atoms. The estimates at large distances have no independent review or Lean proof.
+
 ## Multiplicity in exceptional directions
 
 [Crowns v1](papers/crowns-v1/crowns.pdf) builds on the estimates in [Compass](papers/compass-v1/compass.pdf) and [Meridians](papers/meridians-v1/meridians.pdf). In every dimension $d\ge 2$ and under the useful-law assumptions of [Bypass](papers/bypass-v1/bypass.pdf), [Theorem A](papers/crowns-v1/crowns.pdf#page=2) proposes one deterministic bound on the number of rays with pairwise disjoint tails going in the same direction. It holds simultaneously for every direction, with arbitrary starts. For each starting site in the infinite cluster, the directions with $k$ such rays have Hausdorff dimension at least $d-k$ in every open patch for $2\le k\le d$. This works in the coordinates of the unit normal as well.

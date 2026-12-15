@@ -62,6 +62,8 @@ Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1
 
 [Crowns, Theorem A](papers/crowns-v1/crowns.pdf#page=2) proposes one deterministic upper bound on the number of disjoint rays in a direction, valid **simultaneously for all directions** with arbitrary starting sites. In three dimensions every open patch contains a direction with at least three rays with disjoint tails from a given start. For integer-valued finite times there are also directions in every patch with at least three different Busemann functions obtained by following rays. See [Theorems B and C](papers/crowns-v1/crowns.pdf#page=3).
 
+[Rails, Theorems A and B](papers/rails-v1/rails.pdf#page=2) give the probability that a geodesic with **prescribed endpoints** on opposite sides visits zero. Up to constants, it is the reciprocal of the transverse volume at the wandering scale. The same estimate holds for a ray of prescribed direction and for the height tail of the subtree feeding zero. These statements use a consistent selection at ties. [Theorem C](papers/rails-v1/rails.pdf#page=3) counts the different prefixes of rays from one site.
+
 [Lenses, Theorem A](papers/lenses-v1/lenses.pdf#page=2) compares the shape with a family of smooth approximations obtained by giving time $T$ weight $\exp(-hT)$. If $A$ is the standard deviation at distance $r$, $hA$ is of order one and $W/r$ is the radial extent of the symmetric section at height $A/r$, the corresponding second derivative is comparable to $rA/W^2$. [Theorem D](papers/lenses-v1/lenses.pdf#page=22) reduces two-sided quadratic growth of the ordinary shape to a cancellation in a mixed third moment. This cancellation is open.
 
 ## Lean verification
@@ -84,6 +86,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Rails v1](papers/rails-v1/rails.pdf) treats a prescribed pair in the midpoint problem, the subtree feeding a single site, and counts of ray prefixes across all directions.
 - [Crowns v1](papers/crowns-v1/crowns.pdf) bounds the number of disjoint rays in one direction, simultaneously over all directions. It describes the functions calibrated by those rays.
 - [Lenses v1](papers/lenses-v1/lenses.pdf) compares the curvature of smooth approximations with tangent sections and gives a mixed moment test for quadratic growth.
 - [Compass v1](papers/compass-v1/compass.pdf) studies rays and passage-time differences in a cone. It gives a variance comparison in longitudinal and transverse directions and bounds on the dimension of directions with disjoint rays.
@@ -148,6 +151,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Rails v1](papers/rails-v1/rails.pdf) | [TeX](papers/rails-v1/rails.tex) · [OTS](papers/rails-v1/rails.pdf.ots) · [Report](papers/rails-v1/report.json) | 2026-12-15 23:53:23 | Pending |
 | [Crowns v1](papers/crowns-v1/crowns.pdf) | [TeX](papers/crowns-v1/crowns.tex) · [OTS](papers/crowns-v1/crowns.pdf.ots) · [Report](papers/crowns-v1/report.json) | 2026-12-15 23:34:22 | Pending |
 | [Lenses v1](papers/lenses-v1/lenses.pdf) | [TeX](papers/lenses-v1/lenses.tex) · [OTS](papers/lenses-v1/lenses.pdf.ots) · [Report](papers/lenses-v1/report.json) | 2026-12-15 23:16:23 | Pending |
 | [Compass v1](papers/compass-v1/compass.pdf) | [TeX](papers/compass-v1/compass.tex) · [OTS](papers/compass-v1/compass.pdf.ots) · [Report](papers/compass-v1/report.json) | 2026-12-15 22:37:46 | Pending |
@@ -213,6 +217,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+c02111313276d97483b571ea98614699da70d5f855d655d61d1573d42097590e  papers/rails-v1/rails.pdf
 acba1a17ed68ca289b8b803aeab08adc2d957aa7dc132219c90dbc1ebddb953b  papers/crowns-v1/crowns.pdf
 110dc4139714c11e5f25ceb00b85a6291c373be802f3b80509f68307409eeff3  papers/lenses-v1/lenses.pdf
 d013febfbcb04172002066cf5570750d7fc5ad9cf7a6796f615756f499013c84  papers/compass-v1/compass.pdf
