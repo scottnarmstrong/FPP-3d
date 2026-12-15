@@ -2,6 +2,23 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## A large spatial increment of a stationary profile
+
+[Hills v1](papers/hills-v1/hills.pdf) uses the stationary profile $H$ of [Rays](papers/rays-v1/rays.pdf) in a directed subsequential limit $D$ of the smooth isotropic Gaussian model. Write $p(a)$ for the limiting log moment per unit time at the weight $\exp(-aD_{0,t}(0,0))$. Theorem A gives the proposed identity
+
+$$
+\lim_{R\to\infty} \frac1R\log \mathbb E\exp(a(H(Re)-H(0)))
+=a\int_0^a\sqrt{2p'(c)}\,\frac{dc}{c},\qquad a>0.
+$$
+
+Thus knowing the stationary spatial law on one line would determine the pressure at every positive tilt. Theorem B computes the entire spatial profile conditional on a large rise, including a cone at the low point and a plateau beyond the high point. Figure 3 shows its level curves. Section 6 also identifies the limiting rays from neighboring points. The resulting sign asymmetry concerns the joint law of heights. Each individual height difference is symmetric.
+
+For a three-point test, condition on $H(Re)-H(0)\ge R$ and let $r(D)$ be the limit in probability of $(H(-Re)-H(0))/R$. If $p$ is a power with exponent $1/\chi$, the prediction is $r(D)=(1-3\chi)/(1+\chi)$. This gives $1/5$ for $\chi=1/4$ and $2/9$ for $\chi=7/29$. Theorem D gives one-sided implications even without a presumed power law. In particular $r(D)\ge1/5$ in every limit would give an upper growth index at most $1/4$.
+
+Theorem C relates a difference of two squared transverse slopes to $2p'(a)$ under an exponential weight. Its order at zero would be $22/7$ for a field with large-time exponent $7/29$. The measurements are macroscopic. The local expansion discussed by [Lässig in Section 4.6](https://arxiv.org/pdf/cond-mat/9806330#page=43) is a different hypothesis. The numerical size of either measurement remains open.
+
+The [checks](checks/hills.py) verify 180 instances of the kinetic identity in rational arithmetic and compare 1,323 values of the predicted profile against 101 trial depths each. These checks cover deterministic calculations only.
+
 ## Where two fast paths separate
 
 [Forks v1](papers/forks-v1/forks.pdf) weights two passage times from the origin to points at distance $N$ by the exponential of $-h$ times their sum. In the smooth isotropic model, Theorem A gives the limiting position of the last close approach on the scale $N$. A common segment of positive macroscopic length appears below a critical half-angle $\theta_h$. Proposition 3.1 gives the rate for the joint weight on the lattice for any independent identically distributed finite nonnegative edge times. This rate formula uses no regularity of the shape.
