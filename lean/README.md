@@ -126,6 +126,8 @@ For [compact sets of paths](docs/ActionExhaustion.md), the action test reduces t
 
 For [short steps](docs/ShortTubes.md), the [noise near a prescribed region](docs/SpatialRegion.md) suffices up to an explicit [error estimate](docs/RegionalStepBound.md). It holds for [all admissible paths on a mesh](docs/RegionalGrid.md) and gives a [measurable regional approximation to their minimum](docs/RegionalCost.md).
 
+The [covariance estimate](docs/TestCovariance.md) transfers [local tests](docs/LocalTests.md) to [independent information](docs/LocalIndependence.md) via [continuous thresholds](docs/LocalThreshold.md). The [action events](docs/SpatialEvents.md) yield [spatial independence](docs/SpatialIndependence.md) for compact rational path families in separated regions.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -157,8 +159,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 383 additional modules and axiom checks of their
-944 public declarations bring the totals to 1,190 and 4,131.
+Targeted replay of 389 additional modules and axiom checks of their
+1,009 public declarations bring the totals to 1,196 and 4,196.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
