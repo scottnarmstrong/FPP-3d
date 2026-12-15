@@ -58,6 +58,8 @@ Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1
 
 [Theorem B](papers/meridians-v1/meridians.pdf#page=2) gives upper and lower bounds for one cone of directions. [Theorem C](papers/meridians-v1/meridians.pdf#page=2) accounts for ties by bounding the number of sites in the union of minimizing paths with the same endpoints. The proof uses the power modulus of convexity in [Breadth](papers/breadth-v1/breadth.pdf) and the shape and fluctuation comparisons in [Locks](papers/locks-v1/locks.pdf). Whether the boundary has uniformly positive and bounded curvature in three dimensions remains open here.
 
+[Compass, Theorem A](papers/compass-v1/compass.pdf#page=2) proposes that **any two rays in a prescribed deterministic direction meet infinitely often**, with coalescence for atomless finite edge times. Almost surely there are also directions with disjoint rays. In dimension three they are dense and have Hausdorff dimension at least one and strictly less than two. [Theorems B and C](papers/compass-v1/compass.pdf#page=2) give exact stabilization of passage-time differences in a cone and identify the order of the variance of projected Busemann increments. [Theorem E](papers/compass-v1/compass.pdf#page=18) gives an asymptotic slope for every limiting profile simultaneously.
+
 ## Lean verification
 
 The [approved theorem](lean/Frozen/FluctuationInterval.lean) now has a Lean proof. It uses the smooth isotropic Gaussian metric in dimension three, with the kernel supported in the unit ball and bounded first and second derivatives of the response. One $\varepsilon>0$ and one threshold work for **all sufficiently large real distances and all unit directions**.
@@ -78,6 +80,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Compass v1](papers/compass-v1/compass.pdf) studies rays and passage-time differences in a cone. It gives a variance comparison in longitudinal and transverse directions and bounds on the dimension of directions with disjoint rays.
 - [Meridians v1](papers/meridians-v1/meridians.pdf) proposes that almost surely there are no doubly infinite geodesics in lattice first-passage percolation under the useful-law assumptions. It bounds the probability that a geodesic in a given cone hits a site and estimates the number of sites in the union of minimizing routes between two endpoints. See the [finite checks](checks/meridians.py).
 - [Locks v1](papers/locks-v1/locks.pdf) proposes two-sided power growth of the square root of the variance between arbitrary distances, without a shape assumption, in every lattice dimension at least two. The same paper compares the two sides of every tangent section and gives two-sided estimates on geodesic wandering at the prescribed distance.
 - [Levels v1](papers/levels-v1/levels.pdf) proposes comparison with the earlier maximum in every direction for useful lattice laws. It derives fast trips from slow ones using disjoint bands of passage levels. See the [finite graph checks](checks/levels.py).
@@ -139,6 +142,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Compass v1](papers/compass-v1/compass.pdf) | [TeX](papers/compass-v1/compass.tex) · [OTS](papers/compass-v1/compass.pdf.ots) · [Report](papers/compass-v1/report.json) | 2026-12-15 22:37:46 | Pending |
 | [Meridians v1](papers/meridians-v1/meridians.pdf) | [TeX](papers/meridians-v1/meridians.tex) · [OTS](papers/meridians-v1/meridians.pdf.ots) · [Report](papers/meridians-v1/report.json) | 2026-12-15 22:19:10 | Pending |
 | [Locks v1](papers/locks-v1/locks.pdf) | [TeX](papers/locks-v1/locks.tex) · [OTS](papers/locks-v1/locks.pdf.ots) · [Report](papers/locks-v1/report.json) | 2026-12-15 21:49:51 | Pending |
 | [Levels v1](papers/levels-v1/levels.pdf) | [TeX](papers/levels-v1/levels.tex) · [OTS](papers/levels-v1/levels.pdf.ots) · [Report](papers/levels-v1/report.json) | 2026-12-15 20:49:11 | 980323 |
@@ -201,6 +205,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+d013febfbcb04172002066cf5570750d7fc5ad9cf7a6796f615756f499013c84  papers/compass-v1/compass.pdf
 ac8f9a54e0d0f3cfbde5a865c48128846ebc2f1a86f71a0a30ad4376bfc1d2f2  papers/meridians-v1/meridians.pdf
 369e5cf5baa02a97e958c871f699016cf1c1fe0cdaea26b5406d12a6e10717b5  papers/locks-v1/locks.pdf
 221d7617de7e819fa712b1cfee477e080618e9b81f92c63335a161c69992d74b  papers/levels-v1/levels.pdf
