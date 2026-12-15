@@ -122,6 +122,8 @@ The [path constraints](docs/BudgetPath.md) extend from any finite mesh to [all r
 
 The [partition sums](docs/ActionMinimum.md) characterize point costs. A [cumulative cost bound](docs/BudgetEquivalence.md) is equivalent to bounding every finite sum. Restricting trajectories to a compact window gives [closed, measurable action events](docs/ActionEvents.md).
 
+For [compact sets of paths](docs/ActionExhaustion.md), the action test reduces to the [sum over consecutive steps](docs/MeshAction.md) of increasingly fine [rational meshes](docs/FactorialMesh.md). This includes equality at the threshold.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -153,8 +155,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 364 additional modules and axiom checks of their
-866 public declarations bring the totals to 1,171 and 4,053.
+Targeted replay of 378 additional modules and axiom checks of their
+904 public declarations bring the totals to 1,185 and 4,091.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
