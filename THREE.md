@@ -2,6 +2,20 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Fluctuations and wandering at record distances
+
+[Windows v1](papers/windows-v1/windows.pdf) uses the hypotheses of Bypass. It compares costs in a fixed direction with the largest excess seen in a small cone about it. At a record distance a large cost is visible somewhere in the cone. Theorem D gives a positive probability that all trips of appreciable depth with endpoints in a fixed rescaled window are expensive. This extends the variance argument of Breadth. It uses two directions for inserting short trips and averages over transverse position as well as over depth.
+
+Let $\chi_-,\chi_+$ be the lower and upper limits of the logarithm of the square root of the variance divided by the logarithm of the distance. Use the regularized time or the moment condition of Bypass. Theorem A identifies $\chi_+$ with the upper growth exponent of the error in the mean for the regularized time, and with that of the radius of a shortest interval carrying a fixed large probability. Theorem B gives the upper wandering exponent $1-\kappa_l(1-\chi_+)$ in one transverse coordinate if the half-width of the symmetric section there is $s^{\kappa_l+o(1)}$.
+
+Theorem C uses the area exponent $\Delta$ of these sections in dimension three. The count from Prices and Bypass gives
+
+$$
+(L+2)\chi_-\ge b-1+\Delta(1-\chi_+)
+$$
+
+for $(b,L)=(1,39/2),(3/2,33),(3,92)$. With full quadratic lower support this yields $\chi_+\ge 2/45$ even without a quadratic upper bound or a uniform component. The bound on $\chi_-$ in this generality is $1/30$. The [finite checks](checks/windows.py) cover 46,656 lists of scale increments and 100 rational examples of the exponents. The paper does not prove that the two limits agree.
+
 ## Uniform convexity and transverse fluctuations
 
 [Breadth v1](papers/breadth-v1/breadth.pdf) treats the useful laws of Bypass in every dimension $d\ge2$. Theorem A proposes that for some $c>0$ and finite $p\ge2$,
