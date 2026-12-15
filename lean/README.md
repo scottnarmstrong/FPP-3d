@@ -183,6 +183,8 @@ The [finite exchange lemma](docs/UniformExchange.md) gives a common subdivision 
 
 The [common exchange comparison](docs/CommonExchange.md) uses one exchange pattern in all blocks for a pair of close paths. The bound involves the costs of discounted detours and a quantitative modulus of continuity.
 
+The [affine coincidence estimate](docs/ClosePairs.md) applies on each fixed rational interval to independent paths and to disjoint paths in one field. It also holds simultaneously on any fixed finite list of intervals.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -222,8 +224,8 @@ the earlier replay. All 420 additional modules compiled and passed kernel
 replay, including the renamed declarations in the upper-bound branch.
 The static check now rejects duplicate names across branches.
 
-Targeted replay of 250 additional modules and axiom checks of their
-1,378 public declarations bring the totals to 1,477 and 5,783.
+Targeted replay of 270 additional modules and axiom checks of their
+1,467 public declarations bring the totals to 1,497 and 5,872.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
