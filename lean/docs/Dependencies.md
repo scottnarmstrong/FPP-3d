@@ -24,8 +24,8 @@ passage-time definitions belong to
 | M4 | Braids 93–118 | A preliminary exponent strictly below one half | M2, FPPVariance Theorem 1.1 | Checked in Baseline |
 | M5 | Prism 154–161 | Convert moments and combine exponents once available | FPPVariance exponential moment lemma | Checked in Moments |
 
-M3 and M4 delimit what has been proved in the model. Neither yields the
-corresponding strict exponent requested for the final theorem.
+M4 combined with the [positive lower power](ContinuumLower.md) gives
+the [interval with upper power below one half](../FPP3/SubdiffusiveInterval.lean).
 
 ## Positive power
 
@@ -71,6 +71,7 @@ per scale. In L1 the proof uses the same near-minimizers. See the
 
 [The absolute regret estimate](SubpowerRegret.md) completes the L8 sum
 on the same sequence as the [two endpoint estimates](EndpointCharge.md).
-The [resulting reduction](../FPP3/Prism/CosineObstruction.lean) leaves
-the signed discrepancy in L10–L11 to control before completing L12.
+The [Gaussian estimates](GaussianLinear.md) and the [sum over the actual
+records](ContinuumLower.md) control the signed discrepancy in L10–L11 and
+close L12. The Lean proof uses discrete Gaussian observations.
 The upper-bound branch remains open.

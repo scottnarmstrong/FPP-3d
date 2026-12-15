@@ -41,6 +41,23 @@ def cache_paths(deps):
     return paths
 
 
+def check_lower(out, lean, env):
+    """Elaborate the inferred target parts directly from the pinned declaration."""
+    raw = (ROOT / "Frozen/FluctuationInterval.lean").read_text()
+    header, rest = raw.split("theorem fluctuation_interval : ")
+    statement, _ = rest.split(" := by sorry")
+    upper = " ∧ Real.sqrt (variance T P) ≤ n ^ ((1 : ℝ) / 3 - ε)"
+    check(statement.endswith(upper), "Unexpected terminal inequality")
+    lower = statement[:-len(upper)]
+    both = lower + upper.replace("/ 3", "/ 2")
+    probe = out / "LowerTypeCheck.lean"
+    probe.write_text(header.replace("module\n", "module\npublic import FPP3.SubdiffusiveInterval\n", 1)
+                     + "example : " + lower + " := @continuum_fluctuation_lower\n\n"
+                     + "example : " + both + " := @continuum_subdiffusive_interval\n\nend FPP3\n")
+    subprocess.run([*lean, probe], env=env, check=True)
+    print("Both types match the approved model, with the comparison upper power 1/2 - ε.")
+
+
 def validate(deps, replay):
     os.chdir(ROOT)
     anchor()
@@ -64,9 +81,19 @@ def validate(deps, replay):
             subprocess.run([*lean, "-o", target, src], env=env, check=True)
             exports.extend(re.findall(
                 r"(?m)^(?:noncomputable )?(?:theorem|lemma|def|abbrev|instance) ([^\s(:]+)", src.read_text()))
+        check_lower(out, lean, env)
         if replay:
-            subprocess.run(["nice", "-n", "19", binary / "leanchecker", "-v", "FPP3"], env=env,
-                           check=True)
+            # Bound peak memory on shared machines and check the exact replay list.
+            batch_size = 16
+            for start in range(0, len(names), batch_size):
+                batch = names[start:start + batch_size]
+                result = subprocess.run(
+                    ["nice", "-n", "19", binary / "leanchecker", "-v", *batch],
+                    env=env, stdout=subprocess.PIPE, text=True, check=True)
+                check(sorted(result.stdout.splitlines()) ==
+                      sorted("replaying " + m for m in batch),
+                      "Unexpected kernel replay list", start, result.stdout)
+                print(result.stdout, end="", flush=True)
         check(bool(exports), "No declarations to audit")
         audit = out / "Audit.lean"
         audit.write_text("module\n" + "".join(f"import {m}\n" for m in names)
@@ -80,6 +107,10 @@ def validate(deps, replay):
             check(match, "Missing axiom result for", decl)
             extra = {a.strip() for a in match.group(1).split(",")} - ALLOWED
             check(not extra, "Unexpected axiom for", decl, extra)
+        for line in report.splitlines():
+            if line.startswith(("'FPP3.continuum_fluctuation_lower' ",
+                                "'FPP3.continuum_subdiffusive_interval' ")):
+                print(line)
         print(len(names), "modules and", len(exports), "public declarations checked")
         print("Kernel replay", "passed" if replay else "not requested")
 

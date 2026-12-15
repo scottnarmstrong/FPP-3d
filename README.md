@@ -8,7 +8,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Formalization
 
-The [Lean project](lean/README.md) records the [approved interval theorem](lean/Frozen/FluctuationInterval.lean) for the smooth Gaussian model. The theorem is unproved and isolated from the proof library. The [initial bounds](lean/FPP3/Baseline.lean) checked in Lean give a positive constant lower bound and an upper exponent strictly below $1/2$. The [dependency map](lean/docs/Dependencies.md) distinguishes these results from the remaining work.
+The [Lean project](lean/README.md) proves a [positive lower power](lean/FPP3/Prism/ContinuumLower.lean) for the approved three-dimensional smooth Gaussian metric. [Combining it with the previously formalized upper estimate](lean/FPP3/SubdiffusiveInterval.lean) gives $n^\varepsilon\le\sqrt{\operatorname{Var} T(0,ne)}\le n^{1/2-\varepsilon}$ at all sufficiently large real distances and in every unit direction. The [approved theorem](lean/Frozen/FluctuationInterval.lean) asks for $1/3-\varepsilon$ on the right, which remains open in Lean. The [proof guide](lean/docs/ContinuumLower.md) describes the lower bound. No numerical value of $\varepsilon$ is formalized here.
 
 ## Reading guide
 
