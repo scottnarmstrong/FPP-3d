@@ -32,6 +32,8 @@ At the first crossing the [connection bound](docs/CriticalTree.md) controls ever
 
 The [two-box estimate](docs/CanonicalBoxes.md) controls both endpoints uniformly, including boxes that extend farther along the line of centers than across it.
 
+The [row estimate](docs/CriticalRow.md) uses the independent slabs of Armstrong and Bou-Rabee to obtain an exponential bound for a longer chord from these box estimates.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -63,8 +65,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 299 additional modules and axiom checks of their
-1,134 public declarations bring the totals to 832 and 3,284.
+Targeted replay of 306 additional modules and axiom checks of their
+1,150 public declarations bring the totals to 839 and 3,300.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
