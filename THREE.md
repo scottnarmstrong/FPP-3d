@@ -2,6 +2,26 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Where geodesics cross in a directed limit
+
+[Midpoints v1](papers/midpoints-v1/midpoints.pdf) · [TeX](papers/midpoints-v1/midpoints.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+Use any directed subsequential limit from [Pulses](papers/pulses-v1/pulses.pdf) and write $q(T)=\sqrt{\operatorname{Var} Z_T}$ and $w(T)=\sqrt{Tq(T)}$. Let $M$ be the packing number of a compact set of slopes at spacing $w(T)/T$. Theorem A proposes that the chance of hitting a disk of radius $R$ at the center of the trip is comparable to
+
+$$
+\min\left(1,\frac{M R^2}{Tq(T)}\right).
+$$
+
+This holds with the chord centered at the origin and also when arbitrary spatial translates are allowed. For the unit disk of slopes and a target of radius one, the estimate gives $1/q(T)^2$ to within constants for $T\ge1$. The decay power would be $14/29$ if the growth power were $7/29$. Theorem B excludes bi-infinite geodesics in the directed field. Theorem C gives two-sided density estimates for a prescribed midpoint in terms of the early passage rate.
+
+### How to check the proof
+
+* Section 3 compares geodesics with different endpoints only after finding a common meeting on each side. The countable set of shift parameters comes from disjoint open intervals in the coordinate at a cut.
+* Section 5 counts competing positions through a short central layer. Conditioning on its time exterior leaves the restricted costs independent. The finite lists of possible endpoints from the two outer intervals can be random. The high probability regularity event is used separately.
+* Section 6 separates the two slopes outside a gap whose length changes with the comparison radius. For targets smaller than that gap's transverse resolution, integration over one common translation supplies the area factor, including on the exceptional event.
+
+[Exact finite checks](checks/midpoints.py) exercise the slope ordering with ties, the disjoint shear images in Lemma 5.3, and the common translation bound. The proofs rely on companion manuscripts. They have not been independently reviewed or verified in Lean. Transferring this analysis to a fixed-size target in the unscaled metric requires another argument.
+
 ## Excluding facets of the lattice limit shape
 
 [Facets v1](papers/facets-v1/facets.pdf) · [TeX](papers/facets-v1/facets.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)

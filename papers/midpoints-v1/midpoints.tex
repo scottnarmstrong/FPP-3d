@@ -1,0 +1,629 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Geodesic midpoints in directed limits of first-passage percolation}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Geodesic midpoints in two transverse dimensions}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\bd}{\partial}
+\newcommand{\vtx}{\mathfrak h}
+\newcommand{\rootgrid}[1]{\lfloor #1\rfloor_*}
+\newcommand{\W}{\mathcal W}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\Pol}{\mathcal L}
+\newcommand{\uP}{P_{\rm u}}
+\newcommand{\lP}{P_{\rm l}}
+\newcommand{\Ucost}{R_{\rm u}}
+\newcommand{\Lcost}{R_{\rm l}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\pin}{\mathcal B}
+\newcommand{\clball}[2]{\overline{B}(#1,#2)}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\Logg}{\mathcal L}
+\newcommand{\err}{\mathcal E}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Geodesic midpoints in directed limits\\[4pt]
+  of first-passage percolation\par}
+\end{center}
+\begin{abstract}
+Consider the directed random metrics obtained as subsequential limits of a smooth isotropic metric in three dimensions. We estimate the chance that some geodesic of duration $2T$ crosses a given disk at its middle time. The answer depends on the number of slopes one allows, counted at the angular resolution of a single trip. For the unit disk and all slopes of norm at most one the probability is comparable to the reciprocal of the variance of the cost at time $T$. In particular these fields have no doubly infinite geodesics. We also count approximate minimizers and show that two geodesics cannot split and rejoin in the interior. The argument uses proposed estimates for the directed limits from companion manuscripts.
+\end{abstract}
+\tableofcontents
+
+\section{How many directions count?}\label{intro}
+Let $\tau$ be passage time in $\R\times\R^2$, defined by minimizing the integral of a positive density $\sigma(f*\W)$ along a curve with respect to arclength. Here $\W$ is white noise, $f$ is a smooth nonnegative radial function of positive integral supported in the unit ball, and $\sigma$ is bounded, bounded away from zero and twice continuously differentiable with bounded derivatives and $\sigma'$ of one strict sign. Normalize the time constant to one. Write
+\[
+       a(n)=\svar{\tau((0,0),(n,0))},\qquad w_n=\sqrt{na(n)}.
+\]
+We work with subsequential limits in law $D$ of the fields
+\begin{equation}\label{field}
+       \frac{\tau((ns,w_n x),(nt,w_n y))-n(t-s)}{a(n)}
+                  \qquad(s<t,\ x,y\in\R^2)
+\end{equation}
+as $n\to\infty$, locally uniformly at positive time gaps. Write
+\[
+       Z_t=D_{0,t}(0,0),\qquad q(t)=\svar{Z_t},\qquad w(t)=\sqrt{tq(t)}.
+\]
+In each such field $q(1)=1$. A geodesic is a continuous path $X$ on a time interval such that
+\[
+ D_{s,u}(X_s,X_u)=D_{s,t}(X_s,X_t)+D_{t,u}(X_t,X_u)
+                  \quad\text{for all }s<t<u\text{ there}.
+\]
+
+For a nonempty compact set $E\subset\R^2$ of slopes let $\Nm_\delta(E)$ be the largest size of a subset with mutual distances at least $\delta$. Consider two sets of positions at time zero,
+\begin{align*}
+ \cX_T(E)&=\{X_0:X\text{ a geodesic on }[-T,T],\
+                                 (X_T-X_{-T})/(2T)\in E\},\\
+ \cY_T(E)&=\{X_0:X\text{ a geodesic on }[-T,T],\
+                          (X_{-T},X_T)=(-Tv,Tv)\text{ for some }v\in E\}.
+\end{align*}
+The second family consists of one prescribed pair of endpoints per slope. In the first family we also allow all translates.
+
+\begin{main}\label{A}
+Set $M=\Nm_{w(T)/T}(E)$. For every $T,R>0$,
+\begin{align}
+  \PP\{\cY_T(E)\cap B(0,R)\ne\varnothing\}
+  &\asymp \PP\{\cX_T(E)\cap B(0,R)\ne\varnothing\}\notag\\
+  &\asymp \min\{1,M R^2/w(T)^2\}.                          \label{hit}
+\end{align}
+The set $\cX_T(E)$ is locally finite. Its mean counting measure has constant density comparable to $M/w(T)^2$.
+\end{main}
+
+Balls are closed. Constants in~\eqref{hit} are independent of the field, $T,R$ and $E$. For one prescribed slope and $R=1$, the probability for large $T$ is of order $1/(Tq(T))$. For the unit disk of slopes we gain a factor of order $T/q(T)$, giving
+\begin{equation}\label{var}
+       \PP\{\cX_T(B(0,1))\cap B(0,1)\ne\varnothing\}
+                     \asymp \frac1{\Var Z_T} \qquad(T\ge1).
+\end{equation}
+In a field with $q(T)=T^{\chi+o(1)}$, the decay exponent is $2\chi$. In particular the value suggested by Oliveira~\cite{O} would give $14/29$. Neither the existence of a common exponent nor its numerical value is assumed or proved here.
+
+\begin{main}\label{B}
+Almost surely the field has no geodesic defined on all of $\R$. Whenever two geodesics meet at two times interior to the domain of one of them, they agree between these times.
+\end{main}
+
+The distribution at one prescribed pair also records a large deviation exponent. Define the rate of early passage in $D$ by
+\[
+             I(v)=\lim_{T\to\infty}-T^{-1}\log\PP(Z_T\le-Tv).
+\]
+
+\begin{main}\label{C}
+Let $Y$ be the position at time zero of the geodesic from $(-1,0)$ to $(1,0)$. Its law has a density $f_Y$ satisfying, almost everywhere,
+\[
+   c\exp(-C I(1+|z|^2))\le f_Y(z)\le C\exp(-c I(1+|z|^2)).
+\]
+If $q(s)=s^{\chi+o(1)}$ as $s\downarrow0$, then
+$-\log f_Y(z)=|z|^{2/(1-\chi)+o(1)}$ as $|z|\to\infty$ off a null set.
+\end{main}
+
+\paragraph{Related work.}
+The count behind~\eqref{var} is the direction count in Newman's argument for the absence of doubly infinite geodesics. See Basu, Hoffman and Sly~\cite{BHS} for exponential last-passage percolation. Alexander~\cite{A} gives bounds on entry densities and midpoint probabilities and excludes doubly infinite geodesics for lattice first-passage percolation under fluctuation and curvature hypotheses. For the planar midpoint problem see also Dembin, Elboim and Peled~\cite{DEP}. Bal\'azs, Basu and Bhattacharjee~\cite{BBB} study the probability that two geodesics in different directions use the same site in exponential last-passage percolation. Theorem~5 of Bal\'azs, Bhattacharjee, Das and Harper~\cite{BBDH} gives a related $n^{-1/3}$ estimate for traffic from distant sites in that model. For the absence of interior bubbles in the directed landscape see Dauvergne~\cite[Lemma~3.3]{Dau}. For midpoint deviations in last-passage percolation see Agarwal and Basu~\cite{AgB} and Alberts, Basu, Groathouse and Shen~\cite{ABGS}. Our fields have two transverse coordinates. No ordering of the geodesics is used.
+
+\paragraph{Plan.}
+First we show that a compact family of trips has only finitely many distinct restrictions to a shorter interval in its interior, with moment bounds. A change of slope rules out splitting and rejoining. This gives the upper bound. For the lower bound we show that a single prescribed trip can be made to cross a small disk at the right cost. The main difficulty is to control the second moment over slopes. For slopes at distance $L$ in unit coordinates, we can inspect independent parts of the two trips until very near their possible meeting. We need an estimate on how many small regions can still be competitive after this inspection. We obtain it by changing the slope inside one short interval at a time. Section~\ref{near} also gives an estimate with an error in the optimizing cost, useful when passing to a limit.
+
+\section{The fields and their local estimates}\label{inputs}
+
+We specify the manuscript inputs. Tightness, nondegeneracy and the following bounds are Theorems~A--C of~\cite{Pu}. With absolute $0<\alpha<\beta<1/3$,
+\begin{equation}\label{powers}
+ c(t/s)^\alpha\le q(t)/q(s)\le C(t/s)^\beta\quad (s\le t),\qquad
+        \ps{Z_t}\asymp q(t),
+\end{equation}
+where $\ps U=\inf\{b>0:\E\exp(|U|/b)\le2\}$. Every rescaling by time $l$, cost $q(l)$ and space $w(l)$ is again a limit of the form~\eqref{field}, by convergence of variances. We call these the units of $l$. In particular all the following estimates apply in these units.
+
+Write
+\[
+      \kin_t(x,y)=|x-y|^2/(2t),\qquad S_{s,t}=D_{s,t}-\kin_{t-s}.
+\]
+The fields compose by minimization at any intermediate time. They have stationary independent time layers. The correction $S$ is invariant in law under affine shifts of space with time. For a piecewise affine shift $b$, use this invariance on successive layers and compose at its corners. Under the transformation a path $X$ goes to $X+b$ and its action changes by
+\begin{equation}\label{sh}
+     \sum_i v_i\cdot(X_{t_{i+1}}-X_{t_i})
+              +\tfrac12\sum_i |v_i|^2(t_{i+1}-t_i),
+                         \qquad v_i=b'|_{(t_i,t_{i+1})}.
+\end{equation}
+Action is the supremum of the sums of successive $D$ costs on finite partitions. A geodesic realizes the minimum action between its endpoints. One exists for every pair and is unique almost surely for each fixed pair.
+
+We use the action data of~\cite[\S\S2--3]{B}, including the two disjoint occurrence comparisons there. Actions of paths confined to closed spatial sets at positive distance are independent. This holds for closed tubes at positive distance at common times with continuously moving centers and radii, by subdividing time until the spatial projections are separated on each piece. For measurability we use the encoding by closed sublevels on compact sets of paths with bounded position and square-root modulus, on a countable dense set of time intervals. This records every action by subdivision and continuity on finite-action paths. Infima over closed path constraints with bounded endpoints are attained when finite, by compactness of action sublevels. Path existence tests can be taken in completed probability spaces by measurable projection. Finite sets of positions in compact regions can be enumerated measurably, for instance by successive coordinate minima. For the passage of these properties to the limits and the uniform estimates see~\cite[\S2]{D} and~\cite[\S10]{Pu}.
+
+\subsection{Bounds on motion}
+
+In a bounded time interval all corrections satisfy
+\begin{equation}\label{global}
+  |S_{s,t}(x,y)|\le U q(t-s)
+       \big(1+|\log(t-s)|+\log(2+|x|+|y|)\big)^C,\qquad
+              \PP(U>a)\le C\exp(-ca^c).
+\end{equation}
+At duration one the supremum of $|S|$ between any two unit squares has bounded exponential norm. On durations at least $\delta$ and positions of norm at most $M$, $D$ has a H\"older modulus of some fixed positive exponent with constant polynomial in $1+U+M+1/\delta$, enlarging $U$ if necessary. These are the cell and interpolation estimates of~\cite[\S\S2,4,6]{B}. In their proofs use~\eqref{powers} on the dyadic connections to the endpoints. This gives a geometric sum at every scale. The bound at that scale over time intervals of comparable length gives~\eqref{global} by summation of probabilities on overlapping dyadic intervals.
+
+We use $\Logg(L)=1+\log L$ for $L\ge1$. The phrase \emph{with high probability} at parameter $L$ will mean with failure at most $C_P L^{-P}$ for any prescribed $P$. Constants and powers of $\Logg(L)$ may depend on $P$ and on fixed exponents in the hypotheses. In~\eqref{global}, $U$ can be bounded by $\Logg(L)^C$ with high probability.
+
+Consider geodesics of duration bounded above and bounded away from zero, at bounded times with endpoints bounded by $\Logg(L)^C$. With high probability their positions are bounded by $\Logg(L)^{C'}$ and on every interval of length $s$ with $L^{-C_1}\le s\le1$ their oscillation is bounded by
+\begin{equation}\label{motion}
+                             \Logg(L)^{C'}w(s).
+\end{equation}
+Indeed, cutting once, the kinetic excess is quadratic in the distance from the chord and dominates the logarithmic error. On any subinterval of length comparable to $s$, cutting again gives the same estimate for deviation from that chord in units of $w(s)$. To control the chord increments, successively double the subinterval around it, staying within the full interval and taking a last shorter enlargement if needed. The changes of average velocity are bounded by $C\Logg(L)^{C'}w(l)/l$ at the successive lengths $l$. Sum using~\eqref{powers}. The first cut argument also gives a stretched exponential tail for the maximum distance from the chord for any one pair of unit endpoint squares, after shifting by the line of their centers.
+
+\subsection{Fast trips}\label{fast}
+Let $p(H)=\PP(Z_1\le-H)$. We will use the uniform bounds
+\begin{equation}\label{rate}
+    I(H)\le-\log p(H)\le I(H)+C\log(2+H),\qquad
+    c H\le I(H)\le C H^C,\quad I(2H)\le C I(H)
+                         \quad(H\ge1)
+\end{equation}
+where $I(v)=\lim_{T\to\infty}-T^{-1}\log\PP(Z_T\le-Tv)$ is convex with $I(0)=0$. Here are details of the uniformity. By~\cite[Lemma~2.2]{D}, at a record of the exponential norm weighted with any fixed exponent less than $\alpha$, fast trips of every fixed size have probability bounded below in record units. Indeed take that exponent also less than $1/4$. The negative-cost and concatenation argument there uses only the unit cell estimates, the cutting inequality and the record bound. The cutting inequality with exponent one follows by composing independent unit layers and using the sublinear mean, as in~\cite[\S10]{Pu}. By~\eqref{powers}, a maximizing record below $1/2$ lies in $[c,1/2]$. Thus $p(H)$ is bounded below for any fixed $H$ by adding a bounded-cost trip on the remainder.
+
+The four inputs of~\cite[\S4]{H} for directed costs are consequently uniform, with~\eqref{powers} and~\eqref{global} giving the point and modulus bounds. In particular at speeds $v=1,2$ the rate is bounded above and away from zero, and the error in the negative logarithm at duration $T\ge1$ is $O(\log(2+T))$. Choose $s\le1$ with $q(s)/s=H$ by continuity. In the units of $s$ the event at speed $H$ and duration one has speed one and duration $1/s$. The rate scales by $s$, and the same change works at twice the speed. Since $H\le C/s$ and $1/s\le C H^C$, this proves~\eqref{rate}.
+
+\section{Meetings and the upper bound}\label{meet}
+We first record the form of the two-path estimate which we need.
+
+\begin{lemma}\label{twins}
+In a unit interval, the probability of two paths with disjoint graphs, at uniform distance at most $\delta$, each having position and upper action bound $(1+|\log\delta|)^b$, is at most $C_{P,b}\delta^P$ for every $P,b>0$ and $0<\delta<1/2$.
+\end{lemma}
+
+\begin{proof}
+This is the zero affine function case of~\cite[Proposition~5.1]{B} with growing bounds. We give the changes for uniformity. The disjoint occurrence comparison there first reduces to two independent copies with one path in each, distance bound $2\delta$ and bounds on position and action increased by one. Divide time into $m=\lceil\delta^{-c_0}\rceil$ blocks, each of duration three in units of $s=1/(3m)$. Here $c_0>0$ will be small. The starting positions in the new units are in polynomially many unit squares, and the action bound divided by $q(s)$ is $o(m)$ by~\eqref{powers}.
+
+We recall the interval exchange argument. For every path in the first field with these bounds, the sum of squared jumps of its unit square labels and the sum of absolute block actions are at most $C m$, except with probability $C\exp(-cm)$. Indeed for any list of labels with squared jump sum $J$, the sum of maximum absolute block corrections between successive squares is at most $\eta J+C_\eta m$ simultaneously, by exponential Markov and summation of $\exp(-c_\eta J)$ over lists. The kinetic sum bounds $cJ-Cm$ from below. Take $\eta<c$ and also bound the negative parts of the actions by the corrections. There are at most $\exp(Cm)$ lists remaining. Thus tests with sufficiently small failure probability in a block at a given initial label, using only the two fields in that block, fail on at most a prescribed small fraction of blocks on every remaining list, with the same type of error. In particular every eligible path stays within fixed distance $B$ of its initial label on most blocks. Use the jump and action bounds first and then~\eqref{global} at an exit.
+
+By the exchange lemma of~\cite[\S5.1]{B}, on a successful block a choice from a fixed finite list of exchanges of the two fields on subintervals makes the first field cheaper by one unit than any route confined within $B+1$, for every pair of endpoints within $B$. Here the comparison is in the new first field, between its unconstrained cost and its constrained routes. For uniformity, the construction uses a route in a distant ball in the middle unit of time. Subdivide that unit into $j$ equal parts. In the first field take a bounded-cost route well inside the distant ball. On at least half the parts its jump and absolute action are bounded in units of $1/j$ by the preceding list argument. On each, the second field independently offers a saving of one smaller unit with probability bounded below by~\eqref{rate}, affine invariance and confinement. Make the exchanges using just the distant ball data. They leave the law of the confined costs unchanged by spatial independence. Since $j$ times the smaller cost unit grows at least as $c j^{1-\beta}$, a fixed large $j$ suffices for the stated comparison including the two connections. This gives a list of at most $2^j$ exchanges. Refine the subdivision by a further fixed factor so that minimizing connections in the original fields between subdivision nodes within $B$ stay within $B+1$ with the required probability. This uses~\eqref{global} at an exit.
+
+Thus on at least half the blocks some exchange improves by one on the new first cost sum along the first path's nodes. For two close paths the sum of the two node costs changes under exchange by at most
+\[
+                        C m^C(2\delta/w(s))^{c}
+\]
+per block in the new units, by the H\"older modulus on the polynomial position range, except with failure smaller than any power of $1/m$. Choose $c_0$ small enough to make this $o(1)$. Choose exchanges independently and uniformly on all blocks, independently of a witnessing pair. With exponentially small failure a fixed positive fraction of the improvements occurs. Thus the sum of the two new minimum costs between the respective endpoints is at most $-c m q(s)$ in the original units. The new fields have their original law, so~\eqref{global} makes this probability smaller than any power of $\delta$. This proves the claimed extension.
+\end{proof}
+
+\subsection{No interior bubbles}
+
+Almost surely on each rational interval and for each fixed integer position and upper action bound, disjoint paths have a strictly positive minimum separation in the uniform metric, meaning a positive lower bound on their uniform distance. This follows by Lemma~\ref{twins} after changing units. Work on this one event.
+
+Fix rational $a<t<b$, two nontrivial closed rational intervals strictly inside $(a,t)$ and $(t,b)$, and a coordinate $i$. Consider a pair of geodesics on $[a,b]$ which agree on the two intervals and differ in coordinate $i$ at $t$. Make the triangular shift with value zero at $a,b$ and $\theta e_i$ at $t$. We show that for a single original field the set of parameters allowing such a pair in the transformed field is at most countable.
+
+Pull a witnessing pair back for each such parameter. The common paths on the two intervals have finite actions by~\eqref{sh}. Group the pairs by integer bounds on both restrictions and subdivide each group into countably many classes by uniform balls on the two intervals. Use radii less than a third of the separation just obtained. Any two pairs in one class therefore have common points on each side, in the original coordinates. Take one such meeting time on each side. Between them both paths of either pair are minimizers for their own transformed problem. They can be used as competitors for the other parameter, since their original positions agree at both meetings.
+
+For the comparison the only term in~\eqref{sh} depending on the path is
+\[
+             \theta\big((t-a)^{-1}+(b-t)^{-1}\big)X_t^{(i)} .
+\]
+Thus every value of the original coordinate at $t$ for the larger parameter is at most every such value for the smaller parameter. The open intervals between the two distinct coordinate values of a pair are disjoint across parameters in the class. This proves countability. Integration in $\theta$ and invariance of the law give probability zero for the original test. The tests are jointly measurable in the completion by the path conventions of Section~\ref{inputs}, or by testing the minimizing equations at rational cuts.
+
+If two geodesics meet twice in the interior of one and differ between the meetings, insert the second portion into the first. The resulting geodesic and the first pass one of the countably many tests. This proves the second assertion of Theorem~\ref{B}. The same argument applies with one \emph{prescribed} initial space-time point in place of the first common interval, taking the shift zero there. Almost surely two geodesics from that point cannot separate and meet again before the end of one of them.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.73cm,>=Latex,font=\small]
+\fill[shell] (1,-1.7) rectangle (2.65,1.8);
+\fill[shell] (8.35,-1.7) rectangle (10,1.8);
+\draw[level,dashed] (5.5,-1.7)--(5.5,2.1);
+\draw[outward,thick] (0,-.8) ..controls (1.1,-.8) and (1.4,.05).. (1.9,0)
+ ..controls (3.4,-.05) and (3,.85)..(4,.98)
+ ..controls (5,1.11) and (6.7,1.45)..(7.5,1.21) ..controls (7.8,1.12) and (8,.98)..(8.15,.85)
+ ..controls (8.6,.33) and (8.7,.1)..(9.2,0)
+ ..controls (9.7,-.1) and (10.4,.7).. (11,.62);
+\draw[outward,thick] (4,.98) ..controls (5,.55) and (6.6,.56)..(7.5,1.21);
+\draw[inward,thick] (0,.8) ..controls (1.1,1) and (1.4,.15).. (1.9,0)
+ ..controls (2.6,-.21) and (3.1,-.8)..(3.9,-.85)
+ ..controls (5,-.92) and (6.8,-1.5)..(7.45,-1.1)
+ ..controls (8.4,-.5) and (8.7,-.25)..(9.2,0)
+ ..controls (9.9,.35) and (10,-.5)..(11,-.65);
+\draw[inward,thick] (3.9,-.85) ..controls (5,-.29) and (6.4,-.45)..(7.45,-1.1);
+\foreach \x in {1.9,9.2}{\fill (\x,0) circle (2.45pt);}
+\node[above] at (5.5,2){$t$};
+\node[below] at (5.5,-1.75){time};
+\node[above,outward] at (6.2,1.41){$\theta$};
+\node[below,inward] at (6.47,-1.36){$\theta'>\theta$};
+\end{tikzpicture}
+\caption{Two putative pairs pulled back to the same field. Within a class the pairs meet in both shaded intervals. Comparison between the meetings orders their coordinate intervals at $t$. Only countably many can have positive length.}
+\label{fig:order}
+\end{figure}
+
+\subsection{Counting distinct restrictions}\label{finite}
+
+\begin{proposition}\label{count}
+On $[-1,1]$ take all geodesics with initial position in one given unit square and final position in another. The number of distinct restrictions to $[-1/3,1/3]$ has moments of every order bounded uniformly in the squares and the field.
+\end{proposition}
+
+\begin{proof}
+Shift by the line through the two centers. With probability at least $1-C\exp(-k^2)$ all positions of interest lie in $B(0,k^b)$, for a sufficiently large fixed $b$, by~\eqref{global}. Split each of $[-3/4,-1/2]$ and $[1/2,3/4]$ into $k$ slots of equal length.
+
+Here is a test of a single slot. Use its units and all pairs of unit squares in the indicated position range. There are polynomially many by~\eqref{powers}. For each pair shift by the line of its centers. Require that all geodesics for this pair have position, absolute action and $1/2$-H\"older seminorm bounded by $\Logg(k)^C$. Also require that no two such geodesics with disjoint graphs have uniform distance at most $\delta=k^{-1/10}$. By~\eqref{global} and Lemma~\ref{twins} the probability of failure is at most $1/k^2$ for a large fixed $C$ and large $k$. The seminorm bound follows by cutting twice and bounding the kinetic cost between the cuts by the total action plus the errors on three pieces. The tests in the $k$ slots are independent. Thus each side has a passing slot except with probability at most $2k^{-2k}$.
+
+In a passing slot label the path by its pair of endpoint squares and its values after the shift, rounded to mesh $\delta/20$ on a time grid of spacing $c\delta^2\Logg(k)^{-2C}$. The number of labels is at most $\exp(\sqrt k)$ for large $k$, since the logarithm is bounded by $C'\delta^{-2}\Logg(k)^{2C+1}$. Paths with the same label are within $\delta$ in the uniform metric, hence meet. Use a passing slot on both sides. Equal labels in both force equality on $[-1/3,1/3]$ by the absence of bubbles. The probability of more than $\exp(2\sqrt k)$ distinct restrictions is at most $2k^{-2k}+C\exp(-k^2)$, proving the assertion.
+\end{proof}
+
+\paragraph{The upper bound.}
+Use the units of $T$, so the slope set becomes $T E/w(T)$. Cover it by $M$ unit disks. One disk can be centered at zero by an affine shift fixing time zero. Sort trips by the unit square of the midpoint of the chord. For the square at $j\in\Z^2$ the endpoints lie in a bounded number of unit squares. By~\eqref{global} the chance of any such trip visiting the central unit square at time zero is at most $C\exp(-c|j|^c)$. Use Proposition~\ref{count}, Cauchy--Schwarz and summation over $j$. This gives at most $CM$ distinct positions in expectation in the central square, hence local finiteness. Counts on bounded sets are measurable by exhaustion of endpoint bounds and compactness. By stationarity the mean measure is a constant times Lebesgue measure. Scaling back, the density is at most $CM/w(T)^2$, as claimed.
+
+\paragraph{Arbitrary velocities.}
+A doubly infinite geodesic must have bounded slopes on the centered dyadic intervals. To see this, impose~\eqref{global} in units of $l=2^j$ on $[-2l,2l]$, $j\ge0$. Almost surely the coefficients are bounded by a random constant times $(1+j)^C$, simultaneously. For a putative path put $v_l=(X_l-X_{-l})/(2l)$. Cutting at zero first gives
+\[
+       |X_l|+|X_{-l}|\le C_X l(1+|v_l|).
+\]
+Indeed the displacement of the midpoint from the middle of the chord is bounded by $w(l)$ times a power of $1+j+\log(2+|X_l|+|X_{-l}|+|X_0|)$ with a random multiplier. Absorb half the sum of endpoint norms, using $w(l)\le C l^{(1+\beta)/2}$ and bounding the logarithm first in units of $l$. Next, cutting at $\pm l$ on $[-2l,2l]$ gives, for some $c>0$,
+\[
+            |v_{2l}-v_l|\le C_X l^{-c}(1+|v_l|+|v_{2l}|).
+\]
+The term in $|v_{2l}|$ can be absorbed for all sufficiently large $l$. The resulting product of $1+C'_X l^{-c}$ converges, giving bounded and in fact convergent slopes. The bounds apply simultaneously to all paths, with $C_X$ allowed to depend on $|X_0|$.
+
+For any fixed integer $m\ge1$ the probability of a crossing with $|X_0|\le m$ and $|v_l|\le m$ is bounded above by $C_m/q(l)^2$ for $l\ge1$. This tends to zero by~\eqref{powers}. Taking the countable union in $m$ proves the first assertion of Theorem~\ref{B}.
+
+\section{A lower bound for a single prescribed pair}\label{one}
+
+We will arrange that every trip with endpoints in a large ball has the same middle position, well inside the ball. We use two fast layers as in~\cite[\S3]{Sw}. The following version gives an additive bound on the error in their costs. This detail will also be useful for the unscaled metric.
+
+In unit coordinates a layer of duration one has a \emph{pin of size $H$} at zero if it satisfies the following three conditions. We fix a small absolute $\epsilon>0$ below and write $g(a)=(1+\log(2+a))^p$ with a sufficiently large absolute $p$.
+\begin{enumerate}
+\item Its cost from zero to zero is at most $-H$.
+\item Between all endpoints $x,y$ its correction is at least
+\[
+                     -H-Cg(H+|x|+|y|).
+\]
+The same bound holds for the sum of two consecutive corrections over the layer split anywhere, with the norm of the intermediate position added to the argument of $g$.
+\item Any two paths across the layer staying within $H^4$ of zero and each saving at least $(1-\epsilon)H$ relative to its endpoint kinetic cost meet.
+\end{enumerate}
+
+\begin{lemma}\label{pin}
+The probability of a pin is at least $p(H)/2$ for all sufficiently large $H$, uniformly over the fields.
+\end{lemma}
+
+\begin{proof}
+By convexity and~\eqref{rate}, for $H$ large and $s\ge0$,
+\begin{equation}\label{steep}
+ p(H+s)\le C H^C\exp(-cs)p(H),\qquad
+              I((1-2\epsilon)H)\ge\tfrac34 I(H)
+\end{equation}
+if $\epsilon$ is sufficiently small. For the second inequality bound the slope from above by the secant to $2H$.
+
+For fixed endpoints and cut position, the correction sum is distributed as the sum of two independent axial costs on these durations. By composition its lower tail at $-a$ is at most $p(a)$. Allowing just a subinterval and extending to the full layer at bounded cost gives a bound $2p(a-C)$, by~\eqref{powers} and independence. For the uniform version take a dyadic $N\ge H$ and bound positions by $N$. With failure at most $\exp(-N^{C_0})$, the coefficient in~\eqref{global} is at most a fixed power of $N$. Choose $C_0$ larger than the growth power in~\eqref{rate}. Durations below an inverse power of $N$ can then be omitted at error one in the correction. On the remaining set use the H\"older modulus and a finer inverse power mesh to approximate the corrections at error one. For a split with an omitted piece keep the other as a subinterval. This uses only polynomially many tests. By~\eqref{steep} the total failure of condition~2 on summing over the dyadic ranges of $H$ plus the position norms is $o(p(H))$.
+
+For condition~3 apply the first disjoint occurrence comparison of~\cite[Lemma~3.3]{B}. The failure probability is at most the square of the probability of some correction below $-(1-3\epsilon/2)H$ in the ball of radius $H^4+1$ on a subinterval. By the same net argument and~\eqref{steep}, this square is at most
+\[
+         \big(\exp(-H^{C_0})+CH^C\exp(-3I(H)/4)\big)^2=o(p(H)).
+\]
+Intersect with condition~1.
+\end{proof}
+
+\subsection{Two fast layers}\label{two}
+
+Let $J_-,J_+$ be the intervals of length $1/8$ centered at $-1/2,1/2$. Impose a pin of size $H$ in the units of each. Off these two intervals within $[-2,2]$, require the coefficient in~\eqref{global} on each of the three complementary intervals to be bounded by a fixed large constant. By independence this event has probability at least $c_H>0$, uniformly in the field. Write $b=q(1/8)\asymp1$.
+
+Take any trip with start time in $[-3/2,-3/4]$, end time in $[3/4,3/2]$, and endpoints of norm at most $H^{1/4}$. It can use the two zero-to-zero crossings at a total cost including connections of at most
+\begin{equation}\label{route}
+                       -2bH+C H^{1/2}.
+\end{equation}
+For a path within one of optimal, split at the ends of the pins and at any one additional time. If $M$ denotes the largest norm among the nodes, the kinetic sum $K$ and the total action $\act$ satisfy
+\begin{equation}\label{nodes}
+  K\ge c M^2-C H^{1/2},\qquad
+           \act\ge K-2bH-C g(H+M).
+\end{equation}
+Increase $p$ to include the ordinary intervals. Thus $M\le C H^{1/4}$, and each pin crossing saves at least $(1-\epsilon)bH$, since otherwise the lower bound gains $\epsilon bH$ up to the logarithmic error, contradicting~\eqref{route}. Both pins therefore give meetings with a single reference geodesic from zero to zero on $[-3/4,3/4]$. For that trip the terms $C H^{1/2}$ can both be replaced by constants, so its positions have norm at most $C g(H)^{1/2}$.
+
+\begin{proof}[Proof of Theorem~\ref{C}]
+Use spatial stationarity to sample the two equal endpoints $z$ uniformly from the unit disk, subtracting $z$ from the resulting midpoint. For a fixed field the set of possible middle positions before subtraction has cardinality $N$ with bounded second moment by Proposition~\ref{count}. Thus for every Borel set $A$ the chance that $Y$ belongs to $A$ is at most $\E N$ times $|A|/\pi$. This proves existence of a bounded density.
+
+For a sharper estimate take $A$ in a unit square at distance $R\ge10$ from zero. The same proof gives
+\[
+            \PP\{Y\in A\}\le C |A|\,\PP(\err_R)^{1/2},
+\]
+where $\err_R$ is the event of any trip between the allowed endpoints reaching that square enlarged by one at time zero. By the kinetic cost this requires either a full trip cost at least $c R^2$ or a correction of a half trip at most $-c R^2$. The latter event has probability at most $C\exp(-c I(R^2))$ by~\eqref{rate}, using the same polynomial nets as for Lemma~\ref{pin}.
+
+For the former event, put $H=R^2$ and choose $s$ with $q(s)/s=H$ as in Section~\ref{fast}, so $1/s\asymp I(H)$. For large $H$ split the duration two into $j=\lfloor 1/(Ms)\rfloor$ equal steps, where $M$ is a large fixed number. By~\eqref{powers},
+\[
+                     j q(2/j)\le C M^{\beta-1} H .
+\]
+For a fixed endpoint $z$, staying at $z$ at all cuts gives a sum of independent costs with exponential norms at most $C q(2/j)$. Thus the chance of a cost at least $cH/2$ is at most $C\exp(-c' j)$ by exponential Markov, choosing $M$ first. Use a polynomial net in $z$ as above. This proves the upper density bound.
+
+For the lower bound allow both endpoints to have norm up to $c_1\sqrt H$ in the two-pin argument. The $CH^{1/2}$ errors in~\eqref{route} and~\eqref{nodes} become $C(1+c_1^2 H)$. Choosing $c_1$ small preserves the fast crossings. The bound $C g(H)^{1/2}$ on the position of the reference trip is unchanged. Choose $H=C_1(1+R)^2$, with $C_1$ sufficiently large. On the pin event call the common middle position $Y_*$. For all $z\in Y_*-A$ the endpoints $(z,z)$ are allowed and the shifted midpoint belongs to $A$. Sampling $z$ uniformly in the new endpoint disk gives the lower bound
+\[
+                       c |A| H^{-1} p_{1/8}(H)^2 ,
+\]
+where $p_{1/8}$ is the fast probability in the units of $1/8$. The corresponding rate at $H$ is $\tfrac18 I(8bH)$ with $b=q(1/8)$. Apply~\eqref{rate} and doubling. The same argument for bounded $R$ proves the assertion everywhere up to a null set. Finally, $q(s)=s^{\chi+o(1)}$ as $s\downarrow0$ gives $I(H)=H^{1/(1-\chi)+o(1)}$ by the choice of $s$.
+\end{proof}
+
+In particular the middle position for the prescribed zero pair lies in $B(0,r)$ with probability at least $cr^2$, $0<r\le1$.
+
+\section{How many positions remain competitive?}\label{near}
+
+For two fixed endpoints $x,y$ and times $-d,d$ put
+\[
+           F(z)=D_{-d,0}(x,z)+D_{0,d}(z,y).
+\]
+We need to count possible positions $z$ when only \emph{local} comparisons of $F$ are known. The permitted errors in these comparisons depend on the comparison radius.
+
+\begin{proposition}\label{compet}
+Fix $a,b>0$, take $L$ large and $L^{-b}\le r_0\le1$, and use radii $r=1,1/2,\ldots$ down to $r_0$, including $r_0$ itself. Choose $t_r\in(0,1]$ with $w(t_r)=r$. Consider, separately for each pair of endpoints of norm at most $B\ge1$ at times $-1,1$, the set of points $z\in B(0,B)$ satisfying
+\begin{equation}\label{compettest}
+              F(z)\le \inf_{z'\in B(z,4r)} F(z')+q(t_r)L^{-a}
+                              \qquad\text{for every }r .
+\end{equation}
+For $B$ fixed, the number of grid squares of side $r_0$ meeting the \emph{union} of these sets has bounded expectation. More generally if $B\le\Logg(L)^b$ the expectation is at most $C(1+B)^C$, with constants depending on $a,b$.
+\end{proposition}
+
+The admissible $t_r$ exist by continuity. The proof has two parts. We first count for a finite set of pairs that can be chosen from the outer time layers. Proposition~\ref{count} will then allow a continuum of pairs.
+
+\subsection{Detecting curvature of a path}\label{bend}
+
+Take a unit time interval. On a fixed subinterval of positive length, form a grid of $m$ equal steps of length $\ell$. A bend of a path at an interior node $s$ means
+\begin{equation}\label{hat}
+       |(2X_s-X_{s-\ell}-X_{s+\ell})\cdot e_i|/\ell
+                          \ge m^{-C_1}
+\end{equation}
+for one of the two coordinates. This is the size of the first derivative in~\eqref{sh} for a triangular shift with unit height in that coordinate, supported on $[s-\ell,s+\ell]$.
+
+\begin{lemma}\label{bends}
+For fixed sufficiently large $C_1$, the probability that a geodesic on the subinterval with endpoint norms at most $M\ge1$ has no bend is at most
+\[
+                                C M^C m^C\exp(-cm).
+\]
+\end{lemma}
+\begin{proof}
+In units of one step, with probability bounded below, no geodesic over two steps with endpoints in small balls about zero has middle position in the same small ball. Indeed there is a uniform positive probability of a strict improvement over the midpoint zero for the zero-to-zero trip. Otherwise take a compact limit of normalized fields by~\eqref{global} and the modulus following it. With probability one zero is then an optimal midpoint. By affine invariance and continuity the midpoint of every chord is optimal.
+
+To see the contradiction let $S_1,S_2$ be the two independent corrections on successive steps. For $z=(x+y)/2$ this optimality gives
+\[
+  S_1(x,z)-S_1(x,z')+S_2(z,y)-S_2(z',y)\le |z-z'|^2 .
+\]
+The two differences are centered. By conditioning, the expected absolute value of either is at most $2|z-z'|^2$. Subdivide the segment and sum, varying $y$ to keep $x$ fixed for the first difference. Thus the correction is constant in the final position and likewise in the initial position. Spatial mixing makes the constant deterministic. For clarity, in each approximating field one may confine two translated unit trips to disjoint large balls with uniformly small error by~\eqref{global}. Pass the decorrelation bound for bounded continuous tests to the limit. The unit variance passes by uniform integrability, a contradiction. Compactness and continuity now give the assertion for small balls, uniformly. A prescribed affine trajectory through the three times may be added by invariance.
+
+Without a bend the positions at all grid times are within $C m^2\ell m^{-C_1}$ of a single affine function, by summing second differences. Take $C_1$ large compared with the powers in~\eqref{powers}. Cover the possible endpoint pairs of this affine function by nets of a sufficiently small mesh times $w(\ell)$. For each of the $C M^C m^C$ choices, the independent tests on disjoint double steps forbid the trajectory except with probability $C\exp(-cm)$. This proves the lemma.
+\end{proof}
+
+\subsection{The cost of a bend}\label{bendprice}
+
+Work in a layer $[-1,1]$ in its present units. Give the pair of endpoints of a path in that layer an arbitrary continuous price, and minimize price plus action among paths in a fixed closed ball, with or without the additional constraint that the position at time zero be in a fixed closed set. Denote the minimum by $V$. Put the grid of Lemma~\ref{bends} on $[-3/4,-1/4]$. Call a minimum regular if it is realized by a path with a bend there and distance at least one from the boundary of the ball throughout the layer.
+
+\begin{lemma}\label{discount}
+Uniformly in the price and the constraints, for $b>0$ and $t\in\R$,
+\begin{equation}\label{discountineq}
+ \PP\{t-b\le V\le t,\ V\text{ regular}\}
+                   \le C m^C b\,\PP\{V<t-b\}
+             \qquad(0<b<c m^{-C}).
+\end{equation}
+In particular the left side is at most $C m^C b$ for all $b>0$. The estimates hold conditional on the time exterior and on the data of actions avoiding a strictly larger concentric open ball, when the price and $t$ are given by those data.
+\end{lemma}
+
+\begin{proof}
+For the conditional assertion use independence of the action data, then prove the ordinary estimate with fixed price and $t$. Fix a grid node, coordinate and sign of the triangular shift so that the derivative on a witnessing minimizer is at most $-m^{-C_1}$. On shifting by $\theta>0$ its total changes by at most
+\[
+                            -\theta m^{-C_1}+\theta^2/\ell .
+\]
+The three constrained positions at $-1,0,1$ are unchanged and the margin preserves admissibility up to height one. For $\theta$ between $4 b m^{C_1}$ and $\ell m^{-C_1}/2$ this gives a total strictly below $t-b$. Take the positive multiples of $4 b m^{C_1}$ in this interval. In the case $b<c m^{-C}$ there are at least $c m^{-C'}/b$ of them. The images of the indicated event under these shifts are pairwise disjoint. Indeed the difference of two heights again has the stated effect on a witness at the smaller parameter, using the group property of the shifts. All the images lie in $\{V<t-b\}$ and have the same probability. Summing and then summing over at most $4m$ choices proves~\eqref{discountineq}.
+\end{proof}
+
+\subsection{Many simultaneous comparisons}\label{many}
+
+First take $d=1/2$ and a list of at most $L^{C_2}$ pairs of endpoints of norm at most $\Logg(L)^{C_2}$, measurable outside the layer $[-1/8,1/8]$. The following claim holds with high probability. For each pair, the number of $r_0$-squares needed for~\eqref{compettest} is at most $C(1+B)^2$. Throughout, if a list exceeds the stated bound we can truncate it using the exterior data.
+
+Fix a radius $r$ in the test. Use a short layer $[-u,u]$ where
+\[
+                 u=t_r L^{-\gamma},\qquad 0<\gamma< a/(2\beta).
+\]
+We have $q(t_r)L^{-a}\le C L^{-a/2}q(u)$, $u\ge L^{-C}$ for large $L$, and $w(u)\le C r L^{-\gamma(1+\alpha)/2}$. Choose $\eta>0$ so small that
+\begin{equation}\label{choice}
+                    4\eta<\min\{\gamma(1+\alpha)/2,\ a/4\}.
+\end{equation}
+Tile space by closed squares of side $\delta=r L^{-\eta}$. For a square $Q$ meeting the region of interest, minimize $F$ over $Q$. Use the following restricted version $V_Q$ of this minimum. During $[-u,u]$ stay in the ball of radius $3\delta$ about the center of $Q$, and at zero stay in $Q$. The price consists of the two outer costs to and from the ends of the short layer.
+
+With high probability the restriction on the ball does not change any of these minima, and all are regular in units of $u$. In fact the two halves of any minimizing trip through any $z\in Q$ obey~\eqref{motion}, so on the short layer the path has the required margin in the new units. In these units all positions and endpoint ranges involved are bounded by a fixed power of $L$. Apply Lemma~\ref{bends} with $m=\lceil\Logg(L)^2\rceil$ on the negative half, which is on a geodesic. These statements are simultaneous for all endpoints in the prescribed range. We do not condition on this high probability event in applying Lemma~\ref{discount}.
+
+If $j$ squares with centers at mutual distances at least $8\delta$ each contain a point satisfying~\eqref{compettest} in a common ball of radius $r$, their minima differ pairwise by at most $q(t_r)L^{-a}$. Each of these squares lies within $4r$ of all the indicated points. Conditional on the exterior in time, the restricted minima and regularity tests for the $j$ squares are independent. Condition also on the first value, and require the remaining $j-1$ values to be regular and within $q(t_r)L^{-a}$ of it. By Lemma~\ref{discount} this has probability at most
+\[
+                            (L^{-a/3})^{j-1}
+\]
+for large $L$. There are at most $C (1+B)^2 r^{-2} L^{2\eta}$ choices of the first square and $C L^{2\eta}$ choices for each remaining one. By~\eqref{choice}, taking $j$ a sufficiently large fixed integer handles every pair on the list, all radii and any prescribed failure power. This argument needs no union over centers of the balls.
+
+On success, the qualifying positions in each ball of radius $r$ are covered by $j$ balls of radius $10\delta$. Start with $C(1+B)^2$ unit balls. After each reduction round the radius up to the nearest available testing radius, stopping if the smaller radius is at most $r_0$. Each reduction decreases the radius by a factor at least $L^{\eta/2}$ before the last rounding. There are at most $2+2b/\eta$ rounds. This proves the claim.
+
+\begin{proof}[Proof of Proposition~\ref{compet}]
+Use two geodesics joining the endpoints to a qualifying $z$ on their respective sides of zero. Their positions at $\pm 1/2$ belong to the midpoint sets for geodesics on
+\[
+                            [-3/4,-1/4],\qquad[1/4,3/4].
+\]
+The points at the ends of these two intervals have norms at most $M=C(1+B+U)^C$ by~\eqref{global} and the kinetic bound. For each integer bound $m'$ on these norms let $N_{m'}$ be the number of pairs of possible midpoints using all endpoints within this bound. These pairs are given by the time exterior of $[-1/8,1/8]$. By Proposition~\ref{count}, changing units and summing over pairs of squares, every fixed moment of $N_{m'}$ is bounded by a polynomial in $1+m'$. The midpoint norms are bounded by a polynomial in $1+m'+U$.
+
+With high probability $M\le\Logg(L)^{C'}$ and the list at this deterministic cutoff satisfies the size and position bounds of the claim, taking $C_2$ large enough. Use the claim for this list. Each $z$ still satisfies~\eqref{compettest} for its new pair, since every competitor in the inner interval can be inserted between the two cut points. Thus the number of squares in question is at most $C(1+B)^2 N_{\lceil M\rceil}$. Its expectation on this event is bounded as asserted, by Cauchy--Schwarz on the ranges of $M$ and the tail of $U$. On failure use the deterministic bound $C(1+B)^2r_0^{-2}$. This proves the proposition.
+\end{proof}
+
+\begin{corollary}\label{slack}
+Let $0<h<1/2$, and give both endpoints at times $\pm1$ norm at most $\Logg(1/h)^b$, with $b$ fixed. The probability that some path of action at most its endpoint cost plus $\Logg(1/h)^b q(h)$ visits $B(0,\Logg(1/h)^b w(h))$ at time zero is at most
+\[
+                             C_{\eps,b} h^{-\eps} w(h)^2
+\]
+for every $\eps>0$.
+\end{corollary}
+
+\begin{proof}
+Take $L=1/h$ and $r_0=L^{\delta} w(h)$ with $0<\delta<\min(1/4,\eps/3)$. For testing radii at least $r_0$ we have $t_r/h\ge c L^{2\delta/(1+\beta)}$ by~\eqref{powers}. Thus~\eqref{compettest} holds with some $a>0$ at the middle position of any such path. Translate the target center over a unit square, translating the allowed endpoint balls by the same amount. The probability is unchanged. For all translations at once take a fixed enlargement of the endpoint and middle ranges. The area of target centers that can succeed is at most $C r_0^2$ times the square count in Proposition~\ref{compet}. Integration proves the bound, absorbing powers of $\Logg(L)$.
+\end{proof}
+
+\section{Two different directions}\label{directions}
+
+We finish in units of $T$, so that all trips run from $-1$ to $1$. Write $Y_v$ for the middle position of the geodesic from $-v$ to $v$ and $H_v(\delta)=\{|Y_v|\le\delta\}$.
+
+\begin{proposition}\label{pair}
+For some $\lambda>0$, all $0<\delta\le1$ and any two prescribed slopes,
+\begin{equation}\label{pairbound}
+ \PP(H_v(\delta)\cap H_{v'}(\delta))
+        \le C\delta^2\big(\delta^2+(1+|v-v'|)^{-2-\lambda}\big).
+\end{equation}
+\end{proposition}
+
+Let $L=|v-v'|$ be sufficiently large. Choose
+\begin{equation}\label{p}
+                1<p_*<(1+\alpha)/(1-\alpha),\qquad
+                r_0=\max(\delta,L^{-p_*}).
+\end{equation}
+For a proposed common location $z$ of norm at most five we look in the cones
+\begin{equation}\label{cone}
+       |X_t-z-tv|\le L|t|/4,\qquad
+       |X_t-z-tv'|\le L|t|/4.
+\end{equation}
+The parts used will stay a positive distance from time zero. All the action data used in one cone are independent of those used in the other.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.77cm,font=\small]
+\fill[shell] (-5,2.4)--(-5,3.8)--(0,0)--(5,-2.4)--(5,-3.8)--(0,0)--cycle;
+\fill[inward!12] (-5,-2.4)--(-5,-3.8)--(0,0)--(5,2.4)--(5,3.8)--(0,0)--cycle;
+\draw[level,thin,->] (-5.35,0)--(5.65,0) node[right]{$t$};
+\draw[outward,thick] (-5,3.1)--(5,-3.1);
+\draw[inward,thick] (-5,-3.1)--(5,3.1);
+\fill[white,opacity=.82] (-1.6,-1.7) rectangle (1.6,1.7);
+\foreach \x in {-1.6,1.6} \draw[level,dashed] (\x,-1.95)--(\x,1.95);
+\draw[thick,outward] (-5,3.1) ..controls (-4,2.7) and (-2.35,1.1)..(-1.6,.93);
+\draw[thick,inward] (-5,-3.1) ..controls (-4,-2.8) and (-2,-1)..(-1.6,-1.06);
+\draw[thick,outward] (1.6,-1.05) ..controls (3,-2.05) and (3.8,-2.04)..(5,-3.1);
+\draw[thick,inward] (1.6,.86) ..controls (3,1.5) and (4,2.75)..(5,3.1);
+\fill (0,0) circle(2.5pt) node[above=2pt]{$z$};
+\node[above] at (-1.6,1.95){$-s$};
+\node[above] at (1.6,1.95){$s$};
+\node[below] at (-5,-3.8){$-1$};
+\node[below] at (5,-3.8){$1$};
+\end{tikzpicture}
+\caption{At comparison radius $r$ we omit $|t|<s$ with $s=C_0 r/L$. Each cone has room for all the comparisons within that radius. The interiors of the two time layers next to zero are never used in either test at this radius.}
+\label{fig:cones}
+\end{figure}
+
+\subsection{The test in one cone}
+
+Use the moving frame of $v$, subtracting the affine action change in~\eqref{sh}. We allow any pair of endpoints $(b,b)$ with $|b|\le3$ in this frame. For $r$ in Proposition~\ref{compet} set $s=C_0 r/L$ with $C_0$ a large fixed number, say $200$. Then
+\begin{equation}\label{short}
+             s/t_r\le C L^{-1} r^{-(1-\alpha)/(1+\alpha)}
+                        \le C L^{-c_0}
+\end{equation}
+for some $c_0>0$, by $r\le C t_r^{(1+\alpha)/2}$ and~\eqref{p}. In particular $w(s)\le C r L^{-c}$.
+
+For $y\in B(z,9r)$ put $G_{b,r}(y)$ equal to the sum of the two confined minima in the moving frame, from $b$ at $-1$ to $y$ at $-s$, and from $y$ at $s$ to $b$ at $1$. Use the cone for this slope. For $F_b(y)$ the full cost through $y$ at zero, with endpoints $(b,b)$, we claim that with high probability
+\begin{equation}\label{approx}
+         |F_b(y)-G_{b,r}(y)|\le \Logg(L)^C q(s)
+\end{equation}
+simultaneously for all the indicated positions and radii.
+
+Indeed, the unrestricted half trips and the shortened trips stay in the cone where required. At time distance $l\ge s$ from zero their distance from $y$ is at most $\Logg(L)^C w(l)$ by~\eqref{motion}, enlarging constants when $l$ is bounded below. This is $o(Ll)$ uniformly by~\eqref{short} and~\eqref{powers}. Also $9r\le 9Ll/C_0$. To compare the costs cut at $\pm 2s$, using either minimizing position to test the other trip. The short connections have kinetic cost at most $\Logg(L)^{C'} q(s)$ by the same motion estimate. Their corrections have this bound by~\eqref{global}. This proves~\eqref{approx}.
+
+Consider the following event $Q_v(z)$ using only this cone. Some $|b|\le3$ and $|y-z|\le 3r_0$ satisfy, for every comparison radius,
+\begin{equation}\label{qtest}
+          G_{b,r}(y)\le\inf_{y'\in B(z,8r)}G_{b,r}(y')
+                                      +3\Logg(L)^C q(s).
+\end{equation}
+For definiteness use countable dense rational tests on $b,y,y'$ in these balls, taking finite values on the left. On the good event in~\eqref{approx} the shortened costs coincide throughout with continuous unrestricted costs. Thus any actual middle position within $2r_0$ of $z$ for $|b|\le2$ gives $Q_v(z)$ by rational approximation. Conversely on that event any success satisfies~\eqref{compettest}, with $a>0$ small by~\eqref{short} and~\eqref{powers}, since $B(y,4r)\subset B(z,8r)$.
+
+It follows that
+\begin{equation}\label{Q}
+                             \PP(Q_v(z))\le C r_0^2 .
+\end{equation}
+Indeed, for the unrestricted comparison event translate the target by a uniform vector in a unit square and enlarge the endpoint range by two. By stationarity and Proposition~\ref{compet} its probability is at most $C r_0^2$ times a bounded expected square count. Choose the failure power in~\eqref{approx} larger than $2p_*$. The same arguments apply to $v'$, and the two events at any fixed $z$ are independent.
+
+\begin{proof}[Proof of Proposition~\ref{pair}]
+For bounded $L$ use the one-slope upper bound from Section~\ref{finite}. For large $L$ and $\delta\ge L^{-p_*}$ use the two tests with $z=0$. The probability is at most $C\delta^4$ by~\eqref{Q}, allowing a negligible error.
+
+Suppose $\delta<L^{-p_*}$. Translate both pairs of endpoints and the target by a common vector $b$ uniform on $[0,1]^2$. This leaves the probability unchanged. Use a grid of $O(r_0^{-2})$ centers $z$ within distance $r_0$ of every possible $b$, choosing one nearby center for each $b$. On joint success both tests at that center pass, except on an event of arbitrarily small polynomial probability for the entire grid. Let $N$ be the number of middle positions of the first family as $b$ varies. It has bounded moments of every order by Proposition~\ref{count}, after shifting by $tv$. For a fixed field the area of successful $b$ assigned to one center is at most $\pi\delta^2 N$. We can use the same area bound on the exceptional event, which matters when $\delta$ is very small. Thus for any fixed $j>1$ and any large $P$ the probability is bounded by
+\[
+           C_j\delta^2\big(r_0^{-2}(C r_0^4)^{1-1/j}+C_P L^{-P}\big),
+\]
+by H\"older's inequality and independence of the two tests. Take $j$ so large that $p_*(2-4/j)>2$. This proves~\eqref{pairbound}.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{A}]
+Let $\delta=\min(1,R/w(T))$ and take $M$ slopes at mutual distances at least one in the rescaled slope set. Count how many prescribed trips hit the disk of radius $\delta$. By Theorem~\ref{C} the expectation is at least $cM\delta^2$. There are at most $C j$ slopes at distance in $[j,j+1)$ from any one for integers $j\ge1$. Proposition~\ref{pair} therefore bounds the second moment by $C(M\delta^2+M^2\delta^4)$. Cauchy--Schwarz gives the desired lower probability. Taking $R$ small enough that $MR^2/w(T)^2\le1$ and using the stationary counting measure gives the lower bound on its density as well.
+\end{proof}
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{AgB} P.~Agarwal and R.~Basu, \emph{Sharp deviation bounds for midpoint and endpoint of geodesics in exponential last passage percolation}, \href{https://arxiv.org/abs/2405.18056}{arXiv:2405.18056}.
+\bibitem{ABGS} T.~Alberts, R.~Basu, S.~Groathouse and X.~Shen, \emph{Large deviations of geodesic midpoint fluctuations in last-passage percolation with general i.i.d. weights}, \href{https://arxiv.org/abs/2502.00942}{arXiv:2502.00942}.
+\bibitem{A} K.~S.~Alexander, \emph{Geodesics, bigeodesics, and coalescence in first passage percolation in general dimension}, \href{https://arxiv.org/abs/2001.08736}{arXiv:2001.08736}.
+\bibitem{BBB} M.~Bal\'azs, R.~Basu and S.~Bhattacharjee, \emph{Geodesic trees in last passage percolation and some related problems}, \href{https://arxiv.org/abs/2308.07312}{arXiv:2308.07312}.
+\bibitem{BBDH} M.~Bal\'azs, S.~Bhattacharjee, K.~Das and D.~Harper, \emph{Road layout in the KPZ class}, \href{https://doi.org/10.1007/s10955-025-03460-7}{J. Stat. Phys. (2025)}.
+\bibitem{BHS} R.~Basu, C.~Hoffman and A.~Sly, \emph{Nonexistence of bigeodesics in integrable models of last passage percolation}, \href{https://arxiv.org/abs/1811.04908}{arXiv:1811.04908}.
+\bibitem{Dau} D.~Dauvergne, \emph{The 27 geodesic networks in the directed landscape}, \href{https://arxiv.org/abs/2302.07802}{arXiv:2302.07802}.
+\bibitem{DEP} B.~Dembin, D.~Elboim and R.~Peled, \emph{Coalescence of geodesics and the BKS midpoint problem in planar first-passage percolation}, \href{https://doi.org/10.1007/s00039-024-00672-z}{Geom. Funct. Anal. 34 (2024), 733--797}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{D} \emph{Where two trips cross a plane}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/0c6fa562d6a95608e47fa524fd2e9b1379772716/papers/delta-v1/delta.pdf}{Companion manuscript, version~1}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{H} \emph{How often is passage unusually fast? A logarithmic error in the lower large deviation estimate}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/89277610d6f2b9687539396ee88d0c9e99040963/papers/halves-v1/halves.pdf}{Companion manuscript, version~1}.
+\bibitem{Sw} \emph{Local changes in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/6cce8629306457bc667f1b102eb0b55c3dbc573e/papers/switches-v1/switches.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

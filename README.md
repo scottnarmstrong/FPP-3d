@@ -12,6 +12,7 @@ The [Lean project](lean/README.md) records the [approved interval theorem](lean/
 
 ## Reading guide
 
+- [Midpoints](papers/midpoints-v1/midpoints.pdf) counts which directions can send a geodesic through a small disk in a directed scaling limit. For a unit disk and all bounded slopes it gives the reciprocal variance up to constants, excluding doubly infinite geodesics in those limits.
 - [Facets](papers/facets-v1/facets.pdf) proposes that inside any facet the fluctuations grow more slowly than every positive power. With the counting lower bound, this excludes two-dimensional flat patches on the cubic lattice. A flat segment remains possible under this argument.
 - [Fans](papers/fans-v1/fans.pdf) proposes a variational formula for slow passage in the smooth isotropic model. It relates the probabilities of a delay and a saving of the same size, and gives a numerical test for the fluctuation exponent from the costs of delaying a point trip and imposing a slope.
 - [Routes](papers/routes-v1/routes.pdf) proposes a sharp probability of early arrival, including the periodic factor for discrete times, and analyticity and positive curvature of the rate. It applies to useful lattice laws bounded away from zero in every dimension $d\ge2$.
@@ -41,6 +42,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Midpoints v1](papers/midpoints-v1/midpoints.pdf) | [TeX](papers/midpoints-v1/midpoints.tex) · [OTS](papers/midpoints-v1/midpoints.pdf.ots) · [Report](papers/midpoints-v1/report.json) | 2026-12-15 01:31:05 | Pending |
 | [Facets v1](papers/facets-v1/facets.pdf) | [TeX](papers/facets-v1/facets.tex) · [OTS](papers/facets-v1/facets.pdf.ots) · [Report](papers/facets-v1/report.json) | 2026-12-15 00:47:07 | Pending |
 | [Fans v1](papers/fans-v1/fans.pdf) | [TeX](papers/fans-v1/fans.tex) · [OTS](papers/fans-v1/fans.pdf.ots) · [Report](papers/fans-v1/report.json) | 2026-12-15 00:14:57 | Pending |
 | [Routes v1](papers/routes-v1/routes.pdf) | [TeX](papers/routes-v1/routes.tex) · [OTS](papers/routes-v1/routes.pdf.ots) · [Report](papers/routes-v1/report.json) | 2026-12-14 23:45:05 | Pending |
@@ -71,6 +73,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+3d04927da0dfca447b1cb8401ff124dc8db0e6ae7a69af30d5e08552c204371b  papers/midpoints-v1/midpoints.pdf
 ca19e49a4468c08a591d12bee4ee9f80bdda1becaabc0188f855d2243ef8adf7  papers/facets-v1/facets.pdf
 7dc4086177310c5a2ebf9d60ba185aaa0cbbacbe75072a716ec4d0b5dbcb9e27  papers/fans-v1/fans.pdf
 5ec90077d2c7092022790c866b7ecdc1aaeaafb8be7211253a1bd76f036b18d6  papers/routes-v1/routes.pdf
