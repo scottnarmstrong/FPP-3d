@@ -53,8 +53,8 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 |---|---|---|---|
 | [Forks v1](papers/forks-v1/forks.pdf) | [TeX](papers/forks-v1/forks.tex) · [OTS](papers/forks-v1/forks.pdf.ots) · [Report](papers/forks-v1/report.json) | 2026-12-15 06:05:53 | Pending |
 | [Pairs v1](papers/pairs-v1/pairs.pdf) | [TeX](papers/pairs-v1/pairs.tex) · [OTS](papers/pairs-v1/pairs.pdf.ots) · [Report](papers/pairs-v1/report.json) | 2026-12-15 05:12:09 | Pending |
-| [Flux v1](papers/flux-v1/flux.pdf) | [TeX](papers/flux-v1/flux.tex) · [OTS](papers/flux-v1/flux.pdf.ots) · [Report](papers/flux-v1/report.json) | 2026-12-15 04:50:45 | Pending |
-| [Tangent v1](papers/tangent-v1/tangent.pdf) | [TeX](papers/tangent-v1/tangent.tex) · [OTS](papers/tangent-v1/tangent.pdf.ots) · [Report](papers/tangent-v1/report.json) | 2026-12-15 04:26:38 | Pending |
+| [Flux v1](papers/flux-v1/flux.pdf) | [TeX](papers/flux-v1/flux.tex) · [OTS](papers/flux-v1/flux.pdf.ots) · [Report](papers/flux-v1/report.json) | 2026-12-15 04:50:45 | 980236 |
+| [Tangent v1](papers/tangent-v1/tangent.pdf) | [TeX](papers/tangent-v1/tangent.tex) · [OTS](papers/tangent-v1/tangent.pdf.ots) · [Report](papers/tangent-v1/report.json) | 2026-12-15 04:26:38 | 980236 |
 | [Holes v1](papers/holes-v1/holes.pdf) | [TeX](papers/holes-v1/holes.tex) · [OTS](papers/holes-v1/holes.pdf.ots) · [Report](papers/holes-v1/report.json) | 2026-12-15 03:41:22 | 980230 |
 | [Spectrum v1](papers/spectrum-v1/spectrum.pdf) | [TeX](papers/spectrum-v1/spectrum.tex) · [OTS](papers/spectrum-v1/spectrum.pdf.ots) · [Report](papers/spectrum-v1/report.json) | 2026-12-15 03:25:10 | 980230 |
 | [Budget v1](papers/budget-v1/budget.pdf) | [TeX](papers/budget-v1/budget.tex) · [OTS](papers/budget-v1/budget.pdf.ots) · [Report](papers/budget-v1/report.json) | 2026-12-15 02:46:34 | 980223 |
