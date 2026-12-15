@@ -124,7 +124,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
 | [Palm v1](papers/palm-v1/palm.pdf) | [TeX](papers/palm-v1/palm.tex) · [OTS](papers/palm-v1/palm.pdf.ots) · [Report](papers/palm-v1/report.json) | 2026-12-15 18:13:06 | Pending |
-| [Slice v1](papers/slice-v1/slice.pdf) | [TeX](papers/slice-v1/slice.tex) · [OTS](papers/slice-v1/slice.pdf.ots) · [Report](papers/slice-v1/report.json) | 2026-12-15 17:52:07 | Pending |
+| [Slice v1](papers/slice-v1/slice.pdf) | [TeX](papers/slice-v1/slice.tex) · [OTS](papers/slice-v1/slice.pdf.ots) · [Report](papers/slice-v1/report.json) | 2026-12-15 17:52:07 | 980307 |
 | [Ports v1](papers/ports-v1/ports.pdf) | [TeX](papers/ports-v1/ports.tex) · [OTS](papers/ports-v1/ports.pdf.ots) · [Report](papers/ports-v1/report.json) | 2026-12-15 16:56:08 | 980300 |
 | [Inside v1](papers/inside-v1/inside.pdf) | [TeX](papers/inside-v1/inside.tex) · [OTS](papers/inside-v1/inside.pdf.ots) · [Report](papers/inside-v1/report.json) | 2026-12-15 16:05:19 | 980298 |
 | [Typical v1](papers/typical-v1/typical.pdf) | [TeX](papers/typical-v1/typical.tex) · [OTS](papers/typical-v1/typical.pdf.ots) · [Report](papers/typical-v1/report.json) | 2026-12-15 15:15:50 | 980292 |
