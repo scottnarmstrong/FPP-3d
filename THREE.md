@@ -2,6 +2,23 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## When two profiles suffice
+
+[Pairs v1](papers/pairs-v1/pairs.pdf) gives two proposed criteria for the smooth isotropic Gaussian metric. Theorem A starts with convergence in distribution of $(\tau_n-\mathbb E\tau_n)/a_n$, where $a_n$ is the standard deviation of the axial time $\tau_n$. It would imply $a_{tn}/a_n\to t^\chi$ at every fixed $t>0$, with the same conclusion for the mean excess. The fast tail of the limiting standardized variable would have negative logarithm regularly varying with index $1/(1-\chi)$. The value $7/29$ would give $29/22$ here.
+
+Theorem B uses the two relative profiles in the same realization
+
+$$
+\mathcal H_n(x)=\frac{\tau(0,(n,\sqrt{na_n}\,x))-\tau_n}{a_n},
+\qquad \mathcal H_{2n}(x).
+$$
+
+Their joint convergence in finite-dimensional distributions would be equivalent to convergence of the entire metric in the directed coordinates of [Pulses](papers/pulses-v1/pulses.pdf). No ratio between the two normalizations is given in advance. This still leaves open convergence of either input and the numerical value of the exponent.
+
+Theorem C characterizes a limit by its transitions from one initial profile at a time. It follows the exchange method of [Dauvergne and Zhang](https://arxiv.org/abs/2412.13032) in one transverse dimension. With two transverse coordinates the proof uses independent random labels for the short time intervals. In this way incompatible pairs of incoming profiles can be counted in one common field using the first meeting argument of [Braids](papers/braids-v1/braids.pdf). Page 3 explains why the transition law alone can fail for a general cost matrix.
+
+The [finite checks](checks/pairs.py) compare 63 pairs of output laws for the matrix example and check 40 derivative identities, 424 strict assignments and 99 scale choices. The probability estimates and limiting arguments are separate manuscript proofs.
+
 ## The error in the quadratic height equation
 
 [Flux v1](papers/flux-v1/flux.pdf) studies the directed limits of [Pulses](papers/pulses-v1/pulses.pdf). Evolve the current height profile for a short time $h$ in an independent copy of the field and average the result. The predicted height decrease per unit time has a representation as a mean of squared gradients in the Hopf–Lax formula, with a deterministic subtraction. After adding a smooth function $\psi$ to the height $H$, its weak limit changes by $\nabla\psi\cdot\nabla H+|\nabla\psi|^2/2$.

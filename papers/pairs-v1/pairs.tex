@@ -1,0 +1,795 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={When two height profiles determine a directed metric}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small When two height profiles determine a directed metric}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\W}{\mathcal W}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\Dya}{\mathcal I}
+\newcommand{\pp}{\mathsf P}
+\newcommand{\ee}{\mathsf E}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\Logg}{\mathcal L}
+\newcommand{\Hd}{\dim_{\mathrm H}}
+\newcommand{\Pd}{\dim_{\mathrm P}}
+\newcommand{\bdim}{\dim_{\mathrm B}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\Dsc}[1]{D^{[#1]}}
+\newcommand{\law}{\overset{\mathrm{law}}=}
+\newcommand{\Lipn}{\mathrm{Lip}}
+\newcommand{\nrm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\GA}{\mathsf A}
+\newcommand{\GB}{\mathsf B}
+\newcommand{\Zs}{\mathsf Z}
+\newcommand{\pf}{\mathsf P}
+\newcommand{\prof}{\mathcal H}
+\newcommand{\Tr}{\mathsf T}
+\newcommand{\Fut}{\mathsf F}
+\newcommand{\Falt}{\widetilde{\mathsf F}}
+\newcommand{\iso}{\mathfrak D}
+\newcommand{\pmin}{\varphi}
+\newcommand{\disc}{\mathcal J}
+\newcommand{\disci}{\mathsf J}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\LL}{L_h}
+\newcommand{\q}{q_h}
+\newcommand{\w}{w_h}
+\newcommand{\pht}{\Phi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE When two height profiles determine a directed metric\par}
+\end{center}
+\begin{abstract}
+Consider the passage times from one origin to two parallel planes at distances $n$ and $2n$ in a smooth isotropic random metric on $\mathbb R^3$. Subtract the time to the center of each plane and scale each profile separately. Joint convergence of these two functions would imply convergence of the entire directed metric, with its coupling over all sources, destinations and times. Even convergence of a single standardized passage time would imply regular variation of its standard deviation. We give these criteria using proposed results in companion manuscripts. Following Dauvergne and Zhang, we exchange short intervals between two candidate fields. Randomizing the order of the exchanges lets us count exceptional intervals in one field, without a spatial ordering of the competing paths. The convergence hypotheses themselves remain open.
+\end{abstract}
+\tableofcontents
+
+\section{Two observations of growth}\label{intro}
+
+In $\R\times\R^2$, let $\tau$ be passage time for the arclength density $\sigma(f*\W)$, where $\W$ is white noise. Take $f$ smooth, nonnegative, radial, supported in the unit ball with positive integral. Take $\sigma$ positive, bounded and bounded away from zero with two bounded continuous derivatives and $\sigma'$ of one strict sign. Normalize the time constant to one. For real $n>0$ put
+\[
+  \tau_n=\tau(0,ne_1),\qquad a_n=\svar{\tau_n},
+     \qquad m(n)=\E\tau_n-n,\qquad \ell_n=\sqrt{na_n}.
+\]
+We consider two questions. Does $a_n$ have an exponent? Is there a unique law describing simultaneous fluctuations between \emph{all} pairs of points in the scaling window? We reduce the first to a sufficient condition involving a single random variable, and the second to a necessary and sufficient condition involving two random functions.
+
+\begin{main}\label{scalar}
+Suppose that
+\begin{equation}\label{standard}
+          X_n=\frac{\tau_n-\E\tau_n}{a_n}\ \Longrightarrow\ X .
+\end{equation}
+Then for some $0<\chi<1/3$ and every $u>0$,
+\begin{equation}\label{regular}
+   \lim_{n\to\infty}\frac{a_{un}}{a_n}
+      =\lim_{n\to\infty}\frac{m(un)}{m(n)}=u^\chi .
+\end{equation}
+Moreover $F(v)=-\log\PP(X\le-v)$ varies regularly at infinity with index $1/(1-\chi)$.
+\end{main}
+
+In particular $a_n=n^{\chi+o(1)}$. If the conjecture $\chi=7/29$ of Oliveira~\cite{O} holds here, the predicted power in the fast tail is $29/22$. The proof will use the same tail at an arbitrary duration. The comparison must keep track of the mean, since the centering in~\eqref{standard} has removed it from the observations.
+
+Write the relative height on a plane and the directed field as
+\begin{align}
+  \prof_n(x)&=\frac{\tau(0,(n,\ell_n x))-\tau_n}{a_n},
+                                               \label{pair}\\
+  D^n_{s,t}(x,y)&=\frac{\tau((ns,\ell_n x),(nt,\ell_n y))-n(t-s)}{a_n}
+                                    \qquad(s<t).               \label{field}
+\end{align}
+All function spaces below carry the topology of local uniform convergence, in~\eqref{field} away from $s=t$. Convergence is in law. The two profiles in the next theorem are observed in the \emph{same} realization.
+
+\begin{main}\label{full}
+The following are equivalent.
+\begin{enumerate}
+\item The pair $(\prof_n,\prof_{2n})$ converges in finite-dimensional distributions.
+\item The field $D^n$ converges.
+\end{enumerate}
+Under either condition,~\eqref{standard} and~\eqref{regular} hold. With $\xi=(1+\chi)/2$, the limit satisfies, jointly in all arguments for each $u>0$,
+\begin{equation}\label{ss}
+      \big(D_{us,ut}(u^\xi x,u^\xi y)\big)\law
+                   \big(u^\chi D_{s,t}(x,y)\big).
+\end{equation}
+The joint law of the two limiting relative profiles determines $\chi$ and the law of $D$, also across different models in the class.
+\end{main}
+
+In~\eqref{pair} both the horizontal and vertical units are set separately on the two planes. No limiting ratio of the two units is required as input. The number two in Theorem~\ref{full} can be replaced by any fixed number greater than one.
+
+The main step is a uniqueness result for subsequential limits. Write $\iso$ for these limits, allowing any fixed original model as above. Each member is a limit along a sequence in \emph{one} model. For a finite list of sites $z_i\in\R^2$ and prices $b_i\in\R$ write
+\begin{equation}\label{transition}
+        \Tr_t^D(z,b)(y)=\min_i\{b_i+D_{0,t}(z_i,y)\}.
+\end{equation}
+In asking for its law we ask for the distribution of a random continuous function of $y$ for a \emph{single} choice of $(z,b)$ at a time.
+
+\begin{main}\label{kernel}
+Suppose $D,\widetilde D\in\iso$. Either of the following hypotheses implies equality in law of the two full fields.
+\begin{enumerate}
+\item For every $t>0$ and every finite input,~\eqref{transition} has the same law for both fields.
+\item For some $h_j\downarrow0$, for each $j$ the pair
+\[
+                \big(D_{0,1}(0,\cdot),D_{0,1+h_j}(0,\cdot)\big)
+\]
+has the same law for both fields.
+\end{enumerate}
+\end{main}
+
+\paragraph{Why a coupling argument is needed.}
+For a finite example, use two sites in discrete time. On each step independently take the matrix of costs
+\[
+                        \begin{pmatrix}
+                           a&3+b\\3+c&d
+                        \end{pmatrix}
+\]
+with $(a,b,c,d)$ uniform on the binary vectors of even parity in one model, odd parity in the other. The matrices have different laws. Yet every prescribed initial vector $g$ gives the same output law in both models. When $g_1\le g_2$, the entry $3+c$ cannot affect the output minimum in column one. In the other order the entry $3+b$ cannot affect the output in column two. Any three digits have the same joint law. By iteration all the observations in time from a single starting vector agree in law. Thus equality of the transitions alone, without further hypotheses on the metric, need not determine how different initial conditions evolve together.
+
+\paragraph{Related work and plan.}
+Dauvergne and Zhang~\cite[Theorem~1.1]{DZ} characterize the directed landscape from the KPZ fixed point in one transverse dimension. We follow their passage from one source to general initial conditions and their exchange of short time intervals. In particular we use their idea that one initial condition can serve several trips where the incoming heights agree up to constants. Here there are two transverse dimensions. Our candidates already have composition, locality and quantitative estimates on paths. We do not have the one-dimensional description of the stationary coupling used in~\cite{DZ}.
+
+We first prove Theorem~\ref{scalar} from the large deviation estimate of~\cite{H}. Section~\ref{recover} then deduces Theorem~\ref{full} subject to Theorem~\ref{kernel} and an initial condition lemma. For comparison,~\cite[Theorem~C]{S} uses a whole sheet with both endpoints variable. In Section~\ref{wells} we use rare fast trips to produce the initial conditions.
+
+The rest of the paper proves Theorem~\ref{kernel}. A difficulty with exchanging the intervals in order is that the field under examination then depends on the interval. We give each interval an independent label with the same bias, and differentiate with respect to the bias. Now, for each fixed bias, the cost of all exceptional intervals can be counted in a single field. The key estimate is that the expected number of relevant approaches with two still disjoint histories grows more slowly than any power of the reciprocal mesh size. We use the method of marking a first meeting from~\cite[\S8]{B} and the local comparison argument of~\cite[\S5]{Mi}. We give the details for these mixtures and for different destinations. Neither Theorem~\ref{scalar} nor Theorem~\ref{full} proves convergence of its input.
+
+\section{A test using one random variable}\label{tails}
+
+\subsection{Inputs on a single field}
+From~\cite[Theorems~A--B]{Pu}, the laws in~\eqref{field} are tight as $n\to\infty$ and all fixed moments at positive time gaps pass to each subsequential limit $D$. Write
+\[
+  Z_t=D_{0,t}(0,0),\qquad q_t=\svar{Z_t},\qquad
+  m_t=\E Z_t,\qquad w_t=\sqrt{tq_t}.
+\]
+In particular $q_1=1$. The functions $q_t,m_t$ are continuous and strictly positive. For positive constants $c,C$ and exponents $0<\alpha<\beta<1/3$,
+\begin{equation}\label{powers}
+ c(t/s)^\alpha\le q_t/q_s\le C(t/s)^\beta
+        \quad(0<s\le t),\qquad m_t\asymp q_t.
+\end{equation}
+The corresponding bounds hold for $a_n,m(n)$ at all large distances. The change to units of $r$ given by
+\begin{equation}\label{units}
+        \Dsc r_{s,t}(x,y)=q_r^{-1}D_{rs,rt}(w_r x,w_r y)
+\end{equation}
+keeps the law in the family of limits for the original model. Indeed use distances $rn$ along the same subsequence. Constants below can be chosen uniformly over the limits for a fixed finite collection of original models, also in these new units.
+
+The field has independent stationary time layers, composes by minimization at each cut and has the same law under time reversal with endpoint interchange. Its correction
+\begin{equation}\label{cor}
+             S_{s,t}(x,y)=D_{s,t}(x,y)-\kin_{t-s}(x,y),
+      \qquad \kin_u(x,y)=\frac{|x-y|^2}{2u}
+\end{equation}
+is invariant in law under spatial translation by an affine function of time. We give more of the geometric inputs in Section~\ref{wells}.
+
+We use the following fast-tail estimate of~\cite[\S4]{H}, in the form of~\cite[\S2.2]{Mi}. With
+\[
+              I_D(v)=\lim_{T\to\infty}-\frac1T\log\PP(Z_T\le-Tv)
+\]
+we have for $v\ge1$
+\begin{equation}\label{tail}
+ \begin{split}
+  0\le -\log\PP(Z_1\le-v)-I_D(v)&\le C\log(2+v),\\
+         c v\le I_D(v)&\le C v^C,\qquad I_D(2v)\le C I_D(v).
+ \end{split}
+\end{equation}
+The function $I_D$ is convex with $I_D(0)=0$. Under~\eqref{units},
+\begin{equation}\label{ratechange}
+                   I_{\Dsc t}(v)=t I_D(v q_t/t).
+\end{equation}
+In particular bounded translations of a large argument of $I_D$ give a relative error $O(1/v)$ by convexity and doubling. To see this, bound the slope throughout $[v/2,3v/2]$ by $2I_D(2v)/v$.
+
+\subsection{The multiplicative and additive terms}
+
+\begin{proof}[Proof of Theorem~\ref{scalar}]
+Along any subsequence giving a limit $D$, the hypothesis at distances $tn$ gives for every $t>0$
+\[
+                          Z_t\law m_t+q_t X .
+\]
+Write $I=I_D$. Applying~\eqref{tail} to~\eqref{units} yields
+\begin{equation}\label{F}
+        F(v)=t I\big((v q_t-m_t)/t\big)+O_t(\log v).
+\end{equation}
+For $t=1$ this gives $F(v)\sim I(v)$. Hence with $\lambda_t=q_t/t$,
+\[
+                 \lim_{v\to\infty}\frac{I(\lambda_t v)}{I(v)}
+                                      =\frac1t .
+\]
+The continuous function $\lambda_t$ runs from infinity to zero by~\eqref{powers}. Thus the ratio has a limit at every multiplier. This limit is positive, multiplicative and nondecreasing. Taking logarithms gives a monotone additive function on the logarithmic axis, so the limit is a power with exponent $b$. We obtain $\lambda_t^b=1/t$ and
+\begin{equation}\label{qpower}
+                 q_t=t^\chi,\qquad \chi=1-1/b.
+\end{equation}
+In particular $\alpha\le\chi\le\beta$. The exponent $b$ is common to all limits since $F$ is common. This proves regular variation of $F$.
+
+To keep the neglected translation, use the affine maps
+\[
+ \pmin_t(x)=\lambda_t x+c_t,\qquad c_t=(m_1 q_t-m_t)/t.
+\]
+At $v=x+m_1$,~\eqref{F} gives
+\[
+                   I(\pmin_t(x))=I(x)/t+O_t(\log x).
+\]
+Apply this twice, at fixed $s,t$, and compare to the formula at $st$. The two arguments $\pmin_s(\pmin_t(x))$ and $\pmin_{st}(x)$ have the same slope. Their constant terms must coincide. Indeed by convexity the slopes of $I$ above $y$ are at least $I(y)/y$, and $I(y)/(y\log y)\to\infty$ since $b>1$. For the latter fact iterate the ratio at two with any power strictly between $1$ and $b$, and use monotonicity. A fixed nonzero difference would contradict the logarithmic error.
+
+Consequently $c_{st}=\lambda_s c_t+c_s=\lambda_t c_s+c_t$, so $c_t=A(1-\lambda_t)$ for a constant $A$. This gives
+\[
+                        m_t=(m_1+A)q_t-At.
+\]
+Since $m_t=o(t)$ at infinity, $A=0$. Along the chosen subsequence the two ratios in~\eqref{regular} tend to $q_u$ and $m_u/m_1$. They have now been identified on every subsequence admitting a limit, proving~\eqref{regular}.
+\end{proof}
+
+\paragraph{A weaker tail hypothesis.}
+The first part of the proof only needs asymptotic agreement of the negative log tails. Specifically, if the functions $-\log\PP(Y\le-v)$ for any two subsequential limits $Y$ of~\eqref{standard} have ratio tending to one as $v\to\infty$, then $a_n$ varies regularly. Indeed in~\eqref{F} replace $F$ at each $t$ by the negative log tail of $(Z_t-m_t)/q_t$, which is such a limit. The multiplicative argument is unchanged. This weaker argument gives no formula for the additive terms.
+
+\section{Recovering the absolute levels}\label{recover}
+
+The profiles in~\eqref{pair} have lost the cost at the origin. First we recover the random part of that cost. For fixed $t$ the field $K_t(y)=S_{0,t}(0,y)$ is spatially stationary and
+\begin{equation}\label{mix}
+        \frac1N\sum_{j=1}^N K_t(je)\ \longrightarrow\ m_t
+                            \quad\text{in } L^2
+\end{equation}
+for a fixed unit vector $e$. This is the averaging argument of~\cite[Proposition~3.2]{Fl} with time reversed. For clarity, two trips from the same origin to distant endpoints may share a short initial piece. Replace the first layer of duration $\delta$ by the kinetic cost. The $L^2$ error tends to zero uniformly in the endpoint as $\delta\to0$, by affine invariance, the kinetic penalty at the cut and the correction bound~\eqref{global} below. For fixed $\delta$, each remaining trip may be confined to a tube of large fixed width about its chord, with arbitrarily small error after clipping the correction. As the endpoints separate, the tubes are disjoint at positive distance for the whole remaining duration. The action data there are independent, by subdivision and spatial independence on separated sets. This proves covariance decay, hence~\eqref{mix}.
+
+It follows that $K_t(\cdot)-K_t(0)$ determines $K_t(\cdot)-m_t$ in law, also jointly for several profiles each in its own units. Subtract the spatial average of each observed difference and let $N$ grow. For several profiles only marginal convergence in~\eqref{mix} is needed.
+
+\begin{proof}[Proof of Theorem~\ref{full} assuming the first part of Theorem~\ref{kernel} and Lemma~\ref{initial} below]
+Write $a>1$ for the second time, allowing $a=2$. In any subsequential limit along $n$ the pair of relative heights has law
+\[
+ \left(D_{0,1}(0,x)-Z_1,\
+           \frac{D_{0,a}(0,w_a x)-Z_a}{q_a}\right)_{x\in\R^2}.
+\]
+In particular full convergence implies convergence of the pair. Conversely suppose the pair converges in finite-dimensional distributions. Continuity determines the function law. Subtract $|x|^2/2$ from each entry and apply~\eqref{mix} in the respective units. We recover the joint law of their centered corrections. Evaluation at zero of the first gives the common limit law of~\eqref{standard}, by tightness and convergence of moments. Theorem~\ref{scalar} yields $q_t=t^\chi$ and $m_t=m_1 t^\chi$ for every limit.
+
+The constant $m_1$ is also fixed. If $U,U'$ are independent samples from the common law of the centered unit correction profile, composition at time one and reversal give
+\begin{equation}\label{gain}
+     (2-2^\chi)m_1=-\E\min_{z\in\R^2}\{|z|^2+U(z)+U'(z)\}.
+\end{equation}
+The minimum is integrable by~\eqref{global}. Thus we have the common law of the pair of \emph{absolute} profiles at times $1,a$. The same statement holds in every change of units, because these are again subsequential limits. Lemma~\ref{initial} applied there gives the common law of~\eqref{transition} at duration $a-1$ in the new units. In the original units this gives equality at every duration, since $q_t,w_t$ are fixed. Theorem~\ref{kernel} gives uniqueness, and tightness gives convergence. Applying~\eqref{units} once more proves~\eqref{ss}. Every identification just made also works when comparing two original models giving the same limiting pair.
+\end{proof}
+
+\section{Producing initial conditions}\label{wells}
+
+\subsection{Action and local estimates}
+
+We state the remaining inputs on a single limit. Positive constants $C,c$ may change from line to line. Write $U\ge1$ for random coefficients satisfying $\PP(U>r)\le C\exp(-cr^c)$. In any units and on a bounded time interval,
+\begin{equation}\label{global}
+  |S_{s,t}(x,y)|\le U q_{t-s}
+    \big(1+|\log(t-s)|+\log(2+|x|+|y|)\big)^C
+\end{equation}
+simultaneously. On the subset of positions bounded by $M$ and durations at least $\delta$, the cost has a H\"older modulus of fixed positive exponent with constant polynomial in $1+M+U+1/\delta$. See~\cite[\S2]{Mi}. We may center these estimates at a fixed point in any frame translating with constant velocity.
+
+Action is the supremum of partition sums of costs along a continuous path. It is additive and has compact sublevels on a fixed time interval with endpoints in compact sets. A geodesic realizes the minimum action between two points, their cost. We use existence for every pair. The action data on paths staying in two closed spatial sets at positive distance are independent. This holds for continuously moving separated tubes by subdivision in time and independence of layers. We use the encoding by closed sublevels on bounded sets of paths with bounded square-root modulus as in~\cite[\S3]{B}, on completed probability spaces. One obtains the modulus bound from the kinetic cost between any two cuts by subtracting lower bounds on the pieces outside. Existence tests can be made by measurable projection, and a universal path assertion by complementation. Finite-action paths have continuous action as a function of their terminal time, by additivity, the partition definition and~\eqref{global}. All these properties, except the quantitative uniformity over the laws, hold immediately on concatenating finitely many independent pieces. Section~\ref{paste} verifies the uniform estimates we will need for such concatenations.
+
+\subsection{Short fast trips}
+
+Write $p(H)=\PP(Z_1\le-H)$ in any choice of units. For $b\ge0$, convexity and~\eqref{tail} imply
+\begin{equation}\label{steep}
+ p(H+b)\le C H^C\exp(-c b)p(H),\qquad
+ I_D((1-2\epsilon)H)\ge\tfrac34 I_D(H)
+\end{equation}
+for large $H$ and some fixed small $\epsilon>0$. For the second assertion use the secant to $2H$ and doubling.
+
+\begin{lemma}\label{cheap}
+On a unit time interval the probability of a trip from zero to zero with cost at most $-H$ confined to the closed ball of radius $H/4$ is at least $p(H)/2$ for all large $H$. Except on an event of probability $o(p(H))$, all costs on subintervals with endpoint norms at most $H^4$ have correction at least
+\[
+                            -H-C(1+\log H)^C .
+\]
+\end{lemma}
+\begin{proof}
+This is the tail comparison of~\cite[Lemma~4.1]{Mi}. A given correction has the axial cost law for its duration. Extend by an independent axial connection of the remaining duration at cost at most $C_0$ with probability at least $1/2$. Composition bounds the probability of a correction below $-u$ by $2p(u-C_0)$. The same argument applies to a sum of corrections on consecutive pieces with prescribed nodes. By~\eqref{tail}, we may bound $U$ by a sufficiently large power of $H$ with failure $o(p(H)^2)$. Durations below an inverse power of $H$ then contribute at most one by~\eqref{global}. Over the other parameters a polynomial size net suffices to within one by the modulus. Apply~\eqref{steep} and sum. In particular a path from zero to zero of cost $-H$ or less cannot reach the sphere of radius $H/4$ on success, by the kinetic excess at a first hit. This proves both assertions.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=.77cm,>=Stealth,font=\small]
+\draw[->,level] (-.15,0)--(11.45,0) node[right] {$x$};
+\draw[->,level] (0,-.17)--(0,4.51) node[above] {$G+M$};
+\foreach \x/\y/\i in {2.15/1.49/1,5.55/.52/2,9.2/1.07/3}{
+   \fill[shell] (\x-.31,.02) rectangle (\x+.31,3.8);
+   \draw[densely dashed,level] (\x,0)--(\x,\y);
+   \node[below] at (\x,0) {$z_{\i}$};
+   \fill[inward] (\x,\y) circle [radius=2.2pt];
+   \node[right,inward] at (\x+.31,\y) {$b_{\i}$};
+}
+\draw[thick,outward] (.23,4.01)..controls (1.13,3.39) and (1.46,3.73)..(1.86,3.39)
+  ..controls (2.01,3.15) and (1.98,1.51)..(2.15,1.49)
+  ..controls (2.31,1.5) and (2.29,3.28)..(2.46,3.47)
+  ..controls (3.17,3.8) and (4.72,3.14)..(5.25,3.34)
+  ..controls (5.47,3.22) and (5.37,.56)..(5.55,.52)
+  ..controls (5.74,.56) and (5.63,3.19)..(5.86,3.42)
+  ..controls (6.6,3.74) and (8.45,3.12)..(8.91,3.39)
+  ..controls (9.03,3.28) and (9.04,1.15)..(9.2,1.07)
+  ..controls (9.39,1.08) and (9.31,3.22)..(9.51,3.38)
+  ..controls (10,3.54) and (10.3,3.52)..(11,4.19);
+\draw[dashed,level] (.1,2.95)--(10.91,2.95);
+\node[below right,level] at (.18,2.95) {$M-C$};
+\end{tikzpicture}
+\caption{A section through three prescribed sites. A short layer of rare fast trips can bring the shifted height down to each prescribed price within a narrow neighborhood. The price elsewhere tends to infinity as $M$ grows. The construction also works for sites in arbitrary positions in the plane.}
+\label{fig:wells}
+\end{figure}
+
+\subsection{A finite list of prescribed minima}
+
+\begin{lemma}\label{initial}
+If $D,\widetilde D\in\iso$ have the same joint law of their profiles from $(0,0)$ at times $1$ and $1+u$, $u>0$, then the laws of~\eqref{transition} agree at time $u$ for every finite input.
+\end{lemma}
+
+\begin{proof}
+For $G=D_{0,1}(0,\cdot)$ the conditional law of the second observation is the law of
+\begin{equation}\label{conditional}
+           y\longmapsto\min_x\{G(x)+D'_{0,u}(x,y)\}
+\end{equation}
+with an independent field. Therefore for almost every $G$ under its common law the two choices of independent field give the same output law. This follows by conditioning on the continuous profile, testing on a countable dense set with a countable determining class. Coercivity follows from~\eqref{global}.
+
+Consider distinct $z_i$ and finite $b_i$. We claim that for $M$ sufficiently large and $\eta>0$ sufficiently small, there is positive probability of
+\begin{equation}\label{targets}
+\begin{aligned}
+ G(z_i)+M &\le b_i+\eta,\\
+ G(y)+M &\ge b_i-\eta &&(|y-z_i|\le\eta),\\
+ G(y) &\ge c|y|^2-C &&\left(\min_i |y-z_i|>\eta\right).
+\end{aligned}
+\end{equation}
+The constants in the last bound are independent of $M,\eta$.
+
+Reserve a last layer of length $\delta$, chosen sufficiently small after fixing $M,\eta$. With probability at least $1/2$, the earlier profile $g=D_{0,1-\delta}(0,\cdot)$ satisfies
+\[
+              g(y)\ge c_0 |y|^2-C_0
+\]
+and has bounded values and a fixed H\"older modulus on a neighborhood of the prescribed points, uniformly in $\delta<1/2$. Fix such an earlier realization. In the units of $\delta$ put
+\[
+                         H_i=\frac{M+g(z_i)-b_i}{q_\delta}.
+\]
+These numbers tend to infinity and are comparable to $M/q_\delta$. The spatial radii $3H_i w_\delta$ tend to zero by~\eqref{powers}. At each $z_i$ require the confined trip of Lemma~\ref{cheap} and the lower bound there for actions of paths confined within radius $3H_i$ in those units on any subinterval. This latter requirement is local, and its failure is contained in the failure of the cost bound in that lemma. Thus each combined test has positive probability. The tests are independent since they concern separated balls.
+
+For the portions between balls we require the lower bound from~\eqref{global} for actions on all subintervals of the last layer avoiding the open balls of radii $H_i w_\delta$ about the prescribed points, with $U$ bounded by a fixed large constant. This is a test of the exterior actions. Its probability is arbitrarily close to one by applying~\eqref{global} to costs on the original unit interval. The error below the kinetic term for this test with endpoints $v,y$ is at most
+\begin{equation}\label{smallcost}
+ C q_\delta(1+|\log\delta|+\log(2+|v|+|y|))^C.
+\end{equation}
+Here we use~\eqref{powers} also for durations smaller than $\delta$.
+
+Although the ranges of the two lower bounds overlap, the exterior bound is independent of the \emph{confined trips} in radius $H_i/4$. Given all those trips its failure probability can be made at most $1/4$. Conditional on the trips, the sum of the failure probabilities for the inner lower bounds is $o(1)$, by the ratio in Lemma~\ref{cheap} and independence from the trips in all other balls. This proves positive probability for the simultaneous tests with these overlapping ranges.
+
+The first line of~\eqref{targets} follows by going through $z_i$ at time $1-\delta$. For the other lines, a path missing all the inner balls of radii $H_i w_\delta$ satisfies the required quadratic lower bound by minimizing
+\[
+              c_0|v|^2-C_0+\frac{|y-v|^2}{2\delta}
+                         -C q_\delta(1+|\log\delta|+\log(2+|v|+|y|))^C
+\]
+over $v$. For a path entering one of the balls, start a piece at the first hit of its closed ball. End at the first subsequent hit of the sphere of radius $3H_i w_\delta$, or at the terminal time if there is no such hit. Repeat from the next hit of any inner ball. There are finitely many completed exits by uniform continuity. Each completed piece costs at least
+\[
+                   2H_i^2 q_\delta-H_i q_\delta
+                                     -C q_\delta(1+\log H_i)^C ,
+\]
+which tends to infinity for fixed $M$. A final uncompleted piece costs at least $-M-g(z_i)+b_i-o(1)$. The intervening exterior pieces between bounded points cost at least $-o(1)$ each by~\eqref{smallcost}. On the initial exterior piece use the kinetic cost together with the lower bound on $g$ to absorb the logarithm in $v$. On a terminal exterior piece starting at a bounded point retain $c|y|^2-C$ by the same estimate. Thus even one completed exit gives the required lower bound for small enough $\delta$, including after a possible final saving.
+
+With a visit but no exit, the terminal point lies within $3H_i w_\delta$ of $z_i$. The price up to the first hit is at least $g(z_i)-o(1)$. Indeed the first hit tends to $z_i$ in space, and the kinetic cost from an initial position outside a fixed neighborhood tends uniformly to infinity after using the quadratic bound on $g$. Within the neighborhood use the uniform modulus, shrinking the neighborhood afterwards. The same estimate holds for an immediate hit. The final uncompleted piece now gives the second line of~\eqref{targets}. Take $\delta$ sufficiently small to put each of these balls inside its own $\eta$-neighborhood. This proves the claim.
+
+Choose a sequence of profiles satisfying~\eqref{targets} and the conditional equality of laws, with $M\to\infty$ and $\eta\to0$. After adding $M$ to~\eqref{conditional}, the outputs converge locally uniformly almost surely in each independent field to~\eqref{transition}. The quadratic lower bound and~\eqref{global} discard the exterior, and continuity handles each shrinking ball. This proves the lemma.
+\end{proof}
+
+Equality of~\eqref{transition} at a fixed duration implies equality of the output law for any continuous initial price bounded below by $-C(1+|x|)^{3/2}$, by exhaustion with finite dense sets and~\eqref{global}. The same holds for a continuous price on a nonempty compact set with other points forbidden. In particular one may iterate with the same duration, by independence and composition. Thus the second hypothesis of Theorem~\ref{kernel} yields the first by using integer multiples of $h_j$ and continuity. This proves the initial condition reduction.
+
+\section{Mixing intervals from two laws}\label{paste}
+
+Assume from now on that $D$ and $\widetilde D$ satisfy the first hypothesis of Theorem~\ref{kernel}. Their numbers $q_t,m_t,w_t$ agree. On a bounded time interval take any finite deterministic subdivision and mark each piece by either of the two laws. Fill each piece independently from its marked law and join by composition. This includes the case of one piece. Call the resulting field $L$. It has independent layers and the affine invariance of the correction, but time stationarity is no longer assumed.
+
+\begin{lemma}\label{uniform}
+In every such field the following statements hold uniformly over the subdivision and marks, in any change of units.
+\begin{enumerate}
+\item From any one fixed source the entire forward profile process has its original law. The same holds for the backward process from a fixed destination.
+\item The bounds~\eqref{global} and the H\"older modulus following it hold, and separated spatial action data are independent.
+\item On a unit time interval the conclusions of Lemma~\ref{cheap} hold with the same $p(H)$. Except on an event of probability $o(p(H))$, any two paths on subintervals, confined to the ball of radius $H^4$ and each saving at least $(1-\epsilon)H$ relative to its endpoint kinetic cost, meet in space-time.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part~1, use the common transition law at successive observation times and subdivision points. Apply the same proof backwards using time reversal of each of the two original laws. The assertion for continuous functions follows by dense evaluations. Dilation preserves equality of the transition laws. In particular every single correction has the original distribution for its duration.
+
+For part~2, consider a bounded set of arguments with durations bounded below. For nearby arguments change first the terminal space-time point, then the initial one. By part~1 each change has the same marginal law as in an original field. Thus for every $p\ge1$ the $L^p$ norm of the change is at most
+\[
+           C p^C(1+M+1/\delta)^C\,\rho^b ,
+\]
+where $\rho$ is the distance between arguments, $b>0$ is fixed, $M$ bounds space and $\delta$ is the lower bound on duration. For $\rho>\delta/2$ use the point bounds and increase the polynomial. Dyadic chaining gives the same type of bound on the $L^p$ norm of a H\"older constant with exponent $b/2$. Indeed at mesh $2^{-j}$ the maximum of neighboring differences costs a factor at most $C(1+M)^C 2^{6j/p}$ in moment norm, and one sums after multiplying by $2^{jb/2}$ for sufficiently large $p$. Smaller moments follow by monotonicity. The polynomial growth in $p$ gives a stretched exponential tail. We next estimate the supremum of the correction, allowing the two positions to be arbitrarily far apart.
+
+For clarity on uniformity in space, partition both endpoint positions into unit squares and both times into bounded intervals, in the chosen units. On a pair of squares within distance $N$ of the origin the preceding polynomial modulus bound is enough. Use a mesh of size $(2+N)^{-A}$ in all arguments, with $A$ so large that the $L^p$ error on the whole pair from the modulus is at most $C p^C$. Each point in the polynomial size net has a uniform stretched exponential correction tail by part~1. A union bound gives a bound by $U(1+\log(2+N))^C$ simultaneously on all such pairs by summing over dyadic $N$. Applying this on overlapping time windows of length four in the units of each dyadic duration, and paying also a power of one plus the absolute dyadic index, gives~\eqref{global} by~\eqref{powers}. Independence for separated sets follows by splitting the action data at the subdivision points.
+
+For part~3, the proof of Lemma~\ref{cheap} still works, since prescribed correction sums have their original law. We need the following disjoint occurrence bound. On a fixed interval $I$ put
+\[
+ P_L(B,a)=\PP\left(\exists\,s<t\text{ in }I,\ |x|,|y|\le B:
+       L_{s,t}(x,y)-\kin_{t-s}(x,y)\le-a\right).
+\]
+For $a>a'>0$, the probability of two paths with disjoint graphs, in the ball of radius $B$ on subintervals of $I$, each saving at least $a$ relative to its own kinetic cost, is at most $P_L(B+1,a')^2$.
+
+Here are details on passing this comparison through the subdivision. We use the coordinate argument in~\cite[Part~I]{ABG}, as in~\cite[Lemma~3.3]{B}, related to the monotone inequalities of Goldstein and Rinott~\cite{GR}. Keep the finitely many pieces fixed for this passage. In each piece use an independent microscopic approximation from the defining sequence for its law, with its own space and cost units. On a common time mesh including all subdivision points, a step price is tested only within its piece. This gives convergence of all finite lists of step prices, since these are independent approximations across the pieces. Require graph distance at least $10\gamma$ for a fixed $\gamma>0$. Use polygonal lists of nodes on consecutive mesh steps with increments at most $c_0\gamma$, nodes from finite spatial nets in the enlarged ball, and graph separation at least $6\gamma$. Require strict saving greater than $(a+a')/2$ for the sum of step costs. Each witness gives passing lists for sufficiently fine time mesh and then sufficiently fine nets, cutting slightly inwards at the two ends. This follows by continuity along finite-action paths and by the partition definition of action.
+
+The finite open tests pass to the lower limit of the microscopic probabilities. Restrict each microscopic step to the $\gamma$-neighborhood of its segment in scaled space-time. The probability of changing even one step cost tends to zero as the mesh tends to zero after the microscopic limit, uniformly over the spatial nets. This is the localization estimate in~\cite[\S3.1]{B} with~\eqref{powers} at the successive scales. In more detail, for steps of size $s$ cover the bounded positions by boxes of side $w_s$. For one pair, confinement within $A w_s$ of the extended chord costs at most $C\exp(-c A^c)$ in probability in the limit superior, by the original box and confinement proof of~\cite[\S2.1]{B} using~\cite[Theorem~A]{Pu} on each shorter connection. The deterministic arclength bounds keep the longitudinal excursion within $Cs$ in scaled coordinates. Choose $c_0$ small enough for the line extension, then take $A=c\gamma/w_s$ and sum over at most $C s^{-C}$ choices, using comparable steps in each original piece. Only finitely many laws and pieces occur here.
+
+The determining noise neighborhoods of the two lists in an allowed pair are disjoint, including the range of the density for large microscopic scales. Each list gives a monotone test in the same sense for the two sides. Orient the white noise in each piece to agree with the sign of the response derivative. One can first use finitely many independent Gaussian cell integrals by conditioning on successively finer partitions and thresholding the conditional probabilities at $1/2$. These approximate every test in the finite family in probability, are monotone by the nonnegative kernel, and use disjoint cells for any allowed pair. Split the two sides into independent copies one coordinate at a time. With the other coordinates fixed, the union over allowed pairs is constant or a union of one test on each of the two copies of that coordinate, since no allowed pair uses it twice. With a shared coordinate the tests are nested, so splitting cannot reduce the union probability. After splitting, remove all step restrictions, which can only lower the costs. Pass back to two independent limit fields using closed thresholds. Composition bounds the probability on each side by $P_L(B+1,a')$. Taking the nets dense, the mesh to zero and $\gamma$ to zero proves the comparison.
+
+Apply it with $B=H^4$, $a=(1-\epsilon)H$ and $a'=(1-3\epsilon/2)H$. The same net argument as in Lemma~\ref{cheap} bounds $P_L(B+1,a')$ by
+\[
+            o(p(H)^2)+C H^C\exp\big(-I_D((1-2\epsilon)H)\big).
+\]
+By~\eqref{steep} and~\eqref{tail} its square is $o(p(H))$. The comparison itself has constant one for every finite subdivision. The estimate after it is uniform by the first two parts of the lemma.
+\end{proof}
+
+\subsection{Motion and comparison at an end}\label{mov}
+
+The rest of the proof concerns trips over a fixed interval, which we can take to be $[0,1]$ in the appropriate units. Use small dyadic $h$ and write $L_h=1+|\log h|$. A bound with high probability means that its failure probability is $O(h^P)$ for a prescribed arbitrarily large $P$. Constants and log powers can depend on $P$ and on the fixed finite list of endpoints. The \emph{slack} of a full path is its action minus its endpoint cost. Every piece has slack at most that of the full path.
+
+We record two consequences of Lemma~\ref{uniform}. First, for endpoints in a fixed bounded set, on a full path of slack at most $q_r L_h^C$, the oscillation on every interval of length $r$ is at most
+\begin{equation}\label{motion}
+                          w_r L_h^{C'}
+\end{equation}
+with high probability, simultaneously for $h\le r\le1$ and all these paths. The same holds for a full duration between $1/2$ and $1$. Indeed the first cut on the full trip confines it to positions of norm at most a log power. At a cut in a piece of length $l\ge r$, the kinetic excess is bounded by the slack plus the three absolute corrections, hence by $q_l L_h^{C'}$ using~\eqref{global},~\eqref{powers} and $U\le L_h^C$. Thus deviation from the piece's chord is at most $w_l L_h^{C'}$. The difference of mean velocities on nested pieces of lengths $l$ and $l/2$ is at most $C(w_l/l)L_h^{C'}$. Double an interval out to the full length, with a shorter final enlargement. Summing the geometric bounds from~\eqref{powers} proves~\eqref{motion}.
+
+Second, suppose an end $x$ of a chord of duration $T\ge 4r$ is moved to $x'$ with $|x'-x|\le w_r L_h^C$. Assume the positions are bounded by a log power and the full chord speed times $r$ is at most $w_r L_h^C$. Then the absolute change in cost is at most $q_r L_h^{C'}$ with high probability, simultaneously on these ranges. Indeed the same doubling argument on its geodesic bounds displacements in the last $r$ by $w_r L_h^{C'}$, retaining the full chord speed in the estimate. The speed condition holds also for the other chord after increasing the log power. Compare the two connections from the last cut on each geodesic by the kinetic formula and~\eqref{global}. This works also at the initial end. The same proof gives the displacement estimate on a prescribed initial or final piece of length $r$ if the speed hypothesis is imposed at that end.
+
+\section{The entrances to a short interval}\label{entrances}
+
+Fix pairs $(x_i,y_i)$, $1\le i\le m$, for trips across $[0,1]$. We compare the joint law of their costs as we change the law on a mesh interval $[t,t+h]$. In the two fields use the same time exterior, given by a deterministic pasting as in Section~\ref{paste}. Set
+\[
+  \nu=\alpha/100,\qquad d_0=h^{1-20\nu},\qquad
+  b=h^{1-\nu},\qquad u=h^{1-\nu/2}.
+\]
+For now consider interior mesh intervals, meaning $t,1-t-h\ge d_0$. The shorter pieces near the ends will be handled directly.
+
+\subsection{Candidates selected by the exterior}
+
+Delete the mesh interval and put the two outside fields next to one another. The result on $[0,1-h]$ is another pasting. At its cut $t$ write
+\[
+  A_i(z)=L_{0,t}(x_i,z),\qquad C_i(z)=L_{t+h,1}(z,y_i),\qquad
+  f_i(z)=A_i(z)+C_i(z),\qquad M_i=\min_z f_i(z).
+\]
+Here the subscripts on $L$ refer to the original time coordinates. Set
+\begin{equation}\label{list}
+       B_h=\q L_h^a,\qquad
+       U_i=\{z: |z|\le h^{-1},\ f_i(z)\le M_i+B_h\}
+\end{equation}
+for a sufficiently large fixed $a$. All sets are selected by the time exterior. With high probability for either filling the following hold.
+\begin{enumerate}
+\item Each actual minimum $F_i=L_{0,1}(x_i,y_i)$ differs from $M_i$ by at most $B_h/4$. Every minimizing path enters the interval in $U_i$.
+\item Every path of total cost at most $M_i+B_h$ has oscillation less than $w_b/20$ throughout the mesh interval.
+\end{enumerate}
+
+Indeed a trial through a minimizing $z$ with the step $z$ to $z$ bounds $F_i$ from above by~\eqref{global}. Conversely the step of a minimizing path from $z$ to $z'$ has cost at least $-\q L_h^C$, with $|z-z'|\le\w L_h^C$ by~\eqref{motion}. The chord from $z'$ to the final point has speed satisfying the end comparison in Section~\ref{mov} at $r=h$, by~\eqref{motion} on the whole remaining interval and~\eqref{powers}. Thus $C_i(z')$ may be replaced by $C_i(z)$ at cost $\q L_h^{C'}$. All positions used are bounded by a log power. Choose $a$ after these bounds. Now apply~\eqref{motion} with the larger slack $2B_h$. Its displacement bound is $o(w_b)$ by~\eqref{powers}.
+
+Use closed grid squares of side $w_b$ meeting at least one $U_i$. Group squares connected by a chain of touching squares, including corner contacts. A component $V$ is the union of the squares in such a group. Distinct components have distance at least $w_b$.
+
+\begin{lemma}\label{clusters}
+With high probability the diameter of every component is at most $J w_b$ for a fixed $J$ depending on the failure power, the list and $\nu$.
+\end{lemma}
+
+\begin{proof}
+We detail a short version of the comparison in~\cite[\S5]{Mi}. On the shortened trip take the layer $[t-u,t+u]$. For each grid square $Q$ and index $i$, consider the minimum cost of a path through $Q$ at $t$, constrained during the layer to the closed ball of radius $3w_b$ about its center. The costs outside the layer are endpoint prices. Denote the minimum by $V_{i,Q}$.
+
+When $Q$ meets $U_i$, with high probability simultaneously for all these squares we have
+\begin{equation}\label{range}
+          M_i\le V_{i,Q}\le M_i+B_h .
+\end{equation}
+Moreover a minimizer stays at distance at least $w_u$ from the boundary of the ball and has a bend as specified below. In fact, minimize $f_i$ on $Q$. The concatenation of the two geodesics has slack at most $B_h$ for the shortened trip. Its oscillation on either half of the layer is at most $w_u L_h^C=o(w_b)$ by~\eqref{motion}. It realizes the constrained minimum, and is a geodesic on the left half.
+
+Here is the bend test in the units of $u$ centered at the square. In the interval $[-3/4,-1/4]$ take $k=\lceil L_h^2\rceil$ equal steps of length $l$. A bend means that for some interior node $s$ and coordinate $j$,
+\begin{equation}\label{bend}
+         |(2X_s-X_{s-l}-X_{s+l})\cdot e_j|/l\ge k^{-C_1}.
+\end{equation}
+For $C_1$ sufficiently large every geodesic in the relevant position range has a bend with high probability. To verify uniformity in the pasting, consider two consecutive steps in their own units. With probability at least $c>0$ the route between zero endpoints via midpoint zero is beaten by at least $c$. Indeed the entire two incoming functions at the cut, one reversed, are independent with the original profile laws by Lemma~\ref{uniform}. The uniform strict improvement follows from~\cite[Lemma~5.2]{Mi}. Alternatively in any subsequential limit of the original laws in these units, a.s.\ optimality of the midpoint zero would imply that all prescribed chord midpoints are optimal by affine invariance. A displacement $z$ of the midpoint costs just $|z|^2$ in kinetic excess. Conditional expectation in one of the independent corrections would then bound the mean absolute increment of the other by $2|z|^2$, since it is centered. Subdivision makes each correction spatially constant and spatial mixing makes it deterministic, contradicting $q_1=1$. Compactness and the modulus give a uniform positive probability for the same exclusion when all three positions lie in sufficiently small balls. One can translate the test along any fixed affine line.
+
+Without a bend the positions at grid times are within $C k^2 l k^{-C_1}$ of a single affine function, by summing second differences. Choose $C_1$ so this is negligible in step units by~\eqref{powers}. A net of the two endpoints of the affine function within the polynomial position bound has at most $h^{-C} k^C$ choices at the required spatial mesh. Disjoint double steps give an exclusion probability at least $c$ independently for a fixed choice. The union bound $h^{-C} k^C\exp(-ck)$ proves the bend assertion, including the union over squares.
+
+Call $V_{i,Q}$ regular if it has such a minimizing path with the indicated margin. Conditional on the time exterior of the layer of size $2u$, for any fixed interval of prices of length $2B_h$,
+\begin{equation}\label{discount}
+ \PP\big(V_{i,Q}\text{ regular and in the interval}\mid
+                     \text{exterior}\big)
+                      \le C k^C B_h/q_u\le h^{c_\nu}.
+\end{equation}
+For completeness, translate the field in the units of $u$ by a triangular displacement of height $\theta e_j$ at the node in~\eqref{bend}, vanishing at its neighbors and outside. This preserves the conditional law because a translation affine on each interval preserves the correction law there. A path translated with the field changes action by
+\[
+        \theta (2X_s-X_{s-l}-X_{s+l})\cdot e_j/l+\theta^2/l .
+\]
+This follows by splitting at the corners and expanding the kinetic costs. Fix node, coordinate and sign giving a negative linear term. All multiples of $8 k^{C_1}B_h/q_u$ in absolute value up to $l k^{-C_1}/2$ reduce the minimum by more than $2B_h/q_u$ in these units, using the old path with its margin. The images of this event under these translations are disjoint, since the difference of two of the shifts has the same effect on an admissible witness. Summing probabilities and then summing over the $4k$ choices gives~\eqref{discount}. The bound is uniform in the price and the exterior. No conditioning on the high probability event guaranteeing regularity has been used.
+
+If a component has diameter greater than $Jw_b$, it contains a simple chain of at least $\lfloor J/3\rfloor$ distinct touching squares for $J$ large. From the first $\lfloor J/3\rfloor$ select at least $c J/m$ with a common index $i$ and mutual center distances at least $8w_b$, by a packing bound. The number of initial squares is at most $h^{-C}$ and the number of such chain segments and choices from each is bounded in terms of $J,m$ only. For a fixed selected list, conditional on the time exterior the minima and regularity tests are independent across the selected balls. Condition also on the first value. Each remaining one must be regular within $B_h$ of the first by~\eqref{range}, which costs a factor $h^{c_\nu}$. Take $J$ large after the desired failure power. This proves the lemma.
+\end{proof}
+
+\subsection{One price on each component}
+
+An index $i$ occurs in a component if $U_i$ meets it. Call the exterior \emph{compatible} if, on every component $V$, all $A_i$ for indices occurring there differ by constants on $V$. This is a measurable test on a finite grid, by continuity and the compact sublevel tests in~\eqref{list}.
+
+\begin{lemma}\label{compatible}
+For any test of the vector of full costs bounded in absolute value by one, the expectation of the absolute difference of its two conditional means on compatible exteriors, multiplied by the indicator of compatibility, is $O(h^P)$ for arbitrarily large prescribed $P$ with suitable log powers.
+\end{lemma}
+
+\begin{proof}
+For each component restrict the entrance of the step to $V$ and its exit to the closed $w_b/4$-neighborhood $V^+$. For all indices occurring there take the vector of the resulting minima, capped above at $M_i+B_h$, adding the known prices $A_i$ and $C_i$. In the fresh step use ordinary unrestricted costs first. This vector has the same conditional law for either choice of field. Indeed on a compatible component use one of the $A_i$ restricted to $V$ as initial price, add the different constants after evolution, then minimize against the different $C_i$ over $V^+$. The single-input law suffices.
+
+Next require the entire step to stay in $V^+$. These constrained vectors are independent across components conditional on the exterior, for either filling. In either law, with high probability, the change to constrained vectors does not alter any of the capped entries. Any entry below the cap is realized by a path of cost at most $M_i+B_h$, hence moves less than $w_b/20$ in the step. Moreover taking the minimum over the components for each index gives the true full minimum by the two assertions after~\eqref{list}. Use a fixed default if an index is missing.
+
+The total variation difference between the two conditional product laws is bounded by the sum of the differences for the individual components. Each is bounded by the sum of the two conditional probabilities of a change upon constraining, by comparison to the common unrestricted vector law. Integrate and use the simultaneous high probability bounds, taking the failure power larger than $P$ to absorb the polynomial bound on the number of squares. This proves the claim without requiring a joint choice of unrestricted couplings on overlapping sets.
+\end{proof}
+
+\section{Counting the incompatible intervals}\label{count}
+
+The marks on the subdivision are still deterministic. Take the whole field on $[0,1]$ in this one realization. At each interior mesh interval perform the exterior test of Section~\ref{entrances}, omitting that interval. Let $N$ count incompatible exteriors.
+
+\begin{proposition}\label{boundN}
+For any $\epsilon_0>0$ the construction can be made with
+\[
+                            \E N\le C_{\epsilon_0}h^{-\epsilon_0}
+\]
+while keeping all the high probability bounds of Section~\ref{entrances}. It suffices to decrease $\nu$ below $\alpha/100$ if necessary. The constants are uniform in the subdivision and its marks.
+\end{proposition}
+
+\subsection{Two disjoint histories}
+
+Suppose the compatibility test fails for indices $i,j$ on $V$. At two points $z,z'$ of $V$ the values of $A_i-A_j$ are strictly ordered. If the smaller value is at $z$, geodesics realizing $A_i(z)$ and $A_j(z')$ cannot meet, including at the initial time. Otherwise switching their tails at a meeting gives
+\[
+          A_i(z')+A_j(z)\le A_i(z)+A_j(z'),
+\]
+contrary to the strict inequality.
+
+With high probability the two prefixes extend in the actual field to full paths for the respective pairs with slack at most
+\begin{equation}\label{slack}
+                              E_h=q_b L_h^C.
+\end{equation}
+Indeed, by Lemma~\ref{clusters} each entrance is within $J w_b$ of a point in its own $U_i$ or $U_j$. At a point of $U_i$ the two chord speeds on the shortened trip times $b$ are at most $w_b L_h^C$, by~\eqref{motion} on the two intervals leading to the cut and~\eqref{powers}. Use the end comparison at $b$ to move the entrance and use a step with no displacement through the mesh interval, then the optimum to the designated destination. The bounds after~\eqref{list} prove~\eqref{slack}. All high probability statements can be used simultaneously over mesh intervals, increasing the original failure power.
+
+Call $(t,z_0)$ a site, with $z_0\in\w\Z^2$ of norm at most $2h^{-1}$. Thus each incompatible exterior, up to the above exceptions, gives a site and two paths with slack at most $E_h$, positions within $C_J w_b$ of $z_0$ at $t$, and disjoint prefixes through $t$. Call them witnesses. We treat a fixed pair of indices. There are only polynomially many sites to test.
+
+\subsection{Choosing a larger interval}
+
+Use dyadic $r$ in the range
+\begin{equation}\label{rangeR}
+                       h^{1-4\nu}\le r\le h^{1-5\nu}.
+\end{equation}
+There are at least $c_\nu|\log h|$ such radii. Uniformly on the range, $E_h=o(q_r)$ and $w_b=o(w_r)$. At a site set
+\[
+         s=r\lfloor t/r\rfloor,\qquad v=\text{a nearest point of }
+             w_r\Z^2\text{ to } z_0,\qquad y=(s,v),
+\]
+with fixed ties. The interval we will change is
+\begin{equation}\label{change}
+                        I_y=[s-5r,s-4r].
+\end{equation}
+It precedes $t$ by between $4r$ and $6r$. Thus these intervals are disjoint for different $r$ at a fixed site. We want bounds in the units of $r$ with \emph{constant} errors at some such radius. Logarithmic losses in those errors would affect the probability of the change.
+
+\begin{lemma}\label{ready}
+For every prescribed failure power we can fix $Z$ such that with high probability every site has the following estimates on at least half the radii in~\eqref{rangeR}.
+\begin{enumerate}
+\item All witnesses are within $Z w_r$ of $v$ at $s-12r$ and $s-3r$.
+\item In units centered at $y$, all absolute corrections between times $-12$ and $0$ at positions $p,p'$ are bounded by
+\[
+                Z\big(1+\log(2+|p|+|p'|)\big)^C.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use the time shells of~\cite[\S7]{B}. For a fixed site, in the shell of distances $[l/2,l]$ to the left of $t$, $l=2^{-j}$, $j\ge0$, let $Z_j\ge1$ control the absolute corrections there in the units of $l$ about $z_0$, with the spatial logarithm in part~2. These bounds follow from~\eqref{global} and~\eqref{powers}, absorbing the small duration logarithm. Extend time by independent layers if needed. The coefficients may be chosen independently since each is tested only on its own shell. They have uniform stretched exponential tails.
+
+Fix $0<\lambda<\min(\alpha/4,(1-\beta)/8)$. Require at $r=2^{-k}$ that $Z_j\le A2^{\lambda|j-k|}$ for every $j$. For any fixed $\theta>0$, if $n_j$ counts the failed $k$ at $j$, then
+\[
+ \E(\exp(\theta n_j)-1)
+ \le\sum_{k\text{ in range}}\exp(\theta(2|j-k|+1))
+             C\exp\big(-c(A2^{\lambda|j-k|})^c\big).
+\]
+Use the farthest failed $k$ to see this inequality. Summing over $j$ costs $o_A(1)$ times the number of radii. By independence and exponential Markov, choosing first $\theta$ large and then $A$ large gives the assertion about the fraction of passing tests at all sites, including the polynomial union bound.
+
+Here are the consequences at a passing radius. In units of $r$ about $(t,z_0)$, on the whole preceding time interval of length $D_0\ge1$,
+\begin{equation}\label{shellsum}
+     |S_{a,a'}(p,p')|\le C_A D_0^\rho
+                (1+\log(2+|p|+|p'|))^C
+                       \quad \text{for some }\rho<1 ,
+\end{equation}
+where $S$ denotes the correction of the pasted field. Indeed on a single shell the coefficient before adjusting the spatial logarithm is at most $C A (l/r)^{\alpha-\lambda}$ for $l\le r$ and $C A (l/r)^{\beta+\lambda}$ for $l\ge r$. The change of spatial units adds at most $C(1+|\log(l/r)|)$ inside the logarithm. Split a chord at shell boundaries. For an upper bound join the points of its linear interpolation. For a lower bound let $E$ be the excess of the kinetic sum of the cut positions of a geodesic above the endpoint kinetic cost. Every cut lies within $\sqrt{2D_0 E}$ of the chord by the kinetic identity. Thus the sum of errors is at most
+\[
+          C_A D_0^{\beta+2\lambda}
+        (1+\log(2+D_0+|p|+|p'|+E))^C.
+\]
+Absorb $E/2$ and the remaining time logarithms by slightly increasing the exponent of $D_0$, keeping it below one. For cuts accumulating at $t$, use finite subdivisions and let the last interval shrink, using continuity of action on a geodesic and~\eqref{global} on a final straight chord. This proves~\eqref{shellsum} and part~2 after the bounded change of center.
+
+In these same units a witness is within distance one of zero at time $t$ for small $h$. Its average backward speed up to the full depth $t/r$ is bounded by
+\[
+                    C L_h^C\,\frac{w_t/t}{w_r/r}=o(1)
+\]
+by~\eqref{motion} at length $t$,~\eqref{powers} and $t\ge d_0$. We are free to impose this high probability event. To pass to a smaller depth $a\ge1$ halve the depth successively, with a possible shorter last step. Write $u_d$ for the average velocity to depth $d$. For $d/2\le d'<d$ the excess at the cut is at least $c d |u_{d'}-u_d|^2$. The slack in these units is at most one. By~\eqref{shellsum},
+\[
+ |u_{d'}-u_d|\le C_A d^{-(1-\rho)/2}
+          (1+\log(2+d+|u_{d'}|+|u_d|))^C.
+\]
+The sum is at most $C_A(1+\log(2+V))^{C'}$ for $V$ the maximum speed on the chain. This bounds $V$ by a constant depending on $A$. Apply it at the two required depths, between $3$ and $13$. This proves part~1 and the lemma.
+\end{proof}
+
+\subsection{Forcing a counted meeting}
+
+Choose $0<\theta<\epsilon/10$ with $\epsilon$ from Lemma~\ref{uniform}. Take a large constant $H$, to be fixed after $Z$. At radius $r$ call a path close if its slack for its own pair is at most $\theta H q_r$. Use the \emph{same} threshold at every center at this radius. Define $J_y$ by three conditions.
+\begin{enumerate}
+\item Some pair of close paths for the two specified trips have disjoint prefixes through $s-12r$.
+\item Every pair of close paths for those trips meet by $s-4r$.
+\item Every close path for the first trip is within $w_r L_h^C$ of $v$ at $s-4r$.
+\end{enumerate}
+The last log power is fixed sufficiently large below. We have deterministically at each radius, on the event of attainment,
+\begin{equation}\label{marks}
+                         \sum_y\one_{J_y}\le C L_h^{C'} .
+\end{equation}
+Indeed, existence of a pair of close paths with disjoint prefixes is decreasing in the cut time. Thus the first two conditions allow only a bounded number of grid times $s$. For each of these, one minimizing path for the first trip bounds the number of spatial labels by the third condition.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.79cm,y=.72cm,>=Stealth,font=\small]
+\fill[shell] (6.6,-2.1) rectangle (7.5,2.1);
+\fill[inward!9] (11.4,-2.1) rectangle (11.85,2.1);
+\foreach \x in {0,6.6,7.5,8.5,11.4,11.85}{\draw[thin,dashed,level] (\x,-2.1)--(\x,2.1);}
+\draw[outward,thick] (-1.25,1.52)..controls (-.69,1.52) and (-.45,.78)..(0,.94);
+\draw[inward,thick] (-1.25,-1.59)..controls (-.76,-1.78) and (-.4,-.92)..(0,-1.12);
+\draw[outward,dashed] (0,.94)..controls (3.3,1.68) and (5.9,.45)..(8.5,1.17);
+\draw[inward,dashed] (0,-1.12)..controls (4.11,-.63) and (5.2,-1.76)..(8.5,-.87);
+\draw[outward,thick] (0,.94)..controls (1.7,.45) and (3.7,1.13)..(6.6,0);
+\draw[inward,thick] (0,-1.12)..controls (2.1,-.28) and (4.9,-1.34)..(6.6,0);
+\draw[line width=1.4pt] (6.6,0)..controls (7,.49) and (7.04,-.2)..(7.5,0);
+\draw[outward,thick] (7.5,0)..controls (7.85,.45) and (8,.98)..(8.5,1.17)
+ ..controls (9.63,1.51) and (10.72,-.06)..(11.4,.16)
+ ..controls (12.2,.35) and (12.4,1.53)..(13,1.46);
+\draw[inward,thick] (7.5,0)..controls (7.83,-.47) and (8.18,-.78)..(8.5,-.87)
+ ..controls (9.63,-1.23) and (10.3,-.03)..(11.4,-.12)
+ ..controls (12.4,-.23) and (12.4,-1.12)..(13,-1.23);
+\foreach \x/\y in {0/.94,0/-1.12,6.6/0,7.5/0,8.5/1.17,8.5/-.87,11.4/.16,11.4/-.12}{\fill (\x,\y) circle [radius=2pt];}
+\foreach \x/\lab in {0/-12,6.6/-5,7.5/-4,8.5/-3}{\node[below] at (\x,-2.12){$\lab$};}
+\node[below] at (11.62,-2.12) {$[t,t+h]$};
+\node[above] at (0,2.19){kept prefixes};
+\node[above] at (7.05,2.19){fast trip};
+\node[above] at (11.65,2.19){tested step};
+\end{tikzpicture}
+\caption{A change \emph{before} the tested step. Times on the left are relative to $s$ in units of $r$. The original paths use the dashed portions. The new paths keep the disjoint prefixes, use the same fast trip and return to their own suffixes. The two destinations may differ.}
+\label{fig:count}
+\end{figure}
+
+Let $\cF_y$ be the time exterior of $I_y$ together with the actions during $I_y$ of paths avoiding the open ball of radius $H^2 w_r$ about $v$. Conditional on this information we can fill the cylinder again. The actions of all paths avoiding it are unchanged, simultaneously, by the encoding in Section~\ref{wells}. Use units of $r$ centered at $y$. Write $p_r(H)$ for the probability of axial cost at most $-H$ in one unit in this frame, common to all centers. Let $B_y$ be existence of a trip from zero to zero of cost at most $-H$ in radius $H/4$ on $[-5,-4]$. Its conditional probability given $\cF_y$ is at least $p_r(H)/2$ by spatial independence. Let $G_y$ be the two conclusions about the correction lower bound and meetings in radius $H^4$ in Lemma~\ref{uniform}, part~3, on this interval. In the lower bound we use unrestricted costs between points of the ball. We have
+\begin{equation}\label{cond}
+ \PP\big(\PP(G_y^c\mid\cF_y)>p_r(H)/8\big)=o_H(1)
+\end{equation}
+uniformly. This follows by Markov's inequality, without independence between $B_y$ and $G_y$.
+
+At a fixed site the indicators of failure in~\eqref{cond} are independent over the radii, since each conditional probability uses just the data in $I_y$ by time independence. Take $H$ large enough, depending also on $\nu$ and the desired failure power, so that simultaneously at every site fewer than a third of the radii fail with high probability. Indeed for $k$ radii the binomial bound is at most $2^k o_H(1)^{k/3}$ at a site. Also require conditional failure probability at most $p_r(H)/8$ for~\eqref{motion} for all close paths at radius $r$ in the new field. This holds with high probability at every center by Markov and the polynomial union bound since $p_r(H)\ge c_H>0$ for fixed $H$ by~\eqref{tail}. This last condition is imposed after fixing $H$.
+
+\begin{lemma}\label{charge}
+Except on an event of arbitrarily small polynomial probability, every site with witnesses has a radius in~\eqref{rangeR} with
+\begin{equation}\label{indicator}
+                   \PP(J_y\mid\cF_y)\ge p_r(H)/4 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take a passing radius for Lemma~\ref{ready},~\eqref{cond} and the last motion requirement. In the conditional filling the event $B_y\cap G_y$ with the required motion holds with probability at least $p_r(H)/4$. Work on that event and compare the old and new fields in the current units. In this proof write $E=C_Z(1+\log H)^C$, increasing it by fixed factors if necessary. Let $F_i,F_i'$ now denote the old and new full costs in the current units.
+
+Any new path entering the changed ball has a portion between first and last visits during $[-5,-4]$, using limits at the boundary. Its action on that portion is at least the kinetic cost minus $H+E$ by $G_y$. Replacing it by an old geodesic between the same points costs at most the kinetic cost plus $E$ by Lemma~\ref{ready}. The rest is unchanged. For a single instant of contact there is no replacement cost. This proves the lower comparison in
+\begin{equation}\label{comparison}
+                  F_i-H-2E\le F_i'\le F_i-H+2E
+\end{equation}
+and the same for $j$. For the upper bound keep the old witness through $-12$, join to zero at $-5$, take the trip in $B_y$, then join from zero at $-4$ to the old position at $-3$ and keep the remaining suffix. The two connectors are in unchanged layers and cost a bounded amount by Lemma~\ref{ready}. The deleted part had action bounded below by the same lemma. The old slack is $o(1)$ in these units. This proves the upper bound. The two displayed competitors are close since $4E\le\theta H$ for large $H$. Their prefixes give the first condition of $J_y$.
+
+Every close new path must visit the changed ball by~\eqref{comparison}. Between its first and last visits it must save at least $(1-\theta)H-3E$ relative to the kinetic cost, by the same comparison with the old geodesic. This portion cannot exit radius $H^4$. At a first hit the kinetic excess over the chord is at least $cH^8$, and the two corrections are bounded below by $-H-E$ each by $G_y$. Thus these portions of every close pair meet by $-4$ by $G_y$. The motion bound and a visit within radius $H^2$ give the last condition of $J_y$ after fixing the log power there. All three conditions hold on the indicated filling event. This proves~\eqref{indicator}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{boundN}]
+At fixed $r$, the expected number of centers satisfying~\eqref{indicator} is at most $C_H L_h^C$ by~\eqref{marks} and the tower property. A center receives at most
+\[
+           C\frac rh\left(\frac{w_r}{\w}\right)^2
+                  \le C h^{-5\nu(2+\beta)}
+\]
+sites by~\eqref{powers}. By Lemma~\ref{charge} and the witness construction, summing over radii and pairs gives
+\[
+                    \E N\le C_H L_h^{C'}h^{-5\nu(2+\beta)}+O(h^2).
+\]
+Here the preliminary exceptions cost at most $h^{-1}$ times their probability. Take $\nu$ sufficiently small. In particular with $\nu=\alpha/100$ we have $\E N\le C h^{-\alpha/2}$, which suffices below.
+\end{proof}
+
+\section{Random order of exchange}\label{end}
+
+\begin{proof}[Proof of Theorem~\ref{kernel}]
+It remains to prove the first assertion. Use $h=2^{-n}$ and choose marks independently on all $1/h$ intervals, each with probability $p$ of using $\widetilde D$ and probability $1-p$ of using $D$. Given the marks, fill the intervals independently. Write $\Psi$ for a function of the $m$ full costs bounded in absolute value by one and with Lipschitz constant one for the maximum norm. Let $f_h(p)$ be the expectation of $\Psi$ in this mixture.
+
+For each mesh interval $I$ let $G_I$ be the conditional mean of $\Psi$ when filling $I$ with $\widetilde D$ minus the conditional mean when filling it with $D$, using the given exterior in both cases. This function of the exterior does not depend on the mark on $I$ or the filling there. Differentiating the finite product of the mark probabilities gives
+\begin{equation}\label{Russo}
+                        f_h'(p)=\E_p\sum_I G_I .
+\end{equation}
+All the summands on the right can therefore be tested in \emph{one} field with the same random marks. On conditioning on the marks, all preceding estimates apply uniformly.
+
+For every interval, including those near the two ends, the change in $\Psi$ is at most $q_h L_h^C$ with high probability. Use the same positions at both faces of the interval on a minimizing path for one filling and the optimal connection in the other. The kinetic terms cancel and~\eqref{global} bounds both corrections, since the positions are bounded by a log power. Apply the argument in both directions. Thus for any event $E_I$ determined by the exterior,
+\[
+                 \E_p[\one_{E_I}|G_I|]\le
+                       q_h L_h^C\PP_p(E_I)+O(h^P).
+\]
+Use this first for the at most $C h^{-20\nu}$ boundary intervals. In the interior use it on the incompatible exteriors and apply Proposition~\ref{boundN}. On compatible exteriors use Lemma~\ref{compatible}. Taking $\nu=\alpha/100$ and $P$ large, we obtain
+\begin{equation}\label{finish}
+        \sup_{0\le p\le1}|f'_h(p)|
+             \le C q_h L_h^C(h^{-20\nu}+h^{-\alpha/2})+O(h^2)=o(1)
+\end{equation}
+by~\eqref{powers}. At the endpoints $p=0,1$ the laws are the two original laws by time independence and composition, with no dependence on $h$. Integrating~\eqref{finish} proves equality on the fixed list.
+
+We have proved equality of the laws of the unit sheets, with both spatial arguments free, by continuity. The same proof in any units gives equality of the sheets at every duration. Independence supplies the joint distribution of the sheets on consecutive intervals of a time partition. Composition gives all costs between partition times, and by continuity these determine the field. The second assertion now follows from Lemma~\ref{initial} and iteration as described there.
+\end{proof}
+
+The proof separates two issues. Convergence of one standardized passage time would fix the change of units, by the fast tail. To couple different starting points, the additional information used here is the joint law of two relative profiles. The exchange argument does not extract that information from the one-point distribution. In particular it leaves open both the proposed numerical value of the exponent and uniqueness of the limiting field in the absence of the stated observations.
+
+\clearpage
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{ABG} S.~Armstrong and A.~Bou-Rabee, \emph{Geodesics and the limit shape in planar first-passage percolation}, \href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{preprint, 28~November 2026, \texttt{nitromannitol/FPP-Geodesics}}.
+\bibitem{DZ} D.~Dauvergne and L.~Zhang, \emph{Characterization of the directed landscape from the KPZ fixed point}, \href{https://arxiv.org/abs/2412.13032}{arXiv:2412.13032}.
+\bibitem{GR} L.~Goldstein and Y.~Rinott, \emph{Functional van den Berg--Kesten--Reimer inequalities and their duals, with applications}, \href{https://arxiv.org/abs/1508.07267v2}{arXiv:1508.07267v2} (2015), revised version of \href{https://doi.org/10.1007/s10959-007-0068-z}{J.\ Theoret.\ Probab.\ \textbf{20} (2007), 275--293}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{H} \emph{How often is passage unusually fast? A logarithmic error in the lower large deviation estimate}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/89277610d6f2b9687539396ee88d0c9e99040963/papers/halves-v1/halves.pdf}{Companion manuscript, version~1}.
+\bibitem{S} \emph{One time interval in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/dc89a810378b896036d919fdcc64d4e83e3afae5/papers/sheets-v1/sheets.pdf}{Companion manuscript, version~1}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{Mi} \emph{Geodesic midpoints in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/c0710d483dc9549418ae42d5779513ec1088750e/papers/midpoints-v1/midpoints.pdf}{Companion manuscript, version~1}.
+\bibitem{Fl} \emph{The quadratic drift of a directed random metric}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/2622484d44b04171531ee6ab54047f67a046ec2c/papers/flux-v1/flux.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
