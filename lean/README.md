@@ -80,6 +80,8 @@ A [criterion for independence](docs/ApproximateIndependence.md) reduces independ
 
 The [noise slabs](docs/ScaledSlabs.md) are independent even for adjacent time intervals. The record scale dominates the error in using the corresponding slab passage time for any fixed observation.
 
+Every fixed cost has a [measurable approximation](docs/SlabCoordinates.md) using only its own noise slab. Its error tends to zero in probability.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -111,8 +113,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 198 additional modules and axiom checks of their
-541 public declarations bring the totals to 1,005 and 3,728.
+Targeted replay of 202 additional modules and axiom checks of their
+547 public declarations bring the totals to 1,009 and 3,734.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
