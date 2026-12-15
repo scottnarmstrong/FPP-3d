@@ -236,8 +236,15 @@ the earlier replay. All 420 additional modules compiled and passed kernel
 replay, including the renamed declarations in the upper-bound branch.
 The static check now rejects duplicate names across branches.
 
-Targeted replay of 415 additional modules and axiom checks of their
-2,159 public declarations bring the totals to 1,642 and 6,564.
+The next [joint check](docs/replay-de23b6e.txt) at
+[de23b6e](https://github.com/scottnarmstrong/FPP-3d/tree/de23b6ea648a7670c5d915bab355baf90fed5144/lean)
+covers the reduction to signed covariances. The 1,227 previous sources
+and compiled fingerprints matched. All 365 additional modules compiled
+and passed kernel replay. A single import of all 1,592 modules checked
+the axiom dependencies of 6,326 declarations.
+
+Targeted replay of 50 additional modules and axiom checks of their
+238 public declarations bring the totals to 1,642 and 6,564.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
