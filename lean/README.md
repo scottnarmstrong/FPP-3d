@@ -160,6 +160,13 @@ give measurable crossings whose costs can be lowered locally. The [restoration
 argument](docs/Restoration.md) controls how much any passage time can change
 and preserves the action of every path that stays outside the changed region.
 
+The [comparison for two disjoint fast paths](docs/FastClone.md) bounds their
+joint probability by the square of a single crossing probability. The [rigidity
+argument](docs/ZeroRigidity.md) gives positive variance and a positive chance of
+negative cost at every positive rational duration in the proposed critical limit.
+[Rescaling](docs/OriginGauge.md) preserves the pressure and composition estimates
+at near records.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -199,8 +206,8 @@ the earlier replay. All 420 additional modules compiled and passed kernel
 replay, including the renamed declarations in the upper-bound branch.
 The static check now rejects duplicate names across branches.
 
-Targeted replay of 45 additional modules and axiom checks of their
-340 public declarations bring the totals to 1,272 and 4,745.
+Targeted replay of 68 additional modules and axiom checks of their
+538 public declarations bring the totals to 1,295 and 4,943.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean

@@ -1,0 +1,7 @@
+# Rescaling a rational near-record
+
+The limit law has all point exponential moments uniformly on compact duration windows away from zero. The normalization at a rational interval is the unique positive scale giving exponential moment two for the absolute origin cost. Strict growth along the positive parameter ray follows from the strict negative event. Theorem `FPP3.originGauge_upper` bounds this scale by a constant times duration to the one-third power.
+
+For an exponent ρ below one third, `gaugeEnvelope` takes the supremum of the weighted rational scales up to a time horizon. It has the exact lower ratio and bounds every shorter scale after multiplying by the short duration ratio to the power ρ. A rational step achieving at least half the weighted supremum gives the near-record needed in `FPP3.near_record`. This formulation avoids any assertion that the supremum is attained on a countable dense set.
+
+The transformation `stretchField` changes the time unit by a positive rational factor, the cost unit by a positive real factor and the spatial unit by the square root of their product. It preserves the kinetic formula. The transformed law retains independent time intervals, translation and shear symmetries, the entire family of jump pressures, and the deterministic regularity needed for short connections. Theorem `FPP3.near_record_model` gives the normalized point exponential bounds for the transformed field and the lower bound of two on its unit exponential moment at parameter two.
