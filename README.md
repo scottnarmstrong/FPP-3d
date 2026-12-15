@@ -52,6 +52,12 @@ Use the regularized time for $a(n)$ or assume the [moment condition on page 2](p
 
 **Almost every normal** refers to surface measure on the sphere of outward normals. The direction of travel is the ray from the origin through the contact point. The numerical interval in that row uses no additional hypothesis on the shape. The row for almost every normal uses [Typical, Theorem A](papers/typical-v1/typical.pdf#page=2). Whether the same numerical interval holds for almost every direction of travel is open here.
 
+## Shape and geodesics on the lattice
+
+Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1/meridians.pdf#page=1) proposes that almost surely there is **no doubly infinite geodesic** in any dimension $d\ge 2$. On the cubic lattice the probability that any geodesic passes through the origin with both ends at distance at least $n$ is at most $n^{-80000/879999+o(1)}$. This includes graph distance for $p_c<p<\vec p_c$. A geodesic is simple and all its finite segments minimize passage time with finite cost.
+
+[Theorem B](papers/meridians-v1/meridians.pdf#page=2) gives upper and lower bounds for one cone of directions. [Theorem C](papers/meridians-v1/meridians.pdf#page=2) accounts for ties by bounding the number of sites in the union of minimizing paths with the same endpoints. The proof uses the power modulus of convexity in [Breadth](papers/breadth-v1/breadth.pdf) and the shape and fluctuation comparisons in [Locks](papers/locks-v1/locks.pdf). Whether the boundary has uniformly positive and bounded curvature in three dimensions remains open here.
+
 ## Lean verification
 
 The [approved theorem](lean/Frozen/FluctuationInterval.lean) now has a Lean proof. It uses the smooth isotropic Gaussian metric in dimension three, with the kernel supported in the unit ball and bounded first and second derivatives of the response. One $\varepsilon>0$ and one threshold work for **all sufficiently large real distances and all unit directions**.
@@ -72,6 +78,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Meridians v1](papers/meridians-v1/meridians.pdf) proposes that almost surely there are no doubly infinite geodesics in lattice first-passage percolation under the useful-law assumptions. It bounds the probability that a geodesic in a given cone hits a site and estimates the number of sites in the union of minimizing routes between two endpoints. See the [finite checks](checks/meridians.py).
 - [Locks v1](papers/locks-v1/locks.pdf) proposes two-sided power growth of the square root of the variance between arbitrary distances, without a shape assumption, in every lattice dimension at least two. The same paper compares the two sides of every tangent section and gives two-sided estimates on geodesic wandering at the prescribed distance.
 - [Levels v1](papers/levels-v1/levels.pdf) proposes comparison with the earlier maximum in every direction for useful lattice laws. It derives fast trips from slow ones using disjoint bands of passage levels. See the [finite graph checks](checks/levels.py).
 - [Ramp v1](papers/ramp-v1/ramp.pdf) proposes an Airy correction of order $R^{1/3}$ to the log probability of a height difference of order $R$. On a path experiencing this rare event, the two directions of motion can be used to test the ordinary exponent. See the [finite checks](checks/ramp.py).
@@ -132,6 +139,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Meridians v1](papers/meridians-v1/meridians.pdf) | [TeX](papers/meridians-v1/meridians.tex) · [OTS](papers/meridians-v1/meridians.pdf.ots) · [Report](papers/meridians-v1/report.json) | 2026-12-15 22:19:10 | Pending |
 | [Locks v1](papers/locks-v1/locks.pdf) | [TeX](papers/locks-v1/locks.tex) · [OTS](papers/locks-v1/locks.pdf.ots) · [Report](papers/locks-v1/report.json) | 2026-12-15 21:49:51 | Pending |
 | [Levels v1](papers/levels-v1/levels.pdf) | [TeX](papers/levels-v1/levels.tex) · [OTS](papers/levels-v1/levels.pdf.ots) · [Report](papers/levels-v1/report.json) | 2026-12-15 20:49:11 | 980323 |
 | [Ramp v1](papers/ramp-v1/ramp.pdf) | [TeX](papers/ramp-v1/ramp.tex) · [OTS](papers/ramp-v1/ramp.pdf.ots) · [Report](papers/ramp-v1/report.json) | 2026-12-15 19:46:07 | 980319 |
@@ -193,6 +201,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+ac8f9a54e0d0f3cfbde5a865c48128846ebc2f1a86f71a0a30ad4376bfc1d2f2  papers/meridians-v1/meridians.pdf
 369e5cf5baa02a97e958c871f699016cf1c1fe0cdaea26b5406d12a6e10717b5  papers/locks-v1/locks.pdf
 221d7617de7e819fa712b1cfee477e080618e9b81f92c63335a161c69992d74b  papers/levels-v1/levels.pdf
 11efd7f4879ceedac3f3c686e0c5eede05d0c77d916d5aabc194dd96f9c625a8  papers/ramp-v1/ramp.pdf
