@@ -257,6 +257,8 @@ The [incoming shell estimates](docs/IncomingBands.md) construct separated guides
 
 The [path return and matching proof](docs/PathReturn.md) gives exact agreement of arrival differences throughout the window for either pairing, with positive conditional probability on one band. The proof uses two rational times approaching a possibly irrational meeting. Cancellation across bands remains to be proved.
 
+The [single-band exchange estimates](docs/ReversibleMatching.md) integrate the two possible pairings under conditional resampling. The proof checks measurability on the exterior, the cancellation of signed terms and the persistence of earlier weights under later changes. Application to the site observables and iteration remain open.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -310,8 +312,8 @@ previous sources and compiled fingerprints, then compiled and replayed
 379 additional modules. A single import of all 1,971 modules checked
 the axiom dependencies of 7,757 declarations, including `FPP3.ready_rows`.
 
-Targeted replay of 246 additional modules and axiom checks of their
-875 public declarations bring the totals to 2,217 and 8,632.
+Targeted replay of 271 additional modules and axiom checks of their
+989 public declarations bring the totals to 2,242 and 8,746.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
