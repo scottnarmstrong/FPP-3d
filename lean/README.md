@@ -279,8 +279,15 @@ and compiled fingerprints matched. All 365 additional modules compiled
 and passed kernel replay. A single import of all 1,592 modules checked
 the axiom dependencies of 6,326 declarations.
 
-Targeted replay of 402 additional modules and axiom checks of their
-1,533 public declarations bring the totals to 1,994 and 7,859.
+The [joint check](docs/replay-a2cf16c.txt) at
+[a2cf16c](https://github.com/scottnarmstrong/FPP-3d/tree/a2cf16cd0046bd0ff74b25abfe7d3b49a0251f8a/lean)
+covers conditional forcing of a confined crossing. It matched the 1,592
+previous sources and compiled fingerprints, then compiled and replayed
+379 additional modules. A single import of all 1,971 modules checked
+the axiom dependencies of 7,757 declarations, including `FPP3.ready_rows`.
+
+Targeted replay of 23 additional modules and axiom checks of their
+102 public declarations bring the totals to 1,994 and 7,859.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
