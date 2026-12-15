@@ -116,6 +116,8 @@ At finite records the [regional approximation](docs/RegionalProxy.md) agrees wit
 
 A [diagonal choice of records](docs/ShiftedSamples.md) and the tube construction give [independent copies](docs/SeparatedSubsequence.md) along a subsequence of any finite family of translations whose pairwise distances tend to infinity.
 
+[Spatial mixing](docs/SpatialMixing.md) and [convergence of product moments](docs/PairLimit.md) give [decay of the covariance](docs/FlatDecay.md). Consequently [continuum_critical_covariance](FPP3/Braids/ContinuumMixing.lean) starts with failure of every upper power below $1/3$ in the original model and concludes a [strict covariance drop](docs/CriticalCovariance.md) at two finite separations in every direction. Ruling out this drop still requires the comparison and cancellation arguments.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -147,8 +149,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 318 additional modules and axiom checks of their
-760 public declarations bring the totals to 1,125 and 3,947.
+Targeted replay of 336 additional modules and axiom checks of their
+787 public declarations bring the totals to 1,143 and 3,974.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
