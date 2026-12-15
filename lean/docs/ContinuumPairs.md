@@ -1,0 +1,7 @@
+# Disjoint occurrence for compact families of rational trajectories
+
+Theorem `FPP3.continuum_pair_limit` adds a comparison of joint disjoint occurrence with occurrence in two independent fields. Each entry of a countable catalogue gives the time intervals, a compact family of trajectory pairs, and continuous path-dependent budget functions. Both trajectories lie in bounded windows with a square-root modulus. A positive gap between their space-time graphs is required within each entry. The gap, windows and intervals may vary across entries.
+
+For a finite catalogue, `LimitPairHit` selects countable dense path lists for the strict mesh tests. A strict hit persists under passage to nearby fields. The corresponding weak mesh tests form closed sets by compactness, including on the product space. These two observations match the directions of the two Portmanteau inequalities in `OpenClosedPair`.
+
+The factorial time meshes exhaust every rational interval. With positive slack tending to zero, every bounded-action witness passes the strict test on each mesh. In the converse direction on the product space, compactness of the path family and the increasing meshes produce witnesses satisfying every finite partition bound. The proof in `FiniteActionPair` passes the probabilities to this limit without any assertion about atoms at budget thresholds. Finite exhaustion of the catalogue completes `RationalPairComparison`.

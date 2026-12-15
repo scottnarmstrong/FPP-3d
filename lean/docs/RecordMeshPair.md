@@ -1,0 +1,5 @@
+# A paired inequality for the original metrics
+
+The modules `SpaceTimeBox` and `SpaceTimeMesh` control passage times restricted to small boxes in rescaled space and time. On steps of length A/N with spatial displacement at most H times the square root of the step length, the probability of losing clearance anywhere on the mesh is O(1/N) after taking sufficiently late records. This estimate holds simultaneously for all the endpoints and paths in the prescribed window. Graph separation ensures disjoint determining regions for the two paths of each pair.
+
+Theorem `FPP3.record_mesh_pair` in `RecordMeshPair` compares strict mesh budget tests on a countable list of path pairs from a finite catalogue of time intervals. It uses the two monotone upper prices and charges the two clearance failures only once, regardless of the list length. Restoring the unrestricted costs on the independent side preserves the upper bound. The resulting error tends to zero uniformly in both budgets, which permits vanishing threshold slack in the subsequent limit.

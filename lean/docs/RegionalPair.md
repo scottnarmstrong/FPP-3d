@@ -1,0 +1,5 @@
+# Local cost comparisons and monotone regional prices
+
+The observation lemma in `RegionalPair` uses translated copies of the nonnegative convolution kernel at a dense sequence of centers whose closed unit balls lie in the prescribed noise region. The convolved density is continuous on that set. Ordering the countable observations in the direction of the response therefore orders every value of the density there. Disjoint noise regions give disjoint determining tests for the two members of each pair. The theorem `FPP3.regional_pair` applies the white-noise disjoint occurrence bound, and `FPP3.regional_harris` supplies positive association on the whole space.
+
+For each endpoint pair in the fixed model, the regional upper passage price takes an infimum over a countable deterministic family of paths with unit clearance. The family depends only on the specified region and endpoints. The deterministic bound by the largest density times Euclidean distance provides a fallback when no admissible path is available. The upper price dominates the unrestricted price, agrees with it on the clearance event, and is increasing in the regional density.

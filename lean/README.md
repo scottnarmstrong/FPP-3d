@@ -132,6 +132,13 @@ For [paired events](docs/PairedEvents.md) a [coordinate splitting argument](docs
 
 A [smooth approximation on disjoint patches](docs/PatchApproximation.md) transfers the [paired comparison and positive association to white noise](docs/WhitePair.md) for lower events described by countably many nonnegative smooth tests.
 
+The [regional prices](docs/RegionalPair.md) compare passage times under
+ordered local observations. A [uniform mesh estimate](docs/RecordMeshPair.md)
+transfers the two-path comparison to the critical field.
+[ContinuumPairs](docs/ContinuumPairs.md) proves
+`FPP3.continuum_pair_limit` with countable families of separated pairs,
+distinct time intervals and continuous trajectory-dependent budgets.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -163,8 +170,8 @@ and project files matched the pinned revision after replay. The 3,187
 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [533 modules](docs/replay-67eaa1d.txt),
 [222 modules](docs/replay-78eae73.txt) and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 411 additional modules and axiom checks of their
-1,133 public declarations bring the totals to 1,218 and 4,320.
+Targeted replay of 420 additional modules and axiom checks of their
+1,218 public declarations bring the totals to 1,227 and 4,405.
 The separate replays preceded a change of names in the upper-bound branch.
 Two declarations shared names with the lower-bound branch. The static check
 now rejects such duplicates. A joint replay with the new names is pending.
