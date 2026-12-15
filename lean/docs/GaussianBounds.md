@@ -45,7 +45,7 @@ For \(Y=t(F(X)-\mathbb E F(X))\) and
 \(\kappa^2t^2 L\le 1/12\), the theorem
 `normalVector_bernstein` gives
 \[
- \mathbb E\exp(Y)\le 1+2t^2\operatorname{Var}F(X).
+ \mathbb E\exp(Y)\le 1+2t^2\mathrm{Var}\,F(X).
 \]
 Here is a short proof. Set \(Z=\exp(Y)-1\), \(R=Z-Y\).
 The exponential estimate above ensures the required square
@@ -60,7 +60,7 @@ The last step uses Poincaré on \(Y\). The formal proof of this
 second bound uses Young's inequality with the scalar \(\mathbb E R\).
 Since \(\nabla R=Z\nabla Y\), Poincaré on the remainder gives
 \[
- \operatorname{Var}R\le\kappa^2t^2 L\,\mathbb E Z^2
+ \mathrm{Var}\,R\le\kappa^2t^2 L\,\mathbb E Z^2
      \le\tfrac1{12}\mathbb E Z^2.
 \]
 It follows that \(\mathbb E R^2\le\tfrac14\mathbb E Z^2\).

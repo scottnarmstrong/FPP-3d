@@ -31,7 +31,7 @@ of the prediction cutoff and floor, and bounds on the following errors.
   charge divided by \(t\), and \(64/B^{40}\) must sum to at most the
   probability on the right, per plane.
 
-The variance hypothesis is \(\operatorname{Var}T\le B^2\), as in the
+The variance hypothesis is \(\mathrm{Var}\,T\le B^2\), as in the
 contradiction argument. This estimate treats the earlier-plane indexing
 exactly. Specialization to asymptotic scales, a later-plane index shift,
 and conversion to the energy of the reference prediction changes are

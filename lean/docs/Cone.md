@@ -68,7 +68,7 @@ $$
 suffix to a fresh arrival. If the error there is at most $Q/20$,
 [Saturation](../FPP3/Prism/Saturation.lean) bounds the probability
 of a fresh residual below $-Q/4$ by
-$200\operatorname{Var}(T)/Q^2$ plus the probability of failure of
+$200\mathrm{Var}(T)/Q^2$ plus the probability of failure of
 the alignment and discrepancy assumptions. It allows arbitrary
 couplings of the two white noises. Applying this bound to the
 specific Gaussian observations still requires constructing that

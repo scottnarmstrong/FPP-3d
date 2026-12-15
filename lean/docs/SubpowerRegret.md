@@ -4,7 +4,7 @@ Write $K=\lfloor\log_2 n\rfloor$ and let $B$ be the record budget. Theorem `larg
 
 $$
 1+\log(2+n)\le B,\qquad B^{11000}\le n,\qquad
-\operatorname{Var}(T_n)\le B^2.
+\mathrm{Var}(T_n)\le B^2.
 $$
 
 Use a countable measurable choice of $1/n$-near minimizers. For all sufficiently large $n$, take any depth $J\le K$ with $S_J\le B^{1100}$ and $\sqrt{4E}S_J\le B^{1100}/4$. For $L=12+1600\log B$ set

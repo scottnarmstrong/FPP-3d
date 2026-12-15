@@ -6,7 +6,7 @@ divided by $Q$, on the canonical white-noise configuration.
 `recordMetricError` subtracts the full Euclidean distance before dividing
 by $Q$. `fieldCorrection` subtracts the kinetic cost from the directed field.
 
-Write $E=(\operatorname{dist}-sL)/Q$ for the scaled distance excess,
+Write $E=(\mathrm{dist}-sL)/Q$ for the scaled distance excess,
 $s=u-t>0$, and $K=\|x-y\|^2/(2s)$.
 The identity $W^2=LQ$ gives the exact equation
 

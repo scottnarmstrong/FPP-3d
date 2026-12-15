@@ -5,7 +5,7 @@
 [SubdiffusiveInterval.lean](FPP3/SubdiffusiveInterval.lean) combines this proof with the [Armstrong–Bou-Rabee formalization](https://github.com/nitromannitol/FPP-variance/tree/95ee324efc21343ba0149ef092418dffaf728ace). For one $\varepsilon>0$ and one threshold it gives
 
 $$
-n^\varepsilon \le \sqrt{\operatorname{Var} T(0,ne)}
+n^\varepsilon \le \sqrt{\mathrm{Var}\,T(0,ne)}
 \le n^{1/2-\varepsilon}.
 $$
 

@@ -29,7 +29,7 @@ family of measurable events $G_i$ such that
 $$
 \sum_{i\in J}\mathbb P(G_i^c)
 \le 2\left(\frac{qK}{D}+
- \frac{Cr^2\operatorname{Var}T+|J|\,e(r)}{\alpha}\right),
+ \frac{Cr^2\mathrm{Var}\,T+|J|\,e(r)}{\alpha}\right),
 $$
 
 where $e(r)=2\lceil 3(1+(b\|y\|+1)/a)\rceil^3\,2^{-\lceil\beta r\rceil}$.

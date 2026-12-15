@@ -1,7 +1,7 @@
 # Decorrelation at large separation
 
 Theorem `flatCovariance_decay` proves that
-$\operatorname{Cov}(V(0),V(x_n))$ tends to zero whenever
+$\mathrm{Cov}(V(0),V(x_n))$ tends to zero whenever
 $|x_n|\to\infty$. The [joint law of the two translated
 fields](SpatialMixing.md) converges to the product law.
 The [product-moment lemma](PairLimit.md) passes this convergence

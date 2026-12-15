@@ -9,7 +9,7 @@ carrying the specified white noise, there are $\varepsilon>0$ and
 $N\ge 1$ such that
 $$
 n^{\varepsilon}\le
-\sqrt{\operatorname{Var} T(0,ne)}
+\sqrt{\mathrm{Var}\,T(0,ne)}
 $$
 for **every real** $n\ge N$ and **every unit** $e$. The proof uses
 the passage time from the pinned FPP-variance definitions.
@@ -46,7 +46,7 @@ combines the lower estimate with the earlier Armstrong–Bou-Rabee
 upper estimate. With a common positive exponent and threshold it
 gives
 $$
-n^{\varepsilon}\le\sqrt{\operatorname{Var} T(0,ne)}
+n^{\varepsilon}\le\sqrt{\mathrm{Var}\,T(0,ne)}
 \le n^{1/2-\varepsilon}.
 $$
 The strict upper exponent below one third remains a separate proof

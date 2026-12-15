@@ -32,8 +32,8 @@ At a prefix ending at level $t$, an arc of length $r/16$ about a visit to level 
 For $r\ge r_0$, `prefix_gradient_lower` gives
 
 $$
-\sum_{5r/4\le t-\operatorname{depth}(i)<7r/4}
-   |\partial_i \operatorname{cost}(\gamma_{\le t})|^2 \ge A r
+\sum_{5r/4\le t-\mathrm{depth}(i)<7r/4}
+   |\partial_i \mathrm{cost}(\gamma_{\le t})|^2 \ge A r
 $$
 
 for every prefix of every within-one near minimizer from $0$ to $y$, simultaneously for $2r\le t\le y_1$. The excluded event is measurable with probability at most

@@ -32,7 +32,7 @@ on a path. It requires no measurable selection. Then
 $$
 \sum_i\sum_k \mathbb E\left[
  \mathbb P(G_i, D_i=k\mid\mathcal F(S_i))^2\right]
-\le \#\text{colors}\ C w r\,\operatorname{Var} T .
+\le \#\text{colors}\ C w r\,\mathrm{Var}\,T .
 $$
 
 In particular a bounded number of colors and $w=O(r)$ give the

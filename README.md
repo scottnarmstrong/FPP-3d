@@ -5,7 +5,7 @@ Private research archive. These are AI-written research manuscripts under review
 ## Current fluctuation bounds
 
 <!-- When a manuscript improves a bound, update this section and its theorem links. Keep the Lean status separate. -->
-**Smooth isotropic Gaussian model in three dimensions.** Let $a(n)=\sqrt{\operatorname{Var} T(0,ne)}$ for a unit vector $e$. The strongest proposed bounds in the manuscripts are
+**Smooth isotropic Gaussian model in three dimensions.** Let $a(n)=\sqrt{\mathrm{Var}\,T(0,ne)}$ for a unit vector $e$. The strongest proposed bounds in the manuscripts are
 
 $$
 \frac{1}{24}
@@ -28,7 +28,7 @@ The threshold may depend on the metric. The random metric integrates $\sigma(f*\
 
 ## Lean verification
 
-The [Lean project](lean/README.md) proves a [positive lower power](lean/FPP3/Prism/ContinuumLower.lean) for the approved three-dimensional smooth Gaussian metric. [Combining it with the previously formalized upper estimate](lean/FPP3/SubdiffusiveInterval.lean) gives $n^\varepsilon\le\sqrt{\operatorname{Var} T(0,ne)}\le n^{1/2-\varepsilon}$ at all sufficiently large real distances and in every unit direction. The [approved theorem](lean/Frozen/FluctuationInterval.lean) asks for $1/3-\varepsilon$ on the right, which remains open in Lean. The [proof guide](lean/docs/ContinuumLower.md) describes the lower bound. No numerical value of $\varepsilon$ is formalized here.
+The [Lean project](lean/README.md) proves a [positive lower power](lean/FPP3/Prism/ContinuumLower.lean) for the approved three-dimensional smooth Gaussian metric. [Combining it with the previously formalized upper estimate](lean/FPP3/SubdiffusiveInterval.lean) gives $n^\varepsilon\le\sqrt{\mathrm{Var}\,T(0,ne)}\le n^{1/2-\varepsilon}$ at all sufficiently large real distances and in every unit direction. The [approved theorem](lean/Frozen/FluctuationInterval.lean) asks for $1/3-\varepsilon$ on the right, which remains open in Lean. The [proof guide](lean/docs/ContinuumLower.md) describes the lower bound. No numerical value of $\varepsilon$ is formalized here.
 
 ## Context and comparisons
 

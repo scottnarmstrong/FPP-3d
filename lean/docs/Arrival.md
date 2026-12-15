@@ -24,7 +24,7 @@ Take a measurable event $A$ on which the selected path is aligned
 at scale $W$, with longitudinal progress rate $c>0$ as in
 [Overlap](Overlap.md). Fix a transverse radius $H$, a cutoff $D>0$
 and a cap $\alpha>0$. Choose $p\ge0$ with
-$\operatorname{Var}T\le p^2 D^2$. Set
+$\mathrm{Var}\,T\le p^2 D^2$. Set
 
 $$
 \begin{aligned}

@@ -14,7 +14,7 @@ Let $T$ denote passage time from the origin to $ne_1$.
 For a model-dependent $B_0$, take
 
 $$
-B\ge\max\{B_0,1+\log(2+n),\sqrt{\operatorname{Var}T}\},
+B\ge\max\{B_0,1+\log(2+n),\sqrt{\mathrm{Var}\,T}\},
 \qquad B^{800}\le n.
 $$
 
@@ -61,7 +61,7 @@ infinity with
 
 $$
 K=\lfloor\log_2 n\rfloor,\quad
-B=(2+\sqrt{\operatorname{Var}T})\log n,\quad
+B=(2+\sqrt{\mathrm{Var}\,T})\log n,\quad
 \frac{\log B}{K}\longrightarrow0.
 $$
 

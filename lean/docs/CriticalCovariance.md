@@ -9,9 +9,9 @@ Along every unit direction $e$ there are finite positive separations
 $s<t$ at which
 
 $$
-\operatorname{Cov}(V(0),V(te))
+\mathrm{Cov}(V(0),V(te))
 <
-\operatorname{Cov}(V(0),V(se)).
+\mathrm{Cov}(V(0),V(se)).
 $$
 
 The proof combines the [record construction](CriticalRecords.md),

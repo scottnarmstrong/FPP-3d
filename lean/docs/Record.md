@@ -18,7 +18,7 @@ With \(A_i\) the collision probabilities, suppose
 \]
 The proved inequality is
 \[
-  a^2\sum_i A_i\le w B\operatorname{Var}T+2a\sum_i e_i.
+  a^2\sum_i A_i\le w B\mathrm{Var}\,T+2a\sum_i e_i.
 \]
 The proof completes a square on each residue class directly. This
 avoids constructing the entire conditional mean process of \(T\).

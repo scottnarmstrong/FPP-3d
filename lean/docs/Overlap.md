@@ -28,7 +28,7 @@ For either observation through two radii beyond the crossing,
 $$
 \sum_{i\in J}\sum_g\mathbb E\left[
  \mathbb P(D_i=g\mid\mathcal F_i^\pm)^2\right]
- \le C r^2(1+\operatorname{Var}T_n).
+ \le C r^2(1+\mathrm{Var}\,T_n).
 $$
 
 The result also permits earlier cutoffs. The conditional masses have

@@ -6,7 +6,7 @@
 all large $n$ in every direction,
 
 $$
-c \le \sqrt{\operatorname{Var} T(0,ne)} \le n^{1/2-\eta}.
+c \le \sqrt{\mathrm{Var}\,T(0,ne)} \le n^{1/2-\eta}.
 $$
 
 The upper bound uses the earlier

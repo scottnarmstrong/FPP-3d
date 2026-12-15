@@ -11,7 +11,7 @@ In `flatCovariance_continuous` the real covariance is the $L^2$
 inner product minus the product of the means. Thus
 
 $$
-x\longmapsto\operatorname{Cov}(V(0),V(x))
+x\longmapsto\mathrm{Cov}(V(0),V(x))
 $$
 
 is continuous everywhere. Its value at the origin is strictly positive

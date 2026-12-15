@@ -19,7 +19,7 @@ Except on an event of probability at most $6m\exp(-L^2/2)$, where $m$ is the siz
 For a plane at $t$, redraw through $t+10$. The density is unchanged at depths greater than $t+12$. The suffix cost estimate of [the cone argument](Cone.md) therefore applies. Under the explicit tolerance and rounding requirements of `conditional_saturation`, the mean fresh probability that the earlier residual is below $-Q/4$ is at most
 
 $$
-\mathbb P(G^c)+6m\exp(-L^2/2)+200\operatorname{Var}(T)/Q^2.
+\mathbb P(G^c)+6m\exp(-L^2/2)+200\mathrm{Var}(T)/Q^2.
 $$
 
 Here $G$ is any measurable original event on which the selected path is near optimal and aligned. The proof couples the original and modified whole passage times, then integrates the fresh probability with the original record held fixed.
