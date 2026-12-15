@@ -45,9 +45,9 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
 | [Rays v1](papers/rays-v1/rays.pdf) | [TeX](papers/rays-v1/rays.tex) · [OTS](papers/rays-v1/rays.pdf.ots) · [Report](papers/rays-v1/report.json) | 2026-12-15 02:14:48 | Pending |
-| [Spokes v1](papers/spokes-v1/spokes.pdf) | [TeX](papers/spokes-v1/spokes.tex) · [OTS](papers/spokes-v1/spokes.pdf.ots) · [Report](papers/spokes-v1/report.json) | 2026-12-15 01:52:09 | Pending |
-| [Midpoints v1](papers/midpoints-v1/midpoints.pdf) | [TeX](papers/midpoints-v1/midpoints.tex) · [OTS](papers/midpoints-v1/midpoints.pdf.ots) · [Report](papers/midpoints-v1/report.json) | 2026-12-15 01:31:05 | Pending |
-| [Facets v1](papers/facets-v1/facets.pdf) | [TeX](papers/facets-v1/facets.tex) · [OTS](papers/facets-v1/facets.pdf.ots) · [Report](papers/facets-v1/report.json) | 2026-12-15 00:47:07 | Pending |
+| [Spokes v1](papers/spokes-v1/spokes.pdf) | [TeX](papers/spokes-v1/spokes.tex) · [OTS](papers/spokes-v1/spokes.pdf.ots) · [Report](papers/spokes-v1/report.json) | 2026-12-15 01:52:09 | 980211 |
+| [Midpoints v1](papers/midpoints-v1/midpoints.pdf) | [TeX](papers/midpoints-v1/midpoints.tex) · [OTS](papers/midpoints-v1/midpoints.pdf.ots) · [Report](papers/midpoints-v1/report.json) | 2026-12-15 01:31:05 | 980211 |
+| [Facets v1](papers/facets-v1/facets.pdf) | [TeX](papers/facets-v1/facets.tex) · [OTS](papers/facets-v1/facets.pdf.ots) · [Report](papers/facets-v1/report.json) | 2026-12-15 00:47:07 | 980211 |
 | [Fans v1](papers/fans-v1/fans.pdf) | [TeX](papers/fans-v1/fans.tex) · [OTS](papers/fans-v1/fans.pdf.ots) · [Report](papers/fans-v1/report.json) | 2026-12-15 00:14:57 | 980206 |
 | [Routes v1](papers/routes-v1/routes.pdf) | [TeX](papers/routes-v1/routes.tex) · [OTS](papers/routes-v1/routes.pdf.ots) · [Report](papers/routes-v1/report.json) | 2026-12-14 23:45:05 | 980204, 980206 |
 | [Tilts v1](papers/tilts-v1/tilts.pdf) | [TeX](papers/tilts-v1/tilts.tex) · [OTS](papers/tilts-v1/tilts.pdf.ots) · [Report](papers/tilts-v1/report.json) | 2026-12-14 23:26:20 | 980202 |
