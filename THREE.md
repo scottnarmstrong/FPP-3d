@@ -2,6 +2,12 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Passage through a percolation cluster
+
+[Bypass v1](papers/bypass-v1/bypass.pdf) treats independent useful edge laws with a supercritical probability of finite cost. Projection to the infinite cluster of edges below a large fixed cap gives a passage time with moments of every order. The proposed lower spread bound in dimension three has power $1/47$ up to logarithmic factors. It applies also with projection to the infinite cluster of all finite edges and, for finite edge laws, without projection. For the latter choices the statements about variance require finite moments as specified in the paper. The directional interval is $[1/30,1/3]$ under quadratic lower support in both transverse directions and $[7/282,1/3]$ under support in one. The manuscript also gives a qualitative positive lower exponent and a Hölder continuous normal in every dimension.
+
+The argument uses the price inequalities to control the number of visits to a competing growth when the maximum edge weight grows with the distance. For Bernoulli graph distance it turns a shortcut into a decrease on a single edge with the same recorded path. The [finite tests](checks/bypass.py) check all 1,024 configurations of a ladder with two reserved squares, with and without a cap, and the prescribed pattern at all grid offsets in dimensions two through four. They do not verify the probability estimates.
+
 ## Counting changes at several prices
 
 [Prices v1](papers/prices-v1/prices.pdf) compares the mass of environments before and after speeding up a geodesic. At a cut we can bound the mass set aside at several exchange rates. Taking the best bound at each level gives a convex function whose slopes determine which inputs to retain. The [rational check](checks/prices.py) verifies the three lists of coefficients in [the tables](checks/prices/). The passage-time applications use the path estimates of Budget and its predecessors.

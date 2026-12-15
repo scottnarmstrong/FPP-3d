@@ -24,7 +24,15 @@ The threshold may depend on the metric. The random metric integrates $\sigma(f*\
 
 **Open questions.** Do the two limits agree? Is their common value $7/29$? [Bearings, Theorem A](papers/bearings-v1/bearings.pdf) reduces that prediction to a logarithmic average of $7/22$ for a ratio measured along unusually fast trips. The value of that average is unknown.
 
-**Cubic lattice.** For independent, identically distributed useful weights with a finite exponential moment, [Prices, Theorems B and C](papers/prices-v1/prices.pdf) give a lower exponent of $1/47$ in every direction. Full quadratic lower support improves it to $1/30$. With matching quadratic upper support and a law dominating a positive multiple of Lebesgue measure on an interval, the lower exponent is $2/45$. [Widths, Theorem A](papers/widths-v1/widths.pdf) gives an upper exponent of $1/3$ in directions with quadratic lower support in at least one transverse coordinate. Such a direction always exists.
+**Cubic lattice.** For independent, identically distributed useful edge times with a supercritical proportion of finite edges, [Bypass, Theorems A and B](papers/bypass-v1/bypass.pdf) give the following proposed bounds. The lower powers measure the spread of the distribution without a moment assumption. They apply to the square root of the variance whenever it is finite.
+
+| Direction | Lower power | Upper power |
+| --- | ---: | ---: |
+| Any | $1/47$ | $1/2$ |
+| Quadratic lower support in one transverse coordinate | $7/282$ | $1/3$ |
+| Full quadratic lower support | $1/30$ | $1/3$ |
+
+The general $1/2$ follows by taking $g=0$ and $\delta=1/2$ in [Bypass, Theorem C](papers/bypass-v1/bypass.pdf#page=2) and letting $\eta$ decrease to zero. The upper powers refer to the square root of the variance for the regularized time or under the [moment condition on page 2](papers/bypass-v1/bypass.pdf#page=2). When some edge times are infinite, the endpoints are projected onto the infinite cluster as specified in the paper. These results include graph distance on that cluster for $p_c<p<\vec p_c$. Full quadratic lower support holds in at least one direction. With matching quadratic upper support, a finite exponential moment and a law dominating a positive multiple of Lebesgue measure on an interval, [Prices, Theorem C](papers/prices-v1/prices.pdf#page=2) gives the stronger lower power $2/45$.
 
 ## Lean verification
 
@@ -38,6 +46,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Bypass v1](papers/bypass-v1/bypass.pdf) extends the proposed lattice bounds to useful laws without moment assumptions, including infinite passage times with a supercritical proportion of finite edges. It treats graph distance on an infinite percolation cluster below the oriented threshold. The [checks](checks/bypass.py) test the shortcut construction.
 - [Prices v1](papers/prices-v1/prices.pdf) proposes a lower growth index of $2/45$ in the smooth continuum model, a lower exponent of $1/47$ in every lattice direction and $C^{1,\alpha}$ regularity for $\alpha<2/43$ under a finite exponential moment. The [exact checks](checks/prices.py) verify 631 inequalities.
 - [Aperture v1](papers/aperture-v1/aperture.pdf) proposes an estimate of ordinary variance from one early arrival, using heights along a tangent in the original metric. Four radii give the exponent test of Bearings without observing the path.
 - [Bearings v1](papers/bearings-v1/bearings.pdf) uses one fast path in the original metric to test the ordinary exponent. For $7/29$, a ratio of sums of squares must average to $7/22$ over logarithmic distance scales. Its value remains unknown.
@@ -82,6 +91,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Bypass v1](papers/bypass-v1/bypass.pdf) | [TeX](papers/bypass-v1/bypass.tex) · [OTS](papers/bypass-v1/bypass.pdf.ots) · [Report](papers/bypass-v1/report.json) | 2026-12-15 10:46:07 | Pending |
 | [Prices v1](papers/prices-v1/prices.pdf) | [TeX](papers/prices-v1/prices.tex) · [OTS](papers/prices-v1/prices.pdf.ots) · [Report](papers/prices-v1/report.json) | 2026-12-15 10:23:41 | Pending |
 | [Aperture v1](papers/aperture-v1/aperture.pdf) | [TeX](papers/aperture-v1/aperture.tex) · [OTS](papers/aperture-v1/aperture.pdf.ots) · [Report](papers/aperture-v1/report.json) | 2026-12-15 09:37:16 | 980264 |
 | [Bearings v1](papers/bearings-v1/bearings.pdf) | [TeX](papers/bearings-v1/bearings.tex) · [OTS](papers/bearings-v1/bearings.pdf.ots) · [Report](papers/bearings-v1/report.json) | 2026-12-15 08:37:34 | 980259 |
@@ -127,6 +137,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+4f416910335caba9576dceb6b87820b46f78b65dcba733b0793a36b91547ec88  papers/bypass-v1/bypass.pdf
 3c0ccbc384b9c19df07a7eb69ebdfbc86b455408c042a2a8b32e1e020c00bdbd  papers/prices-v1/prices.pdf
 dbf2f9ea237e23c8894ee3fe523933e506dbd5883317301f2973b72152995084  papers/aperture-v1/aperture.pdf
 5a1c1272be18f0d620090495c4b5006e63b26f6cf3d02d1ec713716891c381a2  papers/bearings-v1/bearings.pdf
