@@ -1,0 +1,643 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={The quadratic drift of a directed random metric}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small The quadratic drift of a directed random metric}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\Log}{\log(2+n)}
+\DeclareMathOperator{\Ent}{Ent}
+\allowdisplaybreaks[1]
+
+\newcommand{\act}{\mathcal A}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\W}{\mathcal W}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\Dya}{\mathcal I}
+\newcommand{\pp}{\mathsf P}
+\newcommand{\ee}{\mathsf E}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\Logg}{\mathcal L}
+\newcommand{\Hd}{\dim_{\mathrm H}}
+\newcommand{\Pd}{\dim_{\mathrm P}}
+\newcommand{\bdim}{\dim_{\mathrm B}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\sx}{\sigma}
+\newcommand{\vph}{\varphi}
+\newcommand{\dmu}{\dd t\,\dd\mu(x)}
+\newcommand{\Fut}{\mathsf T}
+\newcommand{\q}{q_h}
+\newcommand{\w}{w_h}
+\newcommand{\Dsc}[1]{D^{[#1]}}
+\newcommand{\law}{\overset{\mathrm{law}}=}
+\newcommand{\rate}{\asymp}
+\newcommand{\etaR}[1]{\eta^{(#1)}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE The quadratic drift of a directed random metric\par}
+\end{center}
+\begin{abstract}
+We study the height evolved by a directed limit of three-dimensional first-passage percolation. An averaged Hopf--Lax formula defines a square of its spatial gradient. In the weak Hamilton--Jacobi equation the error tends to zero, with variance comparable to the cube of the short-time cost fluctuation. Divided by its size, the error tends to white noise independent of the metric. All starting points give the same noise. Widely separated scales give independent noises. On spatial sets of smaller dimension the error can grow, and we compute the threshold in terms of the fluctuation exponent. The regularization uses the law of one column of short-time costs. We use proposed results in companion manuscripts and do not assume uniqueness of the scaling limit.
+\end{abstract}
+\tableofcontents
+
+\section{A short prediction of the height}\label{intro}
+
+Let $D_{s,t}(x,y)$ be the cost to travel from $(s,x)$ to $(t,y)$ in one of the directed limits described below. There are two spatial coordinates. A height $H$ evolves according to
+\begin{equation}\label{evolve}
+ H(t+h,x)=\inf_y\big\{H(t,y)+D_{t,t+h}(y,x)\big\}.
+\end{equation}
+The short-time costs are independent of the past. Thus a prediction of the next height, given the present profile $g$, is
+\begin{equation}\label{predict}
+ \Fut_hg(x)=\E'\inf_y\big\{g(y)+D'_{0,h}(y,x)\big\},
+ \qquad B_h(g)=\frac{g-\Fut_hg}{h}.
+\end{equation}
+The prime indicates an independent copy. One can predict a change of height even if the height is known only up to an additive constant.
+
+In the absence of randomness, for kinetic cost $|x-y|^2/(2h)$ the operator $B_h$ averages the Hamiltonian $|\nabla H|^2/2$ over time $h$. In our problem $H$ is rough, and the kinetic term and the random correction can both matter in the infimum. We keep the short-time correction, performing the same kinetic evolution on a randomly perturbed initial condition. Section~\ref{drift} will give the precise identity and show that the resulting square has the usual transformation law under addition of a smooth function. The problem then is to understand the prediction error.
+
+\subsection{The limit laws}
+Let $\tau$ be the minimum cost of a path in $\R^3$ for the arclength density $\sigma(f*\W)$, with $\W$ white noise. Take $f$ smooth, nonnegative, radial, supported in the unit ball with positive integral. Take $\sigma$ positive, bounded and bounded away from zero with two bounded continuous derivatives and $\sigma'$ of one strict sign. Normalize the time constant to one. Write
+\[
+ a_n=\svar{\tau(0,ne_1)},\qquad \ell_n=\sqrt{na_n},\qquad
+ D^n_{s,t}(x,y)=\frac{\tau((ns,\ell_n x),(nt,\ell_n y))-n(t-s)}{a_n}.
+\]
+Fix this model throughout. Take any subsequential limit $D$ in law as $n\to\infty$, locally uniformly for $s<t$. We use the tightness and properties of these limits in~\cite{Pu}. Write
+\[
+ Z_h=D_{0,h}(0,0),\qquad \q=\svar{Z_h},\qquad
+ \w=\sqrt{h\q},\qquad m_h=\E Z_h.
+\]
+We have $q_1=1$ and, with constants uniform over the family of limits,
+\begin{equation}\label{powers}
+ c(t/s)^\alpha\le q_t/q_s\le C(t/s)^\beta
+ \quad(0<s\le t),\qquad 0<\alpha<\beta<1/3.
+\end{equation}
+
+The heights we consider are
+\begin{itemize}
+\item the height from a prescribed point $(s,z)$, namely $H(t,x)=D_{s,t}(z,x)$ for $t>s$,
+\item the stationary height $H^0$ of zero slope from~\cite{R}, normalized at $(0,0)$ and defined for all times.
+\end{itemize}
+Stationarity here refers to increments. Write $H_t=H(t,\cdot)$. Test functions are smooth with compact support inside the domain of the height. All limits below are as $h\downarrow0$.
+
+\subsection{The equation and its error}
+For a spatial measure $\mu$ consider the error
+\begin{equation}\label{error}
+ \cR_h^\mu(H,\vph)
+  =\int \Big\{\vph(t,x)B_h(H_t)(x)-
+                 \partial_t\vph(t,x) H(t,x)\Big\}\,\dmu .
+\end{equation}
+Use Lebesgue measure on the plane first, dropping the superscript.
+
+\begin{main}\label{equation}
+For each test, with convergence in $L^2$ of the random pairings,
+\begin{equation}\label{eq}
+                  \partial_t H+\lim_{h\downarrow0}B_h(H_t)=0.
+\end{equation}
+For every deterministic smooth compactly supported $\psi$, in the same sense,
+\begin{equation}\label{cross}
+ B_h(H_t+\psi_t)-B_h(H_t)
+       \longrightarrow \nabla\psi\cdot\nabla H+\tfrac12|\nabla\psi|^2 .
+\end{equation}
+There are deterministic numbers $c\le\gamma_h\le C$, common to the heights, such that
+\begin{equation}\label{plane}
+ \Var\cR_h(H,\vph)
+     =q_h^3\big(\gamma_h\|\vph\|_2^2+o(1)\big),\qquad
+ \left(D,\frac{\cR_h(H,\cdot)}{\sqrt{\gamma_h}\,q_h^{3/2}}\right)
+        \ \Longrightarrow\ (D,\xi).
+\end{equation}
+Here $\xi$ is space-time white noise independent of $D$. Convergence holds jointly on any finite list of heights and tests, with the \emph{same} $\xi$ for all heights.
+\end{main}
+
+The minus sign in front of $\partial_t\vph$ in~\eqref{error} corresponds to minimizing the cost. Taking a spatial gradient in~\eqref{eq} gives the corresponding weak Burgers equation for the distribution $\nabla H$. The error in the height equation at scale $h$ can also be measured by restricting the test to a line, or even to a point. It then need no longer be small.
+
+Use $d$ for the dimension of the spatial measure. Besides area, allow arclength on any fixed line, unit mass at a fixed point, and the uniform measure on a two-piece Cantor set on a line. To obtain the latter, keep the two end intervals of relative length $2^{-1/d}$ on each step, with $0<d<1$, giving equal mass to the two children. Put
+\begin{equation}\label{scale}
+                          s_{h,d}^2=\frac{\q^2}{h}\w^d .
+\end{equation}
+We use white noise on $\dd t\,\dd\mu$ in the sense of a centered Gaussian family $\xi_\mu(\vph)$ with covariance $\int\vph\psi\,\dmu$.
+
+\begin{main}\label{thin}
+For each of these measures,
+\begin{align}
+ \Var\cR_h^\mu(H,\vph)
+   &=s_{h,d}^2\left(\gamma_{h,\mu}\int\vph^2\,\dmu+o(1)\right),
+                                     \label{vars}\\
+ \left(D,\frac{\cR_h^\mu(H,\cdot)}{s_{h,d}\sqrt{\gamma_{h,\mu}}}\right)
+   &\ \Longrightarrow\ (D,\xi_\mu),                  \label{clt}
+\end{align}
+where $c\le\gamma_{h,\mu}\le C$. The joint assertions of Theorem~\ref{equation} hold. For a finite list of scales tending to zero with pairwise ratios tending to zero or infinity, the limiting noises at the different scales are independent of each other and of $D$.
+\end{main}
+
+All errors $o(1)$ are uniform over the family of limit laws with the measures, starting points and tests fixed. The meaning of~\eqref{clt} for varying laws is that if $D$ converges in law along the sequence, its limit occurs on the right, independent of the indicated noises. Section~\ref{original} gives a version for the undirected metrics themselves in successive limits.
+
+For a first reading of the scale in~\eqref{scale}, a prediction uses a time interval of length $h$ and costs of size $\q$. The error per unit time has size $\q/h$. The volume within which errors can remain strongly correlated is of order $h\w^d$. Multiplication by this volume gives the variance after integration. The proofs below show that the correlations cannot cancel this contribution.
+
+\subsection{What the equation specifies}
+The parameter $\gamma_{h,\mu}$ will be an integral of a covariance, and can depend on the law viewed in the units of $h$. If $\q=h^{\chi+o(1)}$, the variance in~\eqref{vars} for a nonzero test on the support has logarithmic order
+\begin{equation}\label{order}
+             2\chi-1+\frac{d(1+\chi)}{2}.
+\end{equation}
+At $d=5/6$ this order is zero precisely at $\chi=7/29$, the conjecture of Oliveira~\cite{O}. Section~\ref{critical} describes how this test bears on the existence and value of an exponent for the original model. The numerical value remains open.
+
+The quadratic nonlinearity of the Kardar--Parisi--Zhang equation~\cite{KPZ} motivates~\eqref{eq}. Our regularization requires knowledge of the law of the field at short times. In fact Proposition~\ref{column} shows exactly which cost data it contains. The independent white noise appears after magnifying a vanishing error on the plane. Neither a characterization by an equation with prescribed coefficients nor identification with a particular universal fixed point follows. For comparison, in one transverse dimension Dauvergne and Zhang~\cite{DZ} characterize the directed landscape using the KPZ fixed point marginals. Himwich and Parekh~\cite[Theorem~1.11]{HP} prove independence of a white noise jointly adapted with a black noise under a common time factorization. We use this principle and give the short argument for our limiting variables in Section~\ref{cltsec}. Our input on the first chaos is~\cite[Theorem~B]{Sp}.
+
+\section{Short segments of long trips}\label{geometry}
+
+We record the inputs and explain their uniformity. Positive constants $c,C$ can change at each use. A random variable denoted by $U$ is at least one with $\PP(U>r)\le C\exp(-cr^c)$. All such bounds can depend on fixed compact sets in the interiors of the height domains. Write $\|\cdot\|_p$ for the moment norm on the probability space.
+
+\paragraph{Time and space.}
+The family of laws is compact and closed under the changes of units
+\[
+  \Dsc h_{s,t}(x,y)=\q^{-1}D_{hs,ht}(\w x,\w y)
+\]
+by~\cite[Theorem~B]{Pu} and convergence of variances. We use the properties in~\cite[\S\S2--3]{B}, \cite[\S2]{Mi} and~\cite[\S\S2--5]{R}. The field has stationary independent time layers. It composes by minimization at each cut. Hence its full data are generated by the layers of any partition into time intervals. Write $\cF_t$ for its past through $t$. The height at $t$ modulo constants is $\cF_t$-measurable. All height differences between times at most $t$ are $\cF_t$-measurable, including for the stationary height. In this last case one should take the difference \emph{before} conditioning, since the normalization at zero can use the future.
+
+The correction
+\[
+        S_{s,t}(x,y)=D_{s,t}(x,y)-\frac{|x-y|^2}{2(t-s)}
+\]
+is invariant in law under translating space by any affine function of time. Rotations and reflections also preserve its law. On bounded time intervals,
+\begin{equation}\label{cor}
+ |S_{s,t}(x,y)|\le U q_{t-s}
+ \big(1+|\log(t-s)|+\log(2+|x|+|y|)\big)^C
+\end{equation}
+simultaneously. Costs are associated, by passage of the finite-dimensional inequalities from the monotone Gaussian model. For every fixed $A>0$, $\PP(Z_1<-A)\ge c_A>0$.
+
+The action of a continuous path is the supremum of its partition sums of costs. A geodesic realizes the minimum action between two points, equal to their cost. We use the independence of the action data for paths in two closed spatial sets at positive distance. This applies to the whole time interval of interest, as well as within a fresh layer. As in~\cite[\S3]{B} one can encode these data by closed sublevels on compact sets of paths with bounded position and bounded square-root modulus. We work on completed probability spaces. In a closed ball, an infimum of action plus a continuous initial price over paths ending at a given point is measurable by compact exhaustion. It may be infinite. For integration with varying parameters, the action is a supremum over rational fractions of the duration. Projections giving the infimum are universally measurable. Conditional centering in a fresh layer is by integration against an independent copy. Equivalently one can take measurable versions in the product with the parameter measure.
+
+\begin{lemma}\label{local}
+For a height in Section~\ref{intro}, put $\delta_h H(t,x)=H(t+h,x)-H(t,x)$. Uniformly for $(t,x)$ in a fixed compact set and all sufficiently small $h$,
+\begin{equation}\label{near}
+ |\delta_h H(t,x)|\le U\q,\qquad
+ |H(t,x+\w z)-H(t,x)|\le U\q\quad (|z|\le 1).
+\end{equation}
+In~\eqref{evolve} a minimizing path can be taken inside $B(x,U\w)$ during $[t,t+h]$. The same bounds hold, uniformly in $R\ge64$, for a height started at $(t-Rh,x)$ and used at $(t,x)$. Bounds here are in distribution at the indicated center, with a single $U$ over the stated unit ball.
+\end{lemma}
+
+\begin{proof}
+Change to the units of $h$ about $(t,x)$. A fixed point source now lies at depth $T=(t-s)/h$ with transverse displacement divided by depth of order $h/\w$. This tends to zero by~\eqref{powers}. The additional source in the statement has zero displacement and depth $R$. Apply~\cite[Lemmas~2.1--2.2]{R} for these bounded velocities. In detail the geodesic from the later point has displacement at depth two bounded by $U$, by the doubling estimate there. On this piece the excess of the two kinetic costs at any cut over the uncut kinetic cost is bounded by the sum of three absolute corrections. By~\eqref{cor} this confines the full piece to a ball of radius $U$, absorbing a power of a logarithm into the quadratic excess. Comparing the final connections at a common cut from the two starting points in backward time gives~\eqref{near}. For $H^0$ use rays, or pass from sources going to the past at zero velocity using~\cite[\S\S3--5]{R}. Finite changes of the lower cutoff on $R$ only change constants.
+\end{proof}
+
+We will also use a bound for the spatial increments in~\eqref{near} on larger balls. For every fixed finite $p$,
+\begin{equation}\label{increment}
+       \big\|\sup_{|z|\le L}|H(t,x+\w z)-H(t,x)|\big\|_p
+                                     \le C_p\q L^2,\qquad L\ge1 .
+\end{equation}
+Here is a useful sharper form for the \emph{negative} increments. In units of $h$ and relative to $H(t,x)$, uniformly in $T\ge64$,
+\begin{equation}\label{lowerprofile}
+           \frac{H(t,x+\w z)-H(t,x)}{\q}
+                  \ge -U(1+|z|)^{3/2}\qquad(z\in\R^2).
+\end{equation}
+To see both estimates, take $L=2^j$. If $L\le w^{*}_{T/2}$, where $w^{*}_r=w_{rh}/\w$, use~\cite[Lemma~2.2]{R} at depth $l\in[1,T/2]$ with $w^{*}_l=L$. Such a depth exists by continuity. Then $l\le C L^2$ by~\eqref{powers} and
+\[
+             \frac{q_{lh}}{\q}(1+\log l)^C
+                        \le C (1+L)^{2\beta}(1+\log L)^C .
+\]
+The linear term has bounded slope. For $L>w^{*}_{T/2}$ we have $T\le CL^2$. Subtract the two point costs in the units of $T$, using~\eqref{cor}. After returning to local units the two corrections have a combined bound $U C L^{2\beta}(1+\log(2L))^C$, since the original position in the local units is at distance $O(T)$. The kinetic difference consists of a linear term of bounded slope and $|z|^2/(2T)$. The same reasoning applies for bounded $T$. For $H^0$ let $T$ tend to infinity on each ball. A factor $(1+j)^C$ on the random bounds suffices to sum their tails over $j$, and can be absorbed in~\eqref{lowerprofile} since $2\beta<1$. This proves both estimates.
+
+\section{A regularized square}\label{drift}
+
+Let $g$ be continuous, with polynomial growth and bounded below by $-C(1+|y|)^{3/2}$. These conditions suffice for the profiles just considered. Set
+\[
+  \cK_h(y)=S'_{0,h}(y,0),\qquad
+  Q_s f(x)=\inf_y\left\{f(y)+\frac{|y-x|^2}{2s}\right\}.
+\]
+The field $\cK_h$ is stationary in space by affine invariance. The same invariance applied with zero translation at the initial time and translation $x$ at the final time gives
+\begin{equation}\label{hopf}
+                 \Fut_hg(x)=\E' Q_h(g+\cK_h)(x).
+\end{equation}
+The equality is for a prediction at each $x$. A single column need not give the coupling of the future costs to different destinations.
+
+For a minimizer $Y$ in $Q_s f(x)$ write $V_s(f,x)=(x-Y)/s$. At a point of spatial differentiability this equals $\nabla Q_s f(x)$. For every fixed $x$, for almost every $s$, its norm is independent of the minimizer. We use this convention even on the singular spatial measures of Theorem~\ref{thin}.
+
+\begin{proposition}\label{quadratic}
+For every such $g$ and $x$,
+\begin{equation}\label{energy}
+ B_h(g)(x)
+   =\frac{1}{2h}\int_0^h\E'|V_s(g+\cK_h,x)|^2\,\dd s-\frac{m_h}{h}.
+\end{equation}
+For $g=H_t^0$ the two terms have equal expectation. For a smooth deterministic function $g$ with bounded first two derivatives,
+\begin{equation}\label{smooth}
+             B_h(g)-B_h(0)=\tfrac12|\nabla g|^2+O(\q).
+\end{equation}
+The weak transformation rule~\eqref{cross} holds for both types of heights.
+\end{proposition}
+
+\begin{proof}
+For completeness, the Hopf--Lax calculation in~\cite[\S3]{AGS} takes the following form. On compact sets of $s>0$ and $x$, the minimizers stay in a compact set by coercivity. The minimum is locally Lipschitz. Comparing at an active minimizer gives $\partial_s Q_s f(x)=-|V_s(f,x)|^2/2$ at every point of differentiability in $s$, and gives the gradient formula in $x$ in the same way. The time derivative can itself be used to specify the squared norm measurably almost everywhere. As $s\downarrow0$, minimizers converge to $x$ and $Q_s f(x)\to f(x)$ by continuity. Integrate with $f=g+\cK_h$, then take expectations using nonnegativity and~\eqref{cor}. Since $\E'\cK_h(x)=m_h$, this gives~\eqref{energy}. For $H^0$ the mean increment vanishes~\cite[\S5]{R}, so~\eqref{predict} gives the assertion about the two means.
+
+For a constant vector $v$, completing the square in~\eqref{hopf} gives
+\begin{equation}\label{affine}
+ \Fut_h(g+v\cdot(\,\cdot-x))(x)=
+                \Fut_hg(x-hv)-h|v|^2/2.
+\end{equation}
+Suppose $g=H_t$ or $g=0$. Replacing a smooth perturbation $\psi_t(y)$ of $g$ by its tangent at $x$ costs $O(\w^2)$ in $L^2$ in the prediction, uniformly on compact sets. Indeed use Taylor's bound at both minimizers. In units of $h$ their distances from $x$ are bounded by $U$ by~\eqref{lowerprofile},~\eqref{cor} and the kinetic penalty. The extra linear cost has slope bounded by $C\w/\q=C\sqrt{h/\q}$ in those units. Jensen's inequality gives the estimate after averaging the column. This proves~\eqref{smooth} by spatial stationarity, taking the base profile zero.
+
+For $g=H_t$ put $G_h(t,x)=\Fut_h(H_t)(x)$. With $v(t,x)=\nabla\psi_t(x)$, the difference on the left of~\eqref{cross} is therefore
+\[
+   \frac{G_h(t,x)-G_h(t,x-hv(t,x))}{h}+\tfrac12|v(t,x)|^2
+                                                     +O_{L^2}(\q).
+\]
+We have $\|G_h(t,x)-H(t,x)\|_2\le C\q$ by~\eqref{near} applied to the increment and independent future. In the shifted term make the change of variables $y=x-hv(t,x)$, a diffeomorphism for small $h$. The difference quotient transferred to the test is $-\operatorname{div}(\vph v)+O(h)$ with a common compact support. This proves~\eqref{cross}.
+\end{proof}
+
+\subsection{How much information is in the drift?}
+
+\begin{proposition}\label{column}
+For fixed $h>0$, knowledge of $B_h(g)(0)$ for all smooth compactly supported deterministic $g$ is equivalent to knowledge of the law of the whole column $y\mapsto D_{0,h}(y,0)$.
+\end{proposition}
+\begin{proof}
+One direction is~\eqref{predict}. Conversely, write $X(y)=D_{0,h}(y,0)$. For any finite list of distinct points $y_i$ and real prices $b_i$ the given data determine
+\[
+                        \E\min_i\{b_i+X(y_i)\}.
+\]
+Indeed use the price $N$ outside disjoint balls of radius $1/N$ about the points, falling smoothly to $b_i$ at their centers and never below $b_i$ on the respective balls. Subtract the known constant $N$ from the profile to apply the hypothesis. Continuity and~\eqref{cor} give convergence of the minima and domination in $L^1$. In particular the mean $m_h$ is known. The right derivative in $b_0$ is
+\[
+               \PP\big(X(y_i)-X(y_0)>b_0-b_i\text{ for all }i\ne0\big).
+\]
+This follows by bounded convergence, including ties. It is the one-sided form of the familiar differentiation of the expected optimum in discrete choice~\cite{FMPS}. Thus all differences are known jointly in law.
+
+It remains to recover the absolute level. Put $K(y)=S_{0,h}(y,0)$. We claim $\Cov(K(y),K(y'))\to0$ as $|y-y'|\to\infty$. At time $h-\delta$ on the trip from $y$, replace the final cost by just the kinetic cost. This changes $K(y)$ in $L^2$ by $o(1)$ as $\delta\downarrow0$, uniformly in $y$. Indeed in the frame translating along the chord, the two minima are over displacements $z$ from the chord at the cut. The common penalty is $h|z|^2/(2\delta(h-\delta))$, and the terms added to it are the first correction and, for the unmodified trip, the last correction. By affine invariance and~\eqref{cor} both minimizers have $|z|\le U$ for $\delta<h/2$, and the last correction on this ball tends to zero in $L^2$ by~\eqref{powers}.
+
+For fixed $\delta$, restrict the first part to a tube of radius $L$ about the chord and clip its total optimized value after subtracting the full kinetic cost, retaining the final kinetic connection. The $L^2$ error tends to zero with $L$ and the clipping level, uniformly in $y$, by the same cut bound and the kinetic excess estimate on the first piece. The two tubes are separated for $|y-y'|>2Lh/\delta$. Independence of their actions proves the covariance claim by approximation. Hence for any unit vector $e$,
+\[
+              \frac1N\sum_{j=1}^N K(je)\longrightarrow m_h
+                                     \qquad\text{in }L^2.
+\]
+Use differences from this average to recover every finite-dimensional distribution of $K$. Continuity gives the column law.
+\end{proof}
+
+\section{The innovation in a fresh layer}\label{innovation}
+
+Write $\E_t$ for conditional expectation given $\cF_t$, and set
+\begin{equation}\label{eta}
+ \eta_h(t,x)=\q^{-1}(1-\E_t)\delta_h H(t,x)
+              =\q^{-1}\big(\delta_h H(t,x)+h B_h(H_t)(x)\big).
+\end{equation}
+In particular $\eta_h$ is centered even given the entire past. A change of variable in time gives
+\begin{equation}\label{reduction}
+  \cR_h^\mu(H,\vph)
+        =\frac{\q}{h}\int\vph\,\eta_h\,\dmu+O_{L^2}(h).
+\end{equation}
+Indeed, the backward difference on the test differs from its derivative by $O(h)$, and the height has bounded second moments there. By~\eqref{powers} we have $h=o(q_h^{3/2})$, and $q_h^{3/2}\le s_{h,d}$ for small $h$. Thus the variable to study, before the factor $\gamma_{h,\mu}^{-1/2}$, is
+\begin{equation}\label{I}
+     I_h(\vph,\eta_h)
+          =\frac{1}{\sqrt{h\w^d}}\int\vph(t,x)\eta_h(t,x)\,\dmu .
+\end{equation}
+
+We will use two other choices of $\eta_h$ in this integral. Write $\eta_h^0$ for the stationary choice and $\etaR R_h(t,x)$ for the choice with a source at $(t-Rh,x)$. In the latter the source depends on the integration variables and is the \emph{same} for the two terms in $\delta_h$. This variable uses only the layers in $[t-Rh,t+h]$. In what follows $R\ge64$.
+
+\subsection{Locality and moment bounds}
+\begin{lemma}\label{decay}
+For any two choices $A,B$ of the innovations above, with the same $h$,
+\begin{equation}\label{covtail}
+ |\E A(t,x)B(t',y)|
+   \le C\one_{\{|t-t'|<h\}}\exp\big(-c(|x-y|/\w)^c\big).
+\end{equation}
+For $F$ bounded by one, supported on a fixed compact set of space-time, and any integer $p\ge1$,
+\begin{align}
+  \E\left|\int F(t,x)A(t,x)\,\dd\mu(x)\right|^{2p}
+                                    &\le C_p\w^{pd},       \label{spaceLp}\\
+  \E|I_h(F\one_J,A)|^{2p}           &\le C_p (|J|+h)^p      \label{timeLp}
+\end{align}
+for every interval $J$ in time. Also $\E|I_h(F\one_J,A)|^2\le C |J|$ for every measurable time set $J$. The constants are independent of $R$.
+\end{lemma}
+
+\begin{proof}
+Time separation by $h$ suffices for orthogonality by conditional centering. To localize in space, restrict~\eqref{evolve} to paths in the closed ball of radius $L\w$ about $x$. Subtract $H(t,x)$, divide by $\q$, clip to $[-L,L]$ and then center conditionally. For $L\ge1$ this changes the innovation by at most $C_p\exp(-c_p L^{c_p})$ in each fixed $L^p$ by Lemma~\ref{local}, H\"older and conditional contraction. Given $\cF_t$, the localized variable only uses action data in the ball on the fresh interval. If $t\le t'<t+h$, condition on $\cF_{t'}$. The earlier restricted action up to $t'$ is then known, and its remaining data are spatially independent of fresh data in a separated ball about $y$. This follows by cutting the paths at $t'$ and using additivity. The earlier conditional mean is known too. The later centered variable integrates to zero. Taking the two radii equal to $|x-y|/3$ proves~\eqref{covtail}, using moments for small separations.
+
+For~\eqref{spaceLp} expand the moment at a single time. Let $L\w$ be the largest, among the $2p$ positions, of the distance to the nearest other position. Localize all variables to radius $L\w/3$. For $L\ge3$ one variable is isolated from the union of the other balls and conditionally centered. Thus the product expectation is bounded by $C_p\exp(-c_p L^{c_p})$ in absolute value, also for $L<3$ by enlarging the constant. In a bounded spatial set the product measure of $L\le r$ is at most $C_p(r\w)^{pd}$ for $r\ge1$. Indeed the graph with distance cutoff $r\w$ has no isolated vertices, hence at most $p$ components. For each of the finitely many possible spanning forests, integrate along its edges using
+\begin{equation}\label{growthmu}
+              \mu(B(x,b))\le C b^d .
+\end{equation}
+For $r\w>1$ use bounded mass. Summing the shells gives~\eqref{spaceLp}.
+
+For~\eqref{timeLp} cut $J$ into intervals of length $h$ and at most one shorter piece. On even intervals the integrals form martingale differences, since the information used ends by the next even start and each integral is centered given its starting past. The same holds for odd intervals. Each normalized piece has $L^{2p}$ norm at most $C_p\sqrt h$ by Minkowski and~\eqref{spaceLp}. The martingale square function inequality followed by Minkowski gives~\eqref{timeLp}. The last assertion follows by integrating~\eqref{covtail} with~\eqref{growthmu}.
+\end{proof}
+
+\subsection{Forgetting the distant past}
+\begin{lemma}\label{couple}
+Uniformly on compact sets as above,
+\begin{equation}\label{short}
+ \limsup_{h\downarrow0}\|I_h(F,\eta_h)-I_h(F,\etaR R_h)\|_2
+                                      \le C R^{-c}
+\end{equation}
+for every $F$ as in Lemma~\ref{decay}, including $F$ depending on $h$. In particular two fixed heights have asymptotically identical normalized innovations on the same tests.
+\end{lemma}
+
+\begin{proof}
+Work backwards from $(t+h,x)$ in the units of $4h$. The starts of the two backward trips are now at depths zero and $1/4$. The auxiliary destination has depth $(R+1)/4$ at zero spatial displacement. Apply~\cite[Proposition~3.1]{R} with parameter $R/32$. All destinations at depth at least $R/4$ in a cone of positive aperture depending on $R$ share one point on their trips from those starts, except on an event of probability at most $CR^{-c}$. For fixed $R$ and small enough $h$, the original source is in the cone, since its speed in the new units tends uniformly to zero. The same argument applies to the remote sources defining the stationary increment. Subtraction of the two costs cancels everything beyond the shared point. Thus the increments for the two choices agree on the event. This assertion concerns the actual increments, before conditional centering.
+
+By~\eqref{near} and contraction, the innovations at each point differ by at most $C R^{-c}$ in $L^2$ after adjusting $c$. The covariance of two differences is bounded both by this estimate and by a multiple of~\eqref{covtail}. Take the geometric mean of the bounds and integrate as in Lemma~\ref{decay}. This proves~\eqref{short}. The assertion for two heights follows by letting $R$ tend to infinity.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.73cm,>=Stealth,font=\small]
+\fill[shell] (7,-1.92) rectangle (8.5,2.1);
+\draw[->,level] (-.15,-2.36) -- (10.45,-2.36) node[right] {time};
+\draw[densely dashed,level] (3,-2.4) -- (3,1.92);
+\draw[densely dashed,level] (7,-2.4) -- (7,2.1) (8.5,-2.4) -- (8.5,2.1);
+\draw[very thick,outward] (0,1.42) .. controls (1,1.7) and (1.55,.18) .. (2.65,.35) .. controls (3.3,.5) and (3.94,1.55) .. (5,.95);
+\draw[very thick,inward] (3,0) .. controls (3.6,-.04) and (4.2,1.32) .. (5,.95);
+\draw[very thick] (5,.95) .. controls (5.4,.75) and (5.7,.64) .. (6.2,.82);
+\draw[thick] (6.2,.82) .. controls (6.53,1.02) and (6.88,.8) .. (7,0);
+\draw[thick] (6.2,.82) .. controls (6.7,.04) and (7.16,-1.9) .. (8.5,0);
+\foreach \x/\y in {0/1.42,3/0,5/.95,7/0,8.5/0}{\fill (\x,\y) circle [radius=2pt];}
+\node[above right,outward] at (0,1.55) {original source};
+\node[below,inward,fill=white,inner sep=1.5pt] at (3,-.24) {auxiliary source};
+\node[above] at (5,1.2) {common point};
+\node[above right] at (8.6,0) {$(t+h,x)$};
+\node[below left] at (7,.02) {$(t,x)$};
+\node[below] at (3,-2.36) {$t-Rh$};
+\node[below] at (7,-2.36) {$t$};
+\node[below] at (8.5,-2.36) {$t+h$};
+\end{tikzpicture}
+\caption{Once the four trips pass through a common point, changing the source leaves the height increment unchanged. Centering is over the shaded layer. This extra step turns equality with high probability into an estimate in mean square.}
+\label{fig:couple}
+\end{figure}
+
+\subsection{No cancellation}
+For the stationary height in the units of duration one, define
+\[
+           C_D(u,z)=\E\eta_1^0(0,0)\eta_1^0(u,z).
+\]
+Its subscript records the law. This function determines the covariance at arbitrary positions by stationarity of the increments and of the time filtration.
+
+\begin{lemma}\label{positive}
+There are positive constants $c,C$ uniform in the law such that
+\begin{equation}\label{C}
+ c\one_{\{|u|+|z|\le c\}}\le C_D(u,z)
+          \le C\one_{\{|u|<1\}}\exp(-c|z|^c).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The upper bound follows from the localization proof of~\eqref{covtail} in unit coordinates. For the sign take $0\le u<1$. Condition on $\cF_u$. In the product the later innovation is centered, so the earlier one can be replaced by $H^0(1,0)$. We obtain the expectation of the conditional covariance between $H^0(1,0)$ and $H^0(1+u,z)$ given $\cF_u$. Both are minima from the same known profile at $u$ with future costs as in~\eqref{evolve}. They are increasing in those costs. Use association of the fresh layers, first for clipped minima over finite sets, then by continuity and moment convergence. This gives nonnegativity. Negative $u$ follows by stationarity.
+
+Since $H^0(1,0)\le Z_1$, the conditional variance of $H^0(1,0)$ given $\cF_0$ has expectation bounded below by a positive constant. Indeed its conditional mean is at least $-A$ with probability at least $1/2$ for a fixed sufficiently large $A$ by Lemma~\ref{local} in unit coordinates. Independently $Z_1<-A-1$ with probability at least $c_A$. Thus $C_D(0,0)\ge c$.
+
+We check uniform continuity at the origin. Stationary height increments tend to zero in every fixed moment, uniformly, by~\eqref{near} and~\eqref{powers}. More explicitly the spatial bound at distance $\rho$ is $C_p\rho^{2\alpha/(1+\alpha)}$ for $\rho$ small, by choosing $\w=\rho$. The time bound is $C_p h^\alpha$. Taking large moments in the continuity criterion gives the same uniform convergence to zero in $L^2$ for the supremum of time increments of length $u$ on a fixed ball. It remains to check
+\begin{equation}\label{little}
+               \|(\E_u-\E_0)H^0(1,0)\|_2=o(1)
+                                  \qquad(u\downarrow0).
+\end{equation}
+Replace the layer $[0,u]$ independently, keeping the initial profile and the remaining layers. The left side of~\eqref{little} is bounded by the $L^2$ change in the final height, by conditioning both versions on the original information through $u$. With probability at least $1-C\exp(-cL^c)$, both optimal positions at $u$ lie in $B(0,L)$ by Lemma~\ref{local}. On this event the change is at most the supremum on the ball of the difference at time $u$. Compare each profile there to the common one at zero. For fixed $L$ the resulting bound tends to zero in $L^2$. On the complement use the fourth moments of the two final heights, then take $L$ large. This proves~\eqref{little}. Since $\eta_1^0(u,z)=(1-\E_u)H^0(1+u,z)$ for $u\ge0$, the asserted continuity and lower bound follow.
+\end{proof}
+
+\subsection{The normalization}
+For area, length and point mass let $V$ be the linear space parallel to the support of $\mu$, with its Lebesgue measure, counting its only point when $d=0$. Define
+\begin{equation}\label{gamma}
+ \gamma_{h,\mu}=\int_{-1}^1\int_V C_{\Dsc h}(u,z)\,\dd z\,\dd u .
+\end{equation}
+For a Cantor measure use instead
+\begin{equation}\label{cantor}
+ \gamma_{h,\mu}=
+ \w^{-d}\int_{-1}^1\iint
+    C_{\Dsc h}\left(u,\frac{y-x}{\w}\right)
+                 \dd\mu(x)\dd\mu(y)\,\dd u .
+\end{equation}
+Both are bounded above and below by positive constants by~\eqref{C}. On the Cantor set use $\mu(B(x,b))\asymp b^d$ for small $b$ and $x$ on the support. Indeed intervals of the generation with lengths just below $b$ have mass comparable with $b^d$. One lies inside the ball up to endpoints and a bounded number can meet it.
+
+By Lemma~\ref{couple} it suffices to compute covariances for the stationary choice. In the covariance of~\eqref{I} for $\vph,\psi$, put $t'=t+hu$. The kernel with respect to $\dd t\,\dd u\,\dd\mu(x)\dd\mu(y)$ is then
+\[
+        \w^{-d} C_{\Dsc h}\left(u,\frac{y-x}{\w}\right).
+\]
+Here the stationary height in the new units is the stationary height of $\Dsc h$ by its construction from remote sources. By~\eqref{C} the second test can be replaced by $\psi(t,x)$ at a cost $o(1)$. For~\eqref{gamma} integration gives the result directly. For~\eqref{cantor} fix a generation. Pairs from different intervals of this generation contribute $o(1)$ by positive separation. All within-interval contributions to~\eqref{cantor} are identical by translation and equal weights. Approximate the product of the tests by constants in space on each such interval and then let the generation tend to infinity. In all cases we get
+\begin{equation}\label{normal}
+ \E I_h(\vph,\eta_h) I_h(\psi,\eta_h)
+           =\gamma_{h,\mu}\int\vph\psi\,\dmu +o(1).
+\end{equation}
+The same holds for two different heights with the indicated tests, by Lemma~\ref{couple}. This proves~\eqref{vars} by~\eqref{reduction}, hence also~\eqref{eq}, since $s_{h,2}^2=q_h^3\to0$.
+
+\section{Independence in the limit}\label{cltsec}
+
+We first prove that an average at a fine scale becomes orthogonal to a single prediction error at a much coarser scale. This is where we use the absence of a first chaos. The same argument will then give independence of the limiting noises from the field.
+
+\subsection{Orthogonality on a bounded set}
+Fix $R$. Allow a family of measures $\nu$ satisfying~\eqref{growthmu} with a common constant. A lower mass bound is unnecessary. For deterministic $F$ bounded by one on a fixed bounded set of space-time and zero elsewhere, consider
+\begin{equation}\label{localtest}
+    Y_\lambda=(\lambda w_\lambda^d)^{-1/2}
+       \int F(t,x)\etaR R_\lambda(t,x)\,\dd t\,\dd\nu(x)
+\end{equation}
+as $\lambda\downarrow0$. The measure, test and law of $D$ may all vary. Write $Y_\lambda(J)$ for the restriction of the integral to $t\in J$.
+
+\begin{lemma}\label{orth}
+We have $\E Y_\lambda\,\etaR R_1(0,0)\to0$ uniformly with the above bounds fixed.
+\end{lemma}
+
+\begin{proof}
+Pass along any sequence to a joint limit of $D$ and the integrals restricted to dyadic subintervals of a fixed integer interval containing the time support. Compactness of the family of laws and the second moment bound of Lemma~\ref{decay} permit this, since that proof uses only the upper mass bound. Denote the limits by $D_*$ and $Y(J)$. The latter are centered and additive. At each dyadic subdivision, the pairs of field restriction and $Y(J)$ on the separate intervals are independent, also of the exterior field. Indeed remove strips of width $(R+2)\lambda$ from the ends, at vanishing $L^2$ cost. The remaining variables depend only on layers in their respective intervals. Pass finite field evaluations in the interiors to the limit and use continuity. We include all temporal subintervals in the field restriction.
+
+It follows that $\E[Y(J)\mid D_*]$ is measurable in the layers of $J$ alone. The conditional expectation of the full integral is the sum of these variables at each subdivision, since the restrictions of $D_*$ generate the whole field together with its exterior. It is an additive centered variable and therefore zero by~\cite[Theorem~B]{Sp}. To phrase this using only dyadic cuts, the orthogonal expansion over each time partition is carried by single occupied cells. The spectral support thus consists of a single time, which is excluded by that theorem. One may change to the units of the full interval and use its successive bisections throughout.
+
+Finally $\etaR R_1(0,0)$ is approximable in $L^2$, uniformly in the sequence, by bounded continuous functions of the field with limits along this subsequence. Indeed its formula is the difference of the two costs from $(-R,0)$, minus the conditional mean of that difference. In the conditional mean use the same past profile with a fresh unit layer, restricting the cut to a fixed ball and clipping the increment. Lemma~\ref{local} bounds the errors uniformly as the cutoffs grow. For fixed cutoffs the integral defining this mean converges with the past data in the compact-open topology and the law of the independent layer in weak convergence. This follows by continuity of a minimum on a compact set and bounded convergence under a coupling, or by integrating in the product law. Clip the actual increment too. The uniform $L^2$ bound for~\eqref{localtest} permits removal of these approximations. The claimed orthogonality follows.
+\end{proof}
+
+\subsection{Comparing two scales}
+
+\begin{lemma}\label{separate}
+Suppose $h/k\to0$, $k\downarrow0$. Then for fixed $R$,
+\begin{equation}\label{twocov}
+           \E I_h(\vph,\etaR R_h) I_k(\psi,\etaR R_k)\to0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a location $(t,x)$ in the coarse integral and use the units of $k$ about it. Let $\lambda=h/k$. In these units the fine space scale is $w_h/w_k$, which we denote in this proof by $\widetilde w_\lambda$. The fine innovations have duration $\lambda$ and the coarse innovation becomes $\etaR R_1(0,0)$ for the new field. The measure
+\[
+            \nu(A)=w_k^{-d}\mu(x+w_k A)
+\]
+satisfies~\eqref{growthmu} uniformly. The covariance of the coarse innovation with the fine integral, divided by $\sqrt{k w_k^d}$, is exactly the pairing of Lemma~\ref{orth} in the new units, with $F(u,z)=\vph(t+ku,x+w_kz)$. The factor follows from
+\[
+   \frac{k w_k^d}{\sqrt{k w_k^d}\sqrt{h w_h^d}}
+                         =(\lambda\widetilde w_\lambda^d)^{-1/2}.
+\]
+Time can be restricted to $[-R-2,R+2]$ by disjointness of the two intervals of dependence. On every fixed spatial ball the result follows from Lemma~\ref{orth}, allowing a fixed bound on $F$.
+
+We justify removal of the spatial cutoff since the support of $F$ expands. Use rings $L\le|z|<2L$ with $L$ increasing dyadically, $L\ge4$. For fixed $R$, an innovation with source at depth $R$ in its own units can be computed using only action data in a ball of radius $M$ there, with error at most $C_R\exp(-c_R M^{c_R})$ in $L^2$. Indeed constrain both full trips from the auxiliary source and clip the increment before centering. The kinetic excess at a cut and~\eqref{cor} on the fixed time interval give the tail for either trip to exit. Conditional centering preserves locality in this ball, as it integrates only the independent final layer.
+
+Truncate the coarse innovation to radius $L/3$. The fine integral in the ring has $L^2$ norm at most $C_R L^{d/2}$ by~\eqref{covtail} and~\eqref{growthmu} in the new units. Thus the cost of the coarse truncation in the pairing is bounded by a polynomial times a stretched exponential in $L$. Truncate each fine innovation to radius $L/3$ in the coarse coordinates as well. Its contribution to the error in the pairing, integrated over the ring, is bounded by
+\[
+ C_R L^d(\lambda\widetilde w_\lambda^d)^{-1/2}
+                    \exp\big(-c_R(L/\widetilde w_\lambda)^{c_R}\big).
+\]
+This too is summable uniformly by~\eqref{powers}. After both truncations the pairing is zero by spatial independence. This proves a uniform tail bound. Integration against the coarse test now proves~\eqref{twocov}.
+\end{proof}
+
+\subsection{A Gaussian limit}
+Take a fixed finite linear combination of the normalized integrals on scales $h_1,\ldots,h_m$ as in Theorem~\ref{thin}, combining tests at a common scale. By Lemma~\ref{couple} replace the innovations by $\etaR R$ at a cost in $L^2$ with upper limit at most $CR^{-c}$. In particular the variance of this combination, after division at each scale by $\sqrt{\gamma_{h_i,\mu}}$, differs from the sum of the squared test norms, including their coefficients, by at most $CR^{-c}+o(1)$ for fixed $R$, by~\eqref{normal} and Lemma~\ref{separate}.
+
+Let $k=\max h_i$. On a common bounded time interval use blocks of length $\sqrt k$ separated by gaps $(R+2)k$. Discard the gaps and a last incomplete block. The discarded part tends to zero in $L^2$ by Lemma~\ref{decay}. The block sums are independent for the auxiliary sources. The fourth moment of each is $O(k)$ by~\eqref{timeLp}. The sum of fourth moments therefore tends to zero. Expanding the independent characteristic functions, or passing to subsequences on which the variances converge and using the Lindeberg theorem, gives the centered Gaussian characteristic function with the current variance up to $o(1)$. Now let $R\to\infty$. This proves the asserted joint Gaussian limit of the integrals. The argument includes tests restricted to arbitrary fixed time subintervals, by the second moment bound and approximation in time.
+
+\subsection{Independence of the field}
+Consider a joint subsequential limit with the field, and a linear combination $X$ of the limiting Gaussian tests. As in Lemma~\ref{orth}, include restrictions $X(J)$ at successive bisections of a time interval containing their supports. On each partition the pairs of restricted variables and corresponding field layers are independent across intervals and independent of the exterior. Indeed the assertion holds in the limit for the auxiliary sources, using the small gaps as before, and the approximation~\eqref{short} permits $R\to\infty$. Equivalently test independence against products of bounded Lipschitz functions before sending $R$ to infinity. The first chaos argument in Lemma~\ref{orth} gives
+\[
+                    \E[X(J)\mid D_*]=0
+\]
+for each interval. For clarity we finish the independence argument of~\cite{HP}. Write $v_J=\E X(J)^2$ and $U_J=\E[\exp(iX(J))\mid D_*]$. The variables $U_J$ on a partition are independent, depend on the respective layers, and their product is $\E[\exp(iX)\mid D_*]$. By the zero conditional means, Taylor's inequality and Gaussian fourth moments,
+\[
+              \E|U_J-1|^2\le\tfrac14\E X(J)^4=3v_J^2/4.
+\]
+The variance of the product is at most the sum of these bounds, by telescoping the products of second moments and squared absolute means, all at most one. Since $v_J\le C|J|$, the sum tends to zero. Thus the conditional characteristic function is constant. This proves independence for every linear combination and finishes Theorems~\ref{equation} and~\ref{thin} by~\eqref{reduction}. \qed
+
+\section{Reading an exponent from the error}\label{critical}
+
+Fix a test with $\int\vph^2\,\dmu>0$. By Theorem~\ref{thin}, the errors on that test converge to zero in probability precisely when $s_{h,d}\to0$, in which case they do so in mean square. If $s_{h,d}\to\infty$ the absolute errors tend to infinity in probability. On a subsequence where $\sqrt{\gamma_{h,\mu}}s_{h,d}$ tends to a strictly positive finite value, the errors have a nondegenerate Gaussian limit in law. They cannot converge in probability on the original field. Such a limit would be both measurable in the field and independent of it. These alternatives also show that the errors are tight precisely when $s_{h,d}$ is bounded near zero.
+
+\begin{corollary}\label{sample}
+Put $\chi_*=\liminf_{h\downarrow0}\log\q/\log h$. Almost surely, for $h_j=2^{-j}$,
+\begin{equation}\label{sampleeq}
+ \liminf_{j\to\infty}
+    \frac{\log|\cR_{h_j}^\mu(H,\vph)|}{\log h_j}
+                 =\chi_*-\tfrac12+\tfrac d4(1+\chi_*),
+\end{equation}
+where a zero error gives quotient $+\infty$. If $\log\q/\log h\to\chi$, the corresponding quotient over all $h$ converges in probability to the right side with $\chi$.
+\end{corollary}
+\begin{proof}
+The deterministic lower limit is unchanged by restriction to dyadic $h$ by~\eqref{powers}. By the uniform second moment bound, for each $\epsilon>0$ the absolute error is eventually at most $s_{h_j,d}h_j^{-\epsilon}$ almost surely. This gives one inequality by~\eqref{scale}. Along a sequence realizing the deterministic lower limit the probability that the absolute error exceeds $s_{h_j,d}h_j^\epsilon$ tends to one by~\eqref{clt} and absence of an atom at zero. This happens infinitely often almost surely. Take a countable sequence of $\epsilon$ tending to zero. The same two bounds give the last assertion.
+\end{proof}
+
+For a law with $\q=h^{\chi+o(1)}$, the transition in the sign of~\eqref{order} is at
+\begin{equation}\label{delta}
+            d=\Delta(\chi)=\frac{2-4\chi}{1+\chi}.
+\end{equation}
+This is the same expression that governs time-averaged collisions in a self-similar metric~\cite[Theorem~A]{D}. In the present calculation it comes from integrating fluctuations of one forward prediction over a spatial set. For instance on a line the root mean square error has order $h^{(5\chi-1)/4+o(1)}$. It goes to zero for $\chi>1/5$ and diverges for $\chi<1/5$.
+
+For the original standard deviation $a_n$ let $\kappa_-$ be the supremum of powers $b$ for which $a_N/a_n\ge c_b(N/n)^b$ for all large $N\ge n$. Define $\kappa_+$ by the infimum of powers in the reverse bound. There are limits with $\q=h^{\kappa_-+o(1)}$ and $\q=h^{\kappa_++o(1)}$ at zero by~\cite[Theorem~B]{Pu}. At $d=5/6$ the variance formula reads
+\begin{equation}\label{test729}
+       \Var\cR_h^\mu(H,\vph)\asymp
+                   \left(\frac{\q}{h^{7/29}}\right)^{29/12}.
+\end{equation}
+Consequently the following two bounds together would force both growth indices to be $7/29$.
+\begin{enumerate}
+\item In the field for $\kappa_-$ the variance in~\eqref{test729} is bounded above by $C_\epsilon h^{-\epsilon}$ for each $\epsilon>0$.
+\item In the field for $\kappa_+$ it is bounded below by $c_\epsilon h^\epsilon$ for each $\epsilon>0$.
+\end{enumerate}
+They are also necessary for that conclusion. Equality of the indices implies $a_n=n^{7/29+o(1)}$ in this case. Equality of the logarithmic exponent of $a_n$ alone would be a weaker assertion. In particular a white noise limit after normalization, by itself, imposes neither of the bounds above.
+
+\section{An observation in the original metric}\label{original}
+
+We give a formulation using the undirected costs at two different scales. This also explains which order of limits our proof permits. Use a fixed point source, say $(0,0)$, and $H^n(t,x)=D^n_{0,t}(0,x)$. Put
+\begin{equation}\label{truncop}
+ B^n_h g(x)=\frac1h\left[g(x)-
+   \E'\min_{|z|\le1}\{g(x+z)+(D^n)'_{0,h}(z,0)\}\right].
+\end{equation}
+The radius one is in macroscopic transverse units. It is fixed only to make the passage to the limit local. The expectation uses an independent copy of the original model. It is not a conditional expectation in that model. Let $\cR_{n,h}^\mu(\vph)$ denote~\eqref{error} with this operator and $H^n$. Choose a reference test $\vph_0$ with unit norm in $L^2(\dd t\,\dd\mu)$ and set
+\[
+           b_{n,h}^2=\Var\cR_{n,h}^\mu(\vph_0),\qquad r_{n,h}=a_{nh}/a_n.
+\]
+
+\begin{proposition}\label{transfer}
+For all small enough $h$ and all $n$ sufficiently large depending on $h$,
+\begin{equation}\label{origvar}
+                b_{n,h}^2\asymp h^{d/2-1}r_{n,h}^{\,2+d/2}.
+\end{equation}
+For a finite vector $\Phi$ of tests, a bounded continuous function $F$ of the field and a bounded continuous function $G$ of the resulting vector,
+\begin{equation}\label{origlim}
+\lim_{h\downarrow0}\limsup_{n\to\infty}
+\left|\E\left[F(D^n)G\left(\frac{\cR_{n,h}^\mu(\Phi)}{b_{n,h}}\right)\right]
+       -\E F(D^n)\,\E G\big(\xi_\mu(\Phi)\big)\right|=0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $h$ and pass to a subsequence with $D^n$ converging in law to $D$. Then $r_{n,h}\to\q$ by the variance convergence in~\cite{Pu}. The predictions, errors and their second moments pass to the versions in $D$ with the unit cutoff retained.
+
+Here are details on uniform integrability. On any compact range of the two times with gap bounded below, and for spatial endpoints in a fixed ball, the supremum over space for each time pair has uniformly bounded fourth moment. This is the box estimate of~\cite[\S2.1]{B} with the growth bounds of~\cite[Theorem~A]{Pu}. More directly, along a chord of length comparable to $n$, extend and shorten it at both ends by a fixed small fraction of $n$. Control the corrections to the two point costs using $a_n$. The connections from each of the four resulting points to its endpoint box have upward errors above projection bounded in fourth norm by
+\[
+ C a_n\left(1+\sum_{j\ge0}(1+j)2^{-j\alpha}\right).
+\]
+Indeed use the dyadic connection construction there. At generation $j$ the segment lengths are comparable to $2^{-j}n$, the excess over projection is at most $C2^{-j}a_n$, and the maximum of the random errors over $O(2^{3j})$ segments has fourth norm at most $C(1+j)2^{-j\alpha}a_n$ by the exponential norm comparison in~\cite{Pu}. Stop at bounded length and use bounded density. For enlarged transverse endpoint sets use finitely many boxes, with constants allowed to depend on $h$ and the tests. This bounds the positive and negative errors by the triangle inequality. Centering by longitudinal length changes the bound only by $C a_n$.
+
+Thus one may clip the independent minimum in~\eqref{truncop} and the remaining costs, pass bounded continuous functionals by joint convergence with an independent copy, and remove clipping. More explicitly, on a coupling giving local uniform convergence of the fields and of an independent sequence of copies, for bounded clipped variables one integrates in the copy coordinate first and then in $(t,x)$. The fourth moment bounds and Jensen control the $L^2$ errors uniformly in $n$ at each fixed $h$.
+
+In the limiting metric the independent column in~\eqref{truncop} gives exactly the restriction of~\eqref{predict} to $|y-x|\le1$. Removing this restriction costs at most $C h^{-1}\exp(-c\w^{-c})$ in the $L^2$ norm of the integrated error. Indeed a minimizing last segment stays within the ball except on the event in Lemma~\ref{local} with $U\ge1/\w$. The restricted value lies between the unrestricted one and the candidate $y=x$. Use fourth moments of these increments and conditional contraction. This bound is uniform over all limits. Theorem~\ref{thin} now bounds the limiting variance above and below by fixed multiples of $s_{h,d}^2$, and the ratio of its square root to $s_{h,d}\sqrt{\gamma_{h,\mu}}$ tends to one uniformly. This proves~\eqref{origvar} by subsequences. If~\eqref{origlim} failed, take a sequence of $h$ tending to zero and at each $h$ a limiting law along which the discrepancy stays positive. Compactness gives a convergent subsequence of those laws. The uniform form of~\eqref{clt} gives a contradiction.
+\end{proof}
+
+There is no quantitative relation between $n$ and $h$ in Proposition~\ref{transfer}. In particular it does not justify replacing the last interval by one of microscopic length. The two limits allow a prediction using only the original cost law even before uniqueness of the macroscopic field is known.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{AGS} L.~Ambrosio, N.~Gigli and G.~Savar\'e, \emph{Calculus and heat flow in metric measure spaces and applications to spaces with Ricci bounds from below}, \href{https://arxiv.org/abs/1106.2090}{arXiv:1106.2090}.
+\bibitem{DZ} D.~Dauvergne and L.~Zhang, \emph{Characterization of the directed landscape from the KPZ fixed point}, \href{https://arxiv.org/abs/2412.13032}{arXiv:2412.13032}.
+\bibitem{FMPS} M.~Fosgerau, E.~Melo, A.~de Palma and M.~Shum, \emph{Discrete choice and rational inattention: a general equivalence result}, \href{https://arxiv.org/abs/1709.09117}{arXiv:1709.09117}.
+\bibitem{HP} Z.~Himwich and S.~Parekh, \emph{The directed landscape is a black noise}, \href{https://arxiv.org/abs/2404.16801}{arXiv:2404.16801}.
+\bibitem{KPZ} M.~Kardar, G.~Parisi and Y.-C.~Zhang, \emph{Dynamic scaling of growing interfaces}, \href{https://doi.org/10.1103/PhysRevLett.56.889}{Phys.\ Rev.\ Lett.\ \textbf{56} (1986), 889--892}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{D} \emph{Where two trips cross a plane}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/0c6fa562d6a95608e47fa524fd2e9b1379772716/papers/delta-v1/delta.pdf}{Companion manuscript, version~1}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{Mi} \emph{Geodesic midpoints in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/c0710d483dc9549418ae42d5779513ec1088750e/papers/midpoints-v1/midpoints.pdf}{Companion manuscript, version~1}.
+\bibitem{R} \emph{Stationary profiles and directions in two transverse dimensions}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/ef9522f87d388999730040fd5ab39b5c5dcadcf6/papers/rays-v1/rays.pdf}{Companion manuscript, version~1}.
+\bibitem{Sp} \emph{Noise sensitivity and spectral dimension of directed random metrics}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/ec2e245585a1ea31de1322ec00eca3ae7fa691ca/papers/spectrum-v1/spectrum.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

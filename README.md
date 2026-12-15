@@ -12,6 +12,7 @@ The [Lean project](lean/README.md) proves a [positive lower power](lean/FPP3/Pri
 
 ## Reading guide
 
+- [Flux v1](papers/flux-v1/flux.pdf) gives a proposed weak Hamilton–Jacobi equation in each directed limit. The rescaled prediction error tends to white noise independent of that limit. The regularization uses the distribution of costs to one destination.
 - [Tangent v1](papers/tangent-v1/tangent.pdf) proposes a lower growth index of $1/24$ for the smooth isotropic Gaussian metric and a lower exponent $1/48$ in every direction for useful lattice laws with a finite exponential moment. It gives $C^{1,\alpha}$ regularity for $\alpha<1/23$. The [inequality checks](checks/tangent.py) use rational arithmetic.
 - [Holes v1](papers/holes-v1/holes.pdf) proposes that the threshold dimension for reconstructing a directed limit from paths away from a spatial obstacle is $6\chi/(1+\chi)$. For a line this gives a test at $1/5$. The prediction for $7/29$ is a threshold of $7/6$.
 - [Spectrum v1](papers/spectrum-v1/spectrum.pdf) proposes a sharp threshold for loss of correlation under resampling time layers of a directed limit. For a cost exponent $\chi$ at small times it gives time spectra of dimension $1-2\chi$. The value $15/29$ is a target, still open.
@@ -48,6 +49,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Flux v1](papers/flux-v1/flux.pdf) | [TeX](papers/flux-v1/flux.tex) · [OTS](papers/flux-v1/flux.pdf.ots) · [Report](papers/flux-v1/report.json) | 2026-12-15 04:50:45 | Pending |
 | [Tangent v1](papers/tangent-v1/tangent.pdf) | [TeX](papers/tangent-v1/tangent.tex) · [OTS](papers/tangent-v1/tangent.pdf.ots) · [Report](papers/tangent-v1/report.json) | 2026-12-15 04:26:38 | Pending |
 | [Holes v1](papers/holes-v1/holes.pdf) | [TeX](papers/holes-v1/holes.tex) · [OTS](papers/holes-v1/holes.pdf.ots) · [Report](papers/holes-v1/report.json) | 2026-12-15 03:41:22 | Pending |
 | [Spectrum v1](papers/spectrum-v1/spectrum.pdf) | [TeX](papers/spectrum-v1/spectrum.tex) · [OTS](papers/spectrum-v1/spectrum.pdf.ots) · [Report](papers/spectrum-v1/report.json) | 2026-12-15 03:25:10 | Pending |
@@ -85,6 +87,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+47f85478829c685fd830e6d3ea5e0bb6a30b8f8492a5bc466e61e5b2a687223b  papers/flux-v1/flux.pdf
 5bd87c2c2fa64e5ae8d22365ff15caf189cda12a11458be7fe3832fc9d924fc0  papers/tangent-v1/tangent.pdf
 92179ab8823c11c97440acba5038494310f6817533b56be45de264dc0dee3bc1  papers/holes-v1/holes.pdf
 6479980190123c9c08d59f1013fd20bfaeecebf72c31cbd96d1b3cb52dd2ec00  papers/spectrum-v1/spectrum.pdf

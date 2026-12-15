@@ -2,6 +2,22 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## The error in the quadratic height equation
+
+[Flux v1](papers/flux-v1/flux.pdf) studies the directed limits of [Pulses](papers/pulses-v1/pulses.pdf). Evolve the current height profile for a short time $h$ in an independent copy of the field and average the result. The predicted height decrease per unit time has a representation as a mean of squared gradients in the Hopf–Lax formula, with a deterministic subtraction. After adding a smooth function $\psi$ to the height $H$, its weak limit changes by $\nabla\psi\cdot\nabla H+|\nabla\psi|^2/2$.
+
+Write $q_h$ for the square root of the variance of a trip of duration $h$ and $w_h=\sqrt{h q_h}$. For a fixed nonzero test integrated against time and spatial measure of dimension $d$, the proposed variance of the error in the weak equation is comparable to
+
+$$
+q_h^2 w_h^d/h.
+$$
+
+On the plane this is $q_h^3$, which vanishes. After normalization the error converges to white noise independent of the metric. The same noise occurs for all fixed point sources and the zero-slope stationary profile. Widely separated scales give independent noises. The proof uses the coalescence estimate in [Rays](papers/rays-v1/rays.pdf) and the absence of first chaos in [Spectrum](papers/spectrum-v1/spectrum.pdf). For the original undirected metric the result uses successive limits in distance and then in $h$.
+
+On a Cantor set of dimension $5/6$ in a line, the proposed variance is comparable to $(q_h/h^{7/29})^{29/12}$. Its logarithmic order remains unknown. The equation requires the short-time law of costs from all starting locations to one destination. Proposition 3.2 recovers this entire column law from the regularization. This does not identify a unique KPZ fixed point.
+
+The [finite checks](checks/flux.py) cover 729 kinetic comparisons, 24 pairs of disjoint prediction windows, 40 overlapping pairs and 199 trial exponents. The continuum convergence arguments remain manuscript proofs.
+
 ## Counting changes along a geodesic
 
 [Tangent v1](papers/tangent-v1/tangent.pdf) gives a new count for the data in [Budget](papers/budget-v1/budget.pdf). Two tangent bounds for the outside intervals can be integrated using one stopped sum in the middle interval. When dividing the changes in half, the mass of all outputs on the right can be truncated over the last observation on the left. The loss in the first case of the count changes from $h^{30}$ to $h^{21}$. The [exact numerical verification](checks/tangent.py) checks 1,731 subintervals for all three cases.
