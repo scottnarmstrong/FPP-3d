@@ -46,6 +46,8 @@ On the [critical record sequence](docs/CanonicalConfinement.md), the probability
 
 The [directed coordinates](docs/CriticalEuclidean.md) express the Euclidean excess as the kinetic cost up to an explicit vanishing error.
 
+The [composition lemma](docs/RecordCompose.md) splits a trip at a prescribed intermediate plane with an attained minimum at every finite record. It also gives continuity of the field and measurable evaluations.
+
 ## Checking
 
 The Lean version is pinned in [lean-toolchain](lean-toolchain). The
@@ -77,8 +79,8 @@ files in the build snapshot matched the Git archive. The 2,150 public
 declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. Earlier replays covered [222 modules](docs/replay-78eae73.txt)
 and [118 modules](docs/replay-98f0740.txt).
-Targeted replay of 349 additional modules and axiom checks of their
-1,259 public declarations bring the totals to 882 and 3,409.
+Targeted replay of 356 additional modules and axiom checks of their
+1,279 public declarations bring the totals to 889 and 3,429.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
