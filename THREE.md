@@ -2,6 +2,21 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Fans v1
+
+[Paper](papers/fans-v1/fans.pdf) · [Source](papers/fans-v1/fans.tex) · [Checks of the constants](checks/fans.py)
+
+In the smooth Gaussian model with time constant one, write $I(v)$ for the rate per length of saving a fraction $v$ and $J(v)$ for the rate per volume of a delay by that fraction. Write $j(|g|)$ for the rate per volume of requiring every trip in a cube from one boundary point to another to cost at least the increase in $x\mapsto g\cdot x$. Theorem A proposes an integral minimum for $J$ with integrand $j(|\nabla u|)$. Its proof is independent of the fluctuations results. Using the proposed estimates of Pulses and Hinges, Theorem B gives
+
+$$
+ -\log\mathbb P(\tau_N\ge N(1+v))\asymp (1+NI(v))^3,\qquad
+ J(v)\asymp vj(1+v)\asymp I(v)^3
+$$
+
+for all large $N$ and sufficiently small $v>0$. The exponent $7/29$ is equivalent to $j(1+v)=v^{65/22+o(1)}$, or to the negative logarithm for a delay of $\sqrt N$ having order $N^{45/44+o(1)}$.
+
+Theorem C gives an explicit increasing function $C_p$ for $2<p<7/2$. If $J(v)/(vj(1+v))$ has a limit, the two uniform growth indices for fluctuations coincide, with common value $\chi$, and the limit equals $C_{3/(1-\chi)-1}$. The target for $7/29$ is $C_{65/22}=0.03894991496\ldots$. The numerical checks evaluate the comparison profile. They do not measure the ratio in FPP and we do not know that it converges.
+
 ## Routes v1
 
 [Paper](papers/routes-v1/routes.pdf) · [Source](papers/routes-v1/routes.tex) · [Finite checks](checks/routes.py)

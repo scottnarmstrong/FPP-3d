@@ -1,0 +1,695 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Slow passage and the cost of a slope}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Slow passage and the cost of a slope}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newtheorem{corollary}[lemma]{Corollary}
+\setcounter{tocdepth}{1}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\slope}{\ell}
+\newcommand{\indlo}{\kappa_-}
+\newcommand{\indhi}{\kappa_+}
+\newcommand{\cost}{\mathcal E}
+
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Slow passage and the cost of a slope\par}
+\end{center}
+\begin{abstract}
+How much harder is it to delay all crossings of a box than to delay one trip? In a smooth isotropic random metric in dimension three we express the rate for one trip as an integral minimum involving the rate for a linear boundary condition. We then compare both rates with the probability of an unusually fast trip. We obtain matching bounds on the logarithm of the probability of a delay, from ordinary fluctuations up to delays proportional to distance. Finally we give an explicit function of the fluctuation exponent which bounds the ratio of the two rates at sequences of small delays. In particular a limit of the ratio would imply existence of the exponent. The integral formula is independent of the fluctuation estimates. The remaining results use proposed proofs in companion papers.
+\end{abstract}
+\tableofcontents
+
+\section{Two ways of delaying passage}
+
+Let $\tau$ be the length metric of the random density
+\[
+             \sigma(f*\W)\quad\text{on }\R^3 .
+\]
+Here $\W$ is white noise, $f$ is a smooth radial nonnegative function supported in the unit ball with positive integral and $\sigma$ is positive, bounded and bounded away from zero. Suppose $\sigma$ is twice continuously differentiable with bounded first two derivatives and its first derivative has one strict sign. Write $c(x)$ for the density and $b=\sup\sigma$. Normalize the time constant to one. Write $e=(1,0,0)$ and $\tau_N=\tau(0,Ne)$. The time constant exists by subadditivity and ergodicity, and is the same in all directions by isotropy. We have $\inf\sigma<1<b$. For the second inequality use the expected cost of a straight segment. For the first, the fluctuation estimates below suffice, and the results in Section~\ref{formula} only require $b>1$.
+
+\subsection{The cost per unit volume}
+
+Write $\tau_Q$ for the distance using paths in a closed cube $Q$. A function $u$ on $Q$ is admissible if
+\begin{equation}\label{admit}
+                    u(y)-u(x)\le\tau_Q(x,y)
+                       \qquad (x,y\in Q).
+\end{equation}
+Equivalently it is Lipschitz and $|\nabla u|\le c$ almost everywhere. One implication follows by testing line segments, the other by mollification on interior compact sets followed by approximation of paths from the interior. This uses continuity of $c$.
+
+In the cube $Q_L=[0,L]^3$ consider the event
+\[
+  \mathcal B_L(g)=
+    \{\text{there exists an admissible }u
+               \text{ equal to }g\cdot x\text{ on }\partial Q_L\}.
+\]
+It says exactly that every trip between boundary points costs at least the increase of this linear function. Indeed one can extend admissible boundary values by taking their infimum plus the cost of reaching the given point. In particular the event is increasing in $c$.
+
+\begin{main}\label{var}
+There is a convex nondecreasing function $j$ on $[0,b)$, finite there, with
+\begin{equation}\label{jdef}
+    j(|g|)=\lim_{L\to\infty}-L^{-3}\log\PP(\mathcal B_L(g)),
+                          \qquad |g|<b .
+\end{equation}
+It vanishes on $[0,1]$ and is positive on $(1,b)$. Define $j(b)$ by the left limit and set $j=+\infty$ above $b$. For $0<v<b-1$,
+\begin{equation}\label{point}
+ J(v)=\lim_{N\to\infty}-N^{-3}\log\PP(\tau_N\ge N(1+v))
+      =\inf_{u(e)-u(0)\ge1+v}\int_K j(|\nabla u|)\,\dd x .
+\end{equation}
+Here $K=[-M,M]^3$ with $M>2b/\inf\sigma+2$ and the infimum is over Lipschitz functions on $K$.
+\end{main}
+
+To see why the local cost involves a scalar function, observe that a lower bound on the distance from $0$ to $e$ requires just one function in~\eqref{admit} with a prescribed increase. Its gradient imposes only one linear lower bound on the metric near each point.
+
+\subsection{Comparison with early arrival}
+
+Write
+\begin{equation}\label{fast}
+ I(v)=\lim_{N\to\infty}-N^{-1}\log\PP(\tau_N\le N(1-v)),
+ \qquad a(n)=\svar{\tau_n},\qquad \slope(v)=j(1+v).
+\end{equation}
+Use $I$ near zero. The limit follows from positive association and concatenation. Write $\asymp$ for two inequalities up to fixed positive factors.
+
+\begin{main}\label{scale}
+For all sufficiently small $v>0$ and all sufficiently large $N$,
+\begin{align}
+  -\log\PP(\tau_N\ge N(1+v)) &\asymp (1+NI(v))^3,\label{finite}\\
+              J(v)\asymp v\slope(v)&\asymp I(v)^3 .\label{rates}
+\end{align}
+\end{main}
+
+Thus for a delay large compared with ordinary fluctuations one can estimate its probability, up to constants in the exponent, by measuring the probability of saving the same amount of time. Indeed by~\cite[Theorem~B]{Hi} the negative logarithm for the saving is $NI(v)+O(\log(2+NI(v)))$.
+
+\subsection{A test for an exponent}
+
+Let $\chi_-,\chi_+$ be the lower and upper limits of $\log a(n)/\log n$. Define also
+\begin{align*}
+ \indlo&=\sup\{\theta:\ a(N)/a(n)\ge c_\theta (N/n)^\theta
+                     \text{ for all }N\ge n\gg1\},\\
+ \indhi&=\inf\{\theta:\ a(N)/a(n)\le C_\theta (N/n)^\theta
+                     \text{ for all }N\ge n\gg1\},
+\end{align*}
+with positive finite constants. We will use $0<\indlo\le\chi_-\le\chi_+\le\indhi<1/3$. Put
+\begin{equation}\label{p}
+        p(\theta)=\frac{3}{1-\theta}-1,\qquad
+                  \mathcal R(v)=\frac{J(v)}{v\slope(v)}.
+\end{equation}
+For $2<p<7/2$ write $q=1/(p-1)$ and define
+\begin{equation}\label{const}
+ L_p^2=\frac{2q(1-q)}{\mathrm B(p/2,1/2)^2},\qquad
+         C_p=\frac{\pi L_p^2}{p+1}(1-q)^{p-1}.
+\end{equation}
+Here $\mathrm B$ is the beta function.
+
+\begin{main}\label{ratio}
+The function $p\mapsto C_p$ is strictly increasing on $(2,7/2)$ and
+\begin{equation}\label{ineq}
+ \liminf_{v\downarrow0}\mathcal R(v)
+ \le C_{p(\indlo)}\le C_{p(\indhi)}
+ \le\limsup_{v\downarrow0}\mathcal R(v).
+\end{equation}
+If $\slope$ is regularly varying at zero with index $p$, then $\mathcal R(v)\to C_p$.
+\end{main}
+
+Consequently, if the ratio has a limit, there is a fluctuation exponent $\chi$ and the limit equals $C_{p(\chi)}$. The following three assertions are equivalent, with the last one involving just one size of delay at each distance.
+\begin{align}
+                a(n)&=n^{7/29+o(1)},\label{aex}\\
+           \slope(v)&=v^{65/22+o(1)}\qquad(v\downarrow0),\label{jex}\\
+       -\log\PP(\tau_N\ge N+\sqrt N)&=N^{45/44+o(1)}.\label{tex}
+\end{align}
+A sufficient condition for all three is
+\begin{equation}\label{numerical}
+                   \mathcal R(v)\longrightarrow C_{65/22}
+                                 =0.03894991496\ldots .
+\end{equation}
+The value $7/29$ comes from Oliveira's growth conjecture in two spatial dimensions~\cite{O}. We have no proof of~\eqref{numerical}, or that the ratio converges.
+
+\paragraph{Related work and inputs.}
+Verges~\cite{V} proves a large deviation principle for lattice metrics with bounded positive weights at speed equal to the volume. Our tiling and differentiation argument follows that approach, applied to functions satisfying~\eqref{admit}. Lam and Nakajima~\cite[Theorems~1.1 and~1.5]{LN} obtain the bounds giving the upper moderate deviation exponent in lattice first-passage percolation under fluctuation and shape hypotheses. The power in~\eqref{tex} agrees with their formula. Here we retain the actual scale at each distance, using the proposed results of~\cite{Pu,Hi} specified in Section~\ref{inputs}. Theorem~\ref{var} is proved separately.
+
+The profile in Section~\ref{profile} is related to the expanding and contracting parabolic profiles of Kolokolov and Korshunov~\cite{KK}. For the weak noise problem for the KPZ equation in one spatial dimension see Lin and Tsai~\cite{LT} and Lions and Souganidis~\cite{LS}. Our variational problem has two transverse coordinates and an energy with an unknown growth law near its minimum. We will only need one comparison profile at a time.
+
+\section{An integral formula for the delay rate}\label{formula}
+
+The field is stationary, isotropic and independent on sets at distance greater than two. We use positive association for increasing events of the density. To verify it, change the sign of the noise if necessary. Conditional on the integrals of the noise over a finite partition of a bounded set, the conditional mean of the convolution increases with every integral. The residual is independent. Conditional probabilities of increasing events are therefore increasing in independent variables. Apply the product inequality and refine the partitions while exhausting space. This argument also applies to decreasing events.
+
+For $b'<b$ the probability of $c\ge b'$ throughout a unit cube is positive. Condition on the noise integral in a ball containing the unit neighborhood of the cube. Its contribution to the convolution is constant there and can be made arbitrarily large, while the independent continuous residual is bounded with positive probability by a fixed constant. By positive association a union of $m$ such cubes can be filled at probability cost at most $C(b')m$, where cost means minus the logarithm of the probability.
+
+\subsection{Linear boundary values}
+
+For $|g|<b$ the cost per volume of $\mathcal B_L(g)$ has a limit equal to the infimum over $L>0$. Indeed tile a larger cube with translates of $Q_L$ and cover the remainder by unit cubes on which we require $c\ge |g|$. Use the given affine boundary values throughout the remainder. The functions on the tiles agree on their boundaries and are admissible on the union by the gradient criterion. Use positive association and let the large side length tend to infinity at fixed $L$. This proves the assertion. The same proof with one cube rotated inside the other gives independence of the orientation of the cube, by tiling in each direction and filling the boundary strip. Isotropy now gives~\eqref{jdef}. The function $j$ is nondecreasing by scaling down admissible functions.
+
+We record the cost of allowing an error at the boundary. Let $\mathcal A_L(g,\eta)$ be the event that there is an admissible $u$ on $Q_L$ with $|u(x)-g\cdot x|\le\eta L$ throughout the cube. All these events are measurable, for instance by compactness of the functions with fixed Lipschitz bound and bounded values and continuity of distances in a continuous positive density. Equivalently $\mathcal A_L$ requires
+\begin{equation}\label{approx}
+        \tau_{Q_L}(x,y)\ge g\cdot(y-x)-2\eta L
+                                     \qquad(x,y\in Q_L).
+\end{equation}
+For sufficiency take the infimum of $g\cdot x+\eta L+\tau_{Q_L}(x,y)$ over $x$.
+
+\begin{lemma}\label{collar}
+For $|g|\le b_0<b$ and sufficiently small $\eta>0$,
+\begin{equation}\label{appcost}
+        -\log\PP(\mathcal A_L(g,\eta))
+                 \ge L^3 j(|g|)-C_{b_0}(\eta L^3+L^2),
+                          \qquad L\ge1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $d(x)=\operatorname{dist}(x,\partial Q_L)$ and choose $\delta>0$ with $b_0+2\delta<b$. Where $d(x)\le \eta L/\delta$ require $c\ge b_0+\delta$. Clip $u$ between $g\cdot x-\delta d(x)$ and $g\cdot x+\delta d(x)$. It is unchanged outside this strip and has the required gradient bound inside it. The strip takes at most $C_\delta(\eta L^3+L^2)$ unit cubes. Use positive association and the infimum property of $j$.
+\end{proof}
+
+We give details of convexity. If $U$ is continuous piecewise affine on a fixed cube, with finitely many polyhedral pieces and slopes bounded by $b_0<b$, one can impose its scaled boundary values $L U(x/L)$ on all piece boundaries at limiting upper cost per $L^3$ at most
+\begin{equation}\label{piece}
+                        \int j(|\nabla U|)\,\dd x .
+\end{equation}
+Indeed, inside each scaled piece use tiles of a fixed large side and its prescribed affine function on their boundaries. Fill the remainder at density at least $b_0$. Divide by $L^3$, send $L$ to infinity and then increase the tile side. On scaling back, the resulting function agrees with $U$ on every piece boundary.
+
+Let $g=\theta g_1+(1-\theta)g_2$ with $0<\theta<1$ and distinct $g_i$ in the open ball of radius $b$. On the unit cube perturb $g\cdot x$ by a periodic piecewise linear function of $(g_1-g_2)\cdot x$ of small period $r$, with successive derivatives $1-\theta$ and $-\theta$ on fractions $\theta$ and $1-\theta$ of each period. Its amplitude is at most $r$. Clip as in Lemma~\ref{collar} with fixed small $\delta$. This preserves the affine boundary data. Only a region of volume $O(r)$ is affected, with all gradients in a fixed smaller ball. In the rest the two gradients have limiting volume fractions $\theta$ and $1-\theta$ by slicing along the normal. Apply~\eqref{piece} and send $r$ to zero. This proves convexity of $g\mapsto j(|g|)$ and continuity in the open ball.
+
+To see that $j(1)=0$, use the full-space distances. With probability tending to one,
+\[
+               \tau(x,y)\ge |x-y|-2\eta L\quad(x,y\in Q_L).
+\]
+Indeed use convergence in probability for a fixed finite mesh in the unit cube after scaling by $L$, followed by the deterministic bound $c\le b$ between mesh points. Thus~\eqref{approx} holds for $|g|=1$. Apply~\eqref{appcost} and let $\eta\downarrow0$.
+
+For $r>1$, $r<b$, choose a fixed step length $s$ so large that $\E\tau_s< s(1+r)/2$. The full distance on a step is realized within distance $C s$ of its start, by the density bounds. Along parallel lines in $Q_L$ with lateral margin $2Cs$, concatenate the full distances on successive steps of length $s$, leaving margins of length $2Cs$ on the two ends and a remainder of length less than $s$. Use straight segments there. The probability that the resulting trip costs at least $rL$ is at most $\exp(-c_sL)$ for large $L$. Indeed the step costs are bounded and independent within each of a fixed number of residue classes. Apply the exponential moment bound for centered bounded variables in each class. At spacing $(4C+4)s$ the trials on different lines are independent if we use the deterministic upper bound for the end pieces. As each of order $L^2$ such trips has to cost at least $rL$ under $\mathcal B_L(re)$, this gives $j(r)>0$.
+
+\subsection{One prescribed trip}
+
+Write $\mathcal U$ for the compact set of $b$-Lipschitz functions on $K$ with $u(0)=0$, $u(e)\ge1+v$, in uniform distance. The event in~\eqref{point} is exactly that some $u\in\mathcal U$ has $Nu(\cdot/N)$ admissible on $NK$. Indeed the distance from zero gives such a function and an optimal path stays in $NK$ by the choice of $M$.
+
+First fix $u\in\mathcal U$ and $0<\theta<1$. The probability that there is such an admissible function with rescaled values within $\eps$ of $u$ has lower limiting cost per $N^3$, as $\eps\downarrow0$ after $N\to\infty$, at least
+\begin{equation}\label{lower}
+                   \int_K j(\theta|\nabla u|)\,\dd x .
+\end{equation}
+To verify this choose a small $\eta>0$. At almost every interior point $z$ one can take arbitrarily small centered cubes of side $l$ on which $u$ differs from its affine expansion at $z$ by at most $\eta l$, and the average of the integrand in~\eqref{lower} differs from its value at $z$ by at most $\eta$. This uses differentiability and Lebesgue differentiation. By the Vitali covering theorem take finitely many disjoint such cubes covering all but volume $\eta$, shrinking a little if needed for positive separation and allowing $2\eta$ in the estimates. Multiply the candidate function by $\theta$. For $\eps$ smaller than $\eta$ times the smallest side, on each scaled cube the candidate implies $\mathcal A_{Nl}(\theta\nabla u(z),3\eta)$ after adjustment of the additive constant. The cube events are independent for large $N$. Sum~\eqref{appcost} and send $\eta$ to zero to get~\eqref{lower}. Let $\theta\uparrow1$ and use monotone convergence. A finite cover of $\mathcal U$ by these uniform neighborhoods now gives the lower bound on $J$ in~\eqref{point}. More explicitly, take a common target strictly below the infimum in~\eqref{point}, choose a neighborhood at each $u$ giving eventual cost above that target and use the union bound on the finite subcover.
+
+For the other inequality take any candidate of finite integral. Mix it with a small fraction of $x\mapsto r e\cdot x$, where $1+v<r<b$. Convexity ensures that the limiting upper integral is no larger than the original. There is now strict slack in the endpoint constraint and in the Lipschitz bound. Approximate this function uniformly by continuous piecewise affine functions whose gradient norms stay below a fixed $b_0<b$ and whose integrals converge. For clarity, extend first with the same Lipschitz constant, mollify, and then interpolate each smooth function on a regular simplicial mesh. Gradients converge almost everywhere in the first step and uniformly on simplex interiors in the second, so bounded convergence applies. Use~\eqref{piece}, adding faces through $0$ and $e$ to the partition to keep their values. This proves~\eqref{point} and completes Theorem~\ref{var}. \qed
+
+\section{Crossings at one distance}\label{inputs}
+
+\subsection{Inputs on fluctuations}
+
+In the rest of the paper we use the following results from companion manuscripts. Constants $c,C$ in estimates are positive, may change from line to line and are unrelated to the function $c(x)$.
+
+\begin{enumerate}
+\item By~\cite[Theorem~A]{Pu} for a fixed sufficiently small $\rho>0$,
+\begin{equation}\label{growth}
+ c(N/n)^\rho\le a(N)/a(n)\le C(N/n)^{1/3-\rho},\qquad
+          \E\exp\left(\frac{|\tau_n-n|}{C a(n)}\right)\le 2
+\end{equation}
+for $N\ge n$ sufficiently large. Write
+\[
+ A=a(n),\qquad w(n)=\sqrt{n a(n)},\qquad W=w(n),\qquad \omega(n)=a(n)/n.
+\]
+Use physical coordinates $(ns,Wx)$ for $(s,x)\in\R\times\R^2$ in these units.
+\item With the longitudinal increment subtracted and the result divided by $A$, the costs
+\begin{equation}\label{D}
+ D^n_{s,t}(x,y)=\frac{\tau((ns,Wx),(nt,Wy))-n(t-s)}{A}
+\end{equation}
+are tight locally uniformly for $s<t$. In any limit $D$ we have continuity, positive association, stationarity and composition by minimizing the sum at intermediate times. Also,
+\begin{equation}\label{mean}
+   \E D_{s,s+h}(x,y)=\E D_{0,h}(0,0)+\frac{|y-x|^2}{2h},
+                \qquad \E D_{0,h}(0,0)\ge c h^{1/3-\rho}
+                    \quad(0<h\le1).
+\end{equation}
+These are the compactness and mean results of~\cite[Theorem~B and \S2]{Pu}. The displacement term in the mean also follows by isotropy, using the expansion of Euclidean length and continuity in the duration of~\eqref{D}. For the lower bound use comparability of the mean error with $a$ and~\eqref{growth}. Uniform integrability follows from~\eqref{growth}.
+\item By~\cite[\S9]{Hi},
+\begin{equation}\label{fastn}
+                         n I(\omega(n))\asymp1 .
+\end{equation}
+We will use this to express our estimates in terms of the fast rate. The cylinder and delay arguments themselves use just the first two inputs.
+\end{enumerate}
+
+For each sufficiently small $v>0$ we can choose $n$ on a fixed sufficiently large half-line with $\omega(n)=v$, since the density bounds give continuity and~\eqref{growth} gives positivity and convergence to zero. Any two choices are comparable by~\eqref{growth}. In particular $I(C_0 v)\asymp I(v)$ for any fixed $C_0>0$ and small $v$.
+
+\subsection{Slow crossings of a layer}
+
+We first give a useful estimate for points far from the axis. In the units~\eqref{D}, fix $L>1$. Let the initial and final points range over boxes whose time intervals are contained in $[-L,L]$ and whose transverse positions lie in unit squares with centers at distance $r\le L n/W$. Allow either time order. Except with probability $C_L\exp(-c_L u)$, simultaneously for the specified pairs,
+\begin{equation}\label{far}
+          \tau((ns,Wx),(nt,Wy))-n(t-s)\ge A(c_L r^2-C_L-u)
+                                            \qquad (u\ge0).
+\end{equation}
+Here and below the notation $\tau$ with two points always means full-space cost.
+
+To prove this extend the initial box back to a point at time $-L-2$ at its transverse center and the final box forward to time $L+2$ at the other center. With probability at least $1/2$ all connectors cost at most their depth increments plus $C_L A$, by tightness and stationarity. This is a decreasing event of the density, as is failure of~\eqref{far}. Thus on at least half the failure probability the cost between the extended points is at most their depth difference plus $A(c_L r^2+C_L'-u)$. The Euclidean length is comparable to $n$ and exceeds the depth by at least $2c_L r^2 A$ on choosing $c_L$ small. Now apply~\eqref{growth} and isotropy. This is the extension argument in~\cite[\S2]{Hi}.
+
+\begin{lemma}\label{slow}
+For each fixed $H<\infty$ there is $p_H>0$ such that at all large $n$, with probability at least $p_H$,
+\begin{equation}\label{flat}
+ \tau((0,Wx),(n,Wy))\ge n+H A
+                         \quad(x\in[0,1]^2,\ y\in\R^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First work in a limit~\eqref{D}. For any fixed pair of endpoints of duration one, the cost has unbounded upper support. Indeed divide the trip into $k$ equal steps, where $ck^{2/3+\rho}>H+1$ using~\eqref{mean}. At every deterministic choice of intermediate positions the sum has mean greater than $H+1$. Thus with positive probability the sum exceeds $H$ throughout some neighborhood of that tuple, by continuity.
+
+For fixed $k$ the sum tends to infinity almost surely as the largest norm of the intermediate positions tends to infinity. To see this apply~\eqref{far} in the limit to every pair of integer unit squares in each step, increasing $u$ by $C\log(2+|i|+|j|)$ for centers $i,j$ and summing the probabilities. The estimate passes to each such pair by the open event of a strict violation. At least one jump grows linearly with the largest norm, up to constants depending on $k$ and the endpoints. Hence outside a deterministic compact set all sums exceed $H+1$ with positive probability. Cover the compact set by finitely many of the neighborhoods above and intersect the corresponding events with the exterior bound, using positive association. Use closed neighborhoods, each with a small positive margin above $H$. The tests with weak inequalities there and on the closed exterior reduce to countable dense subsets. Composition gives the assertion.
+
+By continuity, finite covering and positive association again, the infimum of $D_{0,1}(x,y)$ with $x,y$ in any fixed compact set exceeds $H$ with positive probability. Local uniform convergence on this open event, applied to any putative sequence with probabilities tending to zero, gives a uniform positive lower bound at large $n$ on each fixed compact set. For the remaining $y$ sum~\eqref{far} over unit squares. Beyond distance $C n/W$ use the deterministic lower bound on $c(x)$, taking $C$ large. Thus all pairs with $|y|$ above a fixed large constant satisfy~\eqref{flat} with probability at least $1/2$. Intersect the two increasing events.
+\end{proof}
+
+\subsection{The cost in a thin cylinder}
+
+For a segment of length $s$ let $U_s$ be the minimum cost from end to end using paths within distance $w(s)$ of its \emph{line} and within distance $C_0s$ of its start. Choose $C_0>2b/\inf\sigma+2$.
+
+\begin{lemma}\label{tube}
+For all large $s$ and some $c>0$,
+\[
+                 \E\exp\left(c\,\frac{(U_s-s)_+}{a(s)}\right)\le C .
+\]
+\end{lemma}
+\begin{proof}
+First, the probability that a full geodesic strays farther than $R w(s)$ from the line is at most $C\exp(-cR^2)$ for $R\ge1$. This is the confinement argument of~\cite[Lemma~2.1]{B}. Here it follows directly from~\eqref{far} in the units for $s$. Every point lies in the ball of radius $C_0s$ about the start. In each transverse unit square apply~\eqref{far} to the two portions on either side of any visit, using the full bounded time range. Sum over squares with center norm at least $R-2$, taking $u$ a small multiple of the squared norm. Outside the exceptional event any such visit costs at least $s+(cR^2-C)a(s)$ for the whole trip. Use~\eqref{growth} for the full cost.
+
+For $x\ge1$ put $k=\lceil x\rceil$ and divide the segment into $k$ equal steps of length $l=s/k$. It suffices to consider $x\le b s/a(s)$ by the straight segment, so $l$ tends uniformly to infinity. The probability that one of the full step geodesics leaves the prescribed cylinder is at most
+\[
+              C k\exp(-c w(s)^2/w(l)^2)\le C k\exp(-c k^{1+\rho}).
+\]
+The ball restriction holds automatically for these steps by the density bounds. The positive excesses of their costs have bounded exponential moment in units $a(l)$, and are independent within each of a fixed number of residue classes. Indeed the full step geodesics lie in deterministic balls of radius $bl/\inf\sigma$ and the density has range two. By H\"older's inequality the exponential moment of the sum at parameter $c/a(l)$ is at most $C^k$. For large $x$, $xa(s)/a(l)\ge c x k^\rho$. Concatenation and the exponential Markov inequality now give $\PP(U_s>s+xa(s))\le C\exp(-c x)$, which suffices.
+\end{proof}
+
+\section{Parallel crossings and paths from one point}\label{paths}
+
+\subsection{The cost of a slope}
+
+Choose $\omega(n)=v$. We show
+\begin{equation}\label{cell}
+                     \slope(v)\asymp\frac{1}{n W^2}
+                                  =\frac{1}{n^3v}.
+\end{equation}
+For an upper bound impose~\eqref{flat} with $H=1$ on every consecutive pair of planes of depths $in,(i+1)n$ in $Q_L$, for every unit transverse square in scaled coordinates meeting the cube on the first plane. By positive association the cost is at most
+\[
+                     C(1+L/n)(1+L/W)^2.
+\]
+Every trip within the cube with increasing net depth crosses each full layer between the endpoint depths. The first crossings in order give disjoint successive portions on which to apply the bounds. Thus the cost of each such trip is at least $1+v$ times its depth increment minus $2(1+v)n$. Use~\eqref{approx} and Lemma~\ref{collar} with $\eta=(1+v)n/L$ and send $L$ to infinity. This gives the upper bound.
+
+For the other direction repeat the parallel line argument of Section~\ref{formula} with step $s=B n$, now using $U_s$ on each step. By Lemma~\ref{tube} and the independence in residue classes, for $k$ successive steps
+\begin{equation}\label{straight}
+  \PP\left(\sum_{i=1}^k (U_s^{(i)}-s)_+\ge H k a(s)\right)
+                               \le C^k\exp(-c H k).
+\end{equation}
+Choose $B$ fixed so large that $v s/a(s)$ is sufficiently large, by~\eqref{growth}. Leave margins of length $2C_0s$ and a remainder as before. For sufficiently large $L$ at fixed $v$, on $\mathcal B_L((1+v)e)$ each line requires a sum at least $vL/2$. We can use at least $c(L/w(s))^2$ independent lines, since every cost in~\eqref{straight} is measured within the prescribed cylinder. Take the lateral margin $2w(s)$ and spacing $4w(s)+4$. This gives $\slope(v)\ge c/(s w(s)^2)$, proving~\eqref{cell}.
+
+\subsection{Forcing a delay}
+
+Continue to take $\omega(n)=v$ and write $T=N/n$. We prove a lower bound $\exp(-C(1+T)^3)$ for the probability of a delay $Nv$. When $T$ is bounded, $Nv/a(N)$ is bounded by~\eqref{growth} and Lemma~\ref{slow} at length $N$ suffices. For $T\ge2$ replace $n$ by $N/\lfloor T\rfloor$ and update $T,A,W$. Now $T$ is an integer and $v n/A\asymp1$.
+
+Any geodesic leaving transverse radius $D T W$ costs at least $N(1+v)$ with probability at least $1/2$, for a sufficiently large fixed $D$. More precisely we impose the increasing event that for every point $z$ on that lateral boundary in the ball of radius $C_0 N$,
+\[
+                 \tau(0,z)+\tau(z,Ne)\ge N(1+v).
+\]
+In the units of $N$, the squared transverse radius is $D^2 T A/a(N)\asymp D^2 Nv/a(N)$ and $T A/a(N)$ is bounded below. Sum~\eqref{far} for the two portions as in Lemma~\ref{tube}. This gives the stated probability.
+
+For a geodesic within the radius, use~\eqref{flat} between all successive planes of spacing $n$ and for all unit squares meeting the transverse ball in the scaled coordinates. Take $H$ greater than $nv/A$. There are at most $C_D T^3$ tests, and their intersection with the lateral boundary event has probability at least $\exp(-C T^3)$ by positive association. The portions between successive first crossings, including the last portion to $Ne$, give the required lower bound on the time.
+
+\subsection{A family of trials from one point}
+
+The opposite bound in~\eqref{finite} needs many trials with a common start. Parallel paths would be too expensive to reach near the start. We let them spread out gradually and use shorter steps where they are closer together.
+
+\begin{proposition}\label{fan}
+At every sufficiently large $n$, with $N=Tn$ and $T$ above a fixed constant,
+\[
+             \PP(\tau_N\ge N+C T A)\le C\exp(-c T^3).
+\]
+\end{proposition}
+\begin{proof}
+Put $\lambda=(1+\rho)/2$ and $\omega=A/n$. Use the fraction $t$ of the total depth as time. For $z$ in a square grid $\mathcal G$ of spacing $1/T$ in $[-1,1]^2$ take the transverse positions
+\begin{equation}\label{curves}
+                     T W\min(t,1-t)^\lambda z
+\end{equation}
+at dyadic times $u=2^{-j}$ in $[\omega,1/2]$ and their reflections. Include the two endpoints. Join successive positions for each $z$ by chords, as in Figure~\ref{figure}. On the two outermost chords use straight trips. Their total cost is bounded by
+\[
+             C(N\omega+T W\omega^\lambda)\le C T A,
+\]
+since $\lambda>1/2$. On a band $[u,2u]$ with $2u\le1/2$, or its reflection, all transverse speeds per unit physical depth are at most $C\sqrt\omega\, u^{\lambda-1}\le C$. The total Euclidean excess above depth for one chord is at most
+\[
+                         C T A u^{2\lambda-1}= C T A u^\rho .
+\]
+This is summable over bands.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=11cm,y=2cm,>=Latex]
+\fill[shell] (.125,-1.03) rectangle (.25,1.03);
+\foreach \x in {.0625,.125,.25,.5,.75,.875,.9375}{
+  \draw[level!55,thin] (\x,-1.03)--(\x,1.03);}
+\foreach \a in {-1,-.75,-.5,-.25,0,.25,.5,.75,1}{
+ \draw[outward,line width=.65pt] (0,0)--(.0625,{\a*.277})--(.125,{\a*.425})--(.25,{\a*.652})--(.5,\a)--(.75,{\a*.652})--(.875,{\a*.425})--(.9375,{\a*.277})--(1,0);}
+\foreach \x in {.15,.175,.2,.225}{
+\draw[inward,densely dotted] (\x,-.75)--(\x,.75);}
+\draw[<->,inward] (.125,1.15)--(.25,1.15) node[midway,above] {$u$};
+\foreach \x/\lab in {0/0,.125/u,.25/2u,.5/{1/2},1/1}
+  \node[below] at (\x,-1.05) {$\lab$};
+\fill (0,0) circle[radius=1.4pt] (1,0) circle[radius=1.4pt];
+\end{tikzpicture}
+\caption{One transverse coordinate of the trial paths. The diagram shows five steps in the shaded band. Every band uses the same number of steps. As the band shortens, the smaller width needed for an efficient crossing compensates for the decreasing separation.}
+\label{figure}
+\end{figure}
+
+Divide each chord in the band into $k=\lceil T\rceil$ equal steps. Their lengths $s$ satisfy $s\asymp nu\ge A$, so Lemma~\ref{tube} applies uniformly at large $n$. On each step use the corresponding confined cost $U_s$. By~\eqref{growth},
+\begin{equation}\label{sizes}
+                 a(s)\le C A u^\rho,\qquad
+                   w(s)\le C W u^\lambda.
+\end{equation}
+Write $X_{i,z}=(U_s-s)_+$ for the excess in step $i$ of trial $z$.
+
+In a fixed band the variables can be separated into a fixed number of classes with independence within each class. To see this, step indices separated by a large fixed constant have disjoint depth ranges even after allowing the balls of Lemma~\ref{tube} and the range of the density. At a given depth in those enlarged ranges the transverse location of a chord line is $T W f(t)z$, where $f$ is the affine interpolation of the two band values of $t^\lambda$ or their reflections. The extension beyond the band in fractional time is at most $C u/T$, so $f(t)\ge c u^\lambda$ for large $T$. Since the slopes are bounded, the transverse sections of the enlarged tubes have radii at most $C W u^\lambda$ by~\eqref{sizes}. Thus for a common step index, grid indices far enough apart also give disjoint noise regions. Use residue classes of the step index and both grid indices.
+
+By Lemma~\ref{tube} and H\"older's inequality, for small fixed $c>0$,
+\[
+       \E\exp\left(\frac{c}{A u^\rho}\sum_{i,z} X_{i,z}\right)
+                                              \le\exp(C T^3).
+\]
+For a sufficiently large fixed $H$, the probability that in this band
+\[
+                \frac1{|\mathcal G|}\sum_{i,z}X_{i,z}
+                                  > H T A u^{\rho/2}
+\]
+is at most $\exp(-c T^3 u^{-\rho/2})$. The sum of these probabilities over all bands on both sides is at most $C\exp(-c' T^3)$. On the remaining event the average over the grid of the total costs is at most $N+C T A$. Take a trial of at most the average cost and increase the constant for the weak inequality in the proposition.
+\end{proof}
+
+To finish the upper bound on the delay probability, take $n$ with $\omega(n)=v/(2C)$ for the constant in Proposition~\ref{fan}. Then $NI(v)\asymp T$ by~\eqref{fastn}. When $T$ is bounded, the probability of a cost at most $N$ is bounded below at large $N$ by the early arrival bound of~\cite[Theorem~B]{Hi} with saving $a(N)$, using~\eqref{fastn}. This proves~\eqref{finite}, adjusting the constants over bounded $T$. Send $N$ to infinity with $v$ fixed in~\eqref{finite} and use~\eqref{cell} to obtain~\eqref{rates}. This proves Theorem~\ref{scale}. \qed
+
+\section{Power bounds at selected delays}\label{contacts}
+
+Define the convex functions
+\[
+        \slope_v(r)=\frac{\slope(v r)}{\slope(v)},\qquad r\ge0,
+\]
+with value $+\infty$ when $v r>b-1$. There are $2<p_0<p_1<7/2$ such that
+\begin{equation}\label{growthj}
+               c r^{p_0}\le\slope_v(r)\le C r^{p_1}
+                            \qquad(1\le r,\ vr\le v_0)
+\end{equation}
+for a sufficiently small fixed $v_0$. Indeed take lengths $n,m$ with $\omega(n)=v$, $\omega(m)=vr$. The ratio of plane costs is comparable to $(n/m)^3/r$ by~\eqref{cell}. For $r$ larger than a fixed constant one has $n>m$ and
+\[
+                 c(n/m)^{2/3+\rho}\le r\le C(n/m)^{1-\rho}.
+\]
+For bounded $r\ge1$ the lengths are comparable. This proves~\eqref{growthj}. By monotonicity and $v r\le b-1$ on the finite domain, the lower bound extends to all $r\ge1$ with a smaller $c$. On $[0,1]$ one has $\slope_v(r)\le r$ by convexity. Consequently every sequence $v\downarrow0$ has a subsequence along which $\slope_v$ converges locally uniformly to a finite convex function $f_*$, strictly positive away from zero. Indeed use convexity on larger intervals to bound slopes, and apply~\eqref{growthj} also with $vr$ as the base for $r<1$.
+
+There is a direct identity for the logarithmic orders. At $v=a(n)/n$,
+\begin{equation}\label{exponents}
+       \frac{\log \slope(v)}{\log v}
+             =p\left(\frac{\log a(n)}{\log n}\right)+o(1).
+\end{equation}
+This follows from~\eqref{cell}. As $n$ ranges over a half-line, $v$ takes every sufficiently small positive value. The lower and upper limits on the left are therefore $p(\chi_-),p(\chi_+)$. Moreover, with $N=v^{-2}$ we have $NI(v)\to\infty$ since $a(N)=o(\sqrt N)$ and~\eqref{growth} holds. Hence~\eqref{finite} gives
+\[
+       -\log\PP(\tau_N\ge N+\sqrt N)\asymp N^3 v\slope(v).
+\]
+It follows that the lower and upper logarithmic orders of this negative logarithm in $N$ are $3-(1+p(\chi_+))/2$ and $3-(1+p(\chi_-))/2$, respectively. This proves the equivalences~\eqref{aex}--\eqref{tex}. The same conclusion holds for integer $N$, since rounding $v^{-2}$ only changes the arguments of the rates by bounded factors.
+
+The next lemma gets inequalities in both directions for each of the two uniform growth indices.
+\begin{lemma}\label{contact}
+Let $\kappa\in\{\indlo,\indhi\}$ and $p=p(\kappa)$. There is a sequence $v\downarrow0$ with $\slope_v\to f_*$ locally uniformly and
+\begin{equation}\label{above}
+                            f_*(r)\le r^p\quad(r\ge0).
+\end{equation}
+There is another sequence with the reverse inequality.
+\end{lemma}
+\begin{proof}
+Use the assertion following Theorem~B of~\cite{Pu}. There is a sequence $n_i\to\infty$ along which, for every $t>0$,
+\[
+           a(n_i t)/a(n_i)\longrightarrow A_*(t)>0,\qquad
+           A_*(t)=t^{\kappa+o(1)}
+                    \quad(t\downarrow0\ \text{and}\ t\to\infty).
+\]
+In fact $A_*(t)$ is the square root of the variance at time $t$ in a limit~\eqref{D}, by~\eqref{growth} and convergence of the fields. It is continuous by the same uniform integrability on compact time intervals. Set $v_i=\omega(n_i)$ and pass to a subsequence with $\slope_{v_i}\to F$. Applying~\eqref{cell} at $n_i t$ and $n_i$ gives, with uniform constants,
+\[
+       F(A_*(t)/t)\asymp\frac{t^{-3}}{A_*(t)/t}.
+\]
+The continuous function $A_*(t)/t$ runs from infinity to zero, so $\log F(\exp s)-ps=o(|s|)$ at both ends of the real line.
+
+For $\eps>0$ maximize $\log F(\exp s)-ps-\eps |s|$ over $s$. At a maximum $s_\eps$ one has
+\[
+       \frac{F(\exp(s_\eps)r)}{F(\exp(s_\eps))}
+                               \le r^p\exp(\eps|\log r|).
+\]
+For each fixed $\eps$ the left side is a limit of $\slope_{v_i\exp(s_\eps)}(r)$, locally uniformly. Take a diagonal sequence as $\eps\downarrow0$ and use compactness. Minimization with the opposite penalty gives the reverse inequality.
+\end{proof}
+
+\section{A parabolic profile}\label{profile}
+
+We prepare two deterministic comparisons for~\eqref{point}. The axial coordinate will be denoted by $t$, and $y$ will be transverse position divided by $\sqrt v$. An excess density $v h(t,y)$ then contributes an energy per $v\slope(v)$ of
+\[
+                         \int \slope_v(h(t,y))\,\dd y\,\dd t .
+\]
+The factor $v$ outside $\slope(v)$ is the transverse area change. The cost in excess of one for a path $(t,\sqrt v\,y(t))$, divided by $v$, should correspond to $\int (\tfrac12|y'|^2+h(t,y(t)))\,\dd t$. We will justify the needed inequalities in Section~\ref{tests}.
+
+\subsection{The radius}
+
+Fix $2<p<7/2$, set $q=1/(p-1)$ and abbreviate $L=L_p$. Take the positive symmetric solution on $(0,1)$ of
+\begin{equation}\label{ODE}
+ R''=-k R^{-1-2q},\qquad R(0)=R(1)=0,\qquad
+                   R(1/2)=L,\qquad k=2(1-q)L^{2q}.
+\end{equation}
+Here symmetry is about $1/2$. To check the constants put
+\[
+   I_0=\int_0^1\frac{\dd u}{\sqrt{u^{-2q}-1}}
+                 =\frac{\mathrm B(p/2,1/2)}{2q},\quad
+   I_1=\int_0^1\frac{u^{-2q}\,\dd u}{\sqrt{u^{-2q}-1}}
+                 =\frac{I_0}{1-q}.
+\]
+These evaluations follow by substituting $u^{2q}$ and using the beta recurrence. On the first half take $R'>0$ with
+\[
+             (R')^2=(k/q)(R^{-2q}-L^{-2q}).
+\]
+The travel time to $L$ is $\sqrt{q/k}\,L^{1+q} I_0=1/2$. This gives the solution by inversion and reflection. In particular
+\begin{equation}\label{normR}
+ R(t)\asymp t^{(p-1)/p}\quad(t\downarrow0),\qquad
+        \frac12\int_0^1(R')^2=\frac{k}{2}\int_0^1 R^{-2q}
+                  =\sqrt{qk}\,L^{1-q}I_1=1.
+\end{equation}
+The integration by parts has no boundary term since $q<1$.
+
+Define for $0<t<1$
+\begin{equation}\label{h}
+ H(t)=\frac{k}{2}R(t)^{-2q},\qquad
+             h(t,y)=H(t)\left(1-\frac{|y|^2}{R(t)^2}\right)_+ .
+\end{equation}
+Set $h=0$ for other times. We have $\int_0^1H=1$ and
+\begin{equation}\label{energy}
+               \int_{\R^3}h^p
+ =\frac{\pi}{p+1}\int_0^1 R^2 H^p
+ =\frac{\pi}{p+1}(k/2)^{p-1}= C_p .
+\end{equation}
+
+\begin{lemma}\label{calibrate}
+For every $y\in H^1_0((0,1),\R^2)$,
+\begin{equation}\label{HJ}
+             \int_0^1\big(\tfrac12|y'|^2+h(t,y)\big)\,\dd t\ge1.
+\end{equation}
+Equality holds on $y(t)=R(t)z$ for $|z|\le1$. If $z$ is chosen with probability density
+\begin{equation}\label{law}
+                    \varphi(z)=\frac p\pi(1-|z|^2)_+^{p-1},
+\end{equation}
+then the time and position density of these paths is
+\begin{equation}\label{rho}
+      m(t,y)=R(t)^{-2}\varphi(y/R(t))
+                   =\frac{p}{(p+1)C_p}h(t,y)^{p-1}
+                                       \quad (0<t<1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For smooth compactly supported $y$, integration by parts gives
+\[
+         \int_0^1\left(|y'|^2+\frac{R''}{R}|y|^2\right)
+                    =\int_0^1 R^2 |(y/R)'|^2\ge0 .
+\]
+Approximation and Fatou's lemma for the term with $-R''$ give the inequality for $H^1_0$. Since $h\ge H+R''|y|^2/(2R)$, this proves~\eqref{HJ}. Use~\eqref{normR} to check equality. Formula~\eqref{rho} follows from $R^2 H^{p-1}=(k/2)^{p-1}$.
+\end{proof}
+
+Thus one profile serves both to impose the delay and to test any competitor. For example, among nonnegative continuous functions on the open strip satisfying~\eqref{HJ} for every path, $h$ minimizes the integral of the $p$th power. Indeed integrate the constraints for the displayed paths against~\eqref{law} and use H\"older's inequality and~\eqref{rho}. The kinetic term has average $\int |z|^2\varphi(z)\,\dd z=1/(p+1)$. The proof in the original metric requires additional care where $R$ vanishes.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=7.25cm,y=1.27cm,>=Latex]
+ \draw[level,->] (-.055,0)--(1.09,0) node[right] {$t$};
+ \foreach \z in {1,.8,.55,.3}{
+  \draw[outward,thick,domain=0:180,samples=70,variable=\u] plot
+       ({(\u/180-sin(2*\u)/(2*pi))},{\z*sin(\u)^2});
+  \draw[outward,thick,domain=0:180,samples=70,variable=\u] plot
+       ({(\u/180-sin(2*\u)/(2*pi))},{-\z*sin(\u)^2});}
+ \draw[inward,dashed] (.5,-1.15)--(.5,1.15);
+ \fill (0,0) circle[radius=1.4pt] node[below left] {$0$};
+ \fill (1,0) circle[radius=1.4pt] node[below right] {$1$};
+ \node[outward,above] at (.335,1.02) {$R(t)$};
+ \begin{scope}[xshift=10.2cm,x=1.36cm,y=1.27cm]
+  \draw[level,->] (-1.25,0)--(1.37,0) node[below] {$r$};
+  \draw[level,->] (0,-.22)--(0,1.38);
+  \fill[shell] (-1,0) parabola bend (0,1) (1,0)--cycle;
+  \draw[inward,very thick] (-1,0) parabola bend (0,1) (1,0);
+  \node[above right,inward] at (.16,.92) {$h$};
+  \node[below] at (-1,0) {$-L$};
+  \node[below] at (1,0) {$L$};
+  \node at (0,-.78) {$t=1/2$};
+ \end{scope}
+\end{tikzpicture}
+\caption{At $p=3$, a section through the family $R(t)z$ and the middle slice $h(1/2,(r,0))$. In the left diagram $R/L=\sin^2\theta$ and $\pi t=\theta-\tfrac12\sin(2\theta)$. The transverse coordinate and the height on the right are drawn in separate units.}
+\end{figure}
+
+\section{Comparison with the integral minimum}\label{tests}
+
+Take a sequence $v\downarrow0$ with $\slope_v\to f_*$ locally uniformly. We prove that an upper bound $f_*\le r^p$ gives $\limsup\mathcal R(v)\le C_p$ on this sequence, and that a lower bound $f_*\ge r^p$ gives $\liminf\mathcal R(v)\ge C_p$.
+
+\subsection{Imposing the delay}
+
+Suppose first $f_*(r)\le r^p$. For $\alpha>1$ replace $R$ in the family of paths by $\alpha R$. The corresponding function
+\[
+                        h_\alpha(t,y)=\alpha^2 h(t,y/\alpha)
+\]
+has lower bound $\alpha^2$ in~\eqref{HJ}, by testing with $y/\alpha$. Cut $h_\alpha$ off continuously in time near $0,1$, keeping it unchanged on $[\delta,1-\delta]$, to obtain a continuous compactly supported function $h_0$, $0\le h_0\le h_\alpha$. The loss along every path is at most $2\alpha^2\int_0^\delta H(t)\,\dd t$. Take $\delta$ small so that the lower bound is still strictly above one.
+
+Use the deterministic density $1+v h_0(t,x/\sqrt v)$ in physical coordinates $(t,x)$ on $K$. Its distance between the endpoints is at least $1+v$ for all sufficiently small $v$. Otherwise take curves of cost less than $1+v$ and Euclidean lengths $l_v$ in $[1,1+v]$. Parametrize them on $[0,1]$ at constant Euclidean speed, writing their coordinates as $(t_v(s),\sqrt v\,y_v(s))$. Then
+\[
+       0\le l_v s-t_v(s)\le l_v-1,\qquad
+       v\int_0^1 |y_v'|^2\le l_v^2-1 .
+\]
+The first bound uses $t'_v\le l_v$ and the endpoints, the second uses $\int |t_v'|^2\ge1$. Pass to a uniform and weak $H^1$ limit $y$ for $y_v$. The lower limit of the cost above one divided by $v$ is at least
+\[
+       \liminf\frac{l_v-1}{v}+\int_0^1 h_0(s,y(s))\,\dd s
+                \ge\int_0^1\left(\tfrac12|y'|^2+h_0(s,y(s))\right)\dd s>1,
+\]
+a contradiction.
+
+The distance function from zero in this density is a candidate for~\eqref{point}. Its gradient is bounded by the density. Integrating after the transverse change of variables gives
+\[
+  \limsup\mathcal R(v)\le\int f_*(h_0)\le\int h_\alpha^p
+                                      =\alpha^{2p+2} C_p.
+\]
+Let $\alpha\downarrow1$.
+
+\subsection{Testing a candidate for the minimum}
+
+Suppose now that $f_*(r)\ge r^p$. Write $p'=p/(p-1)$ and $p_0'=p_0/(p_0-1)$ for the conjugate exponents. We may decrease $p_0$ in~\eqref{growthj} so that $p_0<p$. The conjugate functions
+\[
+                  \slope_v^*(d)=\sup_{r\ge0}\{dr-\slope_v(r)\}
+\]
+satisfy, for $d\ge0$,
+\begin{equation}\label{dualbound}
+   0\le \slope_v^*(d)\le d+C d^{p_0'},\qquad
+    \lim_{v\downarrow0}\slope_v^*(d)= f_*^*(d)
+                     \le (p-1)(d/p)^{p'}.
+\end{equation}
+Indeed~\eqref{growthj} and its lower bound for large arguments let us restrict to a bounded range of $r$ for each fixed $d$.
+
+The density $m$ in~\eqref{rho} may fail to have the $p_0'$ moment needed in~\eqref{dualbound}. We modify the paths near their endpoints. Choose
+\[
+             \frac12<\beta<\min\left(\frac{p_0-1}{2},\frac{p-1}{p}\right).
+\]
+Keep $R_\delta=R$ on $[\delta,1-\delta]$ and let $R_\delta(t)=R(\delta)(t/\delta)^\beta$ for $0<t<\delta$, with the reflected definition on the other end. Set $m_\delta(t,y)=R_\delta(t)^{-2}\varphi(y/R_\delta(t))$ for $0<t<1$ and zero otherwise. Then
+\begin{equation}\label{regularise}
+ m_\delta\in L^{p_0'},\qquad m_\delta\longrightarrow m\text{ in }L^{p'},
+     \qquad \frac12\int_0^1 |R_\delta'|^2\longrightarrow 1
+                      \qquad(\delta\downarrow0).
+\end{equation}
+In fact the integral over a time slice of $m_\delta^r$ equals a constant times $R_\delta^{-2(r-1)}$. This is integrable at $r=p_0'$ by the choice of $\beta$ at fixed $\delta$. For the convergence at $r=p'$ use~\eqref{normR} and $R_\delta\ge c R$. The modified derivative contributes $O(R(\delta)^2/\delta)=o(1)$ on the first piece.
+
+Let $u$ be any finite-energy candidate for~\eqref{point}. We can take it to be $b$-Lipschitz by the gradient bound on the convex cube. Put
+\[
+             g_v(t,y)=\frac{(|\nabla u(t,\sqrt v\,y)|-1)_+}{v},
+\]
+extended by zero outside the scaled cube. For fixed $\delta$ test $u$ along $(t,\sqrt v\,R_\delta(t)z)$ for $|z|\le1$. These paths are in $K$ for small $v$. The chain rule applies for almost every $z$ because for $0<t<1$ the transverse change of variables sends null sets to null sets in both directions. The curves are absolutely continuous up to the ends. Their length above one is at most $v |z|^2\int |R_\delta'|^2/2$. Consequently
+\begin{equation}\label{weighted}
+  1\le \frac{|z|^2}2\int_0^1 |R_\delta'|^2+
+   \int_0^1 g_v(t,R_\delta(t)z)
+                       \sqrt{1+v|R_\delta'(t)|^2|z|^2}\,\dd t.
+\end{equation}
+
+We may replace the square root in the last term by $1$ in the resulting lower bound for its integral, up to $o(1)$ uniformly in $u,z$ at fixed $\delta$. Indeed choose $1<a<1/(2-2\beta)$. On $[v^a,1-v^a]$ the factor is at most $1+o(1)$. On the two outer intervals the whole weighted term is at most
+\[
+                      C_\delta(v^{a-1}+v^{a\beta-1/2})=o(1)
+\]
+by $g_v\le b/v$. Divide the remaining lower bound by $1+o(1)$ and use nonnegativity. Integrating against~\eqref{law} gives
+\begin{equation}\label{testlower}
+             \int g_v m_\delta\ge
+          1-\frac{1}{2(p+1)}\int_0^1 |R_\delta'|^2-o(1).
+\end{equation}
+
+Take $d_\delta=(p+1)C_p m_\delta$. Since $j$ vanishes up to one, the normalized energy of $u$ equals $\int \slope_v(g_v)$. By convex duality this is at least
+\[
+             (p+1)C_p\int g_v m_\delta-\int \slope_v^*(d_\delta).
+\]
+Use~\eqref{testlower}, take the infimum and send $v$ to zero along the sequence. Dominated convergence for the second term follows from~\eqref{dualbound} and~\eqref{regularise}. Sending $\delta\downarrow0$ gives, by~\eqref{rho},
+\[
+  \liminf\mathcal R(v)
+   \ge p C_p-(p-1)\int \big((p+1)C_p m/p\big)^{p'}
+   =p C_p-(p-1)\int h^p=C_p .
+\]
+
+\subsection{The constants distinguish the exponents}
+
+In the case of regular variation both comparisons apply on every sequence. In general Lemma~\ref{contact} gives the two outer inequalities in~\eqref{ineq}. To check the middle inequality differentiate~\eqref{const}. If $U$ is beta distributed with parameters $p/2,1/2$, then
+\[
+ \frac{\dd}{\dd p}\log C_p
+  =\log(1-q)+\frac{2q^2}{1-q}-\frac1{p+1}+\E[-\log U].
+\]
+The last term is $-2$ times the logarithmic derivative of the beta factor, by differentiation under its integral. It exceeds $\E[1-U]=1/(p+1)$. Also $-\log(1-q)\le q+q^2/(2(1-q))$ by the series for the logarithm. The first two terms therefore have sum at least $-q+3q^2/(2(1-q))\ge0$ since $q\ge2/5$. This proves Theorem~\ref{ratio}. \qed
+
+The comparisons have a further consequence. Suppose that $\mathcal R(v)$ does converge and take an upper contact~\eqref{above} with the resulting exponent $p$. Then $f_*(r)=r^p$ for every $r$. Indeed in the upper comparison one may let $\delta\downarrow0$ and then $\alpha\downarrow1$ to obtain $C_p\le\int f_*(h)$, by the bound $f_*\le r^p$ and~\eqref{energy}, changing $y$ to $\alpha y$ first. Strict inequality $f_*(r)<r^p$ anywhere on $(0,\infty)$ would give strict inequality on an open interval. The profile $h$ takes values there on a set of positive measure since $H$ diverges at the ends. This would give $\int f_*(h)< C_p$. This conclusion about the profile of the plane cost applies to selected sequences. Establishing convergence of the ratio itself remains open.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\raggedright
+\bibitem{V} J.~Verges, \emph{Large deviation principle at speed $n^d$ for the random metric in first-passage percolation}, \href{https://arxiv.org/abs/2404.09589}{arXiv:2404.09589}.
+\bibitem{LN} W.-K.~Lam and S.~Nakajima, \emph{Moderate deviations in first-passage percolation for bounded weights}, \href{https://arxiv.org/abs/2502.12797}{arXiv:2502.12797}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{KK} I.~V.~Kolokolov and S.~E.~Korshunov, \emph{Explicit solution of the optimal fluctuation problem for an elastic string in a random medium}, \href{https://doi.org/10.1103/PhysRevE.80.031107}{Phys.\ Rev.\ E \textbf{80} (2009), 031107}.
+\bibitem{LT} Y.~Lin and L.-C.~Tsai, \emph{Short time large deviations of the KPZ equation}, \href{https://arxiv.org/abs/2009.10787}{arXiv:2009.10787}.
+\bibitem{LS} P.-L.~Lions and P.~E.~Souganidis, \emph{A convergence result for a local planning problem for mean field games and rigorous proof of a Freidlin--Ventchel-type large deviations principle for the $1+1$ KPZ equation}, \href{https://arxiv.org/abs/2401.02024}{arXiv:2401.02024}.
+\bibitem{B} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+\bibitem{Hi} \emph{An early arrival in a three-dimensional random metric}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/46fb566526e909e60127a9b18de933289a8ddcb9/papers/hinges-v1/hinges.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
