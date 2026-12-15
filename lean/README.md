@@ -128,7 +128,7 @@ decays geometrically in the observation level. The [finite slope estimate](docs/
 compares displacements of the cone price using midpoint concavity and
 an exact Gaussian shift calculation. The [displacement variance estimate](docs/DisplacementDecay.md) gives geometric decay for the actual window price under arbitrary shifts of the tested block. The finite Gibbs sum is bounded uniformly in its length. The [infinite sum](docs/DisplacementGap.md) now controls the entropy cost of displacements chosen from observed data and sums this cost over the planes of the actual trip. A [regional conditional expectation](docs/RegionalMarks.md) of the path gradient now preserves every block bound. Its pairing with an observed displacement agrees with that of the original path. The [slope comparison](docs/SlopeComparison.md) bounds the squared error between the fresh and observed slopes by the information cost and a term evaluated on the actual path. The [cone gradient estimate](docs/FineGradient.md)
 bounds this error on one window by the signed change in the cone price, contact and crossing errors, and weighted information. A [finite Gaussian interpolation](docs/CorrelationDerivative.md)
-expresses a sum of discrepancies as a sum of derivative pairings at one common correlation.
+expresses a sum of discrepancies as a sum of derivative pairings at one common correlation. For the [selected prices](docs/ProfileCorrelation.md) Lean now identifies the discrepancy with a change in price, bounds the boundary term, and expresses the derivative as a sum over the exposed strip.
 
 The [dependency map](docs/Dependencies.md) locates the remaining arguments
 in the manuscripts. The [approval record](docs/Approval.md) explains the
@@ -159,8 +159,8 @@ production library at [78eae73](https://github.com/scottnarmstrong/FPP-3d/tree/7
 passed [full kernel replay](docs/replay-78eae73.txt) of all 222 local
 modules. All 916 public declarations checked used at most `propext`, `Classical.choice`
 and `Quot.sound`. The [previous replay](docs/replay-98f0740.txt) covered 118 modules.
-Targeted replay of 248 additional modules and axiom checks of their
-1062 public declarations bring the totals to 470 and 1,978.
+Targeted replay of 260 additional modules and axiom checks of their
+1098 public declarations bring the totals to 482 and 2,014.
 
 ```text
 DRAFT_ANCHORS: 1 Frozen/FluctuationInterval.lean
