@@ -2,6 +2,14 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Reconstructing travel costs from one evolving profile
+
+[Inside v1](papers/inside-v1/inside.pdf) asks what can be learned about a random metric by watching a single height profile evolve inside an open set. [Theorem A](papers/inside-v1/inside.pdf#page=2) gives a proposed proof of [Rahman’s Conjecture 9](https://arxiv.org/pdf/2612.22005#page=6) for the directed landscape. Even if the observer can compare heights only at equal times, the reconstruction gives the best length among paths staying inside the open set. This argument uses the directed landscape literature. The application to subsequential limits of the three-dimensional model in Theorem B also uses the proposed results of [Pulses](papers/pulses-v1/pulses.pdf) and [Midpoints](papers/midpoints-v1/midpoints.pdf).
+
+[Theorem C](papers/inside-v1/inside.pdf#page=3) counts the times on a geodesic when another geodesic arrives without sharing a final segment. The proposed Hausdorff and packing dimensions are the lower and upper fluctuation exponents at short times for the limiting field. Identifying either exponent numerically in two transverse dimensions remains open. See [Bhatia](https://arxiv.org/abs/2211.05734) for the Hausdorff dimension along a geodesic between fixed points in the directed landscape.
+
+The [finite checks](checks/inside.py) test the order of the conditional expectations and the cost of replacing part of a path when a layer changes. They do not test the estimates for infinitely many paths.
+
 ## Fluctuations for almost every direction and normal
 
 [Typical v1](papers/typical-v1/typical.pdf) uses two parametrizations of the boundary. Choose a direction from the origin to the contact point, or choose the outward normal there. The proposed comparison with earlier distances holds almost everywhere in either choice, using ordinary surface measure on each unit sphere. The second choice also gives a quadratic lower bound on the tangent profile almost everywhere. In dimension three this gives $40000/879999\le\chi_-\le\chi_+\le1/3$ for the contact direction of almost every normal. For any fixed positive loss in both endpoints the exception has Hausdorff dimension strictly less than two.

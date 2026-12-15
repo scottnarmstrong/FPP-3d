@@ -56,6 +56,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Inside v1](papers/inside-v1/inside.pdf) proposes a solution to [Rahman’s local reconstruction conjecture](https://arxiv.org/pdf/2612.22005#page=6) for the directed landscape. It also recovers a directed limit of three-dimensional passage times from spatial differences of one evolving height profile. [Theorem C](papers/inside-v1/inside.pdf#page=3) relates the times when geodesics meet to the two short-time exponents.
 - [Typical v1](papers/typical-v1/typical.pdf) removes the bounded asymmetry assumption for almost every travel direction and separately for the contact direction of almost every normal. For the latter the proposed interval is $[40000/879999,1/3]$ in dimension three. See the [finite checks](checks/typical.py).
 - [Dual v1](papers/dual-v1/dual.pdf) controls the growth of symmetric tangent sections at fluctuation records. Under bounded asymmetry alone, fluctuations at every distance match their earlier maximum up to an arbitrarily small power. This holds on a coordinate axis without a shape assumption. See the [finite checks](checks/dual.py).
 - [Relays v1](papers/relays-v1/relays.pdf) reuses the last interval in two tests to count geodesic changes. The proposed lower growth power in the continuum is strictly above $1/22$. See the [rational check](checks/relays.py) and [five tables](checks/relays/).
@@ -109,6 +110,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Inside v1](papers/inside-v1/inside.pdf) | [TeX](papers/inside-v1/inside.tex) · [OTS](papers/inside-v1/inside.pdf.ots) · [Report](papers/inside-v1/report.json) | 2026-12-15 16:05:19 | Pending |
 | [Typical v1](papers/typical-v1/typical.pdf) | [TeX](papers/typical-v1/typical.tex) · [OTS](papers/typical-v1/typical.pdf.ots) · [Report](papers/typical-v1/report.json) | 2026-12-15 15:15:50 | Pending |
 | [Dual v1](papers/dual-v1/dual.pdf) | [TeX](papers/dual-v1/dual.tex) · [OTS](papers/dual-v1/dual.pdf.ots) · [Report](papers/dual-v1/report.json) | 2026-12-15 15:02:24 | Pending |
 | [Relays v1](papers/relays-v1/relays.pdf) | [TeX](papers/relays-v1/relays.tex) · [OTS](papers/relays-v1/relays.pdf.ots) · [Report](papers/relays-v1/report.json) | 2026-12-15 14:31:11 | Pending |
@@ -163,6 +165,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+e06e04742271d37668816a6b8679acadca93fc03623a074c7dbff28644827ffd  papers/inside-v1/inside.pdf
 5a0245f784f5fd9f146e4b8976aa0ceca5f3f898fb730990fc07736b9457d3a7  papers/typical-v1/typical.pdf
 1322b366b10198dfc7bb383477c9714c13cac62628c4abe2a9d86166ebf8be94  papers/dual-v1/dual.pdf
 8fb73b578cd5b3bb2ccd598d1d6f5a3a9ec911da42ad6d99e82196ecddcfff76  papers/relays-v1/relays.pdf
