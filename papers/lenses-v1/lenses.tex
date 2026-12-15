@@ -1,0 +1,1047 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Curvature and fast passage on the lattice}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Curvature and fast passage on the lattice}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\setcounter{tocdepth}{1}
+
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tfin}{T^{\mathrm{fin}}}
+\newcommand{\Reg}{T^*}
+\newcommand{\high}{\mathsf H}
+
+\newcommand{\env}{\mathcal A}
+\newcommand{\B}{\mathbb B}
+
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\price}{\mathcal B}
+\newcommand{\oo}{\mathsf O}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\exc}{\mathcal E}
+\newcommand{\vb}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgp}{\log(2+n)}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\buse}{\mathsf B}
+\newcommand{\bbS}{\mathbb S}
+\newcommand{\ang}{\mathsf v}
+\newcommand{\Lg}{\mathsf L}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\KK}{\mathsf K}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\uu}{\mathsf u}
+\newcommand{\vc}{\mathsf v}
+\newcommand{\CC}{\mathsf C}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\fr}{\mathfrak r}
+\newcommand{\vr}{\mathsf V}
+\newcommand{\sspt}{\mathsf S}
+\newcommand{\N}{\mathbb N}
+\newcommand{\I}{\mathcal I}
+\newcommand{\PPi}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\eph}{\mathrm{e}}
+\newcommand{\dir}{\mathcal U}
+\newcommand{\asym}{\asymp}
+\newcommand{\size}[1]{\left\lVert #1\right\rVert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Curvature and fast passage on the lattice\par}
+\end{center}
+
+\begin{abstract}
+Give a trip of time $T$ weight $\exp(-hT)$. The exponential decay rate of its expected weight, divided by $h$, approaches the time constant as $h$ decreases to zero. We compare the curvature of this approximation to the geometry of the ordinary limit shape. At distance $r$ write $A$ for the standard deviation of the regularized passage time and $W$ for the transverse radius of the section of height $A/r$, multiplied by $r$. When $hA$ is of order one, the corresponding directional second derivative is comparable to $rA/W^2$. We also estimate the Hessian of the rate for early arrival, all the way up to the time constant. The argument applies to useful laws on $\Z^d$, $d\ge2$, with a supercritical proportion of finite weights. It uses fluctuation and shape estimates from companion manuscripts. Uniform two-sided quadratic bounds for the ordinary shape remain open.
+\end{abstract}
+\tableofcontents
+
+\section{Smooth approximations of the time constant}
+
+Let the edge times for nearest-neighbor first-passage percolation on $\Z^d$, $d\ge2$, be independent with common law $F_0$ on $[0,\infty]$. With $a=\inf\supp F_0$ suppose
+\begin{equation}\label{use}
+ F_0([0,\infty))>p_c,\qquad
+ F_0(\{a\})<
+  \begin{cases}
+    p_c & a=0,\\
+    \vec p_c & a>0.
+  \end{cases}
+\end{equation}
+These are the bond and oriented bond thresholds. Let $T(x,y)$ be the infimum of path times and $T_z=T(0,z)$. Throughout, $\exp(-h\infty)=0$ for $h>0$.
+
+For a fixed sufficiently large finite threshold let $x^*$ be a nearest site to $x$ on the infinite cluster of edges below that threshold, with lattice distance and lexicographic ties. We use the time constant $\mu$ and a second family of norms,
+\begin{equation}\label{def}
+ \mu(z)=\lim_{n\to\infty} n^{-1}\E T(0^*,(nz)^*),\qquad
+ \nu_h(z)=-\lim_{n\to\infty} n^{-1}\log\E\exp(-h T_{nz}),
+                 \qquad h>0 .
+\end{equation}
+The definitions on lattice vectors extend by homogeneity and continuity. For the first limit see Cerf and Th\'eret~\cite{CT}. We verify the second in Section~\ref{moment}. Its use of the original times is important for paths which occur with very small probability.
+
+\subsection{Which curvature to measure}
+
+For $\mu(e)=1$ write $g=\nabla\mu(e)$. We use differentiability and the power bounds on the sections in~\cite{Lo}. Put
+\begin{equation}\label{natural}
+ A_e(r)=\svar{T(0^*,\ce{re}^*)},\qquad
+ s_e(r)=A_e(r)/r,\qquad
+ E_s=\{v\in\ker g:\mu(e+v)+\mu(e-v)-2\le s\}.
+\end{equation}
+Here $\ce{\cdot}$ denotes a fixed nearest lattice point. In $\ker g$ write $|v|_s$ for the norm with unit ball $E_s$. Its reciprocal at a unit vector is the radial extent of $E_s$ on that line. This can differ considerably from the width measured by projecting the entire section onto that line.
+
+\begin{main}\label{shape}
+Assume~\eqref{use}. For each integer $j\ge2$ there exists $h_j>0$ such that $(h,x)\mapsto \nu_h(x)$ is $C^j$ for $0<h<h_j$, $x\ne0$. Given small $h>0$, take $r$ with $h A_e(r)\asym 1$ and put $A=A_e(r)$, $s=A/r$. Then
+\begin{align}
+ 1-\nu_h(e)/h&\asym 1-\partial_h\nu_h(e)\asym s,\qquad
+                 -\partial_h^2\nu_h(e)\asym A^2/r,\label{deficit}\\
+ D^2(\nu_h/h)(e)[v,v]&\asym s\,|v|_s^2\qquad(v\in\ker g).\label{hessian}
+\end{align}
+The spatial Hessian is taken holding $h$ fixed. The comparisons are uniform in $e$ and the indicated parameters given fixed bounds on $hA$. For every sufficiently small $h$ one can choose such an $r$ with uniform bounds.
+\end{main}
+
+For a unit vector $v$ and $W=r/|v|_s$, the right side of~\eqref{hessian} is $rA/W^2$. Equivalently, at the height by which $\nu_h/h$ lies below $\mu$, the ellipsoid defined by its second derivative is comparable to the section of $\mu$. We do not assume that the eccentricities of these sections stay bounded.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm,font=\small,>=Latex]
+\begin{scope}
+\draw[level](-2.45,0)--(2.45,0);
+\draw[very thick,outward](-2.25,1.98) ..controls(-1.32,.62)and(-.64,0)..(0,0)
+ ..controls(.8,0)and(1.47,.38)..(2.26,1.5);
+\draw[inward,thick,domain=-2.3:2.3,smooth,samples=42] plot(\x,{.35*\x*\x-.66});
+\draw[level,densely dashed](-2.25,.84)--(2.28,.84);
+\draw[<->](0,-.66)--(0,0) node[midway,left]{$\asym s$};
+\draw[<->](0,.04)--(0,.84) node[midway,right]{$s$};
+\node[outward]at(-.68,1.63){ordinary};
+\node[inward]at(1.46,-.71){weighted};
+\end{scope}
+\begin{scope}[xshift=6.9cm,rotate=18]
+\fill[shell](-2.35,.04)..controls(-2.35,1.06)and(-.68,1.26)..(.31,1.08)
+ ..controls(1.38,.88)and(2.34,.66)..(2.35,-.04)
+ ..controls(2.35,-1.06)and(.68,-1.26)..(-.31,-1.08)
+ ..controls(-1.38,-.88)and(-2.34,-.66)..(-2.35,.04);
+\draw[inward,very thick](0,0)ellipse(2.06 and .81);
+\draw[outward,very thick,-{Latex}](0,0)--(2.33,-.21);
+\fill(0,0)circle(1.8pt);
+\node[outward]at(.79,.22){$W/r$};
+\node[below]at(0,-1.11){section and ellipsoid};
+\end{scope}
+\end{tikzpicture}
+\caption{At left, a restriction to a line with the supporting affine function of $\mu$ subtracted. The two slopes at the center need not agree. At right, in two transverse dimensions, the symmetric section $E_s$ and the ellipsoid given by~\eqref{hessian} have comparable radial extents in every direction.}
+\label{fig:section}
+\end{figure}
+
+\begin{corollary}\label{criterion}
+The inequalities $\mu(e+v)-1\asym |v|^2$ near zero in $\ker g$ hold if and only if $D^2(\nu_h/h)(e)$ on this space is bounded above and below by positive multiples of the identity for all small $h$. Either implication is uniform given uniform initial bounds and neighborhoods. More generally, for a unit vector $v\in\ker g$ and $1<\kappa<\infty$,
+\begin{align}
+ \mu(e+t v)-1=t^{\kappa+o(1)}\quad(t\downarrow0)
+ \quad\Longleftrightarrow\quad
+ D^2(\nu_h/h)(e)[v,v]=
+       (1-\nu_h(e)/h)^{1-2/\kappa+o(1)}
+                       \quad(h\downarrow0).\label{powers}
+\end{align}
+\end{corollary}
+
+We will give a test in terms of mixed third moments in Section~\ref{test}. Theorem~\ref{shape} does not assert that the Hessians converge as $h\downarrow0$.
+
+\subsection{The cost of arriving early}
+
+Write
+\begin{equation}\label{Idef}
+ \I(x,t)=-\lim_{n\to\infty}n^{-1}\log
+                  \PP\{T_{\ce{nx}}\le nt\}.
+\end{equation}
+We will use only a one-sided neighborhood of the ordinary time constant.
+
+\begin{main}\label{rate}
+For every fixed integer $j\ge2$, the limit in~\eqref{Idef} exists and is $C^j$ wherever $x\ne0$ and $0<1-t/\mu(x)<\delta_j$, with some $\delta_j>0$. If $\mu(e)=1$, $t=1-u$ and $u\asym s_e(r)$ for large $r$, then with $A=A_e(r)$, $s=A/r$,
+\begin{align}
+ \I(e,t)&\asym 1/r,\qquad -\partial_t\I(e,t)\asym 1/A,\label{height}\\
+ D^2\I(e,t)[(v,b),(v,b)]&\asym
+               \frac1r\left(|v|_s^2+\frac{b^2}{s^2}\right)
+                 \qquad(v\in\ker g,\ b\in\R).\label{joint}
+\end{align}
+The constants are uniform given fixed bounds on $u/s$.
+\end{main}
+
+Homogeneity gives a zero direction along $(e,t)$ in~\eqref{joint}. The indicated subspace is transverse to that direction. As in Theorem~\ref{shape}, the neighborhood may depend on the number of derivatives. The results include graph distance on a supercritical Bernoulli cluster below the oriented threshold.
+
+\paragraph{Strategy and related work.}
+For a positive lower bound on finite times and no infinite edges, the fixed-parameter argument in~\cite{Ro} gives analyticity of $\nu_h$ for $h>0$. It is based on the analysis of two profiles in~\cite{W}, with a memory of earlier edges to allow returns. See Campanino and Ioffe~\cite{CI} and Campanino, Ioffe and Velenik~\cite{CIV} for curvature and fluctuations in Ornstein--Zernike theory. Here a weight is assigned to the minimum over paths. For the lower large deviation function see Kesten~\cite{K} and Verges~\cite{V}.
+
+As $h$ decreases the sharp estimates in~\cite{Ro} lose uniformity. There are two difficulties. The positions that have to be grouped together now occupy a large region, of possibly very different sizes in different directions. We use a basis adapted to the section, and work with the maximum weight in each cell. The second difficulty is that a prescribed past can contain a corridor of arbitrary length with zero cost. We work instead with the past of an actual trip. A simple minimizing path with an unusually cheap return to a layer admits three disjoint pieces. This makes the contribution of such returns negligible even in the changed probability law.
+
+The main estimate is for a trip ending anywhere on a plane. We give an analytic argument at the end of the proof to rule out a zero eigenvalue for the limiting covariance matrix. Positivity at each fixed $h$ alone would give no uniform lower bound.
+
+\section{Coordinates and the estimate on a plane}\label{coordinates}
+
+\subsection{Charts}
+
+We give details about the change of transverse plane. There is a constant $a_1>0$ such that
+\begin{equation}\label{kesten}
+ \PP\{\text{some simple path from $x$ of length $l\ge L$
+                    has time below $a_1 l$}\}\le C\exp(-c L).
+\end{equation}
+Length here counts edges. This is Kesten's cheap path bound, used at a fixed lower cap in~\cite[\S2]{By}. It gives existence of minimizers whenever the time is finite and only finitely many simple minimizers, almost surely.
+
+Use a finite collection of rational forms $\ell$ with largest absolute coefficient one. To each attach a signed coordinate vector $v_0$ with $\ell(v_0)=1$. On the corresponding chart write $e$ for the direction normalized by $\ell(e)=1$ and still put $g=\nabla\mu(e)$. Require
+\begin{equation}\label{rational}
+          |g-g(v_0)\ell|\le a_1/8,\qquad
+             g(v_0)\ge c>0,\quad |e|\le C .
+\end{equation}
+One can cover the directions by charts with strict margin by compactness, first dividing each support by its largest absolute coefficient. Constants can be taken uniform over a fixed slight enlargement of these charts. We switch back to the normalization of Section~1 when proving the main results.
+
+On $L=\ker\ell$ put
+\[
+  F(v)=\mu(e+v)-g(e+v),\qquad
+  E_s=\{v\in L:F(v)+F(-v)\le s\}.
+\]
+Use the same definition of $A_e(r)$ as in~\eqref{natural}, so that it equals the former $A_{e/\mu(e)}(r\mu(e))$. We will write $A_r=A_e(r)$ and $s_r=A_r/r$. By~\cite[Theorem A]{Lo} there are constants $0<\sigma\le\beta<1$, $1<p\le q<\infty$ such that
+\begin{align}
+ c(R/r)^\sigma\le A_R/A_r &\le C (R/r)^\beta
+                         &&(R\ge r\gg1),\label{scales}\\
+ F(-v)\le C F(v),\qquad
+ c b^q F(v)\le F(bv)&\le C b^p F(v)
+                         &&(|v|\le c_0,\ 0<b\le1).\label{geometry}
+\end{align}
+We also have $c r^\sigma\le A_r\le C r^\beta$, adjusting the powers if needed. To check~\eqref{geometry}, put $e_0=e/\mu(e)$, $\pi_0 x=x-g(x)e_0$. Then
+\[
+ F(v)=g(e+v)\left[\mu\left(e_0+\frac{\pi_0 v}{g(e+v)}\right)-1\right].
+\]
+The multiplier stays in a compact subinterval of $(0,\infty)$. The map $\pi_0$ on $L$ is an isomorphism onto $\ker g$ with bounded norm and inverse norm. The formula proves the change of planes, also for the section norms up to fixed factors. In particular, with $\B$ a Euclidean unit ball in $L$,
+\begin{align}
+ c s^{1/p}\B\subset E_s\subset C s^{1/q}\B,\qquad
+ c(t/s)^{1/q} E_s\subset E_t\subset C(t/s)^{1/p} E_s
+                              \quad(0<s\le t\ll1).\label{nest}
+\end{align}
+The bodies $W_r=r E_{s_r}$ therefore satisfy, for some $\eta>0$,
+\begin{equation}\label{wnest}
+ W_r\subset C(r/R)^\eta W_R,\qquad
+ W_r/A_r\subset C(r/R)^\eta W_R/A_R \quad(r\le R).
+\end{equation}
+We use the angular comparison of~\cite[(3.7)]{Me} in these charts. For $v$ in a fixed multiple of $E_{s_r}$,
+\begin{equation}\label{near}
+                         A_{e+v}(r)\asym A_r .
+\end{equation}
+For the reverse inequality the supporting deficit at $e$ from the new direction is $O(s_r)$ by testing its support at $e+2v$ and using~\eqref{geometry}. The reverse estimate has the form $z\le C(1+z^\delta)$ for $z=A_r/A_{e+v}(r)$, with $\delta<1$ as in~\cite[(3.7)]{Me}. Thus $z$ is bounded. Bounded changes of distance are harmless by~\eqref{scales}.
+
+\subsection{Lattice cells}
+
+Let $m=d-1$, $\Gamma=L\cap\Z^d$. For large integer $r$ choose a linear isomorphism $U:\R^m\to L$ with columns in $\Gamma$ such that
+\[
+                   c W_r\subset U\B\subset C W_r .
+\]
+For example take $m$ vectors in $W_r$ maximizing the absolute determinant and round them to $\Gamma$. In the resulting coordinates before rounding the body contains the cross-polytope and is contained in the unit cube by maximality. Rounding is harmless by the inradius bound in~\eqref{nest}. Write
+\[
+    X(z)=U^{-1}(z-\ell(z)e),\quad
+    f_r(w)=F(Uw/r)/s_r,\quad
+    \Gamma_r=U\Z^m,\quad
+    \Pi_i=\{x\in\Z^d:i\le\ell(x)<i+1\}.
+\]
+Thus $|X(v)|\asym |v|_{s_r}/r$ on $L$. In particular
+\begin{equation}\label{small}
+       \|X\|\le C r^{-\eta}/A_r
+\end{equation}
+by~\eqref{wnest}, decreasing $\eta$ as necessary. The function $f_r$ satisfies
+\begin{equation}\label{coercive}
+ c\min(|w|^p,|w|^q)\le f_r(w)\le C\max(|w|^p,|w|^q)
+                       \qquad(|Uw|\le c_0 r).
+\end{equation}
+Every fixed ball lies in this range for large $r$. Outside a large fixed ball, convexity gives an arbitrarily large linear lower bound if the ball and then $r$ are chosen large enough.
+
+Fix $z_r\in\Z^d$ with $\ell(z_r)=r$ and $|z_r-re|\le C$. One obtains it by adding a point of $\Gamma$ to $rv_0$. Put
+\[
+ C_{0,0}=\{x\in\Pi_0:X(x)\in[0,1)^m\},\qquad
+ C_{n,i}=n z_r+U i+C_{0,0},\quad M=\# C_{0,0}.
+\]
+Here $i\in\Z^m$, $n\in\Z$. The sets $C_{n,i}$ partition $\Pi_{nr}$. We have $M\le C r^m$. Pressure and covariance will be measured in the centered variable $X(y)$ even though the lattice partition over $n$ layers is displaced by $nX(z_r)$.
+
+\subsection{The plane transform}
+
+For $\lambda>0$, $k\in\R^m$ write
+\begin{align}
+ K(x,y)&=\exp\left(-\lambda\frac{T(x,y)-g(y-x)}{A_r}
+                          + k\cdot X(y-x)\right),\label{kernel}\\
+ G_n(\lambda,k)&=\frac1M\sum_{y\in\Pi_{nr}}\E K(0,y),\qquad
+ P_r(\lambda,k)=\lim_{n\to\infty}\frac1n\log G_n(\lambda,k),\label{G}\\
+ B_r(\lambda,k)&=\sup_{w\in\R^m}\{k\cdot w-\lambda f_r(w)\}.\label{base}
+\end{align}
+Hereafter a compact parameter range means a compact subset of $(0,\infty)\times\R^m$, and estimates on it require $r$ sufficiently large. Constants can depend on that range.
+
+\begin{main}\label{plane}
+Under~\eqref{use} the limit in~\eqref{G} exists on every compact parameter range, for large $r$. We have
+\begin{equation}\label{pformula}
+ P_r(\lambda,k)=\sup_{w\in\R^m}\left\{k\cdot w-\RR_r(\lambda,w)\right\},
+ \qquad \RR_r(\lambda,w)=r(\nu_{\lambda/A_r}-(\lambda/A_r)g)(e+Uw/r).
+\end{equation}
+On compact parameter ranges
+\begin{equation}\label{Pcompar}
+       c\le P_r-B_r\le C,\qquad
+       P_r(\lambda,k)-2P_r(\lambda/2,k/2)\ge c .
+\end{equation}
+For every fixed integer $j\ge2$ the $C^j$ norms of $P_r$ are uniformly bounded there for large $r$, and
+\begin{equation}\label{elliptic}
+                  c I\le \nabla^2 P_r(\lambda,k)\le C I
+\end{equation}
+as quadratic forms in all $1+m$ variables. Every locally uniform limit as $r\to\infty$, allowing the directions and bases to vary, is real analytic.
+\end{main}
+
+There is a probability interpretation of the matrix in~\eqref{elliptic}. Give an environment and terminal site $y\in\Pi_{nr}$ probability proportional to $K(0,y)$ relative to the product of the original law and counting measure. The variables conjugate to $(\lambda,k)$ are
+\begin{equation}\label{random}
+                  Z=\left(\frac{g(y)-T_y}{A_r},\,X(y)\right).
+\end{equation}
+We will prove that their covariance divided by $n$ tends to $\nabla^2P_r$, with a normal limit on centering and scaling by $\sqrt n$. The choice of $1/M$ in~\eqref{G} keeps the amplitude bounded.
+
+\paragraph{Plan.}
+Sections~\ref{moment}--\ref{two} give two-sided bounds for the normalized plane sum. Sections~\ref{memory}--\ref{couple} show how fast it converges. Section~\ref{smooth} proves~\eqref{elliptic}. Sections~\ref{proof}--\ref{test} pass from this matrix to shape and rate estimates.
+
+\section{Weights of short and long trips}\label{moment}
+
+A path has weight~\eqref{kernel} with its own time in place of $T(x,y)$. Weights multiply on concatenation. The maximum over a prescribed family is zero if no finite path qualifies. When optimal paths are used we take simple ones unless we explicitly allow walks.
+
+We use positive association of functions decreasing in independent edge times, and the van den Berg--Kesten inequality~\cite{BK,GR}. In particular the expected product of nonnegative powers of path weights, on an event where the selected paths are edge-disjoint, is at most the product of the corresponding expectations of maxima. For this statement the individual maxima use deterministic path restrictions satisfied by the selection. Indeed for any strict positive thresholds we have disjoint witnesses for the separate events of exceeding the thresholds. Apply the inequality first in a finite box, exhaust the paths and integrate the thresholds. The selection can use all edges. The same argument applies conditionally with fixed past edges, requiring disjoint witnesses only among fresh edges.
+
+\subsection{Cells at bounded distances}
+
+For $D\subset\Z^d$, $E\subset\Z^d$ put $K(D,E)=\sup_{x\in D,y\in E} K(x,y)$. We also use the thick cells
+\[
+  \widehat C_{j,i}=jz_r+Ui+\{z\in\Z^d:0\le \ell(z)<r,\ X(z)\in[0,1)^m\}.
+\]
+\begin{lemma}\label{local}
+Uniformly on compact parameter ranges, for fixed $b>0$, $J<\infty$ and $H_1<\infty$,
+\begin{equation}\label{localest}
+    \E K(\widehat C_{0,0},\widehat C_{j,i})^b
+                \le C\exp(-H_1 |i|)\qquad (|j|\le J).
+\end{equation}
+For $j\le-2$ it is at most $C\exp(-c r|j|/A_r-H_1|i|)$.
+\end{lemma}
+\begin{proof}
+We first dispose of very long paths. For displacement $z$ with $|\ell(z)|\le (J+1)r$, at length $l\ge C_J r$ and time at least $a_1l$, the weight to any fixed positive power is at most $\exp(-c l/A_r)$ by~\eqref{rational} and~\eqref{small}. On a cheaper simple path the upper bound is $\exp(C l/A_r)$, while the probability is at most $C r^d\exp(-c l)$ by~\eqref{kesten}. The first deterministic bound controls the maximum on the ordinary event. Sum only the second bound over lengths, using also
+\[
+                      |i|\le C_J+\|X\|l .
+\]
+This gives~\eqref{localest} for these paths. For $j\le-2$ the main longitudinal term of $g$ is nonpositive. Use the same argument from length $c r|j|$ on. The additional displacement beyond the longitudinal vector controls $|Ui|$ up to $C r|j|$ and the cell diameters. In particular we may use the bound $C\exp(-c r|j|/A_r-H_1|i|)$ for $j\le-2$, since $\|X\|=o(1/A_r)$ and $|X(z_r)|=O(\|X\|)$.
+
+For the other paths we give the details needed for \emph{arbitrarily large} parameters in~\eqref{localest}. Set $t=r/J_0$ with $J_0$ a large fixed number. Decrease the times by using the cap in~\cite[\S3]{Me} at size $r$. In the frame of that paper, the starting cell fits in a fixed number of balls of radius one and the depth gain is at most a fixed number. These constants may depend on $J_0,J$. Indeed the paths have length at most $C_J r$, and the two transverse charts have comparable gauges under projection along $e$. Write $Y$ for the time of a path minus $g$ of its displacement. By~\cite[Lemma 3.1, part 2]{Me}, for large $u$ the probability of some such simple path with $Y\le-u A_r$ is at most
+\[
+                 C_{J_0,J}\exp(-c u A_r/A_t).
+\]
+Also when $|i|$ is large the motion in the frame at $t$ is at least
+\[
+                 c J_0^\eta(A_r/A_t)|i|
+\]
+by~\eqref{wnest}, up to constants from the fixed depth normalization. Given a large $D$, take $J_0$ so large that the same motion estimate, now with allowed excess $D|i|A_r$, bounds the chance of any such crossing by $C_{J_0,J}\exp(-c J_0^\eta (A_r/A_t)|i|)$. The estimate concerns simple paths and still applies to their original times since an upper time bound persists after capping.
+
+Choose $D$ to give the desired exponential decay when $Y>D|i|A_r$. In the complementary case use Cauchy--Schwarz with the preceding probability bound and the moment of $\exp(2b\lambda Y_-/A_r)$ for the largest negative part. That moment is uniformly bounded for $J_0$ large by~\eqref{scales} and the first tail estimate. Increasing $J_0$ proves~\eqref{localest}.
+\end{proof}
+
+We call a crossing between two layers \emph{interior} if all vertices other than the two ends are strictly between the layers in the order of the $\Pi_j$. Only gaps of at least two will be used. Such crossings in consecutive slabs use disjoint sets of edges, since a step changes the layer index by at most one.
+
+\begin{lemma}\label{connector}
+For prescribed sites in $\Pi_0,\Pi_{jr}$ with transverse difference $|X(y-x)|\le D$ and $1\le j\le J$ integral, the probability of an interior crossing of time at most $g(y-x)-D A_r$ is bounded below by a positive constant depending on $D,J$. The same lower bound, with adjusted constants, holds at comparable depth differences.
+\end{lemma}
+\begin{proof}
+Reserve $l=(\log r)^{C_0}$ layers at each end, rounding to an integer. In the interior use as sites the threshold projections of the rounded points $x+l e$, $y-l e$. By the fast-trip estimate~\cite[(3.9)]{Me} from~\cite[Theorem C]{Le} and~\cite[Theorem A]{Lo}, their time beats the linear cost by at least $(D+1)A_r$ with probability at least $c_D>0$ for large $r$. The transfer to projected sites uses the equality of capped and original distances between sites of the threshold cluster and the logarithmic projection distances in~\cite[\S2]{By}. Bounded transverse positions and a fixed positive depth gap in the new chart give the same properties in the $g$ chart. The projection errors are negligible. Outside a probability tending to zero the interior trip stays strictly between the two layers if $C_0$ is large. Indeed each subpath longer than a fixed power of $\log r$ has direction close to $e$ and gains positive $\ell$-depth. Use the doubling argument of~\cite[\S2.2]{Co} for the capped trip, whose direction tends to $e$.
+
+Here is a justification of the short connections from prescribed sites, even when some edge times are infinite. Take a large fixed $L_0$. From the end at $x$ use successive projected sites at distances $L_0,2L_0,\ldots,l$ along $e$, combining the last step if necessary to keep ratios between two and four. Except with probability tending to zero as $L_0\to\infty$, uniformly in $r$, each pair has an original connection of cost at most a constant times its distance, confined to positive layer indices and to depths $O(l)$. Use the same capped comparison, direction and projection bounds at the size of each step, with failure at most the inverse square of that size. The same construction works backward at $y$. Take $L_0$ so large that the total failure is below $c_D/2$.
+
+The two outermost projections now lie in fixed boxes at strictly interior depths. We can connect the ends to them in the required layers with a bounded number of steps. For example take a first step $v_0$, use additional such steps to put the bounded displacement well inside, make the transverse adjustment and return by steps $-v_0$. Use the reverse construction at the other end. Condition all edges in these two fixed boxes, enlarged to contain the connections, to have time at most a fixed sufficiently large finite constant. This costs a fixed positive factor in probability. To see the lower bound without any monotonicity of the projections, couple this conditioning by lowering times. Every route already constructed remains available and the last two connections now have bounded cost. All additions, including the changes to the linear cost, are $O(l)=o(A_r)$. This proves the assertion.
+\end{proof}
+
+\subsection{The exponential rate of the plane sum}
+
+Put
+\begin{equation}\label{m}
+             m_n=\sum_{i\in\Z^m}\E K(C_{0,0},C_{n,i}).
+\end{equation}
+Splitting a simple path on its first visit to $\Pi_{nr}$ and using disjoint occurrence gives $m_{n+t}\le m_n m_t$ for positive integers. Translation by $nz_r+Ui$ identifies the intermediate cell with $C_{0,0}$. Lemmas~\ref{local}--\ref{connector} give finite exponential upper and lower bounds. The lower bound can use $G_n\le m_n$, concatenating interior trips through prescribed sites near the line to reach every site of one final cell in $n$ successive steps of depth $r$.
+
+For $h>0$, positive association and concatenation make $-\log\E\exp(-hT_z)$ subadditive on the lattice. It is finite and Lipschitz there by prescribing a coordinate path, and has a positive linear lower bound at large distances by~\eqref{kesten}. This proves existence of $\nu_h$ as a norm and convergence along arbitrary rounded rays. Convergence is uniform over bounded directions for fixed $h$ by a finite net. In particular
+\begin{equation}\label{pointwise}
+              \E\exp(-h T_z)\le\exp(-\nu_h(z)).
+\end{equation}
+
+For $K(C_{0,0},C_{n,i})$ the argument of~\eqref{m} with the additional factor $\exp(H_1 |i|)$ gives an upper bound $\exp(C_{H_1} n)$ for the weighted sum by~\eqref{localest}. Hence outside $|i|\le C_1 n$ the tail can be made exponentially small at any fixed rate. On each remaining cell the expectation at any fixed pair is at most $\exp(nP+C)$ by~\eqref{pointwise}, where $P$ denotes the supremum in~\eqref{pformula}. Indeed write a displacement $z$ as $\ell(z)(e+Uw/r)$ and use homogeneity, with $|\ell(z)-nr|\le1$. The supremum is bounded above uniformly, since for each $w$ a rounded sequence of endpoints on the layers gives
+\[
+ \lim_{n\to\infty} n^{-1}\log\E K(0,y_n)
+                       = k\cdot w-\RR_r(\lambda,w),
+ \qquad y_n=n(re+Uw)+O(1).
+\]
+The right hand side is bounded by the exponential upper bound for $m_n$. It is bounded below at $w=0$ by Lemma~\ref{connector} and concatenation. These arguments first take $r$ fixed. The number of sites per cell is then fixed, so they prove~\eqref{pformula} and
+\begin{equation}\label{lower}
+                  \lim_{n\to\infty} n^{-1}\log m_n=P=P_r,\qquad
+                  m_n\ge \exp(nP).
+\end{equation}
+The limit $P$ is convex in $(\lambda,k)$ and locally uniformly bounded. In particular it has uniform Lipschitz bounds on compact ranges.
+
+\subsection{Separation from the supporting plane}
+
+We prove~\eqref{Pcompar}. A maximizer $w$ in~\eqref{base} stays bounded by~\eqref{coercive}. Set $e'=e+Uw/r$ and $g'=\nabla\mu(e')$. Equality in the supporting inequality at $e'$ gives for all $z$
+\begin{equation}\label{match}
+          \frac{\lambda}{A_r}g(z)+k\cdot X(z)
+                 =\frac{\lambda}{A_r}g'(z)+ B_r(\lambda,k)\ell(z)/r .
+\end{equation}
+Indeed differentiate at $w$ in transverse directions, then evaluate on $r e'$. Take a fixed large integer $J$. Apply Lemma~\ref{connector} in direction $e'$ at scale $Jr$ to a rounded displacement at that distance, with one unit of saving. The probability is bounded below independently of $J$ for large $r$ given $J$. By~\eqref{near} and~\eqref{scales}, $A_{e'}(Jr)\ge c J^\sigma A_r$. Use~\eqref{pointwise} and~\eqref{match} on this one displacement to get
+\[
+                        J(P_r-B_r)\ge c J^\sigma-C-o(1).
+\]
+Here rounding changes the norm $\nu_{\lambda/A_r}$ by $o(1)$, since $\nu_h\le h\mu$. The latter inequality follows by testing on typical projected times with both endpoints on the threshold cluster, as detailed in Section~\ref{proof}. Take $J$ large and fixed. This proves the first assertion of~\eqref{Pcompar} since $B_r\ge0$.
+
+For $b$ large and fixed, let $J$ now be the first dyadic integer with $A_{e'}(Jr)\ge b A_r$. Then $J\ge c b^{1/\beta}$ and the ratio to $b A_r$ is bounded above by a constant. For clarity write $P_r^e$ when the direction matters. Equation~\eqref{match} gives exactly
+\begin{equation}\label{rescale}
+ P_r^e(\lambda/b,k/b)-B_r(\lambda,k)/b
+    =J^{-1}P_{Jr}^{e'}\left(\frac{\lambda A_{e'}(Jr)}{b A_r},0\right)
+    \le C b^{-1/\beta}.
+\end{equation}
+Apply convexity to the function $\phi(u)=P_r(u\lambda,uk)-u B_r(\lambda,k)$ between $1/b$ and $1$. Since $\phi(1)\ge c$, taking $b$ sufficiently large gives $\phi(1)-2\phi(1/2)\ge c'>0$, proving~\eqref{Pcompar}.
+
+\section{Two trips and the mass on a plane}\label{two}
+
+We need estimates without a polynomial factor in the number $M$ of sites in a cell. In this section put
+\[
+ K_n(x,y)=\exp(-nP)K(x,y),\quad b_n=\exp(-nP)m_n,\qquad
+                  g_n=\exp(-nP)G_n .
+\]
+For cells we take the same maxima as before. We use $b_0=\max(1,m_0)$.
+
+\begin{proposition}\label{mass}
+On compact parameter ranges, uniformly for large $r$ and all $n\ge1$,
+\begin{equation}\label{massbd}
+                      c\le g_n\le b_n\le C .
+\end{equation}
+The lower bound holds for every prescribed start in $C_{0,0}$ in place of zero and even for interior trips. It also holds with the average over each final cell replaced by any one prescribed representative.
+\end{proposition}
+
+\subsection{A preliminary polynomial bound}
+
+Let $d_n$ be the sum defining $b_n$ restricted to interior trips. For $n\ge3$ we have
+\begin{equation}\label{sandwich}
+           b_n\le C d_{n-2},\qquad d_{n-2}\le C g_n^{\rm int}
+\end{equation}
+where in the last expression we can take any start in $C_{0,0}$ and any choices of final representatives. For the first bound cut a maximizing path at its last visit to $\Pi_r$ and the first subsequent visit to $\Pi_{(n-1)r}$. Apply disjoint occurrence, summing over the two cell indices. The first and last factors have bounded sums by Lemma~\ref{local}. For the second bound translate the middle problem by $z_r$. For each final cell choose endpoints realizing its interior maximum. Two independent fresh slabs can now connect to the prescribed ends with probability bounded below and weight bounded below by Lemma~\ref{connector}. Average, then sum over cells. The choices made in the middle use no edges of the two new slabs. There is no need to connect all sites of a cell simultaneously.
+
+The lower bound in Proposition~\ref{mass} follows from~\eqref{lower} and~\eqref{sandwich}, with Lemma~\ref{connector} for $n=1,2$. By~\eqref{pointwise}, the $O(n^m)$ cells with $|i|\le C_1 n$ contribute at most $C n^m$ to $g_n$. The remaining tail is bounded as in Section~\ref{moment}. We have therefore proved
+\begin{equation}\label{poly}
+                           1\le b_n\le C (1+n)^m .
+\end{equation}
+
+\subsection{Pairs with a distant separation}
+
+For $n\ge1$ denote by $L_{ij}$ the variable $K_n(C_{0,i},C_{n,j})$. Put $\mathcal M_n=\max_{0\le j\le n} b_j$.
+\begin{lemma}\label{tree}
+For some $\alpha>0$,
+\begin{align}
+  \sum_{j,k}\exp(\alpha |j-k|)\E\sqrt{L_{0j}L_{0k}}&\le C\mathcal M_n,\label{tree1}\\
+  \sum_{j,k}\exp(\alpha |j-k|)\E\sqrt{L_{j0}L_{k0}}&\le C\mathcal M_n.\label{tree2}
+\end{align}
+\end{lemma}
+\begin{proof}
+We detail the first estimate. Weights with factor $\exp(-tP)$ between levels differing by $t$ in coarse units will be called normalized, even for $t<0$. Several bounds used in the proof follow from~\eqref{localest} and~\eqref{poly}. With $t\ge0$ integral, sum normalized expected maxima from $C_{0,0}$ to the thick cells $\widehat C_{t,i}$ over $i$. The sum is at most $C b_t$ by cutting at $\Pi_{tr}$ and using one short piece. For $t=0$ use just the local bound. For $t<0$ it is at most $C\exp(-c|t|)$ by Lemma~\ref{local}.
+
+For trips from a thick cell $\widehat C_{t,i}$ to the cells $C_{n,j}$, write $l=n-t$. The sum over $j$ of the expected \emph{square roots} of the normalized maxima with an extra factor $\exp(\alpha |j-i|)$ is at most
+\begin{equation}\label{half}
+                            C\exp(-c|l|).
+\end{equation}
+For $l\ge2$ cut at the first visit to $\Pi_{(t+1)r}$ and charge the initial piece to the bounded-distance estimate. For the remaining $l-1$ steps use~\eqref{poly} with parameters $(\lambda/2,k/2)$ and~\eqref{Pcompar}. To include the spatial factor use the same estimates with the second parameter increased by each of a finite collection of vectors of size $O(\alpha)$, bounding $\exp(\alpha|z|)$ by the sum of their exponentials at $z$. The change of $P_r$ is at most $C\alpha$ by the local Lipschitz bound, and the lattice displacement of the partition costs a factor at most $\exp(C\alpha(1+|l|))$. Take $\alpha$ small. The cases $l=0,1$ use~\eqref{localest}, and $l<0$ uses the negative-depth estimate with a bounded change of the cells. This proves~\eqref{half}. It applies also with thin cells at both ends.
+
+Select a simple optimal path for each of $L_{0j},L_{0k}$ when both are positive. If the two are disjoint, use disjoint occurrence and~\eqref{half} twice. Otherwise use a common site after which the two tails are disjoint. To justify the division in the presence of ties, give every site its maximum arrival weight from the first cell. A prefix of either optimizer has this weight at its final site. We may choose all optimizers from a common tree or forest by minimizing, after the time with the initial price included, the number of edges and then the edge count vector in a fixed enumeration. These secondary comparisons are additive. A loop is always worse, and finite minima are attained by~\eqref{kesten}. The resulting choices agree back to the start at any meeting. We can thus take the last common site and use just one prefix, with both later pieces disjoint from it.
+
+Locate the meeting in $\widehat C_{t,i}$. Apply disjoint occurrence to the prefix with power one and the suffixes with power $1/2$. The spatial factor splits using the intermediate index $i$. Summing first over $j,k$, the suffixes give $C\exp(-2c|n-t|)$ by~\eqref{half}. Summing the prefix over $i$ gives at most $C\mathcal M_n$ for $t\le n$, and at most $C\mathcal M_n(1+t-n)^m$ for $t>n$ by submultiplicativity and~\eqref{poly}. Summation in $t$ proves~\eqref{tree1}.
+
+For~\eqref{tree2} reverse paths and reflect the lattice about zero, preserving the oriented displacements in the weight. The reflected thin layers differ from translates of the original ones by a bounded lattice displacement. More explicitly, if $\ell(\Z^d)=b^{-1}\Z$, translating $-\Pi_0$ by a fixed vector of depth $(b-1)/b$ gives $\Pi_0$. After this translation each reflected cell lies in a fixed number of cells about its reflected index, with bounded multiplicity. For the common initial cell use a single enlarged cell containing this translate, so the common-prefix argument still applies. Its prefix sums satisfy the same bounds by covering. This proves~\eqref{tree2}.
+\end{proof}
+
+\subsection{Removing the polynomial factor}
+
+\begin{proof}[Proof of Proposition~\ref{mass}]
+For a start at $0$ and representatives $x_i=nz_r+Ui$, let $U_i$ be the best normalized interior weight to $x_i$. Let $V_{ij}$ be the best normalized interior weight from $x_i$ to the representative $2nz_r+Uj$. These families are independent and $\sum_i\E U_i=\sum_j\E V_{ij}\ge c b_n$ by~\eqref{sandwich}, with a change of constant for small $n$.
+
+Fix an integer $D$ and take a residue class $I$ modulo $D\Z^m$ carrying at least $c b_n/D^m$ of the first sum. Then
+\[
+ b_{2n}\ \ge\ \sum_j\E\max_{i\in I} U_i V_{ij}
+ \ \ge\ \frac{c b_n^2}{D^m}
+          -\sum_{\substack{i,i'\in I\\i\ne i'}}
+               \E\sqrt{U_i U_{i'}}\sum_j\E\sqrt{V_{ij}V_{i'j}} .
+\]
+Here the sum less the maximum is bounded by the sum over pairs of geometric means. For each fixed $i,i'$ the inner sum is at most $C\mathcal M_n$ by translating the final cell to index zero and using~\eqref{tree2}. By~\eqref{tree1} the entire error is at most $C\mathcal M_n^2\exp(-\alpha D)$. At a record $b_n=\mathcal M_n$ take $D$ large and fixed. We obtain $b_{2n}\ge c' b_n^2$. If the records were unbounded, iterating this inequality at successive record indices at most twice the preceding one would contradict~\eqref{poly}. This proves~\eqref{massbd} and the proposition.
+\end{proof}
+
+\section{Remembering earlier edges}\label{memory}
+
+Assign each edge to the larger of the two thin layer indices of its endpoints. At $\Pi_{jr}$ we have read the edges assigned to indices at most $jr$. They form the past. Translate by $-jz_r$ so the current layer is $\Pi_0$. An update by $l$ units reads the next $lr$ thin layers. When used in a kernel, a superscript $*$ in this section and the next means that the terminal layer may be crossed before the end. There is then no restriction on the fresh layers used. This is separate from the projection of sites in Section~1.
+
+\subsection{Propagation from one source}
+
+For a profile $u$ on $\Pi_0$ let $u_i=\max_{C_{0,i}}|u|$ and set
+\[
+ H(u)=\sum_i u_i,\qquad
+ V(u)=\left(\sum_i\sqrt{u_i}\right)^2,\qquad
+ J(u)=\frac1M\sum_{x\in\Pi_0}u(x).
+\]
+We use nonnegative profiles, allowing signs in differences. Write $u^{(j)}$ for the maximum normalized weights from a fixed source $0$ to sites of $\Pi_{jr}$ using the past only, recentered as above. At $j=0$ use just a unit mass at $0$, with an independent ordinary past up through $\Pi_0$. We have
+\begin{equation}\label{V}
+                  \E V(u^{(j)})\le C .
+\end{equation}
+This follows by domination by the full kernels and~\eqref{tree1}, now with $\mathcal M_j\le C$.
+
+A state $S$ records the past, the source and $j$, together with $u=u^{(j)}/H(u^{(j)})$ when the denominator is positive. We allow transverse translations by $\Gamma_r$. A zero output has zero weight in all later changes of measure and requires no state. With fresh edges define $w_l$ by propagating $u$ through $l$ units,
+\begin{equation}\label{prop}
+ w_l(y)=\max_{x\in\Pi_0}u(x)K_l^{\le lr}(x,lz_r+y)
+                        \qquad(y\in\Pi_0).
+\end{equation}
+Here the kernel uses all edges assigned to indices at most $lr$, including the past. Write $w_l^*$ when the terminal end is unrestricted. A path reaching a later layer can be cut at its first visit to any intermediate layer. Its prefix uses only edges already read. The continuation may return arbitrarily far. Conversely, concatenations are allowed as walks. This proves~\eqref{prop} and exact composition for the profiles just defined. In particular
+\[
+ w_l^{\vphantom{*}}=u^{(j+l)}/H(u^{(j)})
+\]
+in the common recentered coordinates. When choosing a representative we can use a simple optimizer of the full problem cut at its first visit. This avoids counting excursions caused by appending loops of zero cost. We work almost surely under the original laws and their changes of density. All selections can be made by enumeration.
+
+For $t\ge1$ put
+\[
+       F_t(S)=\E_{\rm new} J(w_t^*).
+\]
+Here and below $\E_{\rm new}$ averages over fresh edges only. If $S'$ is the state after $l$ units, then
+\begin{align}
+  F_{t+l}(S)&=\E_{\rm new}\big[H(w_l)F_t(S')\big],\label{tower}\\
+  g_n&=\E\big[H(u^{(j)})F_{n-j}(S)\big],\qquad 0\le j<n .\label{gstate}
+\end{align}
+The second equality uses the ordinary past at age $j$. These identities imply finiteness at the states under discussion.
+
+\begin{lemma}\label{lowerF}
+There is a uniform constant $c>0$ with $F_t(S)\ge c$ for all $t\ge1$.
+\end{lemma}
+\begin{proof}
+Use interior trips from sites $x_i$ attaining the cell maxima $u_i$, with initial factors $u_i$. By Proposition~\ref{mass}, each site contributes at least $c u_i$ before taking the maximum. Use a residue class of indices mod $D$ carrying at least $1/D^m$ of the initial mass. The loss from taking the maximum is bounded by the geometric means as before. After summing over final cells,~\eqref{tree2} bounds the pair term by $C\sqrt{u_i u_{i'}}\exp(-\alpha |i-i'|)$. Use $2\sqrt{u_i u_{i'}}\le u_i+u_{i'}$ and take $D$ sufficiently large. Interior trips are available regardless of the past.
+\end{proof}
+
+\subsection{Unusually cheap returns}
+
+Take a length threshold $R\ge1$. On a simple full optimizer used for~\eqref{prop} consider the portion from its first visit to $\Pi_0$ in the current coordinates to its last visit there. It may have length zero. Call this portion bad if its length is at least $R$ and its time is less than $a_1$ times its length. Denote by $w_{l,\rm bad}$ the output restricted to sites with a bad portion on the chosen full optimizer, setting it to zero elsewhere. Use the same convention for $w_{l,\rm bad}^*$. Selection for an unrestricted terminal is made on the full trip, with the indicated cut.
+
+\begin{lemma}\label{bad}
+For all $j\ge0$ and $l\ge1$,
+\begin{equation}\label{badav}
+  \E\left[H(u^{(j)})\E_{\rm new}
+           \big(V(w_{l,\rm bad})+V(w_{l,\rm bad}^*)\big)\right]
+                          \le C r^C\exp(-cR).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First replace $V$ by $H$. Restore the initial normalization by multiplying by $H(u^{(j)})$. Cut the simple path at the first and last visits. For $j=0$ the first piece is trivial. Otherwise the first and last pieces are bounded by full kernels normalized over $j$ and $l$ units. Use disjoint occurrence for the three pieces. On the middle piece of length $b\ge R$ the weight is at most $\exp(C b/A_r)$. The event that there is a simple path that cheap from the first cell of the piece, ignoring where it ends, has probability at most $C r^m\exp(-cb)$ by~\eqref{kesten}. The number of possible last cells given the first is at most $C(1+b)^m$. The sums of the other two factors are bounded by~\eqref{massbd}. This proves the estimate for $H$.
+
+To pass to $V$, first sum over pairs of final cells with index difference at most $R$. By the arithmetic-geometric mean inequality the cost is at most $C(1+R)^m$ times the estimate just proved. For the other pairs use~\eqref{tree1} on the entire trip of $j+l$ units. Both bounds have the stated form.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.16cm,y=.77cm,>=Latex,font=\small]
+\fill[shell](-4,-2.14)rectangle(0,2.14);
+\foreach \x in {0,4}{\draw[level,thick](\x,-2.14)--(\x,2.14);}
+\draw[outward,very thick](-3.65,-.8) ..controls(-2.2,-1.7)and(-1.35,-.24)..(0,-1.18);
+\draw[inward,very thick](0,-1.18)..controls(1.7,-1.72)and(1.82,-.5)..(.48,-.44)
+ ..controls(-1.7,-.39)and(-2.08,.97)..(-.7,.91)
+ ..controls(2.38,.8)and(-.89,1.22)..(0,1.5);
+\draw[outward,very thick](0,1.5)..controls(1.8,1.96)and(2.9,.45)..(4,.59);
+\foreach \x/\y in {-3.65/-.8,0/-1.18,0/1.5,4/.59}{\fill(\x,\y)circle(1.6pt);}
+\node[left]at(0,-1.22){$x$};\node[left]at(0,1.56){$z$};
+\node at(-2.5,1.66){past};
+\node at(2.86,-1.69){fresh edges};
+\node[below]at(0,-2.14){current layer};\node[below]at(4,-2.14){later layer};
+\end{tikzpicture}
+\caption{A trip may return into the past. Between the first and last visits to the current layer, the orange portion can use edges on either side. Its weight is controlled unless it is long and unusually cheap. On that exception we average over the original past as well as the new edges.}
+\label{fig:past}
+\end{figure}
+
+\subsection{Ordinary returns}
+
+Set
+\begin{equation}\label{B}
+                 B=C_0\exp(C_0 R/A_r)\ge2
+\end{equation}
+for a large fixed $C_0$. In the estimates below $B^C$ denotes a fixed polynomial loss independent of $l,t,j,r,R$. A return that is not bad, from $x$ to $z$ in $\Pi_0$, has weight at most
+\begin{equation}\label{return}
+                  B\exp(-c |x-z|/A_r).
+\end{equation}
+If it reaches an index $\le -l_0 r$ the bound has an additional factor $\exp(-c l_0 r/A_r)$, increasing $C_0$. Indeed on the return the longitudinal benefit is bounded, and the transverse linear form has norm less than $\lambda a_1/(4A_r)$ by~\eqref{rational} and~\eqref{small}. This proves both estimates using length, also for lengths below $R$ by the choice of $B$.
+
+Write $w_{l,\rm reg}$ for the remaining output, and use the same subscript for its unrestricted version. To estimate it sum~\eqref{return} over the possible cells of $z$, bounding the suffix by the best trip from that cell using only fresh edges. For $x,z$ in cells $i,i'$ the factor after $B$ is at most $C\exp(-c'|i-i'|)$ by~\eqref{small}. The suffix is dominated by a full kernel in a field completed by an independent past. In particular, even allowing an arbitrary nonnegative initial factor $v(x)$ in place of $u(x)$ on the selected paths, the expectation of the sum of output maxima is at most
+\begin{equation}\label{Hreg}
+                        C B H(v)
+\end{equation}
+by~\eqref{massbd}. For the subset making the deep visit use the extra factor above.
+
+Here are two estimates using square roots. The second applies to two distinct input states $S,\widetilde S$ with profiles $u,\widetilde u$ updated using identical fresh edges. Define
+\begin{equation}\label{W}
+ D(u,\widetilde u)=\sum_{i,j}
+ \max_{\substack{x\in C_{0,i}\\ y\in C_{0,j}}}
+       |u(x)\widetilde u(y)-u(y)\widetilde u(x)|^{1/2}.
+\end{equation}
+Thus $D\le 2\sqrt{V(u)V(\widetilde u)}$ and for nonnegative profiles with $H(u)=H(\widetilde u)=1$,
+\begin{equation}\label{rel}
+                         H(u-\widetilde u)\le D(u,\widetilde u)^2.
+\end{equation}
+Indeed expand $u(x)-\widetilde u(x)$ using the two sums of cell maxima equal to one, and bound a difference of two maxima by the largest absolute difference.
+
+\begin{lemma}\label{drift}
+For restricted propagation,
+\begin{equation}\label{drift1}
+     \E_{\rm new} V(w_{l,\rm reg})
+           \le B^C(1+\exp(-cl)V(u)).
+\end{equation}
+If in~\eqref{W} for the outputs $w_l,\widetilde w_l$ we maximize only over sites where the two paths giving the \emph{larger} product are regular, then the expectation of this sum is at most
+\begin{equation}\label{drift2}
+                     B^C\exp(-cl)\sqrt{V(u)V(\widetilde u)}.
+\end{equation}
+If the pasts agree for the last $l_0r$ layers and we also require those two paths after their starts in $\Pi_0$ to avoid indices $\le-l_0r$, the bound improves to
+\begin{equation}\label{drift3}
+                        B^C\exp(-cl)D(u,\widetilde u).
+\end{equation}
+Empty maxima are taken as zero.
+\end{lemma}
+\begin{proof}
+Consider two selected paths after their last visits to the entrance layer. If the two suffixes are disjoint, use~\eqref{return} for the first portions and disjoint occurrence for the two suffixes on the fresh edges. With a fixed pair of initial cells, the sum over final cells of the expected square root of the product of path weights is at most $B^C\exp(-cl)$. Indeed the sums over last-visit cells converge by~\eqref{return} and each suffix uses~\eqref{half} with a thin initial cell. This bound holds for arbitrary selections on the stated event.
+
+For~\eqref{drift1} this gives the second term after multiplying by $\sqrt{u_i u_{i'}}$ and summing. If the suffixes meet, the two arriving weights at the meeting must agree. Either regular return and prefix up to the meeting serves for both destinations. Use just one initial cell and one last-visit cell. The sum over final cell pairs is bounded by $C$ times the initial maximum times the bound in~\eqref{return}, by~\eqref{tree1} after independent completion of the fresh field. Summing gives the first term.
+
+For~\eqref{drift2}, suppose the strict inequality in the product has the positive sign, with paths from $x,x'$ to $y,y'$ giving $w_l(y)\widetilde w_l(y')$. The two suffixes cannot meet, since then exchanging their tails contradicts strictness, even for different pasts. The disjoint estimate proves~\eqref{drift2}. Under the additional avoidance requirement, both paths have the same weights in the two environments. If these path weights without starting prices are $K_1,K_2$, retaining the paths and interchanging just the profiles gives
+\[
+  w_l(y)\widetilde w_l(y')-w_l(y')\widetilde w_l(y)
+          \le (u(x)\widetilde u(x')-u(x')\widetilde u(x))K_1K_2 .
+\]
+This proves~\eqref{drift3}. The negative sign interchanges $y,y'$. These two comparisons are the determinant argument of~\cite[\S3]{W}.
+\end{proof}
+
+\section{Loss of dependence on the initial profile}\label{couple}
+
+We will show, for any fixed $K_0\ge2$,
+\begin{align}
+  |\log g_{n+2}-2\log g_{n+1}+\log g_n|&\le C_{K_0} n^{-K_0}
+                       &&(r\ge r_{K_0}),\label{real1}\\
+  \limsup_{r\to\infty}
+     |\log g_{n+2}-2\log g_{n+1}+\log g_n|&\le C\exp(-cn)
+                       &&(n\ge1).\label{real2}
+\end{align}
+The upper limit includes the supremum over directions, admissible bases and parameters on the chosen compact set. The two estimates have different uses. The first gives derivatives for the lattice problem. The second gives analyticity for its limits.
+
+\subsection{The probability law and the exceptional states}
+
+For an integer horizon $b$ weight the ordinary field by the average of the unrestricted terminal weights $K_b(0,y)$ over $\Pi_{br}$, divided by $g_b$. The average uses $1/M$ as in~\eqref{G}. By~\eqref{gstate} the density on the past after $j<b$ units is
+\begin{equation}\label{law}
+                  H(u^{(j)})F_{b-j}(S)/g_b .
+\end{equation}
+Thus when $l$ units are read and $t=b-j-l\ge1$ remain, the transition draws the next $l$ layers in coarse units with density
+\begin{equation}\label{Q}
+ d_S=\frac{H(w_l) F_t(S')}{F_{t+l}(S)}
+\end{equation}
+relative to the ordinary fresh edges. We write $Q_{t,l}$ for this transition. In particular with $f_t=F_{t+1}/F_t$,
+\begin{equation}\label{mart}
+                          Q_{t,l} f_t=f_{t+l}.
+\end{equation}
+
+Take $N=n+3$, $Y=Nr$ and $D_0=10(K_0+1)$. Choose
+\[
+              R=C_1 D_0\log Y,\qquad \delta=Y^{-D_0}
+\]
+with $C_1$ sufficiently large. A state at age at most $N$ is good if
+\begin{equation}\label{good}
+ V(u)\le\delta^{-10},\qquad
+ \max_{1\le l\le N}\E_{\rm new}
+      \big(V(w_{l,\rm bad})+V(w_{l,\rm bad}^*)\big)\le\delta^{100}.
+\end{equation}
+We use translation-covariant selections for the bad tests, for instance enumerating the paths relative to the source. By~\eqref{Hreg} and Lemma~\ref{lowerF} on good states,
+\begin{equation}\label{goodF}
+                          c\le F_t\le C B\qquad(1\le t\le N).
+\end{equation}
+We use $B$ of~\eqref{B} for this choice of $R$. Given any fixed power $C_2$ and $\epsilon>0$ we may take $r$ sufficiently large that $B^{C_2}\le C_3 N^\epsilon$. Indeed $\log Y=\log N+\log r$ and $A_r\ge c r^\sigma$. All polynomial losses in $B$ below have fixed degrees. Also $B$ stays bounded by an absolute constant of the argument as $r\to\infty$ at fixed $N$.
+
+Uniformly for $b\le N$ the probability of a state failing~\eqref{good} at any of the ages $0,\ldots,b-1$ is at most $C\delta^8$. To check this first use measure with density $H(u^{(j)})$ at a fixed age. The integral of $V(u)$ is bounded by~\eqref{V}. The integral of the second left side in~\eqref{good} is at most $\delta^{300}$ by~\eqref{badav}, taking $C_1$ large. In passing to~\eqref{law}, on \emph{all} states we have
+\[
+            F_t\le CB+\E_{\rm new} V(w_{t,\rm bad}^*).
+\]
+Use the preceding integral bound once more,~\eqref{massbd} and a union bound over the ages. This proves the probability estimate. In particular we need no deterministic control of propagation in every possible past.
+
+\subsection{One comparison of two states}
+
+We give the quantitative coupling details. They follow the approach to contraction in~\cite{HMS} used in~\cite[\S4]{Ro}. Fix a block length
+\begin{equation}\label{l}
+                      l=\lceil C_4(1+\log B)\rceil .
+\end{equation}
+We will take $C_4$ large enough depending on the fixed constants. In particular
+\begin{equation}\label{deep}
+                \exp(-c lr/A_r)\le\delta^{200}
+\end{equation}
+for the constant in the deep return estimate, since $\log B\ge C_0 R/A_r$. We consider good inputs with $l+t+1\le N$.
+
+If the pasts agree for the last $lr$ thin layers, then
+\begin{align}
+ |F_s(S)-F_s(\widetilde S)|
+        &\le B^C H(u-\widetilde u)+\delta^{80}\qquad(1\le s\le N),\label{cont}\\
+ \E_{\rm new}|d_S-d_{\widetilde S}|
+        &\le B^C H(u-\widetilde u)+\delta^{70}.\label{density}
+\end{align}
+Indeed, for a larger terminal weight attained on a regular path avoiding the disputed past, test that path with the other profile. Use~\eqref{Hreg} with $v=|u-\widetilde u|$. The remaining weights are bounded in expectation by~\eqref{good} and~\eqref{deep} with~\eqref{return}--\eqref{Hreg}. This bounds the expected absolute difference of the terminal averages before averaging the fresh edges. For~\eqref{density} use this last assertion at $s=t+l$, conditioning first on the $l$ units drawn, and use~\eqref{tower} for the numerators. The denominators are bounded below by Lemma~\ref{lowerF}.
+
+Couple the two densities in~\eqref{Q} by using identical fresh edges with density $\min(d_S,d_{\widetilde S})$ and residual draws on the rest. Write $E$ for use of the common part, $G$ for both new states being good and $\E_c$ for expectation in this coupling. The following three estimates will be used. In them $c_1>0$ is fixed, and $B^{C_5}$ can be increased a fixed number of times.
+\begin{align}
+ \E_c\big[\one_G(V(u')+V(\widetilde u'))\big]
+  &\le B^{C_5}\big(1+\exp(-c_1 l)(V(u)+V(\widetilde u))\big),\label{newV}\\
+ \E_c\big[\one_{G\cap E}D(u',\widetilde u')\big]
+  &\le B^{C_5}\exp(-c_1 l)\sqrt{V(u)V(\widetilde u)}
+                                   +\delta^{30}.\label{newD}
+\end{align}
+For pasts agreeing on the specified last block,
+\begin{equation}\label{newDa}
+ \E_c\big[\one_{G\cap E}D(u',\widetilde u')\big]
+          \le B^{C_5}\exp(-c_1 l)D(u,\widetilde u)+\delta^{30}.
+\end{equation}
+Here $u'=w_l/H(w_l)$ and likewise for the second output.
+
+For~\eqref{newV}, on good outputs the density is at most $C B H(w_l)$. The denominator of $V(u')$ cancels. Use~\eqref{drift1},~\eqref{good} and $V(w_l)\le2V(w_{l,\rm reg})+2V(w_{l,\rm bad})$. On $G$ the common density is bounded by $C B\sqrt{H(w_l)H(\widetilde w_l)}$, canceling the denominator of $D(u',\widetilde u')$. Use~\eqref{drift2} or~\eqref{drift3}. For the discarded terms in the determinant the square root is at most that of the larger product. When one path is bad this gives a sum bounded, for instance, by $\sqrt{V(w_{l,\rm bad})V(\widetilde w_l)}$. Use Cauchy--Schwarz,~\eqref{good} and~\eqref{drift1}. In~\eqref{newDa} also discard regular paths visiting the disputed layers. For the output restricted to these paths the proof of~\eqref{drift1} gives an extra factor as in~\eqref{deep}, since the last-visit bound applies in both the disjoint and meeting cases. These errors are less than $\delta^{30}$.
+
+Finally, if $V(u),V(\widetilde u)\le R_0$, the common part can be made to have probability at least
+\begin{equation}\label{overlap}
+                         c/(B R_0)
+\end{equation}
+by translating the two states separately by elements of $\Gamma_r$. Each profile has a site of weight at least $1/R_0$ since $H(u)\le\sqrt{\max u}\sqrt{V(u)}$. Put both heavy sites in $C_{0,0}$. Connect them by interior trips to $z_r$ in the first unit, each of weight at least a constant. These requirements hold simultaneously with probability bounded below by Lemma~\ref{connector} and positive association. The rest of the block supplies a common lower bound for both $H(w_l)$ by propagation from $z_r$ along interior trips, multiplied by $c/R_0$. Its expectation before this multiplication is bounded below by Proposition~\ref{mass}, independently of the first unit. Use Lemma~\ref{lowerF} in the numerator and~\eqref{goodF} in the denominator of~\eqref{Q}. This proves~\eqref{overlap} without a restriction on the outputs.
+
+\subsection{Contraction and the ratio of successive masses}
+
+For $A_0\ge1$ put
+\[
+ d_0(S,\widetilde S)=
+ \begin{cases}
+  \min(1,A_0D(u,\widetilde u)) & \text{if the pasts agree on the last $lr$ layers},\\
+  1&\text{otherwise},
+ \end{cases}
+\]
+and account for the sizes of the profiles by taking
+\[
+ d_\zeta(S,\widetilde S)=\sqrt{d_0(S,\widetilde S)(1+\zeta V(u)+\zeta V(\widetilde u))}.
+\]
+It suffices to compare states in these coordinates. If $d_0=1$, the separate translations used in~\eqref{overlap} preserve all our tests and individual transition laws up to translation. One can retain the translations as part of the choice of coordinates at the next step. When $d_0<1$ we do not translate.
+
+We claim that one can take $A_0,\zeta^{-1}$ bounded by fixed powers of $B$ and $C_4$ sufficiently large in~\eqref{l} so that
+\begin{equation}\label{contract}
+              \E_c\big[\one_G d_\zeta(S',\widetilde S')\big]
+           \le (1-B^{-C})d_\zeta(S,\widetilde S)+\delta^6 .
+\end{equation}
+First choose $A_0$ a sufficiently large power of $B$. For $d_0<1$ use~\eqref{density},~\eqref{rel} and~\eqref{newDa}. The expected new $d_0$ on $G$, including the chance of a mismatch, is at most
+\[
+            \big(B^C/A_0+B^{C_5}\exp(-c_1 l)\big)d_0+\delta^{25}
+                                      \le d_0/2+\delta^{25}
+\]
+once $C_4$ is sufficiently large. Choose $R_0>8 B^{C_5}$ a fixed power of $B$. For $d_0=1$ and $S_0=V(u)+V(\widetilde u)\le R_0$, use~\eqref{overlap} and~\eqref{newD}. The expectation of the new $d_0$ on $G$ is at most
+\[
+             1-\frac{c}{B R_0}
+                  + A_0 B^{C_5}\exp(-c_1l) R_0+A_0\delta^{30}
+                     \le 1-\frac{c}{2B R_0}.
+\]
+Choose $C_4$ to meet both requirements and to make $B^{C_5}\exp(-c_1l)\le1/4$. For $S_0>R_0$ and $d_0=1$ use just the bound one.
+
+By Cauchy--Schwarz the square of the left side in~\eqref{contract} is at most the bound for $d_0$ just obtained times
+\[
+                      1+\zeta(B^{C_5}+S_0/4)
+\]
+by~\eqref{newV}. For $S_0>R_0$ this second factor is at most $(1-B^{-C})(1+\zeta S_0)$ for any fixed choice of $\zeta$ as a sufficiently small inverse power of $B$. For $S_0\le R_0$ choose that power to retain at least half the gain in the first factor. The term in $\delta^{25}$ costs at most $\delta^6$ after taking square roots by the bound on $S_0$ on good inputs. This proves~\eqref{contract}.
+
+We now compare the laws with horizons $n$ and $n+1$ at ages $0$ and $1$, respectively, so the remaining lengths agree. Their expectations of $f_n$ are $g_{n+1}/g_n$ and $g_{n+2}/g_{n+1}$ by~\eqref{law}. Use the above coupling repeatedly, keeping the remaining lengths equal, until a common length $t\in[1,l]$ remains. If a state is bad we can continue with any coupling of the proper transitions. Write $G_*$ for both chains staying good, including the initial and final states. By~\eqref{mart} we may use the expectations of $f_t$ at the final states instead.
+
+On $G_*$,~\eqref{cont} and~\eqref{goodF} give
+\[
+                   |f_t(S)-f_t(\widetilde S)|
+                       \le B^C d_\zeta(S,\widetilde S)+\delta^{60}.
+\]
+On $G_*^c$ a good final state contributes at most $CB\PP(G_*^c)$ in expectation. For each bad final state, multiplying its marginal by $f_t$ changes the horizon by one in~\eqref{law}, up to a bounded factor. Thus its contribution is at most $C\delta^8$. This use of the longer horizon avoids taking a supremum of the ratios over arbitrary pasts.
+
+The expected initial $d_\zeta$ on good states is at most $B^C$, by~\eqref{law},~\eqref{goodF} and~\eqref{V}. Iterating~\eqref{contract} with the indicators of good states retained gives
+\begin{equation}\label{ratios}
+    \left|\frac{g_{n+1}}{g_n}-\frac{g_{n+2}}{g_{n+1}}\right|
+        \le B^C\exp\left(-\frac{c n}{l B^C}\right)+C\delta^4 .
+\end{equation}
+For fixed $K_0$, $l B^C\le C N^{1/2}$ for sufficiently large $r$, and it stays bounded as $r\to\infty$ at fixed $N$. The ratios are bounded above and below by~\eqref{massbd}. This proves~\eqref{real1}--\eqref{real2}.
+
+\section{Smoothness and positive curvature}\label{smooth}
+
+\subsection{Passage to derivatives}
+
+By boundedness of $\log g_n$, its first differences tend to zero when its second differences are summable. Sum~\eqref{real1} twice, with a larger power. For every $K_0$ and large $r$ depending on $K_0$ there is $a_r(\lambda,k)$ with
+\begin{equation}\label{amplitude}
+                 \log G_n=nP_r+a_r+O_{K_0}(n^{-K_0}),
+                           \qquad |a_r|\le C .
+\end{equation}
+Here $a_r$ denotes a logarithmic amplitude, distinct from $A_r$. If the limit superior in $r$ is taken first, the error is bounded by $C\exp(-cn)$ by~\eqref{real2}. Indeed use~\eqref{real1} with power four to dominate the two sums.
+
+On a sufficiently small complex polydisk about a real parameter $z_0=(\lambda_0,k_0)$ the transforms $G_n$ are holomorphic, and
+\begin{equation}\label{complex}
+       |G_n(z)|\le G_n(\Re z)\le C\exp(nP_r(z_0)+C n|z-z_0|).
+\end{equation}
+Absolute convergence on smaller polydisks follows from the real estimates at the corners of a box. An infinite time gives the identically zero term. By the lower bound on $G_n(z_0)$ and Cauchy's estimate, on radius $c/n$ one can take the logarithm with $\log G_n(z)-nP_r(z_0)$ bounded. Thus derivatives of $\log G_n$ of fixed order $j$ are bounded by $C_j n^j$ on the real compact set.
+
+Consequently~\eqref{amplitude} gives local uniform convergence with any fixed number of derivatives, with a prescribed inverse power error, increasing first $K_0$ and then the threshold for $r$. We give the details to avoid assuming differentiability of the limiting rate. Set
+\[
+                 p_n=\frac{\log G_{2n}-\log G_n}{n},\qquad
+                 a_n'=2\log G_n-\log G_{2n}.
+\]
+The differences $p_{2n}-p_n$ and $a'_{2n}-a'_n$ are $O(n^{-K_0})$. A derivative of order $j$ of either difference has size at most
+\[
+                   C_j\big(n^{-K_0} b^{-j}+ b n^{j+1}\big)
+\]
+by taking forward differences of mesh $b$ in each indicated variable and bounding the error by derivatives of order $j+1$. Work on a slightly enlarged compact set. Taking $b=n^{-L}$ with $L$ sufficiently large, and then $K_0$ large, gives any inverse power desired. Sum over doublings. The limits are $P_r$ and $a_r$ on every such chain. Since $\log G_n=n p_n+a'_n$, the assertion follows, as do the uniform $C^j$ bounds.
+
+\subsection{Analyticity after rescaling}
+
+Take any sequence $r\to\infty$ with allowed charts and bases. Pass to a subsequence so that $P_r,a_r$ converge with every fixed number of derivatives on compact subsets, and each $G_n$ converges locally uniformly on complex neighborhoods by~\eqref{complex}. Use $P,a,G_n^\infty$ for the limits. By~\eqref{amplitude} in the order of limits specified there,
+\begin{equation}\label{expasy}
+            G_n^\infty=\exp(nP+a)(1+O(\exp(-cn)))
+\end{equation}
+on real compact sets. We record why this implies real analyticity and the inequality
+\begin{equation}\label{realpart}
+                         \Re P(z)\le P(\Re z)
+\end{equation}
+on a complex neighborhood.
+
+Use the doubling argument of~\cite[\S5]{Ro}. Fix a real center $z_0$ and set $b_n(z)=G_n^\infty(z)\exp(-nP(z_0))$ in this paragraph. On a sufficiently small real box~\eqref{expasy} gives
+\[
+                       |b_{4n}b_n^2-b_{2n}^3|\le C\exp(-cn).
+\]
+On a complex polydisk of radius $\epsilon$ about $z_0$ the expression is at most $C\exp(C\epsilon n)$ by~\eqref{complex}. The exponential decay therefore holds on a smaller complex polydisk with a smaller $c$. Indeed in each variable use the subharmonic bound on the logarithm of the modulus on the upper and lower half-disks. The harmonic measure of the semicircle is uniformly small sufficiently near the center of the diameter. Shrink the radius successively for the finitely many variables.
+
+For completeness let $\eta<c/20$ and take $n_0$ large. On a yet smaller polydisk choose logarithms $l_n$ of $b_n$ for $n=n_0,2n_0$, real at the center and bounded by a constant independent of $n_0$. This is possible by~\eqref{expasy}, shrinking after fixing $n_0$. Continue along doublings by
+\[
+      l_{4n}=3l_{2n}-2l_n+\epsilon_n,\qquad
+      \epsilon_n=\log\left(1+\frac{b_{4n}b_n^2-b_{2n}^3}{b_{2n}^3}\right).
+\]
+If $|l_n|\le\eta n$, $|l_{2n}|\le2\eta n$, the last term is at most $C\exp(-cn/2)$ in modulus. The quantities $(l_{2n}-l_n)/n$ and $2l_n-l_{2n}$ change by $\epsilon_n/(2n)$ and $-\epsilon_n$ respectively. They stay bounded by $C/n_0$ and $C$. Solving for $l_n,l_{2n}$ verifies the induction for $n_0$ large. Their holomorphic limits on the real box are $P-P(z_0)$ and $a$. Taking logarithms of absolute values in~\eqref{complex} along this chain, with $|G_n^\infty(z)|\le G_n^\infty(\Re z)$, gives~\eqref{realpart}.
+
+\subsection{Excluding a zero eigenvalue}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{plane}]
+Suppose the second derivative of $P$ along a line vanishes at a point. Convexity on the real line implies that the first nonzero Taylor term after the affine part, if any, has positive coefficient and even degree $b\ge4$. At complex argument of angle $2\pi/b$ the real part of this term is strictly larger than its value on the real part of the argument. This contradicts~\eqref{realpart} at small radius. By analyticity the restriction must be affine throughout the interval of the line in $\{\lambda>0\}$.
+
+If $\lambda$ is constant on the line, this is impossible since for every fixed $w$
+\begin{equation}\label{floor}
+                   P(\lambda,k)\ge k\cdot w-C_w\lambda
+\end{equation}
+by~\eqref{Pcompar} and~\eqref{coercive}. The slope in this bound along the line is arbitrarily large. Otherwise write $k=b\lambda+u$ along the line. If $u\ne0$, sending $\lambda\downarrow0$ in~\eqref{floor} forces the lower limit to be infinite. If $u=0$, then $P(\lambda,b\lambda)$ tends to zero at zero. To see the latter, use~\eqref{rescale} with fixed initial $(1,b)$ and arbitrary large fixed divisor. The term in $B_r$ is bounded before division. Monotonicity is not needed, since this works at every fixed sufficiently small argument. An affine function through the origin contradicts the strict gap in~\eqref{Pcompar}.
+
+Thus every limiting Hessian is positive definite. The subsequence argument in $C^2$ gives~\eqref{elliptic}, proving the theorem.
+\end{proof}
+
+\begin{corollary}\label{normal}
+In the weighted law of~\eqref{random}, on any compact parameter range and for all large $r$,
+\begin{equation}\label{cov}
+     n^{-1}\Cov(Z)=\nabla^2 P_r+O(n^{-1}).
+\end{equation}
+The joint third cumulants divided by $n$ equal the corresponding third derivatives of $P_r$ up to $O(n^{-1})$. As $n\to\infty$ the variables
+\[
+           (\nabla^2P_r)^{-1/2}\,(Z-n\nabla P_r)/\sqrt n
+\]
+converge in law to the standard normal, allowing $r$ and the parameters to vary in these ranges.
+\end{corollary}
+\begin{proof}
+The logarithmic moment generating function is the increment of $\log G_n$. Differentiate~\eqref{amplitude} as justified above. The convergence follows by Taylor expansion of this increment at arguments of size $O(n^{-1/2})$, using the uniform lower bound on the Hessian and the third derivative bound. All real arguments for the limiting moment generating function can be treated this way.
+\end{proof}
+
+\section{Returning to the ordinary shape}\label{proof}
+
+\subsection{Undoing the endpoint weight}
+
+For compact $\lambda$ ranges and bounded $w$, the convex function $\RR_r(\lambda,w)$ in~\eqref{pformula} has a subgradient $k$ in $w$ with $|k|\le C$, and all its subgradients satisfy this bound. Indeed
+\[
+         -P_r(\lambda,0)\le\RR_r(\lambda,w)\le\lambda f_r(w).
+\]
+For the upper bound we used $\nu_h\le h\mu$. To verify it for any fixed direction, the projected passage time divided by distance converges in probability to the time constant by~\cite{By,Lo}. The endpoints themselves both lie in the threshold cluster with probability bounded below by positive association. Testing the expectation on this event up to a vanishing error proves the bound, first at lattice directions. Convexity on a slightly larger ball and~\eqref{coercive} now give the subgradient bound.
+
+Thus equality in the duality holds at some bounded $k$, and since $P_r$ is differentiable and strictly convex in $k$ on a sufficiently large ball we have
+\begin{equation}\label{leg}
+      \nabla_k P_r(\lambda,k)=w,\qquad
+                  \RR_r(\lambda,w)=k\cdot w-P_r(\lambda,k).
+\end{equation}
+All these assertions use $r$ large. Inverting with~\eqref{elliptic} gives uniform $C^j$ bounds on $\RR_r$ on these compact sets, taking $r$ large for each $j$. For any subsequential limit of $P_r$ the corresponding limiting $\RR$ is analytic by the analytic implicit function theorem. In particular with $M_0=\nabla^2_{kk}P_r$ and $b_0=\nabla^2_{k\lambda}P_r$ evaluated at~\eqref{leg},
+\begin{equation}\label{schur}
+     \nabla^2_{ww}\RR_r=M_0^{-1},\qquad
+     -\partial_{\lambda\lambda}\RR_r
+                =\partial_{\lambda\lambda}P_r-b_0^\top M_0^{-1} b_0 .
+\end{equation}
+Both are bounded above and below by positive constants as quadratic forms. For the second use the minimum of the quadratic form of $\nabla^2 P_r$ over vectors with first coordinate one.
+
+\begin{proof}[Proof of Theorem~\ref{shape}]
+We have in the chart, with $h=\lambda/A_r$,
+\[
+                     \nu_h(e+Uw/r)=h g(e+Uw/r)+\RR_r(\lambda,w)/r .
+\]
+Write $P_r(\lambda,k)$ at the solution of~\eqref{leg} for $w=0$. Since $B_r\ge0$,~\eqref{Pcompar} and boundedness of $k$ give
+\begin{equation}\label{defR}
+               c\le-\RR_r(\lambda,0)\le C .
+\end{equation}
+The derivative $-\partial_\lambda\RR_r(\lambda,0)$ is also bounded above and below by positive constants. For the lower bound use convexity of $-\RR_r$ in $\lambda$ and its value zero at zero by $0\le\nu_h\le h\mu$. This proves the first comparisons after restoring $\mu(e)$ in place of one. The second derivative in $h$ follows from~\eqref{schur}. Differentiating in physical space on $L$ gives
+\begin{equation}\label{matrix}
+        D^2(\nu_h/h)(e)[v,v]=\frac r h
+                       (U^{-1}v)^\top M_0^{-1}(U^{-1}v)
+                       \asym s_r |v|_{s_r}^2 .
+\end{equation}
+
+The Hessian of a differentiable homogeneous norm, when it exists, annihilates the radial direction. The linear map from $L$ onto $\ker g$ along $e$ therefore preserves the Hessian form, and the section comparisons after~\eqref{geometry} apply. Homogeneity accounts for the bounded change of normalization of $e$. In the chart one can take for $r$ the first sufficiently large dyadic integer with $A_r\ge 1/h$. By~\eqref{scales}, $1\le h A_r\le C$. Any other allowed choice gives comparable $r,A_r,s_r$ and sections. The local smoothness in the chart, including the $h$ variable, extends to the open cone by homogeneity. The charts cover all directions. This proves Theorem~\ref{shape}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{criterion}]
+As $r$ runs over dyadic distances, $s_r$ tends to zero with ratios bounded above and below by positive constants. Hence all sufficiently small heights are comparable to some $s_r$. At comparable heights the radial extents are comparable by~\eqref{nest}. The radial extent of $E_s$ on the line of $v$ is comparable to the inverse at $s$ of $t\mapsto F(tv)$ on the positive half-line, by~\eqref{geometry}. These facts and~\eqref{hessian} give the quadratic criterion. The power assertion amounts to the radial extent being $s^{1/\kappa+o(1)}$, which is equivalent to the claimed power by monotonicity and inversion.
+\end{proof}
+
+\subsection{Undoing the time weight}
+
+\begin{proof}[Proof of Theorem~\ref{rate}]
+For $\mu(e)=1$ and $t<1$ sufficiently close to one, there is a unique small $h>0$ with $\partial_h\nu_h(e)=t$ by Theorem~\ref{shape}. The derivative tends to one uniformly at zero. At a fixed sufficiently small $h_*$ it is uniformly below one by~\eqref{deficit}. The estimates there yield $1-t\asym s_r$ and $h\asym 1/A_r$ at the matching distance, uniformly. Thus the same bounds hold for any $r$ in the statement, by~\eqref{scales}.
+
+We first give the elementary exponential tilting argument identifying the rate. For $x=e$ or a positive multiple use $h$ with $\partial_h\nu_h(x)=t$. Markov's inequality gives the lower bound $\nu_h(x)-ht$ on the lower limit in~\eqref{Idef}. Under the law with density proportional to $\exp(-h'T_{\ce{nx}})$ for fixed $h'>h$ sufficiently close, the variables $T_{\ce{nx}}/n$ converge in probability to $t'=\partial_{h'}\nu_{h'}(x)<t$. Indeed the limiting logarithmic moment generating function divided by $n$ at parameter $\theta$ for the unscaled time is $\nu_{h'}(x)-\nu_{h'-\theta}(x)$ near zero. Differentiability and the exponential Markov bound give the assertion. Restrict to $|T_{\ce{nx}}/n-t'|<\epsilon<t-t'$ and undo the tilt. Sending $\epsilon\downarrow0$ and $h'\downarrow h$ gives
+\begin{equation}\label{legI}
+                         \I(x,t)=\nu_h(x)-ht .
+\end{equation}
+Smoothness follows by implicit differentiation and the first order condition, using Theorem~\ref{shape} with one more derivative if necessary.
+
+At $x=e$ the right side is the integral from zero to $h$ of $-l\partial_l^2\nu_l(e)$, by~\eqref{deficit} and integration by parts. Integrating just from $h/2$ gives a lower bound $c/r$. For the upper bound use $\nu_h(e)\le h$ and $1-t\asym A/r$. This proves~\eqref{height} since $\partial_t\I=-h$.
+
+For the second derivative, writing $D$ for spatial differentiation,~\eqref{legI} gives
+\begin{equation}\label{hessI}
+ D^2_{x,t}\I[(v,b),(v,b)]
+           =D^2\nu_h[v,v]
+                    +\frac{\big(b-\partial_h D\nu_h[v]\big)^2}
+                                {-\partial_h^2\nu_h}.
+\end{equation}
+In the rational chart the bounded mixed derivatives of $\RR_r$ give
+\[
+      |\partial_h D\nu_h(e)[v]-g(v)|\le C s_r |v|_{s_r}\qquad(v\in L).
+\]
+Projection to $\ker g$ adds a radial component whose coefficient is $O(|v|)$ and whose error is $O(s_r)$ by~\eqref{deficit}. The resulting estimate for $v\in\ker g$, with $g(v)=0$, is $|\partial_h D\nu_h(e)[v]|\le C s |v|_s$. Use~\eqref{deficit}--\eqref{hessian} in~\eqref{hessI}. The first term controls $|v|_s^2/r$, so the mixed term inside the square changes the comparison by at most fixed factors in both directions. This proves~\eqref{joint}.
+\end{proof}
+
+\section{A test using three centered variables}\label{test}
+
+We give a way to distinguish different powers of contact with the supporting plane. All observations will be in the weighted law of Corollary~\ref{normal}. Fix $\mu(e_0)=1$, $g=\nabla\mu(e_0)$ and a unit vector $v\in\ker g$. Use a rational chart with $e=e_0/\ell(e_0)$, and choose $r$ with $\lambda=h A_r\asym1$ in this chart. Use $k$ from~\eqref{leg} at $w=0$. Thus the asymptotic mean of the transverse displacement per unit is zero. Define
+\begin{equation}\label{u}
+      v_L=v-\ell(v)e,\qquad
+      u=M_0^{-1}U^{-1}v_L,\qquad b=M_0^{-1}b_0
+\end{equation}
+using~\eqref{schur}. Write $Z=(Z_0,Z_\perp)$ as in~\eqref{random}, and put $Z^\circ=Z-\E Z$ in the weighted law. The scalar $Z_0^\circ-b\cdot Z_\perp^\circ$ is the residual from linear prediction by $Z_\perp^\circ$ with the limiting covariance matrix. Set
+\begin{equation}\label{score}
+ \mathcal J_h(e_0,v)=
+     1+\lambda\lim_{n\to\infty}
+       \frac{\E\left[(u\cdot Z_\perp^\circ)^2
+                  (Z_0^\circ-b\cdot Z_\perp^\circ)\right]}
+            {\E[(u\cdot Z_\perp^\circ)^2]} .
+\end{equation}
+The limit exists by Corollary~\ref{normal}. One may compute $u,b$ with the covariance at finite $n$ divided by $n$ before taking the limit.
+
+\begin{main}\label{mixed}
+The quantity~\eqref{score} is uniformly bounded for all small $h$. It is independent of the chart, basis and choice of $r$ within the stated range. For any sufficiently small fixed $h_0>0$ the two-sided quadratic bounds of Corollary~\ref{criterion} at $e_0$ are equivalent to
+\begin{equation}\label{boundint}
+   \sup_{\substack{0<h<h_0\\v\in\ker g,\ |v|=1}}
+          \left|\int_h^{h_0}\mathcal J_l(e_0,v)\,\frac{\dd l}{l}\right|<\infty .
+\end{equation}
+The power $\kappa$ in~\eqref{powers} is equivalent to
+\begin{equation}\label{limint}
+ \lim_{h\downarrow0}\frac{\displaystyle
+                  \int_h^{h_0}\mathcal J_l(e_0,v)\,\dd l/l}
+                {\displaystyle\log(1/(1-\nu_h(e_0)/h))}
+                              =\frac2\kappa-1 .
+\end{equation}
+If $|\mathcal J_h(e_0,v)|\le C h^\theta$ for some $\theta>0$ uniformly in $(e_0,v)$, then the ordinary limit shape has $C^{2,\gamma}$ boundary with positive curvature for some $\gamma>0$.
+\end{main}
+
+\begin{proof}
+Put $K_h=D^2(\nu_h/h)(e_0)[v,v]$. We claim that
+\begin{equation}\label{response}
+                          -h\,\partial_h\log K_h=\mathcal J_h(e_0,v).
+\end{equation}
+Indeed, hold $r,U$ fixed in a neighborhood of the indicated $h$. Up to a constant from homogeneity,~\eqref{matrix} reads
+\[
+                K_h=\mathrm{const}\,\frac r h
+                       (U^{-1}v_L)^\top M_0^{-1}(U^{-1}v_L).
+\]
+The condition $\nabla_kP_r=0$ gives $\dd k/\dd\lambda=-b$. The derivative of the inverse matrix is $-M_0^{-1}(\dd M_0/\dd\lambda) M_0^{-1}$, so the negative logarithmic derivative is
+\[
+           1+\lambda\,
+              \frac{\nabla^3 P_r[(0,u),(0,u),(1,-b)]}{u^\top M_0u}.
+\]
+This proves~\eqref{response} by Corollary~\ref{normal}. Boundedness follows from the uniform bounds of Theorem~\ref{plane} through order three. Integration gives
+\[
+           \int_h^{h_0}\mathcal J_l(e_0,v)\,\frac{\dd l}{l}
+                                      =\log K_h-\log K_{h_0}.
+\]
+Use Corollary~\ref{criterion} and the positive lower and finite upper bounds at $h_0$. This gives both equivalences.
+
+Under the power hypothesis the spatial Hessians of $\nu_h/h$ converge uniformly on compact annuli at rate $O(h^\theta)$, by~\eqref{response}, polarization and homogeneity. The limit is positive definite on the tangent planes, uniformly on the unit shape. The third spatial derivatives are bounded by a fixed power of $1/h$ on such annuli. Indeed in the chart use the bounded third derivatives of $\RR_r$ on bounded sets, the factors $r U^{-1}$ for spatial differentiation, and $r\le C h^{-1/\sigma}$ from~\eqref{scales}. Homogeneity gives the same polynomial bound in the remaining direction. Comparing at distance $l$ with the approximating Hessians for $h$ a sufficiently small positive power of $l$ gives a H\"older modulus for the limit. The functions themselves converge uniformly by~\eqref{deficit}. Thus the limiting Hessian is that of $\mu$, for instance by passing derivatives to test functions. This proves the last assertion.
+\end{proof}
+
+The moment in~\eqref{score} measures how the transverse covariance changes as earlier arrival is rewarded more strongly, with the transverse mean held fixed. The $1$ in that formula comes from the explicit $1/h$ in the curvature. To prove two-sided quadratic bounds one must control the accumulated difference between these terms. The uniform estimate proved here for the integrand permits growth of order $|\log h|$ in~\eqref{boundint}. We leave its cancellation open.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{CI} M.~Campanino and D.~Ioffe, \emph{Ornstein--Zernike theory for the Bernoulli bond percolation on $\Z^d$}, \href{https://doi.org/10.1214/aop/1023481005}{Ann. Probab. \textbf{30} (2002), 652--682}.
+\bibitem{CIV} M.~Campanino, D.~Ioffe and Y.~Velenik, \emph{Fluctuation theory of connectivities for subcritical random cluster models}, \href{https://arxiv.org/abs/math/0610100}{arXiv:math/0610100}.
+\bibitem{CT} R.~Cerf and M.~Th\'eret,
+\emph{Weak shape theorem in first passage percolation with infinite passage times},
+\href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{GR} L.~Goldstein and Y.~Rinott, \emph{Functional van den Berg--Kesten--Reimer inequalities and their duals, with applications}, \href{https://arxiv.org/abs/1508.07267v2}{arXiv:1508.07267v2} (2015), revised version of \href{https://doi.org/10.1007/s10959-007-0068-z}{J.\ Theoret.\ Probab.\ \textbf{20} (2007), 275--293}.
+\bibitem{HMS} M.~Hairer, J.~C.~Mattingly and M.~Scheutzow, \emph{Asymptotic coupling and a weak form of Harris' theorem with applications to stochastic delay equations}, \href{https://arxiv.org/abs/0902.4495}{arXiv:0902.4495}, Theorem~4.7.
+\bibitem{K} H.~Kesten, \emph{Aspects of first passage percolation}, \href{https://doi.org/10.1007/BFb0074919}{in \'Ecole d'\'Et\'e de Probabilit\'es de Saint-Flour XIV--1984, Lecture Notes in Math.\ \textbf{1180}, Springer, 1986, 125--264}.
+\bibitem{BK} J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, \href{https://sites.math.northwestern.edu/~auffing/papers/vBK.pdf}{J.\ Appl.\ Probab.\ \textbf{22} (1985), 556--569}.
+\bibitem{V} J.~Verges, \emph{Large deviation principle at speed $n$ for the random metric in first-passage percolation}, \href{https://arxiv.org/abs/2412.03320}{arXiv:2412.03320}.
+\bibitem{By} \emph{Passage through a percolation cluster}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/81725ab5a86f63fa81a0aead99e951b1d1cb4d8b/papers/bypass-v1/bypass.pdf}{Companion manuscript, version~1}.
+\bibitem{Co} \emph{Geodesic rays and Busemann functions in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/dd3af2ab063d45182b5fb525c4413c1efb193201/papers/compass-v1/compass.pdf}{Companion manuscript, version~1}.
+\bibitem{Le} \emph{Passage levels and fluctuations in every lattice direction}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/b13519b340d46e78c8f25317a2d2b4410d28b91c/papers/levels-v1/levels.pdf}{Companion manuscript, version~1}.
+\bibitem{Lo} \emph{Growth of fluctuations between arbitrary distances in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/875a0aea36e776523476d1998986d77df3f5dbfc/papers/locks-v1/locks.pdf}{Companion manuscript, version~1}.
+\bibitem{Me} \emph{Geodesics through a site in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/169d7d546973d68fa1e54bc9b4a12d846129bc8f/papers/meridians-v1/meridians.pdf}{Companion manuscript, version~1}.
+\bibitem{W} \emph{Sharp probabilities of early arrival}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/1a7da77aa12bee576e9f63fe933d19315277c42a/papers/wedges-v1/wedges.pdf}{Companion manuscript, version~1}.
+\bibitem{Ro} \emph{The probability of fast passage on the lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/9ee87e8fd3897598460b8ed632e6b34a7a393cf9/papers/routes-v1/routes.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
