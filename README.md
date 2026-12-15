@@ -102,7 +102,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 | [Breadth v1](papers/breadth-v1/breadth.pdf) | [TeX](papers/breadth-v1/breadth.tex) · [OTS](papers/breadth-v1/breadth.pdf.ots) · [Report](papers/breadth-v1/report.json) | 2026-12-15 11:56:35 | Pending |
 | [Sections v1](papers/sections-v1/sections.pdf) | [TeX](papers/sections-v1/sections.tex) · [OTS](papers/sections-v1/sections.pdf.ots) · [Report](papers/sections-v1/report.json) | 2026-12-15 11:23:56 | Pending |
 | [Bypass v1](papers/bypass-v1/bypass.pdf) | [TeX](papers/bypass-v1/bypass.tex) · [OTS](papers/bypass-v1/bypass.pdf.ots) · [Report](papers/bypass-v1/report.json) | 2026-12-15 10:46:07 | Pending |
-| [Prices v1](papers/prices-v1/prices.pdf) | [TeX](papers/prices-v1/prices.tex) · [OTS](papers/prices-v1/prices.pdf.ots) · [Report](papers/prices-v1/report.json) | 2026-12-15 10:23:41 | Pending |
+| [Prices v1](papers/prices-v1/prices.pdf) | [TeX](papers/prices-v1/prices.tex) · [OTS](papers/prices-v1/prices.pdf.ots) · [Report](papers/prices-v1/report.json) | 2026-12-15 10:23:41 | 980269 |
 | [Aperture v1](papers/aperture-v1/aperture.pdf) | [TeX](papers/aperture-v1/aperture.tex) · [OTS](papers/aperture-v1/aperture.pdf.ots) · [Report](papers/aperture-v1/report.json) | 2026-12-15 09:37:16 | 980264 |
 | [Bearings v1](papers/bearings-v1/bearings.pdf) | [TeX](papers/bearings-v1/bearings.tex) · [OTS](papers/bearings-v1/bearings.pdf.ots) · [Report](papers/bearings-v1/report.json) | 2026-12-15 08:37:34 | 980259 |
 | [Edge v1](papers/edge-v1/edge.pdf) | [TeX](papers/edge-v1/edge.tex) · [OTS](papers/edge-v1/edge.pdf.ots) · [Report](papers/edge-v1/report.json) | 2026-12-15 07:40:37 | 980250, 980251 |
