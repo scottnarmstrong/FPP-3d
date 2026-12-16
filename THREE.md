@@ -2,6 +2,14 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Edges common to all geodesics
+
+[Tangles v1](papers/tangles-v1/tangles.pdf) concerns useful edge laws with a supercritical proportion of finite times. Fix two endpoints at distance $n$. Given that they are connected, [Theorem A](papers/tangles-v1/tangles.pdf#page=2) gives at least $cn$ edges in the intersection of all their geodesics and at most $Cn$ in the union, with probability at least $1-Cn^{-c}$. Both bounds hold locally on every longitudinal interval of length at least $n^{1-\delta}$. This includes the high probability conclusion proposed after [Nakajima’s Corollary 1](https://arxiv.org/pdf/1709.03647#page=3). The proof uses [Jacquet’s pattern theorem](https://arxiv.org/pdf/2310.04091#page=3).
+
+[Theorem B](papers/tangles-v1/tangles.pdf#page=2) gives the same local bounds almost surely far out on all rays of any one prescribed direction from any finite set of starts. [Theorem C](papers/tangles-v1/tangles.pdf#page=3) compares the probabilities of a visit to zero by **every** geodesic in a family and by **some** geodesic. Both are of order $1/w(n)$ in the indicated boxes and cone.
+
+The proof bounds gaps between compulsory edges by using the meeting tests of [Meridians](papers/meridians-v1/meridians.pdf) and the conditional interval estimate of [Bands](papers/bands-v1/bands.pdf). Changing one edge then leaves all choices outside a short part of a minimizing path available. The [finite graph checks](checks/tangles.py) cover 6,909 tied cases, 5,760 cut tests and 142,455 single changes, including 38 shortcuts across a closed edge. They only test finite implications. The manuscript depends on the earlier estimates, with no independent review or Lean proof.
+
 ## A short interval at the actual fluctuation scale
 
 [Bands v1](papers/bands-v1/bands.pdf) proposes that under the assumptions of [Bypass](papers/bypass-v1/bypass.pdf), for $A$ the standard deviation of the regularized time, an interval of length $b$ has probability at most $C((1+b)/A)^c$ with $c>0$. [Theorem A](papers/bands-v1/bands.pdf#page=2) applies to both projections and to the finite values of the original passage time. [Theorem C](papers/bands-v1/bands.pdf#page=4) is conditional on the edges outside a thin region and allows separate arbitrary prices on the possible sites at each end. It counts changes using the boxes visited by one new minimizer.

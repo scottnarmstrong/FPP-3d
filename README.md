@@ -64,6 +64,8 @@ Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1
 
 [Rails, Theorems A and B](papers/rails-v1/rails.pdf#page=2) give the probability that a geodesic with **prescribed endpoints** on opposite sides visits zero. Up to constants, it is the reciprocal of the transverse volume at the wandering scale. The same estimate holds for a ray of prescribed direction and for the height tail of the subtree feeding zero. These statements use a consistent selection at ties. [Theorem C](papers/rails-v1/rails.pdf#page=3) counts the different prefixes of rays from one site.
 
+[Tangles, Theorems A and B](papers/tangles-v1/tangles.pdf#page=2) propose that with probability at least $1-Cn^{-c}$, given connection, **all geodesics between two prescribed sites at distance $n$ share at least $cn$ edges** and their union has at most $Cn$ edges. In any one prescribed direction all rays from a finite set of starts share a positive density of edges far out, even with ties. [Theorem C](papers/tangles-v1/tangles.pdf#page=3) extends the midpoint estimates to all minimizers.
+
 [Bands, Theorem A](papers/bands-v1/bands.pdf#page=2) gives a power bound for the mass in short intervals in units of $a(n)$. [Theorem D](papers/bands-v1/bands.pdf#page=13) proposes that **every calibrated height** in every direction has deviations from an affine fit of order $a(n)n^{o(1)}$ on segments of the corresponding scale. [Theorem E](papers/bands-v1/bands.pdf#page=16) applies to each subsequential limit of centered and rescaled Busemann heights. Almost surely the field has no finite directional derivative anywhere.
 
 [Lenses, Theorem A](papers/lenses-v1/lenses.pdf#page=2) compares the shape with a family of smooth approximations obtained by giving time $T$ weight $\exp(-hT)$. If $A$ is the standard deviation at distance $r$, $hA$ is of order one and $W/r$ is the radial extent of the symmetric section at height $A/r$, the corresponding second derivative is comparable to $rA/W^2$. [Theorem D](papers/lenses-v1/lenses.pdf#page=22) reduces two-sided quadratic growth of the ordinary shape to a cancellation in a mixed third moment. This cancellation is open.
@@ -88,6 +90,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Tangles v1](papers/tangles-v1/tangles.pdf) counts edges common to all minimizers, including rays with the same direction. It gives sharp probabilities for a site to be compulsory.
 - [Bands v1](papers/bands-v1/bands.pdf) bounds the probability that a passage time or several Busemann increments fall into short intervals. It studies roughness of calibrated heights and graphs of their rescaled limits.
 - [Rails v1](papers/rails-v1/rails.pdf) treats a prescribed pair in the midpoint problem, the subtree feeding a single site, and counts of ray prefixes across all directions.
 - [Crowns v1](papers/crowns-v1/crowns.pdf) bounds the number of disjoint rays in one direction, simultaneously over all directions. It describes the functions calibrated by those rays.
@@ -154,6 +157,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Tangles v1](papers/tangles-v1/tangles.pdf) | [TeX](papers/tangles-v1/tangles.tex) · [OTS](papers/tangles-v1/tangles.pdf.ots) · [Report](papers/tangles-v1/report.json) | 2026-12-16 00:35:20 | Pending |
 | [Bands v1](papers/bands-v1/bands.pdf) | [TeX](papers/bands-v1/bands.tex) · [OTS](papers/bands-v1/bands.pdf.ots) · [Report](papers/bands-v1/report.json) | 2026-12-16 00:07:50 | Pending |
 | [Rails v1](papers/rails-v1/rails.pdf) | [TeX](papers/rails-v1/rails.tex) · [OTS](papers/rails-v1/rails.pdf.ots) · [Report](papers/rails-v1/report.json) | 2026-12-15 23:53:23 | Pending |
 | [Crowns v1](papers/crowns-v1/crowns.pdf) | [TeX](papers/crowns-v1/crowns.tex) · [OTS](papers/crowns-v1/crowns.pdf.ots) · [Report](papers/crowns-v1/report.json) | 2026-12-15 23:34:22 | Pending |
@@ -221,6 +225,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+fa8ab03832f48f72df74d68981f875c103f5b35708bf62c41e7fc7ee15a09735  papers/tangles-v1/tangles.pdf
 590af9258fe0a5221dd6fa63370710578401d44d2ce44dacf9779ea00fbc511c  papers/bands-v1/bands.pdf
 c02111313276d97483b571ea98614699da70d5f855d655d61d1573d42097590e  papers/rails-v1/rails.pdf
 acba1a17ed68ca289b8b803aeab08adc2d957aa7dc132219c90dbc1ebddb953b  papers/crowns-v1/crowns.pdf
