@@ -107,6 +107,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Passengers](papers/passengers-v1/passengers.pdf#page=2) gives an argument for convergence of the environment seen along lattice geodesics, including a criterion for all choices at ties to have one limiting empirical weight distribution.
 - [Chorus v1](papers/chorus-v1/chorus.pdf#page=2) gives an unscaled limit for the centered passage time averaged uniformly over the normals of the limit shape. Its increments are angular averages of Busemann differences.
 - [Echoes v1](papers/echoes-v1/echoes.pdf#page=2) estimates the number of shared edges of geodesics before and after independent resampling. For rays in a prescribed direction the mean is finite. At a quadratic direction in three dimensions the probability of a meeting beyond depth $r$ is $r^{o(1)}/A_e(r)$.
 - [Tremors v1](papers/tremors-v1/tremors.pdf#page=2) studies independent resampling of edges in dimension at least three. Below the variance divided by distance the selected routes agree on almost all their edges. Above it the correlation of the passage times tends to zero.
@@ -190,6 +191,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Passengers v1](papers/passengers-v1/passengers.pdf) | [TeX](papers/passengers-v1/passengers.tex) · [OTS](papers/passengers-v1/passengers.pdf.ots) · [Report](papers/passengers-v1/report.json) | 2026-12-16 12:22:54 | Pending |
 | [Chorus v1](papers/chorus-v1/chorus.pdf) | [TeX](papers/chorus-v1/chorus.tex) · [OTS](papers/chorus-v1/chorus.pdf.ots) · [Report](papers/chorus-v1/report.json) | 2026-12-16 11:40:14 | Pending |
 | [Echoes v1](papers/echoes-v1/echoes.pdf) | [TeX](papers/echoes-v1/echoes.tex) · [OTS](papers/echoes-v1/echoes.pdf.ots) · [Report](papers/echoes-v1/report.json) | 2026-12-16 11:19:48 | 980400 |
 | [Tremors v1](papers/tremors-v1/tremors.pdf) | [TeX](papers/tremors-v1/tremors.tex) · [OTS](papers/tremors-v1/tremors.pdf.ots) · [Report](papers/tremors-v1/report.json) | 2026-12-16 10:56:33 | 980398, 980400 |
@@ -274,6 +276,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+8d33b7d845c7d5d7c0a453a5925b6c7cd51ac6b4b4915c23be214976554e532b  papers/passengers-v1/passengers.pdf
 1deb322cc3a4991d7cfc1b563872c843bbc8b20efd85c44d019c60f561a401ab  papers/chorus-v1/chorus.pdf
 a3fafb0db75ffcf2e3069906c08c5c10b470f44d2a7b73b96f497a90956c5be6  papers/echoes-v1/echoes.pdf
 22148c00734604886d964096a4089f5ed69d43549dbad37d2e26254c1b8fa101  papers/tremors-v1/tremors.pdf
