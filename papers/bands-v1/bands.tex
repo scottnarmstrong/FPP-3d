@@ -1,0 +1,738 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Small intervals for passage times and Busemann functions}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Small intervals for passage times and Busemann functions}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\setcounter{tocdepth}{1}
+
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tfin}{T^{\mathrm{fin}}}
+\newcommand{\Reg}{T^*}
+\newcommand{\high}{\mathsf H}
+
+\newcommand{\env}{\mathcal A}
+\newcommand{\B}{\mathbb B}
+
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\price}{\mathcal B}
+\newcommand{\oo}{\mathsf O}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\exc}{\mathcal E}
+\newcommand{\vb}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgp}{\log(2+n)}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\buse}{\mathsf B}
+\newcommand{\bbS}{\mathbb S}
+\newcommand{\ang}{\mathsf v}
+\newcommand{\Lg}{\mathsf L}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\rr}{\mathsf R}
+\newcommand{\ZZ}{\mathsf Z}
+\newcommand{\uu}{\mathbf u}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\area}{\mathrm{vol}_m}
+\newcommand{\gm}{\Gamma}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\V}{\mathcal V}
+\newcommand{\chiup}{\chi_+}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Small intervals for passage times and Busemann functions\par}
+\end{center}
+
+\begin{abstract}
+We give a power bound for the probability of a short interval, measured in units of the fluctuation at the given distance and direction. The estimate holds in every dimension $d\ge2$ under the usefulness assumption on the edge law and a supercritical proportion of finite times. We prove a conditional version for minima with arbitrary prices at both ends and a joint estimate for Busemann increments. The estimates imply roughness of all calibrated heights, simultaneously in every direction. For each subsequential limit of the rescaled Busemann functions they imply nowhere differentiability along every line and a formula for the box dimension of the graph. The proof resamples a small part of a minimizing path. To count the possible changes leading to a given output we bound the number of boxes visited by one path in the new environment. We use shape, fluctuation and localization estimates of companion manuscripts.
+\end{abstract}
+\tableofcontents
+
+\section{An interval at the fluctuation scale}
+
+Give the undirected nearest-neighbor edges of $\Z^d$, $d\ge2$, independent times with common law $\nu$ on $[0,\infty]$. Throughout, for $a=\inf\supp\nu$, assume
+\begin{equation}\label{law}
+ \nu([0,\infty))>p_c,\qquad
+ \nu(\{a\})<
+ \begin{cases}
+       p_c & a=0,\\
+       \vec p_c & a>0 ,
+ \end{cases}
+\end{equation}
+where $p_c,\vec p_c$ are the bond and oriented bond thresholds. Let $T(x,y)$ be the infimum of the times of walks from $x$ to $y$. Use $x^*$ for the nearest site on the infinite cluster of edges with times at most $B$, for $B$ sufficiently large and fixed. Use $x^{\mathrm{fin}}$ for the analogous projection onto the infinite cluster of finite edges. We use lattice distance and lexicographic ties. Write
+\[
+  \Reg(x,y)=T(x^*,y^*),\qquad \tfin(x,y)=T(x^{\mathrm{fin}},y^{\mathrm{fin}}).
+\]
+Use the time constant $\mu$, given by $\mu(z)=\lim_{k\to\infty}k^{-1}\E\Reg(0,kz)$ for lattice vectors, with its extension to a norm~\cite{CT}. Normalize directions by $\mu(e)=1$. Round to a nearest lattice site by $\ce{\cdot}$ and put
+\[
+                A_e(n)=\svar{\Reg(0,\ce{ne})}.
+\]
+
+\begin{main}\label{point}
+There are $c>0$ and $C<\infty$ such that, uniformly in direction and all large $n$, if $Y$ is any of
+\[
+         T(0,\ce{ne}),\qquad \tfin(0,\ce{ne}),\qquad
+         \Reg(0,\ce{ne}),
+\]
+then for every $b\ge0$ and $t\in\R$,
+\begin{equation}\label{small}
+    \PP(t-b\le Y\le t)\le
+           C\left(\frac{1+b}{A_e(n)}\right)^c .
+\end{equation}
+More precisely, for every $P>0$ the right side can be replaced by
+\begin{equation}\label{relative}
+         C_P\left(\frac{1+b}{A_e(n)}\right)^c\PP(Y\le t)
+                           +C_P\left(\frac{1+b}{A_e(n)}\right)^P.
+\end{equation}
+\end{main}
+
+The second estimate is useful when $t$ is unusually low. The first includes the probabilities of individual finite values. For example, take graph distance on a Bernoulli cluster with parameter strictly between the two thresholds. The weight law is supported on $\{1,\infty\}$, so a unit scale in the numerator is natural. The estimate for $T$ says nothing about its atom at infinity.
+
+The earlier comparison for the width of an interval carrying fixed mass in~\cite[Theorem A]{Le} allows a factor $n^{o(1)}$. Under the hypotheses here,~\eqref{small} and tightness show that for either projected time and for each fixed $\delta\in(0,1)$ the shortest length carrying mass at least $\delta$ is comparable to $A_e(n)$. Indeed the upper bound follows from the second moment about the mean of $\Reg$ and uniform tightness of $\tfin-\Reg$ by~\cite[\S2]{By}. Also $A_e(n)$ grows at least as a positive power, uniformly by~\cite{Lo}. No moment hypothesis on $\nu$ is needed.
+
+\subsection{The shape and the scale of a Busemann increment}
+
+Use differentiability from~\cite{By,Lo} and their references. Put
+\begin{align}
+  g&=\nabla\mu(e),\qquad \pi x=x-g(x)e,\qquad s(r)=A_e(r)/r,\nonumber\\
+  E(s)&=\{v\in\ker g:\mu(e+v)+\mu(e-v)-2\le s\},\qquad
+                       \W(r)=r E(s(r)),\label{W}\\
+  P_r(x)&=|\pi x|_{\W(r)},\qquad
+       \|x\|_r=\max\{|g(x)|/r,P_r(x)\},\qquad
+          \Q(r)=\{x:\|x\|_r\le1\},\nonumber
+\end{align}
+where the body subscript denotes the gauge. Write $A=A_e$. For fixed $e$ define the projected Busemann increment
+\[
+   \buse_e^*(x,y)=\lim_{k\to\infty}
+           \left(\Reg(x,\ce{ke})-\Reg(y,\ce{ke})\right).
+\]
+We use existence and stabilization as in~\cite[Theorems B and D]{Co}. For $\|x-y\|_n$ bounded above and bounded away from zero, the variance is comparable to $A(n)^2$ by~\cite[Theorem C]{Co}. This includes transverse displacements of the order of the wandering scale.
+
+\begin{main}\label{buse}
+Fix $k\ge1$ and $D\ge1$. Suppose $x_0,\ldots,x_k$ belong to $D\Q(n)$ with $\|x_i-x_j\|_n\ge1/D$ for every $i\ne j$. Then for all intervals $I_1,\ldots,I_k$ of length at most $b$,
+\begin{equation}\label{joint}
+ \PP\big(\buse_e^*(x_j,x_0)\in I_j\text{ for }1\le j\le k\big)
+        \le C_{D,k}\left(\frac{1+b}{A(n)}\right)^{ck}.
+\end{equation}
+The exponent $c>0$ is independent of $D,k$ and of the direction.
+\end{main}
+
+In particular any weak limit of the vectors after deterministic centering and division by $A(n)$ gives mass at most $C_{D,k} b^{ck}$ to boxes of side $b>0$. Use open boxes and then enlarge slightly. Taking $k$ large allows the use of this estimate on samples of a field at many sites.
+
+\subsection{Context and proof}
+
+For lower bounds in the plane formulated in terms of intervals see Damron, Hanson, Houdr\'e and Xu~\cite{DHHX}. For planar absolutely continuous weights, Elboim~\cite{El} gives a small ball estimate of order $(\log n)^{-1/2}$ at unit length. The upper critical dimension campaign~\cite{U,EL} uses changes at individual edges and counts the possible completions of part of a geodesic. See~\cite{Cu,By} for related estimates and~\cite{Lo} for changes at larger scales. Our power $c$ in~\eqref{small} is unspecified and need not give the best numerical estimate for a unit interval.
+
+We use the idea of moving mass between different cost intervals from~\cite[\S9]{Fi}. We bound the mass in a given interval by a fixed multiple of the mass \emph{in a disjoint interval just below it}, with loss only on events of very small probability, uniform over the price lists specified below. We obtain this by changing the weights along a short part of a minimizing path. The path in the changed environment must use the changed region. It can visit many candidate regions within a single depth strip, so we count the total number visited over all strips. The two counts, of available changes and of possible explanations of an output, are of the same order. Iterating over a geometric sequence of scales gives a power. A conditional estimate will also allow comparisons between several nearly minimizing routes through a layer, as in~\cite[\S5]{Mi} for a directed limit with affine invariance.
+
+\section{Resampling within one layer}\label{cond}
+
+Here are the exact ranges for the conditional estimate. Use a linear form $\ell$ satisfying $\ell(e)=1$ and $|\ell|\le C_0$, where $C_0$ is fixed. The two choices of interest are $g$ and a signed coordinate divided by the corresponding component of $e$. For the latter use a component of largest absolute value. Depth in this section is $\ell$. We still subtract $g$ in measuring excess cost.
+
+Take a large real number $r$, a fixed $D\ge2$ and $2\le L\le A(r)$. Use the metric $T_H$ with edge times capped from above at $H$ as in~\cite[\S2.1]{Me}. In detail one can take
+\[
+          H=\big(\log(2+2^{8J})\big)^5,\qquad
+          r^{D+3}\le 2^J\le r^{D'}
+\]
+with $D'$ fixed and sufficiently large. Constants can depend on $D'$.
+Take finite sets $S,U$ of sites in the Euclidean ball of radius $r^D$, and assume
+\begin{align}
+ |\ell(x)|&\le r/32\quad(x\in S),\qquad
+            \ell(y)\ge 2r\quad(y\in U),\label{start}\\
+ \frac{\pi(y-x)}{g(y-x)}&\in D E(s(r))\quad(x\in S,\ y\in U),
+                    \qquad g(y-x)>0.\label{dir}
+\end{align}
+Require that $S$ can be covered by at most $D L^D$ translates of $\Q(r)$.
+For real prices $a_x,b_y$, also allowing $+\infty$, put
+\begin{equation}\label{price}
+        V=\min_{x\in S,\,y\in U}
+                         \{a_x+T_H(x,y)+b_y\}.
+\end{equation}
+An empty minimum is $+\infty$.
+
+The region of resampling can be small in transverse extent. Fix any $\xi>0$. Define $\mathcal R$ by the following conditions on edge midpoints $v$.
+\begin{equation}\label{region}
+         r/4\le\ell(v)\le 3r/4,\qquad
+                         \min_{x\in S}P_r(v-x)\le L^\xi .
+\end{equation}
+Take any deterministic set of edges containing $\mathcal R$ and let $\mathcal E$ be the data of all original times outside that set.
+
+\begin{main}\label{main}
+There is a $c>0$, independent of $D,D',\xi$, with the following property. For every $P>0$, except for a set of exterior data of probability at most $C_P L^{-P}$,
+\begin{equation}\label{conditional}
+ \PP(t-A(r)/L\le V\le t\mid\mathcal E)
+               \le C_P L^{-c}\PP(V\le t\mid\mathcal E)+C_P L^{-P}
+\end{equation}
+for every $t\in\R$ and all the prices in~\eqref{price}. The constants in the bounds may depend on $D,D',C_0,\xi$. The exceptional set does not depend on the prices or $t$.
+\end{main}
+
+We will in fact get an error $C_P r^{-P}+C_P\exp(-c_P L^{c_P})$ in both places where an error $C_P L^{-P}$ is allowed. The error in~\eqref{relative} is expressed in terms of the relative interval length. Thus when $A(n)/(1+b)$ is a positive power of $n$ we may take the error smaller than any prescribed inverse power of $n$.
+
+The conditional laws here can be taken by keeping the specified exterior fixed and using the product measure on all remaining edges. Prices depending on this exterior are allowed. The separable form in~\eqref{price} is important. At a later stage of the proof we will exchange the ends of two paths.
+
+
+\subsection{The estimates used in the proof}
+
+We give details for applying the estimates when $r$ and the largest distance are very different, and when the depth is measured by a coordinate. A negligible exception at size $r$ has probability at most $C_P r^{-P}$ for every fixed $P$ requested in advance. A variable with a stretched exponential tail has $\PP(Z>t)\le C\exp(-c t^c)$ for $t\ge1$. Constants need not be the same in different occurrences.
+
+By~\cite[Theorem A]{Lo} and~\cite[\S2.1]{Co}, uniformly for $R\ge h$ large,
+\begin{align}
+ c(R/h)^\sigma\le A(R)/A(h)&\le C(R/h)^\beta,\qquad
+                          0<\sigma\le\beta<1,\label{grow}\\
+ \W(h)&\subset C(h/R)^\eta\W(R),\qquad \eta>0,\label{contract}\\
+ \W(R)&\subset C(R/h)\W(h).\label{expand}
+\end{align}
+All radii of $\W(h)$ lie between $c h^\eta$ and $C h^{1-\eta}$, reducing $\eta$ as necessary. The body $E(s)$ expands under an increase of small $s$ by a factor $b\ge1$ between factors $c b^{1/q}$ and $C b^{1/p}$, with $1<p\le q<\infty$. In particular~\eqref{expand} follows from the upper growth bound for $A$. At any scale $h$ use linear coordinates for $\pi z$ sending $\W(h)$ between the unit ball and a fixed ball in $\R^{d-1}$. These can be obtained from a basis of maximum determinant in the body and a fixed dilation. At this scale use $\|z\|_h$ for distance.
+
+For a walk $P$ with displacement $z$ put
+\[
+           X_h(P)=\frac{\mathrm{time}_H(P)-g(z)}{A(h)},
+            \qquad t_h(P)=g(z)/h.
+\]
+Use $X_h(u,v)$ for the minimum between sites. We use $r^{1/3}\le h\le r$. In any fixed polynomial ball at size $r$, with negligible exception, all capped geodesics with displacement direction sufficiently close to $e$ have the following property. Every portion of $j\ge (\log(2+r))^{C}$ steps gains at least $c j$ in both $g$ and $\ell$. This follows from the comparison with the chord direction on successive doublings in~\cite[\S2.2]{Co}. Indeed both forms have value one on $e$ and uniformly bounded norm. We call this property progress. It permits small returns at an individual cut.
+
+We use the following estimates for the capped model from~\cite[Lemma 3.1 and (3.9)]{Me} and~\cite[Lemmas 3.1 and 3.4]{Co}.
+\begin{enumerate}
+\item In a fixed ball in the units of $h$, $-X_h(u,v)$ has a common upper bound with an exponential tail, simultaneously for all pairs. The same holds for $|X_h(u,v)|$ for $g(v-u)\ge c_0 h$, with any fixed $c_0>0$. In a fixed ball about a given center, a walk entirely inside the ball with $X_h\le-K$ and positive gain in depth has probability of existence bounded below by $p_K>0$ for every fixed $K$. For this last assertion take a short segment parallel to $e$ inside the ball and split it into $j$ equal parts. On each one require a saving of one unit at its own scale, and confinement in a fixed multiple of its own box. The probability for one part is bounded below by (3.9) and the motion bound of~\cite{Me}. For fixed $j$ sites can be rounded. Choose $j$ large using~\eqref{grow} and~\eqref{contract}, and intersect the decreasing events by positive association, as in~\cite[\S4.2]{Ra}.
+\item For $u\ge0$, fixed $C_1$ and $v\ge C(1+u)$, the probability of a simple path from a given unit ball with $t_h\le C_1$ and either $X_h\le-v$, or $X_h\le u$ and maximal motion at least $v$, is at most $C\exp(-cv)$. Motion is measured from the initial site.
+\item From any one of the $\Q(r)$ translates in the cover of $S$, the geodesics in~\eqref{start}--\eqref{dir} have position relative to their initial sites bounded in $P_r$ by a common variable with stretched exponential tail, up through their first crossing of depth $r$, outside a negligible exception. For the portion between any two first crossings of levels in $[r/4,3r/4]$ separated by at least $r/8$, $|X_r|$ satisfies the same estimate, simultaneously over these portions.
+\end{enumerate}
+
+For item 3, recenter at a site of $S$ in the given translate. The destination slopes relative to this site are allowed by~\eqref{dir}. Apply the fixed-multiple variant of~\cite[Lemma 3.4]{Co} at a $g$-depth of $5r/4$ relative to the site. The initial depths differ from one another by at most $r/16+o(r)$ in $g$, since $g(z)-\ell(z)=-\ell(\pi z)$ and the position differences are bounded in $P_r$. The terminal $g$-depth is at least $(2-1/32-o(1))r$ by the slope bound. The lemma applies directly to the capped metric as in~\cite[\S2.4]{Ra}. Up to this cut use the cost and motion bounds, which have at most polynomial losses in the bound on the cut position by~\cite[(2.5)]{Ra}. More explicitly, on the event that the position at the cut is at most $v$, these bounds up to the cut are at most $C(1+v)^C$ with additional failure probability $C\exp(-cv^c)$ plus a negligible exception. For values of $v$ larger than a sufficiently large logarithmic power include the tail at that power in the negligible exception. The cut is beyond the required $\ell$ levels and progress handles returns. The gaps between the selected levels in $g$ are at least $r/9$ for large $r$ on these events. The chord cost bound on the resulting ball gives the last assertion of item 3.
+
+We make explicit the uniformity of items 1 and 2. For the decreasing events in item 2 and for the list bounds below, we can reduce the cap at scale $h$ to the one in~\cite{Me} with dyadic parameter $2^{J_0}\in[h,2h]$. This gives universal constants for those estimates. A required upper bound on a minimum at the larger cap, on the fixed regions of item 1, transfers by~\cite[Lemmas 2.1 and 2.2]{By}. Indeed the two metrics agree between sites on the threshold cluster, and each endpoint can be joined to its projection at cost at most $(\log(2+r))^C=o(A(h))$ under either cap. The failure probability is negligible. Hence constants for fixed positive probabilities and fixed-size bounds in item 1 are independent of $D,D'$ for sufficiently large $r$. In using a restricted connection in a strip, we will always leave a margin of order $h$ at its ends so the unrestricted geodesic works by progress. For the saving in a ball use the transfer first on each unrestricted trip, with a fixed slack, and the motion bound for confinement. Item 3 may have constants depending on the polynomial ranges.
+
+\section{How many places can be changed?}\label{lists}
+
+Set
+\[
+              L^{1/4}\le M\le L^{1/2},\qquad h=r/(8M)
+\]
+for integer $M$. By~\eqref{grow}, $h\ge r^{1/3}$ for large $r$. Split the depth interval $[3r/8,5r/8]$ into $M$ slots of length $2h$. Use first crossings of the slot boundaries, always with bounded overshoots, and use the orientation from $S$ to $U$. In each slot record the initial position in a grid of unit cubes in the transverse coordinates at scale $h$. A label is the pair of slot and initial cube. The center associated with the label has the central depth of the slot and the central transverse coordinates of the cube. These coordinates specify a point of $\R^d$ since $\ell(e)=1$.
+
+We need two forms of counting. In one we specify the entry label and look for a usable part of the old path. In the other we count every label whose small central region can touch the new path.
+
+\begin{lemma}\label{list}
+There are constants $D_1,C_1$ with the following properties. Assign a test to each label, using only the times of the slot in question, with failure probability at most $\delta_1$ for a sufficiently small fixed $\delta_1$. With exception of probability
+\begin{equation}\label{exception}
+                  C_P r^{-P}+C\exp(-c L^{c}),
+\end{equation}
+every simple minimizing path from $S$ to $U$ satisfies the following assertions.
+\begin{enumerate}
+\item At least $M/2$ of its slots pass the test at the entry label, have $|X_h|\le D_1$ for the path portion in the slot, and have maximal motion there at most $D_1$ in the frame at $h$.
+\item The total number of labels for which the path visits the ball of radius $1/8$ in that frame about the label center is at most $C_1 M$.
+\end{enumerate}
+One can take a deterministic list of at most $C L^{C}$ labels including all the entry labels in the first assertion. For these labels all edges internal to the indicated balls belong to $\mathcal R$. The constants $D_1,C_1,\delta_1$ can be chosen independently of $D,D',\xi$.
+\end{lemma}
+
+\begin{proof}
+It suffices to work for sufficiently large $r,L$ depending on the fixed parameters. By item 3 of Section~\ref{cond} and a union bound over the $D L^D$ starting boxes, outside~\eqref{exception} the total cost in the units of $h$ between the first and last cuts satisfies
+\[
+                    X_h\le L^\zeta A(r)/A(h)\le C L^\zeta M^\beta\le M
+\]
+for sufficiently small $\zeta>0$. In the same way take the positions up to depth $r$ in $P_r$ within $L^\zeta$ of the start, with $\zeta<\xi/2$. This gives the deterministic list. Indeed, take all cubes at distance in $P_r$ at most $2L^\zeta$ from the starting set. The size of this list is polynomial in $L$ by~\eqref{expand}, and the central balls fit by~\eqref{contract}. For large $h$, the $\ell$-depth radii of the balls are at most $h/7$ because $|\ell-g|$ applied to a displacement in $\Q(h)$ is $o(h)$.
+
+For part 1 use the proof of~\cite[Lemma 3.2]{Me}. We include the details accommodating a change of depth. With progress the gain in $g$ on a slot is at most $C h$, since the number of steps is at most $C h$. A unit cube of initial positions at a specified $\ell$-depth fits in a fixed ball in the frame at $h$, including all overshoots. Let $R_j$ be the maximal motion on slot $j$ and $X_j$ its cost in these units. For a fixed label, the event of a simple piece starting there, gaining at most $C h$ in $g$ and satisfying
+\[
+                          c_2 R_j-X_j>u
+\]
+has probability at most $C\exp(-cu)$ for $u\ge0$ and small fixed $c_2>0$. If $c_2 R_j\le u/2$ use the negative cost estimate of item 2. For larger $R_j$ split the motions into dyadic ranges and use that item with upper cost twice $c_2$ times the lower end of the range.
+
+Charge the nonnegative integer part of $(c_2 R_j-X_j)_+$. For a fixed sequence of entry cubes the positive charges occur with disjoint witnesses on the simple path. They are decreasing events of the edge times. The van den Berg--Kesten inequality~\cite{BK,GR} therefore bounds the probability of any given lower bounds on the charges by the product of the preceding estimates. One can first restrict the witnesses to finite boxes and then increase the boxes. The probability for the list with sum of charges at least $u$ is at most $C^M\exp(-cu)$ by exponential summation.
+
+The sum of the charges is at least $c_2\sum R_j-2M$ and at least $\sum(-X_j)_+-M$. The total size of the jumps of the entry cubes is at most $C(M+\sum R_j)$. For $\sum R_j\le v$ the number of lists is at most
+\[
+                         C L^C\exp(\epsilon v+C_\epsilon M)
+\]
+for every fixed $\epsilon>0$, by giving a jump of length $a$ weight $\exp(-\epsilon a/C)$. The factor $C L^C$ is for the initial cube only. Group by the integer part of $\sum R_j$ and take $\epsilon$ sufficiently small. Summation bounds $\sum R_j$ and then $\sum(-X_j)_+$ by constants times $M$ outside probability $C L^C\exp(-cM)$. Since $\sum X_j\le M$, we have $\sum (R_j+|X_j|)\le C M$. The constants on the right are independent of the degree of the polynomial in $L$.
+
+There are now at most $C L^C\exp(C_2 M)$ lists. For any one of them the tests are independent across slots, using edge midpoints and half-open depth intervals. Thus the probability of at least $M/4$ failures for that list is at most $2^M\delta_1^{M/4}$. Take $\delta_1$ sufficiently small and $D_1$ sufficiently large. This proves part 1.
+
+For part 2 use the intermediate step bound in the proof of~\cite[Lemma 3.1, part 2]{Me}. In the frame at $h$ cut on first moving a large fixed distance $K$ from the preceding cut. For paths from a unit box with $j$ such complete steps, the probability that any one satisfies
+\begin{equation}\label{many}
+                       X_h+t_h\le c_3 K j-4K
+\end{equation}
+is at most $C\exp(-c j)$. To recall the estimate, the probability for a step from a given cell of diameter $K$ to fall below target $2c_3 K$ for $X_h+t_h$ by $v\ge0$ is at most $C K^C\exp(-c(K+v)/K^\beta)$ by~\cite[(3.10)]{Me}, for small $c_3$. The terminal incomplete step uses target $-3K$. For each of at most $C^{j+1}$ successive cell lists, sum the integer deficits as above, now with exponential weight $\exp(c v/(2K^\beta))$. The cost of the sum per step is bounded by two for large $K$, and~\eqref{many} requires total deficit at least $c_3 K j$ up to integer rounding. Since $\beta<1$, this gives the stated bound after fixing $K$ large.
+
+On the entire portion between the first and last cuts, $t_h\le C M$ by progress and $X_h\le M$. Thus with exception as in~\eqref{exception} there are at most $C M$ complete steps. Indeed apply~\eqref{many} over the polynomial list of initial cubes and sum in $j$. A ball of radius $K+1$ meets the central balls of at most $C_K$ labels, by the depth and position spacings. All visits to those balls are between the first and last cuts by progress and their margins of order $h$. This proves part 2.
+\end{proof}
+
+
+\section{Moving mass to a lower interval}
+
+\subsection{Local connections}
+
+We specify the test in Lemma~\ref{list}. All distances and costs for the test are in the frame at $h$ about the label center. Write $B_0$ for the central ball of radius $1/8$ in that frame. Let $S_-,S_+$ be the two sets of possible cut sites at the two boundaries of the slot, with the bounded depth overshoots, within transverse distance $D_2$ of the center. Choose $D_2$ large enough to include both endpoints of any portion as in part 1 of the lemma with that entry label. For a cost bound $K$, consider all connections
+\begin{equation}\label{links}
+            S_-\longrightarrow B_0,\qquad
+            B_0\longrightarrow S_+
+\end{equation}
+with $X_h\le K$ using only edges of the slot. Here at the two boundaries we need room for the overshoots and for short returns. For this purpose use the following convention in the test. Enlarge the slot by $h/4$ at either end for the links and assign to the test the edges in this enlarged slot. Tests are now independent on each parity class, which suffices in Lemma~\ref{list} on replacing $\delta_1^{M/4}$ there by $2\delta_1^{M/8}$ and taking $\delta_1$ smaller. Only edges internal to $B_0$ will be changed.
+
+The event of such links for all indicated pairs has probability at least $1-\delta$ with $K$ fixed large, by item 1 of Section~\ref{cond} and progress. We choose $\delta>0$ small compared with $\delta_1$. The displacements in~\eqref{links} have positive $g$-depth gaps of at least $h/2$, for large $h$, because their positions are bounded in $P_h$.
+
+Given the field, resample the edges internal to $B_0$ independently. In the new field require all of~\eqref{links} and both of the following properties.
+\begin{enumerate}
+\item Some walk inside $B_0$ has $X_h\le-H_0$ where $H_0=2K+D_1+2$.
+\item Every walk within the enlarged slot between sites of $B_0$ has $X_h\ge-K_1$.
+\end{enumerate}
+The first requirement on walks has probability at least $p_0>0$ given the whole old field, by item 1 of Section~\ref{cond}. Consider the conditional probability of failure of the new links given the old field. Its expectation is at most $\delta$. When it is at most $1/4$, positive association in the resampled variables gives conditional probability at least $3p_0/4$ for the links and the first requirement together. Choose $K_1$ last, so that the unconditional probability of failure of the second requirement is at most $\delta p_0$. This is possible by the lower cost estimate of item 1, applied even without the restriction to the slot.
+
+The test at the label asks for the old links and a conditional probability at least $p_0/2$ of success of all the new requirements. By Markov's inequality its failure probability is at most $\delta+4\delta+4\delta$. All these tests use only times of the enlarged slot. This fixes $\delta$ and the remaining constants independently of $L,D,D',\xi$.
+
+\subsection{Two paths with different endpoints}
+
+Let $G_M$ be the event of Lemma~\ref{list} with these tests, including progress for all paths of interest, and with the deterministic list there. We may include existence of simple minimizers, guaranteed almost surely by the cheap path bound of~\cite[\S2]{By}. Choose a minimizing pair and a simple minimizing path for any finite value of~\eqref{price} measurably, using a fixed enumeration to resolve ties.
+
+Suppose $G_M$ holds. Denote by $P$ the chosen old path. At a successful slot of part 1 take the indicated resampling, and suppose all its new requirements hold. Suppose also that $G_M$ holds in the new field. Denote the two minimum values by $V,V'$.
+
+\begin{lemma}\label{change}
+For a constant $K_2$ independent of $D,D',\xi$,
+\begin{equation}\label{drop}
+                    A(h)\le V-V'\le K_2 A(h).
+\end{equation}
+Every new minimizing path uses an internal edge of $B_0$.
+\end{lemma}
+
+\begin{proof}
+Write $p^-,p^+$ for the two cut sites on $P$. The old prefix and suffix up to and after these cuts are unchanged by progress. Replace the portion between the cuts by the fast walk inside $B_0$ with the two new links in~\eqref{links}. Its cost $X_h$ is at most $2K-H_0<-D_1-1$, while the old portion has cost at least $-D_1$. This gives the first inequality and forces every new minimizer to use a changed edge.
+
+Let $Q$ be the chosen new path and $q^-,q^+$ the initial and final sites of the portion from its first to its last internal edge of $B_0$, including those edges. This portion stays in the enlarged slot by progress, so its cost is at least $-K_1$. The prefix before this portion and the suffix after it have their old times. Make two competitors in the old field, using the old links, as follows.
+\begin{enumerate}
+\item Follow $P$ up to $p^-$, connect to $q^+$ and finish along $Q$.
+\item Follow $Q$ up to $q^-$, connect to $p^+$ and finish along $P$.
+\end{enumerate}
+The sum of their prices at the two ends equals the sum of those for $P,Q$, even if both endpoints differ. The sum of the subtracted linear terms also agrees. Since we allow walks, the competitors are valid irrespective of intersections. It follows that
+\[
+           2V\le V+V'+(2K+D_1+K_1)A(h).
+\]
+This proves the upper bound.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.95cm,font=\small,>=Latex]
+\fill[shell] (-2.8,-1.92)rectangle(2.8,1.92);
+\draw[level,dashed] (-2.8,1.92)--(-2.8,-1.92) (2.8,1.92)--(2.8,-1.92);
+\filldraw[fill=inward!13,draw=inward](-.6,-1.39)rectangle(.6,-.21);
+\draw[very thick,outward](-5.4,.84)--(-2.8,1.2) (2.8,.99)--(5.4,1.42);
+\draw[thick,outward,dashed](-2.8,1.2)..controls(-1.3,1.82)and(.79,.34)..(2.8,.99);
+\draw[very thick,inward](-5.4,-1.18)..controls(-3.92,-1.07)and(-2,-.44)..(-.49,-.8)
+(.44,-.7)..controls(1.81,-.44)and(4.3,-1.6)..(5.4,-.92);
+\draw[thick,inward,dashed](-.49,-.8)--(-.18,-.97)--(.13,-.52)--(.44,-.7);
+\draw[thick,->](-2.8,1.2) to[out=-10,in=91](.44,-.7);
+\draw[thick,->](-.49,-.8) to[out=54,in=-150](2.8,.99);
+\foreach \x/\y in {-2.8/1.2,2.8/.99,-.49/-.8,.44/-.7}{
+ \fill(\x,\y)circle(1.9pt);}
+\node[left,outward] at(-5.4,.84){$P$};
+\node[left,inward] at(-5.4,-1.18){$Q$};
+\node[above left] at(-2.8,1.2){$p^-$};
+\node[above right] at(2.8,.99){$p^+$};
+\node[below left] at(-.49,-.8){$q^-$};
+\node[below right] at(.44,-.7){$q^+$};
+\node[below] at(0,-1.4){$B_0$};
+\end{tikzpicture}
+\caption{An upper bound on the decrease. Remove the dashed pieces and use the two connections in the old environment. The two walks still pay all four endpoint prices exactly once.}
+\label{fig:exchange}
+\end{figure}
+
+\subsection{Counting the changes in the reverse direction}
+
+For fixed exterior data write $\mathbb P_0$ for the conditional product measure. For each label on the deterministic list, attach an independent copy of the times in its central ball. We use only the internal edges. Even if two balls overlap, the attached copies are independent. Swapping the actual times and the copy at one specified label is a measure-preserving involution for this enlarged conditional law, since all the internal edges lie in the region left random. This construction is the one used in~\cite[\S6]{Lo}.
+
+\begin{lemma}\label{move}
+Write $I$ for a bounded interval and $I-[a,b]=\{v-s:v\in I,\ a\le s\le b\}$. For a constant $C_3$ independent of $D,D',\xi$,
+\begin{equation}\label{moveineq}
+ \mathbb P_0(V\in I)\le
+ C_3\,\mathbb P_0\big(V\in I-[A(h),K_2 A(h)]\big)+
+                           C L^C\mathbb P_0(G_M^c).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From inputs in $G_M$ with $V\in I$ count the changes at labels on the chosen path that satisfy the old and new tests above. Conditional on the original field this count has expectation at least $M p_0/4$. Discard the changes whose output is outside $G_M$. Their integrated count is at most $C L^C\mathbb P_0(G_M^c)$ by measure preservation for each label.
+
+For each remaining change the new value lies in the interval on the right of~\eqref{moveineq}. Given an output, take its chosen minimizing path, always with the same tie rule. By Lemma~\ref{change} this path must touch the central ball for \emph{each} label that can lead to this output. Part 2 of Lemma~\ref{list} bounds the number by $C_1 M$. At a given label the input is determined by the involution on the full product. Integrate and divide by $M p_0/4$. Adding back inputs outside $G_M$ proves the inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose integers $M_1>\cdots>M_J$ in $[L^{1/4},L^{1/2}]$ decreasing at each step by a sufficiently large fixed factor, up to rounding. Put $h_j=r/(8M_j)$. Use~\eqref{grow} to arrange
+\[
+     J\ge c_4\log L,\qquad
+     A(h_{j+1})\ge(4K_2+4)A(h_j),\qquad A(h_1)>4 A(r)/L
+\]
+for large $L$. Indeed $A(h_1)\ge c A(r)L^{-\beta/2}$. These choices can be made independently of $D,D',\xi$.
+
+The total conditional error in~\eqref{moveineq} for these choices, averaged over the exterior, is bounded by~\eqref{exception} with adjusted constants. We can use any prescribed inverse power of $r$ before absorbing the polynomial in $L$, since $L\le C r^\beta$. By Markov's inequality, outside an exterior event with probability bounded by the square root of this estimate, the sum of the errors is at most the same square root. This is again a bound of the form~\eqref{exception}. The good event concerns the paths for all allowed pairs, independently of prices. Thus it works for every price list under the same conditional product law.
+
+Start with $I_0=[t-A(r)/L,t]$. Make $I_j$ by extending $I_{j-1}$ to the left by $K_2 A(h_j)$. Then $|I_{j-1}|<A(h_j)$, so the interval on the right in~\eqref{moveineq}, used with $I_{j-1}$, lies in $I_j\setminus I_{j-1}$. Hence
+\[
+       \mathbb P_0(V\in I_{j-1})\le
+          \frac{C_3}{1+C_3}\mathbb P_0(V\in I_j)
+                         +C L^C\mathbb P_0(G_{M_j}^c).
+\]
+Iterate and use $I_J\subset(-\infty,t]$. This proves~\eqref{conditional}, increasing constants for bounded $L$ or $r$.
+\end{proof}
+
+
+\section{Applications}\label{applications}
+
+\subsection{Original times and projections}
+
+\begin{proof}[Proof of Theorem~\ref{point}]
+Take $r=n/4$ and $\ell=g$. It suffices to treat $(1+b)/A(n)$ less than a sufficiently small fixed constant. Set $L=A(r)/(1+b)$. The hypothesis on this ratio and~\eqref{grow} give $2\le L\le A(r)$.
+
+We explain how to retain the actual endpoint costs, which can have heavy tails or be infinite. Write $u=0$, $v=\ce{ne}$. Inside neighborhoods of $u,v$ of radius a large fixed power of $\log(2+n)$ we make local tests for membership in both infinite clusters. Test a site for connection to distance $(\log(2+n))^{C_1}$ in the indicated percolation. By~\cite[Lemma 2.1]{By} this test is correct simultaneously for all the required sites outside a negligible event. Indeed every such long finite-edge path meets the infinite threshold cluster, and a threshold path that meets it lies on it. Use a sufficiently large $C_1$ and enlarge the neighborhoods for the tests. The same lemma ensures that both projections of each endpoint are within logarithmic distance. Thus each choice of actual starting and ending sites in the theorem can be made from data near the ends, up to negligible exception.
+
+Let $S,U$ consist of all sites within logarithmic distance of $u,v$, respectively, using a sufficiently large fixed power. Put $a_x=+\infty$ at sites of $S$ that fail the threshold test. At the others put $a_x$ equal to the original passage time from the actual starting site to $x$ restricted to a larger logarithmic neighborhood of $u$. Use the corresponding prices $b_y$ at the other end. When a local projection is missing one can put all the corresponding prices equal to $+\infty$. These rules use only data outside~\eqref{region}.
+
+With negligible exception,
+\begin{equation}\label{actual}
+                              Y=V .
+\end{equation}
+In fact capped and original distances agree between threshold cluster sites throughout this range by~\cite[Lemma 2.2]{By}. Thus each finite competitor in~\eqref{price} realizes an original walk. In the other direction, a finite original minimizing path must hit the threshold cluster near both ends, with the portions up to those hits confined to the indicated neighborhoods by the finite-path diameter bound in~\cite[Lemma 2.1]{By}. Use those sites in the minimum. The assertions include equality at infinity if there is no connection.
+
+The deterministic sets $S,U$ satisfy~\eqref{start}--\eqref{dir}. The spatial radius of $S$ in $P_r$ tends to zero by the inradius estimate after~\eqref{expand}, and the same holds at the other end around $ne$. Use Theorem~\ref{main} with only~\eqref{region} left random and integrate over the exterior. Equation~\eqref{actual} gives~\eqref{relative}, since $b\le A(r)/L$ and $L\asymp A(n)/(1+b)$. Taking $P>c$ yields~\eqref{small}.
+\end{proof}
+
+\subsection{Many increments in one direction}
+
+\begin{proof}[Proof of Theorem~\ref{buse}]
+We may suppose that $A(n)/(1+b)$ is large, with lower threshold depending on $D,k$. Relabel the sites as $u_1,\ldots,u_{k+1}$ in order of increasing $g$-depth. Use $u_{k+1}$ as reference. By additivity the event in~\eqref{joint} implies membership of
+\[
+                        \buse_e^*(u_j,u_{k+1}),\qquad 1\le j\le k ,
+\]
+in specified intervals $J_j$ of length at most $2b$. For the old reference site use the negative of one prescribed interval. Put
+\begin{equation}\label{smaller}
+        L=\left(\frac{A(n)}{1+b}\right)^{1/2},\qquad r=n/L.
+\end{equation}
+Then $r\ge c\sqrt n$ and
+\[
+             \frac{A(r)}{L}\ge c\,\frac{A(n)}{L^{1+\beta}}
+                         = c(1+b)L^{1-\beta}.
+\]
+In particular $2b\le A(r)/L$ and $L\le A(r)$ once $L$ is large.
+
+Take a common destination $z=\ce{n L^K e}$ with a fixed large $K$, and let $P$ be an arbitrary fixed probability exponent. With exception $C_P L^{-P}$ one has
+\begin{equation}\label{finite}
+   \buse_e^*(u_j,u_{k+1})=\Reg(u_j,z)-\Reg(u_{k+1},z)
+                    \quad(1\le j\le k).
+\end{equation}
+Indeed, use~\cite[Theorem D]{Co} with starting scale $n$, fixed enlarged starting box and outer scale $n L^K/2$. The projected destination lies in the prescribed cone except on a negligible event, by the logarithmic projection errors and the growing inradius in~\eqref{W}. So do all sufficiently late projections in the definition of the increments, almost surely. The common intermediate site of that theorem gives the same differences to all these destinations. Take $K$ large enough for the asserted error. All sites up to $z$ are in a fixed polynomial ball at scale $r$, allowing the polynomial to depend on $P,D,k$.
+
+Represent the projected sites by the local tests used in the proof of Theorem~\ref{point}. Denote them by $\hat u_j,\hat z$, taking the nominal site on any failure of the local choice. Write
+\[
+                         V_j=T_H(\hat u_j,\hat z).
+\]
+Choose a common cap as in Section~\ref{cond} large enough for the polynomial ball. Then $V_j=\Reg(u_j,z)$ except on a negligible event. It will be enough to prove the joint bound for the differences of these $V_j$.
+
+For $1\le i\le k$, apply Theorem~\ref{main} relative to the origin $u_i$ with $\ell=g$, using all possible sites of the two logarithmic endpoint neighborhoods for $S,U$. We check~\eqref{dir}. The displacement has $g$-depth comparable to $n L^K$ and transverse part in $C_D\W(n)$ after allowing the logarithmic errors. Its slope lies in $C_D L^{-K}E(s(n))$, hence in a fixed multiple of $E(s(r))$ by~\eqref{grow} and nesting. Take $\xi=\eta/4$ in~\eqref{region}, with $\eta$ as in~\eqref{contract}. Write $\mathcal R_i$ for this region and take the exterior of $\mathcal R_i$. All local tests for the two endpoints of $V_i$ are exterior. Thus prices zero at the two chosen sites and infinite elsewhere realize $V_i$.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.18cm,y=.95cm,font=\small,>=Latex]
+\fill[shell](-3.85,-1.92) rectangle(-2.39,-.18);
+\draw[level](-3.85,-1.92) rectangle(-2.39,-.18);
+\draw[level,dashed](-4.58,-2.14)--(-4.58,2.2) (-1.66,-2.14)--(-1.66,2.2);
+\draw[<->,level](-4.58,1.93)--(-1.66,1.93)node[midway,above]{$r$};
+\draw[very thick,inward](-4.58,-1.05)..controls(-2.55,-1.57)and(-1.11,-.39)..(.31,-.34)
+ ..controls(1.71,-.33)and(2.12,-.32)..(3.12,.07);
+\draw[very thick,outward](-4.04,1.1)..controls(-2.45,.73)and(-.56,1.79)..(2.01,.71)
+ ..controls(2.65,.43)and(2.6,.27)..(3.12,.07)
+ ..controls(3.58,-.16)and(3.83,.16)..(4.7,.1);
+\draw[very thick,outward](.63,-1.32)..controls(1.23,-.88)and(1.42,-.33)..(1.88,-.25);
+\foreach \x/\y/\s in {-4.58/-1.05/i,-4.04/1.1/j,.63/-1.32/l}{
+\fill(\x,\y)circle(1.9pt)node[left]{$u_\s$};}
+\node[below] at(-3.12,-1.94){$\mathcal R_i$};
+\node[right] at(4.7,.1){to $z$};
+\end{tikzpicture}
+\caption{Reveal the complement of the shaded region. Later starts are either ahead of the layer, like $u_l$, or separated in transverse distance, like $u_j$. Their passage times to the common destination can be read from the exterior with small error probability.}
+\label{fig:later}
+\end{figure}
+
+For $j>i$ define $V_j^{(i)}$ by forbidding $\mathcal R_i$ in the definition of $V_j$. These variables are exterior measurable and satisfy
+\begin{equation}\label{avoid}
+                     \PP(V_j^{(i)}\ne V_j)\le C_P L^{-P}.
+\end{equation}
+To see this first suppose $g(u_j-u_i)\ge r$. Progress keeps the geodesics with these later starts out of $\mathcal R_i$. If $0\le g(u_j-u_i)<r$, then $P_n(u_j-u_i)\ge1/D$ for large $L$, so
+\[
+                      P_r(u_j-u_i)\ge c_D L^\eta
+\]
+by~\eqref{contract}. In particular the local endpoint data are exterior in both cases. In the second case all possible visits are before the first crossing of $g$-depth $r$ from $u_j$, by progress. Up to that crossing the positions relative to $u_j$ are within $L^\xi$ in $P_r$ outside the error in~\eqref{avoid}, by item 3 of Section~\ref{cond} with starting neighborhood about $u_j$. Thus the paths miss $\mathcal R_i$ in that case as well. This proves~\eqref{avoid}, including the bounded errors from using edge midpoints.
+
+Let $p_i$ be the probability that $V_j-V_{k+1}\in J_j$ for $i\le j\le k$, and put $p_{k+1}=1$. Replace all the variables with indices larger than $i$ by their exterior versions, at cost $C_{P,k}L^{-P}$. With the exterior given, only $V_i$ remains to be tested, in an interval of length at most $A(r)/L$. Apply~\eqref{conditional} and then undo the replacements to get
+\[
+                      p_i\le C_{D,k,P} L^{-c}p_{i+1}
+                                      +C_{D,k,P}L^{-P}.
+\]
+Here the exponent $c$ of Theorem~\ref{main} is independent of the polynomial range and hence of $P,D,k$. Take $P>ck+1$, choosing $K$ and the cap accordingly. Iteration and~\eqref{smaller} give~\eqref{joint}, with $c$ there half the exponent in~\eqref{conditional}.
+\end{proof}
+
+\subsection{Separation on a smaller scale}
+
+We record explicitly a version of the argument for a finite destination. It will be used to pass from a fixed direction to all profiles at once.
+
+\begin{corollary}\label{manysites}
+Let $L$ be as in~\eqref{smaller}, $D\ge2$ fixed and $x_0,\ldots,x_k\in D\Q(n)$. Suppose
+\begin{equation}\label{relax}
+       \|x_i-x_j\|_n\ge L^{-\theta}\quad(i\ne j),\qquad
+                   \theta=\tfrac12\min(1,\eta).
+\end{equation}
+Let $z$ be a fixed lattice site satisfying
+\[
+           n^2\le g(z)\le n^{D'},\qquad P_n(z)\le D g(z)/n .
+\]
+Then~\eqref{joint} holds, with constants also allowed to depend on $D'$, for $\Reg(x_j,z)-\Reg(x_0,z)$ in place of $\buse_e^*(x_j,x_0)$.
+\end{corollary}
+
+\begin{proof}
+Use the argument starting just after~\eqref{finite}. For the slope condition the transverse part of the displacement is now in $C_D (g(z)/n)\W(n)$, which still suffices since $E(s(n))\subset C E(s(r))$. For later starts of depth less than $r$ beyond the current start,~\eqref{relax} gives transverse separation at least $cL^{\eta-\theta}$ in the units of $r$, sufficient for~\eqref{avoid}. This proves the claim without any stabilization error.
+\end{proof}
+
+\section{Roughness in exceptional directions}\label{all}
+
+Call a function $h$ on the infinite cluster of finite edges calibrated toward $e$ if $|h(y)-h(x)|\le T(x,y)$ there and from every $x$ some geodesic ray of direction $e$ has $h(y)-h(x)=T(x,y)$ at all its sites $y$. Write $h^*(x)=h(x^*)$. By~\cite[Theorem B]{Cr} this includes every limit of $T(o,z)-T(x,z)$ along destinations going to infinity in direction $e$, even in directions with more than one such limit. Use $\mathcal L^1$ for Lebesgue measure on the line. In this section the subscript $e$ on the frames and scales is sometimes restored.
+
+\begin{main}\label{flat}
+Fix $D\ge2$, $B_1<\infty$ and $\epsilon>0$. There is $\delta>0$ with the following property. For every $P>0$, with probability at least $1-C_P n^{-P}$ all of the following estimates hold simultaneously, for large integer $n$. Allow every direction $e$, every function $h$ calibrated toward $e$ and every site $v$ with $|v|\le n^{B_1}$. Then
+\begin{equation}\label{allupper}
+  \max_{\|x-v\|_{n,e}\le D}
+      |h^*(x)-h^*(v)-g_e(x-v)|\le (\log n)^C A_e(n).
+\end{equation}
+For lattice sites $p,q$ in this box with $\|p-q\|_{n,e}\ge1/D$, put
+$z(t)=\ce{(1-t)p+t q}$. For every affine function $l$ on the line,
+\begin{equation}\label{level}
+ \mathcal L^1\{0\le t\le1:
+             |h^*(z(t))-l(t)|\le n^{-\epsilon} A_e(n)\}\le n^{-\delta}.
+\end{equation}
+\end{main}
+
+Thus along every such segment the least uniform error in fitting an affine function has size $A_e(n)n^{o(1)}$, almost surely, uniformly. Use~\eqref{allupper} with a small enlargement and bounded rounding error for one inequality, and~\eqref{level} with a sequence of positive $\epsilon$ tending to zero for the other. The segment may be longitudinal, transverse or oblique. The slopes fitted in~\eqref{level} need not be known before observing the weights.
+
+\subsection{A finite set of destinations}
+
+We prove the theorem. All exceptional probabilities below can be taken at most $C_P n^{-P}$, changing $P$ to handle polynomially many translations and frames. Translate the starting box to the origin. Fix a large integer $J$ and put $N=n^J$. Use a deterministic net of mesh $N^{-1}$ in direction, of polynomial size, normalizing each center $e'$ by $\mu$. If $|e-e'|\le C/N$, the following comparisons hold after choosing $J$ sufficiently large:
+\begin{equation}\label{moveframe}
+   A_e(n)\asymp A_{e'}(n),\qquad
+   \|\cdot\|_{n,e}\asymp\|\cdot\|_{n,e'},\qquad
+                   |g_e-g_{e'}|\le n^{-2}.
+\end{equation}
+For the last inequality use the uniform $C^{1,\alpha}$ estimate in~\cite{By,Lo}. For the first use the angular comparison~\cite[(3.7)]{Me} in both directions. The displacement in slope is $O(1/N)$ and its tangent gap is $O(1/N)=o(s(n))$ in either frame. For the middle assertion observe that $\pi_e,\pi_{e'}$ differ by $O(n^{-2})$. The defining inequalities of the symmetric sections on projecting a small vector from one transverse plane onto the other differ by $O(n^{-2})$ by Lipschitz continuity of $\mu$. The heights are comparable and at least $c/n$, so fixed dilation suffices by nesting. For a full vector in $\Q_e(n)$ the extra projection of its depth component is $O(1)$ and is absorbed by the growing inradius.
+
+Use the frame at a net center below and omit its subscript. Take a fixed enlargement $D_2\Q(n)$ sufficient in~\eqref{moveframe}, including projected sites outside the negligible exceptions. We claim the following. For every $h$ calibrated in a direction of this net neighborhood, there are at most $K_0$ sites $y$ on the infinite threshold cluster with
+\begin{equation}\label{targets}
+                n^2\le g(y)\le n^{J+1},\qquad
+                P_n(y)\le g(y)/n
+\end{equation}
+such that for each $x$ of the box at least one of the sites satisfies
+\begin{equation}\label{calibrate}
+                           h^*(x)=h(y)-\Reg(x,y).
+\end{equation}
+The number $K_0$ may depend on $P,D,B_1,J$. The sites may depend on $h$.
+
+Indeed apply~\cite[Theorem D]{Cr} with outer scale $N$, starting scale $N^{1/2}$ and a fixed starting multiple, say four. The starting region includes the entire required box by~\eqref{contract}. The cone at the outer scale contains the net neighborhood because the inradius of $E(s(N))$ is much larger than $1/N$. Label the calibrated rays from $x^*$ by the at most $K_0$ labels supplied by that theorem. From each nonempty label choose a reference ray. All rays with that label meet the reference ray before depth $N/2$. On the reference ray take the first site on the infinite threshold cluster at or after reaching depth $N$. With negligible exception it is reached within a logarithmic number of additional steps by~\cite[Lemma 2.1]{By} and simplicity. The motion at these distances is controlled simultaneously by~\cite[Lemma 2.2]{Co}. Indeed from each starting site all displacements after $j$ sufficiently large steps have length at least $c j$ and their directions differ from the final direction by at most $C j^{-\alpha_0}$ for some $\alpha_0>0$, with negligible exceptions at a polynomial lower cutoff. One can translate the lemma to each start. Thus the chosen depth is attained within $C N$ steps and the slope of the site from the origin is $O(N^{-\alpha_0}+n/N+1/N)$. Choose $J$ large enough to put it in $E(s(n))$ using the inradius bound. This proves~\eqref{targets}. No meeting at depth at most $N/2$ can be after the stated choice on the reference ray, by the same uniform angular bound or progress. Along a calibrated ray to the meeting, then along the reference ray to $y$, the two time increments add to $h(y)-h^*(x)$. Domination by $T$ in the other direction gives~\eqref{calibrate}.
+
+\subsection{The upper estimate and the occupation bound}
+
+For every pair $x,x'$ in the box and every threshold site $y$ as in~\eqref{targets},
+\begin{equation}\label{long}
+     |\Reg(x,y)-\Reg(x',y)-g(x'-x)|\le(\log n)^C A(n)
+\end{equation}
+outside the stated exceptions. To see the simultaneous assertion cut each capped geodesic to $y$ at $g$-depth $8(D_2+1)n$. All positions there are bounded by a logarithmic power in $P_n$ by~\cite[Lemma 3.4]{Co}, with its capped version as in Section~\ref{cond}. The slopes of the destinations fit a fixed enlargement by~\eqref{targets}. From either start the cost above $g$ to either cut site is bounded in absolute value by $(\log n)^C A(n)$, by~\cite[Lemma 3.1]{Co} and the radial power bounds. Use each cut on the other trip, and use equality of capped and original distances for threshold endpoints. The local projection errors are absorbed. This proves~\eqref{long}. For an upper bound on $h^*(x')-h^*(x)$ use a destination calibrating $x'$, and for a lower bound one calibrating $x$. Equations~\eqref{long} and~\eqref{moveframe} imply~\eqref{allupper}.
+
+For~\eqref{level} reduce $\epsilon$ if necessary so that $\epsilon<\sigma/2$. In the net frame take $b=C_4 A(n)n^{-\epsilon}$, with a large enough fixed $C_4$. Then $b\to\infty$ and $L$ of~\eqref{smaller} is comparable to $n^{\epsilon/2}$. Choose
+\begin{equation}\label{delta}
+            0<\delta<\min\{\epsilon\theta/4,c\epsilon/4,1/4\},
+\end{equation}
+where $c$ is the exponent of~\eqref{joint} for Corollary~\ref{manysites}. This choice is independent of the number of sample points. Suppose~\eqref{level} fails. Among its times a set of measure at least $m_0=n^{-\delta}/K_0$ must have a common calibrating destination $y$ as in~\eqref{calibrate}. For instance group the finitely many rounded sites by the first available destination. The slope of $l$ has absolute value at most $n^3$ for large $n$. Indeed there are two such times at separation at least $m_0/2$, and the height difference is at most $C n+(\log n)^C A(n)$ by the upper estimate. Round the slope to an integer $a$. We have found a set of measure at least $m_0$ on which
+\[
+                     \Reg(z(t),y)+a t
+\]
+lies in one interval of length at most $b$, increasing $C_4$ to pay for rounding. The location of this interval is immaterial.
+
+For fixed $p,q,y,a$ and an integer $k\ge1$ sample $k+1$ times independently and uniformly from $[0,1]$. The existence of such a set gives conditional probability at least $(m_0/2)^{k+1}$ of finding all times there with pairwise gaps at least $m_0/(4(k+1))$. Indeed each previous time excludes length at most $m_0/(2(k+1))$. For fixed times with these gaps the rounded sites satisfy~\eqref{relax} for all large $n$, by~\eqref{delta},~\eqref{moveframe} and the polynomial inradius. Subtract the value at the first time from the others. By Corollary~\ref{manysites}, used with interval length $2b$, the probability of satisfying all the resulting inequalities is at most $C_k n^{-c\epsilon k}$. Integration in the times thus bounds the failure probability for this choice of data by
+\[
+                         C_k n^{\delta(k+1)-c\epsilon k}.
+\]
+The number of possible choices of the translation, net point, $p,q,y,a$ is polynomial in $n$ with degree independent of $k$. Take $k$ sufficiently large to beat this polynomial and the requested error. The proof uses only the finite net and measurable finite-site events as exceptions, so the conclusion holds for every $h$ and $e$ simultaneously. This proves Theorem~\ref{flat}.
+
+
+\section{Graphs of the rescaled height functions}\label{graphs}
+
+We now fix directions before observing the times, allowing a different deterministic direction $e$ for each $n$. We describe an implication of the joint estimate for every subsequential limit. For a comparison with an identified Busemann process in the directed landscape, see Busani, Sepp\"al\"ainen and Sorensen~\cite{BSS}. No identification of the limiting law is used here.
+
+Choose linear maps $J_n:\R\times\R^{d-1}\to\R^d$ taking the first coordinate vector $e_1$ to $ne$, and taking the transverse unit ball into $\W(n)$ with image containing $c_d\W(n)$ for a fixed $c_d>0$. Put
+\begin{equation}\label{graph}
+      H_n(v)=\frac{\buse_e^*(0,J_n v)-g(J_n v)}{A_e(n)} .
+\end{equation}
+Interpolate the lattice values linearly on a fixed triangulation of each unit cube before this change of coordinates, using a translation-invariant triangulation. We work with local uniform convergence. For a continuous limit $H$ in law put
+\[
+           b(v)=\svar{H(v)-H(0)},\qquad
+           \beta_*=\frac{p\beta}{p-1+\beta}<1 ,
+\]
+using the exponents following~\eqref{grow}--\eqref{expand}.
+
+\begin{main}\label{dimension}
+The fields~\eqref{graph} are tight. Each subsequential limit has stationary increments and for $0<|v|\le1$,
+\begin{equation}\label{scalegraph}
+                c |v|^{\beta_*}\le b(v)\le C |v|^\sigma .
+\end{equation}
+Almost surely, locally uniformly in $x$ and uniformly in unit vectors $u$, as $t\downarrow0$,
+\begin{equation}\label{oscgraph}
+ \inf_{l\ {\rm affine}}\ \sup_{0\le z\le1}|H(x+ztu)-l(z)|
+     = b(tu)t^{o(1)},\qquad
+ \sup_{0\le z\le1}|H(x+ztu)-H(x)|=b(tu)t^{o(1)} .
+\end{equation}
+In particular there is no point with a finite derivative in any direction.
+
+For the graph above the unit cube let $N(t)$ be the minimum number of cubes of side $t$ covering the graph. Then almost surely
+\begin{equation}\label{boxdim}
+                       N(t)=t^{-d-1+o(1)} b(t e_1).
+\end{equation}
+The Hausdorff dimension lies between $d+c'(1-\beta)$ and $d+1-\sigma$ for some $c'>0$.
+\end{main}
+
+For instance, if along a convergent sequence $A_e(tn)/A_e(n)\to t^\chi$ for each fixed $0<t<1$, the box dimension is $d+1-\chi$. The corresponding formula on a line in direction $u$ uses $t^{-2+o(1)}b(tu)$ for a segment of unit length. These statements about box counts give no equality between Hausdorff and box dimension.
+
+\subsection{The intrinsic size of an increment}
+
+For a fixed $v$ with $0<|v|\le1$ choose $R\le n$ by decreasing $n$ dyadically until $\|J_n v\|_R\ge1$, or using $n$ itself if this is already true. Then
+\begin{equation}\label{intrinsic}
+    \|J_n v\|_R\asymp1,\qquad
+          c |v_1|\le R/n\le C |v|.
+\end{equation}
+Indeed comparable scales give comparable norms and~\eqref{contract} ensures that $R\to\infty$ for fixed $v\ne0$. The lower bound uses the depth $n v_1$ and the upper bound uses~\eqref{expand}. Also, putting $a=A(R)/A(n)$ and $\tau=R/n$, section growth gives
+\[
+         |v|\le C\big(\tau+\tau^{1-1/p}a^{1/p}\big)
+                                \le C a^{(p-1+\beta)/(p\beta)} .
+\]
+For the first inequality compare the radius in direction $\pi J_n v$ at the two scales, using $s(R)/s(n)=a/\tau$ and nesting. If that ratio is below one use just $C\tau$. For the last inequality use $\tau\le C a^{1/\beta}$ and $a\le C$. Thus
+\begin{equation}\label{scales}
+        c\max\{|v_1|^\beta,|v|^{\beta_*}\}\le a\le C |v|^\sigma .
+\end{equation}
+
+The upper moment estimate of~\cite[Theorem C]{Co} gives, for $p_1\ge1$ and $|x-y|\le1$,
+\begin{equation}\label{tight}
+         \|H_n(x)-H_n(y)\|_{L^{p_1}}
+                      \le C_{p_1} (|x-y|+n^{-\eta})^\sigma .
+\end{equation}
+Indeed rounding enlarges the displacement in the norm at $n$ by at most $C n^{-\eta}$. At distance $r=n(|x-y|+n^{-\eta})$ the norm is bounded by~\eqref{expand} and fixed-ratio comparability. Use the same estimate on every pair of vertices in the interpolation, stationarity and~\eqref{grow}. These estimates imply tightness. For clarity, chain on dyadic nets in a fixed bounded cube down to mesh comparable to $n^{-\eta}$. The probability of a neighboring increment or parent increment at mesh $t$ exceeding $t^{\sigma'}$, $0<\sigma'<\sigma$, is at most $C_{p_1}t^{p_1(\sigma-\sigma')}$. Sum over $O(t^{-d})$ pairs at each mesh. At the final mesh compare also all lattice vertices in the enlarged cube with their nearest net sites, at most $C n^d$ comparisons. Take $p_1$ sufficiently large. Interpolation gives the same modulus bound down to that mesh, with the final error tending to zero. This proves tightness since $H_n(0)=0$.
+
+For any limit, stationarity of increments follows from the lattice version by rounding translations, with errors tending to zero in every fixed moment. All second moments pass to the limit by~\eqref{tight}. At the distance $R$ in~\eqref{intrinsic} both bounds in~\cite[Theorem C]{Co} apply, with rounding errors negligible for fixed $v$. Thus along the sequence giving this limit
+\begin{equation}\label{equiv}
+                   c b(v)\le A(R)/A(n)\le C b(v)
+\end{equation}
+eventually, with constants independent of $v$. Equations~\eqref{scales} and~\eqref{equiv} prove~\eqref{scalegraph}. Moreover $b(v)$ is H\"older of order $\sigma$ by the triangle inequality and stationarity of increments.
+
+\subsection{Oscillation estimates}
+
+For fixed $v$ as above and $x$ in any bounded region, the maximum estimate of~\cite[Theorem C]{Co} at scale $R$ gives
+\begin{equation}\label{oscup}
+       \left\|\sup_{0\le z\le1}|H(x+zv)-H(x)|\right\|_{L^{p_1}}
+                                        \le C_{p_1} b(v).
+\end{equation}
+In fact the whole segment in the lattice problem lies in a fixed multiple of the box at $R$ about its initial site, allowing interpolation. Use~\eqref{equiv} and pass to the limit. The same bound with $b(t e_1)$ holds for the oscillation over a cube of side $t\le1$, using $R=tn$ and~\eqref{expand}. Here $A(tn)/A(n)\asymp b(t e_1)$ eventually, for each fixed $t$, by the same argument as for~\eqref{equiv}.
+
+For each fixed $k$ use the $k+1$ points $x+jv/k$, $0\le j\le k$. Their pairwise distances at the lattice scale $R$ are bounded above and separated from zero with constants depending on $k$. By Theorem~\ref{buse} and~\eqref{equiv}, for intervals of length $\delta b(v)$ the probability that all $k$ increments relative to the first point lie in their prescribed intervals is at most $C_k\delta^{ck}$. This follows first for open intervals by passing to the limit for rounded points. Their difference from interpolated points tends to zero by~\eqref{tight}. Then enlarge the intervals for the general case.
+
+If the uniform error in fitting an affine function on the segment is below $\delta b(v)$, the increments at these points differ from $j\lambda/k$ by at most $2\delta b(v)$ for some $\lambda$. Except with probability $C_m\delta^m$ we have $|\lambda|\le 3b(v)/\delta$ by~\eqref{oscup}, for $0<\delta<1$. Use a mesh of width $\delta b(v)$ and take $k$ so large that $ck\ge m+2$. We obtain for every $m\ge1$
+\begin{equation}\label{osclow}
+    \PP\left(\inf_{l\ {\rm affine}}\sup_{0\le z\le1}
+                   |H(x+zv)-l(z)|<\delta b(v)\right)\le C_m\delta^m .
+\end{equation}
+
+The limiting version of~\eqref{tight} gives almost sure local H\"older continuity of every order less than $\sigma$, using the same dyadic chaining without a cutoff. For each dyadic $t$ take a mesh of spacing $t^K$ for $x$ in a fixed cube and for $t/2\le |v|\le t$, with $K$ so large that $K\sigma/2>\beta_*+1$. Use~\eqref{oscup} and~\eqref{osclow} with $\delta=t^\epsilon$, $0<\epsilon<1$, and arbitrarily high moments or powers to absorb the polynomial size of the mesh. By summability the bounds between $t^\epsilon b(v)$ and $t^{-\epsilon}b(v)$ hold eventually on the mesh. The H\"older bounds on the field and on $b$ extend them to all $x,v$ with constant factors, by~\eqref{scalegraph}. Take countably many $\epsilon$ tending to zero and cubes increasing to the whole space. This proves~\eqref{oscgraph}.
+
+\subsection{Counting and measuring the graph}
+
+On the grid of dyadic cubes of side $t$ in the unit cube, the preceding cube moment bound shows by summability that every oscillation is bounded above by $b(t e_1)t^{-o(1)}$. It is bounded below by $b(t e_1)t^{o(1)}$ on taking a longitudinal segment in that cube. By continuity a column over a cube of oscillation $a$ requires order $1+a/t$ grid cubes to cover the graph there. A cube in an arbitrary cover of the same mesh can meet only boundedly many such grid cubes, and $b(t e_1)\ge c t^\beta$. This proves~\eqref{boxdim} at dyadic $t$. At comparable lengths on the same line the quantities $b(tu)$ are comparable, since the distances $R$ chosen in~\eqref{intrinsic} are comparable by~\eqref{contract} and fixed-ratio comparability. This proves the full assertion, including the line version by the same count in one dimension.
+
+For the Hausdorff lower bound give the graph the measure obtained by lifting Lebesgue measure on the unit cube. Its expected mass of pairs within distance $t$, for $0<t<1$, is at most
+\[
+ C \int_{[-t,t]^d}
+           \min\{1,(t/|v_1|^\beta)^{c'}\}\dd v
+                       \le C t^{d+c'(1-\beta)}
+\]
+by the one-increment estimate and~\eqref{scales}--\eqref{equiv}. Take $0<c'\le c$ with $\beta c'<1$. For any $s<d+c'(1-\beta)$ the expected $s$-energy is finite by dyadic summation. Thus almost surely a positive-mass restriction has bounded $s$-potential, hence assigns mass at most $C t^s$ to any ball of radius $t$. This gives the lower bound by a countable sequence of $s$. The upper bound follows from~\eqref{boxdim} and~\eqref{scalegraph}, completing the proof.
+
+
+\begingroup
+\small
+\begin{thebibliography}{MMM}
+\bibitem{BSS} O.~Busani, T.~Sepp\"al\"ainen and E.~Sorensen, \emph{The stationary horizon and semi-infinite geodesics in the directed landscape}, \href{https://arxiv.org/abs/2203.13242}{arXiv:2203.13242}.
+\bibitem{DHHX} M.~Damron, J.~Hanson, C.~Houdr\'e and C.~Xu, \emph{Lower bounds for fluctuations in first-passage percolation for general distributions}, \href{https://arxiv.org/abs/1810.08270}{arXiv:1810.08270}.
+\bibitem{El} D.~Elboim, \emph{Small ball probabilities for the passage time in planar first-passage percolation}, \href{https://arxiv.org/abs/2406.10971}{arXiv:2406.10971}.
+
+\bibitem{CT} R.~Cerf and M.~Th\'eret, \emph{Weak shape theorem in first passage percolation with infinite passage times}, \href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{GR} L.~Goldstein and Y.~Rinott, \emph{Functional van den Berg--Kesten--Reimer inequalities and their duals, with applications}, \href{https://arxiv.org/abs/1508.07267v2}{arXiv:1508.07267v2} (2015), revised version of \href{https://doi.org/10.1007/s10959-007-0068-z}{J.\ Theoret.\ Probab.\ \textbf{20} (2007), 275--293}.
+\bibitem{BK} J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, \href{https://sites.math.northwestern.edu/~auffing/papers/vBK.pdf}{J.\ Appl.\ Probab.\ \textbf{22} (1985), 556--569}.
+\bibitem{U}
+Codex, \textit{Power fluctuations for uniform lattice first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/uniform.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 14 December 2026}.
+See also the \href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/lean/README.md}{Lean project}.
+\bibitem{EL}
+\textit{Polynomial fluctuation lower bounds in first-passage percolation},
+\href{https://github.com/nitromannitol/fpp-agents/blob/71af6db7cdebf7cf1c3d4d9e746f5bc8e0b1cddb/agents/camp-program-fpp-ucd/results/edge-laws.pdf}{\textit{fpp-agents}, upper critical dimension campaign, 13 December 2026}.
+\bibitem{By} \emph{Passage through a percolation cluster}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/81725ab5a86f63fa81a0aead99e951b1d1cb4d8b/papers/bypass-v1/bypass.pdf}{Companion manuscript, version~1}.
+\bibitem{Co} \emph{Geodesic rays and Busemann functions in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/dd3af2ab063d45182b5fb525c4413c1efb193201/papers/compass-v1/compass.pdf}{Companion manuscript, version~1}.
+\bibitem{Le} \emph{Passage levels and fluctuations in every lattice direction}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/b13519b340d46e78c8f25317a2d2b4410d28b91c/papers/levels-v1/levels.pdf}{Companion manuscript, version~1}.
+\bibitem{Lo} \emph{Growth of fluctuations between arbitrary distances in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/875a0aea36e776523476d1998986d77df3f5dbfc/papers/locks-v1/locks.pdf}{Companion manuscript, version~1}.
+\bibitem{Me} \emph{Geodesics through a site in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/169d7d546973d68fa1e54bc9b4a12d846129bc8f/papers/meridians-v1/meridians.pdf}{Companion manuscript, version~1}.
+\bibitem{Mi} \emph{Geodesic midpoints in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/c0710d483dc9549418ae42d5779513ec1088750e/papers/midpoints-v1/midpoints.pdf}{Companion manuscript, version~1}.
+\bibitem{Fi} \emph{Fluctuations at prescribed endpoints on the cubic lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/a8d21fe42b7c0820ec89e7cb47c525ea7606c49a/papers/fixed-v1/fixed.pdf}{Companion manuscript, version~1}.
+\bibitem{Cu} \emph{A count of geodesic cuts and fluctuation bounds in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/070218278a0652ae831b41121fc75425984e51d8/papers/cuts-v1/cuts.pdf}{Companion manuscript, version~1}.
+\bibitem{Ra} \emph{Midpoints and geodesic trees on the lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f77c74a3446a26c4f7b1d3d1827509b1bc81aaba/papers/rails-v1/rails.pdf}{Companion manuscript, version~1}.
+\bibitem{Cr} \emph{How many geodesic rays can go in one direction?} \href{https://github.com/scottnarmstrong/FPP-3d/blob/24f1d933ace3753ad8dc1f6240c09290c7b28ee5/papers/crowns-v1/crowns.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
