@@ -2,6 +2,16 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Pivots v1
+
+[Quadratic upper bounds on rescaled limit shapes in first-passage percolation](papers/pivots-v1/pivots.pdf) · [source](papers/pivots-v1/pivots.tex) · [finite checks](checks/pivots.py)
+
+At height $s$, normalize the symmetric tangent section to lie between fixed balls and divide the gap by $s$. [Theorem A](papers/pivots-v1/pivots.pdf#page=2) proposes that each limit as $s$ decreases to zero has locally Lipschitz gradient in every lattice dimension at least three. In the estimate $c\sqrt{u/s}E_s\subset E_u$ one can take the same $c$ over arbitrarily large fixed ranges of height ratios, once the initial height is small enough for that range. The dependence of the initial height on the range matters. This leaves a Lipschitz bound on the gradient of the original chart open.
+
+[Theorem B](papers/pivots-v1/pivots.pdf#page=2) gives the power $2+o(1)$ for the tangent gap in almost every direction of travel, uniformly in the transverse displacement. It also works on every fixed affine slice of the slope chart with its own volume measure. [Theorem C](papers/pivots-v1/pivots.pdf#page=3) gives the numerical fluctuation interval for ordinary solid angle on the cubic lattice. For each fixed lower threshold smaller than $40000/879999$ and a fixed upper threshold strictly below $1/3$, the exceptional set has dimension strictly less than two. On a given one-dimensional slice the lower threshold is $56000/1879999$. [Corollary 2.2](papers/pivots-v1/pivots.pdf#page=7) covers angular power means of sufficiently small positive or negative orders, including the geometric mean.
+
+The response calculation in [Currents](papers/currents-v1/currents.pdf) loses a small power of the trip length. Here [Orchards](papers/orchards-v1/orchards.pdf) lets us work with individual scalar crossing costs. The key is to use the same pair of competing paths for all the observations. The probability of a disjoint pair that comes close again has a summable bound after counting the possible observation times. This controls the errors when the spatial groups of competitors are changed.
+
 ## Orchards v1
 
 [Positions and costs along geodesics in first-passage percolation](papers/orchards-v1/orchards.pdf) · [source](papers/orchards-v1/orchards.tex) · [finite checks](checks/orchards.py)

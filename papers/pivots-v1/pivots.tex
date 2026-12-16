@@ -1,0 +1,1121 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Quadratic upper bounds on rescaled limit shapes in first-passage percolation}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Quadratic upper bounds on rescaled limit shapes}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\allowdisplaybreaks[1]
+
+\setcounter{tocdepth}{1}
+
+\newcommand{\B}{\mathbb B}
+\newcommand{\W}{\mathcal W}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Fp}{\mathcal F}
+\newcommand{\Ind}{\mathbf 1}
+\newcommand{\Cal}{\mathcal C}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\dist}{\mathrm{dist}}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\mean}{\mathop{\mathrm{av}}}
+\newcommand{\bad}{\mathcal B}
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\lk}{\mathsf l}
+\newcommand{\pos}{\mathsf P}
+\newcommand{\vel}{\mathsf v}
+\newcommand{\fil}{\mathsf f}
+\newcommand{\piv}{\mathsf J}
+\begin{center}
+  {\LARGE Quadratic upper bounds on rescaled limit shapes\\[3pt]
+  in first-passage percolation\par}
+\end{center}
+\begin{abstract}
+We study the time constant on $\Z^d$, $d\ge3$, near its tangent planes. Normalize a section of height $s$ to have height one and lie between fixed balls. We give an argument that as $s$ tends to zero every limit of the normalized functions has locally Lipschitz gradient, with uniform bounds. This gives a quadratic power, up to factors smaller than any power, in almost every direction of travel. In dimension three it also gives a lower fluctuation power above $1/22$ and an upper power strictly below $1/3$ in almost every direction. We use results of companion manuscripts. The main estimate measures the change in terminal position when one changes the terminal price in a directed scaling limit.
+\end{abstract}
+\tableofcontents
+
+\section{Sections at small heights}
+
+Give the unoriented edges of the nearest-neighbor lattice $\Z^d$ independent, identically distributed passage times of law $G$ on $[0,\infty]$. With $a=\inf\supp G$, suppose
+\begin{equation}\label{use}
+ d\ge3,\qquad G([0,\infty))>p_c,\qquad
+ G(\{a\})<\begin{cases}p_c&a=0,\\ \vec p_c&a>0.\end{cases}
+\end{equation}
+The thresholds are for bond and oriented bond percolation. Write $T(x,y)$ for passage time. Project $x$ to a nearest site $x^*$ of the infinite cluster of edges with times at most a fixed sufficiently large bound, using lattice distance and lexicographic ties. Write $\ce{\cdot}$ for fixed nearest-site rounding. We use the time constant and fluctuation scale
+\[
+ \mu(x)=\lim_{n\to\infty} n^{-1}\E T(0^*,\ce{nx}^*),\qquad
+ A_e(n)=\sqrt{\Var T(0^*,\ce{ne}^*)}.
+\]
+See Cerf and Th\'eret~\cite{CT} for the shape theorem. We use the differentiability, strict convexity of the unit ball and power bounds of~\cite{Lo}. Put $m=d-1$.
+
+\subsection{The uniform estimate}
+
+At $\mu(e)=1$ write $g=\nabla\mu(e)$, $F(v)=\mu(e+v)-1$ on $\ker g$, and
+\begin{equation}\label{E}
+             E_s=\{v:F(v)+F(-v)\le s\}.
+\end{equation}
+Use $\B$ for the Euclidean unit ball in the space in question. To describe several centers at once take a chart of slopes $f(x)=\mu(1,x)$, $x\in\R^m$. Use permutations and reflections to cover directions by $x\in[-1,1]^m$. Write
+\[
+ f_x(z)=f(x+z)-f(x)-\nabla f(x)\cdot z,\qquad
+ S_x(s)=\{z:f_x(z)+f_x(-z)\le s\}.
+\]
+
+\begin{main}\label{shape}
+There is $c>0$ such that for every $0<\rho<1$ there is $s_0(\rho)>0$ with
+\begin{equation}\label{inner}
+        c\sqrt{u/s}\,E_s\subset E_u
+       \qquad(0<\rho s\le u\le s\le s_0(\rho))
+\end{equation}
+in every direction. The same holds for $S_x$ on compact parts of slope charts. Choose linear isomorphisms $H$ with
+$\ H\B\subset S_x(s)\subset C_0 H\B$ for a fixed $C_0$. For centers in a fixed compact set every locally uniform limit of
+\begin{equation}\label{profile}
+             v\longmapsto s^{-1}f_x(Hv),\qquad s\downarrow0,
+\end{equation}
+has locally Lipschitz gradient. The bounds on each compact set are uniform over these limits. Centers and isomorphisms may vary along the sequence.
+\end{main}
+
+The main point of~\eqref{inner} is that $c$ is independent of $\rho$. The threshold may depend on $\rho$. Thus this statement leaves open a Lipschitz bound for the gradient of $f$ itself. The estimate in~\cite{Cu} allows all $0<u\le s\le s_0$ at the expense of replacing $c\sqrt{u/s}$ by $c_\eps(u/s)^{1/2+\eps}$, for any $\eps>0$. An estimate with that loss would not suffice in the next result.
+
+\subsection{Which directions have quadratic power?}
+
+Let $P$ be any fixed affine $k$-plane in the slope chart, $1\le k\le m$. Put $P_0=P-P$,
+\[
+           L_x(s)=S_x(s)\cap P_0,\qquad
+           e_x=(1,x)/f(x),\qquad A_x(n)=A_{e_x}(n).
+\]
+Use ordinary $k$-dimensional volume on $P$. The almost everywhere assertions refer to this measure. In particular with $k=m$ they apply to almost every direction with respect to solid angle.
+
+\begin{main}\label{travel}
+For every $\eps>0$ there is $B<\infty$ such that at almost every $x$ in $P\cap[-1,1]^m$, for all sufficiently small $s$ and $0<u\le s(\log(1/s))^{-B}$,
+\begin{equation}\label{qpower}
+ (u/s)^{1/2+\eps}L_x(s)\ \subset\ L_x(u)\
+                       \subset\ (u/s)^{1/2-\eps}L_x(s).
+\end{equation}
+In particular
+\begin{equation}\label{shapeex}
+            f_x(z)=|z|^{2+o(1)}
+                \qquad (0\ne z\to0,\ z\in P_0)
+\end{equation}
+almost everywhere. For each fixed $\eta>0$ the set where
+$|z|^{2+\eta}\le f_x(z)\le |z|^{2-\eta}$ fails for arbitrarily small such $z$ has Hausdorff dimension strictly less than $k$.
+\end{main}
+
+The little-oh in~\eqref{shapeex} is uniform over the orientations of $z$ in the slice at each such $x$. Even on a line this allows, for example, a second derivative of zero. It is the power in the estimate that we use below.
+\newpage
+\begin{main}\label{cubic}
+In dimension three put
+\[
+             b_2=\frac{40000}{879999},\qquad
+             b_1=\frac{56000}{1879999}.
+\]
+There is $\delta_0>0$ such that, for each $\gamma<b_k$, at almost every $x$ as above,
+\begin{equation}\label{interval}
+        (N/n)^\gamma\le A_x(N)/A_x(n)
+                    \le (N/n)^{1/3-\delta_0}
+\end{equation}
+eventually for all $N\ge n(\log n)^B$, with $B=B(\gamma)$ sufficiently large. The set where
+\[
+ \liminf_{n\to\infty}\frac{\log A_x(n)}{\log n}<\gamma
+ \quad\text{or}\quad
+ \limsup_{n\to\infty}\frac{\log A_x(n)}{\log n}>1/3-\delta_0
+\]
+has Hausdorff dimension strictly less than $k$.
+\end{main}
+
+The fluctuation bounds of~\cite[Theorem C]{Sk} hold at contact points for almost every supporting normal. The two measures on directions can give very different weights to small sections. Part of the proof here is an estimate on how fast their ratio can decrease. We obtain a moment version in Section~\ref{consequences}.
+
+In the full chart, Theorem~\ref{travel} gives transverse radii $n^{1/2+o(1)}\sqrt{A_x(n)}$ in every coordinate, at almost every slope. By~\cite[Theorem B]{Lo} this gives the lower and upper wandering powers $(1+\chi_-)/2,(1+\chi_+)/2$, with $\chi_-,\chi_+$ the lower and upper powers of $A_x$. See~\cite{Cha} for the relation between the two exponents. The argument does not give existence of a common fluctuation power, or the bounds of Theorem~\ref{cubic} at a prescribed lattice axis.
+
+\subsection{Method}
+
+In a directed limit, start at the origin, allow the traveler to stop anywhere at a fixed time $T$, and pay a credit proportional to the terminal position in one coordinate. A free displacement by one in this coordinate at an intermediate time increases the mean terminal position by exactly one. This follows by translating everything after that time. In~\cite{Cu} the responses to many such displacements were compared by using pairs of paths with nearly equal cost. We use that idea again. For background on displacement and response see~\cite{HF,BD}.
+
+Here we want to use order $T$ intervals of length one. A fixed failure probability at each observation would cost a factor of order $T$ in the sum of mixed terms. We will assign a number to a pair of competitors at each interval, measuring the response of their cost difference. To compare observations a distance $D$ apart we use a description accurate to an arbitrarily high power of $1/D$. The number assigned to the pair must work at \emph{all} these accuracies. We do this by changing descriptions according to the separation of the two paths. The cost of the change in the mixed terms is controlled by how often the paths can approach one another after being disjoint for a long time.
+
+We first prove the geometric consequences, which use only~\eqref{inner} and the prior estimates. The probabilistic argument begins in Section~\ref{fields}. Sections~\ref{local} and~\ref{approach} give the spatial estimates uniform in $T$. Sections~\ref{groups}--\ref{pair} construct the numbers on pairs. Sections~\ref{common} and~\ref{mixed} compare the observations and sum their contributions. The principal inputs from companion manuscripts are the estimates on a directed limit in~\cite{Sk,Cu} and differentiability of the law of an array of costs in~\cite{Or}.
+
+\section{From normalized sections to ordinary directions}\label{consequences}
+
+\subsection{Section estimates}
+
+We assume~\eqref{inner} in this section. We use constants $c,C$ that may change from line to line. Dependence on $G,d$ and on fixed chart enlargements is understood. Write $s_x(n)=A_x(n)/n$. From~\cite[Theorem A]{Lo}, for $N\ge n$ sufficiently large and $0<u\le s$ sufficiently small,
+\begin{align}
+ c(N/n)^\sigma\le A_x(N)/A_x(n)&\le C(N/n)^\beta,\qquad
+                   0<\sigma\le\beta<1,\label{growth}\\
+ c(u/s)^{1/p}S_x(s)\subset S_x(u)&\subset C(u/s)^{1/q}S_x(s),
+                         \qquad 1<p\le q<\infty .\label{nest}
+\end{align}
+The second estimate holds first for $E_s$. To pass to the chart, set $e=e_x$ and use the linear isomorphism
+\[
+           z\longmapsto z'=(0,z)-g(0,z)e.
+\]
+Indeed $f_x(z)=h F(z'/h)$ for $h=g(1,x+z)$ bounded above and away from zero. By the same power estimates and $F(-v)\asymp F(v)$ we have $f_x(z)\asymp F(z')\asymp f_x(-z)$ for small $z$. This proves~\eqref{nest} and transfers~\eqref{inner} with a fixed change of constant. All centered inclusions pass to the slice $P$.
+
+On bounded dilates of $S_x(s)$ the gap $f_x$ is bounded by $Cs$. At any $y\in x+a_0 S_x(s)$, $a_0$ fixed, test the support at $y$ on $y\pm S_x(s)$. This gives
+\[
+  \nabla f(y)-\nabla f(x)\in Cs S_x(s)^\circ,\qquad
+                 S_y(s)\asymp S_x(s).
+\]
+Here the polar is in the space of slopes. For the inclusion $S_x(s)\subset C S_y(s)$ use cancellation of the affine function in the symmetric gap at $y$ and~\eqref{nest}. This puts $x$ in a fixed dilate at $y$ and gives the reverse inclusion. We also use~\cite[Lemma 6.1 and its proof]{Ra}. If fixed dilates of two translated sections at heights $s_x(n),s_y(n)$ meet, their centered sections are comparable and $s_x(n)\asymp s_y(n)$.
+
+To prove the last part of Theorem~\ref{shape}, fix $|v|\le R$ and put $y=x+Hv$. Then $S_y(s)\supset c_R H\B$. For $0<|z|\le c'_R$ apply~\eqref{inner} there with $u=C_R|z|^2s$, taking $C_R$ large. Thus
+\[
+                        f_y(Hz)\le C_R |z|^2s
+\]
+for each such $z$ once $s$ is sufficiently small depending on $|z|$. The functions~\eqref{profile} are locally bounded and locally equicontinuous by convexity. Passing to the limit gives a symmetric second difference at most $2 C_R |z|^2$. Both errors above any supporting affine function are nonnegative, so each satisfies the bound. This implies uniqueness of the support. Comparing the two supports a distance $r$ apart on translates by vectors of length $r$ gives the Lipschitz bound for the gradient.
+
+\subsection{Two measures}
+
+Write $|Q|$ for ordinary $k$-dimensional volume. Put
+\[
+ \nu(Q)=|\nabla_P f(Q)|,\qquad
+ D_x(n)=L_x(s_x(n)),\qquad l_x(n)=|D_x(n)|,\qquad
+ d_x(n)=s_x(n)^k/l_x(n)^2 .
+\]
+The gradient along $P$ is continuous and injective, so $\nu$ is a measure on Borel sets. For each fixed $a_0>0$,
+\begin{equation}\label{vol}
+   \nu(x+a_0D_x(n))\asymp s_x(n)^k/l_x(n).
+\end{equation}
+This is the section estimate of~\cite[\S2]{Sk}. The upper inclusion of the gradient image in a translate of $Cs_x(n)D_x(n)^\circ$ follows as above, now with the polar in $P_0$. For the reverse inclusion minimize $f_x$ minus a linear form in $c s_x(n)D_x(n)^\circ$ on $a_0D_x(n)$. The boundary gap is at least $c_{a_0}s_x(n)$, so the minimum is interior for small enough $c$. The volume of the polar is comparable to $1/l_x(n)$ by linear normalization.
+
+\begin{lemma}\label{negative}
+There is $\theta>0$ such that for every $\eta>0$, $N\ge n\ge C_\eta$, writing
+\[
+  t=\frac{s_x(N)}{s_x(n)},\quad
+  Z=\frac{l_x(N)}{l_x(n)},\quad
+  R_x(n,N)=Zt^{-k/2}=\left(\frac{d_x(n)}{d_x(N)}\right)^{1/2},
+\]
+one has
+\begin{equation}\label{neg}
+ \int_{P\cap[-1,1]^m} R_x(n,N)^\theta\dd x\le C_\eta (N/n)^\eta .
+\end{equation}
+One can multiply the integrand by $A_x(n)^j$ for any fixed real $j$ if the right side is multiplied by the integral of $A_x(n)^j$ over $P\cap[-2,2]^m$, allowing the constant to depend also on $j$.
+\end{lemma}
+
+\begin{proof}
+We construct nested partitions, spelling out the geometry since the eccentricities need not be bounded. Use $n_i=M^i$ with $M$ a large fixed integer. On a closed enlargement of the chart take at each level a maximal disjoint family of translates $x+D_x(n_i)$. A fixed dilation covers the enlargement, by the intersection comparison above. The families are finite. The estimates~\eqref{growth}--\eqref{nest} give, uniformly in $x$,
+\begin{equation}\label{contract}
+      c M^{-C} D_x(n_i)\subset D_x(n_{i+1})
+                       \subset C M^{-c} D_x(n_i) .
+\end{equation}
+
+Assign each finer center to a covering coarser one, giving priority to a center whose translate with factor $1/2$ contains it. For a parent $x$ and child $y$ this gives
+\[
+  y-x\in C D_x(n_i),\qquad D_y(n_{i+1})\subset C M^{-c}D_x(n_i)
+\]
+with constants independent of $M$. Hence each infinite chain has a limit. Its tail following a child lies within $C' M^{-c}D_x(n_i)$ of that child. Every point in the enlargement occurs as a limit, by taking covering centers at arbitrarily fine levels, tracing their ancestors and passing to a subsequence. Assign the point to the first such chain in lexicographic order, with fixed orderings at each level. The sets of possible limits below a given center are compact, so this gives Borel partitions. A cell $Q$ with center $x$ satisfies
+\begin{equation}\label{cell}
+        x+\tfrac14 D_x(n_i)\ \subset\ Q\
+                    \subset\ x+C D_x(n_i)
+\end{equation}
+away from the exterior boundary. Indeed if a chain has its limit in the smaller translate, its level $i$ center has a fixed dilate meeting that of $x$. Their shapes are comparable. The level $i+1$ center is then within the half translate at $x$ by the tail estimate and the choice of $M$. We start sufficiently far down and take only initial cells meeting $[-1,1]^m$. All of these and their descendants, including the translates on the left of~\eqref{cell}, can be taken inside $[-2,2]^m$.
+
+Put $w(Q)=\nu(Q)/|Q|$. By~\eqref{vol} and comparability,
+\begin{equation}\label{weight}
+      w(Q)\asymp d_y(n_i),\qquad A_y(n_i)\asymp A_x(n_i)
+                                 \qquad(y\in Q).
+\end{equation}
+Every child has weight at least $c_0 w(Q)$ by~\eqref{contract} and the power bounds, with $0<c_0<1$. The crucial fact is the following. For any positive integer $b$, once the initial level is sufficiently large depending on $b$,
+\begin{equation}\label{window}
+          w(Q')\le C_* w(Q)
+\end{equation}
+for \emph{every} descendant within $b$ generations, where $C_*$ is independent of $b$. Indeed compare at a common point $y$ by~\eqref{weight}. For height ratios in this range use~\eqref{inner} in $P_0$, since the ratios are bounded below depending on $b$. This gives $l_y(n_{i+h})/l_y(n_i)\ge c(s_y(n_{i+h})/s_y(n_i))^{k/2}$ for $1\le h\le b$, as claimed.
+
+Inside $Q$ stop at the first weight less than $w(Q)/2$, up to generation $b$. At least half the $\nu$-mass remains in the cells that do not stop. By~\eqref{window} these cells occupy at least $1/(2C_*)$ of the ordinary volume. Restart on the stopped cells with their own weights, keeping the original final generation. After $j$ stops the remaining fraction that can have undergone all $j$ stops is at most $(1-1/(2C_*))^j$. Each stop reduces weight by a factor at most $2/c_0$. For a point $y$ in $Q$ write $Q_h(y)$ for its cell $h$ generations down. We have proved
+\begin{equation}\label{moment}
+       \frac1{|Q|}\int_Q
+       \left(\frac{w(Q)}{w(Q_h(y))}\right)^{\theta/2}\dd y
+                       \le C_1\quad (0\le h\le b)
+\end{equation}
+for some $\theta>0,C_1$ independent of $b$.
+
+Iterate~\eqref{moment} over blocks of $b$ generations, including one last shorter block. Choose $b$ large enough that $C_1^{1/b}\le M^\eta$. By~\eqref{weight}, applied only at the two ends of the full comparison, this gives~\eqref{neg} on summing over initial cells. The extra weight is comparable to a constant on each of them. Rounding $n,N$ to powers of $M$ costs bounded factors by~\eqref{growth}--\eqref{nest}.
+\end{proof}
+
+\subsection{Consequences of the moment bound}
+
+\begin{proof}[Proof of Theorem~\ref{travel}]
+For every $\zeta>0$ the set where $R_x(n,N)>(N/n)^\zeta$ has volume at most $C_\zeta (N/n)^{-\theta\zeta/2}$ by Lemma~\ref{negative}. We use $\eta=\theta\zeta/2$. For dyadic $n=2^i$, $N=2^{i+j}$, these bounds are summable over $2^j\ge i^{B_0}$, $i$ large, if $B_0$ is sufficiently large. Thus almost everywhere, writing $H=N/n$, we have
+\begin{equation}\label{volume}
+             Z\le C H^\zeta t^{k/2}
+\end{equation}
+throughout this range eventually. We may round either distance within a fixed factor, increasing $B_0$ if necessary.
+
+By~\cite[Theorem A]{Cu}, equivalently by iterating~\eqref{inner} with a sufficiently small fixed height ratio, for any $\zeta>0$
+\[
+       D_x(N)\supset c_\zeta H^{-\zeta}\sqrt{t}\,D_x(n).
+\]
+Indeed $t$ is between $cH^{\sigma-1}$ and $CH^{\beta-1}$ by~\eqref{growth}. In coordinates normalizing $D_x(n)$ between fixed balls, take the convex hull of this inner ball at $N$ and any point of $D_x(N)$. Its volume and~\eqref{volume} give the outer inclusion
+\[
+             D_x(N)\subset C_\zeta H^{k\zeta}\sqrt{t}\, D_x(n).
+\]
+Take first downward crossings of $s,u$ by $s_x(2^i)$, starting from a fixed sufficiently large $i$. Successive heights are comparable, $i\asymp\log(1/s)$ at the first crossing of $s$, and $N/n\ge c(s/u)^{1/(1-\sigma)}$. Thus for $B$ large enough the comparisons apply. Since $H\le C(s/u)^{1/(1-\beta)}$, taking $\zeta$ sufficiently small proves~\eqref{qpower}. Fixing a small initial height and using $f_x(z)\asymp f_x(-z)$ gives~\eqref{shapeex} by inversion, using a countable sequence of exponents.
+
+For the dimension assertion, fix the starting level $i$ in the partition proof, sufficiently large, and take final level $i+h$. The cells of that level meeting $\{R_x(n_i,n_{i+h})>M^{\zeta h}\}$ have total volume at most $C_\zeta M^{-\theta\zeta h/2}$ by~\eqref{weight} and~\eqref{neg}. For cells meeting the chart one can use the proof on the fixed enlargement. By~\eqref{nest},~\eqref{growth} and~\eqref{cell} the core of each cell contains a ball of radius $r_h=c_i M^{-C h}$. Each cell can be covered by at most $C|Q|r_h^{-k}$ balls of radius $r_h$, as follows by packing in its convex outer body enlarged by $r_h$. Therefore the upper limit of these exceptional cells has dimension at most $k-c\zeta$ for small $\zeta$. Outside it the two inclusions above hold from the fixed initial level for every large $h$. Interpolation and inversion give the stated bounds for any assigned $\eta>0$ by first taking $\zeta$ small enough.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cubic}]
+Set $H=N/n$ and $Y=A_x(N)/A_x(n)$, so $t=Y/H$. The two estimates we use are
+\begin{align}
+       Z&\ge c(Y^2 H^{\delta-1})^k,\label{plus}\\
+       Z Y^{P_b}&\ge c_\eps H^{b-1-\eps},\label{minus}\\[-6pt]
+       (b,P_b)&=
+       \begin{cases}(19/10,93/2-1/40000)& k=1,\\
+                      (1,21-1/40000)& k=2.
+       \end{cases}\notag
+\end{align}
+For~\eqref{plus} use~\cite[Theorem A]{Sk} in the form
+$n E_{s_x(n)}\subset C H^{-\delta}Y^{-2}N E_{s_x(N)}$, transfer to the chart and intersect with $P_0$. For~\eqref{minus} use~\cite[Theorem C]{Lo} with the full area ratio in place of $Z$. That ratio is at most $CZ$. For $k=1$ normalize the larger section between fixed balls and use that no chord of the smaller symmetric body parallel to the line is longer than its central chord. This is the comparison in~\cite[\S2]{Sk}.
+
+In terms of $R=R_x(n,N)$ we have
+\begin{equation}\label{XY}
+       Y^{3k}\le C H^{k(1-2\delta)}R^2,\qquad
+       Y^{-(P_b+k/2)}\le C_\eps H^{1-b-k/2+\eps}R .
+\end{equation}
+The quotient $(b-1+k/2)/(P_b+k/2)$ is $b_k$. Take $\delta_0=\delta/2$, decreasing $\delta$ if necessary. Use~\eqref{volume} with sufficiently small $\zeta,\eps$ and strict margins in the exponents. This gives~\eqref{interval}. Applying~\eqref{XY} from a fixed starting level outside the exceptional cells in the dimension argument proves the last assertion.
+\end{proof}
+
+Here is a version for averages. Normalize solid angle on directions to have total mass one, writing it as $\dd x$ and identifying directions with $e_x$. For $j\ne0$ put $\mathcal M_j(n)=(\int A_x(n)^j\dd x)^{1/j}$, and use the geometric mean at zero.
+
+\begin{corollary}\label{means}
+For some $j_0>0$ in dimension three, for $|j|\le j_0$ and each $\gamma<b_2$,
+\begin{equation}\label{meansb}
+ c_{\gamma,j}H^\gamma\le\frac{\mathcal M_j(N)}{\mathcal M_j(n)}
+                \le C_{\gamma,j} H^{1/3-\delta_0}
+                       \qquad(N\ge n\ge C_{\gamma,j}).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Choose $j_0$ small enough that the powers of $R$ used in bounding $Y^{j_0}$ and $Y^{-j_0}$ in~\eqref{XY} are at most $\theta$. Under the probability measure proportional to $A_x(n)^j\dd x$, the expectation of $R^\theta$ is at most $C_{\eta,j}H^\eta$ for every $\eta>0$ by the weighted version of Lemma~\ref{negative}, summing over charts. For the full section the ratios $R$ are comparable on overlaps by the tangent-space comparison. Apply~\eqref{XY} with $\eta,\eps$ sufficiently small to bound the power means of $Y$ of orders $-j_0$ from below and $j_0$ from above under this probability. The power mean of order $j$ lies between them and equals the ratio in~\eqref{meansb}.
+\end{proof}
+
+\section{The response estimate}\label{fields}
+
+\subsection{Units in a directed limit}
+
+Only~\eqref{inner} for $E_s$ remains to be proved. Here are the inputs on scaling limits, taken from~\cite[\S\S3--4]{Sk} and~\cite[\S\S2--3]{Cu}. For fixed $e$ abbreviate $A_e$ to $A$. Put $s_n=A(n)/n$, $\W(n)=n E_{s_n}$, and take linear isomorphisms $M_n:\R^m\to\ker g$ with
+\[
+                 M_n\B\subset\W(n)\subset C M_n\B .
+\]
+Use time $g(x)/n$, position $M_n^{-1}(x-g(x)e)$, and costs centered by subtracting the change of depth in lattice units and dividing by $A(n)$. From every sequence of directions and $n\to\infty$ we can extract a directed limit, using the capped times of~\cite[\S3]{Sk}. In this limit the following data are available at all positive dyadic rational $r$,
+\[
+   u_r=\lim A(rn)/A(n),\qquad B_r=\lim M_n^{-1}M_{rn},\qquad
+   f_\infty(z)=\lim n F(M_n z/n)/A(n).
+\]
+Use $r,B_r,u_r$ as time, space and cost units and write $|x|_r=|B_r^{-1}x|$. In estimates we may round scales to powers of two. We have $u_1=1$, $B_1=I$ and for $s\ge r$,
+\begin{align}
+ c(s/r)^\sigma\le u_s/u_r&\le C(s/r)^\beta,\label{units1}\\
+ \|B_s^{-1}B_r\|&\le C(r/s)^\lambda,\qquad
+ \|B_r^{-1}B_s\|\le C(s/r)^{1-\lambda}\label{units2}
+\end{align}
+for some $\lambda>0$. Every change to another such frame gives a normalized limit with the same estimates.
+
+Write $\D_{a,b}(x,y)$ for the continuous minimum action between $(a,x),(b,y)$ with $a<b$. The field is stationary in time and space, with independent data on time intervals with disjoint interiors. The action of a continuous path is the supremum of sums of $\D$ over finite partitions, and is additive. We use spatial independence of path data on closed cylinders at positive spatial distance from one another~\cite[Lemma 3.2]{Sk}. Thus one can couple to independent unrestricted fields, one per cylinder, agreeing on the actions of all paths confined to that cylinder. Throughout we use the conditional law of the whole field given the confined data in making such extensions. We can do this independently on the two halves of a time interval. The confined data can be taken to be the compact sublevels of action on bounded path sets at rational action thresholds as in~\cite{Sk}, using time rescaling on each half. We allow probability completions in taking projections and conditional laws.
+
+In a frame at $r$ the deterministic cost at time length $l$ and displacement $z$ is
+$K_l(z)=l f_r(z/l)$ with $f_r(v)=r f_\infty(B_rv/r)/u_r$. Uniformly in such frames
+\begin{align}
+ c\min(|v|^p,|v|^q)&\le f_r(v)\le C\max(|v|^p,|v|^q),\label{shape0}\\
+ |\D_{a,a+l}(x,y)-K_l(y-x)|
+   &\le U l^\alpha (1+\log(2+|x|+|y|))^C(1+K_l(y-x))^\xi .
+   \label{err}
+\end{align}
+Here $U$ is common to all chords of a prescribed unit interval, $\PP(U>t)\le C\exp(-ct^c)$, $\alpha>0$ and $0<\xi<1$. We also use the halving inequality of~\cite[(2.5)]{Cu}, which we recall below.
+
+
+\subsection{The terminal price}
+
+From now on $T$ denotes a large power of two in the limiting problem. Fix a unit vector $v$ and put $w=|B_T^{\mathsf t}v|$. We will prove
+\begin{equation}\label{goal}
+                              w^2\ge c T u_T .
+\end{equation}
+We explain now why this suffices. Minimize over $v$ and use compactness at each fixed $T$. It gives
+\[
+  \|M_{Tn}^{-1}M_n\|\le C T^{-1/2}\sqrt{A(n)/A(Tn)}
+\]
+for all sufficiently large $n$ depending on $T$, uniformly in direction. Thus~\eqref{inner} holds at $s_n,s_{Tn}$ with a constant independent of $T$, whenever $s_{Tn}\le s_n$. For $u/s\ge\rho$ use first downward crossings by the dyadic sequence $s_n$. The dyadic distance ratio is bounded in terms of $\rho$ by~\eqref{growth}, so there are only finitely many $T$ to consider. Crossings at the same distance and all bounded changes in height are covered by~\eqref{nest} for $E_s$. This proves the reduction.
+
+Take a random grid $\nu_0+\Z^m$ with uniform phase in a unit cube and independent tolls $U_y$ with a smooth density supported in $[0,1]$. These data and the field are independent. Set
+\begin{equation}\label{price}
+ F_t=\min_{y\in\nu_0+\Z^m}\{\D_{0,T}(0,y)+U_y-t v\cdot y\},\qquad
+ |t|\le u_T/w,\qquad Y=v\cdot y_t ,
+\end{equation}
+where $y_t$ is the winning point. A path's cost includes its terminal price, and its \emph{slack} is its cost less the minimum. The slack on any subinterval for its own endpoints is no larger. At fixed $t$ the winning point is almost surely unique. The largest $|y|_T$ for any terminal of a path of slack at most one, uniformly in $t$, has a uniform stretched exponential tail by~\eqref{shape0}--\eqref{err}. Compare with a grid point near zero, observing that $|tv\cdot y|\le u_T |y|_T$. Cutting at maximum displacement gives the corresponding bound for positions along these paths. We will also use this experiment after deleting one or two unit intervals and joining at the deletion faces. The duration then becomes $T-1$ or $T-2$, with the same price and estimates. The new field has the ordinary law by stationarity, time independence and composition.
+
+A jump $b$ at a fixed time means one free displacement by $bv$ at that time. The laws of the minimum and terminal coordinate become jointly those of
+\begin{equation}\label{ward}
+                         (F_t-tb,\ Y+b)
+\end{equation}
+by translating all later layers, grid and tolls. For boundedness we observe $\varphi(Y)=w\arctan(Y/w)$. Thus
+\begin{equation}\label{slope}
+      |\varphi|\le 2w,\quad 0<\varphi'\le1,\qquad
+                               \E\varphi'(Y)\ge c .
+\end{equation}
+
+\subsection{One pair for all intervals}
+
+Take unit intervals $[s_i,s_i+1]$ in the middle third of the trip, with $s_i$ the multiples of three there and both ends in that third. There are $n_0\asymp T$ of them. With no jumps take paths $P,Q$ of slack at most $\tau$, $0<\tau<1$, maximizing
+\[
+           \max_{s\in\{s_1,\dots,s_{n_0},T\}}|P(s)-Q(s)|.
+\]
+We call paths of this slack contenders. We may choose a pair measurably, using compact sublevels of action from~\cite[\S3]{Sk}. In fact one can maximize over positions at the indicated times and then join by minimizing paths using a countable dense refinement. Write
+\[
+ X_0=\varphi(v\cdot P(T))-\varphi(v\cdot Q(T)),\qquad
+        [U,V]_\tau=\frac{\E(U V)}{2\tau}.
+\]
+We will construct antisymmetric functions $X_i=X_i(P,Q)$, one for each interval, satisfying
+\begin{align}
+ \limsup_{\tau\downarrow0}\sum_i [X_i,X_i]_\tau &\le CT,\label{diaggoal}\\
+ \limsup_{\tau\downarrow0}\sum_{i\ne j}|[X_i,X_j]_\tau| &\le CT,\label{offgoal}\\
+ \liminf_{\tau\downarrow0} -\sum_i[X_i,X_0]_\tau &\ge cT .\label{termgoal}
+\end{align}
+We always send $\tau$ to zero at fixed $T,t$. All three estimates have constants independent of $t$. By Cauchy--Schwarz these imply $\liminf_{\tau\downarrow0}[X_0,X_0]_\tau\ge cT$ for each $t$.
+
+For completeness,
+\begin{equation}\label{priceint}
+          \limsup_{\tau\downarrow0}\mean_t [X_0,X_0]_\tau
+                                 \le C w^2/u_T ,
+\end{equation}
+where the average is uniform over~\eqref{price}. Indeed for a fixed sample take the lower envelope of the affine functions of $t$ in~\eqref{price}. Only finitely many sites can come within one of the minimum. Their number and positions have moments of every order at fixed $T$. Almost surely there are only ordinary two-line switches and none at the two fixed endpoints, by the toll densities. At a switch the coordinate increases, say by $a>0$. For small enough $\tau$ the two sites can both compete only within distance $\tau/a$ of the switch. Their observation difference is at most $a$. Thus the upper limit of the integral of $X_0^2/(2\tau)$ is at most the sum of the increases, of expectation at most $Cw$. For domination sum $|v\cdot(y-y')|$ over all pairs of candidate sites, by the same two-line calculation whether or not they give a switch. This proves~\eqref{priceint}. Fatou's lemma now gives~\eqref{goal}.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.72cm,>=Latex]
+ \foreach \x/\lab in {2/i,8/j}{
+   \fill[shell] (\x-.5,-2) rectangle(\x+.5,2);
+   \node[above] at (\x,2){$\lab$};}
+ \draw[level,dashed] (5,-2)--(5,2);
+ \node[below] at (5,-2){cut};
+ \draw[thick,outward] (0,0)..controls (.7,1) and (1,.6)..(1.7,.45)
+   ..controls (3.4,.15) and (3.4,1.9)..(5,1.5)
+   ..controls (6.6,1.1) and (6.5,.9)..(8,.8)
+   ..controls (9.1,.72) and (9.5,1.4)..(10.3,1.4);
+ \draw[thick,inward] (0,0)..controls (.7,1) and (1,.6)..(1.7,.45)
+   ..controls (3.4,-.17) and (3.3,-1.7)..(5,-1.4)
+   ..controls (6.3,-1.15) and (6.9,-.3)..(8,-.8)
+   ..controls (9,-1.25) and (9.3,-1.8)..(10.3,-1.7);
+ \foreach \x/\y in {0/0,10.3/1.4,10.3/-1.7}{\fill (\x,\y) circle(1.7pt);}
+ \node[right] at (10.3,1.4){$y$};
+ \node[right] at (10.3,-1.7){$y'$};
+ \draw[<->,level] (2.5,-1.95)--node[fill=white]{$D-1$}(7.5,-1.95);
+\end{tikzpicture}
+\caption{A single pair supplies every entry in the form. Here the paths are close at $i$ and separate toward $j$. For a fixed cut one can count the possible times $i$ at which a close pair can stay disjoint up to the cut. In the figure $D=s_j-s_i$.}
+\end{figure}
+
+\subsection{Conventions for estimates}
+
+Write $\lk(R)=\log(2+R)$. A logarithmic bound at $R$ means at most $C\lk(R)^C$. A negligible probability at $R$ is bounded by $C_P R^{-P}$ for every fixed $P$. For bounds needed to only one accuracy we specify that accuracy. We can take a union over polynomially many tests with negligible errors. Our estimates will use $R$ that may be arbitrarily small compared with $T$, and the constants in these conventions are independent of $T$. Exponents for logarithmic bounds can increase when an estimate is used a fixed number of times.
+
+We will need scalar crossings. In any normalized frame minimize across one time unit with separate fixed continuous prices on compact sets in one ball of radius $\lk(R)^H$, $H$ fixed. For the resulting density $p$ and distribution function $F$ we use, for every $\epsilon>0$ and $N<\infty$,
+\begin{align}
+       \|p\|_\infty &\le C R^\epsilon,\label{density}\\
+ (C R^\epsilon)^{-1} \min(F,1-F)-C_N R^{-N}
+       &\le p\le C R^\epsilon \min(F,1-F)+C_N R^{-N}.\label{hazard}
+\end{align}
+These are~\cite[Proposition 5.1]{Cu}. They are uniform in the prices. In particular a pair of independent such crossings cannot tie. We use both orders of the inequality. The upper bound controls the number of near competitors. The lower bound will control how fast a cost quantile moves under a displacement.
+
+
+\section{Positions near one cut}\label{local}
+
+At an interior time $a$ let $L(x),R_+(x)$ be the minimum cost up to $x$ and the remaining minimum from $x$, respectively. Include the terminal price in $R_+$. Write
+\[
+             G(x)=L(x)+R_+(x),\qquad g_*=\min G,\qquad
+             \Cal A(b)=\{x:G(x)\le g_*+b\}.
+\]
+Interior times here are at least a fixed positive fraction of $T$ from either end. Allow any of the three durations in Section~\ref{fields}. All statements below are uniform for these experiments.
+
+\subsection{Local estimates on a polynomial range}
+
+We recall the following form of the local bounds of~\cite[\S3.1]{Cu}. For a time range of length polynomial in $S$, the estimates~\eqref{err} hold with logarithmic coefficients at $S$ in all frames at dyadic scales between one and the length of the range, centered anywhere in a polynomial spatial range, except with negligible probability at $S$. Use translated unit nets at each scale, with a bounded overlap in time. When the monitored regions have been selected independently of the field being tested, the same statement applies on a polynomial number of such regions regardless of their centers.
+
+In such a range consider a path on a time interval of length $M\ge r\ge1$, with displacement logarithmic in units at $M$ and slack at most $u_r\lk(S)^b$ between its own endpoints. It moves by at most $\lk(S)^C$ in $|\cdot|_r$ over lengths at most $C_0 r$, and has absolute action at most $u_r\lk(S)^C$ on those lengths. This includes intervals up to either end. The constants can depend on $b,C_0$ and the initial logarithmic displacement exponent. The dependence on the latter drops out when $M/r\ge S^c$ for fixed $c>0$.
+
+Here are details of this last uniformity. First cut at a point of maximum displacement to get a logarithmic bound in units at $M$ throughout the trip from~\eqref{shape0}--\eqref{err}. Work from any chosen point toward the more distant end, or from the other point of a short segment toward the opposite end if needed. Let $K_l$ denote the deterministic cost for displacement up to length $l$, in the original cost units. Write $B$ for the sum for its halves. At $l\ge r$ the bounds~\eqref{err}, used in a comparable frame, and the slack give
+\[
+  B-K_l\le \gamma K_l+C_\gamma u_l\lk(S)^{C_b}.
+\]
+For the error use $a^\xi\le \gamma' a+C_{\gamma'}$ on absorbing the two half costs. The logarithm of the polynomial range costs only a fixed logarithmic power independent of its polynomial degree. The convexity estimate~\cite[(2.5)]{Cu} gives
+\[
+    K_{l/2}\le (1+\theta)K_l/2+C_\theta(B-K_l).
+\]
+Choose $\theta$ then $\gamma$ so the coefficient of $K_l$ is below $2^{-b'}$ for $\beta<b'<1$. Halving from a length comparable to $M$ gives at $r$, up to fixed factors in the length,
+\begin{equation}\label{halving}
+       K_r/u_r\le C\lk(S)^{C_b}
+                       +C(r/M)^{b'-\beta}\lk(S)^{C_{\rm init}} .
+\end{equation}
+A cut at an intermediate position gives the motion and action bounds also on shorter portions there. The same proof in reversed time uses the reversed deterministic cost. For a terminal problem with $T$ polynomial in $S$ and $r\le T$, the absolute position and action bounds at $T$ follow first by comparison with the nearest grid point. One can then use the path's actual endpoints.
+
+We also use unit-distance oscillation bounds for $L,R_+$. For $T$ polynomial in $S$ and $|x|_T$ logarithmic at $S$, the optimal prefix and suffix at $x$ have logarithmic motion on the last and first unit, respectively. For the suffix compare first with a terminal point close to $x$. To move $x$ by one, reconnect to the same point one unit away in time using~\eqref{err}. Doing this in both directions gives logarithmic oscillation. The exponent in this bound can be fixed independently of the logarithmic position exponent if $T$ is at least a positive power of $S$, by~\eqref{halving}.
+
+\subsection{Packing by independent tests}
+
+We give the elementary counting estimate used to localize. Let $r\asymp S^{1+\omega}$, $0<\omega<1$, and take a polynomial number of tiles at the cut, of unit side in $|\cdot|_r$. Assume the interval $[a-r,a]$ fits. The tiles may be selected using its time exterior and independent randomness. For each tile take the minimum over positions in it at $a$ and in its logarithmic enlargement at $a-r$, using the exterior prices on both ends. In a family of tiles mutually separated by a sufficiently large logarithmic distance in $|\cdot|_r$, the values may be taken conditionally independent up to negligible probability at $S$. Indeed all unrestricted optimizing chords between the indicated endpoint sets stay in a logarithmic enlargement by~\eqref{shape0}--\eqref{err}, in the actual field and independent extensions of the confined data. This only uses the endpoint sets. The logarithmic separation can be taken larger than the confinement bound.
+
+For such an independent list of values, in units at $r$, let $F_i,p_i$ be the distribution functions and densities. Put
+\[
+         b=u_S\lk(S)^D/u_r\le S^{-\sigma\omega/2}
+\]
+for large $S$ and fixed $D$. Integrating~\eqref{hazard} or using the elementary differential inequality for $F_i$ gives
+\[
+ F_i(x+b)-F_i(x)\le C S^{-c}F_i(x)+C_N S^{-N}
+\]
+for $c>0$ depending on $\omega$ and arbitrary $N$. The probability that at least $k$ values are within $b$ of the least one is at most
+\begin{equation}\label{many}
+                       C_k S^{-c(k-1)}+C_N S^{-N}.
+\end{equation}
+To see this integrate over the winning value $x$ and sum over $k-1$ further indices. Write $H(x)=\sum F_i(x)$. The remaining survival probabilities have product at most $\exp(k-H(x))$. The main terms are thus bounded by
+\[
+ C_k S^{-c(k-1)}\int H(x)^{k-1}\exp(-H(x))\dd H(x).
+\]
+The errors cost only a polynomial factor for fixed $k$, absorbed by increasing $N$.
+
+Suppose that every tile visited by a path of slack at most $u_S\lk(S)^D$ gives a test value within this slack of the global minimum. Every test gives at least that minimum. Hence~\eqref{many} controls visits to $k$ mutually separated tiles. To avoid a cost for all choices of a separated family, thin the tiles using fresh independent uniform marks. Keep a tile if its mark is least in its logarithmic neighborhood, using the required separation as radius. Any specified $k$ with disjoint neighborhoods are kept with probability at least $\lk(S)^{-Ck}$. Choose witnesses before thinning. For the upper bound condition on the marks before coupling the independent fields. This gives~\eqref{many} with a logarithmic factor and twice the separation. Any failure of the stated implication for visits can be charged beforehand. In particular with any prescribed power accuracy the visited positions lie in a bounded number of logarithmic balls in $|\cdot|_r$.
+
+\subsection{Removing dependence on the trip length}
+
+\begin{lemma}\label{locallem}
+Fix $D,C_0>0$. For $1\ll S\le T$ the following estimates hold at the cut.
+\begin{enumerate}
+\item Paths with slack at most $u_S\lk(S)^D$ have logarithmic motion at $S$ in $|\cdot|_S$ and logarithmic absolute action in units $u_S$ on the interval within $C_0 S$ of the cut, intersected with the trip.
+\item For every $\eta>0$ the set $\Cal A(u_S\lk(S)^D)$ is covered by at most $S^\eta$ balls of unit radius in $|\cdot|_S$.
+\end{enumerate}
+Both failures have negligible probability at $S$. In part 1 with slack at most $u_S$, the logarithmic exponents may be fixed independently of $D$.
+\end{lemma}
+
+\begin{proof}
+We first propagate a weaker cover. Take $S$ dyadic and $S\le T^{1/8}$. For any prescribed $P$ require a cover of $\Cal A(u_S\lk(S)^D)$ by $K_P$ balls of unit radius in $|\cdot|_{S^2}$. Require also the motion and action bounds for slack $u_S$ within $S$ of the cut. In this induction take $D$ large enough to cover the repair below, increasing it to include any originally requested $D$.
+
+Set $M=S^{16}$. When $M>T^{1/8}$ the time range is polynomial in $S$. The bounds of the first subsection hold simultaneously on a polynomial spatial range covering the possible paths, with negligible errors. At $r\asymp S^{3/2}$ all paths under consideration have slack at most $u_r$. Their positions at $a-r$ are in the required logarithmic enlargements. Apply~\eqref{many} to the polynomial range of tiles. For $k$ large enough this gives the desired cover, since a logarithmic ball at $r$ fits in a unit ball at $S^2$ by~\eqref{units2}.
+
+When $M\le T^{1/8}$ use the induction assertion at $M$ and replace $[a-M,a+M]$ by an independent sample. Call the resulting trip the reference trip. Use the induction assertion also in the reference. In both directions one can repair any path of slack at most $u_M$ in the other field, keeping its positions at the ends and the cut, for an increase of at most
+\begin{equation}\label{repairM}
+                           u_M\lk(M)^{C_1}.
+\end{equation}
+Indeed use the two direct chords in the other field. The endpoint positions have logarithmic displacement at $M$ by the induction assertion. To test the fresh coefficients in~\eqref{err} use the old cover, which lies in $K_P$ balls of polynomial radius in $M$ and is independent of the fresh interval. Repeat in reverse. No conditioning on simultaneous success is needed. The exponent for the repair depends only on the exponent for motion with slack $u_M$ and the fixed field bounds. In particular the two minima differ by at most~\eqref{repairM}. Choose $D>C_1+2$. Then all actual paths of slack at most $u_M$ have their cut positions in the reference cover.
+
+Now use just the reference cover for monitoring the \emph{actual} interval. Its enlargement by any fixed polynomial in $M$ can be tested using the first subsection, with negligible errors at $S$, by independence. Every actual path being studied has endpoints at $a\pm M$ in this enlargement, with logarithmic displacement in $|\cdot|_M$. Apply~\eqref{halving} on this interval. At $S$ with slack $u_S$ the term with $C_{\rm init}$ is bounded for large $S$ regardless of the initial logarithmic exponent, since $M/S=S^{15}$. We can therefore choose the motion and action exponents of the induction assertion first, and then $C_1,D$. The same argument controls motion at $r\asymp S^{3/2}$ with slack $u_r$. The tests for~\eqref{many} use a polynomial list of tiles from the reference cover and the actual time exterior of $[a-r,a]$. These data are independent of that interval. Applying~\eqref{many} proves the cover at $S$. The number $K_P$ can be chosen once for both cases. The estimate~\eqref{many} is independent of the list length in the main term. Take $k$ large for error $O(S^{-P-2})$ and absorb the fixed $K_P$ in polynomial counts before choosing the other accuracies.
+
+For example, bounding the failure probability in the induction by $S^{-P}$ costs at most $2M^{-P}+O(S^{-P-2})$ at the next step. This proves the assertion down to a fixed sufficiently large scale. With this weaker cover available, repeat the argument at $S$ using $r\asymp S^{1+\omega}$ with $\omega>0$ arbitrarily small. The bounds on motion at $S$ now include slack $u_S\lk(S)^D$ and any fixed $C_0$. The logarithmic balls at $r$ cost at most $C S^{m\omega}\lk(S)^C$ unit balls at $S$ each by~\eqref{units2}. Take $m\omega<\eta$. In the base case $S>T^{1/8}$ use the same polynomial-range proof if $r$ fits with a fixed interior margin. Otherwise $T\le C S^{1+\omega}$ and the initial bound in $|\cdot|_T$ already gives the cover. Rounding $S$ to a dyadic scale and enlarging logarithmic factors gives the full statement.
+\end{proof}
+
+
+\subsection{Consequences at unit scale}
+
+Here and below take $2\le R\le T^{K}$ for an arbitrary fixed $K$. Write $\Cal A_R=\Cal A(\lk(R)^H)$ for any fixed $H$.
+
+\begin{lemma}\label{unit}
+The following statements hold at a prescribed interior cut.
+\begin{enumerate}
+\item For every $\eta>0$, except with negligible probability at $R$, $\Cal A_R$ meets at most $R^\eta$ unit tiles. Also
+\begin{equation}\label{two}
+         \PP\{\diam\Cal A_R\ge R^{1/2}\}\le C R^{-c_2}
+\end{equation}
+for a fixed $c_2>0$. Here and below tiles at unit scale are Euclidean cubes with an arbitrary common shift.
+\item On a neighborhood of radius $\lk(R)^{H'}$ of $\Cal A_R$ the oscillations of $L,R_+$ over unit steps are at most $\lk(R)^{C_2}$ except with negligible probability at $R$. The exponent $C_2$ is independent of $H,H'$. For $R\le T^{c_3}$ with sufficiently small $c_3>0$, the same holds within distance $R^2$ of $\Cal A(R^2)$, which meets at most $R^C$ unit tiles with this accuracy.
+\item For fixed $E$ join unit tiles meeting $\Cal A_R$ at distances at most $\lk(R)^E$. Except with negligible probability at $R$, all components have diameter at most $\lk(R)^{C(H,E)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part 1 use the packing proof at $S$ comparable to $R^\omega$ with $\omega$ small, so $S^2\ll T$. For the tile count use Lemma~\ref{locallem} and~\eqref{units2}, taking $\omega$ small depending on $\eta$. For~\eqref{two} take a fixed $\omega$ with $2\omega<1/2$ and $2\omega K<1/2$. Two positions that far apart yield two separated visits at $r\asymp S^{3/2}$ in the proof of the lemma. Use~\eqref{many} with $k=2$. In particular $c_2$ may be taken independent of $H$.
+
+We justify the neighborhood assertion, including how to monitor the coefficients near random centers. Take $U\asymp R^b$ with $b$ large enough that $u_U\ge R^3$ and $B_U\B$ contains the ball of radius $R^3$. Take $M\asymp U^{16}$ with $M\le T^{1/8}$ by choosing $c_3$ small. The proof of Lemma~\ref{locallem} at $U$ supplies a reference cover for monitoring the actual interval $[a-M,a+M]$. Use the estimates of the first subsection on its polynomial enlargements. The failure probability is negligible at $R$. Here one can choose a fresh cover for each accuracy. The conclusion about the actual field has no such choice.
+
+For $x\in\Cal A(R^2)$ move the crossing to any $y$ with $|x-y|\le 2R^2$ by reconnecting over lengths $U$ on both sides. By Lemma~\ref{locallem} and the monitored coefficients this costs at most $u_U\lk(R)^C$. All optimal prefixes and suffixes at $y$, concatenated, thus have slack at most $u_M$. Their positions at $a\pm M$ have logarithmic displacement from $y$ in $|\cdot|_M$ by Lemma~\ref{locallem}. Apply~\eqref{halving} separately to the two optimal portions. Their last and first unit motions and absolute actions are logarithmic at $R$. Reconnecting across these units gives the oscillation by comparison both ways. The tile count follows from Lemma~\ref{locallem} at $U$. For $R>T^{c_3}$ the first assertion of part 2 follows directly from the polynomial-range estimates at positions logarithmic in $|\cdot|_T$ at $T$. Since $R\le T^K$, any of the fixed logarithmic slack and neighborhood powers can be absorbed as in~\eqref{halving}.
+
+For part 3 use a new time length $r$ comparable to $\lk(R)^B$ with large $B$. We give the details to obtain a negligible error at $R$, even though this length is only logarithmic. Use the same polynomial ranges from a reference at $M$ in part 2, or the full polynomial range if $T\le R^{1/c_3}$. They are independent of $[a-r,a]$. By~\eqref{halving}, if $u_r\ge\lk(R)^H$, all paths in question have displacement at most $\lk(R)^b$ in $|\cdot|_r$ over this interval, with $b$ independent of $B$. Test a tiling at $a$ of side $\lk(R)^b$ in this norm by the minima with the initial tile enlarged by twice the side, as in the packing argument. The confinement radius in these units is $\lk(R)^{b'}$ for fixed $b'$ independent of $B$. A visit gives a value within $\lk(R)^H$ of the global minimum. The probability for an independent test to fall in a given interval of length $2\lk(R)^H$ is at most
+\begin{equation}\label{chain}
+             C\lk(R)^{C_4+H}/u_r+O_N(R^{-N})
+\end{equation}
+with $C_4$ independent of $B$.
+
+Here we have used the coarse density bound of~\cite[\S4.1]{Cu}. For clarity, in units at $r$ subdivide into $\asymp\lk(R)^{b''}$ equal steps. By~\eqref{shape0}--\eqref{err} the action of an optimizing crossing between any allowed endpoints is logarithmic in those units. The step count of~\cite[Lemma 3.2]{Cu} then gives some step with bounded displacement in its own units, except with negligible probability at $R$, by choosing $b''$ sufficiently large. We recall this count in Section~\ref{approach}. Enumerate the step and the two unit cubes of its endpoints in step units. There are logarithmically many possibilities with powers independent of $B$. For the realized choice the minimum is the same when restricted to those two cubes. Given that step's time exterior this latter minimum has bounded density in step units by~\eqref{density} on a fixed ball. The conversion costs at most $C\lk(R)^{b''\beta}$, proving~\eqref{chain}.
+
+Group the large tiles into boxes of side comparable to $\lk(R)^{b'+b+2}$ in units at $r$. Color the boxes with a fixed number of colors so the tests from distinct boxes of the same color have disjoint confinement regions with a margin. For large $B$ a chain in the statement visits a connected set of boxes, allowing corner contacts and a bounded enlargement of adjacency. If the set contains $j=\lceil\lk(R)^2\rceil$ boxes, enumerate a connected subset of this size, take its most numerous color and choose one visited tile per box of this color. There are at most $R^C C^j$ connected choices by tracing a tree, and at most $\lk(R)^{Cj}$ choices of tiles. For any one color we can use the independent extensions of the data of the boxes for all the tests, with negligible total error before this enumeration. Condition on one chosen value. The others have to lie within $\lk(R)^H$ of it, so~\eqref{chain} on a fixed positive fraction of $j$ tests beats the count once $B$ is large. This proves part 3 by~\eqref{units2}.
+\end{proof}
+
+\subsection{Inserting a unit interval}\label{inserting}
+
+Consider the trip just described, insert a fresh unit interval at the cut, and allow a jump $b$, $|b|\le1$, at its midpoint. For a path in the new trip write $x,y$ for the positions before and after the unit. The following comparison also specifies where failures can occur.
+
+\begin{lemma}\label{restore}
+Except on a negligible event at $R$, uniformly for $|b|\le1$, the two minima differ by at most $\lk(R)^C$. For paths of slack at most $\lk(R)^H$ in the new problem,
+\begin{equation}\label{rest}
+     |x-y|+G(x)-g_*+G(y)-g_*\le\lk(R)^{C_H}.
+\end{equation}
+Their motion and absolute action within the inserted interval are at most $\lk(R)^{C_H}$. One can delete the interval, keeping either the whole prefix or the whole suffix, with logarithmic resulting slack. Conversely one can insert the interval in any path of logarithmic slack at logarithmic cost, keeping both portions. The exceptional event can be taken to be the union of an exterior event, and, for each good exterior, two events of negligible conditional probability each involving only one half of the new interval.
+\end{lemma}
+
+\begin{proof}
+In the exterior require the bounds of Lemma~\ref{unit} at the dyadic scales from $R$ to $T^{c_3}$, when nonempty, and the original global bounds at $T$. Include scale $R$ itself. At each scale $S\le T^{c_3}$ monitor the two fresh halves separately with~\eqref{err} in unit coordinates about all tiles meeting $\Cal A(S^2)$ and on their $S^2$ neighborhoods. There are polynomially many centers in $S$. Use also global unit estimates at $T$ on a sufficiently large polynomial range and the bound~\eqref{err} with its spatial logarithm for arbitrary positions. These requirements have precisely the stated failure form, by summation. Logarithms at $T$ suffice if $T\le R^{1/c_3}$.
+
+First obtain a rough bound in terms of $\lk(T)$. The inserted cost has a lower bound
+\[
+ c|x-y|^p-C\lk(T)^C(1+\log(2+|x|+|y|))^C
+\]
+by~\eqref{err} in the two halves, cutting at the midpoint and absorbing its position in the deterministic costs. The global bounds at $T$ on prefix and suffix give logarithmic bounds for $|x|_T,|y|_T$ on the indicated paths. Indeed sum the lower bounds from zero to $x$ and from $y$ to the terminal, absorbing its linear credit by the superlinear powers and comparing with a path inserted at a collapsed minimum. Thus the exterior prices have logarithmic oscillations at $T$ over unit steps along the segment $[x,y]$. With $l=|x-y|$, the path costs at least
+\[
+                    G(x)+cl^p-\lk(T)^C(1+l),
+\]
+and the same with $G(y)$. The comparison path uses a direct crossing from a collapsed minimizer to itself of logarithmic cost. This proves~\eqref{rest} with $T$ in place of $R$.
+
+If $R\le T^{c_3}$, take the first dyadic size $S$ above the maximum of $R$, $l$, and the two gaps in~\eqref{rest}, including the lower-end scale. For large $T$ either $S\le T^{c_3}$ or $\lk(T)\le C\lk(R)$. In the former case the same lower and upper comparisons apply with $\lk(S)^C$ by the monitored bounds and part 2 of Lemma~\ref{unit}. Consequently $l$ and the gaps are at most $\lk(S)^{C_H}$. This forces $S\le 2R$ for sufficiently large $R$ up to the rounding convention. The estimates on motion and action follow by cutting within the inserted halves using the same coefficients and the bound on slack. Completing the retained prefix or suffix optimally at the cut costs at most the resulting gap plus the original slack. For insertion at a position of logarithmic slack use the monitored chord from it to itself. This proves the lemma.
+\end{proof}
+
+
+\section{A summable count of approaches}\label{approach}
+
+The fact that the two paths optimize in the \emph{same} problem improves the counting bound of~\cite[Lemma 3.1]{Cu}. Fix a cut $a_0$. Take $s$ on a mesh of spacing at least one with $c_0 D\le s-a_0\le C_0 D$, $D\gg1$, both times interior. For a fixed $H$, let $\bad(s,a_0)$ be the event that there are two paths of slack at most $\lk(D)^H$ with
+\begin{equation}\label{approachdef}
+          |P(s)-Q(s)|\le D^{a_*},\qquad
+          P,Q\ \text{disjoint on }[a_0,s-2].
+\end{equation}
+Use the time-reversed condition for $s<a_0$. Disjoint means no equal positions at the same time. We can replace 2 by any fixed larger constant.
+
+\begin{proposition}\label{count}
+There are $a_*,c_*>0$ independent of $H$ such that
+\begin{equation}\label{sum}
+                    \sum_s\PP(\bad(s,a_0))\le C_H D^{-c_*}.
+\end{equation}
+This holds in all three terminal experiments of Section~\ref{fields}.
+\end{proposition}
+
+\subsection{Disjoint competitors in a window}
+
+First work on a time window of length comparable to $D$, with separate continuous boundary prices on compact sets in a common logarithmic ball in $|\cdot|_D$. They may be arbitrary and are fixed independently of the field on the window. Fix a closed subinterval of length at least $cD$ with a margin of at least $cD$ to each end. For some $\kappa>0$ the probability of two paths of slack at most $u_{D^{1/4}}$ disjoint there is at most
+\begin{equation}\label{rare}
+                                 C D^{-\kappa}.
+\end{equation}
+Constants in this proof are independent of the prices, and $\kappa$ is independent of the fixed logarithmic radius exponent.
+
+To see this take a dyadic $r\asymp D^{1-\zeta}$ with $\zeta>0$ small. Except with negligible probability, all such paths have logarithmic position in $|\cdot|_D$ by their endpoint bounds, and logarithmic motion on $r$-steps in $|\cdot|_r$ by~\eqref{halving}. At a mesh of $r$-steps across the subinterval, use the tile tests of Section~\ref{local} on successive steps. There are at most $D^{C\zeta}$ tests altogether for large $D$, by~\eqref{units2}. Two positions farther apart than the logarithmic confinement bound in $|\cdot|_r$ require two independent values within $u_{D^{1/4}}$ of one another, up to negligible errors. Their probability for any one pair is at most $C D^{\sigma/8}u_{D^{1/4}}/u_r$ by~\eqref{density}. Choose $\zeta$ small. The union bound and motion on each step now give, except on probability $C D^{-\kappa}$, a uniform bound $D^{-\lambda\zeta/2}$ in $|\cdot|_D$ on the separation throughout the subinterval.
+
+Here is the step count used to turn this into a meeting. It is the argument of~\cite[Lemma 3.2]{Cu}, using~\cite[Lemma 3.3]{Sk}. Divide a fixed portion of the subinterval into $M\asymp D^\omega$ equal steps, with $\omega>0$ so small that the last separation bound tends to zero also in step units. We can use dyadic lengths. Total action on this portion in step units is at most $\lk(D)^C M^\beta\le M$ except with negligible probability. This follows by cutting at the ends of the portion, using~\eqref{err} and the endpoint bounds. For each initial unit cube and step there is a variable $Z$ of uniform exponential tail such that every path from that cube has action at least $-Z$ and motion at most $C(1+Z+\text{positive part of action})$ in step units. Apply part 1 of the cited lemma of~\cite{Sk}, summing the exponential bounds over integer upper costs. Along each fixed list of initial cubes the variables are independent.
+
+For lists whose total length of cube increments is in $[jM,(j+1)M)$ the sum of these variables must be at least $cjM-CM$. There are at most $D^C(C(1+j))^{CM}$ lists, by counting integer increments of given total length. Exponential Markov and summation over large $j$ bound the total motion by $CM$ simultaneously except with probability $D^C\exp(-cM)$. The same count for bounded $j$ bounds the sum of negative parts, hence the total absolute action, by $CM$. This proof works also for $M$ a sufficiently large logarithmic power, as used in~\eqref{chain}. On at least three quarters of the steps of any such path its action and motion are bounded by fixed constants. Part 2 of the same lemma of~\cite{Sk} gives a test at a step and initial cube. With failure probability as small as desired, two paths satisfying those fixed bounds and uniformly sufficiently close, with the first starting in that cube, must meet. Use a fixed enlarged ball. By independence and the list count with bounded $j$, on any list fewer than a quarter of the steps fail, except with probability $D^C\exp(-cM)$, choosing the fixed failure probability small enough. There is a common successful step for the two paths. This proves~\eqref{rare}.
+
+\subsection{Marking the last disjoint portions}
+
+We give details of the improvement to the approach count in the same window. Require $a_0$ and all $s$ to have fixed proportional margins there. Use dyadic scales
+\[
+              D^\omega\le q\le D^{2\omega},
+       \qquad 0<2\omega<\min(1/4,\kappa/2),\qquad
+              0<a_*<\lambda\omega/2.
+\]
+At each $q$ take cells of time length $q$ and position side one in $|\cdot|_q$. Use the marking argument of~\cite[Lemma 3.1]{Cu} with both problems equal to the priced problem. We recall precisely the step of its proof we use. Write $y=(s_0,z)$ for a cell with $s_0$ its initial time and $z$ its spatial center. In units at $q$ about $y$ let close paths mean paths of slack at most a fixed $C_5$ in those units. The event $J_y$ has three conditions.
+\begin{enumerate}
+\item Some close pair is disjoint from $a_0$ until local time $-12$.
+\item Every close pair meets between $a_0$ and local time $-4$.
+\item Every close path at local time $-4$ is within a fixed distance $C_6$ of the spatial center.
+\end{enumerate}
+For $s>a_0$ admitting~\eqref{approachdef}, except on a negligible event at $D$, at some scale the cell of $(s,P(s))$ has
+\begin{equation}\label{markprob}
+            \PP(J_y\mid\Fp_y)\ge c ,
+\end{equation}
+where $\Fp_y$ is the exterior of a fixed enlarged cylinder about the cell in these units.
+
+Here is why the argument applies with these prices. The simultaneous shell regularity test of~\cite[\S3.2]{Cu}, from~\cite[Lemma 6.1]{Sk}, uses only the window field and the polynomial range of candidate positions. It selects a scale with bounded local coefficients before renewal and conditional probability at least $9/10$ of the same bounds after renewal. The number of available dyadic scales is a positive multiple of $\log D$, so the fixed coefficient cutoff can be chosen for any prescribed polynomial accuracy. At the selected scale the two approaching positions are within bounded distance by~\eqref{units2}, and their slacks tend to zero in its cost units. For any path touching the cylinder the local motion and cost bounds in~\cite[\S3.1]{Cu} only require logarithmically bounded positions of its two boundary points at scale $D$, and optimization toward its own endpoints. These are available here. For an optimal continuation from a nearby position the same bounds hold by fixing its actual priced endpoint. In particular two nearby positions have continuation values differing by a bounded amount, by reconnecting over a fixed length in the local units.
+
+Renew the cylinder and lower in the small region near time $-9/2$ of~\cite[Lemmas 6.2--6.3]{Sk}, as in the proof of~\cite[Lemma 3.1]{Cu}. The cost saving $H_0$ there is fixed and sufficiently large. The two witnesses can keep their disjoint prefixes through time $-12$ and use the saving with bounded connection costs. A path avoiding the region can improve by only a bounded amount. The saving on a visiting path is at most $(1+\epsilon_1)H_0$ plus a bounded constant by the first and last visit comparison with the renewed continuation values. Any two portions taking at least $(1-\epsilon_2)H_0$ in the region meet there. These are the lowering estimates of the cited proof, with $\epsilon_1$ arbitrarily small compared with fixed $\epsilon_2$. Taking $C_5$ strictly between $2\epsilon_1 H_0$ and $\epsilon_2 H_0/2$ gives the first two conditions. The motion after the last visit gives the third. The changes preserve both priced faces and have the fixed conditional probability cost in~\eqref{markprob}. This verifies the use of the marking argument for arbitrary fixed prices. One may use an error $O(D^{-10})$ here with fixed choices.
+
+At a fixed $q$ the number of cells satisfying $J_y$ is deterministically bounded. The existence of a close pair disjoint up to a time is decreasing in that time. The first two tests thus allow a bounded number of grid times and the last uses a single minimizer to bound the number of positions. Moreover, if any such cell in our range occurs, there is a close pair disjoint over a fixed subinterval of length comparable to $D$ starting at $a_0$. For large $D$ the slack $C_5u_q$ is at most $u_{D^{1/4}}$. Hence
+\[
+                          \sum_y\PP(J_y)\le C D^{-\kappa}
+\]
+by~\eqref{rare}. The probability of~\eqref{markprob} is at most $C\PP(J_y)$. Each cell covers at most $Cq$ mesh times, so summing over the scales gives a bound $C D^{2\omega-\kappa}$ plus negligible or $O(D^{-9})$ errors. This proves the claimed gain in a fixed window.
+
+\subsection{Putting the window inside a long trip}
+
+\begin{proof}[Proof of Proposition~\ref{count}]
+Use a window of length comparable to $D$ containing $a_0$ and the specified times with fixed proportional margins. One can split the range into a bounded number of parts and use either orientation. Replace its field by a fresh copy. By Lemma~\ref{locallem} at $a_0$ and scale comparable to $D$, the slacks in the test give logarithmic motion and absolute actions in these units across the window, in either sample. As in~\eqref{repairM}, repair in both directions, keeping the positions on both faces and at $a_0$. The cost is at most $u_D\lk(D)^C$ with negligible error at $D$. To monitor the other field use the original cover of Lemma~\ref{locallem}, part 2, and then reverse their roles.
+
+The actual witnesses at $a_0$ must therefore lie in a reference cover for slack $u_D\lk(D)^{C'}$, with at most $D^\eta$ balls of unit radius in $|\cdot|_D$. Since the witnesses are close at $s$, all four window endpoints lie in one logarithmic enlargement of a ball of this cover. Condition on the reference and the time exterior. For each such enlarged ball restrict the two faces to it and take the exterior costs for prices. Both witnesses meet the same slack requirement in this restricted problem since the full minimum can only increase. The actual window is independent of these data. Apply the preceding count and take $\eta<(\kappa-2\omega)/2$. The errors of negligible probability are multiplied by at most $CD$. This proves~\eqref{sum}.
+\end{proof}
+
+
+\section{Spatial groups for one interval}\label{groups}
+
+\subsection{Choice of scales}
+
+Fix small $a>0$ with $4a<a_*$ in Proposition~\ref{count}, $a<1/10$. For the rest of the proof the observation scales $r$ will be dyadic with
+\[
+                            r_0\le r\le T^2
+\]
+for a sufficiently large fixed $r_0$. Take $c_2$ in~\eqref{two} for $K=3$. Take a fixed integer $K$ so large that $Kc_2>100$. In comparing observations a distance of order $D$ apart we will use $r$ between $D^a/4$ and $2D^K$, subject to the above endpoints. The powers in the next constructions can be chosen as follows.
+\begin{equation}\label{choices}
+ 0<\epsilon<\frac{\min(c_2,c_*,1)}{1000K},\qquad
+                           Q_0>100/a.
+\end{equation}
+Constants may depend on all these choices. Write $h_r=\lk(r)$. We describe rules at one interval $i$ and use the same rules separately at each interval.
+
+Delete $[s_i,s_i+1]$ and let $L_i,R_i,G_i,g_i$ be the two prices, their sum and its minimum at the deletion face as in Section~\ref{local}. All are determined by the exterior of $i$, which includes the grid and the tolls. Use closed unit tiles with an independent uniform phase, one phase per interval common to all scales. At overlaps we can use the first tile in lexicographic order. For a tile $U$ write $G_i(U)=\min_U G_i$.
+
+\subsection{Local rule and retention}
+
+Take a large fixed $B$ and put $H_r=h_r^B$. Call a tile active if
+\begin{equation}\label{active}
+     G_i(U)\le H_r+\min\{G_i(U'):\dist(U,U')\le h_r^W\}.
+\end{equation}
+Join active tiles at distances at most $h_r^E$ to form groups. For now take $W$ much larger than $E$. Use only components of diameter at most $h_r^{E'}$, with $E<E'<W$. Whether a tile has such a component, and the component itself, are locally determined. A search can stop at the first violation of the diameter bound.
+
+For such a group $A$ let $I_A$ be the union of its tiles. Let $O_A$ be the closed neighborhood of $I_A$ of radius $h_r^{B_1}$, and $U_A$ its neighborhood of radius $h_r^{B_2}$ with $B_1<B_2<E$. Call $[s_i,s_i+1]\times U_A$ its tube. Use a group only if $R_i$ satisfies
+\begin{equation}\label{osc}
+      |R_i(x)-R_i(y)|\le h_r^{B_3}(1+|x-y|)
+                \qquad(x,y\in O_A).
+\end{equation}
+Retain such a group if $\min_{I_A} G_i\le g_i+H_r/10$. If more than $r^\epsilon$ groups are retained, retain none. Only the last two decisions, the comparison with $g_i$ and the count, require global information. The groups prior to those decisions, including the test~\eqref{osc}, depend only on $G_i,R_i$ up to additive constants on logarithmic neighborhoods.
+
+We need a rule common to two consecutive scales. Use all tiles active at $r$ or $2r$, joining with the larger joining distance. Use a diameter bound $h_r^{E''}$ with $E''>E'$ and $W>E''+2$. Call a component satisfying it a common group. Send every point of the tiles of a common group to the center of the first tile of the group. Elsewhere leave the point unchanged. Call this map $\pi_i^r$. Use the fixed tile convention on boundaries. Take $r_0$ large enough that
+\begin{equation}\label{pi}
+                         |\pi_i^r(x)-x|\le r/10
+\end{equation}
+always. In particular the following symmetric function of a pair of paths is defined on every sample,
+\begin{equation}\label{filter}
+ \fil_i^r(P,Q)=
+   \Ind_{\{|\pi_i^r(P(s_i))-\pi_i^r(Q(s_i))|\ge r\}} .
+\end{equation}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.07cm,y=.75cm,>=Latex]
+ \foreach \x/\lab in {0/{$r$},4.5/{common},9/{$2r$}}{
+  \node[above] at (\x+1,2.38){\lab};
+  \draw[level] (\x,-2.2) rectangle(\x+2,2.2);}
+ \foreach \x in {0,4.5,9}{
+  \foreach \a/\b in {.3/1.5,.7/1.4,1.3/.8,.4/-1.4,1.2/-1.2}{
+   \fill[outward] (\x+\a,\b) rectangle(\x+\a+.22,\b+.25);}}
+ \foreach \x in {4.5,9}{
+   \fill[inward] (\x+.94,1.12) rectangle(\x+1.16,1.37);
+   \draw[thin,dashed] (\x+1,1.22) ellipse(1.02 and .88);}
+ \draw[dashed] (.62,1.55) ellipse (.58 and .47);
+ \draw[dashed] (1.42,.93) circle (.32);
+ \foreach \x in {0,4.5,9}{
+   \draw[dashed] (\x+.94,-1.2) ellipse (.92 and .6);}
+ \foreach \a/\b in {2.3/4.2,8.7/6.8}{
+  \draw[->,level] (\a,1.2)--(\b,1.2);
+  \draw[->,level] (\a,-1.2)--(\b,-1.2);}
+\end{tikzpicture}
+\caption{The way tiles are grouped can depend on the accuracy. The middle partition is used for comparing two descriptions. A change of all costs in its upper group is tested against a win by its lower group.}
+\end{figure}
+
+\subsection{Scalar costs}
+
+For each retained group use a fresh unrestricted field on the unit interval to form the value
+\begin{equation}\label{scalar}
+       Z_A(b)=\min_{x\in I_A,\ y\in O_A}
+         \{L_i(x)+\D^b_{s_i,s_i+1}(x,y)+R_i(y)\},
+\end{equation}
+where $b$ is a jump at the midpoint. Conditional on the exterior the fields can be taken independent over the groups, coupled to the actual field by agreement on each tube. This is possible since the tubes are separated. Use a separate extension kernel for each time half. We also use the actual value $\widehat Z_A$ restricted to paths inside the tube at zero jump, with infimum $+\infty$ if necessary.
+
+Fix a large $B_4$ and call a half regular at $A$ if~\eqref{err} holds there with $U\le h_r^{B_4}$, centered spatially at the first tile of $A$ in unit coordinates. We choose the exponents so that, with regular halves, every minimizing crossing in~\eqref{scalar} stays in the tube for $|b|\le1$. In fact, if $l=|x-y|$, comparison with the crossing from $x$ to $x$ gives
+\[
+                      cl^p\le C h_r^C+h_r^{B_3}(1+l).
+\]
+Here $C$ in the logarithmic power is independent of $E',E'',W$. This follows from~\eqref{shape0}--\eqref{err} on both halves, since the position dependence is through a logarithm of a logarithmic radius. Cut at maximum displacement to get a logarithmic bound for the motion, also independent of those exponents. The bounds include slack one in~\eqref{scalar}.
+
+Here is the full order of choice of the logarithmic powers.
+\begin{enumerate}
+\item Choose $B_3>C_2+3$ in Lemma~\ref{unit} and $B_4$ sufficiently large for negligible failure of the half bounds. Use Lemma~\ref{restore} for slack one, and for a fixed number of successive insertions and deletions as needed to transfer a path of slack one through \emph{two} units. Choose $B_1,B$ large enough for these motion and gap bounds with a margin of two powers. Require $B$ also to dominate the unit oscillation exponent. These bounds hold as well when $h_r$ is replaced in the estimates by $\lk(D)$ for $D^a/4\le r\le 2D^K$.
+\item Choose $B_2$ larger than $B_1$ and the confinement exponent just obtained. Choose $E>B_2+2$. Use Lemma~\ref{unit}, part 3, for slack $h_r^{B+2}$ and joining distance $h_r^{E+1}$. Take $E'$ larger than its diameter exponent, then $E''>E'+2$, then $W>E''+2$.
+\end{enumerate}
+In particular all groups containing tiles with $G_i(U)\le g_i+H_r/10$ satisfy the diameter bounds except with negligible probability at $r$. Indeed until a chain leaves the $h_r^W$ neighborhood of that tile its active tiles are within $h_r^{B+2}$ of $g_i$, also for either of the two consecutive scales. The diameter estimate rules out even a first exit. It applies as well to common groups meeting any retained group at either scale. By parts 1 and 2 of Lemma~\ref{unit}, the count restriction and~\eqref{osc} hold there. The assertion for~\eqref{osc} follows by subdividing the whole segment in the monitored neighborhood.
+
+\begin{lemma}\label{representation}
+Apart from an exterior event negligible at $r$, and failures of separate half estimates of negligible conditional probability, the following statements hold at scales $r,2r$.
+\begin{enumerate}
+\item Every path of slack at most one with a jump $|b|\le1$ enters a retained group, exits in its exit set and stays in its tube. All tiles meeting its entrance or within distance one of it are active and in the same group at each scale.
+\item The minimum equals $\min_A Z_A(b)$ at either scale. Every realizing group gives a path of that cost in the actual field. At zero jump $Z_A(0)=\widehat Z_A$ for every retained $A$.
+\item Choose a jump $b_G$, $|b_G|\le1$, per common group $G$ containing a retained group at either scale. For a group $A$ use $b_G$ for its parent $G$. Then $\min_A Z_A(b_G)$ and its winning common group agree at the two scales, in the sense that the sets of winning common groups agree.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{restore}, the diameter, count and oscillation bounds and simultaneous regularity of the actual and coupled half-fields. For part 1 use that the entrance gap and its variation on neighboring tiles are smaller than $H_r/10$ with a margin. Part 2 follows from confinement, since the paths in each tube are genuine competitors.
+
+For part 3 use a self-crossing from a collapsed minimizer with its assigned jump. This is an upper comparison with $g_i+\lk(r)^C$ at either scale. Each candidate costs at least the global minimum for its own jump, which is at least $g_i-\lk(r)^C$. Apply the lower comparison in the proof of Lemma~\ref{restore} directly to any winner. Its entrance lies within the same small logarithmic gap from $g_i$, and its motion has the same logarithmic bound as for slack one, increasing the initial exponents if needed. Indeed the self-crossing bound is just the one used in that proof. Thus this same path qualifies at both scales, with the same common group and jump. This proves part 3. Only unweighted comparisons of fixed jumps will be needed in this part.
+\end{proof}
+
+
+\subsection{The velocity of a scalar crossing}
+
+In~\eqref{scalar} use the conditional distribution function $F_A^b$ and density $p_A^b$ given the exterior. Omit the superscript at zero, and use a dot for a derivative in $b$ at zero. Put
+\begin{equation}\label{velocity}
+     \vel_A(z)=-\frac{\dot F_A(z)}{p_A(z)}
+       \quad\text{if } r^{-Q_0}\le F_A(z)\le1-r^{-Q_0},
+       \qquad \vel_A(z)=0\quad\text{otherwise}.
+\end{equation}
+Use zero at infinity. This is the velocity of the quantile that is at $z$ when $b=0$, with a cutoff at the two ends of the distribution.
+
+\begin{lemma}\label{analytic}
+Uniformly over the prices in~\eqref{scalar}, for sufficiently large $r$,
+\begin{align}
+  \|p_A\|_\infty+\|\vel_A\|_\infty&\le r^\epsilon,\label{vbound}\\
+    \|\dot F_A+\vel_A p_A\|_\infty&\le r^{-Q_0+\epsilon}.\label{vcut}
+\end{align}
+The law of $Z_A(b)$ is smooth in total variation, with derivatives through each fixed order bounded by $C_{\eta,j} r^\eta$ for any $\eta>0$ on $|b|\le1$.
+\end{lemma}
+
+\begin{proof}
+A jump has the effect in law of evaluating the entire crossing array with its second position shifted by $-bv$. The price functions are fixed. Apply~\cite[Theorem C]{Or} to the array and push forward by the minimization with the two prices. The theorem gives smoothness, derivative bounds $C_j L^{Cj}$ and
+\[
+           \PP(Z_A(b)\in E)\le C_P\PP(Z_A(0)\in E)+C_P L^{-P}
+                  \quad(|b|\le L^{-D_0})
+\]
+for every Borel set $E$ and every $P$, for balls of radius at most $(\log L)^H$. Fix $H$ one larger than the logarithmic radius exponent of the relevant sets. We can then use $L$ any sufficiently small fixed power of $r$, since $(\log L)^H$ eventually contains the required radius bound. This proves the total variation assertion.
+
+In particular for any $\eta>0$ and $N$ we have
+\begin{equation}\label{derF}
+     |\dot F_A(z)|\le C r^\eta\min(F_A(z),1-F_A(z))+C_N r^{-N}.
+\end{equation}
+Use the probability comparison for either half-line at finitely many equally spaced points of step $r^{-\eta/2}$ near zero, with $L$ small enough for these displacements. Use a derivative formula exact on polynomials of degree $l$ with $l$ large depending on $\eta,N$. Its error is at most $C_l r^{-l\eta/2}$ times the supremum of the derivative of order $l+1$, which can be bounded by $C_l r^\eta$. Increase $P$ for the additive error. Combining~\eqref{derF} with the lower bound in~\eqref{hazard} shows that the denominator in~\eqref{velocity} is positive on the specified range and proves~\eqref{vbound}, using small enough $\eta$. Equation~\eqref{derF} also gives~\eqref{vcut}. The functions in the quotient are continuous in $z$ there. For $\dot F_A$ this follows by uniform approximation by difference quotients of continuous distribution functions.
+\end{proof}
+
+Define the local value $v_A=\vel_A(\widehat Z_A)$ using the actual confined cost. Adding a constant to either price translates both $\widehat Z_A$ and its reference law, leaving $v_A$ unchanged. The definition makes sense for the local groups before retention as well. If a local value is undefined we set it to zero.
+
+\section{The form on a pair of competitors}\label{pair}
+
+\subsection{A test on each half}
+
+The event in Lemma~\ref{representation} has a small ordinary failure probability. We need an error that remains small after division by $\tau$. We equip a tube with the following test. On each half, given its confined data there, require that the conditional probability of regularity of an unrestricted extension is at least $1/2$. Call a tube admissible when it passes on both halves. Use kernels centered at the first tile, so this is a local rule invariant under joint translation of the data and the tiles. The shapes of the tubes at a fixed scale are countable up to translation. Given the exterior the failure probability is negligible at $r$ by Markov's inequality, since the unconditional failure for a half is negligible.
+
+For the pair $P,Q$ of Section~\ref{fields} set
+\begin{equation}\label{J}
+                   \piv_i^r(P,Q)=v_A-v_B
+\end{equation}
+if the two paths enter distinct retained groups $A,B$ respectively, exit in their exit sets, stay inside their tubes, and both tubes are admissible. Set it to zero otherwise. Call the indicated event, regardless of the value of the difference, a comparison at $(i,r)$. Distinct groups have entrance separation greater than one.
+
+\begin{lemma}\label{charge}
+Condition on the exterior of $i$.
+\begin{enumerate}
+\item The probability of a comparison at $(i,r)$ is at most $C\tau r^{3\epsilon}$.
+\item If a further event depends on one actual half of $i$ and has conditional probability $p$, its intersection with a comparison has probability at most $C\tau r^{3\epsilon}p$.
+\item In the independent list at one scale, the probability of some pair $A,B$ with $|Z_A(0)-Z_B(0)|\le\tau$ and a failure of a regular half of any copy is $O_N(\tau r^{-N})$ for every $N$. With all copies regular, one may impose an actual half event as in part 2 on this close pair test with the same bound as in that part.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On a comparison through $A,B$ the two actual confined costs are between $F_t$ and $F_t+\tau$. Conditional on the actual field, with probability at least $1/16$ the four extension halves of $A,B$ are regular. Then their unrestricted minima equal the two confined minima by confinement. Thus for an upper bound we may test
+\begin{equation}\label{gap}
+                   |Z_A(0)-Z_B(0)|\le\tau
+\end{equation}
+with regular extensions, paying a factor of 16. Given the time exterior the extensions are independent unrestricted fields, so part 1 follows from~\eqref{vbound} and at most $r^{2\epsilon}$ pairs.
+
+Impose an actual half event, say on the first half. Reveal the entire coupled first halves, then the second half of $B$. The cost of $B$ is now fixed. With regular halves in $A$, its minimizing midpoint is within a fixed logarithmic ball at $r$ about that group. Restrict its midpoint to this ball, dropping the regularity conditions for an upper bound. With arrival prices on the ball computed from $I_A$ through the first half, its remaining minimum uses the independent second half of $A$. It has density bounded by $C r^\epsilon$ by~\eqref{density} in half units. This proves part 2 and the last assertion of part 3, reversing the roles of the halves when needed. For a failure of a copy in part 3, if the failure is in $A$ use the independent density of $B$, and conversely. A third copy is independent of both. The negligible failure bound absorbs the number of choices. This proves the lemma.
+\end{proof}
+
+We will refer to estimates obtained after division by $2\tau$ as estimates in the form. Lemma~\ref{charge} shows that exterior exceptions can be charged in the form at cost $C r^{3\epsilon}$ times their probability, before multiplying by any bounds for the observations. It gives the same conclusion for the two separate half failures of Lemma~\ref{restore}. Admissibility failures for a list of exterior tubes are also separate half events.
+
+\subsection{When can we use the maximizing pair?}
+
+We record the qualitative uniqueness argument that permits the limit $\tau\downarrow0$. At fixed $T$, for each deterministic pair of compact sets on the entrance and exit of an interval, the trip restricted to use them, with unrestricted action inside the interval, has almost surely a unique minimizer. We only need finite unions of tiles and their closed enlargements. Here the compact sets can be fixed conditional on the independent tile phase.
+
+Indeed test separation at any prescribed time strictly away from the boundary faces and the two restricted faces. On a short interval starting at the test time, use the tile argument of~\cite[Lemma 2.1]{Or}. We recall it briefly. On a large fixed bounded range tile at a small dyadic scale $h$ in $|\cdot|_h$ and use exit sets enlarged by a logarithmic radius at $1/h$. All optimizers have this motion except with probability tending to zero, by halving toward their own endpoints in the intervening unrestricted segment. One may first impose an arbitrarily large fixed bound on the terminal site, positions and actions by compactness. Two distinct positions separated by a fixed positive distance would give two separated tile tests with equal values. Given the exterior of the short interval the two prices include all the restrictions. The two independent unrestricted tests have densities by~\eqref{density}. Their coupling to the actual data has negligible error at $1/h$ by chord confinement, enough for all pairs of tiles. Let $h$ decrease to zero and take a countable dense set of times and a countable set of distance thresholds. This proves uniqueness by continuity. The same proof applies to a prefix or suffix from a fixed point and to the unrestricted trip.
+
+The independent extension of a given tube, together with the actual time exterior, is a field with the ordinary law for this argument. More precisely, for a given group selected by the exterior, the conditional marginal inside $i$ is still the ordinary law. Conditional on the phases one can take the union of the null sets for all possible deterministic tile groups, which are countable. Thus for almost every exterior each unrestricted problem~\eqref{scalar}, including the optimal prefix and suffix, has a unique optimizing path in its copy.
+
+It follows that, on a comparison through $A,B$, the occurrence of two paths through $A$ satisfying the same confinement conditions and having slack at most $2\tau$, separated by at least one at an observed time, has probability $o_T(\tau)$. Indeed extend both tubes as in the proof of Lemma~\ref{charge}. The two paths through $A$ have slack at most $2\tau$ in its unrestricted problem. By compactness and uniqueness the conditional probability of such a pair in $A$ tends to zero. Multiply by $C r^\epsilon\tau$ using~\eqref{gap} and the independent density of $B$. Sum the finite list and apply bounded convergence at fixed $T$. The argument applies also to the independent-list test~\eqref{gap} with regular copies, prior to choosing any pair.
+
+We will use two consequences.
+\begin{enumerate}
+\item When computing a product containing $\piv_i^r$, on the good event of Lemma~\ref{representation} with all tubes admissible, one can use the two least independent costs provided the second is within $\tau$ of the first, and zero otherwise. Indeed a third group within $\tau$ has probability $O_T(\tau^2)$ by independent densities. In the case of two groups, any pair using both has separation greater than one at $s_i$. Thus the maximizing pair must use both up to the $o_T(\tau)$ exception just proved. Any other factor depending on the pair still has to be identified on these groups.
+\item For a product of two comparisons at distinct intervals $i,j$, the two paths are disjoint between the intervals except on an event of probability $o_T(\tau)$. If they meet, exchange the portions after the meeting, or before it when $j<i$. Both new slacks are at most $2\tau$ since their sum is unchanged. This gives two continuations of a crossing in the same tube at $i$, separated by at least one at the observation at $j$. For a product with $X_0\ne0$ the same assertion applies up to the terminal, since different grid points have distance at least one.
+\end{enumerate}
+
+
+\subsection{One number at all accuracies}
+
+Put $\rho_i=|P(s_i)-Q(s_i)|$. Define
+\begin{equation}\label{tel}
+ X_i=\piv_i^{r_0}
+         +\sum_{r_0\le r<T^2}\fil_i^r
+                            (\piv_i^{2r}-\piv_i^r),
+\end{equation}
+summing over dyadic $r$. The sum moves the scale of description up to roughly the separation $\rho_i$. In particular it uses the same $X_i$ regardless of which other observation is being tested.
+
+By~\eqref{pi} a term in the sum requires $\rho_i\ge4r/5$. On a comparison at $r$ or $2r$, two retained groups giving such positions imply
+\[
+      \diam\{x:G_i(x)\le g_i+h_r^{B+2}\}\ge r^{1/2}
+\]
+for large $r$, since their diameters are logarithmic. This event is exterior. Hence by~\eqref{two}, Lemma~\ref{charge} and~\eqref{vbound}, for $\|U\|_\tau=[U,U]_\tau^{1/2}$,
+\begin{equation}\label{tail}
+ \|\fil_i^r(\piv_i^{2r}-\piv_i^r)\|_\tau^2
+       \le C r^{5\epsilon-c_2},\qquad \|X_i\|_\tau\le C .
+\end{equation}
+Use the same charge without the separation bound on the fixed initial term. This gives~\eqref{diaggoal}. Truncating~\eqref{tel} at any dyadic $r_+\le T^2$, keeping only $r<r_+$, costs at most $C r_+^{-c_2/3}$ in this norm.
+
+For a comparison with $X_0$ at $D=T$ the upper scale $r_+=T^2$ is the end of the sum, so there is no truncation error and we need no pointwise estimate for $\|X_0\|_\tau$.
+
+\section{Compatibility of two observations}\label{common}
+
+Compare $i,j$ with $D\le |s_i-s_j|<2D$ for large dyadic $D$. We also compare $i$ and the terminal, then writing $j=0$ and $D=T$. Fix a cut in the middle half between the two observations, using a grid of $O(T/D)$ possible cuts. For $j=0$ keep it a fixed positive fraction of $T$ from the terminal. With at most two deletions the times in the new trip differ by at most two from the original times. We can use the same cuts with these bounded adjustments. Use powers
+\[
+        r_- =2^{\lfloor a\log_2 D\rfloor},\qquad
+        r_+=\min(T^2,D^K).
+\]
+In this section $D$ is sufficiently large that $r_-\ge r_0$.
+
+\subsection{The exceptional events}
+
+Denote by $\pos_{01}$ the experiment with $i$ deleted and $j$ present, and by $\pos_{00}$ that with both deleted. Write $\pos_{10}$ for the one with just $j$ deleted, $\pos_{11}$ for the actual experiment. At $j=0$ use just $\pos_{01}$ and $\pos_{11}$. Allow the insertion of $i$ to use a prescribed jump $|b|\le1$. In particular $\pos_{01},\pos_{00}$ are known in the exterior of $i$.
+
+Let $\bad_{ij}$ be the union of the following approach tests, with the cut just chosen playing the role of $a_0$. Use sufficiently large fixed logarithmic slack exponents.
+\begin{enumerate}
+\item Test at the deleted location of $i$ in $\pos_{01}$ for disjointness toward the cut.
+\item If $j\ne0$, test at the deleted location of $j$ in $\pos_{00}$ for disjointness toward the cut.
+\end{enumerate}
+These events are determined by the exterior of $i$. Use also $\bad_{ji}$ for comparisons in the opposite order. We have
+\begin{align}
+  \sum_{D\le |s_i-s_j|<2D}\PP(\bad_{ij})&\le C T D^{-c_*},
+                                    &&j\ne0\ \text{in the sum},\label{sum2}\\
+              \sum_i\PP(\bad_{i0})&\le C T^{-c_*} .\label{sum0}
+\end{align}
+In~\eqref{sum2} both indices are summed. Indeed for any cut and orientation each test has the probability of the corresponding event in an ordinary trip of its specified duration. For each of the boundedly many time adjustments apply Proposition~\ref{count} on a common trip to sum over the possible test times. There are $O(D)$ partners per test time and $O(T/D)$ cuts. For~\eqref{sum0} there is just one partner.
+
+\subsection{Removing the small scales}
+
+In a mixed term we can use
+\begin{equation}\label{trunc}
+       X_i(D)=\piv_i^{r_-}+
+        \sum_{r_-\le r<r_+}\fil_i^r(\piv_i^{2r}-\piv_i^r).
+\end{equation}
+More precisely, for some $c>0$ the replacement in both factors costs, in the upper limit as $\tau\downarrow0$, at most $CTD^{-c}$ in the sum of absolute errors for~\eqref{offgoal} in this distance range. In~\eqref{termgoal} the sum of absolute errors is at most $CwT^{-c}$.
+
+To see this first truncate at $r_+$. If any terms are removed, the cost per pair is $O(D^{-10})$ by~\eqref{tail} and Cauchy--Schwarz. This is only needed for $j\ne0$. At the lower end the difference is
+\begin{equation}\label{lowdiff}
+       \sum_{r_0\le r<r_-}(1-\fil_i^r)(\piv_i^r-\piv_i^{2r}).
+\end{equation}
+It is supported on $\rho_i\le 2D^a$ by~\eqref{pi}. Expand the product with the other truncated factor or $X_0$. For a nonzero product we have a comparison at $i$, and disjointness from $i$ to the cut up to the $o_T(\tau)$ error of Section~\ref{pair}. Delete $i$ preserving the side toward the cut, by Lemma~\ref{restore} at $D$. At the new face the two positions differ by at most $2D^a+\lk(D)^C\le D^{a_*}$, since both paths have logarithmic motion over $i$. Both slacks are logarithmic at $D$. Thus $\bad_{ij}$ occurs. If one deletes at $j$ instead the corresponding test is in $\bad_{ji}$.
+
+All failures of this deletion are either exterior to $i$ or involve just one actual half at a time, so that Lemma~\ref{charge} applies even at the smaller $r$ in~\eqref{lowdiff}. On each term the comparison probability in the form costs at most $CD^{3K\epsilon}$ times the exceptional probability. The two velocities cost at most $CD^{2K\epsilon}$ together, or $CwD^{K\epsilon}$ with the terminal. The number of terms is logarithmic. By~\eqref{choices},~\eqref{sum2} and~\eqref{sum0} this proves the replacement, using it first on one factor then the other.
+
+\subsection{What can be predicted from the exterior of one interval?}
+
+We describe a single observation at $j\ne0$ at scale $h\in[r_-,r_+]$. For a position $z$ on its entrance use the local group at $h$ and the number $v_A$ for this group, using its actual confined cost. Denote the resulting function of $z$ by $V_j^h(z)$. Use zero when the local group is absent. This rule does not test global retention or admissibility. It is bounded by $h^\epsilon$ by Lemma~\ref{analytic}. For a filtered term we use also $\pi_j^l(z)$, $l=h$ or $h/2$, as appropriate. These are functions of the field with $j$ deleted for the prices, and of the actual $j$ field for the confined cost. Include any jump in $i$ when computing the prices. In the case $j=0$ use just the observation $\varphi(v\cdot z)$.
+
+Fix a scale $r\in[r_-,r_+]$ at $i$. For comparing $r$ and $2r\le r_+$ use the common groups at $i$ containing some retained group at either scale. If there is only one scale being tested, the retained groups themselves can be used. Call these indices $G$.
+
+\begin{lemma}\label{predict}
+To each $G$ one can assign from the exterior of $i$ a number $W_G$, and when required a position $z_G$ for use in~\eqref{filter} at $j$, with $|W_G|\le h^\epsilon$ or $2w$ for the terminal. Outside $\bad_{ij}$, up to errors specified below, the following properties hold.
+\begin{enumerate}
+\item At a winning path with a prescribed jump in $i$, whose entrance there belongs to $G$, the observation $V_j^h$ (or the terminal observation) equals $W_G$.
+\item At zero jump, if the two contenders enter $G,G'$ at $i$ then
+\[
+       \piv_j^h=W_G-W_{G'},\qquad
+       \fil_j^l=\Ind_{\{|z_G-z_{G'}|\ge l\}}
+\]
+when the latter is requested. For the terminal, $X_0=W_G-W_{G'}$.
+\end{enumerate}
+The errors in part 1 have negligible probability at $D$ for each jump. In part 2, on a comparison at $i$ at the indicated scale, they have probability at most $C_N\tau D^{-N}+o_T(\tau)$ for every $N$. The same error bound holds on the independent close pair test of Section~\ref{pair} when using the corresponding two winning groups and the identification with the actual pair.
+\end{lemma}
+
+
+\begin{proof}
+There are two points to check. The relative prices near a relevant position at $j$ must be unaffected by insertion at $i$. Also the continuation from the whole group $G$ at $i$ must have just one relevant label at $j$.
+
+\smallskip\noindent
+\emph{Where the estimates are tested.}
+Take the exterior estimates of Lemmas~\ref{locallem}--\ref{restore} in $\pos_{01}$ and, for $j\ne0$, $\pos_{00}$, at the cuts in use. Transfer between $\pos_{00}$ and $\pos_{01}$ by Lemma~\ref{restore} applied to $j$. All these data, including $j$, are exterior to $i$. Use also the exterior estimates for the group construction at $i$. We may take the union of any fixed number of the prescribed logarithmic enlargements, and the scales in $[r_-,r_+]$. These estimates have negligible errors at $D$, since every such scale is at least a fixed power of $D$. For addition of $i$ to either field impose its separate half estimates of Lemma~\ref{restore} at $D$ and those for Lemma~\ref{representation} at the indicated scales. Given good exterior estimates the failures are separate half events of negligible conditional probability. In using the independent list at one scale, use regularity of its own copies. In particular we need no joint extension with independence between different scales.
+
+Suppose $j\ne0$. Any contender or winning path in $\pos_{11}$ can be transferred to $\pos_{01}$, keeping the side toward $j$. Transfer then to $\pos_{00}$ keeping its position at the entrance of $j$. Thus the position lies within logarithmic slack at that deletion face in $\pos_{00}$. Its motion in $j$ is logarithmic from the transfer $\pos_{01}$ to $\pos_{00}$. Insert $i$ in the latter resulting path to obtain the same position in $\pos_{10}$ with logarithmic slack. All these entrance gaps, including the variations over a fixed number of neighboring tiles, and the motion for the actual crossing, are within the margins chosen before Lemma~\ref{representation}. For the neighboring tiles in $\pos_{10}$ one can first move the position in $\pos_{00}$ by Lemma~\ref{unit} and then insert $i$. In particular the relevant tiles are active and below the retention threshold at $j$ in both deleted problems.
+
+Conversely every position of logarithmic slack in $\pos_{10}$ at the deletion face of $j$ has logarithmic slack at the same face in $\pos_{00}$ by deletion of $i$ keeping the side toward $j$. This applies to every tile that can cause retention. Thus the number of such tiles is at most $h^\epsilon$ by part 1 of Lemma~\ref{unit} in $\pos_{00}$, using any sufficiently small exponent at $D$. Take here and below larger logarithmic powers for the tests in $\pos_{00}$ as necessary. The small gaps at actual entrances have already been obtained.
+
+\smallskip\noindent
+\emph{Relative prices.}
+Take any of the latter relevant positions and a whole logarithmic neighborhood containing the local tests at $j$, including the searches for common groups. All positions in the neighborhood give logarithmic slack at the face in $\pos_{00}$ by Lemma~\ref{unit}, and in $\pos_{10}$ by insertion of $i$. Suppose $i$ is earlier. The outgoing prices at $j$ agree. If the incoming prices differ by more than a constant in this neighborhood, there are two positions $x,x'$ with one assignment of the two incoming problems to $x,x'$ strictly cheaper in sum than the other. The two minimizing prefixes in the cheaper assignment must be disjoint after the exit of $i$, since one can exchange their ends at any meeting.
+
+Complete both paths optimally from $x,x'$ and then delete $i$ on the path from $\pos_{10}$, keeping everything after the exit of $i$. This gives two paths in $\pos_{00}$ of logarithmic slack that approach at the face of $j$ from the cut. This is the second test in $\bad_{ij}$. If $j$ is earlier, exchange the beginnings of the two suffixes and delete $i$ retaining the prefix. This gives the reversed test. In particular outside $\bad_{ij}$ the two prices at $j$ agree up to separate additive constants on each neighborhood. For this comparison the large powers determining the neighborhood have already been fixed. The larger slacks for the forced positions are used only in the approach and deletion tests, with no change to the original activation threshold.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.8cm,>=Latex]
+ \fill[shell](1.6,-2)rectangle(2.6,2);
+ \draw[level,dashed](5,-2)--(5,2);
+ \draw[level](8,-2)--(8,2);
+ \draw[outward,thick](0,0)..controls(1,1.4)and(1.7,.7)..(2.6,1)
+  ..controls (4,1.5) and (5,1.3)..(6,.65)
+  ..controls (7,0) and (7.4,.15)..(8,.32);
+ \draw[inward,thick](0,0)..controls(1,-1.2)and(1.3,-1.2)..(1.6,-1);
+ \draw[densely dotted,inward,very thick](1.6,-1)--(2.6,-1);
+ \draw[inward,thick](2.6,-1)..controls(4,-1)and(4.5,-1.8)..(6,-1.2)
+  ..controls (7,-.8)and(7.5,-.4)..(8,-.25);
+ \foreach \y/\l in {.32/x,-.25/{x'}}{
+  \fill (8,\y) circle(1.8pt);\node[right]at(8,\y){$\l$};}
+ \node[below] at (2.1,-2){$i$};
+ \node[below] at (5,-2){cut};
+ \node[below] at (8,-2){$j$ deleted};
+ \node[right,outward] at (8.5,1.15){$i$ present};
+ \node[right,inward] at (8.5,-1.15){$i$ deleted};
+\end{tikzpicture}
+\caption{If the two assignments at $x,x'$ differ in total incoming price, paths in the cheaper assignment cannot meet on the common portion. Deleting $i$ in the upper path makes both witnesses visible in the exterior of $i$. The dotted join has zero duration.}
+\end{figure}
+
+It follows that the local grouping and the maps $\pi_j^l$ at all relevant positions can be computed with the prices from $\pos_{00}$. Indeed the entire finite search sees the same differences. The diameter and oscillation bounds there follow from Lemma~\ref{unit} in $\pos_{00}$. They also show that all points within one of each actual entrance have its group and its common group at the indicated scales. The local values $v_A$ agree since both the law and the realized confined cost change by the same constant. This proves agreement of the local rules. For part 2 the actual groups must also pass the tube test. Test the tubes at $j$ in the list from $\pos_{00}$ for all relevant positions, using the actual $j$ data. The list depends only on $\pos_{00}$ and phases. By the count there and the conditional half test, the failure probability is negligible at $D$. This event is exterior to $i$. The count restriction in $\pos_{10}$ was checked above, so for a pair of actual contenders the local differences now give exactly~\eqref{J}, including zero when their group is the same.
+
+\smallskip\noindent
+\emph{Prediction from a common group.}
+For each $G$ choose the center $x_G$ of its first tile. Assume first that the other observation is later. Take the minimizing suffix in $\pos_{01}$ from this point on the deletion face of $i$ to the terminal. It is almost surely unique for every possible choice of this center by the uniqueness argument in Section~\ref{pair}, conditional on the tile phase. Read its entrance at $j$. Use the prices in $\pos_{00}$ at $j$ and the actual $j$ data to compute the local observation there and the map $\pi_j^l$ on that entrance. These give $W_G,z_G$. For a terminal observation take $\varphi$ of its terminal coordinate. If $j$ is earlier, take instead the minimizing prefix to $x_G$. On any undefined choices use zero. These prescriptions all use the exterior of $i$ alone.
+
+Consider a path entering $G$ in $\pos_{11}$. Its outlet at $i$ is within logarithmic distance of $x_G$. In $\pos_{01}$ the suffix of this path and the prescribed optimal suffix from $x_G$ can each be extended to full paths with logarithmic slack. This follows by deletion retaining the suffix and the oscillation bounds for $G_i$ in Lemma~\ref{unit}. If they fail to meet by the cut, the first test of $\bad_{ij}$ occurs. If they meet, take the prescribed suffix up to a meeting, then the actual continuation. The resulting path has slack at most $\tau$ for the problem starting at $x_G$, since the actual continuation at the meeting has at most that slack. For a winning path this slack is zero, giving the predicted observation exactly by uniqueness. For a contender, as $\tau$ tends to zero with $T$ fixed, all such paths have positions at $j$ within one of the predicted entrance and the same terminal site, by compactness, uniqueness and the grid separation. Hence they have the same local labels and values by the neighborhood comparison. The reversed argument uses the entrance at $i$ and the prescribed prefix to $x_G$.
+
+The smallness of $\tau$ needed in this last argument depends only on the exterior of $i$, with finitely many relevant centers. Its failure probability tends to zero at fixed $T$. Lemma~\ref{charge} gives $o_T(\tau)$ on intersecting with the comparison, or with an independent close pair test. All other errors used in the proof, apart from $\bad_{ij}$, were exterior failures or separate half failures of negligible probability. For the independent test, charge any irregular copy by part 3 of Lemma~\ref{charge}. With all copies regular, the true half failures are bounded by the same part. The identification with the maximizing pair costs $o_T(\tau)$ as in Section~\ref{pair}. This proves both assertions.
+\end{proof}
+
+
+\section{Evaluation of the mixed terms}\label{mixed}
+
+We finish the proof by a differentiation in a list of independent scalar costs. The differentiation is on their laws. Individual actions need not be differentiable.
+
+\subsection{Changing just one common group}
+
+Use the common groups $G$ at $i$ for two consecutive scales, or the groups at just one scale as in Lemma~\ref{predict}. Given the exterior of $i$, consider a bounded antisymmetric array $a_{GG'}$ on these indices. In the independent list at one of the scales $r$, let $H_{GG'}(b)$ for $G\ne G'$ be the conditional probability of a win in $G'$ if the jump $b$ is made just for groups in $G$. No jump is made in any other group. A missing group gives zero for this derivative, and we use zero if the list is empty. Wins are unique almost surely for each fixed $b$ by the scalar densities.
+
+Write $G(A)$ for the parent of $A$ in this list. Direct differentiation gives
+\begin{equation}\label{der}
+ \dot H_{GG'}=
+  \sum_{\substack{G(A)=G\\G(B)=G'}}
+   \int_{\R}(-\dot F_A(z))p_B(z)
+             \prod_{C\ne A,B}(1-F_C(z))\dd z .
+\end{equation}
+Indeed, condition on the winning value in an unchanged group $B$ and differentiate the survival probabilities for the changed groups. Lemma~\ref{analytic} permits this differentiation. In particular
+\begin{equation}\label{derform}
+ \begin{split}
+ \sum_{G\ne G'}a_{GG'}\dot H_{GG'}
+  ={}&\sum_{\{A,B\}}a_{G(A)G(B)}
+      \int(\vel_A(z)-\vel_B(z))p_A(z)p_B(z)
+                   \prod_{C\ne A,B}(1-F_C(z))\dd z\\
+   &+O\big(\|a\|_\infty r^{-Q_0+3\epsilon}\big).
+ \end{split}
+\end{equation}
+Use~\eqref{vcut} and combine the two ordered terms of each unordered pair. The product on the right is unchanged by interchanging $A,B$.
+
+This integral is also the limit of the independent pair test. When the second value is within $\tau$ of the least, take the indices $A,B$ of the two, in either order. Use the product
+\[
+ a_{G(A)G(B)}
+       \big(\vel_A(Z_A(0))-\vel_B(Z_B(0))\big)
+\]
+and otherwise zero. Divide its expectation by $2\tau$. On integrating in the two values, the strip $|z-z'|\le\tau$ gives the integral in~\eqref{derform}, with the survival probabilities of the others evaluated at $\max(z,z')$ before the limit. The limit follows by bounded densities and integration, or Lebesgue differentiation. Thus no factor of two occurs in the unordered sum. Bounds for taking exterior expectations follow from~\eqref{vbound} and the count restriction.
+
+For later use the derivatives in~\eqref{der} can be replaced by a single finite difference rule of total variation at most $C D^{4K\epsilon}$ and error $O(D^{-20})$ per probability. The same holds for the expected value of a bounded exterior function of the winning group when all groups are shifted, multiplying the error by the bound on that function. Indeed a derivative of fixed order $l$ of a product of at most $r^\epsilon$ scalar laws in total variation is at most $C_l D^{2K\epsilon l}$ by Lemma~\ref{analytic} and the product rule. Take step $D^{-4K\epsilon}$ and a formula exact on polynomials of degree $l-1$ with $l$ sufficiently large. Taylor's theorem gives the assertion with this norm. All evaluation points lie in $[-1,1]$ for sufficiently large $D$.
+
+\subsection{Eliminating a filtered difference}
+
+Fix a term $U_j$ at $j$, meaning $\piv_j^h$, $\fil_j^l\piv_j^h$ for $h=l$ or $2l$ in~\eqref{trunc}, or $X_0$ when $j=0$. Write $M_j=1$ for $j\ne0$, $M_0=w$. For $r_-\le r<r_+$ we claim
+\begin{equation}\label{cancel}
+ \limsup_{\tau\downarrow0}
+   \big|[\fil_i^r(\piv_i^{2r}-\piv_i^r),U_j]_\tau\big|
+     \le C M_j\big(D^{20K\epsilon}\PP(\bad_{ij})+D^{-10}\big).
+\end{equation}
+
+Use the same common groups at $i$ and the same predictions of Lemma~\ref{predict} in the two computations. For each of the two scales, the array used in~\eqref{derform} is
+\begin{equation}\label{payoff}
+      a_{GG'}=
+       f(G,G') f'(G,G') (W_G-W_{G'}),
+\end{equation}
+where $f$ is the filter~\eqref{filter} on the common centers at $i$, and $f'$ is the predicted filter at $j$ if used, and one otherwise. This array is determined by the exterior of $i$. Use zero on exterior exceptions including $\bad_{ij}$. It has norm at most $C M_j D^{K\epsilon}$. If a common group has no retained member in one list it has winning probability zero in that list.
+
+To verify this evaluation, start with the actual comparison at $i$. Cases excluded by $\bad_{ij}$ contribute at most $C M_j D^{5K\epsilon}\PP(\bad_{ij})$ in the form, by Lemma~\ref{charge} and the velocity bounds. Other exterior and actual half failures have negligible contribution times $M_j$. On the good event the list represents the competitors by Lemma~\ref{representation}. The maximizing-pair argument and Lemma~\ref{predict} identify the remaining factors as~\eqref{payoff}, up to the stated errors. The same identification works starting from the independent list. On that side discard any irregular copy by independence from the other member of the pair, as in Lemma~\ref{charge}. With all copies regular the half test there handles the actual half failures. Thus in passing in either direction between the two experiments every error in probability has the factor $\tau$ or is $o_T(\tau)$. This justifies~\eqref{derform} with the indicated errors after expectation. The cutoff error there is bounded by $C M_j D^{-20}$ by~\eqref{choices}.
+
+Finally the finite differences for $H_{GG'}$ at the two scales agree up to negligible errors in expectation, for the \emph{same} array~\eqref{payoff}. At any fixed evaluation point couple the two lists to the actual field, each list using its own extensions. Shift the same common group $G$ in each. By part 3 of Lemma~\ref{representation} the winning common group agrees except for negligible ordinary probabilities. There are polynomially many groups, the finite difference norm is polynomial and the array has the stated bound. No division by $\tau$ is used in this comparison. With the Taylor errors this proves~\eqref{cancel}.
+
+\subsection{Eliminating the last mixed term}
+
+There is one term left to compute. For $j\ne0$ it satisfies
+\begin{equation}\label{zero}
+   \limsup_{\tau\downarrow0}|[\piv_i^{r_-},\piv_j^{r_-}]_\tau|
+        \le C\big(D^{20K\epsilon}\PP(\bad_{ij})+D^{-10}\big).
+\end{equation}
+For $j=0$ we have
+\begin{equation}\label{one}
+   \limsup_{\tau\downarrow0}
+      \big|[\piv_i^{r_-},X_0]_\tau+\E\varphi'(Y)\big|
+        \le Cw\big(T^{20K\epsilon}\PP(\bad_{i0})+T^{-10}\big).
+\end{equation}
+This time there is no filter. Use~\eqref{derform} with $a_{GG'}=W_G-W_{G'}$. Conditional on the exterior the expression on its left is
+\begin{equation}\label{minusder}
+      -\left.\frac{\dif}{\dif b}\right|_{b=0}
+             \E_i W_{G_{\rm win}(b)},
+\end{equation}
+where $\E_i$ uses independent extensions and the same jump $b$ is made for \emph{all} groups. Indeed for a shift of just $G$ the change of its winning probability is minus the sum of changes for $G'\ne G$. Summing these partial derivatives gives~\eqref{minusder} by the product rule. This accounts for the sign in~\eqref{one}.
+
+Use the finite difference rule in~\eqref{minusder}. At each evaluation point the observation on the actual winning path with the jump in $i$ equals the predicted one by Lemmas~\ref{representation} and~\ref{predict}, outside the indicated exceptions. Thus one may remove the exterior restrictions and use the actual local observation at $j$. For $\bad_{ij}$ this costs at most $C M_j D^{5K\epsilon}\PP(\bad_{ij})$ including the norm of the rule. The other probability errors are negligible times $M_j$.
+
+For $j\ne0$ the expectation of the actual local observation on the winning path is constant in $b$. Undo the jump by translating all data after the jump, including the terminal grid and its tolls. For $j$ later than $i$, translate the tile phase at $j$ as well, modulo the unit lattice. The prices at $j$ in the problem with $j$ deleted are then the ordinary prices in the translated sample, up to additive constants and the corresponding translation of their argument. The same assertion holds with no translation at $j$ when it is earlier than $i$. The local rule is unchanged because it uses only price differences, translated tile data and the velocity with its translated cost law. The joint law of the translated data is the original one. This proves~\eqref{zero} since the finite difference rule annihilates constants. For the terminal observation the mean is $\E\varphi(Y+b)$ by~\eqref{ward}. Its derivatives of each fixed positive order are bounded for $w\ge1$, as holds for large $T$ by~\eqref{units2}. The same differentiation gives~\eqref{one}.
+
+\subsection{Summation}
+
+For $D$ large first use~\eqref{trunc} in both factors. Expand the two sums and eliminate all terms with a filtered difference at $i$ by~\eqref{cancel}. With just the unfiltered term left at $i$, eliminate all filtered differences at $j$ by reversing the order. The number of terms is $O(\lk(D)^2)$. By~\eqref{choices},~\eqref{sum2} and~\eqref{zero}, including the error of the initial replacement, we obtain
+\[
+  \limsup_{\tau\downarrow0}
+     \sum_{D\le |s_i-s_j|<2D}|[X_i,X_j]_\tau|
+           \le C T D^{-c}
+\]
+for some $c>0$. There are at most $CTD$ pairs in this range. Sum over dyadic $D$ and use~\eqref{tail} and Cauchy--Schwarz for the bounded distances omitted. This proves~\eqref{offgoal}.
+
+For the terminal use $D=T$ and~\eqref{sum0},~\eqref{cancel},~\eqref{one} to obtain
+\[
+ \limsup_{\tau\downarrow0}
+  \left|\sum_i[X_i,X_0]_\tau+n_0\E\varphi'(Y)\right|
+                       \le C w T^{-c}
+\]
+for some $c>0$. By~\eqref{units2}, $w\le C T^{1-\lambda}$. Use~\eqref{slope} to get~\eqref{termgoal}. The argument in Section~\ref{fields} now gives~\eqref{goal} and hence~\eqref{inner}. This completes the proof of Theorems~\ref{shape}--\ref{cubic}.
+
+\begingroup
+\small
+\begin{thebibliography}{MMM}
+\setlength{\itemsep}{2pt}
+
+\bibitem{BD} Y.~Bakhtin and D.~Dow, \emph{Differentiability of limit shapes in continuous first passage percolation models}, \href{https://arxiv.org/abs/2406.09652}{arXiv:2406.09652}.
+\bibitem{CT} R.~Cerf and M.~Th\'eret, \emph{Weak shape theorem in first passage percolation with infinite passage times}, \href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{Cha} S.~Chatterjee, \emph{The universal relation between scaling exponents in first-passage percolation}, \href{https://arxiv.org/abs/1105.4566}{arXiv:1105.4566}.
+\bibitem{HF} T.~Hwa and D.~S. Fisher, \emph{Anomalous fluctuations of directed polymers in random media}, \href{https://arxiv.org/abs/cond-mat/9309016}{arXiv:cond-mat/9309016}.
+\bibitem{Lo} \emph{Growth of fluctuations between arbitrary distances in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/875a0aea36e776523476d1998986d77df3f5dbfc/papers/locks-v1/locks.pdf}{Companion manuscript, version~1}.
+\bibitem{Sk} \emph{Variance and transverse widths in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/71f54e4c5d4e11ddcfc412550a0c4a22e12a0324/papers/skein-v1/skein.pdf}{Companion manuscript, version~1}.
+\bibitem{Ra} \emph{Midpoints and geodesic trees on the lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f77c74a3446a26c4f7b1d3d1827509b1bc81aaba/papers/rails-v1/rails.pdf}{Companion manuscript, version~1}.
+\bibitem{Cu} \emph{Upper curvature bounds in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/3d889009884b17992370adaab36140e27f6612a5/papers/currents-v1/currents.pdf}{Companion manuscript, version~1}.
+\bibitem{Or} \emph{Positions and costs along geodesics in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/ebb24efe3a069b091d4de36c99437d1386671985/papers/orchards-v1/orchards.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

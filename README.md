@@ -26,7 +26,7 @@ The threshold may depend on the metric. The random metric integrates $\sigma(f*\
 
 **Scaling limit.** [Palm, Theorem A](papers/palm-v1/palm.pdf) proposes that convergence in law of a single normalized difference between two late arrivals would imply existence of the exponent. Under this hypothesis $7/29$ would give a limiting tail with power $18/11$ in its exponential decay. Joint convergence of these differences on any patch of positive area would imply convergence of the whole metric by [Palm, Theorems B and C](papers/palm-v1/palm.pdf#page=2). An alternative criterion in [Slice](papers/slice-v1/slice.pdf) uses observations on a plane at distance $n$. Both convergence hypotheses remain open.
 
-**Cubic lattice.** Assume independent, identically distributed useful edge times with a supercritical proportion of finite edges. Write $\chi_-$ and $\chi_+$ for the lower and upper limits of $\log a(n)/\log n$ in a fixed direction. [Levels, Theorems A and B](papers/levels-v1/levels.pdf#page=2), [Locks, Theorem C](papers/locks-v1/locks.pdf#page=3) and [Skein, Theorems A–C](papers/skein-v1/skein.pdf#page=2) give the following proposed bounds with some uniform $\varepsilon>0$.
+**Cubic lattice.** Assume independent, identically distributed useful edge times with a supercritical proportion of finite edges. Write $\chi_-$ and $\chi_+$ for the lower and upper limits of $\log a(n)/\log n$ in a fixed direction. [Levels, Theorems A and B](papers/levels-v1/levels.pdf#page=2), [Locks, Theorem C](papers/locks-v1/locks.pdf#page=3), [Skein, Theorems A–C](papers/skein-v1/skein.pdf#page=2) and [Pivots, Theorem C](papers/pivots-v1/pivots.pdf#page=3) give the following proposed bounds with some uniform $\varepsilon>0$.
 
 | Direction | Lower bound on $\chi_-$ | Upper bound on $\chi_+$ |
 | --- | ---: | ---: |
@@ -35,6 +35,7 @@ The threshold may depend on the metric. The random metric integrates $\sigma(f*\
 | Full quadratic lower support, or $\Delta\ge 1$ | $\ge 40000/879999>1/22$ | $\le 1/3-\varepsilon$ |
 | Two-sided quadratic growth | $\ge 40000/879999>1/22$ | $\le 1/3-\varepsilon$ |
 | Contact direction of almost every normal | $\ge 40000/879999>1/22$ | $\le 1/3-\varepsilon$ |
+| Almost every direction of travel | $\ge 40000/879999>1/22$ | $\le 1/3-\varepsilon$ |
 
 **Growth between arbitrary distances.** [Locks, Theorem A](papers/locks-v1/locks.pdf#page=2) proposes the following comparison in **every lattice dimension at least two**, uniformly in direction and without a shape assumption. For some $0<\sigma\le\beta<1$ and all sufficiently large $N\ge n$,
 
@@ -50,7 +51,9 @@ Write $F(v)$ for the gap above the tangent plane at transverse displacement $v$.
 
 Use the regularized time for $a(n)$ or assume the [moment condition on page 2](papers/bypass-v1/bypass.pdf#page=2). When some edge times are infinite, the endpoints are projected onto the infinite cluster as specified in the paper. The lower bounds also hold for the spread of the distribution without a moment assumption. These results include graph distance on that cluster for $p_c<p<\vec p_c$.
 
-**Almost every normal** refers to surface measure on the sphere of outward normals. The direction of travel is the ray from the origin through the contact point. The numerical interval in that row uses no additional hypothesis on the shape. [Skein, Theorem C](papers/skein-v1/skein.pdf#page=3) strengthens [Typical](papers/typical-v1/typical.pdf#page=2) to an estimate between scales with $N/n$ larger than a suitable power of $\log n$. [Currents, Corollary 1.1](papers/currents-v1/currents.pdf#page=2) gives a set of travel directions of Hausdorff dimension two in every open patch with the numerical interval in that row. Whether the same interval holds for almost every direction of travel is open here.
+**Almost every normal** refers to surface measure on the sphere of outward normals. The direction of travel is the ray from the origin through the contact point. The numerical interval in that row uses no additional hypothesis on the shape. [Skein, Theorem C](papers/skein-v1/skein.pdf#page=3) strengthens [Typical](papers/typical-v1/typical.pdf#page=2) to an estimate between scales with $N/n$ larger than a suitable power of $\log n$. [Currents, Corollary 1.1](papers/currents-v1/currents.pdf#page=2) gives a set of travel directions of Hausdorff dimension two in every open patch with the numerical interval in that row.
+
+**Almost every direction of travel** uses ordinary solid angle. [Pivots, Theorems A–C](papers/pivots-v1/pivots.pdf#page=2) gives the same interval in this measure. The proposed estimate between scales applies for $N/n$ larger than a suitable power of $\log n$, with any lower power below $40000/879999$. For each fixed such power and a fixed upper power strictly below $1/3$, exceptions to the asymptotic bounds have Hausdorff dimension strictly less than two. The argument gives a locally Lipschitz gradient for every limit of normalized shrinking tangent sections, and $F(v)=|v|^{2+o(1)}$ in almost every direction of travel. It leaves the two-sided quadratic estimate in an arbitrary direction open.
 
 ## Shape and geodesics on the lattice
 
@@ -98,6 +101,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Pivots v1](papers/pivots-v1/pivots.pdf) proposes locally Lipschitz gradients for all normalized limits of shrinking tangent sections. On the cubic lattice the strongest numerical interval now applies to almost every direction of travel. See the [finite checks](checks/pivots.py).
 - [Orchards v1](papers/orchards-v1/orchards.pdf) studies the joint density of positions and costs along a geodesic in every directed limit of lattice first-passage percolation in dimension at least three.
 - [Detours v1](papers/detours-v1/detours.pdf) measures the excess cost of a path through a point, distinguishing one walk observed on all scales from a fresh choice of endpoints at each distance.
 - [Currents v1](papers/currents-v1/currents.pdf) proposes $C^{1,\alpha}$ for every $\alpha<1$ in all lattice dimensions at least three. In a directed limit, a comparison of almost minimizing paths gives a lower bound on transverse wandering in every coordinate. See the [finite checks](checks/currents.py).
@@ -172,6 +176,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Pivots v1](papers/pivots-v1/pivots.pdf) | [TeX](papers/pivots-v1/pivots.tex) · [OTS](papers/pivots-v1/pivots.pdf.ots) · [Report](papers/pivots-v1/report.json) | 2026-12-16 06:32:13 | Pending |
 | [Orchards v1](papers/orchards-v1/orchards.pdf) | [TeX](papers/orchards-v1/orchards.tex) · [OTS](papers/orchards-v1/orchards.pdf.ots) · [Report](papers/orchards-v1/report.json) | 2026-12-16 05:47:08 | Pending |
 | [Detours v1](papers/detours-v1/detours.pdf) | [TeX](papers/detours-v1/detours.tex) · [OTS](papers/detours-v1/detours.pdf.ots) · [Report](papers/detours-v1/report.json) | 2026-12-16 05:06:22 | Pending |
 | [Currents v1](papers/currents-v1/currents.pdf) | [TeX](papers/currents-v1/currents.tex) · [OTS](papers/currents-v1/currents.pdf.ots) · [Report](papers/currents-v1/report.json) | 2026-12-16 04:21:51 | 980366 |
@@ -247,6 +252,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+08931f57781a1d8960566a2ba515e9fac0b30f72a3081bd41fafaf4d59fd0585  papers/pivots-v1/pivots.pdf
 3f020f09e7fbbc4c69c3273e402868fe26c29a5af7141ba2775718e4b6d16adc  papers/orchards-v1/orchards.pdf
 e1d265bdc257490de3ea0bea196cc2a82fd65e268cca8e104d1aa609ba0146bd  papers/detours-v1/detours.pdf
 5c57ea5415f32fb0c5e85120e80edcdb93feec1484e9874ba70caa29de3c5689  papers/currents-v1/currents.pdf
