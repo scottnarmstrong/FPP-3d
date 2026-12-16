@@ -50,6 +50,12 @@ INTERNAL = {
     "FPP3.seven_of_power": "FPP3.Orbit.Rates",
     "FPP3.SheetAncestors.reduce": "FPP3.Orbit.Ancestors",
     "FPP3.DirectedLaw.sheet_step": "FPP3.Orbit.UnitZoom",
+    "FPP3.continuum_triangles": "FPP3.Area.Continuum",
+    "FPP3.DirectedLaw.cutPoint_cross": "FPP3.Area.CrossMean",
+    "FPP3.SpaceTimeLimits.signed_area": "FPP3.Area.Triangle",
+    "FPP3.SpaceTimeLimits.three_disjoint": "FPP3.Area.Positive",
+    "FPP3.SpaceTimeLimits.disjoint_in_disk": "FPP3.Area.Disk",
+    "FPP3.SpaceTimeLimits.triple_index": "FPP3.Area.Index",
 }
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 AXIOM_TYPES = {

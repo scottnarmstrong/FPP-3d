@@ -154,10 +154,19 @@ def inspect(out, names, rows):
                  "SpaceTimeLimits.turning_test", "SpaceTimeLimits.sheet_extremes",
                  "SpaceTimeLimits.width_test", "dyadic_exponent_iff"):
         check("FPP3." + name in orbit, "Missing sheet or exponent dependency", name)
+    area = reachable(graph, "FPP3.continuum_triangles")
+    for name in ("SpaceTimeLimits.signed_area", "SpaceTimeLimits.three_disjoint",
+                 "SpaceTimeLimits.disjoint_in_disk", "SpaceTimeLimits.triple_index",
+                 "SpaceTimeLimits.cut_test", "DirectedLaw.cutArea_local",
+                 "DirectedLaw.siteFloor_shift", "DirectedLaw.cutOffset_tilt",
+                 "DirectedLaw.cutOffset_move", "DirectedLaw.cutOffset_cross",
+                 "DirectedLaw.cutArea_separate", "planarCross_reflection",
+                 "isOffset_noise", "cutOffset_measurable", "DirectedLaw.unique_contacts"):
+        check("FPP3." + name in area, "Missing signed area dependency", name)
     used = {m for n in scaling | indices | directed for m in owners[n]}
     missing = {m for m in names if m.startswith(("FPP3.Scaling.", "FPP3.Indices.",
-                                                 "FPP3.Directed.", "FPP3.Orbit."))} - used
-    check(not missing, "Unused scaling, index, directed or orbit module", sorted(missing))
+                                                 "FPP3.Directed.", "FPP3.Orbit.", "FPP3.Area."))} - used
+    check(not missing, "Unused scaling, index, directed, orbit or area module", sorted(missing))
     print(f"{total} constant entries inspected, including private and generated declarations.")
     print(f"{len(helpers)} compiler recursion helpers. No logical references to them.")
     print("All required proof dependencies found. No local axioms or direct uses of sorryAx.")
@@ -188,3 +197,4 @@ def example(out, lean, binary, env):
                  ("annulus", "keep_half_mass", "tube_height", "curve_crosses"))
     check_client(out, lean, binary, env, "UseOrbit",
                  ("doubling_prediction", "average_prediction"))
+    check_client(out, lean, binary, env, "UseArea", ("path_tests",))
