@@ -78,7 +78,7 @@ $$
 
 The [proof map](lean/docs/ContinuumInterval.md) links the [lower estimate](lean/FPP3/Prism/ContinuumLower.lean), [strict upper estimate](lean/FPP3/Braids/ContinuumUpper.lean) and [joint proof](lean/Proofs/FluctuationInterval.lean). The formal proof gives no explicit value of $\varepsilon$. The claim above $1/22$, existence of an exponent and the prediction $7/29$ go beyond this theorem.
 
-Targeted kernel replay and the [approved type check](lean/docs/Approval.md) passed. The [Lean project](lean/README.md#checking) records the checks and the status of the clean rebuild.
+The [clean build and kernel replay](lean/docs/replay-5cdf7ac.txt) passed for all 2,292 local modules against pinned cached dependencies. The [approved type check](lean/docs/Approval.md) and axiom checks also passed. The [Lean project](lean/README.md#checking) gives reproduction instructions.
 
 ## Context and comparisons
 
