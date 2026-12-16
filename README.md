@@ -77,7 +77,7 @@ Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1
 
 [Bands, Theorem A](papers/bands-v1/bands.pdf#page=2) gives a power bound for the mass in short intervals in units of $a(n)$. [Theorem D](papers/bands-v1/bands.pdf#page=13) proposes that **every calibrated height** in every direction has deviations from an affine fit of order $a(n)n^{o(1)}$ on segments of the corresponding scale. [Theorem E](papers/bands-v1/bands.pdf#page=16) applies to each subsequential limit of centered and rescaled Busemann heights. Almost surely the field has no finite directional derivative anywhere.
 
-[Chimes, Theorems A and B](papers/chimes-v1/chimes.pdf#page=2) give a proposed **smooth density for every subsequential limit** of the normalized passage time and of a normalized Busemann increment. The finite-distance estimate applies down to intervals of length $n^\varepsilon$ in the original units for each $\varepsilon>0$. Uniqueness of the limit remains open.
+[Chimes, Theorems A and B](papers/chimes-v1/chimes.pdf#page=2) give a proposed **smooth density for every subsequential limit** of the normalized passage time and of a normalized Busemann increment. [Frequencies, Theorems A and B](papers/frequencies-v1/frequencies.pdf#page=2) extend the proposed local estimate to individual masses on the appropriate grid, or to every fixed interval length in the nonarithmetic case. If some convolution power of the finite part of the law has a nonzero density component, there is convergence in total variation along any weakly convergent subsequence. Uniqueness of the limit remains open.
 
 [Orchards, Theorems A and B](papers/orchards-v1/orchards.pdf#page=2) propose that in every subsequential directed limit in $d\ge3$, the positions of a fixed geodesic at $k$ intermediate times and the $k+1$ intervening costs have a **smooth, everywhere positive joint density** in $dk+1$ coordinates. Even given all costs between the two endpoint neighborhoods, the positions and all but one of the intervening costs have a smooth conditional density. [Theorem D and Corollary 7.1](papers/orchards-v1/orchards.pdf#page=17) give lattice estimates at fixed rescaled resolution for the joint record, and down to lengths $n^\eta$ in the original units for a single cost.
 
@@ -105,6 +105,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Frequencies v1](papers/frequencies-v1/frequencies.pdf) gives a proposed local limit theorem down to individual lattice masses or fixed intervals. When some sum of independent edge times has a nonzero density component, it also gives convergence in total variation along weakly convergent subsequences.
 - [Grips v1](papers/grips-v1/grips.pdf) compares nested tangent sections at arbitrary heights. Under a density hypothesis it gives positive curvature almost everywhere and bounds between arbitrary distances in almost every direction.
 - [Rivets v1](papers/rivets-v1/rivets.pdf#page=2) gives an argument for a locally Lipschitz gradient of the original time constant in $d\ge2$ under (1.1), including exponential edge times and densities bounded above and away from zero on a compact interval. The estimate controls bending from above.
 - [Pivots v1](papers/pivots-v1/pivots.pdf) proposes locally Lipschitz gradients for all normalized limits of shrinking tangent sections. On the cubic lattice the strongest numerical interval now applies to almost every direction of travel. See the [finite checks](checks/pivots.py).
@@ -182,8 +183,9 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Frequencies v1](papers/frequencies-v1/frequencies.pdf) | [TeX](papers/frequencies-v1/frequencies.tex) · [OTS](papers/frequencies-v1/frequencies.pdf.ots) · [Report](papers/frequencies-v1/report.json) | 2026-12-16 09:27:16 | Pending |
 | [Grips v1](papers/grips-v1/grips.pdf) | [TeX](papers/grips-v1/grips.tex) · [OTS](papers/grips-v1/grips.pdf.ots) · [Report](papers/grips-v1/report.json) | 2026-12-16 08:33:06 | Pending |
-| [Rivets v1](papers/rivets-v1/rivets.pdf) | [TeX](papers/rivets-v1/rivets.tex) · [OTS](papers/rivets-v1/rivets.pdf.ots) · [Report](papers/rivets-v1/report.json) | 2026-12-16 07:44:30 | Pending |
+| [Rivets v1](papers/rivets-v1/rivets.pdf) | [TeX](papers/rivets-v1/rivets.tex) · [OTS](papers/rivets-v1/rivets.pdf.ots) · [Report](papers/rivets-v1/report.json) | 2026-12-16 07:44:30 | 980384 |
 | [Pivots v1](papers/pivots-v1/pivots.pdf) | [TeX](papers/pivots-v1/pivots.tex) · [OTS](papers/pivots-v1/pivots.pdf.ots) · [Report](papers/pivots-v1/report.json) | 2026-12-16 06:32:13 | 980379 |
 | [Orchards v1](papers/orchards-v1/orchards.pdf) | [TeX](papers/orchards-v1/orchards.tex) · [OTS](papers/orchards-v1/orchards.pdf.ots) · [Report](papers/orchards-v1/report.json) | 2026-12-16 05:47:08 | 980373 |
 | [Detours v1](papers/detours-v1/detours.pdf) | [TeX](papers/detours-v1/detours.tex) · [OTS](papers/detours-v1/detours.pdf.ots) · [Report](papers/detours-v1/report.json) | 2026-12-16 05:06:22 | 980373 |
@@ -260,6 +262,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+5b3ee397694aada6b8b359cc1593438ccce867d24d841347e480d9c0cfc75b69  papers/frequencies-v1/frequencies.pdf
 a506e5ba5806dbd145979141e3a1abf3f1a8dca6b768617d180b6d03f299af33  papers/grips-v1/grips.pdf
 149a810f4aa4b26abed623414f17e265e29e7a8a40e290fc3de47004da43730d  papers/rivets-v1/rivets.pdf
 08931f57781a1d8960566a2ba515e9fac0b30f72a3081bd41fafaf4d59fd0585  papers/pivots-v1/pivots.pdf
