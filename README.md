@@ -163,9 +163,9 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 | [Crossroads v1](papers/crossroads-v1/crossroads.pdf) | [TeX](papers/crossroads-v1/crossroads.tex) · [OTS](papers/crossroads-v1/crossroads.pdf.ots) · [Report](papers/crossroads-v1/report.json) | 2026-12-16 00:55:51 | Pending |
 | [Tangles v1](papers/tangles-v1/tangles.pdf) | [TeX](papers/tangles-v1/tangles.tex) · [OTS](papers/tangles-v1/tangles.pdf.ots) · [Report](papers/tangles-v1/report.json) | 2026-12-16 00:35:20 | Pending |
 | [Bands v1](papers/bands-v1/bands.pdf) | [TeX](papers/bands-v1/bands.tex) · [OTS](papers/bands-v1/bands.pdf.ots) · [Report](papers/bands-v1/report.json) | 2026-12-16 00:07:50 | Pending |
-| [Rails v1](papers/rails-v1/rails.pdf) | [TeX](papers/rails-v1/rails.tex) · [OTS](papers/rails-v1/rails.pdf.ots) · [Report](papers/rails-v1/report.json) | 2026-12-15 23:53:23 | Pending |
-| [Crowns v1](papers/crowns-v1/crowns.pdf) | [TeX](papers/crowns-v1/crowns.tex) · [OTS](papers/crowns-v1/crowns.pdf.ots) · [Report](papers/crowns-v1/report.json) | 2026-12-15 23:34:22 | Pending |
-| [Lenses v1](papers/lenses-v1/lenses.pdf) | [TeX](papers/lenses-v1/lenses.tex) · [OTS](papers/lenses-v1/lenses.pdf.ots) · [Report](papers/lenses-v1/report.json) | 2026-12-15 23:16:23 | Pending |
+| [Rails v1](papers/rails-v1/rails.pdf) | [TeX](papers/rails-v1/rails.tex) · [OTS](papers/rails-v1/rails.pdf.ots) · [Report](papers/rails-v1/report.json) | 2026-12-15 23:53:23 | 980339, 980340 |
+| [Crowns v1](papers/crowns-v1/crowns.pdf) | [TeX](papers/crowns-v1/crowns.tex) · [OTS](papers/crowns-v1/crowns.pdf.ots) · [Report](papers/crowns-v1/report.json) | 2026-12-15 23:34:22 | 980339, 980340 |
+| [Lenses v1](papers/lenses-v1/lenses.pdf) | [TeX](papers/lenses-v1/lenses.tex) · [OTS](papers/lenses-v1/lenses.pdf.ots) · [Report](papers/lenses-v1/report.json) | 2026-12-15 23:16:23 | 980339, 980340 |
 | [Compass v1](papers/compass-v1/compass.pdf) | [TeX](papers/compass-v1/compass.tex) · [OTS](papers/compass-v1/compass.pdf.ots) · [Report](papers/compass-v1/report.json) | 2026-12-15 22:37:46 | 980334 |
 | [Meridians v1](papers/meridians-v1/meridians.pdf) | [TeX](papers/meridians-v1/meridians.tex) · [OTS](papers/meridians-v1/meridians.pdf.ots) · [Report](papers/meridians-v1/report.json) | 2026-12-15 22:19:10 | 980333, 980334 |
 | [Locks v1](papers/locks-v1/locks.pdf) | [TeX](papers/locks-v1/locks.tex) · [OTS](papers/locks-v1/locks.pdf.ots) · [Report](papers/locks-v1/report.json) | 2026-12-15 21:49:51 | 980330 |
