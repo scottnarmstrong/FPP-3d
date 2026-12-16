@@ -70,6 +70,8 @@ Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1
 
 [Bands, Theorem A](papers/bands-v1/bands.pdf#page=2) gives a power bound for the mass in short intervals in units of $a(n)$. [Theorem D](papers/bands-v1/bands.pdf#page=13) proposes that **every calibrated height** in every direction has deviations from an affine fit of order $a(n)n^{o(1)}$ on segments of the corresponding scale. [Theorem E](papers/bands-v1/bands.pdf#page=16) applies to each subsequential limit of centered and rescaled Busemann heights. Almost surely the field has no finite directional derivative anywhere.
 
+[Chimes, Theorems A and B](papers/chimes-v1/chimes.pdf#page=2) give a proposed **smooth density for every subsequential limit** of the normalized passage time and of a normalized Busemann increment. The finite-distance estimate applies down to intervals of length $n^\varepsilon$ in the original units for each $\varepsilon>0$. Uniqueness of the limit remains open.
+
 [Lenses, Theorem A](papers/lenses-v1/lenses.pdf#page=2) compares the shape with a family of smooth approximations obtained by giving time $T$ weight $\exp(-hT)$. If $A$ is the standard deviation at distance $r$, $hA$ is of order one and $W/r$ is the radial extent of the symmetric section at height $A/r$, the corresponding second derivative is comparable to $rA/W^2$. [Theorem D](papers/lenses-v1/lenses.pdf#page=22) reduces two-sided quadratic growth of the ordinary shape to a cancellation in a mixed third moment. This cancellation is open.
 
 ## Lean verification
@@ -92,6 +94,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Chimes v1](papers/chimes-v1/chimes.pdf) uses shared geodesic segments to give smooth densities of fluctuation limits and local estimates down to intervals of original length $n^\varepsilon$.
 - [Crossroads v1](papers/crossroads-v1/crossroads.pdf) identifies the distance to the nearest geodesic with two long arms using the fluctuation sizes averaged over normals.
 - [Tangles v1](papers/tangles-v1/tangles.pdf) counts edges common to all minimizers, including rays with the same direction. It gives sharp probabilities for a site to be compulsory.
 - [Bands v1](papers/bands-v1/bands.pdf) bounds the probability that a passage time or several Busemann increments fall into short intervals. It studies roughness of calibrated heights and graphs of their rescaled limits.
@@ -160,6 +163,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Chimes v1](papers/chimes-v1/chimes.pdf) | [TeX](papers/chimes-v1/chimes.tex) · [OTS](papers/chimes-v1/chimes.pdf.ots) · [Report](papers/chimes-v1/report.json) | 2026-12-16 01:22:19 | Pending |
 | [Crossroads v1](papers/crossroads-v1/crossroads.pdf) | [TeX](papers/crossroads-v1/crossroads.tex) · [OTS](papers/crossroads-v1/crossroads.pdf.ots) · [Report](papers/crossroads-v1/report.json) | 2026-12-16 00:55:51 | Pending |
 | [Tangles v1](papers/tangles-v1/tangles.pdf) | [TeX](papers/tangles-v1/tangles.tex) · [OTS](papers/tangles-v1/tangles.pdf.ots) · [Report](papers/tangles-v1/report.json) | 2026-12-16 00:35:20 | Pending |
 | [Bands v1](papers/bands-v1/bands.pdf) | [TeX](papers/bands-v1/bands.tex) · [OTS](papers/bands-v1/bands.pdf.ots) · [Report](papers/bands-v1/report.json) | 2026-12-16 00:07:50 | Pending |
@@ -229,6 +233,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+8500cbc61da6e4e66d5fefe4cc8b1221c60254e5e2d9b32d87eb21a116295cbd  papers/chimes-v1/chimes.pdf
 7ddb70e10480f48c2242c880d3bcfb30ff4da5fce1ca9fa24f83be190c6caa85  papers/crossroads-v1/crossroads.pdf
 fa8ab03832f48f72df74d68981f875c103f5b35708bf62c41e7fc7ee15a09735  papers/tangles-v1/tangles.pdf
 590af9258fe0a5221dd6fa63370710578401d44d2ce44dacf9779ea00fbc511c  papers/bands-v1/bands.pdf
