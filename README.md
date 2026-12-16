@@ -177,8 +177,8 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
 | [Pivots v1](papers/pivots-v1/pivots.pdf) | [TeX](papers/pivots-v1/pivots.tex) · [OTS](papers/pivots-v1/pivots.pdf.ots) · [Report](papers/pivots-v1/report.json) | 2026-12-16 06:32:13 | Pending |
-| [Orchards v1](papers/orchards-v1/orchards.pdf) | [TeX](papers/orchards-v1/orchards.tex) · [OTS](papers/orchards-v1/orchards.pdf.ots) · [Report](papers/orchards-v1/report.json) | 2026-12-16 05:47:08 | Pending |
-| [Detours v1](papers/detours-v1/detours.pdf) | [TeX](papers/detours-v1/detours.tex) · [OTS](papers/detours-v1/detours.pdf.ots) · [Report](papers/detours-v1/report.json) | 2026-12-16 05:06:22 | Pending |
+| [Orchards v1](papers/orchards-v1/orchards.pdf) | [TeX](papers/orchards-v1/orchards.tex) · [OTS](papers/orchards-v1/orchards.pdf.ots) · [Report](papers/orchards-v1/report.json) | 2026-12-16 05:47:08 | 980373 |
+| [Detours v1](papers/detours-v1/detours.pdf) | [TeX](papers/detours-v1/detours.tex) · [OTS](papers/detours-v1/detours.pdf.ots) · [Report](papers/detours-v1/report.json) | 2026-12-16 05:06:22 | 980373 |
 | [Currents v1](papers/currents-v1/currents.pdf) | [TeX](papers/currents-v1/currents.tex) · [OTS](papers/currents-v1/currents.pdf.ots) · [Report](papers/currents-v1/report.json) | 2026-12-16 04:21:51 | 980366 |
 | [Islands v1](papers/islands-v1/islands.pdf) | [TeX](papers/islands-v1/islands.tex) · [OTS](papers/islands-v1/islands.pdf.ots) · [Report](papers/islands-v1/report.json) | 2026-12-16 02:53:57 | 980359 |
 | [Skein v1](papers/skein-v1/skein.pdf) | [TeX](papers/skein-v1/skein.tex) · [OTS](papers/skein-v1/skein.pdf.ots) · [Report](papers/skein-v1/report.json) | 2026-12-16 02:03:46 | 980354 |
