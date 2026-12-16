@@ -1,0 +1,36 @@
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+∃ ε c,
+  0 < ε ∧
+    0 < c ∧
+      ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+        {W : Ω → WhiteNoiseConfig (Pt 2)},
+        IsWhiteNoise W P →
+          ∀ (f : 𝓓(⊤, ℝ)),
+            (∀ (x : Pt 2), 0 ≤ f x) →
+              (∀ (x y : Pt 2), ‖x‖ = ‖y‖ → f x = f y) →
+                tsupport ⇑f ⊆ Metric.closedBall 0 1 →
+                  0 < ∫ (x : Pt 2), f x →
+                    ∀ (σ : ℝ → ℝ),
+                      ContDiff ℝ 2 σ →
+                        (∃ m M, 0 < m ∧ ∀ (z : ℝ), m ≤ σ z ∧ σ z ≤ M) →
+                          (∃ B, ∀ (z : ℝ), |deriv σ z| ≤ B ∧ |deriv (deriv σ) z| ≤ B) →
+                            ((∀ (z : ℝ), 0 < deriv σ z) ∨ ∀ (z : ℝ), deriv σ z < 0) →
+                              ∃ M,
+                                1 ≤ M ∧
+                                  ∀ (m : ℝ),
+                                    M ≤ m →
+                                      ∀ (n : ℝ),
+                                        m ≤ n →
+                                          ∀ (e : Pt 2),
+                                            ‖e‖ = 1 →
+                                              ∀ (g : Pt 2),
+                                                ‖g‖ = 1 →
+                                                  let A :=
+                                                    √Var[fun ω => passageTime (convolutionDensity f σ (W ω)) 0 (m • e);
+                                                        P];
+                                                  let B :=
+                                                    √Var[fun ω => passageTime (convolutionDensity f σ (W ω)) 0 (n • g);
+                                                        P];
+                                                  0 < A ∧
+                                                    c * (n / m) ^ (50 / 1099 + ε) ≤ B / A ∧
+                                                      B / A ≤ c⁻¹ * (n / m) ^ (1 / 3 - ε) : Prop

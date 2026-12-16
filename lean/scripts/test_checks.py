@@ -21,12 +21,12 @@ class GuardTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # Keep the real approved files and only the direct imports needed for
-        # the two proof interfaces. Never modify the checkout.
+        # the proof interfaces. Never modify the checkout.
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.root = Path(tmp.name) / "lean"
         files = [guard.FROZEN, guard.IMPLEMENTATION, guard.LOWER_PATH, guard.LOWER_PROOF,
-                 *guard.PINS, *(f"../papers/{s}-v1/{s}.tex" for s in guard.SOURCE)]
+                 guard.GROW_PATH, *guard.PINS, *(f"../papers/{s}-v1/{s}.tex" for s in guard.SOURCE)]
         for f in files:
             path = cls.root / f
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -55,6 +55,9 @@ class GuardTests(unittest.TestCase):
 
     def test_approval(self):
         for file, old, new, why in [
+            (guard.GROW_PATH, "/ 1099", "/ 1100", "Growth draft drift"),
+            ("docs/GrowthSource.md", "50/1099", "1/22", "Pinned file changed"),
+            ("manifests/anchors.json", "18:50:34", "18:49:34", "Pinned file changed"),
             (guard.LOWER_PATH, "import Proofs.", "public import Proofs.", "Sealed 1/22 file drift"),
             (guard.LOWER_PATH, " / 22", " / 23", "Sealed 1/22 file drift"),
             (guard.LOWER_PROOF, "∃ N", "True → ∃ N", "1/22 provider drift"),
@@ -73,6 +76,9 @@ class GuardTests(unittest.TestCase):
 
     def test_isolation(self):
         for text, why in [
+            ("import Frozen.FluctuationGrowth", "forbidden token"),
+            ("import Proofs.FluctuationGrowth", "forbidden token"),
+            ("theorem y := FPP3.fluctuation_growth", "forbidden token"),
             ("import Frozen.LowerOneTwentySecond", "forbidden token"),
             ("public import Proofs.FluctuationInterval", "forbidden token"),
             ("import Other.Project", "Unapproved import"),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check both approved interfaces and project imports. No compiler, network, or writes."""
+"""Check the approved interfaces and project imports. No compiler, network, or writes."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -23,12 +23,19 @@ LOWER_SEAL = b"by exact FPP3.Proofs.fluctuation_lower_one_twenty_second"
 LOWER_IMPORT = b"import Proofs.LowerOneTwentySecond\n"
 LOWER_SEALED = "46237edca003f292b83eb4cbee3f331775b8da83b3557b399b3ff41b27da2bee"
 LOWER_PROVIDER = "85d1e74bce9983eb8d0a6253fbf39c86f31ac7467c8f16ff33a427c562d8fb11"
+GROW_PATH = "Frozen/FluctuationGrowth.lean"
+GROW_EXPORT = "fluctuation_growth"
+GROW_IMPL = "Proofs.FluctuationGrowth"
+GROW_PROOF = "Proofs/FluctuationGrowth.lean"
+GROW_DIGEST = "acbc4252c51f599e30c9e8ac0042cde9f71284553e97ff8a4bcd4232223841b9"
 # Changing the libraries, dependencies, compiler, or approval records
 # requires review even when the theorem files themselves have not changed.
 PINS = {
-    "lakefile.toml": "66132b6eb8dfd653204070305f355527fcbf577f0a89de327ec5c848987f5b8b",
+    "docs/GrowthSource.md": "9e0ef04b3d3a35a73e00fbb2e607411c1761460e3ff08a44901bfd39712f7f8f",
+    "docs/GrowthSignature.txt": "aec2fdb30090d02ab15f574eaae4d926e98816fe45902aebe54840b83abf6a8b",
+    "lakefile.toml": "745adbaf68436b9aae1866d92c0feeccfa40abb3411441bc14d0d88f82717aca",
     "lean-toolchain": "8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a",
-    "manifests/anchors.json": "6ca39aa82d4955cc815d94a13049e6687cc7be43f2947e86b1ded39e4125fcfe",
+    "manifests/anchors.json": "81c31a1b80ef456f941ec934bd6bdfbe6c67f9c1e33ae81aa7803c8702cb3fd9",
 }
 SOURCE = {
     "prism": "7c21285f18760bfab2b79bd9dc07ea03be6e7775d6cb1a9fd3ec8f93fe8540c6",
@@ -42,8 +49,8 @@ FORBIDDEN = re.compile(
     r"elab|elab_rules|macro|macro_rules|syntax|run_cmd|run_elab|run_meta|run_tac|by_elab|"
     r"command_elab|term_elab|tactic|addDecl|mkAuxLemma|skipKernelTC|initialize|builtin_initialize|"
     r"implemented_by|extern|meta|opaque|prelude|"
-    r"fluctuation_interval|fluctuation_lower_one_twenty_second|Frozen|"
-    r"Proofs\.FluctuationInterval|Proofs\.LowerOneTwentySecond)\b")
+    r"fluctuation_interval|fluctuation_lower_one_twenty_second|fluctuation_growth|Frozen|"
+    r"Proofs\.FluctuationInterval|Proofs\.LowerOneTwentySecond|Proofs\.FluctuationGrowth)\b")
 
 
 def check(ok, *message):
@@ -98,8 +105,29 @@ def lower_anchor(entry):
         check(term in proof, "Missing 1/22 proof input", term)
     for k, data in [("prefix", prefix), ("suffix", suffix), ("abi", prefix + suffix)]:
         check(entry[k + "_sha256"] == digest(data), "Incorrect 1/22 hash", k)
-    check('globs = ["FPP3.+", "Proofs.+", "Frozen.+"]' in (ROOT / "lakefile.toml").read_text(),
+    check('globs = ["FPP3.+", "Proofs.FluctuationInterval", "Proofs.LowerOneTwentySecond", "Frozen.FluctuationInterval", "Frozen.LowerOneTwentySecond"]' in (ROOT / "lakefile.toml").read_text(),
           "The default library must include the proofs and exports")
+
+
+def growth_anchor(entry):
+    check(entry["path"] == GROW_PATH and entry["export"] == "FPP3." + GROW_EXPORT
+          and entry["id"] == "continuum.growth" and entry["state"] == "DRAFT_SORRY",
+          "Incorrect growth registration")
+    check(entry["author_approval"]["approved_by"] == "user" and
+          entry["source"]["revision"] == "4de481e83e514d4b7f264f87dbce093fdf7f633f" and
+          entry["source"]["sha256"] == SOURCE["relays"] and
+          entry["source"]["strengthening_sha256"] == PINS["docs/GrowthSource.md"],
+          "Missing growth source or approval")
+    check(entry["implementation"] == {"module": GROW_IMPL, "export": "FPP3.Proofs." + GROW_EXPORT},
+          "Incorrect growth provider")
+    check(entry["draft_allowlist"] == {"frozen_paths": [], "audit_paths": []}
+          and entry["definition_closure"] == [], "Incorrect growth quarantine")
+    raw = (ROOT / GROW_PATH).read_bytes()
+    check(digest(raw) == entry["approved_sha256"] == GROW_DIGEST, "Growth draft drift")
+    check(entry["draft_body"].encode() == DRAFT and raw.count(DRAFT) == 1, "Invalid growth body")
+    prefix, suffix = raw.split(DRAFT)
+    for k, data in [("prefix", prefix), ("suffix", suffix), ("abi", prefix + suffix)]:
+        check(entry[k + "_sha256"] == digest(data), "Incorrect growth hash", k)
 
 
 def anchor():
@@ -108,7 +136,8 @@ def anchor():
               "Pinned file changed", path)
     manifest = json.loads((ROOT / "manifests/anchors.json").read_text())
     check(manifest["manifest_state"] == "AUTHOR_APPROVED", "Missing statement approval")
-    [entry, lower] = manifest["anchors"]
+    [entry, lower, growth] = manifest["anchors"]
+    growth_anchor(growth)
     lower_anchor(lower)
     check(entry["path"] == FROZEN and entry["export"] == "FPP3.fluctuation_interval"
           and entry["state"] == "SEALED", "Incorrect seal registration")
@@ -185,6 +214,9 @@ def modules():
         if rel.parts[0] in {".lake", ".scratch", ".build"}:
             continue
         check(not path.is_symlink() and ROOT in path.resolve().parents, "External file", rel)
+        if str(rel) == GROW_PATH:
+            check(digest(path.read_bytes()) == GROW_DIGEST, "Unregistered draft")
+            continue
         mod = ".".join(rel.with_suffix("").parts)
         check(mod not in found and all(re.fullmatch(r"[A-Za-z0-9_]+", s)
                                        for s in rel.with_suffix("").parts),
@@ -246,7 +278,7 @@ def modules():
 if __name__ == "__main__":
     anchor()
     print("Production modules", len(list(modules())))
-    print("DRAFT_ANCHORS: 0")
+    print("DRAFT_ANCHORS: 1", GROW_PATH)
     print("UNREGISTERED_SORRIES: 0")
     print("DRAFT_IMPORT_VIOLATIONS: 0")
-    print("SEALED_THIS_TURN: 1 FPP3." + LOWER_EXPORT)
+    print("SEALED_THIS_TURN: 0")
