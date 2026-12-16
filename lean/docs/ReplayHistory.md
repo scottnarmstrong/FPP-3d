@@ -1,5 +1,13 @@
 # Lean verification runs
 
+## Existence criteria
+
+The [midpoint and sheet results](Orbit.md) are internal theorems at [0610c64](https://github.com/scottnarmstrong/FPP-3d/tree/0610c643b8d7e8bbca8bddb928f8784aad43e3bc/lean), Git tree `6f69da6f4d1d8a0747d46da486467400abf56231`. The [verification log](replay-0610c64.txt) records a rebuild of all 50 new modules and their kernel replay in four batches. All 2,703 earlier modules had unchanged sources, transitive sources and compiled fingerprints. The comparison covered 3,022 archived files.
+
+* The axiom audit checked 10,886 named public declarations. Inspection of the compiled files covered 14,845 entries including private and generated declarations. The tests trace the new proofs through the independent joining operation, the change of scale, the test on a common finite grid and the extremal pair of laws.
+* All four clients passed kernel replay. The [new client](../../checks/lean/UseOrbit.lean) displays the open assumptions for two predictions of $7/29$. No change was made to any of the three sealed theorems or their approved types.
+* The [external checks](external-0610c64.txt) covered all three theorems and their implementations at the approved types, plus the [additional results](../scripts/cross_check.py) and their transitive proofs. On the same export, con-ron accepted 84,223 declarations and NanoDa checked 86,546 with no errors. The previous note on the built-in treatment of `Lean.Syntax` applies here too. This run used the same toolchain and external compiled dependencies.
+
 ## Comparison at two distances
 
 The [growth theorem](../Frozen/FluctuationGrowth.lean) was sealed at [fce5428](https://github.com/scottnarmstrong/FPP-3d/tree/fce54285b5cf367e02f833b11d40772a2c90f77d/lean), Git tree `51393a6ac8df8bb7bbfc116c0238efe35f623f56`. The [verification log](replay-fce5428.txt) reports the incremental build over the previous clean run. At the end of replay, 2,966 archived files matched this tree.

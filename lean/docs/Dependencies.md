@@ -1,5 +1,7 @@
 # Source map for the continuum interval
 
+The [midpoint and sheet tests](Orbit.md) use the limiting field and the two growth indices. They give conditional criteria for the value of the exponent and do not enter the proof of the interval.
+
 The [growth theorem](../Frozen/FluctuationGrowth.lean) extends the interval result to comparisons at two distances. See the [proof guide](Growth.md) for its uniform constants and the [numerical proof](Lower22.md) for the calculation of the lower power. The field results are organized by [compactness](Scaling.md), [composition and geodesics](Directed.md) and [growth indices](Indices.md).
 
 The table below covers [FPP3.fluctuation_interval](../Frozen/FluctuationInterval.lean).

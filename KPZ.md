@@ -66,3 +66,13 @@ This is an instance of the idea of comparing two scales in [Castellano and coaut
 A second possible test is the exponential rate of unusually fast trips. For a self-similar directed cost the logarithmic moment per unit time at parameter $\lambda$ should be proportional to $\lambda^{1/\chi}$ when finite and nonzero. [Lam and Nakajima](https://arxiv.org/abs/2502.12797) relate deviation rates to fluctuation exponents for bounded lattice FPP under specified hypotheses. Recovering a power law for the rate without assuming one for the fluctuations is a separate problem.
 
 A recent [perspective by Lapas, Gomes-Filho and Oliveira](https://arxiv.org/abs/2611.26166) suggests $1/(d+1)\le\alpha\le1/d$ from a proposed geometric interpretation of effective noise. For $d=2$ this would give $1/5\le\beta\le1/3$. The essential missing step is to identify a random set with that dimension and prove the proposed relation to roughness. Defining the dimension in terms of $\alpha$ would only restate the conjecture.
+
+## Separating existence from the numerical prediction
+
+In the smooth isotropic Gaussian model take $b(n)=2\mathbb E T_n-\mathbb E T_{2n}$. This removes any linear trend from the mean. The [Lean reductions](lean/docs/Orbit.md) allow three different objectives.
+
+* To prove an ordinary exponent, it is enough and necessary that the averages of $\log_2(b(2^{j+1})/b(2^j))$ converge. This requirement concerns one model along a single sequence of scales.
+* To get a common power uniformly in the starting distance, compare two possible laws of the cost between parallel planes. For each $\delta>0$ and each ordered pair it suffices to find one length of iteration at which their average log growth rates differ in the specified order by less than $\delta$. The [pair criterion](lean/FPP3/Orbit/PairCriterion.lean) proves necessity too.
+* To obtain $7/29$ from a limiting doubling ratio $R$ one must establish $R^{29}=128$, or equivalently $R=1.182122307\ldots$. The [conditional proof](checks/lean/UseOrbit.lean) shows exactly where convergence and that identity enter. The prediction is from [Oliveira](https://arxiv.org/abs/2212.03847).
+
+The [existing subsequential results](lean/docs/Directed.md) leave all three objectives open.
