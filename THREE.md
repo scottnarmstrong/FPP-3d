@@ -2,6 +2,30 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Curvature at almost every direction of travel
+
+[Grips v1](papers/grips-v1/grips.pdf) · [TeX](papers/grips-v1/grips.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+Assume that the common edge density is comparable with a bounded density with log-concave survival. This includes exponential times and uniform times on a compact interval. Write $F(v)$ for the gap above a supporting plane and $E_s$ for the symmetric section $F(v)+F(-v)\le s$. In every lattice dimension at least two the proposed comparison is
+
+$$
+c\sqrt{u/s} E_s\subset E_u
+\qquad (0<u\le s\le s_0).
+$$
+
+The constants are independent of the direction and of the ratio of heights. In coordinates normalizing any one small section the gradient is uniformly Lipschitz, and the least Hessian eigenvalue has a finite negative moment of some positive order. In particular curvature is positive almost everywhere. Travel directions and supporting normals have the same null sets. In three dimensions the proposed lower and upper powers strictly above $1/22$ and strictly below $1/3$ apply between all large distances in almost every travel direction. The comparison constant has a positive moment over directions. A positive lower bound for curvature at a prescribed lattice axis remains open.
+
+### How to check the proof
+
+* Section 2 derives all integrability results from the section comparison. Equation (2.5) uses the estimate once for a whole chain of descendants. The Sobolev argument for the inverse uses a regularization to exclude a singular derivative.
+* Sections 3 to 5 use the transverse and cost scales at an arbitrary initial distance $n$. An error polynomial in $n$ here would lose the conclusion for short ranges of scales.
+* Lemma 6.2 keeps the absolute length of the trip fixed as the initial distance changes. The successive smoothings use the same exterior.
+* In Sections 8 and 9 check which of the two random tubes is missing from each test. This is what allows division by the near-tie tolerance. Equation (8.8) rules out repeated alternations between the two tubes at low cost.
+
+### Status
+
+This is an AI-written research manuscript under review. The authoring agent reviewed the argument and the rendered pages. [Exact finite checks](checks/grips.py) cover 256 events under partial information, 8,575 density products, 4,092 cells for test curvatures with a zero, and the two numerical exponents. These checks do not verify any probabilistic asymptotic. The lattice manuscripts used in the proof have no Lean verification here.
+
 ## A Lipschitz gradient on the original shape
 
 [Rivets v1](papers/rivets-v1/rivets.pdf) · [TeX](papers/rivets-v1/rivets.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)

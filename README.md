@@ -55,6 +55,8 @@ Use the regularized time for $a(n)$ or assume the [moment condition on page 2](p
 
 **Almost every direction of travel** uses ordinary solid angle. [Pivots, Theorems A–C](papers/pivots-v1/pivots.pdf#page=2) gives the same interval in this measure. The proposed estimate between scales applies for $N/n$ larger than a suitable power of $\log n$, with any lower power below $40000/879999$. For each fixed such power and a fixed upper power strictly below $1/3$, exceptions to the asymptotic bounds have Hausdorff dimension strictly less than two. The argument gives a locally Lipschitz gradient for every limit of normalized shrinking tangent sections, and $F(v)=|v|^{2+o(1)}$ in almost every direction of travel. It leaves the two-sided quadratic estimate in an arbitrary direction open.
 
+**Exponential and uniform times.** [Grips, Theorems A–C](papers/grips-v1/grips.pdf#page=2) proposes positive principal curvatures almost everywhere, with no restriction on the ratio of scales in the last two rows. For every $0<\gamma<40000/879999$, the powers $\gamma$ and $1/3-\varepsilon$ apply simultaneously for all sufficiently large $N\ge n$ in almost every direction. The comparison constant has a positive moment over directions. The same applies whenever the density is comparable with a bounded density with log-concave survival. The argument leaves a prescribed direction, such as a coordinate axis, open.
+
 ## Shape and geodesics on the lattice
 
 Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1/meridians.pdf#page=1) proposes that almost surely there is **no doubly infinite geodesic** in any dimension $d\ge 2$. On the cubic lattice the probability that any geodesic passes through the origin with both ends at distance at least $n$ is at most $n^{-80000/879999+o(1)}$. This includes graph distance for $p_c<p<\vec p_c$. A geodesic is simple and all its finite segments minimize passage time with finite cost.
@@ -103,6 +105,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Grips v1](papers/grips-v1/grips.pdf) compares nested tangent sections at arbitrary heights. Under a density hypothesis it gives positive curvature almost everywhere and bounds between arbitrary distances in almost every direction.
 - [Rivets v1](papers/rivets-v1/rivets.pdf#page=2) gives an argument for a locally Lipschitz gradient of the original time constant in $d\ge2$ under (1.1), including exponential edge times and densities bounded above and away from zero on a compact interval. The estimate controls bending from above.
 - [Pivots v1](papers/pivots-v1/pivots.pdf) proposes locally Lipschitz gradients for all normalized limits of shrinking tangent sections. On the cubic lattice the strongest numerical interval now applies to almost every direction of travel. See the [finite checks](checks/pivots.py).
 - [Orchards v1](papers/orchards-v1/orchards.pdf) studies the joint density of positions and costs along a geodesic in every directed limit of lattice first-passage percolation in dimension at least three.
@@ -179,6 +182,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Grips v1](papers/grips-v1/grips.pdf) | [TeX](papers/grips-v1/grips.tex) · [OTS](papers/grips-v1/grips.pdf.ots) · [Report](papers/grips-v1/report.json) | 2026-12-16 08:33:06 | Pending |
 | [Rivets v1](papers/rivets-v1/rivets.pdf) | [TeX](papers/rivets-v1/rivets.tex) · [OTS](papers/rivets-v1/rivets.pdf.ots) · [Report](papers/rivets-v1/report.json) | 2026-12-16 07:44:30 | Pending |
 | [Pivots v1](papers/pivots-v1/pivots.pdf) | [TeX](papers/pivots-v1/pivots.tex) · [OTS](papers/pivots-v1/pivots.pdf.ots) · [Report](papers/pivots-v1/report.json) | 2026-12-16 06:32:13 | 980379 |
 | [Orchards v1](papers/orchards-v1/orchards.pdf) | [TeX](papers/orchards-v1/orchards.tex) · [OTS](papers/orchards-v1/orchards.pdf.ots) · [Report](papers/orchards-v1/report.json) | 2026-12-16 05:47:08 | 980373 |
@@ -256,6 +260,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+a506e5ba5806dbd145979141e3a1abf3f1a8dca6b768617d180b6d03f299af33  papers/grips-v1/grips.pdf
 149a810f4aa4b26abed623414f17e265e29e7a8a40e290fc3de47004da43730d  papers/rivets-v1/rivets.pdf
 08931f57781a1d8960566a2ba515e9fac0b30f72a3081bd41fafaf4d59fd0585  papers/pivots-v1/pivots.pdf
 3f020f09e7fbbc4c69c3273e402868fe26c29a5af7141ba2775718e4b6d16adc  papers/orchards-v1/orchards.pdf
