@@ -2,6 +2,21 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## An upper bound on the gap above the tangent plane
+
+[Currents v1](papers/currents-v1/currents.pdf) proposes the following improvement of [Skein](papers/skein-v1/skein.pdf) under the same useful-law hypotheses in every dimension $d\ge 3$. Normalize a direction by $\mu(e)=1$ and write $F(v)=\mu(e+v)-1$ for $v$ in the kernel of $\nabla\mu(e)$. For every $\epsilon>0$ the proposed bound is
+
+$$
+F(hv)\le C_\epsilon h^{2-\epsilon} F(v)
+\qquad (0<h\le 1,\ |v|\le c).
+$$
+
+[Theorem A](papers/currents-v1/currents.pdf#page=2) gives $C^{1,\alpha}$ for every $0<\alpha<1$. [Theorem B](papers/currents-v1/currents.pdf#page=2) compares the transverse width at two distances. Its square grows at least as fast as distance times the size of the fluctuations, up to arbitrarily small losses in the power. The inradius of the wandering section grows faster than $n^{1/2}$ by a fixed power. On the cubic lattice the contact directions of the full-measure set of normals in Skein give a set of travel directions of Hausdorff dimension two in every open patch.
+
+The argument uses a translated terminal grid with random tolls in a directed limit. A free displacement at any interior time shifts the expected final position by exactly that displacement. To add the contributions from different times, the paper constructs a positive quadratic form using two paths with costs close to the minimum. The new use of two transverse coordinates is in [Lemma 6.1](papers/currents-v1/currents.pdf#page=20). A divergence-free vector field lets the proof change the time of a displacement when there are competing routes. The [checks](checks/currents.py) test the finite identities, including the two possible signs in the mixed response.
+
+This addresses upper curvature. A uniform lower quadratic bound and the endpoint $\alpha=1$ are still open here. The proof relies on the earlier manuscript arguments for lattice passage times and their directed limits.
+
 ## Distinct Busemann functions in one direction
 
 [Islands v1](papers/islands-v1/islands.pdf) gives a proposed proof for useful i.i.d. lattice edge times with a supercritical proportion of finite times, in every dimension $d\ge 2$. A ray $P$ determines a Busemann function by taking passage-time differences to vertices successively farther along $P$, normalized at a common origin. Two rays with disjoint tails could in principle determine the same function.

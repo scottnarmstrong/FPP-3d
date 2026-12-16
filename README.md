@@ -46,11 +46,11 @@ On the cubic lattice the proposed lower power $\sigma$ is strictly above $72000/
 
 Write $F(v)$ for the gap above the tangent plane at transverse displacement $v$. The symmetric section is given by $F(v)+F(-v)\le s$. The numbers $\theta$ and $\Delta$ are the lower limits of the logarithms of its inradius and area, respectively, divided by $\log s$ as $s$ decreases to zero. [Levels, Theorem C](papers/levels-v1/levels.pdf#page=3) controls the cost of a large turn in either direction at a fluctuation record. [Skein, Theorem B](papers/skein-v1/skein.pdf#page=2) sharpens [Ports](papers/ports-v1/ports.pdf#page=2) to $\chi_+\le (1-\theta-\delta)/(2-\theta)$ with a fixed $\delta>0$, even if the narrowest direction changes with scale.
 
-The shape result in [Relays](papers/relays-v1/relays.pdf#page=12) gives $C^{1,\alpha}$ regularity for some $\alpha>1/21$. [Skein](papers/skein-v1/skein.pdf#page=2) gives $F(hv)\le C h^{1+\alpha} F(v)$ for $0<h\le 1$ and small $v$, with some $\alpha>1/(21-1/40000)$. [Breadth, Theorem A](papers/breadth-v1/breadth.pdf#page=2) proposes uniform convexity with a power modulus in every $d\ge2$. [Locks](papers/locks-v1/locks.pdf#page=2) also gives $F(-v)\le C F(v)$ for small $v$ and bounds $F(hv)/F(v)$ between powers of $h$ with exponents strictly larger than one. The proof gives no numerical value for the modulus exponent.
+**Shape regularity.** [Currents, Theorems A and B](papers/currents-v1/currents.pdf#page=2) propose $C^{1,\alpha}$ regularity for **every** $0<\alpha<1$ in all dimensions $d\ge 3$. For $0<h\le 1$ and small $v$ the proposed estimate is $F(hv)\le C_\epsilon h^{2-\epsilon}F(v)$ for every $\epsilon>0$. This strengthens the earlier powers of [Relays](papers/relays-v1/relays.pdf#page=12) and [Skein](papers/skein-v1/skein.pdf#page=2). It gives a wandering scale larger than $n^{1/2}$ by a fixed power in every transverse coordinate. The reverse bound $F(v)\ge c|v|^2$ remains open. [Breadth, Theorem A](papers/breadth-v1/breadth.pdf#page=2) proposes uniform convexity with a power modulus in every $d\ge2$. [Locks](papers/locks-v1/locks.pdf#page=2) also gives $F(-v)\le C F(v)$ for small $v$ and bounds $F(hv)/F(v)$ between powers of $h$ with exponents strictly larger than one. The proof gives no numerical value for the modulus exponent.
 
 Use the regularized time for $a(n)$ or assume the [moment condition on page 2](papers/bypass-v1/bypass.pdf#page=2). When some edge times are infinite, the endpoints are projected onto the infinite cluster as specified in the paper. The lower bounds also hold for the spread of the distribution without a moment assumption. These results include graph distance on that cluster for $p_c<p<\vec p_c$.
 
-**Almost every normal** refers to surface measure on the sphere of outward normals. The direction of travel is the ray from the origin through the contact point. The numerical interval in that row uses no additional hypothesis on the shape. [Skein, Theorem C](papers/skein-v1/skein.pdf#page=3) strengthens [Typical](papers/typical-v1/typical.pdf#page=2) to an estimate between scales with $N/n$ larger than a suitable power of $\log n$. Whether the same numerical interval holds for almost every direction of travel is open here.
+**Almost every normal** refers to surface measure on the sphere of outward normals. The direction of travel is the ray from the origin through the contact point. The numerical interval in that row uses no additional hypothesis on the shape. [Skein, Theorem C](papers/skein-v1/skein.pdf#page=3) strengthens [Typical](papers/typical-v1/typical.pdf#page=2) to an estimate between scales with $N/n$ larger than a suitable power of $\log n$. [Currents, Corollary 1.1](papers/currents-v1/currents.pdf#page=2) gives a set of travel directions of Hausdorff dimension two in every open patch with the numerical interval in that row. Whether the same interval holds for almost every direction of travel is open here.
 
 ## Shape and geodesics on the lattice
 
@@ -94,6 +94,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Currents v1](papers/currents-v1/currents.pdf) proposes $C^{1,\alpha}$ for every $\alpha<1$ in all lattice dimensions at least three. In a directed limit, a comparison of almost minimizing paths gives a lower bound on transverse wandering in every coordinate. See the [finite checks](checks/currents.py).
 - [Islands v1](papers/islands-v1/islands.pdf) finds directions with several distinct Busemann functions even for continuous edge times. Along the rays the functions separate at the fluctuation scale up to subpower factors.
 - [Skein v1](papers/skein-v1/skein.pdf) compares variance with the growth of each transverse width in dimensions at least three. In dimension three it gives a strict upper power below $1/3$ at the contact direction of almost every normal and for the distance to a long geodesic.
 - [Chimes v1](papers/chimes-v1/chimes.pdf) uses shared geodesic segments to give smooth densities of fluctuation limits and local estimates down to intervals of original length $n^\varepsilon$.
@@ -165,6 +166,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Currents v1](papers/currents-v1/currents.pdf) | [TeX](papers/currents-v1/currents.tex) · [OTS](papers/currents-v1/currents.pdf.ots) · [Report](papers/currents-v1/report.json) | 2026-12-16 04:21:51 | Pending |
 | [Islands v1](papers/islands-v1/islands.pdf) | [TeX](papers/islands-v1/islands.tex) · [OTS](papers/islands-v1/islands.pdf.ots) · [Report](papers/islands-v1/report.json) | 2026-12-16 02:53:57 | 980359 |
 | [Skein v1](papers/skein-v1/skein.pdf) | [TeX](papers/skein-v1/skein.tex) · [OTS](papers/skein-v1/skein.pdf.ots) · [Report](papers/skein-v1/report.json) | 2026-12-16 02:03:46 | 980354 |
 | [Chimes v1](papers/chimes-v1/chimes.pdf) | [TeX](papers/chimes-v1/chimes.tex) · [OTS](papers/chimes-v1/chimes.pdf.ots) · [Report](papers/chimes-v1/report.json) | 2026-12-16 01:22:19 | 980348 |
@@ -237,6 +239,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+5c57ea5415f32fb0c5e85120e80edcdb93feec1484e9874ba70caa29de3c5689  papers/currents-v1/currents.pdf
 7e13fda726d8d98f8961df2c27f85aab4ca53b0ab6c4909257a0f22356b7a1fb  papers/islands-v1/islands.pdf
 5530d44928b332fd0c57c671391c2371b1aa48ace50d4a05236d8f12c6f36c51  papers/skein-v1/skein.pdf
 8500cbc61da6e4e66d5fefe4cc8b1221c60254e5e2d9b32d87eb21a116295cbd  papers/chimes-v1/chimes.pdf
