@@ -2,6 +2,16 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Distinct Busemann functions in one direction
+
+[Islands v1](papers/islands-v1/islands.pdf) gives a proposed proof for useful i.i.d. lattice edge times with a supercritical proportion of finite times, in every dimension $d\ge 2$. A ray $P$ determines a Busemann function by taking passage-time differences to vertices successively farther along $P$, normalized at a common origin. Two rays with disjoint tails could in principle determine the same function.
+
+[Theorem A](papers/islands-v1/islands.pdf#page=2) gives Hausdorff dimension at least $d-k$ in every open patch for the directions with at least $k$ distinct such functions, for $2\le k\le d$. This holds in both radial and outward normal coordinates. In three dimensions it gives a set of dimension at least one with two functions, and a dense set with at least three. This extends the integer-time conclusion of [Crowns](papers/crowns-v1/crowns.pdf) to continuous laws and mixtures as well.
+
+[Theorem B](papers/islands-v1/islands.pdf#page=2) constructs directions realizing these bounds where the limits stabilize exactly at each fixed site. For disjoint tails in one of these directions the difference of the functions along either ray has size $A_e(n)n^{o(1)}$, where $A_e(n)$ is the square root of the projected passage-time variance. The corresponding bound on transverse separation uses the wandering scale. At each of these directions the normalized calibrated functions form a closed simplex up to homeomorphism. The claim concerns a constructed set of directions and leaves open the behavior at other exceptional directions.
+
+The proof detects a small detour on two transverse strips. [Sections 5–7](papers/islands-v1/islands.pdf#page=12) resample a local region while preserving an odd Sperner count. This gives a limiting direction with several rays that avoids the small-detour events at every sufficiently large scale. The [finite checks](checks/islands.py) exercise the parity argument, changes of labels, and the index bounds in the counting argument. The 20-page manuscript relies on the earlier lattice papers and has had self-review only.
+
 ## A strict comparison with each transverse width
 
 [Skein v1](papers/skein-v1/skein.pdf) gives a proposed proof for useful edge laws with a supercritical proportion of finite times on $\mathbb Z^d$, $d\ge 3$. The variance in a direction is $A(n)^2$ for the projected passage time. Write $W_\ell(n)$ for $n$ times the width, measured by one transverse linear form $\ell$, of the symmetric tangent section of height $A(n)/n$.

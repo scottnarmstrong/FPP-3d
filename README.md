@@ -62,7 +62,7 @@ Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1
 
 [Compass, Theorem A](papers/compass-v1/compass.pdf#page=2) proposes that **any two rays in a prescribed deterministic direction meet infinitely often**, with coalescence for atomless finite edge times. Almost surely there are also directions with disjoint rays. In dimension three they are dense and have Hausdorff dimension at least one and strictly less than two. [Theorems B and C](papers/compass-v1/compass.pdf#page=2) give exact stabilization of passage-time differences in a cone and identify the order of the variance of projected Busemann increments. [Theorem E](papers/compass-v1/compass.pdf#page=18) gives an asymptotic slope for every limiting profile simultaneously.
 
-[Crowns, Theorem A](papers/crowns-v1/crowns.pdf#page=2) proposes one deterministic upper bound on the number of disjoint rays in a direction, valid **simultaneously for all directions** with arbitrary starting sites. In three dimensions every open patch contains a direction with at least three rays with disjoint tails from a given start. For integer-valued finite times there are also directions in every patch with at least three different Busemann functions obtained by following rays. See [Theorems B and C](papers/crowns-v1/crowns.pdf#page=3).
+[Crowns, Theorem A](papers/crowns-v1/crowns.pdf#page=2) proposes one deterministic upper bound on the number of disjoint rays in a direction, valid **simultaneously for all directions** with arbitrary starting sites. In three dimensions every open patch contains a direction with at least three rays with disjoint tails from a given start. [Islands, Theorems A and B](papers/islands-v1/islands.pdf#page=2) give directions in every patch with at least three different Busemann functions obtained by following rays, including for continuous laws. In every patch the directions with at least two such functions have Hausdorff dimension at least one, in both radial and outward normal coordinates.
 
 [Rails, Theorems A and B](papers/rails-v1/rails.pdf#page=2) give the probability that a geodesic with **prescribed endpoints** on opposite sides visits zero. Up to constants, it is the reciprocal of the transverse volume at the wandering scale. The same estimate holds for a ray of prescribed direction and for the height tail of the subtree feeding zero. These statements use a consistent selection at ties. [Theorem C](papers/rails-v1/rails.pdf#page=3) counts the different prefixes of rays from one site.
 
@@ -94,6 +94,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Islands v1](papers/islands-v1/islands.pdf) finds directions with several distinct Busemann functions even for continuous edge times. Along the rays the functions separate at the fluctuation scale up to subpower factors.
 - [Skein v1](papers/skein-v1/skein.pdf) compares variance with the growth of each transverse width in dimensions at least three. In dimension three it gives a strict upper power below $1/3$ at the contact direction of almost every normal and for the distance to a long geodesic.
 - [Chimes v1](papers/chimes-v1/chimes.pdf) uses shared geodesic segments to give smooth densities of fluctuation limits and local estimates down to intervals of original length $n^\varepsilon$.
 - [Crossroads v1](papers/crossroads-v1/crossroads.pdf) identifies the distance to the nearest geodesic with two long arms using the fluctuation sizes averaged over normals.
@@ -164,6 +165,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Islands v1](papers/islands-v1/islands.pdf) | [TeX](papers/islands-v1/islands.tex) · [OTS](papers/islands-v1/islands.pdf.ots) · [Report](papers/islands-v1/report.json) | 2026-12-16 02:53:57 | Pending |
 | [Skein v1](papers/skein-v1/skein.pdf) | [TeX](papers/skein-v1/skein.tex) · [OTS](papers/skein-v1/skein.pdf.ots) · [Report](papers/skein-v1/report.json) | 2026-12-16 02:03:46 | Pending |
 | [Chimes v1](papers/chimes-v1/chimes.pdf) | [TeX](papers/chimes-v1/chimes.tex) · [OTS](papers/chimes-v1/chimes.pdf.ots) · [Report](papers/chimes-v1/report.json) | 2026-12-16 01:22:19 | 980348 |
 | [Crossroads v1](papers/crossroads-v1/crossroads.pdf) | [TeX](papers/crossroads-v1/crossroads.tex) · [OTS](papers/crossroads-v1/crossroads.pdf.ots) · [Report](papers/crossroads-v1/report.json) | 2026-12-16 00:55:51 | 980345 |
@@ -235,6 +237,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+7e13fda726d8d98f8961df2c27f85aab4ca53b0ab6c4909257a0f22356b7a1fb  papers/islands-v1/islands.pdf
 5530d44928b332fd0c57c671391c2371b1aa48ace50d4a05236d8f12c6f36c51  papers/skein-v1/skein.pdf
 8500cbc61da6e4e66d5fefe4cc8b1221c60254e5e2d9b32d87eb21a116295cbd  papers/chimes-v1/chimes.pdf
 7ddb70e10480f48c2242c880d3bcfb30ff4da5fce1ca9fa24f83be190c6caa85  papers/crossroads-v1/crossroads.pdf

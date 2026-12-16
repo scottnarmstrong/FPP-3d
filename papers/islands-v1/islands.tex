@@ -1,0 +1,738 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Distinct Busemann functions in one lattice direction}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Distinct Busemann functions in one lattice direction}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\allowdisplaybreaks[1]
+
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\setcounter{tocdepth}{1}
+
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tfin}{T^{\mathrm{fin}}}
+\newcommand{\Reg}{T^*}
+\newcommand{\high}{\mathsf H}
+
+\newcommand{\env}{\mathcal A}
+\newcommand{\B}{\mathbb B}
+
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\price}{\mathcal B}
+\newcommand{\oo}{\mathsf O}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\exc}{\mathcal E}
+\newcommand{\vb}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgp}{\log(2+n)}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\buse}{\mathsf B}
+\newcommand{\bbS}{\mathbb S}
+\newcommand{\ang}{\mathsf v}
+\newcommand{\Lg}{\mathsf L}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\calu}{\mathcal U}
+\newcommand{\ub}{b}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Distinct Busemann functions in one lattice direction\par}
+\end{center}
+
+\begin{abstract}
+A ray determines a Busemann function. Can two rays with disjoint tails going in the same direction give different functions? For first-passage percolation on $\Z^d$ we find, in every open patch of directions, a direction with at least $d$ different functions. More generally the directions with at least $k$ have Hausdorff dimension at least $d-k$ in every patch. In the directions we construct, the advantage of each function along its own ray over any of the others has the order of the passage-time fluctuations up to a subpower factor. We allow useful laws with a supercritical proportion of finite edges, including ties. The proof uses estimates from companion manuscripts. A parity argument lets us choose a direction with several rays while excluding a sequence of rare events at that random direction.
+\end{abstract}
+\tableofcontents
+
+\section{Directions with several limits}
+
+Put independent times of law $\nu$ on the unoriented nearest-neighbor edges of $\Z^d$, $d\ge2$. With $a=\inf\supp\nu$, assume
+\begin{equation}\label{useful}
+ \nu([0,\infty))>p_c,\qquad
+ \nu(\{a\})<
+ \begin{cases}
+  p_c & a=0,\\
+  \vec p_c & a>0.
+ \end{cases}
+\end{equation}
+The thresholds are for bond and oriented bond percolation. Write $T$ for minimum passage time, $\mc$ for the infinite cluster of finite edges and $\mu$ for the time constant. Use the normalization $\mu(e)=1$ for directions. A ray is a simple one-sided infinite path whose finite portions minimize passage time with finite cost.
+
+Fix $o\in\mc$. A ray $P=(p_i)_{i\ge0}$ determines the Busemann function
+\[
+             b_P(x)=\lim_{i\to\infty}
+                         \big(T(o,p_i)-T(x,p_i)\big),\qquad x\in\mc .
+\]
+Indeed $T(x,p_i)-T(p_0,p_i)$ is nonincreasing and bounded below. We take the sign in which $b_P$ increases along $P$. Let $\BB_e$ be the set of all $b_P$ for rays in direction $e$, allowing arbitrary starts. We use direction in the sense that $p_i/\mu(p_i)\to e$.
+
+By~\cite[Theorems A and B]{Co}, every ray has a direction and every site of $\mc$ has a ray in every direction. For a prescribed $e$, almost surely $\#\BB_e=1$. The order of the quantifiers matters in our first result.
+
+\begin{main}\label{many}
+Assume~\eqref{useful}. Almost surely, for $2\le k\le d$, in every nonempty open patch the set
+\[
+                         \{e:\#\BB_e\ge k\}
+\]
+is nonempty and has Hausdorff dimension at least $d-k$. This holds both in radial coordinates $e/|e|$ and in the coordinates of the outward unit normal to the limit shape.
+\end{main}
+
+For example, on $\Z^3$ there is a dense set of directions with at least three different functions. The result applies to exponential times, to times uniform on $[1,2]$ and to graph distance on a percolation cluster with parameter strictly between the two thresholds.
+
+The proof in~\cite[Theorem C]{Cr} for times in $\delta\Z$ used different residues modulo $\delta$ for delays at different starts. For general laws a ray can win from a particular start at every finite distance while the advantage decreases to zero. Uniqueness of finite minimizers alone would give no uniform margin. We will compare the functions far out on the rays themselves.
+
+\subsection{Separation along the rays}
+
+Let $x^*$ be the nearest site to $x$ on the infinite cluster of edges with times at most $B$, for $B$ sufficiently large and fixed. Use lattice distance and lexicographic ties. Write $\Reg(x,y)=T(x^*,y^*)$. The norm $\mu$ is given on lattice vectors by $\lim_{n\to\infty}\E\Reg(0,nz)/n$ at $z$, with the extension of~\cite{CT}. Use fixed nearest-site rounding and put
+\[
+ A_e(t)=\svar{\Reg(0,\ce{te})},\qquad
+ s_e(t)=A_e(t)/t,\qquad g_e=\nabla\mu(e).
+\]
+Here and below we use the differentiability and strict convexity estimates of~\cite[Theorem A]{Lo} and its references. Write $g=g_e$, $\pi x=x-g(x)e$ and use the transverse body
+\[
+    \W_e(t)=t\{v\in\ker g:\mu(e+v)+\mu(e-v)-2\le s_e(t)\}.
+\]
+Denote the gauge of a symmetric convex body $U$ by $|\cdot|_U$. For a ray $P$ let $P[t]$ be its first site $x$ with $g(x)\ge t$. The body $\W_e(t)$ measures transverse wandering. On the cubic lattice its two widths can enter our estimates at different rates.
+
+\begin{main}\label{separation}
+Under~\eqref{useful}, almost surely there is a set of directions $\D$ such that Theorem~\ref{many} holds with $\{e\in\D:\#\BB_e\ge k\}$. Every $e\in\D$ has the following properties.
+\begin{enumerate}
+\item For every ray $P$ of direction $e$ and every $x\in\mc$, the differences defining $b_P(x)$ are eventually constant.
+\item If $P,Q$ are rays of direction $e$ with disjoint tails, then eventually
+\begin{align}
+ A_e(i)\exp(-C\sqrt{\log i})
+   &\le b_P(p_i)-b_Q(p_i)\le A_e(i)(\log i)^C,\label{adv}\\
+ \exp(-C\sqrt{\log t})
+   &\le |\pi(P[t]-Q[t])|_{\W_e(t)}
+                           \le(\log t)^C.\label{apart}
+\end{align}
+The constants are deterministic. The thresholds can depend on the rays.
+\item The relation of meeting infinitely often is an equivalence relation on these rays. The classes are indexed by $\BB_e$, with one representative from every site under the selection rule below. Selected representatives of a class coalesce.
+\end{enumerate}
+\end{main}
+
+We select a path by minimizing time, then length, then the vector of counts of individual edges in lexicographic order, using a fixed order of the edges as in~\cite[\S2.1]{Ra}. A selected ray has every finite portion selected. A ray without this qualification may take either side of any tie. The bounds in~\eqref{adv} and~\eqref{apart} hold for these rays too. We do not assert that every direction with disjoint rays belongs to $\D$.
+
+Subtracting $b_Q$ along $P$ has a direct interpretation. For each fixed $i$,
+\begin{equation}\label{detour}
+ \lim_{n\to\infty}\big(T(p_0,p_i)+T(p_i,q_n)-T(p_0,q_n)\big)
+      =(b_P-b_Q)(p_i)-(b_P-b_Q)(p_0).
+\end{equation}
+Thus the extra cost of following the other ray for $i$ steps diverges in both orders. See~\cite[Section 4.2]{Cr} for a comparison with detour cost in the horofunction boundary.
+
+\subsection{Calibrated functions}
+
+Say that $h$ on $\mc$ is calibrated toward $e$ if $|h(y)-h(x)|\le T(x,y)$ and from every $x$ some ray of direction $e$ has $h(y)-h(x)=T(x,y)$ at all its sites $y$. Normalize by $h(o)=0$ and use the pointwise topology.
+
+\begin{corollary}\label{simplex}
+At every $e\in\D$ in Theorem~\ref{separation}, write the finite list $\BB_e=\{b_1,\ldots,b_s\}$. The normalized calibrated functions form a space homeomorphic to the closed $(s-1)$-simplex. A homeomorphism from $\{t_i\ge0:\sum_i t_i=1\}$ is
+\begin{equation}\label{map}
+        t\longmapsto
+           \max_i\{b_i+\log t_i\}-\log\max_i t_i,
+                       \qquad \log0=-\infty .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Finiteness, with a deterministic bound, and surjectivity follow from~\cite[Theorems A and B]{Cr}. Along a ray defining $b_i$, every $b_l-b_i$ for $l\ne i$ tends to $-\infty$ by~\eqref{adv}, since infinitely many meetings imply equality of the functions. Subtracting $b_i$ from~\eqref{map} and taking the limit there recovers $\log(t_i/\max_l t_l)$, including $-\infty$. This proves injectivity. Pointwise continuity and compactness give the result.
+\end{proof}
+
+Some calibrated functions need not occur as limits of passage-time differences. For example, with integer times those differences can only have integer limits. Our conclusions about several distinct limits concern the extremal functions $b_i$ themselves.
+
+\subsection{The choice of a direction}
+
+For fixed directions the probability estimates we need are quite strong. In a cone of a given angular size it is unlikely that a path arriving at a distant site admits a second route, disjoint through an earlier strip, with nearly the same cost. A union bound over the cones needed to cover the sphere would lose the estimate.
+
+We triangulate a simplex of directions and color its vertices using the first few edges of selected rays. By Sperner's lemma an odd number of small simplices carry all colors. A limit of such simplices gives several rays. We need some of these simplices to avoid every one of the unlikely events just described, at a growing number of scales.
+
+To do this we group overlapping regions where the estimate fails. If all the simplices in question are covered, some group contains an odd number of them. Resample a short part of a path region belonging to this group. Only nearby colors can change. If the new configuration still has all the simplices covered, parity lets us continue nearby. A prescribed sequence of resamplings costs a product of small probabilities. We count the possible sequences \emph{backwards}, starting with a simplex that has become uncovered. This avoids paying for the choice of its direction. Sections~\ref{local}--\ref{search} give the argument, including a bound on the sizes of the groups.
+
+\paragraph{Related work.}
+For directions in Euclidean first-passage percolation see Howard and Newman~\cite{HN}. For planar geodesic trees, coalescence and Busemann functions see Ahlberg and Hoffman~\cite{AH} and Armstrong and Bou-Rabee~\cite{ABG}. Basu and Mj~\cite{BM} study multiplicity and Hausdorff dimension for hyperbolic groups. For the directed landscape, Busani, Sepp\"al\"ainen and Sorensen~\cite{BSS} relate discontinuities of the Busemann process to two families of coalescing geodesics.
+
+The topological argument for rays without a conclusion about their functions is in~\cite[Theorem A]{Cr}. The probabilistic argument here uses the resampling principle of Moser and Tardos~\cite{MT} and a comparison of the image measure with a reference measure as in Achlioptas, Iliopoulos and Kolmogorov~\cite{AIK}. We will give the counting proof. In particular our events can depend on edges outside the region we resample, and our conclusion concerns the probability in the original environment.
+
+\section{Scales and passage estimates}\label{scales}
+
+We specify the estimates used from the companion manuscripts. Constants can depend on the law and the dimension. At a length $r$, a logarithmic bound means $(\log r)^C$ up to a constant factor. We write $O_P(r^{-P})$ for an error with any prescribed power $P$. Constants and logarithmic powers can be increased for this purpose. All tests are in a fixed polynomial ball unless we explicitly allow distant destinations.
+
+\subsection{Two systems of coordinates}
+
+Use slopes $v$ in a fixed compact chart in $\R^m$, $m=d-1$, writing $u_v=(1,v)$, $f(v)=\mu(u_v)$ and $e_v=u_v/f(v)$. We allow signed permutations of coordinates. Use a larger compact chart for the estimates near its boundary. Abbreviate $A_v=A_{e_v}$, $g_v=g_{e_v}$, and write $\W_v$ for $\W_{e_v}$ in $\ker g_v$. Define the angular body
+\[
+ S_v(r)=\{h:f(v+h)+f(v-h)-2f(v)\le A_v(r)/r\}.
+\]
+There are two convenient readings of position. At a site $x=(s,y)$ they are $y-sv$ and $\pi x=x-g_v(x)e_v$. The map $h\mapsto\pi(0,h)$ carries $r S_v(r)$ to a body comparable to $\W_v(r)$, by~\cite[\S2.1]{X}. In the probabilistic estimates we take depth $g_v(x)$ and use
+\[
+                   P_{v,r}(x)=|\pi x|_{\W_v(r)}
+\]
+for the size of the position. Thus when $s\asymp r$ this is comparable to $|y/s-v|_{S_v(r)}$. On a region of logarithmically bounded positions the difference $g_v(x)-f(v)s$ is $o(r)$.
+
+By~\cite[Theorem A]{Lo} and~\cite[Lemma 6.1]{Ra}, for $R\ge r$ large, uniformly in the chart,
+\begin{align}
+ c(R/r)^\sigma\le A_v(R)/A_v(r)&\le C(R/r)^\beta,
+                        \qquad 0<\sigma\le\beta<1,\label{growth}\\
+ \W_v(r)&\subset C(r/R)^\eta\W_v(R),\qquad
+ \W_v(R)\subset C(R/r)\W_v(r),\label{w}\\
+ S_v(R)&\subset C(r/R)^\eta S_v(r),\qquad
+ S_v(r)\subset C(R/r) S_v(R)\label{shrink}
+\end{align}
+for some $\eta>0$. We can use $c r^\sigma\le A_v(r)\le C r^\beta$. The inradius of $\W_v(r)$ is at least $c r^\eta$ and the outer radius is at most $C r^{1-\eta}$, reducing $\eta$ as necessary. Whenever fixed dilates of $v+S_v(r)$ and $u+S_u(r)$ meet, the centered bodies and fluctuation scales are comparable, with constants depending on the dilations. Here and below a dilation is about the indicated center. In a fixed chart we use the slope as a subscript on $\Q$ as well, writing $\Q_{e_v}$ or $\Q_v$ interchangeably.
+
+At level $j$ use $r=2^j$ and abbreviate $S_v(2^j)$ to $S_j(v)$. Take a deterministic maximal family of disjoint translates $v+S_j(v)$ with centers in the chart. The pairs $(j,v)$ are called labels. There are at most $\exp(C_*j)$ of them by the inradius bound. For a fixed $a_0$ the open sets
+\begin{equation}\label{patch}
+               U_{j,v}=v+a_0\,\mathrm{int}\, S_j(v)
+\end{equation}
+cover the chart, by taking $a_0$ large enough.
+
+We record two consequences for counting. If points or bodies are within a logarithmic multiple of $S_j(v)$, one can replace $j$ by $j-H\lceil\log j\rceil$, with fixed $H$ large enough, to bring that multiple inside a single body by~\eqref{shrink}. The comparison at this new level and a return to $j$ cost at most powers of $j$. In particular two meeting logarithmic dilates at level $j$ have centers within a logarithmic multiple of either body. There are at most $j^C$ labels of that level with centers there, by disjointness. We use the same reasoning for a ball of radius one in the gauge of $S_{j-b}(v)$, $0\le b\le j/2$. For any fixed multiplier in the radius, the number of level $j$ centers in this ball is at most
+\begin{equation}\label{volume}
+                            C\exp(C b).
+\end{equation}
+Indeed at level $j-b$ their bodies are comparable, and on returning to level $j$ each has volume at least $c2^{-mb}$ times that of the comparison body. The argument works also for centers $u$ whose own enlarged body contains $v$.
+
+\subsection{Motion from the origin}
+
+Use the cap $H=(\log(2+2^{8J}))^5$ of~\cite[\S2.1]{Me}, with $2^J$ comparable to a sufficiently large fixed power of $r$. Write $T_H$ for the capped metric. We use the following facts with error $O_P(r^{-P})$.
+\begin{enumerate}
+\item Threshold projections move sites by logarithmic distances. Membership of the threshold cluster agrees with connection at threshold $B$ to a sufficiently large logarithmic distance. The original and capped families of minimizers agree between threshold sites. Trimming a logarithmic number of edges at each end of an original geodesic leaves a capped geodesic between threshold sites, or removes the whole path. For any two sites
+\begin{equation}\label{cap}
+                     |\Reg(x,y)-T_H(x,y)|\le(\log r)^C .
+\end{equation}
+For these assertions use~\cite[Lemmas 2.1--2.3]{By} as in~\cite[\S3.2]{X}. In~\eqref{cap} connect each endpoint to its projection at capped cost.
+\item The lengths of all geodesics in use are at most a constant times the endpoint distance plus a logarithmic error. On capped geodesics of displacement direction close to $e_v$, every portion of more than a logarithmic number of steps gains at least a constant times its length in $g_v$-depth. We refer to this as progress. It also holds for signed coordinate depth in the chart. These are the estimates of~\cite[\S2.2]{Co} and~\cite[\S2.3]{Ra}.
+\item For capped geodesics with endpoint positions logarithmically bounded in $P_{v,r}$ and positive depth difference comparable to $r$, positions throughout are logarithmically bounded in the same units. The excess, namely the capped cost minus $g_v$ of the displacement, is bounded in absolute value by $(\log r)^C A_v(r)$, also on portions with depth gain comparable to $r$. At depth separations at most $C h$ the changes in position are bounded by $(\log r)^C$ in $P_{v,h}$, for any prescribed $h\in[r^{1/2},r]$. Use~\cite[Lemma 3.1]{X} in $g_v$-depth as in~\cite[\S2.1]{Ch}, taking the error parameter there comparable to $r$. All these estimates allow fixed logarithmic powers in the hypotheses.
+\item From a fixed multiple of
+\[
+          \Q_v(r)=\{x:|g_v(x)|\le r,\quad P_{v,r}(x)\le 1\},
+\]
+a path minimizing to a much more distant site of slope in $v+C S_j(v)$ has logarithmically bounded positions in $P_{v,r}$ through depths of order $r$. The same holds for rays in these directions. The assertion includes all visits at the depths in question. This is~\cite[Lemma 3.4]{Co} as used in~\cite[\S2.4, item 2]{Ra}. The distance to the destination can be required to exceed a sufficiently large constant times $r$, depending on the depths in question. We also use the assertion for capped geodesics in the polynomial ball.
+\end{enumerate}
+All estimates can be taken simultaneously over polynomially many frames by increasing the input power. In the last item, the estimate for arbitrarily distant original destinations follows by stopping a path after a large power of $r$ steps if necessary. By~\cite[Lemma 2.2]{Co} all subsequent directions differ from the stopped one by at most $r^{-3}$, for a sufficiently large power, and subsequent sites are outside the region of interest. For that lemma, directions are measured from the initial site. For sites a logarithmic distance from the origin this makes a negligible positional error.
+
+We spell out a consequence that will be used in comparing two configurations. Write $v(z)=y/s$ for $z=(s,y)$ with $s>0$. Consider a region
+\begin{equation}\label{box}
+           a_1r\le g_v(z)\le a_2r,\qquad P_{v,r}(z)\le j^{a_3}
+\end{equation}
+for fixed $a_2>a_1>0$, $a_3>0$. If an original geodesic from a site within logarithmic distance of the origin to a site $z'$ in the chart, $|z'|\ge c r$, visits this region, then
+\begin{equation}\label{direction}
+                          v(z')\in v+j^C S_j(v).
+\end{equation}
+This holds simultaneously for all such paths, with error $O_P(r^{-P})$, and for rays using the final direction. To check it, cover the slopes of the destinations by~\eqref{patch}. For distant sites use item 4 in the frame of the covering label $u$. Up to the last visit to the ball of radius $C_1r$ containing~\eqref{box}, the positions are logarithmically bounded in $P_{u,r}$. Indeed take the cut in that estimate beyond twice the largest depth in the ball, using progress up to the polynomial stopping distance and the angular bound after it. For sites at distance comparable to $r$, use items 1--3 at $u$ on the whole path. At a visit to~\eqref{box}, $s\asymp r$, so the slope of that site is in logarithmic dilates at both $v$ and $u$. The comparison following~\eqref{patch} gives~\eqref{direction}.
+
+\subsection{A short list of sites beyond the meeting}
+
+Fix $(j,v)$ and use $g=g_v$, $A=A_v$, $P_t=P_{v,t}$ in its frame. We will test for a meeting at depths between $r$ and $2r$. We want to continue a little farther to a site chosen without seeing the region of the test.
+
+\begin{lemma}\label{list}
+From the capped times of edges with midpoints in
+\[
+                 3r\le g\le 10r,\qquad P_r\le j^{C_2},
+\]
+one can choose a list $\mathcal Y_{j,v}$ of at most $j^{C_2}$ sites with $6r\le g\le 6r+C_3$ and $P_r\le j^{C_2}$, for fixed $C_2,C_3$, with the following property outside an error $O_P(r^{-P})$.
+
+Consider any original ray from a site of Euclidean norm at most $j$ in a direction of slope in $U_{j,v}$. On its capped portion through these depths it is possible to replace a segment after depth $3r$ by one of the same capped cost passing through a site $y$ on the list. The replacement ends before depth $10r$.
+\end{lemma}
+\begin{proof}
+We detail the choice of representatives, following~\cite[\S5.1]{Me}. Consider the chamber in the lemma. Use simple paths confined to it, starting just across depth $4r$, ending just across $9r$ and minimizing in the chamber between their own endpoints. Allow a bounded overshoot exceeding one depth step. Require progress and the position and excess bounds of items 2--4 on the two strips
+\[
+                      [4.5r,5.5r],\qquad [7r,8r].
+\]
+The required bounds include a logarithmic bound for the initial positions in units of $r$ and an upper bound $j^{C_4}A(r)$ on the excess on each strip. They hold for the relevant portions of every ray by truncation, motion and the chord bound. Choose $C_4$ before enlarging the chamber.
+
+Split each strip into $M=\lceil j^{C_5}\rceil$ steps of length $h=r/M$. At the cuts use first crossings in order. The sum of the step excesses in units of $A(h)$ is at most $C j^{C_4}M^\beta\le M$ for $C_5$ sufficiently large. Initial unit boxes in this frame have a logarithmic number of choices. The list argument of~\cite[Lemma 3.2 and proof of Proposition 5.1]{Me} applies to simple paths with these bounds. Except with probability $O_P(r^{-P})$, each path in each strip has a step on which its absolute excess and motion are bounded by a fixed constant in the step units and the meeting test of~\cite[Proposition 4.1]{Me} succeeds at its initial box. Indeed one can require the bounds on more than three quarters of the steps, and fewer than a quarter failures of the tests, using their small failure probability and independence on steps of the same parity. The error from the list count is a polynomial in $r$ times $\exp(-cM)$, in addition to the errors of the passage estimates. Take $C_5>1$ sufficiently large.
+
+Record at such a step its index, initial box and the finite label in the meeting test. All the tests, including their enlargements by a quarter step, for the listed bounded positions can be made in the chamber by increasing $C_2$. Assign the first applicable record in each strip. Two paths with equal records meet on both strips. Take one representative of each occurring pair of records, by a fixed order on the chamber paths. At its first crossing of $6r$ retain one site. The number of choices is bounded by a logarithmic power. On failure of a bound one can discard excess entries or paths without records. All these rules use only chamber data.
+
+A ray portion meets its representative on opposite sides of the retained site. Their subpaths between the meetings have equal cost since both minimize in the chamber. Progress places the retained site between the meetings. This proves the assertion. The construction permits a minimizing walk upon insertion, which suffices for cost comparisons.
+\end{proof}
+
+\section{Detecting a small detour}\label{detect}
+
+We construct one event $E_{j,v}$ at each label. There will be a parameter $K$ which can be taken arbitrarily large. This parameter will multiply $\sqrt j$ in the exponent of the probability estimate. It is important that changing $K$ does not change the powers in the estimates for the sizes of angular regions used later.
+
+\subsection{Observations before the meeting}
+
+Write
+\[
+                        L=\exp(K\sqrt j),\qquad u=rL^{-\rho},
+\]
+where $\rho>0$ will be small and fixed. We use two strips of $g$-depths, in units of $r$,
+\begin{equation}\label{strips}
+                            [1/8,1/6],\qquad [1/3,1/2].
+\end{equation}
+Observe paths at their first crossings of specified planes in these strips. A plane at depth $s$ consists of all sites with depth in $[s,s+C_3]$, increasing $C_3$ to exceed one depth step in any direction.
+
+For a fixed small $\zeta>0$ one may use at most $C L^\zeta$ planes in each strip so that the following holds with error $O_P(r^{-P})$. Suppose two simple paths traverse a strip with progress and with logarithmically bounded positions in $P_r$. Suppose that the excess on the middle half of the strip, between first crossings, is at most $j^{C_6} A(r)$ for each. If they share no edge in the strip, then at some observation there their sites $z,z'$ satisfy
+\begin{equation}\label{sep}
+                              P_u(z-z')>C_7 .
+\end{equation}
+Here $C_6$ and $C_7$ can be prescribed in advance and $\zeta<\rho$.
+
+This follows as in~\cite[Lemma 2.3]{Ch}. Divide the middle half into $\lceil L^\zeta\rceil$ equal steps of length $h_1$. The sum of the excesses in units of $A(h_1)$ is at most $C j^{C_6}L^{\zeta\beta}<L^\zeta$. Use the list argument in the proof of Lemma~\ref{list} with these steps. On at least one step both paths have bounded cost and motion and the meeting test for close observations succeeds at the initial box of the first path. The distance form of the test is given in~\cite[Lemma 2.2]{Ta}, using a fixed number of observations per step, including the step ends. By~\eqref{w}, $C_7\W_v(u)$ fits in an arbitrarily small multiple of $\W_v(h_1)$ for large $j$. Thus failure of~\eqref{sep} at all observations forces a meeting. The list error is bounded by a polynomial in $r$ times $\exp(-c L^\zeta)$, which admits every required power of $r^{-1}$.
+
+\subsection{The event and its conditional probability}
+
+For the chosen planes use positions $P_r(z)\le j^{C_8}$. Take $C_8$ and $C_6$ large enough for the passage estimates in Section~\ref{scales} with endpoints on the rays of Lemma~\ref{list} and with depths up to $2r$. We include chords between such sites with depth difference at least $r/2$ and chords from starts of norm at most $j$. Take all bounds after the specified trimmings.
+
+For $y\in\mathcal Y_{j,v}$ put
+\[
+                  \Phi_y(z)=\Reg(0,z)+\Reg(z,y).
+\]
+Call a position on a plane a candidate if
+\begin{equation}\label{candidate}
+                  \Phi_y(z)\le\Reg(0,y)+A(r)/L .
+\end{equation}
+The event $E_{j,v}$ is that two candidates satisfy~\eqref{sep} on a common plane for some common $y$ on the list. We use projected times here because the event will be compared at widely different distances. A cap chosen for a remote destination could be much too large for the region in which the comparison takes place.
+
+Let $B_{j,v}$ consist of the edges with midpoints satisfying
+\begin{equation}\label{resample}
+                 r/16\le g\le 3r/4,\qquad P_r\le j^{C_9}
+\end{equation}
+with $C_9$ sufficiently large. Write $\mathcal F_{j,v}$ for the times off these edges.
+
+\begin{lemma}\label{small}
+For some $c>0$ independent of $K\ge1$ we can make the choices above so that
+\begin{equation}\label{cond}
+             \PP(E_{j,v}\mid\mathcal F_{j,v})\le\exp(-c K\sqrt j)
+\end{equation}
+outside an event of probability $O_P(r^{-P})$, for $j$ sufficiently large depending on $K$ and $P$.
+\end{lemma}
+
+\begin{proof}
+We use the test in~\cite[Lemma 2.2]{Ch} with errors small in $r$ and an interval measured using $L$. Here the number of tiles is small enough to sum over pairs.
+
+Tile one plane in the coordinates of $\W_v(u)$ by half-open parallelepipeds of bounded diameter and volume bounded below in these units. Discard empty tiles and restrict to the indicated positions. The number of tiles is at most $C j^C L^{m\rho}$ by~\eqref{w}. Take $C_7$ large enough that~\eqref{sep} forces the two tiles to have mutual distance at least one in these units. Put
+\[
+                   V_i=\min_{z\text{ in tile }i}
+                                      \{T_H(z,0)+T_H(z,y)\}.
+\]
+By~\eqref{cap}, candidates in tiles $i,k$ imply $|V_i-V_k|\le 3 A(r)/L$ with the prescribed accuracy. Indeed both cut minima are at least $T_H(0,y)$ and the logarithmic errors are $o(A(r)/L)$.
+
+Take $h=r L^{-1/2}$ and $\Lambda=L^{1/4}$. Then $2\le\Lambda\le A(h)$ and
+\[
+                        A(h)/\Lambda\ge 10 A(r)/L
+\]
+for large $j$ by~\eqref{growth}. In tile $i$ use the test of~\cite[Theorem C]{Ba}, from the plane toward $0$, at scale $h$ with parameter $\Lambda$, in depth $-g$ translated to the plane. Its edges have depth gains between $h/4$ and $3h/4$ and positions within $\Lambda^\xi\W_v(h)$ of this tile. Choose $0<\rho<1/8$ and $\xi>0$ sufficiently small so that
+\[
+                       \Lambda^\xi\W_v(h)\subset o(1)\W_v(u).
+\]
+These edges lie in~\eqref{resample}. The bounded thickness is less than $h/32$, the destination depth gain is at least $2h$, and all the slopes to it fit the allowed section at $h$ by~\eqref{shrink}. The tile is covered by a polynomial number in $\Lambda$ of the starting boxes at $h$ by~\eqref{w}. In the notation of that theorem one can take a fixed large $D$ for this polynomial and the range of sites, then choose $J$ in the cap sufficiently large, since $h\ge r^{1/2}$.
+
+Forbid these test edges in $T_H(z,y)$ from tile $i$, and in both costs from the distant tile $k$. The minima are unchanged with the prescribed accuracy. The first path goes forward by progress. A path from $k$ going backward moves at most a logarithmic multiple of $\W_v(h)$ before passing the test region, by item 3 of Section~\ref{scales} and progress. This is $o(1)$ in the $u$ units. These estimates are simultaneous over all the sites and all possible list entries. The restricted cost toward $y$ now gives exterior prices at tile $i$, and the restricted value for $k$ gives the center of the test interval. The list itself uses no test edges.
+
+By~\cite[Theorem C and proof in \S4]{Ba} the conditional probability of this interval is at most $C\Lambda^{-c_0}$ plus an error of the form
+\[
+                    C_P h^{-P}+C_P\exp(-c_P\Lambda^{c_P}).
+\]
+The same error bounds the probability of an exceptional exterior, uniformly in the prices. This stronger error, obtained there before replacing it by a negative power of $\Lambda$, is $O_P(r^{-P})$ after increasing the input power. For a random list one can prelist all possible $y$ and take the exterior exceptions simultaneously, since there are only polynomially many sites. Then sum the conditional bounds only over the actual list. The estimate can be averaged conditionally on $\mathcal F_{j,v}$ since the smaller test is inside $B_{j,v}$. For the exceptional sets and the failed restrictions use Markov's inequality, starting with more than twice the desired power. This gives the conditional estimate with the required exterior accuracy. In particular no selection of a list entry using the test edges is needed.
+
+Take $2m\rho+\zeta<c_0/8$, reducing $\rho$ and then $\zeta$ if necessary. The exponent $c_0$ in~\cite{Ba} is independent of the range constants. Summing the estimate over the pairs, planes and list entries, with the logarithmic losses absorbed, proves~\eqref{cond}.
+\end{proof}
+
+\section{What follows if the events are avoided}\label{avoid}
+
+Call a label active if $E_{j,v}$ occurs. A slope $w$ is good if for all sufficiently large $j$ it belongs to none of the $U_{j,v}$ of the active labels of that level. We use $K$ fixed, to be chosen later. The passage and observation estimates hold almost surely at every label at all sufficiently large levels, by summability over $\exp(C_*j)$ labels. Here we mean the geometric estimates and the list and meeting properties, without requiring the absence of the events $E_{j,v}$.
+
+\subsection{The first visit to another ray}
+
+Take a good slope $w$ and a ray $Q=(q_l)$ with this slope. Trimming finite initial portions, we may suppose that $q_0$ is on the threshold cluster. Every ray visits it infinitely often by~\cite[\S8]{Co}. Fix $x\in\mc$. First take geodesics from $x$ to sites $q_n$ and let $q_s$ be their first visit to $Q$, in traversal order from $x$. We claim that $s$ is bounded independently of $n$ and of the choice of geodesic.
+
+Suppose along a sequence that $s\to\infty$. Write $g_w=\nabla\mu(e_w)$ and choose a dyadic $r$ with
+\[
+                          r\le g_w(q_s)<2r .
+\]
+Choose a level $j$ label with $w\in U_{j,v}$, where $r=2^j$. Use $g=g_v$ in this frame. We have $g(q_s)\in[0.9r,2.1r]$ for large $s$, since $v-w\to0$, $g$ varies continuously and $|q_s|\asymp s\asymp r$. Also $P_r(q_s)\le j^C$ by item 4 of Section~\ref{scales}. Both the strips in~\eqref{strips} precede the visit.
+
+Take $y$ on the list for $Q$ given by Lemma~\ref{list}. In the capped metric, the path from $q_0$ along $Q$ with the inserted segment up to $y$ is minimizing. To see this, stop $Q$ at a threshold site beyond the segment before applying the replacement. Such a site can be taken in a fixed multiple of the ball of radius $r$, by progress and the bound on portions avoiding the cluster. We may concatenate a capped connection from $0$ to $q_0$ at logarithmic cost, and likewise to the fixed site $x$.
+
+The original trip from $x$ up to $q_s$ costs at most $T(q_0,q_s)+T(x,q_0)$. Its capped cost can only be smaller. Follow it by the same continuation along $Q$ with the insertion leading to $y$. This second route from $0$ has capped cost within a logarithmic error, plus a fixed random constant, of $T_H(0,y)$. Thus by~\eqref{cap} every observed site on either route satisfies~\eqref{candidate}. The two original portions in the later strip are disjoint by the first visit condition. They satisfy the observation hypotheses by items 1--4, since after trimming they are portions of capped geodesics. Equations~\eqref{sep} and~\eqref{candidate} make this label active, a contradiction.
+
+For all sufficiently large $n$, therefore,
+\[
+              T(x,q_n)-T(q_0,q_n)=
+                 \min_{0\le s\le s_0}\{T(x,q_s)-T(q_0,q_s)\}
+\]
+for a finite $s_0$ depending on $Q,x$. The upper bound follows by following $Q$ from any of the listed sites, and the first visit of a geodesic gives equality for one of them. Use this at $x$ and $o$ to get eventual constancy. The proof holds simultaneously for all the rays at good slopes, since the geometric events used above are uniform.
+
+\subsection{The price of a change of ray}
+
+Take rays $P,Q$ with disjoint tails at a good slope $w$. Trim both so they are disjoint and both start on the threshold cluster. We show that for all large $i$ and every $n$,
+\begin{equation}\label{charge}
+     T(p_0,p_i)+T(p_i,q_n)-T(q_0,q_n)
+                     > A_w(i)\exp(-2K\sqrt{\log_2 i}).
+\end{equation}
+Consider a failure and let $q_s$ be the first visit to $Q$ by a minimizing path from $p_i$ to $q_n$. The left side can only decrease on replacing $n$ by $s$, by the triangle inequality and minimality on the portion after $q_s$. In detail, if $q_s$ is on the minimizing path, $T(p_i,q_n)=T(p_i,q_s)+T(q_s,q_n)$ and $T(q_0,q_n)\le T(q_0,q_s)+T(q_s,q_n)$. In particular $s\ge c i$ for large $i$. Indeed $T(p_0,p_i)\ge c'i$ by the cheap path bound of~\cite[\S2]{By}, and $T(q_0,q_s)\le C s$ for large $s$ by the capped estimates up to a threshold visit just beyond $q_s$. The right side in~\eqref{charge} is $o(i)$.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=1cm,>=Latex,font=\small]
+\fill[shell](.58,-1.62)rectangle(1.05,1.52);
+\fill[shell](1.8,-1.62)rectangle(2.44,1.52);
+\fill[outward!10](4.65,-1.62)rectangle(7.7,1.52);
+\foreach \x/\n in {.81/1,2.12/2} \node[above] at (\x,1.52){$\n$};
+\draw[very thick,inward] (0,-.8) ..controls (1.3,-1.48) and (1.77,-.7)..(2.93,-1.04) ..controls (3.4,-1.18) and (3.8,-1.45)..(4.5,-1.33);
+\draw[very thick,outward] (0,.81) ..controls (1.35,.67) and (2,.11)..(3.96,.29) ..controls (4.38,.29) and (4.56,.85)..(5.1,.64) ..controls (5.9,.26) and (6.6,.31)..(7.22,.75) -- (8.12,.91);
+\draw[very thick,inward,dashed] (2.93,-1.04) ..controls (3.47,-1.03) and (3.5,.28)..(3.96,.29);
+\draw[very thick,teal!80!black] (4.8,1.26) -- (5.1,.64) ..controls (5.65,-.72) and (6.57,-1.1)..(7.22,.75) -- (7.5,1.15);
+\foreach \x/\y/\n/\a in {0/-.8/p_0/left,0/.81/q_0/left,2.93/-1.04/p_i/below,3.96/.29/q_s/above,6.136/-.501/y/below}
+{\fill (\x,\y)circle(1.8pt)node[\a]{$\n$};}
+\node[outward,above] at(7.95,.96){$Q$};
+\node[inward,below] at(4.5,-1.33){$P$};
+\node at (6.18,1.77){representative};
+\end{tikzpicture}
+\caption{A proposed change of ray. The dashed path first hits $Q$ at $q_s$. Both routes can then continue to a common site $y$ chosen without seeing strips 1 and 2. At least one strip lies well away from the join at $p_i$. Depths are shown schematically.}
+\label{fig:hit}
+\end{figure}
+
+Choose $r,j,v$ from $q_s$ as above. As $i\le C r$, the upper bound in the supposed failure is $o(A_v(r)/L)$. For clarity, $A_v(r)\asymp A_w(r)$ since $w\in U_{j,v}$. For $i\le r^{1/2}$ use $A_w(i)/A_w(r)\le C r^{-\sigma/2}$. For larger $i$ use $2\sqrt{\log_2 i}\ge\sqrt{2j}$ and boundedness of the ratio. The positions of both $p_i$ and $q_s$ are logarithmically bounded in $P_r$, by the ray motion estimate and~\eqref{w}.
+
+Use again the site $y$ for $Q$. Take the route along $P$ to $p_i$, the minimizing portion from $p_i$ to $q_s$ and the same continuation to $y$ as on $Q$. Both routes, connected to $0$ as above, give candidates at every observation in the strip we choose next.
+\begin{itemize}
+\item If $g(p_i)\ge r/4$, use $P$ and $Q$ in the first strip of~\eqref{strips}.
+\item If $g(p_i)<r/4$, use the portion from $p_i$ to $q_s$ and $Q$ in the second strip. The portion has depth gain at least $r/2$, and the position bounds at its ends give all the required estimates after trimming.
+\end{itemize}
+In both cases these portions are disjoint. They force~\eqref{sep}, which contradicts goodness. This proves~\eqref{charge}. By~\eqref{detour} and boundedness of $T(p_0,q_n)-T(q_0,q_n)$ it gives the lower bound of~\eqref{adv}, increasing $C$ to absorb constants and the finite initial trimmings.
+
+\subsection{The distance between the rays}
+
+We use~\cite[Theorem D]{Ba}. Almost surely at every large integer $n$, in all directions $e$, for every function $h$ calibrated toward $e$ and every $|z|\le n^3$,
+\begin{equation}\label{height}
+       |h(x^*)-h(z^*)-g_e(x-z)|
+                \le (\log n)^C A_e(n),\qquad x-z\in 2\Q_e(n).
+\end{equation}
+This holds by summing the errors there. Each $b_P$ is calibrated by~\cite[Theorem B]{Cr}. Along either ray a site in the range of depths comparable to $t$ can be replaced by its projection at a logarithmic cost. Indeed take threshold visits on the two sides within a logarithmic number of steps. Between them the path minimizes in the capped metric, so its original cost on this portion is at most a logarithmic power. Join either threshold site to the projection in the capped metric and use equality between threshold sites.
+
+At $p_i$ the position is at most a logarithmic multiple of $\W_e(i)$ and the depth is $O(i)$. Take $n$ in~\eqref{height} comparable to $i(\log i)^{C'}$ for sufficiently large $C'$, by~\eqref{w}. Apply the estimate to $b_P$ and $b_Q$ from zero. The linear terms cancel, giving the upper estimate in~\eqref{adv} by~\eqref{growth}. The upper bound in~\eqref{apart} is the ray motion bound.
+
+For the other inequality in~\eqref{apart}, the indices of $P[t]$ and $Q[t]$ are comparable to $t$ by the angular estimate and the step bound. By~\eqref{adv} in both orders, $b_P-b_Q$ differs between these two sites by at least $A_e(t)\exp(-C\sqrt{\log t})$. Take
+\[
+                    n=\lfloor t\exp(-C'\sqrt{\log t})\rfloor .
+\]
+For $C'$ sufficiently large, by~\eqref{growth} this difference exceeds the sum of the two error bounds in~\eqref{height} at $n$, including the projection costs. The two sites differ in depth by a bounded amount. Their position difference must therefore be outside $\W_e(n)$. Since $\W_e(t)\subset C(t/n)\W_e(n)$ this proves~\eqref{apart}.
+
+Finally, two rays with the same function must meet infinitely often by~\eqref{adv}. For any $b_P$ take selected paths from a fixed site $x\in\mc$ to $p_i$ and a limit on finite prefixes. The ray so obtained has direction $e$ by~\cite[Lemma 2.2]{Co}. It is calibrated by $b_P$ by taking the limit on each prefix. If its own function were different,~\eqref{adv} along this ray would contradict calibration, since both functions increase by exactly the time on the ray. Selected rays meeting infinitely often agree after a meeting by uniqueness between finite sites. This proves part 3 of Theorem~\ref{separation} at all good slopes.
+
+\section{How far can a resampling act?}\label{local}
+
+We now have to find good slopes that support several disjoint rays. We first specify the finite lists of points in slope space to which we will apply parity. We then compare these lists, and the active labels, before and after a resampling.
+
+\subsection{An odd number of points}
+
+Take a closed simplex $\Delta$ of dimension $k-1$, $2\le k\le d$, in a coordinate patch of directions or of unit normals, with the corresponding slopes in the interior of our chart. Use smooth coordinates on the sphere and an affine simplex in those coordinates. The map $\iota$ from $\Delta$ to slopes is continuous and injective. For normals this uses strict convexity and differentiability of the norm, which make the normal map a homeomorphism.
+
+Fix an integer $l$ and triangulate $\Delta$ so finely that every small simplex has image of diameter at most $2^{-3l}$ in slope space. Take a positive integer $b$. At each vertex use the selected ray from $0^*$ in its given direction. This is well defined almost surely for every vertex in the deterministic countable list of triangulations we use, by~\cite[\S2.1]{Ra}. Use the direction of the displacement of its first $b$ edges to obtain a point of the sphere in the chosen coordinates, taking the outward normal in the case of normal coordinates. Project the coordinate point onto $\Delta$ by Euclidean nearest-point projection and give the vertex the color of a largest barycentric coordinate. Resolve ties by least index. For a displacement outside the coordinate neighborhood use a default color. On a face, if the color is not a vertex of that face, give it the least allowed index instead.
+
+By Sperner's lemma an odd number of the small simplices carry all $k$ colors. To recall the parity proof, count incidences with faces bearing precisely the first $k-1$ colors. Each interior face counts twice. On the boundary, only the face opposite the last color contributes, with odd count by induction starting with a point. A small simplex contributes once if it has all colors, twice if it has precisely the first $k-1$ colors and zero otherwise.
+
+Put one point at the image of the barycenter of each fully colored simplex. Denote the resulting finite list by $\mathcal Z$. We will use the same triangulation, root rule and value of $b$ in every resampling. For the parity argument alone we need no accuracy of the approximation by the first $b$ steps.
+
+\subsection{Locality for all the tests}
+
+A resampling at $(j,v)$ replaces the times on $B_{j,v}$ by independent copies. A prime denotes the resulting field. For the next lemma start with the original product law and a \emph{prescribed} label. For a change in a list of points use symmetric difference with multiplicity, retaining points with the same small simplex in the two lists only if their presence changes.
+
+\begin{lemma}\label{locality}
+There is a fixed integer $C_0$ with the following properties. For $j\le l$, outside probability $O_P(2^{-Pj})$,
+\begin{enumerate}
+\item the points of $\mathcal Z$ that change lie in $v+j^C S_j(v)$,
+\item if a label $(i,w)$ changes its activity, then $i\ge j-C_0$ and
+\begin{equation}\label{near}
+                    \{w\}\cup U_{i,w}\subset v+j^C S_j(v).
+\end{equation}
+\end{enumerate}
+One can take these bounds uniformly over $l\ge j$, with no factor for the number of vertices or the number of later levels. The constants in the powers of $j$ may depend on $P$.
+\end{lemma}
+\begin{proof}
+Use the estimates of Section~\ref{scales} in both marginal laws. Threshold membership and projections near the origin are unchanged by the local connection test at distance a power of $j$. For any fixed resampling the two infinite threshold clusters have finite symmetric difference almost surely. Indeed removing finitely many edges splits a connected graph into only finitely many components. Any infinite component remaining from either infinite cluster belongs to both, by uniqueness. The projection of a site tending to infinity along any of the prescribed directions is therefore eventually the same in both fields, since its projection distance is sublinear.
+
+Consider a vertex with slope outside the indicated region, choosing its multiplier large enough in~\eqref{direction}. The selected paths to the common projected destinations sufficiently far out in this direction avoid all changed edges in both fields. The bound~\eqref{direction} applies to their destination slopes, which converge to the prescribed slope. Since both paths are available in both fields with their original costs and secondary criteria, they agree. Passing to the limit gives the same selected ray. The exceptional probability has no dependence on the number of directions because~\eqref{direction} holds for all the finite trips at once. The movement from a vertex to its small simplex's center is absorbed by the inradius at $j$, proving the first assertion.
+
+We give details for the tests because their values involve distances from the origin. At level $i$ the relevant sites $z,y$ in~\eqref{candidate} and the chamber edges of Lemma~\ref{list} have norm between $c2^i$ and $C2^i$, and slope in
+\[
+                            w+i^C S_i(w).
+\]
+The exponents in these bounds are fixed. Take the initial level of all tests sufficiently large. The constants bounding the ordinary radii can then be chosen independently of the logarithmic powers.
+
+If $i<j-C_0$, the list data are unchanged. The projection test at scale $2^j$ fixes all projections in use and the length bound there confines every geodesic between projected endpoints to a ball of radius $C2^i+j^C$. Choose $C_0$ large enough to keep it disjoint from $B_{j,v}$. This proves invariance of all the values for these levels.
+
+For $i\ge j-C_0$ use also the projected-site, progress and motion estimates at level $i$ for all its labels in both fields. Their total error, summed over these $i$, is $O_P(2^{-Pj})$ by increasing the input exponent. For $i$ within a fixed number of $j$, an intersection with the chamber or with a local projection test implies~\eqref{near} by the slope estimates and the comparison following~\eqref{patch}. The same holds for any geodesic in a projected distance from $z$ to $y$ that meets $B_{j,v}$, by item 3 in Section~\ref{scales}. For $i$ larger than $j$ by a sufficiently large constant all three types of intersection are impossible. In particular a geodesic from $z^*$ to $y^*$ stays at $g_w$-depth at least $c2^i$, by progress.
+
+It remains to consider the two distances from $0^*$. Their projected endpoints have slopes in $w+i^C S_i(w)$, with the same bounds on their radii as before. If a geodesic to one of them uses the region of resampling,~\eqref{direction} puts the endpoint slope also in $v+j^C S_j(v)$. For $i\ge j-C_0$ we have
+\[
+                         i^{C'} S_i(w)\subset j^{C''} S_j(w)
+\]
+by~\eqref{shrink}. The logarithmic comparison at $j$ proves~\eqref{near}. In the absence of all these intersections in the two fields, the list, the projected sites and the distances coincide. The event is computed from these data by the same rule, proving the claim.
+\end{proof}
+
+\subsection{The cost of a sequence}
+
+For a label $a$ let $\mathbb P$ be the product law and let $R_a(\omega,\dd\omega')$ be the resampling law at $a=(j,v)$. Put
+\[
+            \epsilon_j=\exp(-cK\sqrt j),\qquad
+            F_a=\{\PP(E_a\mid\mathcal F_a)\le\epsilon_j\},
+\]
+using Lemma~\ref{small}. A step at $a$ taken only on $E_a\cap F_a$ sends $\mathbb P$ to a subprobability bounded by $\epsilon_j\mathbb P$. More precisely, for every measurable $D$,
+\begin{equation}\label{distort}
+      \int_{E_a\cap F_a} R_a(\omega,D)\,\mathbb P(\dd\omega)
+                                        \le\epsilon_j\mathbb P(D).
+\end{equation}
+Condition on the exterior. The integrand $R_a(\omega,D)$ is fixed and is the conditional probability of $D$. This proves the inequality.
+
+In particular, for a prescribed sequence of labels the bound on the measure after all the steps is the product of their $\epsilon_j$ times $\mathbb P$. One can discard any histories during the sequence, including those inconsistent with a rule for choosing the next label. Indeed bounding the incoming marginal by $M\mathbb P$ gives the bound $M\epsilon_j\mathbb P$ on the outgoing marginal by~\eqref{distort}. We will charge failure of $F_a$ separately. It is the event $E_a$ alone that determines activity, so no locality assertion for $F_a$ is needed.
+
+\section{Components of active regions}\label{components}
+
+During the search we enlarge each active patch by an amount that can change. We need a bound even for the largest allowed enlargements. For $D>2$ fixed use the closed sets
+\[
+                     v+S_{j-\lceil D\sqrt j\rceil}(v)
+\]
+at all active labels of sufficiently large level $j$. Use intersection, including boundary contact, to form connected components. All lists of levels in the search are finite.
+
+\begin{lemma}\label{cluster}
+For every $D$ there is $B>D$ with the following property. Given $P_0$, we may take $K$ sufficiently large. Then, except on an event of probability at most $\exp(-P_0 j)$, for every finite terminal level $l\ge j$, each component using levels $j,\ldots,l$ that contains a level $j$ label $(j,v)$ lies in
+\begin{equation}\label{region}
+                         v+S_{j-\lceil B\sqrt j\rceil}(v).
+\end{equation}
+Here the lower threshold on $j$ can depend on all these choices.
+\end{lemma}
+\begin{proof}
+Put $d_j=j-\lceil B\sqrt j\rceil$ and take $B>D+2$. First we bound, in the region $v+10 S_{d_j}(v)$, the number of active centers at each level
+\begin{equation}\label{group}
+                         j\le i< j+\lceil\sqrt j\rceil .
+\end{equation}
+There are at most $\exp(C_B\sqrt j)$ possible centers of each such level there, by~\eqref{volume}. At one level require a list of centers to be separated in the sense that no other center lies in the angular region of Lemma~\ref{locality} at any member, using the power for a specified accuracy $P$. The number of neighbors violating either of these separations at a given center is at most $i^C$ by the logarithmic comparison.
+
+For a prescribed separated list of $m_0=\lceil\sqrt j\rceil$ centers at level $i$, the probability they are all active is at most
+\[
+                \epsilon_i^{m_0}+C_P m_0\,2^{-Pi}.
+\]
+Indeed resample at the first one. Except with the stated error for one step, $F_a$ holds and activity at all the other centers is preserved, by Lemmas~\ref{small} and~\ref{locality}. Use~\eqref{distort} and iterate on the shorter list. The errors here are under the original one-step law.
+
+There are at most $\exp(C'_B j)$ choices of the box and list, including the choice of $i$. Take $P$ and $K$ sufficiently large. With failure probability at most $\exp(-(P_0+2)j)$ no such list occurs, so the number of active centers at each of these levels in the box is bounded by $j^C$, by a maximal separated sublist. Require these bounds at every base level from $j$ onward, summing the errors.
+
+For a fixed terminal level, argue by descending induction on the base level. Work in the units of $S_{d_j}(v)$. Each enlarged patch of a level in~\eqref{group} meeting the ball of radius two has diameter at most $C\exp(-c\sqrt j)$ in these units and its center belongs to the ball of radius ten for large $j$. Indeed $i-\lceil D\sqrt i\rceil\ge d_j+c'\sqrt j$. Compare the two bodies at $d_j$ by their meeting at fixed dilation, then use~\eqref{shrink}. The same diameter estimate holds for every component of the higher levels meeting the ball of radius two. If its smallest level is $i'\ge j+\lceil\sqrt j\rceil$, use the induction bound at $i'$ and
+\[
+                      d_{i'}-d_j\ge \tfrac12\sqrt j
+\]
+for large $j$.
+
+A chain from the center to outside the unit ball can thus be shortened to use each patch of~\eqref{group} at most once and to use at most one more higher-level component than such patches. Stop it upon first leaving the ball. All its sets meet the ball of radius two, and the sum of their diameters is bounded by $j^C\exp(-c\sqrt j)<1$. This contradiction proves the induction. The counting event used for it was independent of the terminal level.
+\end{proof}
+
+\section{Preserving an odd count}\label{search}
+
+Use levels $J_0,\ldots,l$ with $J_0$ sufficiently large. A point of $\mathcal Z$ is covered if it belongs to at least one of the open patches $U_{j,v}$ of the active labels at these levels. We want an uncovered point in the original sample.
+
+\begin{proposition}\label{odd}
+For a sufficiently large fixed $K$ and some $c'>0$,
+\begin{equation}\label{oddprob}
+       \PP(\text{all points of }\mathcal Z\text{ are covered})
+                               \le\exp(-c'\sqrt{J_0}).
+\end{equation}
+The bound is uniform over the terminal level, simplex and triangulation in Section~\ref{local}, and over the prefix length.
+\end{proposition}
+
+The idea is to move from configurations with every point covered to ones with an uncovered point. The small probability in~\eqref{distort} pays for finding the last region of change from this point, then the previous one, and so on. We have to ensure that the altered points remain in a single component and that we never have to search backwards for a much finer region than the current one.
+
+\subsection{Which region to change}
+
+At an active label $(j,v)$ keep in addition a closed region
+\[
+           V_{j,v}=v+S_k(v),\qquad
+           j-\lceil D\sqrt j\rceil\le k\le j-\lceil\sqrt j\rceil.
+\]
+We call $k$ its index, distinct from the label level $j$. For large $j$ this region contains $U_{j,v}$ and the whole region $v+j^C S_j(v)$ of Lemma~\ref{locality}, by~\eqref{shrink}. Initially use the smallest allowed index for every label. Form components by intersection of the closed regions. A component is odd if the number of points of $\mathcal Z$ in its union is odd.
+
+Start the procedure only if all points are covered. At least one component is odd. Choose one and, within it, a label of smallest level. Make all finite choices by fixed orders. Write $a_t=(j_t,v_t)$ for the label chosen at step $t$ and $k_t$ for its current index. We will give stopping rules for errors below. Subject to them, resample at $a_t$ using $R_{a_t}$. Stop with success if any point of the new list is uncovered.
+
+Suppose we still have full coverage. Keep the indices of labels that remain active and drop labels that become inactive. For any newly active label $(i,w)$ use index
+\begin{equation}\label{index}
+                         k'=\max\{i-\lceil D\sqrt i\rceil,k_t+C_1\}.
+\end{equation}
+Here $C_1$ is a sufficiently large fixed integer independent of $D$. We check the upper bound on this index below. By Lemma~\ref{locality} the center $w$ is within $o(1)$ of $v_t$ in the units of $S_{k_t}(v_t)$. Compare the two bodies at $k_t$ and use~\eqref{shrink} from $k_t$ to $k'$. Taking $C_1$ large makes the new closed region a subset of $V_{j_t,v_t}$.
+
+All changed points of the list are inside that same old region. The total count in the chosen old component stays odd because the count in the whole chart stays odd. The new closed regions inside this component cannot join it to any other old component, even if it breaks into pieces. By full coverage, at least one of the components inside it is odd. Choose one of these and again select a label of smallest level there. This gives
+\begin{equation}\label{backstep}
+     j_{t+1}\ge j_t-C_0,\qquad
+     v_{t+1}\in v_t+S_{j_t-\lceil B\sqrt{j_t}\rceil}(v_t).
+\end{equation}
+Indeed, for newly active labels the first bound is in Lemma~\ref{locality}, and for old ones it follows from the minimum rule. The second follows from Lemma~\ref{cluster} before resampling, since the current regions are subsets of the largest allowed ones and the old component uses only levels at least $j_t$.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.94cm,>=Latex,font=\small]
+\foreach \x in {0,7.1}{
+ \begin{scope}[xshift=\x cm]
+ \draw[outward,thick,fill=outward!5](-1.88,.18)ellipse(.82 and .67);
+ \draw[outward,thick,fill=outward!5](1.8,-.25)ellipse(.85 and .8);
+ \fill[outward](-2,.17)circle(2.4pt);
+ \fill[outward](1.79,-.45)circle(2.4pt);
+ \fill[outward](2.06,.02)circle(2.4pt);
+ \end{scope}
+}
+\draw[thick,inward,fill=inward!13,fill opacity=.75](0,0)ellipse(1.47 and 1.31);
+\foreach \x/\y in {-.61/.14,.26/-.4} \fill[inward](\x,\y)circle(2.4pt);
+\node at (0,.81){$V_{j_t,v_t}$};
+\draw[->,level,thick](2.97,0)--(4.09,0);
+\begin{scope}[xshift=7.1cm]
+\draw[inward,dashed](0,0)ellipse(1.47 and 1.31);
+\draw[teal!85!black,thick,fill=teal!9](.11,-.16)ellipse(.54 and .44);
+\fill[teal!85!black](.04,-.3)circle(2.4pt);
+\fill[teal!85!black](.31,-.07)circle(2.4pt);
+\end{scope}
+\node at (0,-1.7){one odd component};
+\node at (7.1,-1.7){continue on the left};
+\end{tikzpicture}
+\caption{A resampling splits the chosen component. The dots are the points from the coloring. The new region fits inside the removed one. If all dots are still covered, some component within the old union has odd count.}
+\label{fig:odd}
+\end{figure}
+
+\subsection{Keeping the regions large enough}
+
+Write $M(j)=\lceil\sqrt j\rceil$. Stop with a delay at step $t$, before resampling, if $t>M(j_t)$ and
+\begin{equation}\label{delay}
+                j_t\le j_{t-M(j_t)}+2C_1 M(j_t).
+\end{equation}
+Without such a stop the procedure cannot go on forever. In any infinite sequence bounded by $l$, a sufficiently late index of smallest level occurring infinitely often would satisfy~\eqref{delay}.
+
+We verify that~\eqref{index} always gives a permitted index up to stopping, for a sufficiently large $D$. The lower bound is automatic. At a step with no delay so far, the rule of assignment gives
+\begin{equation}\label{hist}
+                k_t\le\max_{1\le h\le t}
+                 \{j_h-\lceil D\sqrt{j_h}\rceil+C_1(t-h)\}.
+\end{equation}
+Indeed this holds initially, and any assignment inherited from a step $a<t$ costs at most an additional $C_1$ starting from $k_a$. For a label that has stayed active, or was initialized by the first term of~\eqref{index}, its own level supplies the term $h=t$.
+
+Fix $h\le t$ and move backwards from $t$, taking steps from $p$ to $p-M(j_p)$ while the new index is at least $h$. Stop at $s$. Absence of delay yields
+\[
+       j_t\ge j_s+2C_1(t-s),\qquad
+       0\le s-h<M(j_s),\qquad
+       j_h\le j_s+C_0 M(j_s)
+\]
+by~\eqref{backstep}. In particular $j_s\le j_t$. If $j_h\ge j_t/4$, we have
+\[
+          j_h+C_1(t-h)\le j_t+(C_0+C_1)M(j_t)
+\]
+and the subtracted term in~\eqref{hist} is at least $D\sqrt{j_t}/2$. If $j_h<j_t/4$, then $C_1(t-h)\le j_t/2+C_1 M(j_t)$. In both cases, with $D$ sufficiently large and $J_0$ large,
+\[
+                              k_t\le j_t-3\sqrt{j_t}.
+\]
+It follows that $k_t+C_1\le i-\lceil\sqrt i\rceil$ for $i\ge j_t-C_0$. This proves the claimed upper bound for~\eqref{index}. We choose $C_0,C_1$ first, then $D$, then $B$ of Lemma~\ref{cluster}.
+
+\subsection{Counting the histories}
+
+In addition to the delay rule, stop with an error at the current label $a=(j,v)$ if $F_a$ or the bound of Lemma~\ref{cluster} at $j$ fails before the step, or if the comparison of Lemma~\ref{locality} fails in the resampling. Use the latter error rule before testing for success. For a prescribed label under the original one-step law all these errors together have probability at most $\exp(-P_1j)$, for an arbitrarily large fixed $P_1$ chosen before $K$. This follows by increasing the input powers and $P_0$. Every step completed without a stop or ending with success uses $E_a\cap F_a$.
+
+Given the next center and the current level $j$, the number of possible current labels in~\eqref{backstep} is at most
+\[
+                             \exp(C_4\sqrt j)
+\]
+by~\eqref{volume}. At a successful step the very same bound holds given the output field and the current level. Indeed take the first uncovered point in a fixed order in that field. It either appeared in this step or lost coverage. In either case it belongs to $v+j^C S_j(v)$ by Lemma~\ref{locality}, so this point also locates the center as required. The constant $C_4$ can be chosen independently of $K$. For any fixed logarithmic exponent, the enlargement from level $j$ to $j-\lceil\sqrt j\rceil$ suffices for large $j$.
+
+Take $K$ so large that, for a constant $a>0$ to be specified,
+\[
+          \epsilon_j\exp(C_4\sqrt j)\le\exp(-a\sqrt j),\qquad
+          S=\sum_{j\ge J_0}\exp(-a\sqrt j)<1/2 .
+\]
+For a prescribed history ending in success the output measure is bounded by the product of its $\epsilon_j$ times $\mathbb P$, by~\eqref{distort}. Its support satisfies the last-point test and~\eqref{backstep}. Sum these bounds at each output field in reverse order. For histories of length $t$ the resulting bound is $S^t$, so the total mass stopping with success is at most $2S$.
+
+For an error at level $j$, pay $\exp(C_*j)$ to specify the last label freely. The preceding histories can be summed in reverse order starting there. By~\eqref{distort} their incoming measures, summed using~\eqref{backstep}, are bounded by $2\mathbb P$. Thus all errors cost at most
+\[
+                       2\sum_{j\ge J_0}\exp((C_*-P_1)j).
+\]
+Here one can take $P_1>C_*+2$.
+
+For a delay at $j=j_t$, again specify the last label freely. There are $M(j)$ preceding steps for which~\eqref{delay} and~\eqref{backstep} give
+\[
+                j-(2C_1+C_0)M(j)\le j_h\le j+C_0 M(j),
+                        \qquad t-M(j)\le h<t.
+\]
+For each of those steps the sum over levels and centers is bounded by $C M(j)\exp(-a\sqrt{j/2})$. Pay the product for the $M(j)$ steps and sum any earlier steps at cost at most two. The bound for all delays is therefore
+\[
+          2\sum_{j\ge J_0}\exp(C_*j)
+                 \left(C M(j)\exp(-a\sqrt{j/2})\right)^{M(j)} .
+\]
+It is exponentially small in $J_0$ for $a$ sufficiently large. All constant choices permit taking $K$ this large.
+
+Every history starting with full coverage has one of the three outcomes. In particular we are bounding the mass of these starts in the original field by summing the probabilities of what happens to them. The estimates prove~\eqref{oddprob}.\hfill$\square$
+
+\section{Passing to rays}\label{end}
+
+\begin{proof}[Proof of Theorems~\ref{many} and~\ref{separation}]
+Fix the simplex and $b$ as in Section~\ref{local}. For each integer $J_0$ the probability of finding an uncovered point for infinitely many terminal levels $l$ is at least $1-\exp(-c'\sqrt{J_0})$ by Proposition~\ref{odd}. Hence almost surely for some finite $J_0$ this happens infinitely often. Take a subsequence of such points tending to a point of the simplex in slope space. Each active patch of each fixed level $j\ge J_0$ is open. The limit therefore lies outside it. Thus the limit slope $w$ is good.
+
+We can make this argument simultaneously for all positive integers $b$. Almost surely, for all sufficiently large $b$ the initial displacement directions approximate the directions of the rays uniformly, by~\cite[Lemma 2.2]{Co}. Indeed the angular estimate there at successive dyadic lower cutoffs is summable, and the fixed starting site is eventually in every starting ball. Uniform continuity on a neighborhood of the compact simplex gives the same assertion in the chosen coordinates, including the normal coordinates. The projection onto $\Delta$ is continuous. For large $b$ each approximate barycentric coordinate differs from the correct one by less than $1/(3k)$. Thus a largest coordinate of the approximation corresponds to a positive coordinate of the vertex itself. No correction on a face is made. Color is then a function of the prefix alone.
+
+Use such a $b$ and its uncovered points converging to $w$. At the small simplex for each point take one selected ray of each color. Extract a further subsequence converging on all finite prefixes of all $k$ rays, by local finiteness. They remain selected rays, and all have slope $w$ by the same uniform angular estimate and the vanishing mesh. Their first $b$ edges distinguish them. Two cannot meet after separating, since their selected paths from the common start to a meeting site would have to agree. Consequently the $k$ rays have pairwise disjoint tails. By~\eqref{adv} their Busemann functions are distinct.
+
+For the dimension assertion, translate a fixed $(k-1)$-simplex through a small open box in the $d-k$ complementary coordinates, inside the prescribed patch. The preceding conclusion holds almost surely for each translate. To apply Fubini, one can use the measurable sufficient event just proved. Choose the same subdivisions in affine coordinates for all translates, fine enough by uniform continuity. For each vertex the selected ray is obtained from limits of finite paths with projected endpoints, with a default on failure of convergence. These operations are jointly measurable in the weights and translation parameter. The events of finding uncovered points infinitely often for some $J_0$, simultaneously for all $b$, use only countable operations. All geometric estimates used to deduce the conclusion from these events hold on a common event of probability one.
+
+It follows that almost surely the projection of the set of slopes found, expressed in the chosen coordinates, contains almost every translation parameter. Projection is Lipschitz there. This gives dimension at least $d-k$ in the chosen coordinates. For $k=d$ we already have nonemptiness. Take a countable base of patches, using both systems of spherical coordinates, and the union of the good sets in the slope charts for $\D$. The conclusions on this union are intrinsic by Section~\ref{avoid}. This proves the theorems.
+\end{proof}
+
+\begingroup\small\raggedright
+\begin{thebibliography}{MMM}
+\setlength{\itemsep}{2pt}
+\bibitem{AIK} D.~Achlioptas, F.~Iliopoulos and V.~Kolmogorov, \emph{A local lemma for focused stochastic algorithms}, \href{https://arxiv.org/abs/1809.01537}{arXiv:1809.01537}.
+\bibitem{AH} D.~Ahlberg and C.~Hoffman, \emph{Random coalescing geodesics in first-passage percolation}, \href{https://arxiv.org/abs/1609.02447}{arXiv:1609.02447}.
+\bibitem{ABG} S.~Armstrong and A.~Bou-Rabee, \emph{Geodesics and the limit shape in planar first-passage percolation}, \href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{preprint, 28~November 2026}.
+\bibitem{BM} R.~Basu and M.~Mj, \emph{Geodesic trees and exceptional directions in FPP on hyperbolic groups}, \href{https://arxiv.org/abs/2412.03067}{arXiv:2412.03067}.
+\bibitem{BSS} O.~Busani, T.~Sepp\"al\"ainen and E.~Sorensen, \emph{The stationary horizon and semi-infinite geodesics in the directed landscape}, \href{https://arxiv.org/abs/2203.13242}{arXiv:2203.13242}.
+\bibitem{CT} R.~Cerf and M.~Th\'eret, \emph{Weak shape theorem in first passage percolation with infinite passage times}, \href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{HN} C.~D.~Howard and C.~M.~Newman, \emph{Geodesics and spanning trees for Euclidean first-passage percolation}, \href{https://arxiv.org/abs/math/0010205}{arXiv:math/0010205}.
+\bibitem{MT} R.~A.~Moser and G.~Tardos, \emph{A constructive proof of the general Lov\'asz local lemma}, \href{https://arxiv.org/abs/0903.0544}{arXiv:0903.0544}.
+\bibitem{By} \emph{Passage through a percolation cluster}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/81725ab5a86f63fa81a0aead99e951b1d1cb4d8b/papers/bypass-v1/bypass.pdf}{Companion manuscript, version~1}.
+\bibitem{Lo} \emph{Growth of fluctuations between arbitrary distances in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/875a0aea36e776523476d1998986d77df3f5dbfc/papers/locks-v1/locks.pdf}{Companion manuscript, version~1}.
+\bibitem{Me} \emph{Geodesics through a site in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/169d7d546973d68fa1e54bc9b4a12d846129bc8f/papers/meridians-v1/meridians.pdf}{Companion manuscript, version~1}.
+\bibitem{Co} \emph{Geodesic rays and Busemann functions in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/dd3af2ab063d45182b5fb525c4413c1efb193201/papers/compass-v1/compass.pdf}{Companion manuscript, version~1}.
+\bibitem{Cr} \emph{How many geodesic rays can go in one direction?} \href{https://github.com/scottnarmstrong/FPP-3d/blob/24f1d933ace3753ad8dc1f6240c09290c7b28ee5/papers/crowns-v1/crowns.pdf}{Companion manuscript, version~1}.
+\bibitem{Ra} \emph{Midpoints and geodesic trees on the lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f77c74a3446a26c4f7b1d3d1827509b1bc81aaba/papers/rails-v1/rails.pdf}{Companion manuscript, version~1}.
+\bibitem{Ba} \emph{Small intervals for passage times and Busemann functions}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/9d1d3fead8c473fa03d36736f5e92082c20fb965/papers/bands-v1/bands.pdf}{Companion manuscript, version~1}.
+\bibitem{Ta} \emph{Edges common to all geodesics in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/25bf061914ac3adcfb395ff7618ff2d17a27ff04/papers/tangles-v1/tangles.pdf}{Companion manuscript, version~1}.
+\bibitem{X} \emph{The distance to a long geodesic}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/7442b41341f48e7eaba51838bebf2bd5b7ebc12b/papers/crossroads-v1/crossroads.pdf}{Companion manuscript, version~1}.
+\bibitem{Ch} \emph{Densities in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/cbd9413b43b7fbc284e7443b4f02fbe627f106a8/papers/chimes-v1/chimes.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}
