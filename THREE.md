@@ -2,6 +2,18 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Echoes v1
+
+[Overlap and passage-time covariance in noisy first-passage percolation](papers/echoes-v1/echoes.pdf#page=2) uses Tremors and the lower bound on transverse wandering in Currents. Assume the useful law and supercritical finite edges on the lattice in dimension at least three. Keep each time independently with probability $\exp(-t)$ and replace it by an independent sample otherwise. Project the endpoints in each environment.
+
+For a prescribed direction $e$ and small $t>0$, take $h$ with $A_e(h)^2/h$ comparable to $t$. Use a fixed lower cutoff for large rates. The proposed estimate for the mean number of common edges on trips of length $n$ is comparable to $\min(h,n)$, also for rays when $n=\infty$. The bounds include the intersection of all routes and the union of all routes in each environment. For finite trips the covariance is comparable to $A_e(\min(h,n))^2$ for $0\le t\le 1$. Section 7.5 gives an estimate for the error in using just the edges close to the two endpoints.
+
+If $w_e(r)$ is the volume of the transverse wandering section, the chance of any common visit on the rays beyond depth $r\ge h$ is
+$$
+(r/h)^{1+o(1)}\frac{w_e(h)}{w_e(r)}
+$$
+as $r/h$ tends to infinity. In three dimensions at a quadratic direction and fixed positive rate this gives $r^{o(1)}/A_e(r)$. The proof counts both one and two visits on disjoint intervals of depth. [Finite checks](checks/echoes.py) illustrate the block calculation and the volume factors. Existence of a fluctuation exponent remains open.
+
 ## Noise sensitivity and stability of the route
 
 [Tremors v1](papers/tremors-v1/tremors.pdf) · [TeX](papers/tremors-v1/tremors.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)

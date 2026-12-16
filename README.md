@@ -105,6 +105,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Echoes v1](papers/echoes-v1/echoes.pdf#page=2) estimates the number of shared edges of geodesics before and after independent resampling. For rays in a prescribed direction the mean is finite. At a quadratic direction in three dimensions the probability of a meeting beyond depth $r$ is $r^{o(1)}/A_e(r)$.
 - [Tremors v1](papers/tremors-v1/tremors.pdf#page=2) studies independent resampling of edges in dimension at least three. Below the variance divided by distance the selected routes agree on almost all their edges. Above it the correlation of the passage times tends to zero.
 - [Tapers v1](papers/tapers-v1/tapers.pdf) removes all moment conditions from Arbors and allows closed edges. The useful law must have a supercritical proportion of finite times, with a nonzero density component in some finite sum.
 - [Arbors v1](papers/arbors-v1/arbors.pdf) extends the proposed curvature and fluctuation theorems of Grips to useful laws with moments of all orders when some sum of independent copies has a nonzero density component. The law of one edge can have atoms or be singular.
@@ -186,11 +187,12 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Echoes v1](papers/echoes-v1/echoes.pdf) | [TeX](papers/echoes-v1/echoes.tex) · [OTS](papers/echoes-v1/echoes.pdf.ots) · [Report](papers/echoes-v1/report.json) | 2026-12-16 11:19:48 | Pending |
 | [Tremors v1](papers/tremors-v1/tremors.pdf) | [TeX](papers/tremors-v1/tremors.tex) · [OTS](papers/tremors-v1/tremors.pdf.ots) · [Report](papers/tremors-v1/report.json) | 2026-12-16 10:56:33 | Pending |
 | [Tapers v1](papers/tapers-v1/tapers.pdf) | [TeX](papers/tapers-v1/tapers.tex) · [OTS](papers/tapers-v1/tapers.pdf.ots) · [Report](papers/tapers-v1/report.json) | 2026-12-16 10:19:22 | Pending |
 | [Arbors v1](papers/arbors-v1/arbors.pdf) | [TeX](papers/arbors-v1/arbors.tex) · [OTS](papers/arbors-v1/arbors.pdf.ots) · [Report](papers/arbors-v1/report.json) | 2026-12-16 09:47:10 | Pending |
-| [Frequencies v1](papers/frequencies-v1/frequencies.pdf) | [TeX](papers/frequencies-v1/frequencies.tex) · [OTS](papers/frequencies-v1/frequencies.pdf.ots) · [Report](papers/frequencies-v1/report.json) | 2026-12-16 09:27:16 | Pending |
-| [Grips v1](papers/grips-v1/grips.pdf) | [TeX](papers/grips-v1/grips.tex) · [OTS](papers/grips-v1/grips.pdf.ots) · [Report](papers/grips-v1/report.json) | 2026-12-16 08:33:06 | Pending |
+| [Frequencies v1](papers/frequencies-v1/frequencies.pdf) | [TeX](papers/frequencies-v1/frequencies.tex) · [OTS](papers/frequencies-v1/frequencies.pdf.ots) · [Report](papers/frequencies-v1/report.json) | 2026-12-16 09:27:16 | 980392 |
+| [Grips v1](papers/grips-v1/grips.pdf) | [TeX](papers/grips-v1/grips.tex) · [OTS](papers/grips-v1/grips.pdf.ots) · [Report](papers/grips-v1/report.json) | 2026-12-16 08:33:06 | 980390, 980392 |
 | [Rivets v1](papers/rivets-v1/rivets.pdf) | [TeX](papers/rivets-v1/rivets.tex) · [OTS](papers/rivets-v1/rivets.pdf.ots) · [Report](papers/rivets-v1/report.json) | 2026-12-16 07:44:30 | 980384 |
 | [Pivots v1](papers/pivots-v1/pivots.pdf) | [TeX](papers/pivots-v1/pivots.tex) · [OTS](papers/pivots-v1/pivots.pdf.ots) · [Report](papers/pivots-v1/report.json) | 2026-12-16 06:32:13 | 980379 |
 | [Orchards v1](papers/orchards-v1/orchards.pdf) | [TeX](papers/orchards-v1/orchards.tex) · [OTS](papers/orchards-v1/orchards.pdf.ots) · [Report](papers/orchards-v1/report.json) | 2026-12-16 05:47:08 | 980373 |
@@ -268,6 +270,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+a3fafb0db75ffcf2e3069906c08c5c10b470f44d2a7b73b96f497a90956c5be6  papers/echoes-v1/echoes.pdf
 22148c00734604886d964096a4089f5ed69d43549dbad37d2e26254c1b8fa101  papers/tremors-v1/tremors.pdf
 547f2c73ce47012eeb76ab0ced9da182b163ccd2a8fc7c9f92d295ce99d6aeed  papers/tapers-v1/tapers.pdf
 426bcce45b596cfccdb619201286cbbb3e65fa1b73ba00cc4b967e2ae0da10aa  papers/arbors-v1/arbors.pdf
