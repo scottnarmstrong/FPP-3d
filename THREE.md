@@ -2,6 +2,14 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Orchards v1
+
+[Positions and costs along geodesics in first-passage percolation](papers/orchards-v1/orchards.pdf) · [source](papers/orchards-v1/orchards.tex) · [finite checks](checks/orchards.py)
+
+For the directed limits of [Skein](papers/skein-v1/skein.pdf), take fixed endpoints and $k$ distinct intermediate times. Theorem A proposes an everywhere positive smooth density on $\mathbb R^{dk+1}$ for the $k$ transverse positions together with the $k+1$ costs. Theorem B gives smoothness after conditioning on the differences of these records across a countable list of endpoint pairs. If the total cost is given too, one piece must be omitted. The positivity assertion concerns the unconditional law.
+
+Theorem C uses [Currents](papers/currents-v1/currents.pdf) to differentiate the law of an entire compact array in total variation. To prove positivity, two meetings fix the position inside each observation interval. A separate change between intervals varies a cost through a prescribed range. Theorem D gives matching bounds of order $\delta^{dk+1}$ for a ball of radius $\delta$ in the rescaled lattice problem once $n$ is sufficiently large depending on $\delta$. For a single cost, Corollary 7.1 gives both bounds at every resolution at least $n^\eta$ in original units using [Chimes](papers/chimes-v1/chimes.pdf). The finite checks test translations including ties, the fixed switch law and nonmonotone level crossings.
+
 ## Detours v1
 
 [The cost of passing through a point](papers/detours-v1/detours.pdf) · [source](papers/detours-v1/detours.tex) · [finite checks](checks/detours.py)

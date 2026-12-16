@@ -74,6 +74,8 @@ Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1
 
 [Chimes, Theorems A and B](papers/chimes-v1/chimes.pdf#page=2) give a proposed **smooth density for every subsequential limit** of the normalized passage time and of a normalized Busemann increment. The finite-distance estimate applies down to intervals of length $n^\varepsilon$ in the original units for each $\varepsilon>0$. Uniqueness of the limit remains open.
 
+[Orchards, Theorems A and B](papers/orchards-v1/orchards.pdf#page=2) propose that in every subsequential directed limit in $d\ge3$, the positions of a fixed geodesic at $k$ intermediate times and the $k+1$ intervening costs have a **smooth, everywhere positive joint density** in $dk+1$ coordinates. Even given all costs between the two endpoint neighborhoods, the positions and all but one of the intervening costs have a smooth conditional density. [Theorem D and Corollary 7.1](papers/orchards-v1/orchards.pdf#page=17) give lattice estimates at fixed rescaled resolution for the joint record, and down to lengths $n^\eta$ in the original units for a single cost.
+
 [Lenses, Theorem A](papers/lenses-v1/lenses.pdf#page=2) compares the shape with a family of smooth approximations obtained by giving time $T$ weight $\exp(-hT)$. If $A$ is the standard deviation at distance $r$, $hA$ is of order one and $W/r$ is the radial extent of the symmetric section at height $A/r$, the corresponding second derivative is comparable to $rA/W^2$. [Theorem D](papers/lenses-v1/lenses.pdf#page=22) reduces two-sided quadratic growth of the ordinary shape to a cancellation in a mixed third moment. This cancellation is open.
 
 ## Lean verification
@@ -96,6 +98,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Orchards v1](papers/orchards-v1/orchards.pdf) studies the joint density of positions and costs along a geodesic in every directed limit of lattice first-passage percolation in dimension at least three.
 - [Detours v1](papers/detours-v1/detours.pdf) measures the excess cost of a path through a point, distinguishing one walk observed on all scales from a fresh choice of endpoints at each distance.
 - [Currents v1](papers/currents-v1/currents.pdf) proposes $C^{1,\alpha}$ for every $\alpha<1$ in all lattice dimensions at least three. In a directed limit, a comparison of almost minimizing paths gives a lower bound on transverse wandering in every coordinate. See the [finite checks](checks/currents.py).
 - [Islands v1](papers/islands-v1/islands.pdf) finds directions with several distinct Busemann functions even for continuous edge times. Along the rays the functions separate at the fluctuation scale up to subpower factors.
@@ -169,6 +172,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Orchards v1](papers/orchards-v1/orchards.pdf) | [TeX](papers/orchards-v1/orchards.tex) · [OTS](papers/orchards-v1/orchards.pdf.ots) · [Report](papers/orchards-v1/report.json) | 2026-12-16 05:47:08 | Pending |
 | [Detours v1](papers/detours-v1/detours.pdf) | [TeX](papers/detours-v1/detours.tex) · [OTS](papers/detours-v1/detours.pdf.ots) · [Report](papers/detours-v1/report.json) | 2026-12-16 05:06:22 | Pending |
 | [Currents v1](papers/currents-v1/currents.pdf) | [TeX](papers/currents-v1/currents.tex) · [OTS](papers/currents-v1/currents.pdf.ots) · [Report](papers/currents-v1/report.json) | 2026-12-16 04:21:51 | 980366 |
 | [Islands v1](papers/islands-v1/islands.pdf) | [TeX](papers/islands-v1/islands.tex) · [OTS](papers/islands-v1/islands.pdf.ots) · [Report](papers/islands-v1/report.json) | 2026-12-16 02:53:57 | 980359 |
@@ -243,6 +247,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+3f020f09e7fbbc4c69c3273e402868fe26c29a5af7141ba2775718e4b6d16adc  papers/orchards-v1/orchards.pdf
 e1d265bdc257490de3ea0bea196cc2a82fd65e268cca8e104d1aa609ba0146bd  papers/detours-v1/detours.pdf
 5c57ea5415f32fb0c5e85120e80edcdb93feec1484e9874ba70caa29de3c5689  papers/currents-v1/currents.pdf
 7e13fda726d8d98f8961df2c27f85aab4ca53b0ab6c4909257a0f22356b7a1fb  papers/islands-v1/islands.pdf
