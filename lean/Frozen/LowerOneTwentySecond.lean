@@ -4,6 +4,7 @@ public import IsotropicVariance.Statements.Curves.PassageTime
 public import IsotropicVariance.Statements.Density.ConvolutionDensity
 public import IsotropicVariance.Statements.Noise.IsWhiteNoise
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Proofs.LowerOneTwentySecond
 
 public section
 
@@ -24,6 +25,6 @@ theorem fluctuation_lower_one_twenty_second : ∀ {Ω : Type*} [MeasurableSpace 
     ∃ N : ℝ, 1 ≤ N ∧ ∀ n : ℝ, N ≤ n →
       ∀ e : Pt 2, ‖e‖ = 1 →
         let T := fun ω => passageTime (convolutionDensity f σ (W ω)) 0 (n • e)
-        n ^ ((1 : ℝ) / 22) ≤ Real.sqrt (variance T P) := by sorry
+        n ^ ((1 : ℝ) / 22) ≤ Real.sqrt (variance T P) := by exact FPP3.Proofs.fluctuation_lower_one_twenty_second
 
 end FPP3

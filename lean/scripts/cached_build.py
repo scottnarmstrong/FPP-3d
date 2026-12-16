@@ -14,7 +14,7 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-from check import ROOT, anchor, approved, check, modules, public_names
+from check import ROOT, LOWER_EXPORT, anchor, approved, approved_lower, check, modules, public_names
 
 
 FPP_VARIANCE = "95ee324efc21343ba0149ef092418dffaf728ace"
@@ -39,6 +39,26 @@ def cache_paths(deps):
         check(build.is_dir(), "No cached build of", package)
         paths.append(str(build))
     return paths
+
+
+def check_lower_type(out, lean, env):
+    """Compare both numerical lower theorems with the exact original proposition."""
+    header, rest = approved_lower().decode().split("theorem " + LOWER_EXPORT + " : ")
+    statement, _ = rest.split(" := by sorry")
+    check(statement.endswith("n ^ ((1 : ℝ) / 22) ≤ Real.sqrt (variance T P)"),
+          "Unexpected numerical lower bound")
+    spec = out / "ApprovedLowerType.lean"
+    spec.write_text(header + "@[expose] def approvedLowerType : Prop := " + statement +
+                    "\n\nend FPP3\n")
+    subprocess.run([*lean, "-R", out, "-o", out / "ApprovedLowerType.olean", spec], env=env, check=True)
+    probe = out / "LowerTypeCheck.lean"
+    imports = ("import ApprovedLowerType\nimport Frozen.LowerOneTwentySecond\n"
+               "import Proofs.LowerOneTwentySecond\n")
+    probe.write_text(header.replace("module\n", "module\n" + imports, 1)
+                     + "example : approvedLowerType := @Proofs." + LOWER_EXPORT + "\n"
+                     + "example : approvedLowerType := @" + LOWER_EXPORT + "\n\nend FPP3\n")
+    subprocess.run([*lean, probe], env=env, check=True)
+    print("Both 1/22 theorems match the separately elaborated approved type.")
 
 
 def check_types(out, lean, env):
@@ -70,6 +90,7 @@ def check_types(out, lean, env):
     subprocess.run([*lean, probe], env=env, check=True)
     print("Both endpoint bounds and the comparison bound match their types.")
     print("Both interval theorems have the original separately elaborated approved type.")
+    check_lower_type(out, lean, env)
 
 
 def validate(deps, replay):
@@ -122,7 +143,11 @@ def validate(deps, replay):
             extra = {a.strip() for a in match.group(1).split(",")} - ALLOWED
             check(not extra, "Unexpected axiom for", decl, extra)
         for line in report.splitlines():
-            if line.startswith(("'FPP3.continuum_fluctuation_lower' ",
+            if line.startswith(("'FPP3.Proofs." + LOWER_EXPORT + "' ",
+                                "'FPP3." + LOWER_EXPORT + "' ",
+                                "'FPP3.continuum_slow_law' ",
+                                "'FPP3.SlowLaw.impossible' ",
+                                "'FPP3.continuum_fluctuation_lower' ",
                                 "'FPP3.continuum_subdiffusive_interval' ",
                                 "'FPP3.continuum_fluctuation_upper' ",
                                 "'FPP3.Proofs.fluctuation_interval' ",

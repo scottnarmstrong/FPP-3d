@@ -18,6 +18,11 @@ LOWER_PATH = "Frozen/LowerOneTwentySecond.lean"
 LOWER_EXPORT = "fluctuation_lower_one_twenty_second"
 LOWER_DIGEST = "b04e563bdde69c4ff2a18e9cdd1f21100f73714f00cf8c94f2e2bafed24c5704"
 LOWER_IMPL = "Proofs.LowerOneTwentySecond"
+LOWER_PROOF = "Proofs/LowerOneTwentySecond.lean"
+LOWER_SEAL = b"by exact FPP3.Proofs.fluctuation_lower_one_twenty_second"
+LOWER_IMPORT = b"import Proofs.LowerOneTwentySecond\n"
+LOWER_SEALED = "46237edca003f292b83eb4cbee3f331775b8da83b3557b399b3ff41b27da2bee"
+LOWER_PROVIDER = "85d1e74bce9983eb8d0a6253fbf39c86f31ac7467c8f16ff33a427c562d8fb11"
 SOURCE = {
     "prism": "7c21285f18760bfab2b79bd9dc07ea03be6e7775d6cb1a9fd3ec8f93fe8540c6",
     "braids": "16dcc673bf010a48322c48bfaedb77118222c5b0d09b24af365c36673c7affe2",
@@ -50,9 +55,18 @@ def approved():
     return original
 
 
+def approved_lower():
+    raw = (ROOT / LOWER_PATH).read_bytes()
+    check(digest(raw) == LOWER_SEALED, "Sealed 1/22 file drift")
+    check(raw.count(LOWER_SEAL) == raw.count(LOWER_IMPORT) == 1, "Invalid 1/22 seal")
+    original = raw.replace(LOWER_IMPORT, b"").replace(LOWER_SEAL, DRAFT)
+    check(digest(original) == LOWER_DIGEST, "Approved 1/22 statement drift")
+    return original
+
+
 def lower_anchor(entry):
     check(entry["path"] == LOWER_PATH and entry["export"] == "FPP3." + LOWER_EXPORT
-          and entry["id"] == "continuum.lower22" and entry["state"] == "DRAFT_SORRY",
+          and entry["id"] == "continuum.lower22" and entry["state"] == "SEALED",
           "Incorrect 1/22 registration")
     check(entry["author_approval"]["approved_by"] == "user" and
           entry["source"]["revision"] == "4de481e83e514d4b7f264f87dbce093fdf7f633f" and
@@ -61,14 +75,21 @@ def lower_anchor(entry):
           "Incorrect 1/22 provider")
     check(entry["draft_allowlist"] == {"frozen_paths": [], "audit_paths": []}
           and entry["definition_closure"] == [], "Incorrect 1/22 quarantine")
-    raw = (ROOT / LOWER_PATH).read_bytes()
-    check(digest(raw) == entry["approved_sha256"] == LOWER_DIGEST, "1/22 declaration drift")
-    check(DRAFT == entry["draft_body"].encode() and raw.count(DRAFT) == 1, "Invalid 1/22 body")
-    prefix, suffix = raw.split(DRAFT)
+    check(entry["approved_sha256"] == LOWER_DIGEST and entry["sealed_sha256"] == LOWER_SEALED,
+          "Incorrect 1/22 seal hashes")
+    prefix, suffix = approved_lower().split(DRAFT)
+    proof = (ROOT / LOWER_PROOF).read_bytes()
+    check(digest(proof) == entry["provider_sha256"] == LOWER_PROVIDER, "1/22 provider drift")
+    declaration = f"theorem {LOWER_EXPORT} : ".encode()
+    check(proof.count(declaration) == 1 and
+          proof.split(declaration)[1].split(b" := by\n")[0] + b" := " == prefix.split(declaration)[1],
+          "1/22 provider type differs from approved text")
+    for term in (b"continuum_slow_law", "hν.impossible".encode()):
+        check(term in proof, "Missing 1/22 proof input", term)
     for k, data in [("prefix", prefix), ("suffix", suffix), ("abi", prefix + suffix)]:
         check(entry[k + "_sha256"] == digest(data), "Incorrect 1/22 hash", k)
-    check('globs = ["FPP3.+", "Proofs.FluctuationInterval", "Frozen.FluctuationInterval"]'
-          in (ROOT / "lakefile.toml").read_text(), "Draft included in default build")
+    check('globs = ["FPP3.+", "Proofs.+", "Frozen.+"]' in (ROOT / "lakefile.toml").read_text(),
+          "The default library must include the proofs and exports")
 
 
 def anchor():
@@ -99,12 +120,12 @@ def anchor():
         check(digest(path.read_bytes()) == hexdigest, "Source drift", name)
 
 
-# The provider is in FPP3.Proofs. The other exports are in FPP3.
+# The two providers are in FPP3.Proofs. The other exports are in FPP3.
 EXPORT = re.compile(r"(?m)^(?:noncomputable )?(?:theorem|lemma|def|abbrev|instance|inductive|structure) ([^\s(:]+)")
 
 
 def public_names(mod, code):
-    prefix = "Proofs." if mod == "Proofs.FluctuationInterval" else ""
+    prefix = "Proofs." if mod in ("Proofs.FluctuationInterval", LOWER_IMPL) else ""
     return [prefix + name for name in EXPORT.findall(code)]
 
 
@@ -116,11 +137,8 @@ def modules():
         if rel.parts[0] in {".lake", ".scratch", ".build"}:
             continue
         check(not path.is_symlink() and ROOT in path.resolve().parents, "External file", rel)
-        if str(rel) == LOWER_PATH:
-            check(digest(path.read_bytes()) == LOWER_DIGEST, "Unregistered draft")
-            continue
         mod = ".".join(rel.with_suffix("").parts)
-        check(rel.parts[0] == "FPP3" or str(rel) in (FROZEN, IMPLEMENTATION),
+        check(rel.parts[0] == "FPP3" or str(rel) in (FROZEN, IMPLEMENTATION, LOWER_PATH, LOWER_PROOF),
               "Unexpected Lean file", rel)
         code = path.read_text()
         # Deliberately conservative. The checks include comments and string literals.
@@ -131,6 +149,10 @@ def modules():
             reviewed = reviewed.replace(PRIVATE_IMPORT.decode(), "").replace(SEAL.decode(), "")
         if str(rel) in (FROZEN, IMPLEMENTATION):
             reviewed = reviewed.replace("theorem fluctuation_interval :", "theorem checkedExport :", 1)
+        if str(rel) == LOWER_PATH:
+            reviewed = reviewed.replace(LOWER_IMPORT.decode(), "").replace(LOWER_SEAL.decode(), "")
+        if str(rel) in (LOWER_PATH, LOWER_PROOF):
+            reviewed = reviewed.replace("theorem " + LOWER_EXPORT + " :", "theorem checkedLower :", 1)
         match = FORBIDDEN.search(reviewed)
         check(match is None, "Quarantine or forbidden token", rel, match)
         for name in public_names(mod, code):
@@ -143,7 +165,7 @@ def modules():
             match = IMPORT.fullmatch(line)
             check(match, "Nonstandard import", rel, line)
             dep = match.group(1)
-            if str(rel) == FROZEN and dep == "Proofs.FluctuationInterval":
+            if (str(rel), dep) in ((FROZEN, "Proofs.FluctuationInterval"), (LOWER_PATH, LOWER_IMPL)):
                 deps.append(dep)
                 continue
             check(dep.startswith(("Mathlib.", "IsotropicVariance.", "FPP3.")),
@@ -152,6 +174,9 @@ def modules():
                 deps.append(dep)
         found[mod] = deps
     check("FPP3.Baseline" in found, "Missing baseline module")
+    check(found.get("Frozen.LowerOneTwentySecond") == [LOWER_IMPL], "Unexpected 1/22 seal imports")
+    check(set(found.get(LOWER_IMPL, [])) == {"FPP3.Slow.ContinuumSlow", "FPP3.Slots.Exclusion"},
+          "Missing 1/22 proof inputs")
     check(found.get("Frozen.FluctuationInterval") == ["Proofs.FluctuationInterval"],
           "Unexpected imports for the seal")
     check(set(found.get("Proofs.FluctuationInterval", [])) ==
@@ -169,7 +194,7 @@ def modules():
 if __name__ == "__main__":
     anchor()
     print("Production modules", len(list(modules())))
-    print("DRAFT_ANCHORS: 1", LOWER_PATH)
+    print("DRAFT_ANCHORS: 0")
     print("UNREGISTERED_SORRIES: 0")
     print("DRAFT_IMPORT_VIOLATIONS: 0")
-    print("SEALED_THIS_TURN: 0")
+    print("SEALED_THIS_TURN: 1 FPP3." + LOWER_EXPORT)
