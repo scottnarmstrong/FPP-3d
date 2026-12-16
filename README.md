@@ -25,6 +25,8 @@ The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\ma
 
 **Open questions.** Does $\log a(n)/\log n$ converge? Is the limit $7/29$? [Bearings, Theorem A](papers/bearings-v1/bearings.pdf) reduces that prediction to a logarithmic average of $7/22$ for a ratio measured along unusually fast trips. [Ramp, Theorem C](papers/ramp-v1/ramp.pdf#page=27) gives another test using the two components of displacement along a ray in a directed limit. The predicted average in that test is $11/18$. Both averages remain unknown.
 
+[Triangles](papers/triangles-v1/triangles.pdf) gives a finite-distance test in the original metric. For three sources on a sphere it finds three deterministic targets on a smaller sphere. The cost of the best alternative matching gives [a test using nine passage times](papers/triangles-v1/triangles.pdf#page=3). For a single common destination, [Theorem B](papers/triangles-v1/triangles.pdf#page=3) gives a lower bound on the probability that all nearly optimal curves from different sources stay apart outside twice the inner radius. These finite-distance results are manuscript proofs.
+
 The [signed area formula](lean/docs/Area.md) is a new way to test an upper bound. In any subsequential directed limit take three geodesics from fixed starting points to the same destination at time one. Their mean signed area at time $1-h$ is $h^2$ times their starting area. This gives a lower bound on the chance of three disjoint paths. The corresponding [probability estimates that would give $1/4$ or $7/29$ as upper bounds](checks/lean/UseArea.lean) remain open.
 
 **A test using mean times.** Let $b(n)=2\mathbb E T(0,ne)-\mathbb E T(0,2ne)$. The [Lean proof](lean/docs/Orbit.md) shows that the exponent exists exactly when the averages of $\log_2(b(2^{j+1})/b(2^j))$ converge, starting at any sufficiently large index. The limits then agree. The [examples](checks/lean/UseOrbit.lean) show which additional estimates would give $7/29$. They remain open.
@@ -193,6 +195,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Triangles v1](papers/triangles-v1/triangles.pdf) | [TeX](papers/triangles-v1/triangles.tex) · [OTS](papers/triangles-v1/triangles.pdf.ots) · [Report](papers/triangles-v1/report.json) | 2026-12-16 23:57:05 | Pending |
 | [Dominoes v1](papers/dominoes-v1/dominoes.pdf) | [TeX](papers/dominoes-v1/dominoes.tex) · [OTS](papers/dominoes-v1/dominoes.pdf.ots) · [Report](papers/dominoes-v1/report.json) | 2026-12-16 12:57:12 | 980415, 980420, 980421 |
 | [Passengers v1](papers/passengers-v1/passengers.pdf) | [TeX](papers/passengers-v1/passengers.tex) · [OTS](papers/passengers-v1/passengers.pdf.ots) · [Report](papers/passengers-v1/report.json) | 2026-12-16 12:22:54 | 980410 |
 | [Chorus v1](papers/chorus-v1/chorus.pdf) | [TeX](papers/chorus-v1/chorus.tex) · [OTS](papers/chorus-v1/chorus.pdf.ots) · [Report](papers/chorus-v1/report.json) | 2026-12-16 11:40:14 | 980407 |
@@ -279,6 +282,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+8b4d6dcf4b1cdf00de26e46d44ad4ecef1bd2d0c09e8c9cf7af2b879c04dc60e  papers/triangles-v1/triangles.pdf
 1331cc92152ea1a3328b98e67c118cfc4a98071b6a87abdd23c79cb0e442e2ea  papers/dominoes-v1/dominoes.pdf
 8d33b7d845c7d5d7c0a453a5925b6c7cd51ac6b4b4915c23be214976554e532b  papers/passengers-v1/passengers.pdf
 1deb322cc3a4991d7cfc1b563872c843bbc8b20efd85c44d019c60f561a401ab  papers/chorus-v1/chorus.pdf
