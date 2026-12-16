@@ -164,8 +164,8 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
 | [Chimes v1](papers/chimes-v1/chimes.pdf) | [TeX](papers/chimes-v1/chimes.tex) · [OTS](papers/chimes-v1/chimes.pdf.ots) · [Report](papers/chimes-v1/report.json) | 2026-12-16 01:22:19 | Pending |
-| [Crossroads v1](papers/crossroads-v1/crossroads.pdf) | [TeX](papers/crossroads-v1/crossroads.tex) · [OTS](papers/crossroads-v1/crossroads.pdf.ots) · [Report](papers/crossroads-v1/report.json) | 2026-12-16 00:55:51 | Pending |
-| [Tangles v1](papers/tangles-v1/tangles.pdf) | [TeX](papers/tangles-v1/tangles.tex) · [OTS](papers/tangles-v1/tangles.pdf.ots) · [Report](papers/tangles-v1/report.json) | 2026-12-16 00:35:20 | Pending |
+| [Crossroads v1](papers/crossroads-v1/crossroads.pdf) | [TeX](papers/crossroads-v1/crossroads.tex) · [OTS](papers/crossroads-v1/crossroads.pdf.ots) · [Report](papers/crossroads-v1/report.json) | 2026-12-16 00:55:51 | 980345 |
+| [Tangles v1](papers/tangles-v1/tangles.pdf) | [TeX](papers/tangles-v1/tangles.tex) · [OTS](papers/tangles-v1/tangles.pdf.ots) · [Report](papers/tangles-v1/report.json) | 2026-12-16 00:35:20 | 980345 |
 | [Bands v1](papers/bands-v1/bands.pdf) | [TeX](papers/bands-v1/bands.tex) · [OTS](papers/bands-v1/bands.pdf.ots) · [Report](papers/bands-v1/report.json) | 2026-12-16 00:07:50 | 980342 |
 | [Rails v1](papers/rails-v1/rails.pdf) | [TeX](papers/rails-v1/rails.tex) · [OTS](papers/rails-v1/rails.pdf.ots) · [Report](papers/rails-v1/report.json) | 2026-12-15 23:53:23 | 980339, 980340 |
 | [Crowns v1](papers/crowns-v1/crowns.pdf) | [TeX](papers/crowns-v1/crowns.tex) · [OTS](papers/crowns-v1/crowns.pdf.ots) · [Report](papers/crowns-v1/report.json) | 2026-12-15 23:34:22 | 980339, 980340 |
