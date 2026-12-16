@@ -1,6 +1,8 @@
 # Source map for the continuum interval
 
-This map covers [FPP3.fluctuation_interval](../Frozen/FluctuationInterval.lean).
+The [growth theorem](../Frozen/FluctuationGrowth.lean) extends the interval result to comparisons at two distances. See the [proof guide](Growth.md) for its uniform constants and the [numerical proof](Lower22.md) for the calculation of the lower power. The field results are organized by [compactness](Scaling.md), [composition and geodesics](Directed.md) and [growth indices](Indices.md).
+
+The table below covers [FPP3.fluctuation_interval](../Frozen/FluctuationInterval.lean).
 The [explicit lower power](Lower22.md) uses the positive lower bound below
 and parts of the limiting field construction.
 Its state is **SEALED**. The [manifest](../manifests/anchors.json)

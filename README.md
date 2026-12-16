@@ -1,30 +1,33 @@
 # Three-dimensional first-passage percolation
 
-Private research archive. The manuscripts are AI-written research under review. The [Lean project](#lean-verification) proves a numerical lower power of $1/22$ and an upper power strictly below $1/3$ for the smooth isotropic Gaussian model. The stronger lower power and the lattice estimates below are manuscript results.
+Private research archive. The [Lean project](lean/README.md) proves a comparison between arbitrary large distances in the smooth isotropic Gaussian model. The papers are AI-written research under review. The lattice estimates below are manuscript results.
 
 ## Current fluctuation bounds
 
 <!-- When a manuscript improves a bound, update this section and its theorem links. Keep the Lean status separate. -->
-**Smooth isotropic Gaussian model in three dimensions.** Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. [Lean proves](lean/Frozen/LowerOneTwentySecond.lean) $a(n)\ge n^{1/22}$ for every sufficiently large real $n$, uniformly in $e$. The manuscripts propose a slightly stronger lower power $b=40000/879999>1/22$ and the bounds
+**Smooth isotropic Gaussian model in three dimensions.** Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The [Lean theorem](lean/Frozen/FluctuationGrowth.lean) gives universal constants $c,\varepsilon>0$ such that in every model, for all sufficiently large real $N\ge n$,
 
 $$
-b
-\le \liminf_{n\to\infty}\frac{\log a(n)}{\log n}
-\le \limsup_{n\to\infty}\frac{\log a(n)}{\log n}
-\le \frac{1}{3}-\varepsilon .
+c(N/n)^{50/1099+\varepsilon}
+\le \frac{a(N)}{a(n)}
+\le c^{-1}(N/n)^{1/3-\varepsilon}.
 $$
 
-[Relays, Theorem A and page 11](papers/relays-v1/relays.pdf#page=11) improves the lower bound from $1/24$ in [Tangent](papers/tangent-v1/tangent.pdf) and $2/45$ in [Prices](papers/prices-v1/prices.pdf). [Pulses, Theorems A and C](papers/pulses-v1/pulses.pdf) give a universal $\varepsilon>0$ on the upper side. Its numerical size is unknown. The estimates hold between scales. For every $0<\gamma<b$ and all $N\ge n$ with $n$ sufficiently large,
+The threshold may depend on the model. The two directions can be chosen independently. Fixing a reference distance and absorbing the constants gives [the absolute bounds](checks/lean/UseGrowth.lean), for a possibly smaller universal $\delta>0$,
 
 $$
-c_\gamma (N/n)^\gamma \le \frac{a(N)}{a(n)} \le C(N/n)^{1/3-\varepsilon}.
+n^{50/1099+\delta}\le a(n)\le n^{1/3-\delta}.
 $$
 
-The threshold may depend on the metric. The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\mathcal W$ is white noise, $f$ is a smooth nonnegative radial kernel supported in the unit ball with positive integral, and $\sigma$ is bounded, uniformly positive and $C^2$ with bounded first and second derivatives. Its first derivative has one strict sign. See [page 1 of Relays](papers/relays-v1/relays.pdf#page=1) for the precise hypotheses.
+Here $50/1099$ is about $0.045496$ and exceeds $1/22$ by $1/24178$. The further gains $\varepsilon$ and $\delta$ have no explicit numerical value in this proof. The [calculation with revised weights](lean/docs/Lower22.md) improves the numerical threshold $40000/879999$ of [Relays](papers/relays-v1/relays.pdf#page=11). The [comparison proof](lean/docs/Growth.md) also bounds the mean correction by constant multiples of $a(n)$ and implements the choice of constants uniform over models in [Pulses](papers/pulses-v1/pulses.pdf).
 
-**Open questions.** Do the two limits agree? Is their common value $7/29$? [Bearings, Theorem A](papers/bearings-v1/bearings.pdf) reduces that prediction to a logarithmic average of $7/22$ for a ratio measured along unusually fast trips. [Ramp, Theorem C](papers/ramp-v1/ramp.pdf#page=27) gives another test using the two components of displacement along a ray in a directed limit. The predicted average in that test is $11/18$. Both averages remain unknown.
+The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\mathcal W$ is white noise, $f$ is a smooth nonnegative radial kernel supported in the unit ball with positive integral, and $\sigma$ is bounded, uniformly positive and $C^2$ with bounded first and second derivatives. Its first derivative has one strict sign. See [page 1 of Relays](papers/relays-v1/relays.pdf#page=1) for the precise hypotheses.
 
-**Scaling limit.** [Palm, Theorem A](papers/palm-v1/palm.pdf) proposes that convergence in law of a single normalized difference between two late arrivals would imply existence of the exponent. Under this hypothesis $7/29$ would give a limiting tail with power $18/11$ in its exponential decay. Joint convergence of these differences on any patch of positive area would imply convergence of the whole metric by [Palm, Theorems B and C](papers/palm-v1/palm.pdf#page=2). An alternative criterion in [Slice](papers/slice-v1/slice.pdf) uses observations on a plane at distance $n$. Both convergence hypotheses remain open.
+**Open questions.** Does $\log a(n)/\log n$ converge? Is the limit $7/29$? [Bearings, Theorem A](papers/bearings-v1/bearings.pdf) reduces that prediction to a logarithmic average of $7/22$ for a ratio measured along unusually fast trips. [Ramp, Theorem C](papers/ramp-v1/ramp.pdf#page=27) gives another test using the two components of displacement along a ray in a directed limit. The predicted average in that test is $11/18$. Both averages remain unknown.
+
+**Scaling limit.** The [Lean construction](lean/docs/Scaling.md) gives subsequential laws of the cost field. They [compose by minimizing over a joining point](lean/docs/Directed.md), and between fixed endpoints they have almost surely unique geodesics. The [sharp lower and upper powers](lean/docs/Indices.md) are realized by possibly different limiting laws. A common exponent and uniqueness of the limiting law both remain open.
+
+[Palm, Theorem A](papers/palm-v1/palm.pdf) proposes that convergence in law of a single normalized difference between two late arrivals would imply existence of the exponent. Under this hypothesis $7/29$ would give a limiting tail with power $18/11$ in its exponential decay. Joint convergence of these differences on any patch of positive area would imply convergence of the whole metric by [Palm, Theorems B and C](papers/palm-v1/palm.pdf#page=2). An alternative criterion in [Slice](papers/slice-v1/slice.pdf) uses observations on a plane at distance $n$. Both convergence hypotheses remain open.
 
 **Cubic lattice.** Assume independent, identically distributed useful edge times with a supercritical proportion of finite edges. Write $\chi_-$ and $\chi_+$ for the lower and upper limits of $\log a(n)/\log n$ in a fixed direction. [Levels, Theorems A and B](papers/levels-v1/levels.pdf#page=2), [Locks, Theorem C](papers/locks-v1/locks.pdf#page=3), [Skein, Theorems A–C](papers/skein-v1/skein.pdf#page=2) and [Pivots, Theorem C](papers/pivots-v1/pivots.pdf#page=3) give the following proposed bounds with some uniform $\varepsilon>0$.
 
@@ -89,17 +92,9 @@ Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1
 
 ## Lean verification
 
-The [numerical lower theorem](lean/Frozen/LowerOneTwentySecond.lean) and [original interval theorem](lean/Frozen/FluctuationInterval.lean) give, for some $\varepsilon>0$ and all sufficiently large real $n$,
+The [growth comparison](lean/Frozen/FluctuationGrowth.lean), [lower power of $1/22$](lean/Frozen/LowerOneTwentySecond.lean) and [original interval](lean/Frozen/FluctuationInterval.lean) use the same model assumptions. The [example](checks/lean/UseLower22.lean) verifies those assumptions together for a concrete kernel and response. The [approval record](lean/docs/Approval.md) and [verification history](lean/docs/ReplayHistory.md) document the statements and checks. See [the Lean README](lean/README.md#checking) to reproduce them.
 
-$$
-n^{1/22}\le\sqrt{\mathrm{Var}(T(0,ne))}\le n^{1/3-\varepsilon}.
-$$
-
-One threshold works for every unit vector $e$. The [standalone example](checks/lean/UseLower22.lean) combines the results, proves $\mathrm{Var}(T(0,ne))\ge n^{1/11}$ and verifies all the model assumptions together for a concrete choice of kernel and response. The upper improvement $\varepsilon$ remains unspecified.
-
-The [guide to the lower power](lean/docs/Lower22.md) explains how the count of local path changes yields $1/22$. See also the [original interval proof](lean/docs/ContinuumInterval.md), [approved statements](lean/docs/Approval.md) and [reproduction instructions](lean/README.md#checking). The formal results leave the comparison between arbitrary scales, the existence of a single growth exponent and the prediction $7/29$ open.
-
-The [clean Lean build and kernel replay](lean/docs/replay-b7a1e5d.txt) passed for all 2,545 local modules. The [verification record](lean/docs/ReplayHistory.md) gives the checks on the statements, compiled dependencies and axioms.
+The development also proves [tightness and nondegeneracy of subsequential scaling limits](lean/docs/Scaling.md), [tests for the two growth indices](lean/docs/Indices.md), and [matching transverse fluctuation scales for near minimizers](lean/docs/Directed.md). The limit law need not be unique for these results. The existence of a single growth exponent and the prediction $7/29$ remain open.
 
 ## Context and comparisons
 

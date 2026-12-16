@@ -1,14 +1,22 @@
 # Continuum first-passage percolation in three dimensions
 
-For a smooth isotropic Gaussian metric in $\mathbb R^3$, there are $\varepsilon>0$ and $N\ge1$ such that for every **real** $n\ge N$ and **every unit vector** $e$,
+Let $a(n,e)=\sqrt{\mathrm{Var}(T(0,ne))}$. The [growth theorem](Frozen/FluctuationGrowth.lean) gives universal $c,\varepsilon>0$. In each smooth isotropic Gaussian model there is a threshold $M\ge1$ such that for every pair of real distances $n\ge m\ge M$ and every two unit vectors $g,e$, one has $a(m,e)>0$ and
 
 $$
-n^{1/22}\le\sqrt{\mathrm{Var}(T(0,ne))}\le n^{1/3-\varepsilon}.
+c(n/m)^{50/1099+\varepsilon}
+\le \frac{a(n,g)}{a(m,e)}
+\le c^{-1}(n/m)^{1/3-\varepsilon}.
 $$
 
-The [lower theorem](Frozen/LowerOneTwentySecond.lean) gives $1/22$ with coefficient one. The [interval theorem](Frozen/FluctuationInterval.lean) supplies the strict upper power. The [example](../checks/lean/UseLower22.lean) takes the larger of the two thresholds and also proves $\mathrm{Var}(T(0,ne))\ge n^{1/11}$.
+The [absolute bounds](../checks/lean/UseGrowth.lean) follow by fixing $m$ and absorbing the two prefactors. A universal $\delta>0$ works in
 
-The upper improvement $\varepsilon$ has no numerical value in this proof. The bounds leave open whether the logarithmic growth exponent exists. They concern the continuum metric only.
+$$
+n^{50/1099+\delta}\le a(n,e)\le n^{1/3-\delta}
+$$
+
+for all sufficiently large $n$. The threshold can depend on the model. The number $50/1099$ exceeds $1/22$ by $1/24178$. The proof supplies no numerical value for either further improvement.
+
+The estimates do not settle whether $\log a(n,e)/\log n$ converges. The value $7/29$ remains conjectural. All theorems here concern the continuum metric.
 
 ## Model
 
@@ -19,32 +27,38 @@ The space `IsotropicVariance.Pt 2` is a line times a plane with the Euclidean no
 ## Proof
 
 * **Positive lower power.** A sequence with subpower fluctuations would reveal too little information about the medium. A signed sum of innovations [rules this out](FPP3/Prism/ContinuumLower.lean). See the [lower proof guide](docs/LowerGuide.md).
-* **Numerical lower power.** [Failure of the new bound](FPP3/Slow/ContinuumSlow.lean) would give a limiting law with slow growth. A [count of possible inputs](FPP3/Relay/Count.lean) for local changes of the minimizing path [excludes this law](FPP3/Slots/Exclusion.lean). The [guide to the exponent](docs/Lower22.md) explains the factor $2^{19}$ and its role in the [proof](Proofs/LowerOneTwentySecond.lean).
+* **Numerical lower power.** [Failure of the $1/22$ bound](FPP3/Slow/ContinuumSlow.lean) would give a limiting law with slow growth. A [count of possible inputs](FPP3/Relay/Count.lean) for local changes of the minimizing path [excludes this law](FPP3/Slots/Exclusion.lean). The [guide to the exponent](docs/Lower22.md) explains the factor $2^{19}$ and its role in the [proof](Proofs/LowerOneTwentySecond.lean).
 * **Upper power.** Failure of every power below one third would yield a limiting field with a positive signed response. [Cancellation using delayed conditional weights](docs/DelayedCancellation.md) rules out this field. The [upper proof guide](docs/UpperGuide.md) follows the [construction](FPP3/Braids/ContinuumUpper.lean).
 
-See the [original interval proof](docs/ContinuumInterval.md), [source map](docs/Dependencies.md), [approved statements](docs/Approval.md) and [model definitions](https://github.com/nitromannitol/FPP-variance/tree/95ee324efc21343ba0149ef092418dffaf728ace/IsotropicVariance/Statements).
+* **Comparison at two distances.** The [comparison proof](docs/Growth.md) rules out slow growth on a bounded range of larger distances and growth near the critical power on a bounded range of smaller ones. [CommonAxis](FPP3/Growth/CommonAxis.lean) makes both estimates uniform. The [implementation](Proofs/FluctuationGrowth.lean) transfers them to the probability space in the theorem.
+* **Subsequential limits.** [Compactness](docs/Scaling.md) gives limits of the field of costs with both times and endpoints free. The [directed laws](docs/Directed.md) obey composition, have unique geodesics between each fixed pair of endpoints almost surely and quantify the expected saving from choosing the midpoint. The [growth indices](docs/Indices.md) are realized by possibly different limiting laws.
+
+The [original interval](Frozen/FluctuationInterval.lean) and [separate bound with exponent $1/22$](Frozen/LowerOneTwentySecond.lean) remain available. A [first example](../checks/lean/UseLower22.lean) combines them and proves the corresponding lower bound $n^{1/11}$ on the variance. A [geometric example](../checks/lean/UseDirected.lean) concerns the transverse scale in the original metric.
+
+See the [source map](docs/Dependencies.md), [approved statements](docs/Approval.md) and [model definitions](https://github.com/nitromannitol/FPP-variance/tree/95ee324efc21343ba0149ef092418dffaf728ace/IsotropicVariance/Statements).
 
 ## Checking
 
-The [clean build and kernel replay](docs/replay-b7a1e5d.txt) cover all 2,545 modules at [b7a1e5d](https://github.com/scottnarmstrong/FPP-3d/tree/b7a1e5dac171ef5dc299a5d12dfdf42d3bbe2418/lean). The axiom check covered 10,125 named public declarations. The [additional checks](docs/client-b7a1e5d.txt) inspected 13,759 compiled entries and replayed the example. The [elaborated lower theorem](docs/lower22-type.txt) depends on `propext`, `Classical.choice` and `Quot.sound`.
+The [verification record](docs/ReplayHistory.md) explains the [clean baseline](docs/replay-b7a1e5d.txt), the [rebuild and replay](docs/replay-fce5428.txt) of every affected module and the [independent kernel checks](docs/external-fce5428.txt) of the exported proofs. At [fce5428](https://github.com/scottnarmstrong/FPP-3d/tree/fce54285b5cf367e02f833b11d40772a2c90f77d/lean), 2,703 production modules contain 210,738 source lines, counting blanks and comments. The axiom audit checked 10,676 named public declarations. Their dependencies are contained in `propext`, `Classical.choice` and `Quot.sound`.
 
-The [earlier checks](docs/ReplayHistory.md) document previous milestones. The [toolchain](lean-toolchain) and [dependency](lakefile.toml) are pinned. The default `lake build FPP3` includes both implementations and public theorems.
-
-From the `lean` directory of the full checkout, run
+The [toolchain](lean-toolchain) and [dependency](lakefile.toml) are pinned. The default `lake build FPP3` includes all three public theorems and their implementations. From the `lean` directory of the full checkout, run
 
 ```sh
 python3 scripts/check.py
 python3 scripts/test_checks.py
-python3 scripts/cached_build.py --deps /path/to/cached-packages --replay
+python3 ../checks/reweight.py
+python3 scripts/cached_build.py --deps /path/to/cached-packages --replay --cross-check
 ```
 
 The cache holds the pinned checkouts named `FPPVariance`, `mathlib` and their transitive packages with their Lake builds. The scripts check the revisions and tracked files. They trust the installed Lean toolchain and external compiled dependencies.
 
-The last command rebuilds project modules one at a time, compares both pairs of declarations with the approved propositions and replays the project modules in batches of at most 16. It checks named public declarations with `#print axioms`. The [object reader](../checks/lean/ReadModules.lean) inspects private declarations and imports, and the [dependency check](scripts/inspect_modules.py) traces the lower proof. Finally, the standalone example compiles and passes through the same kernel checker. The example and reader are outside the production library.
+The last command rebuilds project modules one at a time, compares the public theorems and their implementations with the separately elaborated approved propositions, audits axioms and replays local modules in batches of at most 16. The [object reader](../checks/lean/ReadModules.lean) inspects private declarations and imports. The [dependency check](scripts/inspect_modules.py) traces the lower and comparison proofs. The three standalone examples also pass through the kernel checker.
+
+The optional `--cross-check` step exports the public proofs, their statements and selected internal results. It requires `leanexport`, `con-ron` and `nanoda_bin` in the toolchain's binary directory. Both external checkers receive the same export, including all proof dependencies.
 
 ```text
 DRAFT_ANCHORS: 0
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
-SEALED_THIS_TURN: 1 FPP3.fluctuation_lower_one_twenty_second
+SEALED_THIS_TURN: 2 FPP3.fluctuation_lower_one_twenty_second FPP3.fluctuation_growth
 ```

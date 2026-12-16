@@ -53,7 +53,7 @@ Q(t)\le K a(n)(t/n)^\rho,\qquad 1\le t\le n,
 \qquad \rho=1/100,\quad K=(cc_0)^{-1}
 $$
 
-after dropping an initial segment. Here $Q$ is the finite-scale exponential radius with a floor of one. Use the lower growth estimate for large $t$. On a bounded range, $Q$ stays bounded and $a(n)/n^\rho$ tends to infinity. This gives the rational-time estimates in units of $Ka(n)$. The [change of units](../FPP3/Scaling/RealUnits.lean) adjusts the transverse coordinates at the same time as the costs, preserving the kinetic term.
+after dropping an initial segment. Here $Q$ is the finite-scale exponential radius with a floor of one. Use the lower growth estimate for large $t$. On a bounded range, $Q$ stays bounded and $a(n)/n^\rho$ tends to infinity. The Lean proof also extracts a subsequence $n_j$ on which $Ka(n_j)/n_j^\rho$ is at least a fixed positive multiple of $j+1$. This extra condition allows the estimates at rational times to be used in units of $Ka(n)$. The [change of units](../FPP3/Scaling/RealUnits.lean) adjusts the transverse coordinates at the same time as the costs, preserving the kinetic term.
 
 The main issue is to vary the times continuously. Subtracting $n(v-u)$ makes a direct use of continuity at the original scale too expensive. Instead we bound the cost of access to a time grid from both sides.
 
