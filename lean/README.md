@@ -8,6 +8,8 @@ $$
 
 It applies to the smooth isotropic Gaussian metric on $\mathbb R^3$. It leaves the numerical values of the powers and existence of a single limiting exponent open.
 
+The [explicit lower power project](docs/Lower22.md) records progress toward a separate lower bound with exponent $1/22$.
+
 ## Model
 
 The model uses `IsotropicVariance.Pt 2`, the Euclidean product of a real line and a transverse plane. The noise has centered Gaussian test-function evaluations with the prescribed covariance. The kernel is smooth, radial, nonnegative, supported in the unit ball and of positive integral. The response is bounded above and bounded away from zero, twice continuously differentiable with bounded first and second derivatives, and has derivative everywhere positive or everywhere negative. The time is the infimum of the integrated density over rectifiable curves. [PassageLaw](FPP3/PassageLaw.lean) transfers the law across probability spaces.
