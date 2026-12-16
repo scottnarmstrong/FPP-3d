@@ -2,6 +2,26 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## A strict comparison with each transverse width
+
+[Skein v1](papers/skein-v1/skein.pdf) gives a proposed proof for useful edge laws with a supercritical proportion of finite times on $\mathbb Z^d$, $d\ge 3$. The variance in a direction is $A(n)^2$ for the projected passage time. Write $W_\ell(n)$ for $n$ times the width, measured by one transverse linear form $\ell$, of the symmetric tangent section of height $A(n)/n$.
+
+[Theorem A](papers/skein-v1/skein.pdf#page=2) gives, uniformly in direction and $\ell$ and for all large $N\ge n$,
+
+$$
+\frac{A(N)^2}{A(n)^2}\le C(n/N)^\delta \frac{W_\ell(N)}{W_\ell(n)}
+$$
+
+for some $\delta>0$. The power saving is the contribution of the second transverse coordinate. [Section 5](papers/skein-v1/skein.pdf#page=16) uses a finite translation identity in a lattice scaling limit with a general convex cost. The signed exchange in [Sections 8 and 9](papers/skein-v1/skein.pdf#page=27) builds on [Braids](papers/braids-v1/braids.pdf) and the [delayed weights argument](lean/docs/DelayedCancellation.md). The lattice inputs include [Locks](papers/locks-v1/locks.pdf), [Compass](papers/compass-v1/compass.pdf) and [Chimes](papers/chimes-v1/chimes.pdf).
+
+[Theorem B](papers/skein-v1/skein.pdf#page=2) gives an upper fluctuation exponent strictly below $1/3$ under quadratic lower support in even one coordinate. It also bounds the gap above a tangent plane between scales by a power strictly greater than $1+1/(21-1/40000)$ on the cubic lattice. Quadratic lower support at a specified axis remains open.
+
+[Theorem C](papers/skein-v1/skein.pdf#page=3) averages over supporting normals, including the normals in any fixed two-dimensional section. In dimension three, at the contact of almost every normal in the full sphere, the growth of $A(N)/A(n)$ has lower power $40000/879999$ up to an arbitrarily small loss and upper power strictly below $1/3$ when $N/n$ exceeds a sufficiently large power of $\log n$. For the normals in a fixed planar section the corresponding lower power is $56000/1879999$.
+
+[Theorem D](papers/skein-v1/skein.pdf#page=34) gives the full-sphere interval for all large $N\ge n$ for the power means of $A$ over supporting normals of orders from $-44+1/20000$ through $6$. By [Crossroads](papers/crossroads-v1/crossroads.pdf) the mean of order $-2$ is comparable to each fixed quantile of one plus the distance to a geodesic with both endpoints outside radius $n$. This gives the strict upper power for that distance with no curvature assumption.
+
+The [finite checks](checks/skein.py) cover the exponents and delay identity, the delayed recurrence, and pairs of translations and exchanges on a finite torus. These lattice proofs have had self-review only. The continuum Lean proof does not verify them.
+
 ## Chimes v1
 
 [Densities in first-passage percolation](papers/chimes-v1/chimes.pdf) gives a proposed proof for useful independent, identically distributed edge times with a supercritical proportion of finite edges, in all dimensions $d\ge2$. Every weak limit of the normalized distance would have a smooth density. For finite $n$, if $\rho$ is the law after dividing by $A_e(n)$ and centering, its mass in an interval $I$ is at most $C_\varepsilon (|I|+n^\varepsilon/A_e(n))$. Along a converging subsequence the mass per unit length approaches the limiting density even on shrinking intervals of original length at least $n^\varepsilon$. A single Busemann increment admits the same estimates. The vector version uses separated sites on a transverse plane. There is no claim of uniqueness of the limit or a formula for the density.
