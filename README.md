@@ -79,6 +79,8 @@ Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1
 
 [Orchards, Theorems A and B](papers/orchards-v1/orchards.pdf#page=2) propose that in every subsequential directed limit in $d\ge3$, the positions of a fixed geodesic at $k$ intermediate times and the $k+1$ intervening costs have a **smooth, everywhere positive joint density** in $dk+1$ coordinates. Even given all costs between the two endpoint neighborhoods, the positions and all but one of the intervening costs have a smooth conditional density. [Theorem D and Corollary 7.1](papers/orchards-v1/orchards.pdf#page=17) give lattice estimates at fixed rescaled resolution for the joint record, and down to lengths $n^\eta$ in the original units for a single cost.
 
+[Rivets, Theorems A and B](papers/rivets-v1/rivets.pdf#page=2) give a proposed **locally Lipschitz gradient of the original time constant** off zero for the laws in (1.1), including exponential edge times. The expected maximum displacement in each transverse coordinate is at least $c\sqrt{n a(n)}$. This is an upper bound on curvature. A uniform positive lower bound remains open.
+
 [Lenses, Theorem A](papers/lenses-v1/lenses.pdf#page=2) compares the shape with a family of smooth approximations obtained by giving time $T$ weight $\exp(-hT)$. If $A$ is the standard deviation at distance $r$, $hA$ is of order one and $W/r$ is the radial extent of the symmetric section at height $A/r$, the corresponding second derivative is comparable to $rA/W^2$. [Theorem D](papers/lenses-v1/lenses.pdf#page=22) reduces two-sided quadratic growth of the ordinary shape to a cancellation in a mixed third moment. This cancellation is open.
 
 ## Lean verification
@@ -101,6 +103,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Rivets v1](papers/rivets-v1/rivets.pdf#page=2) gives an argument for a locally Lipschitz gradient of the original time constant in $d\ge2$ under (1.1), including exponential edge times and densities bounded above and away from zero on a compact interval. The estimate controls bending from above.
 - [Pivots v1](papers/pivots-v1/pivots.pdf) proposes locally Lipschitz gradients for all normalized limits of shrinking tangent sections. On the cubic lattice the strongest numerical interval now applies to almost every direction of travel. See the [finite checks](checks/pivots.py).
 - [Orchards v1](papers/orchards-v1/orchards.pdf) studies the joint density of positions and costs along a geodesic in every directed limit of lattice first-passage percolation in dimension at least three.
 - [Detours v1](papers/detours-v1/detours.pdf) measures the excess cost of a path through a point, distinguishing one walk observed on all scales from a fresh choice of endpoints at each distance.
@@ -176,6 +179,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Rivets v1](papers/rivets-v1/rivets.pdf) | [TeX](papers/rivets-v1/rivets.tex) · [OTS](papers/rivets-v1/rivets.pdf.ots) · [Report](papers/rivets-v1/report.json) | 2026-12-16 07:44:30 | Pending |
 | [Pivots v1](papers/pivots-v1/pivots.pdf) | [TeX](papers/pivots-v1/pivots.tex) · [OTS](papers/pivots-v1/pivots.pdf.ots) · [Report](papers/pivots-v1/report.json) | 2026-12-16 06:32:13 | Pending |
 | [Orchards v1](papers/orchards-v1/orchards.pdf) | [TeX](papers/orchards-v1/orchards.tex) · [OTS](papers/orchards-v1/orchards.pdf.ots) · [Report](papers/orchards-v1/report.json) | 2026-12-16 05:47:08 | 980373 |
 | [Detours v1](papers/detours-v1/detours.pdf) | [TeX](papers/detours-v1/detours.tex) · [OTS](papers/detours-v1/detours.pdf.ots) · [Report](papers/detours-v1/report.json) | 2026-12-16 05:06:22 | 980373 |
@@ -252,6 +256,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+149a810f4aa4b26abed623414f17e265e29e7a8a40e290fc3de47004da43730d  papers/rivets-v1/rivets.pdf
 08931f57781a1d8960566a2ba515e9fac0b30f72a3081bd41fafaf4d59fd0585  papers/pivots-v1/pivots.pdf
 3f020f09e7fbbc4c69c3273e402868fe26c29a5af7141ba2775718e4b6d16adc  papers/orchards-v1/orchards.pdf
 e1d265bdc257490de3ea0bea196cc2a82fd65e268cca8e104d1aa609ba0146bd  papers/detours-v1/detours.pdf

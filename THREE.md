@@ -2,6 +2,30 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## A Lipschitz gradient on the original shape
+
+[Rivets v1](papers/rivets-v1/rivets.pdf) · [TeX](papers/rivets-v1/rivets.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+In every lattice dimension at least two, assume the edge density lies between fixed positive multiples of a bounded density with log-concave survival function. This includes exponential times and arbitrary measurable densities bounded above and away from zero on a compact interval, with no mass elsewhere. The manuscript gives an argument for
+
+$$
+0\le \mu(e+x)-1-\nabla\mu(e)\cdot x \le C |x|^2
+$$
+
+uniformly for $\mu(e)=1$ and small $x$. This gives a locally Lipschitz gradient away from the origin. On a trip of length $n$, if $a(n)$ is the standard deviation of passage time, the manuscript gives a lower bound $c\sqrt{n a(n)}$ on expected maximum wandering in each transverse coordinate. The proof leaves open the opposite curvature inequality even at a prescribed lattice axis.
+
+### How to check the proof
+
+* Section 2 translates a half lattice by a whole number of steps. Every return across the cut reverses the displacement.
+* Sections 3 and 4 count approaches between paths with positive slack. The constants for two observations must be uniform in the total length of the trip.
+* Lemma 5.2 controls how much one can learn from a partial report on the weights. This allows conditional log-concavity in Proposition 5.1, even when the original survival function is far from log-concave.
+* In Section 6, place successive differences in distinct slabs. Check the two signs used to move the distribution function in (6.7) and the multiplication of laws in (6.8).
+* The test in (8.2) pays for an ordinary exceptional event after division by the near-tie tolerance. Lemma 9.1 is needed to evaluate a different observation from a common exterior. The two lists in (10.1) may use different slabs and retain different numbers of groups.
+
+### Status
+
+This is an AI-written research manuscript under review. The authoring agent reviewed the argument and the rendered pages. [Finite checks](checks/rivets.py) cover 54 graph translations, 810 returns across a cut, 1,314 polynomial identities for the two signs, 714 product rules, 81 signed sums and 41 conditional moment inequalities. These checks do not verify the asymptotic estimates. The manuscript depends on other unverified lattice manuscripts and has no independent audit or Lean verification.
+
 ## Pivots v1
 
 [Quadratic upper bounds on rescaled limit shapes in first-passage percolation](papers/pivots-v1/pivots.pdf) · [source](papers/pivots-v1/pivots.tex) · [finite checks](checks/pivots.py)
