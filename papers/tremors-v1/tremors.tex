@@ -1,0 +1,741 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Noise sensitivity in lattice first-passage percolation}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Noise sensitivity in lattice first-passage percolation}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\allowdisplaybreaks[1]
+
+\setcounter{tocdepth}{1}
+
+\newcommand{\B}{\mathbb B}
+\newcommand{\W}{\mathcal W}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Fp}{\mathcal F}
+\newcommand{\Ind}{\mathbf 1}
+\newcommand{\Cal}{\mathcal C}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\dist}{\mathrm{dist}}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\mean}{\mathop{\mathrm{av}}}
+\newcommand{\bad}{\mathcal B}
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\lk}{\mathsf l}
+\newcommand{\fil}{\mathsf f}
+\newcommand{\piv}{\mathsf J}
+\newcommand{\oc}{\mathsf T}
+\newcommand{\cost}{\mathsf T}
+\newcommand{\prc}{\mathcal P}
+\newcommand{\act}{\mathcal A}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\gr}{\mathfrak D}
+\begin{center}
+  {\LARGE Noise sensitivity in lattice first-passage percolation\par}
+  \vspace{5pt}
+  {\large Stability of the route and decorrelation of the travel time}
+\end{center}
+\begin{abstract}
+Let $\vartheta_n$ be the variance of the travel time divided by the distance $n$. Replace a fraction $t$ of the edge times independently. We give a proof that for $t\ll\vartheta_n$ the proportion of changed edges on a consistently chosen geodesic tends to zero, while for $t\gg\vartheta_n$ the travel times decorrelate. Both estimates have power rates. With ties, the expected number of edges compulsory in both configurations is of order $n$ on the stable side. The setting is a useful law on the lattice in dimension at least three, with a supercritical proportion of finite times and with regularization at the endpoints. The argument relies on proposed shape, fluctuation and meeting estimates in companion manuscripts. A principal step is a comparison between the effect of replacing a block and the derivative of the covariance at a smaller replacement rate.
+\end{abstract}
+\tableofcontents
+\newcommand{\tht}{\vartheta}
+\newcommand{\cev}{\mathsf C}
+\newcommand{\dev}{\mathsf D}
+\newcommand{\win}{\mathcal Q}
+\newcommand{\Log}{\mathcal L}
+\newcommand{\PV}{\mathsf P}
+\newcommand{\ov}{\mathcal I}
+\newcommand{\extra}{\mathsf X}
+\newcommand{\cells}{\mathcal B}
+\newcommand{\gam}{\Gamma}
+\newcommand{\sgn}{\mathrm{sgn}}
+
+\section{Two transitions}
+
+For nearest-neighbor bond first-passage percolation on $\Z^d$, $d\ge3$, give the edges independent times $X_b$ with common law $\nu$ on $[0,\infty]$. Write $a=\inf\supp\nu$. Our assumptions are
+\begin{equation}\label{law}
+ \nu([0,\infty))>p_c,\qquad
+ \nu(\{a\})<
+ \begin{cases}
+ p_c & a=0,\\
+ \vec p_c & a>0 ,
+ \end{cases}
+\end{equation}
+where the thresholds are for bond and oriented bond percolation. The second assumption is usefulness. Write $T(x,y)$ for the infimum of path times. A geodesic is a simple minimizing path of finite time. Write $x^*$ for the nearest site of the infinite cluster of edges of time at most $B_0$, with $B_0$ sufficiently large and fixed, using lattice distance and lexicographic ties. The time constant is $\mu$, in the convention of Cerf and Th\'eret~\cite{CT}. Write
+\[
+  \mu(e)=1,\qquad z=\ce{ne},\qquad F_n=T(0^*,z^*),\qquad
+       A_n=\sqrt{\Var F_n},\qquad \tht_n=A_n^2/n
+\]
+with fixed nearest-site rounding. The dependence on $e$ is suppressed.
+
+Independently on each edge take $Y_b=X_b$ with probability $\exp(-t)$ and take a fresh sample otherwise. We use $t\ge0$ for the rate. The fraction resampled is $1-\exp(-t)$, comparable to $t$ up to rate one. Recompute the projections in the new field. Let $\gam_n$ select a geodesic for $F_n$ by minimizing first the time, then the length, then the edge counts in a fixed enumeration in lexicographic order. This is consistent on subpaths, since the criteria add and erasing a loop is a strict improvement. Let $\ov_n$ be the set of edges used by \emph{every} geodesic of this problem.
+
+\begin{main}\label{noise}
+Under~\eqref{law}, for some $c,C>0$ uniformly in direction and for all large $n$,
+\begin{align}
+  \frac1n\E|\gam_n(X)\triangle\gam_n(Y)|
+           &\le C (t/\tht_n)^c &&(0<t\le\tht_n),\label{stable}\\
+  \E|\ov_n(X)\cap\ov_n(Y)|
+           &\ge cn &&(0\le t\le c\tht_n),\label{compulsory}\\
+  0\le\Cov(F_n(X),F_n(Y))
+           &\le C A_n^2(\tht_n/t)^c &&(t\ge\tht_n).\label{decor}
+\end{align}
+Also
+\begin{equation}\label{linear}
+    ctn\le \E|F_n(X)-F_n(Y)|^2\le Ctn
+                                  \qquad(0\le t\le\tht_n).
+\end{equation}
+\end{main}
+
+For a law of finite times the same route estimates~\eqref{stable}--\eqref{compulsory} hold with the original endpoints. Under $\E\min(X_1,\ldots,X_{2d})^2<\infty$ for independent samples,~\eqref{decor} then holds as well, decreasing $c$ if necessary. In fact the two times are within bounded $L^2$ distance by~\cite[\S2.2]{By}. For laws charging infinity the same bounded difference holds on replacing the projections by projections to the infinite cluster of finite edges if $\E[X_b^2\mid X_b<\infty]<\infty$.
+
+\paragraph{Context.}
+Ahlberg, Deijfen and Sfragara~\cite{ADS} relate geodesic overlap to co-influences and identify the scale $\tht_n$. Their Conjectures 4 and 5 ask for an order-$n$ overlap on the stable side and decorrelation of the times on the chaotic side. At ties they use the intersection of all geodesics. Thus~\eqref{compulsory} and~\eqref{decor} address the two conjectures in the common range of assumptions. In particular we need the oriented threshold in~\eqref{law} when $a>0$. Our argument uses the proposed results of~\cite{By,Lo,Me,Co,Ta,Sk,Ba,Ri,Gr,Ar} specified below, and depends on their proofs.
+
+For chaos of optimizers see also Chatterjee~\cite{Cha}, Ganguly and Hammond~\cite{GH}, Nguyen~\cite{Ng} for chemical distance, and Basu, Sidoravicius and Sly~\cite{BSS} for random metrics on the plane. We use the idea of a random local bound on the cost of changing an edge, as in the effective radius method used by Nguyen. For noise sensitivity in percolation see Benjamini, Kalai and Schramm~\cite{BKS}. For crossing times of rectangles see Dembin and Elboim~\cite{DE}. Ahlberg, Hillairet and Toropova~\cite{AHT} prove noise sensitivity for a Bernoulli encoding of geometric last-passage percolation. Resampling time layers of a directed limiting metric is studied in~\cite{Sp}.
+
+\paragraph{How to detect a correlation.}
+A small amount of resampling can change the best route far from any changed edge. To prove stability we fix an observation and update layers one by one in order of distance from it. Between the update and the observation the new path gives a very good competitor in the old field. With high probability the two paths meet there. Their remaining portions toward the observation agree exactly.
+
+For decorrelation, suppose the times are still correlated. Divide space into blocks of length $h$ and the natural transverse width for $h$, where $\tht_h$ is of order $t$. A block version of the variance inequality requires the two paths to visit many of the same blocks, with a weight for the possible saving in each. We place two unusually fast crossings near a common visit. After decreasing the resampling rate to a small multiple of $\tht_h$, the paths through these crossings share order $h$ opportunities to change the travel time. This gives a lower bound on the derivative of the covariance in absolute value. The comparison may have to be made at a longer distance $H$ than $h$. The essential estimate is that the cost of using $H$ decays faster than any prescribed power of $h/H$. We prove this estimate \emph{relative} to the probability of a visit, since a small absolute error per block would overwhelm the covariance.
+
+
+\section{Passage estimates}\label{geometry}
+
+\subsection{The frame}
+
+Put $g=\nabla\mu(e)$, $\pi x=x-g(x)e$. Call $g(x)$ depth, and $\pi x$ position. For a path $P$ with displacement $y$ write
+\[
+  \extra(P)=T(P)-g(y),\qquad \bb(y)=\mu(y)-g(y).
+\]
+We call these the excess and the deterministic excess. We use
+\[
+ s_l=A_l/l,\qquad
+ E_s=\{v\in\ker g:\mu(e+v)+\mu(e-v)-2\le s\},\qquad
+ \W_l=lE_{s_l},\qquad |x|_l=|\pi x|_{\W_l}
+\]
+where the last norm on the transverse space is the gauge. Position boxes at $l$ use a grid in coordinates on $\ker g$ in which $\W_l$ lies between two Euclidean balls of fixed radii. All centers and levels can be real. Take the depth of an edge at its midpoint and allow a fixed ordinary overshoot on crossing a face.
+
+Here are the comparisons from~\cite[Theorem A]{Lo} and~\cite[Theorem A]{Sk}. For $R\ge l\gg1$,
+\begin{align}
+  c(R/l)^\sigma\le A_R/A_l&\le C(R/l)^\beta,
+                              &0<\sigma\le\beta<1/2,\label{scales}\\
+  c(R/l)^\alpha\W_l\subset\W_R
+                  &\subset C(R/l)^{1-\alpha}\W_l, &0<\alpha<1/2.
+                  \label{space}
+\end{align}
+Indeed the squared ratio of the costs is bounded by the ratio of \emph{any} two corresponding widths times $C(l/R)^\delta$ by~\cite{Sk}. The width comparisons follow from the bounds between powers with exponents $1<p\le q<\infty$ for $\mu(e+v)-1$ on each transverse ray, and the comparison of the two signs, in~\cite{Lo}. In particular
+\begin{equation}\label{noisegrowth}
+  c(R/l)^{1-2\beta}\le \tht_l/\tht_R
+                         \le C(R/l)^{1-2\sigma}.
+\end{equation}
+For $g(y)\asymp l$ and small ordinary slope $\pi y/g(y)$,
+\[
+                 \bb(y)\le C A_l(1+|y|_l^q).
+\]
+
+We use a cap $K=(C_{\rm cap}\log(2+n))^5$ on the edge times. Choose $C_{\rm cap}$ large and work in a ball of radius $n^{C_1}$, with $C_1$ a sufficiently large fixed constant. Local estimates can always be made in a full independent extension beyond its boundary. Denote the capped time with fixed endpoints $0,z$ by $F$, and the selected path by $\gam$. We use $T_K$ for other capped distances and use the capped costs in $\extra$. A negligible error at $L$ means $O_P(L^{-P})$ for each prescribed fixed $P$, allowing constants in the tests to depend on $P$. Write $\Log(L)$ for a bound $C\log(2+L)^C$, which can change from line to line.
+
+Outside negligible errors at $n$, on any prescribed polynomial ball, the following properties hold by~\cite[\S2]{By} and~\cite[\S2.1]{Me}.
+\begin{enumerate}
+\item All projections move by at most $\Log(n)$. The capped and original distances and all their geodesics agree between threshold cluster sites. Removing at most $\Log(n)$ edges at each end of an original or capped geodesic leaves a geodesic for both problems, with both ends on that cluster, or removes the whole trip. Finite paths avoiding the cluster have diameter at most $\Log(n)$.
+\item Geodesics have length bounded by a constant times their displacement in ordinary norm plus $\Log(n)$. On a trip of direction sufficiently close to $e$, any portion of more than $\Log(n)$ steps gains depth at least a constant times its length. We call this progress. On walks of slack $u$, meaning cost at most $u$ above the minimum, the time cutoff for progress is $C u+\Log(n)$, with the same bound on the diameter of shorter portions. We use this last assertion for capped walks. It follows by doubling portions as in~\cite[\S4.1]{Gr}.
+\end{enumerate}
+The ball restriction changes none of the relevant minima except with negligible probability at $n$, by the length bound or by the cheap path bound of~\cite[Lemma 2.1]{By}. When using a second scale $l$ in $[n^\iota,Cn]$ for any fixed $\iota>0$, all logarithmic errors in original coordinates are smaller by a power than $A_l$ and the inradius of $\W_l$. In particular
+\begin{equation}\label{cap}
+       \|F-F_n\|_2\le C K,\qquad \Var F\asymp A_n^2
+\end{equation}
+by~\cite[\S2.2]{By}.
+
+\subsection{Errors on short trips}
+
+We spell out the uniformity of the geometric estimates. We use length parameters $l$ in the polynomial range just described, and a ratio $L\ge 2$. The longest and shortest lengths under consideration have ratio at most a fixed power of $L$, and all positions after centering are in a fixed polynomial enlargement in $L$ in the shortest frame. When $L$ stays bounded we may take the constants below arbitrarily large, with corresponding improvement of the probabilities. With negligible error at $L$ the following assertions hold.
+\begin{enumerate}
+\item For depth gaps comparable to $l$ and small ordinary slope, the error from $\mu$ is bounded by
+\begin{equation}\label{chords}
+       \Log(L) A_l\left(1+(\bb(y-x)/A_l)^\xi\right),\qquad \xi<1 .
+\end{equation}
+In a fixed compact set in the frame at $l$, with depth divided by $l$, negative excesses of all chords have a common bound in units of $A_l$ with stretched exponential tail. The same holds for absolute excesses with positive depth gap bounded below in these units.
+\item On a chord of depth comparable to $R$ with position displacement at most $\Log(L)$ at $R$, take any walk of slack at most $A_l\Log(L)$, $l\le R$. On subarcs in any depth interval of length $Cl$ the absolute excess is at most $A_l\Log(L)$ and the position oscillation at most $\Log(L)$ in $|\cdot|_l$.
+\item One can reconnect to a prescribed point within $\Log(L)$ at $l$ of a visit, keeping the outside portions at distances comparable to $l$, for excess at most $A_l\Log(L)$ on the connections. This includes renewal of a layer using a second ordinary field. If necessary use a fixed buffer in depth. In particular comparisons at prescribed intermediate faces are unaffected by returns from outside the buffer.
+\end{enumerate}
+For part 1 use~\cite[Lemma 3.1]{Co} on a grid of boxes in the frame at $l$. The estimate there has the indicated form with $\Log(L)$ replaced by a coefficient of stretched exponential tail times a logarithmic power of two plus the endpoint positions. For compact sets and for motion of arbitrary simple paths use~\cite[Lemma 3.1]{Me}. In particular for paths starting in a given compact set with net depth at most $Cl$ and excess at most $b A_l$, $b\ge1$, the maximum distance reached in this frame has tail at most $C\exp(-cu)$ at $u\ge C(b+1)$.
+
+For parts 2 and 3 use the bisection and repair proof of~\cite[\S4.1]{Gr}, with the cap as in~\cite[\S2]{Ar}. For the constant cap here there is no comparison error in changing caps. To recall the descent, if $D$ is the deterministic excess on an interval and $S$ the sum on its two halves, the excess on either half is at most $(1/2+\epsilon)D+C_\epsilon(S-D)$. At length $b\ge l$ comparison of the three chords by~\eqref{chords} gives $S-D\le\delta D+C_\delta A_b\Log(L)$, using also the slack. Take $\epsilon,\delta$ small enough to have coefficient less than $2^{-\beta}$ on $D$. Sum down to $l$ using~\eqref{scales}, bisecting toward the specified subarc. The bound for short subarcs follows from the lower and motion tests on a containing interval. For walks erase loops of time at most the slack, using progress for their diameters. Connections in part 3 use the direct chord bounds. If the boundary is prescribed, first move a logarithmic number of ordinary steps inward so that progress confines the optimal connection. This costs $o(A_l)$.
+
+These arguments use only polynomially many \emph{boxes} in $L$, even when the number of sites is much larger. The powers in the logarithms can be fixed independently of the desired accuracy, with constants adjusted. All absolute scales below are at least a fixed power of $n$, chosen using~\eqref{scales}--\eqref{space}. Thus in the use of~\cite{Ba} we can choose $C_{\rm cap}$ sufficiently large for all the polynomial ranges. Equivalently, if a larger constant in that cap is required locally, all chord costs on the polynomial ball change by at most $\Log(n)$ by the threshold-cluster comparison. This can be absorbed in the interval width below, allowing a negligible conditional error by Markov's inequality. For the absolute progress estimates one may always take a union over sites with error negligible at $n$.
+
+
+\subsection{Two good routes to the same destination}
+
+\begin{lemma}\label{meet}
+Consider a fixed trip $0,z$ and an interval of depth comparable to $l$, with at least $c l$ of depth on either side. Suppose $n/l\le L^C$, $l/L\ge n^\iota$. Then with probability at least $1-CL^{-c'}$ all pairs of capped walks of slack at most $A_{l/L^{3/4}}$ meet across the interval. The meeting occurs between the first crossings of the two bounding levels on each walk.
+\end{lemma}
+\begin{proof}
+This is the single-minimum estimate in~\cite[\S5]{Gr} in units of $l/L$. We detail its use for the longer fixed trip and possible atoms. First apply the preceding motion bounds at $l$, so a polynomial number of boxes suffices, with logarithmic motion within the interval. Take $m\asymp L^\theta$ successive steps of depth comparable to $l/m$, with $\theta>0$ small. The bounded-step and meeting tests of~\cite[Lemma 3.2 and Proposition 4.1]{Me} in their distance version~\cite[Lemma 2.2]{Ta} force two disjoint walks to have a separation at least a fixed constant in the frame at $l/m$ at one of $O(m)$ prescribed levels, except with negligible probability at $L$. Indeed their total step excess in these units is at most $C m^\beta\Log(L)\le m$. The list estimate costs a polynomial in $L$ for the starting boxes and $\exp(-cm)$ for failure. Slack is smaller by a power than the step cost scale. Erase loops within the interval, shrinking it by a fixed fraction. Progress and the slack put the erased visits within $o(1)$ in the step frame.
+
+At one such level use tiles in the frame at $b=l/L^{1/2}$. The indicated separation is at least a power of $L$ there. Hide a core of half-width $b$ and use guards at distances $2b$ on either side. Each near visit gives a minimum for crossing between logarithmic guard boxes about its tile, with arrival and continuation prices avoiding the core, within the slack of the global value. The guard prices may be computed over all walks avoiding the core. Progress puts the witnessing arms there. Every such trial is a walk. For each crossing the conditional distribution function $G$ given the exterior satisfies
+\[
+  G(u+A_{l/L^{3/4}})-G(u-2 A_{l/L^{3/4}})
+           \le C L^{-c_1}G(u)+C_P L^{-P}
+\]
+outside an exterior exception negligible at $L$, simultaneously for the prices. Use~\cite[Theorem C]{Ba} as in~\cite[\S4.2]{Gr}, since $A_{l/L^{3/4}}/A_b\le C L^{-\sigma/4}$. The test there uses a slightly shorter interior length so that the logarithmic range of slopes fits the prescribed cone. The power is independent of the logarithmic enlargement.
+
+For clarity, keep a sublist of tiles with independent test fillings, separated by a sufficiently large logarithmic distance. One may first use independent core copies for these tests, identifying them with the actual edges in the respective disjoint tubes, since motion confines all optimizing chords for every guard pair except on a negligible event. The probability of two entries within the slack of the least is at most $C L^{-c_1}$ plus negligible errors. In fact for the first value $u$, the second costs at most $C L^{-c_1}\sum G_i(u)$ plus negligible errors. The product of remaining survival probabilities is bounded by $\exp(2-\sum G_i(u))$. Integrate against $\dd\sum G_i$ as in~\cite[\S2.2]{Ar}. For atoms one can first add independent continuous jitters of magnitude smaller than a quarter of the slack to the entries and use the same interval inequality with fixed enlargements. To retain two separated witnesses keep tiles of smallest independent uniform mark in their separation neighborhoods. This costs only a logarithmic power. Thus the number of possible tiles does not enter the leading estimate. Sum over the levels with $\theta<c_1/2$.
+\end{proof}
+
+\subsection{Near one endpoint}
+
+We give a useful form of the estimates at distance $r$ from an endpoint. Assume $n^\iota\le h\le r\le n$, and consider a depth interval of length $O(r)$ at depth $O(r)$ from that endpoint. Take $L\ge 2+r/h$, at most a fixed power of $n$. With negligible error at $L$, the position of $\gam$ there, measured from the endpoint, is at most $\Log(L)$ at $r$. Its motion and absolute excess obey part 2 above at all intermediate lengths down to $h$, with the same logarithmic convention.
+
+Indeed use~\cite[\S3]{Co} for the first estimate. On the way from the endpoint to a comparable depth use strips of ratio eight, and for each scale $r$ allow the coefficient of a strip $j$ places away to be $\Log(L)8^{\zeta j}$ with $\zeta>0$ sufficiently small. Summing the stretched exponential tails gives the desired accuracy independently of the number of strips. The descent of~\cite[Proposition 3.3]{Co} applies from the final site, with a bounded adjustment of the ratios to use that site. It puts positions at the specified anchor faces in the logarithmic ball. One can take a face beyond the interval, or the endpoint of the whole trip for $r\asymp n$. Motion on the resulting chord gives the stated estimates. For the other endpoint reverse the path.
+
+
+\section{Changes along a path}\label{update}
+
+For the next lemma a trip has prescribed endpoints at ordinary distance comparable to $l\in[n^\iota,Cn]$. The cap is still $K$. Write $X^b$ for replacement of edge $b$ by an independent sample. Define
+\[
+ R_b(X)=\sup_{x_b'\in\supp\nu}(F(X^{b\leftarrow x_b'})-F(X))_+
+\]
+using $F$ for the capped trip in question. Then $R_b\le K$ and it vanishes off the selected geodesic.
+
+\begin{lemma}\label{radius}
+For every fixed $p\ge1$,
+\begin{equation}\label{radii}
+                         \sum_b R_b^p\le C_p l
+\end{equation}
+except with negligible probability at $n$. Also $\sum_b\E(F_n(X^b)-F_n(X))^2\le C n$ for the projected variable of Section~1.
+\end{lemma}
+
+\begin{proof}
+Suppose $\nu([0,B_0])<1$, since otherwise a constant bound on the increase suffices. For $r\ge1$ consider a test within ordinary distance $Cr$ of $b$. For every two finite paths starting at its two ends and going distance $r$ without $b$, require that the initial portions up to that distance have sites connected by a threshold path avoiding $b$ with at most $Cr$ steps. The test fails with probability at most $C\exp(-c r^c)$. In fact by~\cite[Lemma 2.1]{By} each such path meets the threshold cluster before leaving and the two sites have the required connection, with this accuracy. Use that lemma with its logarithmic length a sufficiently small multiple of $r$, taking its size parameter exponential in a small power of $r$. Condition the edge $b$ to be above threshold, at fixed probability cost, to deduce the assertion with $b$ excluded. The test itself is local. This use of cluster access is based on~\cite[Lemma B.1]{CNN}.
+
+For $b$ on the selected geodesic this gives $R_b\le C B_0 r$ by a detour, provided the indicated arms reach distance $r$ and are finite in the original weights. By Section~\ref{geometry} we can use this throughout the path except a logarithmic number of edges at either end for all $r\le K$. Indeed after trimming, the finite portion extends beyond distance $K$ on either side except within $O(K^d)$ steps of its ends, by simplicity. Use the bound $K$ on the exceptional edges.
+
+Here is the counting argument to sum these radii. Use dyadic $1\le r\le K$. If a simple path of length at most $C l$ visits $k$ failing edges separated by $C' r$ for large $C'$, their tests are independent for each prescribed list. There are at most
+\[
+                         n^{C}(C l/k)^{d k} C^k
+\]
+lists in visit order by counting absolute coordinate increments from the initial site, then signs and orientations. For large enough $r$ take $k$ the ceiling of $l\exp(-c' r^c)+\Log(n)$ with small $c'$ and a sufficiently large logarithmic power. The union bound is negligible. Each list from a maximal separated selection covers at most $C r^d k$ edges. Sum with weights $(2r)^p$, using the length bound for smaller $r$. A final test at scale comparable to $K$ suffices by the cap.
+
+For the projected time we record a little more detail about single changes. For an edge at distance $r$ from an endpoint, the probability of changing that projection is at most $C\exp(-c r^c)$. The nearest threshold site can be found with this accuracy by testing sites within $r/8$ for threshold connections to distance $r/4$. Use the hole and access estimates of~\cite[Lemma 2.1]{By} in the two fields. On a projection change the two projected times still have $L^4$ norms at most $Cn$ by~\cite[\S2.2]{By}. Thus changes beyond a sufficiently large logarithmic distance from either endpoint due to projections have negligible total second moment.
+
+Within that distance any change of the projected time is at most $\Log(n)$ with negligible exception. To see this, take the two projections of a given endpoint in the two fields. At distance $C\Log(n)$ from the endpoint there is a site in both threshold clusters, reachable from the two projections in their respective clusters in at most $\Log(n)$ steps. Indeed take a threshold path to distance $2\Log(n)$ from the first projection and a portion in an annulus outside the changed edge. In the other field it meets the threshold cluster by the access bound. The two connections follow by chemical distance. Do this at both ends and compare the capped costs between the common sites, which change by at most $K$. The logarithmic powers here can be increased successively. These near edges contribute only a logarithmic power to the sum. On the remaining edges with both projections unchanged use the detour estimate for increases and exchange the fields for decreases. One can use the same path count for all nearby choices of projected endpoints. Outside the polynomial ball a change with projections fixed can matter only on a geodesic reaching that distance in at least one of the fields, with summable negligible contribution by the length bound applied on increasing balls and the fourth moment bound. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{pert}
+For the capped trip of Lemma~\ref{radius} resample at rate $0<t\le1$ on any deterministic subset of edges. For the resulting difference $V$ of the two costs,
+\begin{equation}\label{bdg}
+       \E V^2\le Ctl,\qquad
+       \|V\|_{2p}\le C_p(\sqrt{tl}+\Log(n))
+                                  \quad(p=1,2,\ldots).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Condition on the random set $S$ of actual replacements and all data off $S$. The two copies on $S$ are independent with the same law. In particular $\sgn(V)|V|^p$ has conditional mean zero. Apply Efron--Stein on the two copies and integrate. For each single change charge the increase from the cheaper copy of the affected cost, by exchangeability. Its size is at most $R_b$, so
+\[
+ \E |V|^{2p}\le C_p\E\left[(|V|+K)^{2p-2}
+               \sum_{b\in S}\big(R_b(X)^2+R_b(Y)^2\big)\right].
+\]
+The marks $S$ are independent of each marginal configuration. For $p=1$ use~\eqref{radii} and the polynomial bound on the exceptional set. For fixed $p$ expand the $p$th power of the sum separately for each marginal. Terms with $j$ distinct indices are bounded in total by $C_p(tl)^j$ by~\eqref{radii} with exponents up to $2p$. Apply H\"older's inequality and absorb the lower power of $\|V\|_{2p}$. This proves~\eqref{bdg}.
+\end{proof}
+
+
+\section{Stability of the route}\label{stability}
+
+We first prove~\eqref{stable} for the capped trip. The argument works with any sufficiently large constant multiplying $\log^5 n$ in the cap. Put $\delta=t/\tht_n\le1$. Choose small constants $\kappa,\zeta>0$ with $4\kappa<1-2\beta$, $\zeta<\kappa/10$. For $n^\kappa\le l\le 2n$ put
+\[
+        \rho_l=(\delta+n^{-\zeta})(l/(2n))^\zeta .
+\]
+Then $t/\tht_l\le C\rho_l$, $n/l\le C\rho_l^{-1/\zeta}$ and $\rho_l\ge c n^{-2\zeta}$.
+
+Fix an observation depth $s\in[0,n]$. Take successive updates of slabs on the right, with depths $[s+l,s+2l)$ for $l=2^j n^\kappa$, and similarly on the left. Include every such slab up to $l\le2n$. We can ignore edges still farther out with negligible error, by progress in the fields before and after the update. At every update the two marginal fields are ordinary and the marks of that update are independent of each marginal. For one right update write $\rho=\rho_l$. We may take $\rho$ sufficiently small, and $s+l\le n+\Log(n)$ since otherwise neither geodesic uses the slab.
+
+\begin{lemma}\label{small}
+Except with probability $C\rho^c$, the two selected paths for this update agree on every edge of depth in $[s-n^\kappa/100,s+n^\kappa/100]$.
+\end{lemma}
+
+\begin{proof}
+Take $r=l\rho^\eta$ for a fixed sufficiently small $\eta>0$. We first show that in either field there is a walk of slack at most $A_r\Log(1/\rho)$ retaining the other path up to depth $s+3l/4$, except with negligible probability at $1/\rho$. All relevant positions lie in $\Log(1/\rho)\W_n$ by Section~\ref{geometry}. The scales down to $r$ are polynomially related in $1/\rho$ and $r\ge n^{\kappa/2}$.
+
+Place two faces at depths $s+7l/8$ and $s+17l/8$, with the second replaced by the fixed destination if it would be less than $l/16$ before the destination or beyond it. Use a grid of spacing one in the position frame at $r$ on faces $2r$ farther \emph{inside} this interval, using the destination itself for a fixed end. Round grid sites to the lattice. There are polynomially many pairs in $1/\rho$, all at ordinary distance comparable to $l$ for the pairs needed below. By~\eqref{bdg} and a union bound, for every such pair the minimum changes by at most $A_r$, with negligible error at $1/\rho$. Indeed $\sqrt{tl}\le C A_l\sqrt\rho$, $A_r\ge c\rho^{\eta\beta}A_l$, and $\Log(n)/A_r$ is smaller than a power of $\rho$.
+
+For the old path take the nearest grid points in position to its two outer crossings. In the new field join from the outer crossings to the grid points and use the new optimal grid chord. In the old field the optimal grid chord costs in excess at most the old intervening excess plus $A_r\Log(1/\rho)$. To see this, join the same grid points to old visits another $2r$ inward and keep the portion between. Each comparison uses Section~\ref{geometry} at length $r$, omitting the connections at a fixed end. Excesses add, and by progress the retained parts use unchanged edges. Thus the new minimum is at most the old one plus $A_r\Log(1/\rho)$, using a walk retaining the specified portion. Interchange the fields to get the slack assertion.
+
+Use Lemma~\ref{meet} in the old field on $[s+l/3,s+2l/3]$, with $L=\rho^{-\eta/2}$. The factor $\Log(1/\rho)$ fits in the slack by~\eqref{scales}. Hence the retained portion of the new path meets the old path in this interval except with probability $C\rho^c$. The two prefixes ending at the meeting avoid the changed data, by progress. Each is selected in its own field, so the two are identical by the common tie rule. They contain every visit to the stated observation region. This proves the lemma.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[xscale=1.09,yscale=.74,>=Latex,font=\small]
+\fill[shell] (6,-2.14) rectangle (10,2.14);
+\fill[outward!10] (3.33,-2.14) rectangle (4.67,2.14);
+\foreach \x in {2,5.5,10.5}\draw[level,dashed](\x,-2.14)--(\x,2.14);
+\draw[very thick,outward] (0,0) ..controls (1,.15) and (1.3,-1.16)..(2,-.8) ..controls (2.66,-.52) and (3,.07)..(3.9,.05) ..controls (5,0) and (5,.97)..(5.5,1.05) ..controls (6.2,1.2) and (7.4,-1)..(8,-.81) ..controls (9.1,-.48) and (9.5,1.1)..(10.5,.57) ..controls (11,.4) and (11.4,.31)..(12,0);
+\draw[very thick,inward] (3.9,.05)..controls (4.6,.09) and (4.9,-1.58)..(5.5,-1.55)..controls (6.1,-1.44) and (6.2,.35)..(7,.71)..controls (8.55,1.4) and (10,-.62)..(10.5,-.4)..controls (11,-.3) and (11.5,.26)..(12,0);
+\fill (3.9,.05) circle (1.8pt);
+\node at (2,-2.48) {$s$};
+\node at (3.98,2.51) {meeting};
+\node at (8,2.51) {update};
+\node at (6,-2.48) {$s+l$};
+\node at (10,-2.48) {$s+2l$};
+\end{tikzpicture}
+\caption{A single update to the right of the observation. The changed route, in red, gives a near minimizer in the old field up to the face just before the update. The two selected prefixes to a meeting in the pale strip must agree.}
+\end{figure}
+
+For a left update reverse the argument. In the remaining central slab of width $2n^\kappa$ the chance that some updated edge lies on either path is at most $Ctn^\kappa$ plus negligible error by progress and independence of the marks. If neither uses one, selection is unchanged. Summing the powers of $\rho_l$ is a geometric sum. Thus the probability of a disagreement within $n^\kappa/100$ of $s$ is at most $C(\delta^c+n^{-c})$. Use a mesh of this spacing including both terminal depths. By progress there are at most $C n^\kappa$ path edges per test, including excursions past either endpoint. This proves
+\begin{equation}\label{cappedstable}
+          \E|\gam(X)\triangle\gam(Y)|\le C n(\delta^c+n^{-c}).
+\end{equation}
+The same proof works in any polynomial ball with the endpoints well inside. In particular it applies at length $l\ge n^\iota$ with cap $K$ and with the direction and frame of that chord.
+
+\paragraph{The projections and the tie rule.}
+In an ordinary field the selected paths for $F$ and $F_n$ agree outside end intervals of length $n^{1/2}$ except with probability $C n^{-c}$. Indeed join the two projections to the prescribed endpoints in the capped graph. This gives slack $\Log(n)$ and retains a selected capped path between the projections by Section~\ref{geometry}. Use Lemma~\ref{meet} twice with $l$ a sufficiently small fixed multiple of $n^{1/2}$ and $L=n^{1/8}$ near the ends. Progress puts the meetings in order on the selected portions. Between them selection agrees by consistency. For the unprojected problem with finite times, trim to the threshold cluster before making the same comparison. The trimmed portion is selected in the capped metric since all the geodesics there agree as families.
+
+The lengths in question have moments of order $p$ bounded by $C_p n^p$ by the polynomial-ball estimates with increasing radii. Thus~\eqref{cappedstable} holds also for the projected and the finite unprojected routes. To remove the term $n^{-c}$ it suffices to treat $t<n^{-C_2}$ with large fixed $C_2$. With error smaller than any prescribed power of $t$, each path and the two projections can be determined in a ball of radius $t^{-1/(3d)}$. Use the length and hole estimates there, testing membership by connections to a fixed fraction of this radius as in Lemma~\ref{radius}. The chance of any changed edge there is at most $Ct^{2/3}$. Cauchy--Schwarz now proves~\eqref{stable}.
+
+
+\section{Covariance on two scales}\label{spec}
+
+For a square-integrable function $f$ of the edges let $\cev_f(t)=\Cov(f(X),f(Y))$ and $\dev_f=-\cev_f'$. Write $\cev,\dev$ for the functions for $F$. For any block $B$ of edges, let $X^B,Y^B$ use a fresh independent pair on $B$, at the same rate $t$, retaining the fields elsewhere. In particular
+\begin{equation}\label{anov}
+ \cev_f(t)=\sum_{S\ne\varnothing}\exp(-t|S|)\|f_S\|_2^2,\qquad
+ \frac12\E[(f(X)-f(X^B))(f(Y)-f(Y^B))]
+     =\sum_{S\cap B\ne\varnothing}\exp(-t|S|)\|f_S\|_2^2 .
+\end{equation}
+Here $f_S$ are the orthogonal product components indexed by finite sets of edges, centered in each coordinate of $S$. The identities follow first by conditioning, then by finite-coordinate approximation. In particular each of the two functions is nonnegative and nonincreasing. The form $\E[f(X)j(Y)]$ is positive semidefinite, including for vector-valued functions with the scalar product in place of multiplication. Summing over single edges gives $\dev_f$ in the second identity. See~\cite{ADS} for the dynamical covariance formula with replacement probability as parameter.
+
+By~\cite[Theorem A]{Ta}, $\E|\ov_n|\ge c n$, also before projection when all times are finite. Thus by~\eqref{stable}, at $t\le c_1\tht_n$ with $c_1$ small,
+\[
+ cn\le \E|\ov_n(X)\cap\gam_n(Y)|
+        \le \big(\E|\ov_n(X)\cap\ov_n(Y)|\,
+                          \E|\gam_n(X)\cap\gam_n(Y)|\big)^{1/2}.
+\]
+This is Cauchy--Schwarz for the positive form on the edge indicators. The length bound proves~\eqref{compulsory}.
+
+\subsection{Edges on which both times can change}
+
+Write $d_b(t)$ for the contribution of edge $b$ to $\dev(t)$. With all other times fixed, $F$ is the minimum of a constant and another constant plus the capped time on $b$. Thus
+\begin{equation}\label{threshold}
+ d_b(t)=\exp(-t)\E\Cov_w\big(\min(w,r_b(X)),\min(w,r_b(Y))\big),
+\end{equation}
+where $w$ has the capped law, $r_b$ is the avoiding cost minus the least cost via $b$ with its own weight deleted, and the covariance uses the same $w$. A missing via route means a constant function. Formula~\eqref{threshold} follows by centering in that coordinate. The integrand is nonnegative, and if both thresholds are at least $a+\epsilon$ it is bounded below by a positive constant for any fixed sufficiently small $\epsilon>0$. Compare two independent $w$'s in separated intervals.
+
+Suppose first that the finite part of the law has at least two support points. Choose a bounded interval of positive mass with lower endpoint above $a+2\epsilon$. On an edge of the selected path with time in this interval the threshold is at least $a+2\epsilon$. In the remaining case the only finite time is $a>0$. On a three-edge bypass around a closed edge of a unit square the threshold for the closed edge is at least $3a$, since opening it at price $a$ saves at least $2a$. For two fields we call an edge available if both thresholds are at least $a+\epsilon$.
+
+\begin{lemma}\label{opps}
+For a prescribed chord of depth comparable to $l\ge n^\iota$ parallel to $e$ up to rounding, fix an interval in its interior of depth at least $c_2 l$. Given any $\epsilon_1>0$, if $0\le t\le c_3\tht_l$ for sufficiently small $c_3$, with probability at least $1-\epsilon_1$ the two selected capped paths have at least $c_4 l$ common edges of the indicated high times, or common three-edge bypasses in the one-value case, in this interval. In the bypass case the fourth edge is closed in both fields.
+\end{lemma}
+\begin{proof}
+Jacquet's pattern theorem~\cite[Theorem 1.5]{J} applied as in~\cite[\S2.3]{Me} gives at least $c l$ opportunities on the first path, with negligible error. Trim the ends to threshold sites and apply the one-edge pattern, or the square with one closed and three open edges, on a portion well inside the interval. Use progress and the exponential failure probability with a union over all possible pairs of sites. Each edge occurs in a bounded number of square patterns. With probability arbitrarily close to one the symmetric difference costs fewer than half the opportunities by~\eqref{cappedstable}. Also by independence of the marks and the first path the expected number of changed times on its edges is $O(tl)$, so we may require both times high on the retained high edges. A common bypass has its fourth edge closed in both fields by optimality. This proves the lemma, since bounded rounding changes the fluctuation scale by at most a logarithmic error, by~\eqref{cap} and the triangle inequality for capped distances.
+\end{proof}
+
+Consequently $\dev(t)\ge c n$ up to a sufficiently small multiple of $\tht_n$. The squared difference of the two copies of $F$ is $2\int_0^t\dev(u)\dd u$ in expectation. This proves the lower bound in~\eqref{linear} for $F$ up to that multiple. At its upper end it transfers to $F_n$ by~\eqref{cap}. Concavity of the integral gives the result for all smaller $t$, and monotonicity extends it to $\tht_n$. The upper bound follows from~\eqref{anov} and Lemma~\ref{radius}.
+
+\subsection{Which blocks matter?}
+
+The rest of the proof concerns~\eqref{decor}. Use $n^{1/2}\le h\le n$. Divide the edges into blocks $B$ by depth intervals of length $h$ and a position grid of fixed mesh at $h$ with tiles of diameter at most one in the gauge. Write $(s,z_0)$ for the center of the block in depth and position. Thus $z_0\in\ker g$. A visit at $B$ means that the selected path $\gam$ has an edge at depth within $3h$ of $s$ and position within $B_1+5$ of $z_0$ in the frame at $h$. The fixed constant $B_1$ will be specified later. Define
+\begin{align}
+  M_B&=\max\{ |x-z_0|_h:x\in\gam,\ |g(x)-s|\le20h\},\label{mob}\\
+  J_B&=\Ind_{\{\text{visit at }B\}}
+       \left(1+M_B^m+\frac{(F(X^B)-F(X))_+}{A_h}\right).
+                                                       \label{weight}
+\end{align}
+Use zero for an empty maximum. Here $m$ is a large fixed integer. Write $J_B'$ for the same variable on the second field with its paired replacement. Set
+\[
+  S(h)=A_h^2\sup_{t\ge t[h]}\sum_B\E_t[J_B J_B'],
+                   \qquad t[h]=c_*\tht_h ,
+\]
+where $c_*>0$ is a fixed small number and the subscript indicates the coupling.
+
+\begin{equation}\label{block}
+                  \cev(t[h])\le S(h).
+\end{equation}
+Indeed sum~\eqref{anov} over the blocks at $t[h]$. Keep only products of differences of the same sign, which by exchanging the two samples on the block can be taken to be increases. A strict increase requires a visit to the block itself. This proves~\eqref{block}. The motion term in~\eqref{weight} will pay for the possibility of a long excursion after making a block unusually attractive.
+
+\begin{lemma}\label{tail}
+For $r=\max(h,\min(|s|,|s-n|))$ and $2+r/h\le U\le n^2$, except with probability $O_P(U^{-P})$ at a given depth interval all nonzero terms $J_B$ there have
+\begin{equation}\label{localbounds}
+                   |z_0|_r\le\Log(U),\qquad J_B\le\Log(U).
+\end{equation}
+Here and in this assertion the projected position of $ne$ is zero. Intervals outside $[-4h,n+4h]$ contribute negligibly at $n$. For every fixed $p$ the sum of $\E J_B^p$ at this depth interval is bounded by $\Log(2+r/h)$.
+\end{lemma}
+
+
+\begin{proof}
+Use Section~\ref{geometry} near the nearer endpoint, including motion at $h$. This puts all possible visited blocks in a list of size polynomial in $U$, since $r/h\le U$. The number visited on one sample is at most $\Log(U)$ by motion at $h$. For each replacement, repair on the chord between levels $s\pm 3h$. Use an endpoint of the whole trip instead if the level is outside the trip or within $h$ of that endpoint. If there is no contact with $B$ the increase vanishes. Otherwise the depth of the repair is comparable to $h$, also when both endpoints are used. The old excess and the new chord excess are bounded by $A_h\Log(U)$ by Section~\ref{geometry} in the ordinary fields, with a union over the polynomial list. Progress permits the unchanged pieces. Summation over dyadic $U$ with sufficient accuracy proves the moment bound. The last exceptional contribution is negligible by the finite ball and cap.
+\end{proof}
+
+We prove the following comparison. The constants in it need not be explicit.
+\begin{proposition}\label{comp}
+Take $b$ a sufficiently large fixed power of eight so that
+\[
+           \tht_l\ge2\tht_{bl},\qquad A_{bl}^2\ge 2A_l^2
+\]
+for large $l$. Write $l_i=n b^{-i}$ down to $l_i\ge n^{1/2}$, $V_i=A_{l_i}^2$, $t_i=c_*\tht_{l_i}$, $S_i=S(l_i)$. For suitable choices of $B_1,m,c_*$ there is $C$ such that
+\begin{equation}\label{compare}
+ S_k\le C V_k+
+   C\sum_{1\le i<k}2^{i-k}\, t_i\dev(t_i)
+       +\frac18\sum_{1\le i<k}2^{i-k} S_i .
+\end{equation}
+\end{proposition}
+
+Here is the implication for decorrelation. Let $C_i=\cev(t_i)$. For $i\ge1$ we have $t_i\dev(t_i)\le2(C_{i-1}-C_i)$ by monotonicity of $\dev$. For $k=0$ the moment bound in Lemma~\ref{tail} gives $S_0\le C V_0$. Multiply~\eqref{compare} by $u^k$ and sum up to the last index $N$, with $u>1$ close to one. The term in $V_k$ sums to $O(V_0)$ and the last sum costs at most a quarter of $\sum u^k S_k$. Use
+\[
+       \sum_{i=1}^{N}u^i(C_{i-1}-C_i)
+               \le u C_0+(u-1)\sum_{i=1}^{N} u^i S_i
+\]
+by~\eqref{block}. Choose $u-1$ small to absorb the latter term. Thus $C_k\le S_k\le C u^{-k}V_0$. By~\eqref{noisegrowth} and the choice of the last index, for $\tht_n\le t\le1$,
+\begin{equation}\label{firstpower}
+                 \cev(t)\le C A_n^2(t/\tht_n)^{-c}.
+\end{equation}
+Indeed use the largest $k$ with $t_k\le t$. At the last index $t/\tht_n$ is bounded by a fixed power of $n$ and $N\asymp\log n$. Transfer to the projected or unprojected observable by~\eqref{cap} and the bounded comparison in Section~1, decreasing $c$. For $t>1$ use the exponential decay from~\eqref{anov}. It remains to prove Proposition~\ref{comp}.
+
+
+\section{Two fast crossings}\label{forcing}
+
+Fix a center $(s,z_0)$ and a length $H=l_i$ with $20H<s<n-20H$. In this section use local depth $(g-s)/H$, position measured from $z_0$ in the frame at $H$, and excess divided by $A_H$. We take centers well inside the large ball. Consider the strip of depths $[1,8]$ and two anchors on levels $2,6$ within a fixed position bound $D_0$. Let
+\[
+  D=\{3\le\text{depth}\le5,\ \text{position norm}\le B_1\}.
+\]
+Use edges with both endpoints in $D$. Take $B_1$ sufficiently large. Our reference chord has prescribed endpoints $x_0,y_0$ at position zero and depths $3.15,4.85$, rounded. A larger position bound $M$ on the strip will eventually be very large compared with $B_1,D_0$. A contact with $D$ refers to an endpoint of an edge used in $D$.
+
+\begin{lemma}\label{force}
+Fix an arbitrarily small constant $\eta_0>0$. There is a test of a single field, using only the strip at position norm at most $M$, whose failure probability is at most $\eta_0$. It has the following property.
+
+Suppose two fields pass the test. In each, suppose a walk within one excess unit of the minimum has anchors $u,v$ as above. Its part from $u$ to $v$ stays in the indicated strip and position range, and its remaining parts avoid $D$. Replace the data in $D$ by a fresh pair at rate $t_i=c_*\tht_H$. With probability at least $p_*>0$ one of the following holds, allowing also failure of ordinary progress in either new field.
+\begin{enumerate}
+\item Both new selected paths visit $D$, and one reaches position norm greater than $M$ at some depth in $[1,8]$.
+\item At least $cH$ edges within one ordinary step of $D$ are available for the two new minima.
+\end{enumerate}
+The constants $c_*,p_*,c$ are strictly positive and independent of $M$ sufficiently large. One can choose $B_1$ before $D_0$.
+\end{lemma}
+
+The order of choices in the last assertion is useful. The test error $\eta_0$ is fixed first. The anchor bound $D_0$ can be enlarged after fixing $B_1$, before choosing the saving and the rate.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[xscale=1.27,yscale=.73,font=\small]
+\fill[shell] (3,-2.14) rectangle(5,2.14);
+\foreach \x in {2,6}\draw[level,dashed](\x,-2.4)--(\x,2.4);
+\foreach \x in {3.5,4.5}\filldraw[draw=level,fill=white] (\x-.075,-.87)rectangle(\x+.075,.87);
+\draw[very thick,outward] (1,1.3)..controls(1.4,1.2)and(1.8,1.25)..(2,1.3)..controls(2.6,1.5)and(3,1.4)..(3.5,.36)..controls(3.84,-.36)and(4.14,.28)..(4.5,-.35)..controls(5,-1.23)and(5.5,-1.52)..(6,-1.2)..controls(6.6,-.9)and(6.5,-.55)..(7,-.6);
+\draw[very thick,inward] (3.15,0)..controls(3.33,-.1)and(3.42,.14)..(3.5,.36)..controls(3.84,-.36)and(4.14,.28)..(4.5,-.35)..controls(4.65,-.56)and(4.7,-.1)..(4.85,0);
+\foreach \x/\y/\s in {2/1.3/u,6/-1.2/v,3.15/0/x_0,4.85/0/y_0}{\fill (\x,\y)circle(1.65pt);}
+\node[above]at(2,1.3){$u$};
+\node[below]at(6,-1.2){$v$};
+\node[left]at(3.15,0){$x_0$};
+\node[right]at(4.85,0){$y_0$};
+\node at (4,1.72){$D$};
+\foreach \x in {1,2,3,4,5,6,7}\node at (\x,-2.76){$\x$};
+\end{tikzpicture}
+\caption{The reference chord lies entirely in the renewed region. Meetings in two small cylinders force a long route to use the middle of the chord. The comparison between the two environments will be made on these prescribed chords.}
+\end{figure}
+
+\subsection{The crossing test}
+
+We use the two thresholds of~\cite[\S4.2]{Ri} at the absolute length $H$. Here is the precise form. Put small disjoint cylinders at depths $3.5$ and $4.5$, within position norm one. In either cylinder $V$ there is a decreasing event of probability $p\ge p_0>0$ giving a path entirely in $V$ with excess at most $-G$. For a fixed $\epsilon_0>0$, any sufficiently small fixed $\zeta_0>0$ and arbitrarily large fixed $G_0$, the saving can be taken in $[G_0,C G_0]$. Take copies related by a lattice translation up to rounding. The two errors below together have ordinary probability at most $\eta_1 p$ for any prescribed small $\eta_1>0$. Take simple portions between contacts of $V$ satisfying progress, so staying in a small depth neighborhood of the cylinder.
+\begin{enumerate}
+\item Some such portion has excess below $-(1+\zeta_0)G$.
+\item Some such portion of excess at most $-(1-\epsilon_0)G$ leaves a fixed enlargement inside $D$, or two such portions are disjoint.
+\end{enumerate}
+For the disjointness test we may test all confined portions in that enlargement. Each error uses only a time strip disjoint from the other cylinder's time strip.
+
+We recall why the error is relative to $p$, even without conditioning on a low crossing. The price selection in~\cite[\S4.2]{Ri} gives for the enlarged cylinder log inverse probabilities at least $(1+c_{\zeta_0})\log(1/p)$ at the higher saving and $\tfrac34\log(1/p)$ at the lower one. For the latter use the van den Berg--Kesten inequality~\cite{GR} for two disjoint paths. The ratio for a spatial exit is arbitrarily small by the motion estimate in the shorter units of that construction. A depth exit is excluded by progress. Increase the fixed subdivision parameter of the construction to make all the ratios as small as needed. Only the fast path estimate, motion and radial power comparisons enter these tests, as in~\cite[Lemma 4.1]{Co}. They apply to our capped law, including atoms. The thresholds are chosen by a finite grid of inequalities with slack as in~\cite{Ri}. The allowed fixed enlargement and depth margins absorb rounding.
+
+\subsection{Tests on the strip}
+
+We specify the test of Lemma~\ref{force}. When testing a connection from one set to another in increasing depth, we require the indicated upper bound on the excess for each pair, using paths in the strip and position range. Constants implicit in small failure probabilities below are chosen to make their sum less than $\eta_0$. We first explain the order of choices for ordinary tests before the conditioning.
+
+\begin{enumerate}
+\item Between the prescribed endpoints and either cylinder, and between the cylinders, use an upper bound $K_0$ for all forward connections on separated depths. Allow all contacts with the small cylinders, first using the fixed larger regions of depths within $.05$ of their centers and position norm at most one. Require also that simple paths between these sets avoiding the cylinder edges, with excess at most $K_0$, stay at position norm at most $B_1/2$. Choose $K_0$ and then $B_1$ sufficiently large by the compact and motion estimates in Section~\ref{geometry}. These choices are independent of $G_0$ and $D_0$. The motion test only uses edges off the two cylinders. It concerns paths in the tested region.
+\item With $D_0$ fixed, choose $K_1\ge K_0$ large. In the original field require upper bounds $K_1$ from the earlier anchor to every contact in $D$ and from every contact to the later anchor. Require a lower bound $-K_1$ on excess from anchor to anchor. These tests are simultaneous for all indicated anchors. For the lower test one may restrict to paths in the strip and position range.
+\item In a fresh filling of $D$ require the bounds of item 1, upper bounds $K_1$ from the first anchor to $x_0$ and from $y_0$ to the second anchor, and the lower bound $-K_1$ on excess of any simple portion between contacts in $D$ avoiding the edges of the two cylinders. Here too the portion stays in the strip and position range. Require that the conditional failure probability given the data outside $D$ is at most $1/100$ for the union of these tests.
+\item Choose $\zeta_0$ small compared with $\epsilon_0$, then $G_0$ large compared with $K_1/\epsilon_0$. For each of the two cylinders require the conditional probability of the two errors in the crossing test to be at most $p/1000$, again given the exterior of $D$. In this test count only portions within the strip and position range.
+\end{enumerate}
+
+The first item is needed in the fresh filling. We may include it in the old field as well. The compact estimates and progress give arbitrarily small ordinary errors for the first three items before testing conditional probabilities. Lower bounds for portions avoiding edges follow from the unrestricted lower bounds. The choice of $M$ sufficiently large allows all the upper connections within the indicated position range. Ordinary failure probabilities for those tests decrease when $M$ increases. For the last item take $\eta_1$ sufficiently small depending on $\eta_0$. Markov's inequality for conditional probabilities now gives the claimed error for the single-field test. All its data are within the stated strip and range. In particular its probability estimate is unchanged if the field is extended independently beyond this region.
+
+
+\subsection{Comparison of the two new routes}
+
+\begin{proof}[Proof of Lemma~\ref{force}]
+Use independent ordinary extensions of the new pair outside $D$, coupled at rate $t_i$, to select the two reference chords. Thus their full data have the paired product law. Condition just on the two low crossings in the \emph{first} new filling of $D$, an event of probability $p^2$. The following properties hold together with conditional probability at least $1/2$, for $c_*$ small enough.
+
+\begin{enumerate}
+\item All upper connections and lower bounds on portions avoiding the cylinder edges in item 3 hold in the two actual new fields. So do the motion tests in item 1. The analogous tests for the two extensions hold without the strip or position restriction, using just the prescribed chord and its possible contacts for the connection estimates.
+\item The crossing tests have no errors in either actual field in the indicated region, or in the extensions without the position restriction.
+\item In the extensions the two reference costs differ by at most one in our units and the two selected reference chords have the common edges or bypasses of Lemma~\ref{opps} on the interval $[3.85,4.15]$. They satisfy progress.
+\end{enumerate}
+
+For item 1, upper connection probabilities can only improve under the conditioning. Indeed the conditional probability of an increasing event of the second filling is increasing as a function of the first filling under independent replacement. Apply positive association to the first filling. The lower and motion tests there use no cylinder edges and are independent of the conditioning. For item 2 use the conditional error bound for each of the two single fields. A test for one cylinder is independent of the first filling in the other cylinder. Thus conditioning costs only a factor $1/p$, also for the second field. The same calculation works in the extensions, using the ordinary error bound. For item 3 one can pay the whole factor $1/p^2$. Use Lemmas~\ref{pert} and~\ref{opps} with $c_*$ small after fixing $p_0$. Progress in the extensions has negligible error. These estimates give the asserted probability by a union bound.
+
+In the first extension both crossings together with the connections give a trial for the reference chord of excess at most $-2G+3K_0$. The second reference chord therefore has excess at most $-2G+3K_0+1$. Consider either minimizing chord. Its uses of the two cylinders are in order by progress. For each cylinder it uses, cut out the portion between its first and last contacts. The remaining at most three pieces cost at least $-K_1$ each in excess, enlarging $K_1$ for the extensions if needed. No removed piece saves more than $(1+\zeta_0)G$. Thus both are present and each saves at least $(1-\epsilon_0)G$ by the choice of constants. They stay in their enlargements. Each connecting piece is minimizing and has excess at most $K_0$, so stays at position norm at most $B_1/2$. By progress these pieces are in $D$. This proves that each selected reference chord uses only data in $D$.
+
+Now fix either actual field. Write $f$ for its old minimum in excess units and $P$ for the given walk of excess at most $f+1$. Keep its parts up to $u$ and from $v$ and use the new connections and the corresponding reference chord. This gives
+\[
+                        f_{\rm new}\le f-2G+7K_1+2.
+\]
+In particular the new selected path uses $D$. Suppose neither of the ordinary progress errors nor alternative 1 in the lemma occurs. The arc between first and last contacts of $D$ is in the tested region. Its complementary pieces are unchanged. Complete the first with an old connection to $v$ and the suffix of $P$, and complete the second with the prefix of $P$ and an old connection from $u$. Adding the two comparisons against $f$ gives for the sum of the complementary excesses a lower bound
+\[
+                    2f-2K_1-(f+1-\extra(P[u,v])/A_H)
+                                \ge f-3K_1-1 .
+\]
+Here the explicit division is for the original excess convention. Consequently the arc between contacts saves at least $2G-10K_1-3$. Apply the same decomposition as for the reference chord. Both fast portions must be present and both save at least $(1-\epsilon_0)G$.
+
+Each of these portions meets the corresponding one of the reference chord, by the crossing test on the common edges in the enlargement. Between the two meetings the actual path stays in $D$. Indeed the two fast portions stay there, and the intervening portion is optimal, avoids the two cylinders' edges and has excess at most $K_0$ by the upper connections. Use item 1 and progress. Thus the parts between meetings in the reference and actual path agree by consistency, since both are selected even on restricting to $D$. They contain all the indicated central opportunities. This holds in each field. The common opportunities give available edges for the global pair by~\eqref{threshold}. We have proved the lemma with $p_*=p_0^2/2$.
+\end{proof}
+
+
+\section{Finding a scale for the change}\label{marks}
+
+We explain how to choose $H$ and how to keep track of the probability of reaching it. The geometry is the same in each field. Fix $h=l_k$, a block $B$ of center $(s,z_0)$, and
+\[
+           r=\min(s,n-s),\qquad H=l_i,\qquad L=H/h.
+\]
+Use only candidates with $1\le i<k$, $L\ge L_0$ and $H\le r/40$. Here $L_0$ is a sufficiently large constant. We will not need candidates close to the endpoints. All local depths in this section are measured relative to $s$ and positions from $z_0$, unless specified otherwise. Constants in the tests below depend on a desired fixed power $P$. They can be chosen independently of $M$ sufficiently large.
+
+\subsection{The central region}
+
+For this candidate take the three lengths
+\[
+           v=h L^{1/4},\qquad u=h L^{1/3},\qquad q=h L^{1/2}.
+\]
+In this section $q$ denotes a length. Let $Q$ have depths $[-u,u]$ and position ball $\W_u$. As with $D$ take the edges with both endpoints there. Thus $B$ is inside $Q$. We impose the following conditions on a path visiting $B$.
+\begin{enumerate}
+\item It satisfies ordinary progress. Between depths $-v,v$ all positions are bounded by $\Log(L)$ at $v$ and between depths $-q,q$ by $\Log(L)$ at $q$. Include portions between the first crossings, with the same bound, and the same tests with doubled depth range.
+\item At the first visits to $-q,q$ take the two sites as inner anchors. The intervening excess is at least $-A_q\Log(L)$. Require upper bounds $A_q\Log(L)$ for all connections from the earlier inner anchor to contacts in $Q$, from contacts to the later inner anchor and between the two inner anchors. Make the upper tests for all possible inner anchors in the stated position range. Use only a region of depths $[-3q,3q]$ and a sufficiently large logarithmic position ball at $q$. Require the same upper tests with probability at least $99/100$ in an independent renewal of $Q$, conditional on its exterior.
+\item On the positive strip $[H,8H]$, require the test of Lemma~\ref{force}, including the conditional tests there, at center $(s,z_0)$ and scale $H$. The first crossings of $2H,6H$ are within $D_0$ in position units at $H$. The intervening arc stays within the strip and position bound $M$. By progress the parts outside these anchors avoid $D$.
+\end{enumerate}
+Within each item choose the constants in order, first the position bound and then those for the connection estimates. We call $H$ good if the selected path visits $B$, passes these conditions and
+\begin{equation}\label{wt}
+                          J_B\le\Log(L).
+\end{equation}
+The last test includes the independently sampled replacement on $B$.
+
+Write $E_{B,H}$ for the event on the exterior of $Q$ that, in an ordinary filling, the visit and items 1--3 have positive conditional probability. In particular it need not test~\eqref{wt}. Up to a null set this event holds whenever $H$ is good. Its definition does not involve the coupling rate. All tests are measurable, using finite paths in the polynomial ball.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.72cm,>=Latex,font=\small]
+\draw[level,->] (-.7,0)--(12.1,0)node[right]{depth};
+\filldraw[draw=level,fill=shell] (1.05,-1.7)rectangle(4.95,1.7);
+\filldraw[draw=outward,fill=outward!12] (2.35,-.65)rectangle(3.65,.65);
+\foreach \x in {0,6,7.3,11.3}\draw[dashed,level](\x,-1.92)--(\x,1.92);
+\filldraw[draw=level,fill=shell] (8.3,-1.5)rectangle (10.3,1.5);
+\draw[thick,outward](-.6,.6)..controls(1,.36)and(1.7,.1)..(3,-.08)..controls(4.3,-.3)and(5,-1)..(6.1,-.4)..controls(7.5,.4)and(7.8,1.2)..(9.2,.46)..controls(10.3,-.13)and(11.25,.04)..(12,.53);
+\node at (3,1.24){$Q$};
+\node at (3,.32){$B$};
+\node at (9.3,1.05){$D$};
+\foreach \x/\lab in {0/-q,1.05/-u,3/0,4.95/u,6/q,7.3/2H,11.3/6H}
+\node at (\x,-2.36){$\lab$};
+\draw[<->,inward] (1.74,-1.16)--(4.26,-1.16);
+\node[inward,fill=shell,inner sep=1pt]at(3,-1.16){$2v$};
+\end{tikzpicture}
+\caption{The two renewals, with the length ratios compressed. The small scales used to estimate the chance of failure are inside $Q$. After $Q$ is filled again, the old route at the two outer anchors is still competitive. We can then renew $D$ to obtain two meetings.}
+\end{figure}
+
+\begin{lemma}\label{exterior}
+For $t\ge t[h]$ the probability of $E_{B,H}$ in both fields is bounded above by
+\begin{equation}\label{external}
+ C\left(H^{-1}\sum_{a\in D^+}d_a(t_i)
+                 + M^{-m}\E_{t_i}J_{\widehat B}J_{\widehat B}'\right)
+                    +O_P(n^{-P}),
+\end{equation}
+where $D^+$ includes a fixed number of extra lattice steps around $D$, and $\widehat B$ is the block of length $H$ containing the center of $D$. The constant is independent of $M$.
+\end{lemma}
+
+\begin{proof}
+The same single-field indicator occurs twice. By~\eqref{anov} we may increase the probability by moving to rate $t_i\le t[h]$. Given the paired exterior satisfying the two events, take in each field a witnessing old filling separately. Now fill $Q$ with a fresh pair at rate $t_i$. With conditional probability at least $98/100$ the upper tests hold in both. The new fields before conditioning on the exterior events have the ordinary joint law. We may allow an error negligible at $n$ after integration for failure of ordinary progress in either.
+
+In each new field there is a walk within $6A_q\Log(L)$ of the minimum retaining the old path outside the inner anchors. Indeed, if a new minimizer avoids $Q$, the unchanged old problem gives a lower bound and we can connect the anchors directly. Otherwise retain its arc from first to last contact with $Q$. Its two remaining parts are unchanged. Compare their combined excess with that of the corresponding old \emph{outer} parts, up to and after the inner anchors. Complete each new part in the old field to the complementary old anchor. Adding as in Section~\ref{forcing}, the combined excess is at least that of the old outer parts minus $4A_q\Log(L)$, using the old intervening lower bound. Now connect the old outer parts to the retained new arc for at most $2A_q\Log(L)$. This comparison does not require a lower bound on the new arc, which might be very cheap.
+
+By~\eqref{scales} the slack is at most $A_H$ for $L_0$ sufficiently large. The retained arc cannot reach the positive strip by progress. All the tests and witnesses of Lemma~\ref{force} are therefore present for the two fields after filling $Q$. Renew $D$ at rate $t_i$. Again the pair before conditioning has its ordinary law. Use Lemma~\ref{force} and integrate. The probability of the second alternative is at most $C H^{-1}\sum_{a\in D^+}d_a(t_i)$ by~\eqref{threshold}. In the first alternative both paths visit $\widehat B$ in the enlarged sense of Section~\ref{spec}, and one motion is at least $M/2$. Consequently its probability is bounded by the second term in~\eqref{external}, with constant allowed to depend on $m$. The block replacements used to define these last weights can be supplied independently. This proves~\eqref{external}.
+\end{proof}
+
+
+\subsection{Many chances before the last scale}
+
+Here is the probability estimate needed for the choice of $H$. For pairs of visits to $B$ take the \emph{first} common good candidate, in increasing order.
+
+\begin{lemma}\label{first}
+For any prescribed $P$ the choices in the preceding construction can be made so that the following hold uniformly for $M$ sufficiently large. Write $L=H/h$.
+\begin{enumerate}
+\item For $r/h$ large the probability of visits in both fields and no common good candidate is at most $C_P(r/h)^{-P}$, for centers with $|z_0|_r\le\Log(2+r/h)$ as in Lemma~\ref{tail}.
+\item For $L\ge M^{C_2}$ the probability that $H$ is the first common good candidate is at most
+\begin{equation}\label{relative}
+     C_P L^{-P}\PP_t(E_{B,H}\text{ in both fields}).
+\end{equation}
+The exponent $C_2$ depends only on the comparison exponents and the dimension. The constants in the tests can be chosen for any fixed $m$.
+\end{enumerate}
+\end{lemma}
+
+The factor on the right in~\eqref{relative} is essential. We prove it by testing for earlier opportunities on a much smaller part of the trip, where the endpoint problem can be arbitrary.
+
+\begin{proof}
+We first describe the estimates in one field on a window of length comparable to $h Z^{1/4}$, centered at the block, for large $Z$. Consider all minimizing segments between levels at relative depths $\pm h Z^{1/4}$ with both end positions bounded by $\Log(Z)$ in that frame. Impose ordinary progress and a visit at $B$. We need an assertion simultaneous over these segments whenever the portions of interest are on them. We include the independent replacement in $B$. Take candidates $H'$ with
+\begin{equation}\label{band}
+                 Z^\gamma\le H'/h\le Z^{2\gamma},
+                       \qquad 0<\gamma<1/32
+\end{equation}
+on the geometric grid. There are at least $c\log Z$ of them. We show that outside probability $C_P Z^{-P}$ more than three quarters work for every such segment, for all tests that can be read on this window. For~\eqref{wt} it suffices to bound the possible increase by a trial retaining the outside portions.
+
+\paragraph{The logarithmic bounds.}
+Section~\ref{geometry} gives motion and absolute excess down to $h$ with logarithmic bounds at $Z$, with negligible error at $Z$. This proves item 1 defining goodness at every candidate in~\eqref{band} since $\log Z$ and $\log(H'/h)$ are comparable. The same argument gives the intervening lower bounds in item 2. Use~\eqref{chords} for the upper tests there. Minimizers for these connections have logarithmic motion and stay in the indicated region by progress. Increase the logarithmic position range for the connections after fixing the possible anchor ranges. The conditional test for renewal has the same accuracy by Markov's inequality in the ordinary window, since it is a test of the exterior of the corresponding smaller central region. There are only $O(\log Z)$ candidates. For~\eqref{wt} use the local trial from the proof of Lemma~\ref{tail}, on faces $s\pm3h$ and simultaneously for all the possible crossing sites, in the field with $B$ replaced. The motion bound also gives $M_B^m\le\Log(Z)$. None of these estimates counts individual lattice sites in the logarithmic position boxes.
+
+\paragraph{Bounded anchors.}
+For clarity we give details of the frequency estimate for item 3. Use strips of relative depths $[l,8l]$ with $l$ running through successive powers of eight times $h$, starting sufficiently far above $3h$. Include the initial piece from the visit to the first face in a separate strip. Use the independent coefficients of~\cite[Lemma 3.2]{Co} for chord errors, with center $z_0$, including intermediate faces $2l,6l$. The estimate is~\eqref{chords} with $\Log(L)$ replaced by
+\[
+        U_j\log(2+|x-z_0|_l+|y-z_0|_l)^C,\qquad
+                  \PP(U_j>w)\le C\exp(-c w^c)
+\]
+in strip $j$. For clarity, $|x-z_0|_l$ means the norm of the relative \emph{position}. Obtaining independent coefficients costs only a negligible error at $n$. Move the sites a logarithmic number of steps into the strip and test connecting costs on strip edges. Progress on the original chords and the moved chords bounds the difference by $\Log(n)$ in original time. The estimates hold for all consecutive faces, or a subdivision by either or both additional faces. Use strips half open in depth, including for all auxiliary tests. We may start at a fixed large multiple of $h$ to fit all possible visits in the initial box with room to spare. Choose the last full face at a fixed fraction of the window length.
+
+Fix a candidate $H'$ at index $j_0$. Suppose
+\begin{equation}\label{coeff}
+                         U_j\le K_2 8^{\zeta|j-j_0|}
+\end{equation}
+throughout, with small $\zeta>0$. Then both anchor positions at $2H',6H'$ are bounded by $C(1+K_2)^C$ at $H'$. This is the descent of~\cite[Proposition 3.3]{Co} or~\cite[\S5]{Gr}. Here are details accounting for the initial logarithmic bound. For a prefix from a visit to a face at scale $l\ge H'$, cut at all the indicated faces, with sum $S$ of the deterministic excesses on its pieces and direct deterministic excess $D$. Positions on the pieces of scale $a'$ are bounded by $C(1+S/A_{a'})$ there, by subadditivity of $\bb$ and the radial bounds. Increase $\xi$ in~\eqref{chords} slightly to $\xi'<1$ to absorb their logarithms. By~\eqref{scales}, with $\zeta<\sigma(1-\xi')/2$, the total error on the pieces is at most
+\[
+                C K_2(l/H')^\zeta A_l(1+(S/A_l)^{\xi'}).
+\]
+Use straight subdivision at the same levels, rounding to sites, for the matching upper bound with $D$ in place of $S$. The rounding cost $O(\log n)$ is negligible. All slopes are small by progress and rough alignment on the polynomial scales, as in~\cite[\S2.2]{Co}. Absorb the term in $(S-D)^{\xi'}$. Using the deterministic inequality for the previous face of ratio $1/8$ as in Section~\ref{geometry}, the new prefix defect is at most
+\[
+        8^{-b_2}D+C(1+K_2)^C(l/H')^{C\zeta} A_l,\qquad \beta<b_2<1.
+\]
+Use $C\zeta<b_2-\beta$. Iteration absorbs the initial logarithmic factor because the last full face is farther by a power of $Z$. On the final strip use the same sum estimate with both additional faces. This proves the claimed anchor bound.
+
+Each coefficient rules out only a few indices with high probability. More precisely, the number it excludes by~\eqref{coeff} is at most
+\[
+        \big(1+2\zeta^{-1}\log_8^+(U_j/K_2)\big)\Ind_{\{U_j>K_2\}} .
+\]
+The exponential moment of this bound tends to one at any fixed parameter as $K_2$ increases. There are $O(\log Z)$ independent coefficients. Exponential Markov with first the parameter and then $K_2$ sufficiently large makes the chance of losing even a tenth of the candidates at most $C_P Z^{-P}$. Fix $D_0$ accordingly.
+
+\paragraph{The tests on the strips.}
+We may prescribe an arbitrarily small fixed upper bound on the ordinary failure probability in each candidate strip. In addition to Lemma~\ref{force}, test that all minimizing segments between allowed anchors that stay in the strip remain within position bound $M$. The latter test can use an independent extension of the strip. With negligible exception for progress, all optimizing chords in this extension stay in the strip, so its optimal costs agree with the strip costs. The motion bound of Section~\ref{geometry} gives the assertion for $M$ sufficiently large. These tests are independent across the candidate strips. Their number of failures exceeds a tenth of the list with probability at most $C_P Z^{-P}$ by exponential Markov, choosing $\eta_0$ and the other error small after the desired power is specified. The corresponding choices in Lemma~\ref{force} are made once. This proves the window assertion.
+
+
+All logarithmic bounds required in the inner part of the window can be fixed independently of the initial logarithmic constant and power at its ends, for $Z$ sufficiently large. Indeed the range can first be bounded by a fixed polynomial in $Z$, and the bisection estimate down to the scales in~\eqref{band} loses the initial term by a power. Only after these choices need the lower cutoff $L_0$ be fixed.
+
+\paragraph{The two uses of the window.}
+For part 1 use $Z=r/h$. By the endpoint estimate of Section~\ref{geometry} each visiting geodesic satisfies the required bounds at depth distances $h Z^{1/4}$, centered at the visited block, except on a negligible event at $Z$. Use a union bound over the two fields. Since more than three quarters of the same list work for each, at least one candidate works for both. The list lies below $r/40$ and uses only $i\ge1$ for large $Z$.
+
+For part 2 use $Z=L$. Given the paired exterior of $Q$, the inside pair and the fresh replacement on $B$ have their ordinary laws. Extend the interior of $Q$ independently in the two marginal tests, using all the same data within $Q$. For any witness at $H$ its segment between levels $\pm v$ is entirely in $Q$ by item 1 and~\eqref{space}, with a buffer. It is minimizing in the extension as well, outside an error negligible at $L$ uniform for all possible endpoints of the segment. Indeed all minimizing chords between these endpoints in the extension have logarithmic motion at $v$ and stay in $Q$ by progress and~\eqref{space}. A strictly cheaper one would be a cheaper actual segment.
+
+All regions used to test the smaller candidates in~\eqref{band} lie in $Q$, including their position ranges of radius $M$ at $H'$ and all logarithmic enlargements for the central comparisons. Here we use $L\ge M^{C_2}$ with $C_2$ large by~\eqref{space}, taking $M$ above a fixed threshold. The conditional tests are functions only of the data on their specified regions. Thus successes in the extension give successes on the actual path. For~\eqref{wt} the unchanged complementary portions are available by actual progress, and the fresh repair fits in $Q$. We did not have to condition the extension on the chosen segment. The exceptional set for \emph{all} segments in the two extensions has conditional probability at most $C_P L^{-P}$ given the exterior. Except there, any simultaneous witnesses at $H$ admit an earlier common good candidate.
+
+Finally the exterior must be in both events $E_{B,H}$. Integrate the conditional error only over that set. This proves~\eqref{relative}.
+\end{proof}
+
+\section{Summing the comparison}\label{finish}
+
+\begin{proof}[Proof of Proposition~\ref{comp}]
+Fix $k$, $h=l_k$, and a rate $t\ge t[h]$. Work first at one depth interval of the grid. The intervals with center outside $[0,n]$ and those with $r/h$ bounded contribute $O(V_k)$ in total, by Lemma~\ref{tail} and Cauchy--Schwarz. For the other intervals we may keep just the centers with $|z_0|_r\le\Log(2+r/h)$ at a total cost $O(V_k)$. Indeed use the moment bound and the simultaneous tail estimate there with any sufficiently high power. There are at most a fixed power of $2+r/h$ centers per interval left. The contribution with visits but no common good scale is $O(V_k)$ in total as well, by part 1 of Lemma~\ref{first} and the same moment estimates. In each application use a summable inverse power of $r/h$ after counting centers, with at most a constant number of depth intervals for each integer part of $r/h$.
+
+At first common scale $H=l_i$ both weights are at most $\Log(L)$, $L=H/h=b^{k-i}$. Put
+\[
+           w(L)=
+           \begin{cases}
+              1 & L<M^{C_2},\\
+              C_P L^{-P} & L\ge M^{C_2}.
+           \end{cases}
+\]
+Apply~\eqref{relative} in the second range and the exterior inclusion alone in the first. The resulting bound on the contribution, before multiplication by $V_k$, is $\Log(L) w(L)$ times the right side of~\eqref{external}. All additive errors negligible at $n$ are harmless, since there are only polynomially many blocks in the original ball.
+
+For fixed $h,H$, a given edge can lie in $D^+$ for at most $C L^{C_3}$ blocks of length $h$. The same bound holds for the number of blocks mapping to a specified $\widehat B$. Indeed the depth multiplicity is $O(L)$ and the position radii in units at $h$ are $O(L)$ by~\eqref{space}. We may take $C_3=d+1$, independently of all test constants. Thus by summing~\eqref{external} and using $V_k\le C V_i$ we have
+\[
+ S_k\le C V_k+
+     C\sum_{1\le i<k} L^{C_3}\Log(L) w(L)
+                   \big(t_i\dev(t_i)+ M^{-m} S_i\big).
+\]
+Here the constant includes $1/c_*$ and can depend on $m$ but is independent of sufficiently large $M$.
+
+For precision about the choices, take $C_2$ large enough for the positive power margins in the window proof, then $m>C_2(C_3+3)+2$. Take $P$ larger than $C_3+4$ and large enough for the first depth summation. The polynomial count of centers there has an exponent independent of the logarithmic bounds. Choose the test accuracies, anchor constants, saving threshold and $c_*$ as above. Finally take $M$ large. Then the coefficient of $S_i$ is at most $2^{i-k}/8$, since $2^{k-i}\le L$ and every fixed logarithmic power is $o(L)$. The coefficient of $t_i\dev(t_i)$ is bounded by $C(M)2^{i-k}$. This gives~\eqref{compare}. Section~\ref{spec} finishes the proof of Theorem~\ref{noise}.
+\end{proof}
+
+
+\begingroup
+\small
+\begin{thebibliography}{MMM}
+\setlength{\itemsep}{2pt}
+\bibitem{By} \emph{Passage through a percolation cluster}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/81725ab5a86f63fa81a0aead99e951b1d1cb4d8b/papers/bypass-v1/bypass.pdf}{Companion manuscript, version~1}.
+\bibitem{BKS} I.~Benjamini, G.~Kalai and O.~Schramm, \emph{Noise sensitivity of Boolean functions and applications to percolation}, \href{https://arxiv.org/abs/math/9811157}{arXiv:math/9811157}.
+\bibitem{Cha} S.~Chatterjee, \emph{Chaos, concentration, and multiple valleys}, \href{https://arxiv.org/abs/0810.4221}{arXiv:0810.4221}.
+\bibitem{DE} B.~Dembin and D.~Elboim, \emph{Noise sensitivity and variance lower bound for minimal left-right crossing of a square in first-passage percolation}, \href{https://arxiv.org/abs/2505.03211}{arXiv:2505.03211}.
+\bibitem{BSS} R.~Basu, V.~Sidoravicius and A.~Sly, \emph{Rotationally invariant first passage percolation. Breaking the $n/\log n$ variance barrier}, \href{https://arxiv.org/abs/2604.01214}{arXiv:2604.01214}.
+\bibitem{ADS} D.~Ahlberg, M.~Deijfen and M.~Sfragara, \emph{Chaos, concentration and multiple valleys in first-passage percolation}, \href{https://arxiv.org/abs/2302.11367}{arXiv:2302.11367}.
+\bibitem{AHT} D.~Ahlberg, M.~Hillairet and E.~Toropova, \emph{Noise sensitivity in last-passage percolation}, \href{https://arxiv.org/abs/2601.05361}{arXiv:2601.05361}.
+\bibitem{GH} S.~Ganguly and A.~Hammond, \emph{Stability and chaos in dynamical last passage percolation}, \href{https://arxiv.org/abs/2010.05837}{arXiv:2010.05837}.
+\bibitem{CNN} V.~H.~Can, S.~Nakajima and V.~Q.~Nguyen,
+\emph{Lipschitz-continuity of time constant in generalized first-passage percolation},
+\href{https://arxiv.org/abs/2312.03550v2}{arXiv:2312.03550v2}.
+\bibitem{CT} R.~Cerf and M.~Th\'eret,
+\emph{Weak shape theorem in first passage percolation with infinite passage times},
+\href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{J} A.~Jacquet,
+\emph{Geodesics cross any pattern in first-passage percolation without any moment assumption and with possibly infinite passage times},
+\href{https://arxiv.org/abs/2310.04091}{arXiv:2310.04091}.
+\bibitem{Ng} V.~Q.~Nguyen, \emph{Superconcentration and chaos in Bernoulli percolation},
+\href{https://arxiv.org/abs/2602.01036}{arXiv:2602.01036}.
+\bibitem{GR} L.~Goldstein and Y.~Rinott, \emph{Functional van den Berg--Kesten--Reimer inequalities and their duals, with applications}, \href{https://arxiv.org/abs/1508.07267v2}{arXiv:1508.07267v2} (2015), revised version of \href{https://doi.org/10.1007/s10959-007-0068-z}{J.\ Theoret.\ Probab.\ \textbf{20} (2007), 275--293}.
+\bibitem{Sp} \emph{Noise sensitivity and spectral dimension of directed random metrics}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/ec2e245585a1ea31de1322ec00eca3ae7fa691ca/papers/spectrum-v1/spectrum.pdf}{Companion manuscript, version~1}.
+\bibitem{Ar} \emph{Curvature of the limit shape for spread-out edge laws}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/0d48c3679cde3fa4839adea89a1c4948007914cd/papers/arbors-v1/arbors.pdf}{Companion manuscript, version~1}.
+\bibitem{Gr} \emph{Curvature on nested sections of the limit shape in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3ef3d4dc6eff63f73f739bb9833584c9d1472bb/papers/grips-v1/grips.pdf}{Companion manuscript, version~1}.
+\bibitem{Ri} \emph{Lipschitz gradients for the time constant in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/1871793553b009f8b347107f115ccd156ed9533e/papers/rivets-v1/rivets.pdf}{Companion manuscript, version~1}.
+\bibitem{Ba} \emph{Small intervals for passage times and Busemann functions}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/9d1d3fead8c473fa03d36736f5e92082c20fb965/papers/bands-v1/bands.pdf}{Companion manuscript, version~1}.
+\bibitem{Co} \emph{Geodesic rays and Busemann functions in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/dd3af2ab063d45182b5fb525c4413c1efb193201/papers/compass-v1/compass.pdf}{Companion manuscript, version~1}.
+\bibitem{Lo} \emph{Growth of fluctuations between arbitrary distances in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/875a0aea36e776523476d1998986d77df3f5dbfc/papers/locks-v1/locks.pdf}{Companion manuscript, version~1}.
+\bibitem{Me} \emph{Geodesics through a site in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/169d7d546973d68fa1e54bc9b4a12d846129bc8f/papers/meridians-v1/meridians.pdf}{Companion manuscript, version~1}.
+\bibitem{Sk} \emph{Variance and transverse widths in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/71f54e4c5d4e11ddcfc412550a0c4a22e12a0324/papers/skein-v1/skein.pdf}{Companion manuscript, version~1}.
+\bibitem{Ta} \emph{Edges common to all geodesics}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/25bf061914ac3adcfb395ff7618ff2d17a27ff04/papers/tangles-v1/tangles.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

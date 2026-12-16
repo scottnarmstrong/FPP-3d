@@ -2,6 +2,23 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Noise sensitivity and stability of the route
+
+[Tremors v1](papers/tremors-v1/tremors.pdf) · [TeX](papers/tremors-v1/tremors.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+Replace each edge time independently with probability $1-\exp(-t)$. The proposed transition for a trip of length $n$ occurs at $t_n=a(n)^2/n$. The assumptions are usefulness and a supercritical proportion of finite times, in dimension at least three. This uses the shape, fluctuation and meeting arguments of the companion papers, with no density or curvature assumption.
+
+* For $t/t_n$ tending to zero, the mean number of edges on just one of the two consistently selected paths is $o(n)$. Even at ties, the expected number of edges used by every minimizing path in both fields is of order $n$.
+* For $t/t_n$ tending to infinity the correlation of the two passage times tends to zero. Both regimes come with power estimates. Use endpoints projected onto the infinite cluster below a large threshold, or ordinary finite times satisfying the second moment hypothesis on page 2.
+* This addresses [Conjectures 4 and 5 of Ahlberg, Deijfen and Sfragara](https://arxiv.org/pdf/2302.11367#page=9) in the common range of assumptions. The two conjectures concern stability of the paths and decorrelation of the travel times, respectively.
+
+### How to check the proof
+
+* Section 4 compares routes after resampling a layer separated from the observation. The cost estimate is on a grid, while the conclusion is exact equality on a piece of path.
+* Sections 5 and 6 compare block replacements to the derivative of the covariance using two fast crossings. Only the first field is conditioned on their occurrence. Errors for one cylinder are independent of the other crossing.
+* In Section 7 the probability of failing to find a smaller scale is estimated conditionally on the exterior. Section 8 sums the resulting inequalities. Large excursions are charged to the same sum with a small coefficient.
+* [Finite tests](checks/tremors.py) enumerate a network with ties and check the covariance formula, its derivative and the positive form on compulsory and selected edges. They do not verify the probability estimates for long trips.
+
 ## Curvature on a supercritical cluster
 
 [Tapers v1](papers/tapers-v1/tapers.pdf) · [TeX](papers/tapers-v1/tapers.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
