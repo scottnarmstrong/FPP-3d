@@ -1,5 +1,13 @@
 # Lean verification runs
 
+## Signed area and three disjoint paths
+
+The [area results](Area.md) are internal theorems at [94e248a](https://github.com/scottnarmstrong/FPP-3d/tree/94e248a0d58e4e985486acdd6ee32dcb6a825886/lean), Git tree `8724921035ab194209d0f94fe68c8feaca704741`. The [verification log](replay-94e248a.txt) records compilation of the 17 new modules and kernel replay in two batches. All 2,753 earlier modules had unchanged sources, transitive sources and compiled fingerprints. The comparison covered 3,043 archived files.
+
+* The axiom audit checked 10,958 named public declarations. Inspection of the compiled files covered 14,942 entries including private and generated declarations. The tests trace the proofs through the Borel choice, the tilted minima, the reflection, the agreement of paths and the choice of a limiting law with the upper index.
+* All five clients passed kernel replay. The [path example](../../checks/lean/UseArea.lean) checks four conditional upper bounds. The three sealed statements are unchanged.
+* The [external checks](external-94e248a.txt) include the continuum triangle theorem, the index test and the three sealed theorems with their implementations. On the same export, con-ron accepted 84,339 declarations and NanoDa checked 86,662 with no errors. The note below on the built-in treatment of `Lean.Syntax` applies here too. This run used the same toolchain and external compiled dependencies.
+
 ## Existence criteria
 
 The [midpoint and sheet results](Orbit.md) are internal theorems at [0610c64](https://github.com/scottnarmstrong/FPP-3d/tree/0610c643b8d7e8bbca8bddb928f8784aad43e3bc/lean), Git tree `6f69da6f4d1d8a0747d46da486467400abf56231`. The [verification log](replay-0610c64.txt) records a rebuild of all 50 new modules and their kernel replay in four batches. All 2,703 earlier modules had unchanged sources, transitive sources and compiled fingerprints. The comparison covered 3,022 archived files.

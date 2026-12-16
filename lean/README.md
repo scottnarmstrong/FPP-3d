@@ -20,6 +20,8 @@ The estimates do not settle whether $\log a(n,e)/\log n$ converges. The value $7
 
 The [midpoint test](docs/Orbit.md) gives an equivalent question using only mean times. Let $b(n)=2\mathbb E T(0,ne)-\mathbb E T(0,2ne)$. The average of $\log_2(b(2^{j+1})/b(2^j))$ has a limit exactly when the ordinary exponent exists. The [conditional examples](../checks/lean/UseOrbit.lean) show what would establish $7/29$. Both hypotheses remain open.
 
+Three geodesics run from the vertices of a triangle to a common destination at time one. The [signed area identity](docs/Area.md) says that at time $1-h$ the mean signed area of their triangle is exactly $h^2$ times the original area. The [three-path test](FPP3/Area/Index.lean) connects the chance that the three paths remain disjoint to the upper growth index. The stronger powers in the [example](../checks/lean/UseArea.lean) are conditional.
+
 ## Model
 
 The space `IsotropicVariance.Pt 2` is a line times a plane with the Euclidean norm. Passage time is the infimum over rectifiable curves of the arclength integral of $\sigma(f*\mathcal W)$, with $\mathcal W$ white noise. The kernel $f$ is smooth, radial, nonnegative, supported in the unit ball and of positive integral. The response $\sigma$ is bounded above and bounded away from zero, twice continuously differentiable with bounded first and second derivatives, and has derivative everywhere positive or everywhere negative.
@@ -41,7 +43,7 @@ See the [source map](docs/Dependencies.md), [approved statements](docs/Approval.
 
 ## Checking
 
-The [verification record](docs/ReplayHistory.md) explains the [clean baseline](docs/replay-b7a1e5d.txt), the [comparison build](docs/replay-fce5428.txt), the [new modules and their replay](docs/replay-0610c64.txt) and the [independent kernel checks](docs/external-0610c64.txt) of the exported proofs. At [0610c64](https://github.com/scottnarmstrong/FPP-3d/tree/0610c643b8d7e8bbca8bddb928f8784aad43e3bc/lean), 2,753 production modules contain 214,617 source lines, counting blanks and comments. The axiom audit checked 10,886 named public declarations. Their dependencies are contained in `propext`, `Classical.choice` and `Quot.sound`.
+The [verification record](docs/ReplayHistory.md) explains the [clean baseline](docs/replay-b7a1e5d.txt), the [comparison build](docs/replay-fce5428.txt), the [existence criteria](docs/replay-0610c64.txt), the [area proof](docs/replay-94e248a.txt) and the [independent kernel checks](docs/external-94e248a.txt) of the exported proofs. At [94e248a](https://github.com/scottnarmstrong/FPP-3d/tree/94e248a0d58e4e985486acdd6ee32dcb6a825886/lean), 2,770 production modules contain 215,862 source lines, counting blanks and comments. The axiom audit checked 10,958 named public declarations. Their dependencies are contained in `propext`, `Classical.choice` and `Quot.sound`.
 
 The [toolchain](lean-toolchain) and [dependency](lakefile.toml) are pinned. The default `lake build FPP3` includes all three public theorems and their implementations. From the `lean` directory of the full checkout, run
 
