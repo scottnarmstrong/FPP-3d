@@ -58,6 +58,8 @@ Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1
 
 [Theorem B](papers/meridians-v1/meridians.pdf#page=2) gives upper and lower bounds for one cone of directions. [Theorem C](papers/meridians-v1/meridians.pdf#page=2) accounts for ties by bounding the number of sites in the union of minimizing paths with the same endpoints. The proof uses the power modulus of convexity in [Breadth](papers/breadth-v1/breadth.pdf) and the shape and fluctuation comparisons in [Locks](papers/locks-v1/locks.pdf). Whether the boundary has uniformly positive and bounded curvature in three dimensions remains open here.
 
+[Crossroads, Theorems A and B](papers/crossroads-v1/crossroads.pdf#page=2) give a matching estimate in terms of fluctuations. On the cubic lattice let $Z(n)$ be the mean reciprocal variance of the projected passage time over **supporting normals**. The probability of a geodesic through zero with both endpoints outside radius $n$ is comparable to $Z(n)$, between $n^{-2/3-o(1)}$ and $n^{-80000/879999+o(1)}$. The typical distance to such a geodesic is comparable to $Z(n)^{-1/2}$. The proposed proof gives both tails.
+
 [Compass, Theorem A](papers/compass-v1/compass.pdf#page=2) proposes that **any two rays in a prescribed deterministic direction meet infinitely often**, with coalescence for atomless finite edge times. Almost surely there are also directions with disjoint rays. In dimension three they are dense and have Hausdorff dimension at least one and strictly less than two. [Theorems B and C](papers/compass-v1/compass.pdf#page=2) give exact stabilization of passage-time differences in a cone and identify the order of the variance of projected Busemann increments. [Theorem E](papers/compass-v1/compass.pdf#page=18) gives an asymptotic slope for every limiting profile simultaneously.
 
 [Crowns, Theorem A](papers/crowns-v1/crowns.pdf#page=2) proposes one deterministic upper bound on the number of disjoint rays in a direction, valid **simultaneously for all directions** with arbitrary starting sites. In three dimensions every open patch contains a direction with at least three rays with disjoint tails from a given start. For integer-valued finite times there are also directions in every patch with at least three different Busemann functions obtained by following rays. See [Theorems B and C](papers/crowns-v1/crowns.pdf#page=3).
@@ -90,6 +92,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Crossroads v1](papers/crossroads-v1/crossroads.pdf) identifies the distance to the nearest geodesic with two long arms using the fluctuation sizes averaged over normals.
 - [Tangles v1](papers/tangles-v1/tangles.pdf) counts edges common to all minimizers, including rays with the same direction. It gives sharp probabilities for a site to be compulsory.
 - [Bands v1](papers/bands-v1/bands.pdf) bounds the probability that a passage time or several Busemann increments fall into short intervals. It studies roughness of calibrated heights and graphs of their rescaled limits.
 - [Rails v1](papers/rails-v1/rails.pdf) treats a prescribed pair in the midpoint problem, the subtree feeding a single site, and counts of ray prefixes across all directions.
@@ -157,6 +160,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Crossroads v1](papers/crossroads-v1/crossroads.pdf) | [TeX](papers/crossroads-v1/crossroads.tex) · [OTS](papers/crossroads-v1/crossroads.pdf.ots) · [Report](papers/crossroads-v1/report.json) | 2026-12-16 00:55:51 | Pending |
 | [Tangles v1](papers/tangles-v1/tangles.pdf) | [TeX](papers/tangles-v1/tangles.tex) · [OTS](papers/tangles-v1/tangles.pdf.ots) · [Report](papers/tangles-v1/report.json) | 2026-12-16 00:35:20 | Pending |
 | [Bands v1](papers/bands-v1/bands.pdf) | [TeX](papers/bands-v1/bands.tex) · [OTS](papers/bands-v1/bands.pdf.ots) · [Report](papers/bands-v1/report.json) | 2026-12-16 00:07:50 | Pending |
 | [Rails v1](papers/rails-v1/rails.pdf) | [TeX](papers/rails-v1/rails.tex) · [OTS](papers/rails-v1/rails.pdf.ots) · [Report](papers/rails-v1/report.json) | 2026-12-15 23:53:23 | Pending |
@@ -225,6 +229,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+7ddb70e10480f48c2242c880d3bcfb30ff4da5fce1ca9fa24f83be190c6caa85  papers/crossroads-v1/crossroads.pdf
 fa8ab03832f48f72df74d68981f875c103f5b35708bf62c41e7fc7ee15a09735  papers/tangles-v1/tangles.pdf
 590af9258fe0a5221dd6fa63370710578401d44d2ce44dacf9779ea00fbc511c  papers/bands-v1/bands.pdf
 c02111313276d97483b571ea98614699da70d5f855d655d61d1573d42097590e  papers/rails-v1/rails.pdf

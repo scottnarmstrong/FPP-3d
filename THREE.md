@@ -2,6 +2,16 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## The distance to a long geodesic
+
+[Crossroads v1](papers/crossroads-v1/crossroads.pdf) considers the nearest site $D_n$ units from the origin on a geodesic with both endpoints at least $n$ units away from the origin. Put $m=d-1$. At the point of the limit shape with outward unit normal $\omega$, take the standard deviation $A_{e(\omega)}(n)$ of the projected passage time. Define $Z(n)$ by averaging its inverse $m$th power over the sphere of normals. The direction in this average is the contact point of the supporting plane.
+
+[Theorem A](papers/crossroads-v1/crossroads.pdf#page=2) gives $\mathbb P(D_n\le R)\asymp\min\{1,(1+R)^m Z(n)\}$ for all radii, with a power upper tail for $D_n Z(n)^{1/m}$. On the cubic lattice [Theorem B](papers/crossroads-v1/crossroads.pdf#page=2) puts the probability of a visit through zero between $n^{-2/3-o(1)}$ and $n^{-80000/879999+o(1)}$. If the fluctuation exponent exists uniformly, the distance has that same exponent almost surely. A value of $7/29$ would predict a site probability of $n^{-14/29+o(1)}$ in three dimensions. This implication is conditional.
+
+[Theorem C](papers/crossroads-v1/crossroads.pdf#page=7) shows concentration of a weighted count of first crossings in a coordinate plane. [Proposition 4.1](papers/crossroads-v1/crossroads.pdf#page=10) controls what happens to a crossing when a short part of the trip and the environment beyond a tube are resampled. [Lemma 5.1](papers/crossroads-v1/crossroads.pdf#page=16) uses two common sites to isolate the part that may have changed near the crossing. The argument relies on the earlier lattice manuscripts, particularly [Bands](papers/bands-v1/bands.pdf) and [Tangles](papers/tangles-v1/tangles.pdf).
+
+[Finite checks](checks/crossroads.py) cover 98,304 configurations of competing costs, 1,855 pairs of shortest paths with the required meetings, and 512 translation identities. They check finite counting and substitution steps only. The manuscript has no independent review or Lean proof.
+
 ## Edges common to all geodesics
 
 [Tangles v1](papers/tangles-v1/tangles.pdf) concerns useful edge laws with a supercritical proportion of finite times. Fix two endpoints at distance $n$. Given that they are connected, [Theorem A](papers/tangles-v1/tangles.pdf#page=2) gives at least $cn$ edges in the intersection of all their geodesics and at most $Cn$ in the union, with probability at least $1-Cn^{-c}$. Both bounds hold locally on every longitudinal interval of length at least $n^{1-\delta}$. This includes the high probability conclusion proposed after [Nakajima’s Corollary 1](https://arxiv.org/pdf/1709.03647#page=3). The proof uses [Jacquet’s pattern theorem](https://arxiv.org/pdf/2310.04091#page=3).
