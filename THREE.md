@@ -2,6 +2,22 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Curvature with ties and singular edge laws
+
+[Arbors v1](papers/arbors-v1/arbors.pdf) · [TeX](papers/arbors-v1/arbors.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+This extends [Grips](papers/grips-v1/grips.pdf) under the hypotheses on page 1. In addition to usefulness, assume finite moments of every order and a nonzero density component in some finite sum of independent edge times. Page 1 gives an example where a single edge has a singular law and two independent samples suffice.
+
+The proposed conclusion is a locally Lipschitz gradient away from zero and positive principal curvatures almost everywhere, in every dimension at least two. The quadratic upper bound holds in the units of any larger tangent section. In three dimensions the proposed fluctuation powers strictly above $1/22$ and strictly below $1/3$ apply between arbitrary large distances in almost every direction. The result leaves purely arithmetic laws and lower curvature at prescribed directions open.
+
+### How to check the proof
+
+* Section 2 distinguishes errors at the absolute travel distance from errors measured only in the ratio of two distances.
+* Section 3 fixes two sites on a reference winner before the actual edges in a thin central layer are revealed. Two meetings transfer the change in the minimum to the crossing of that fixed pair. Its smoothing estimate uses [Frequencies](papers/frequencies-v1/frequencies.pdf).
+* Section 5 conditions on differences of crossing costs. Translating one common level moves every route by the same amount. This step replaces the lower density estimate in Grips.
+* Sections 6 and 7 restrict near ties to competing crossings each containing a block of edges with a controlled sum density. The cost of the omitted mass is paid in the product formula before dividing by the width of the tie interval. Bounds for triple ties only need to hold at a fixed perturbation.
+* [Finite tests](checks/arbors.py) check the digit example, the product formula for differences and 9,604 examples of the two-meeting identity. They do not verify the probability estimates.
+
 ## Individual masses and short intervals
 
 [Frequencies v1](papers/frequencies-v1/frequencies.pdf) · [TeX](papers/frequencies-v1/frequencies.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
