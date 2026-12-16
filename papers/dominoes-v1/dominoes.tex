@@ -1,0 +1,620 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Changing the edge law in first-passage percolation}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Changing the edge law in first-passage percolation}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\allowdisplaybreaks[1]
+
+\setcounter{tocdepth}{1}
+
+\newtheorem{corollary}[lemma]{Corollary}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Changing the edge law in first-passage percolation\par}
+\end{center}
+\begin{abstract}
+How much faster is travel when the distribution of edge times becomes more variable? For a fixed law of bounded support and bounded density we give a two-sided estimate in terms of the variance gained in a mean-preserving spread. The constants depend only on the dimension and the more variable law. The other law may be discrete or even deterministic. More generally, near any useful law with a supercritical proportion of finite edges, we obtain a Lipschitz bound in a weighted integral of the difference of the distribution functions. The metric induces weak convergence and allows changes in the mass at infinity. The argument counts the edges whose use would change at a given price. It also gives bounds on empirical distributions along geodesics, including a linear upper bound at the bottom of the support. No estimates on fluctuations or regularity of the limit shape are used.
+\end{abstract}
+\tableofcontents
+
+\section{Comparing time constants}
+
+A traveler can avoid a slow edge, so an increase in variability can reduce the asymptotic travel time. The comparison theorem of van den Berg and Kesten~\cite{BK} and its extension by Jacquet~\cite{J} make this principle precise. We ask how large the reduction is. One answer involves only the first two moments, even for arbitrarily small changes and without a positive lower bound on the density.
+
+Take independent times $X_b$ with law $F$ on the unoriented nearest-neighbor edges of $\Z^d$, $d\ge2$. The value $\infty$ closes an edge. Use $F(t)=F([0,t])$ and assume, with $a=\inf\supp F$,
+\begin{equation}\label{use}
+ F([0,\infty))>p_c,\qquad
+ F(\{a\})<\begin{cases}
+     p_c & a=0,\\
+     \vec p_c & a>0.
+ \end{cases}
+\end{equation}
+The thresholds are for bond and oriented bond percolation. The second condition is usefulness. Write $T(x,y)$ for the infimum of path times from $x$ to $y$ and $\mu_F$ for the time constant. Thus for $v\in\Z^d$,
+\[
+ \mu_F(v)=\lim_{j\to\infty} j^{-1}\E T(0^*,(jv)^*),
+\]
+where one projects each site to a nearest site of the infinite cluster of edges of time at most $H$, for fixed sufficiently large $H$. Use lattice distance and lexicographic ties. See Cerf and Th\'eret~\cite{CT} for the construction of this norm. For bounded times we also use $\mu_F$ without~\eqref{use}, defined by the unprojected expectation limit. It exists by subadditivity and extends continuously by the bound on the times, though it may vanish. We write $|v|$ for the maximum norm.
+
+\subsection{Mean-preserving spreads}
+
+Consider two laws on $[0,B]$, with means $m_F,m_G$. Put
+\begin{equation}\label{area}
+ H_{F,G}(t)=\int_0^t (F(s)-G(s))\,ds,\qquad
+ L_{F,G}=H_{F,G}(B)+\int_0^B H_{F,G}(t)\,dt .
+\end{equation}
+Here $H_{F,G}(B)=m_G-m_F$. When the means agree, $H_{F,G}\ge0$ says that $F$ is more variable than $G$ in convex order. We write $X_F,X_G$ for variables of the indicated laws.
+
+\begin{main}\label{convex}
+Fix a law $F$ with bounded density and $B=\sup\supp F<\infty$. For every law $G$ on $[0,B]$ with $H_{F,G}\ge0$ and every $v\in\R^d$, with $0<c\le C<\infty$ depending only on $d,F$,
+\begin{equation}\label{mean}
+ c|v| L_{F,G} \ \le\ \mu_G(v)-\mu_F(v)\ \le\ C|v| L_{F,G}.
+\end{equation}
+In particular if $m_F=m_G$ then
+\begin{equation}\label{var}
+ c'|v|(\Var X_F-\Var X_G)
+ \ \le\ \mu_G(v)-\mu_F(v)\
+ \le\ C'|v|(\Var X_F-\Var X_G).
+\end{equation}
+The lower bounds alone hold more generally if $F$ satisfies~\eqref{use}, has the stated upper endpoint and some convolution power has a nonzero absolutely continuous component.
+\end{main}
+
+Indeed $2\int_0^B H_{F,G}(t)\,dt=\E(B-X_F)^2-\E(B-X_G)^2$. For example, replace $X_F$ by its conditional mean $Y$ given any sub-$\sigma$-field. By conditional Jensen and the variance decomposition, for $F$ of bounded density
+\[
+  \mu_{\mathcal L(Y)}(v)-\mu_F(v)\asymp_{d,F}|v|\,\E(X_F-Y)^2 .
+\]
+In particular rounding a uniform time on $[0,1]$ to the center of one of $k$ equal bins costs order $k^{-2}$ per unit distance. The power is exact.
+
+\subsection{A neighborhood for weak convergence}
+
+Equip $[0,\infty]$ with the compact topology. For $\alpha>0$ put
+\[
+ d_\alpha(F,G)=\int_0^\infty \exp(-\alpha t)|F(t)-G(t)|\,dt.
+\]
+This is the ordinary Wasserstein distance of order one after the change of variable $t\mapsto(1-\exp(-\alpha t))/\alpha$. In particular it metrizes weak convergence, even at laws charging infinity.
+
+\begin{main}\label{weak}
+Each law $\nu$ satisfying~\eqref{use} has a weak neighborhood $\mathcal N$ and constants $\alpha,C>0$ such that, for $F,G\in\mathcal N$,
+\begin{equation}\label{lip}
+              |\mu_G(v)-\mu_F(v)|\le C|v|d_\alpha(F,G).
+\end{equation}
+For each finite $K\le\sup\supp\nu$, one can shrink $\mathcal N$ so that if $F(t)\ge G(t)$ for all $t$, then
+\begin{equation}\label{lower}
+       \mu_G(v)-\mu_F(v)\ge c_K |v|\int_0^K(F(t)-G(t))\,dt .
+\end{equation}
+When the upper endpoint is finite, one can take $K$ slightly larger than that endpoint.
+\end{main}
+
+For example, the error from cutting every time off at $M$ is bounded by $C|v|\exp(-\alpha M)\nu((M,\infty])$ for all large $M$. On a common bounded interval near a law with that upper endpoint, the time difference for stochastically ordered laws is comparable to the difference of the means, uniformly in direction.
+
+Garet, Marchand, Procaccia and Th\'eret~\cite{GMPT} proved continuity in the weak topology, extending earlier results for finite times. Cerf and Dembin~\cite{CD} proved a Lipschitz bound for chemical distance and a comparison using the mass at infinity and uniform distance between conditional quantile functions. For changes in the probability of opening an edge see also Can, Nakajima and Nguyen~\cite{CNN}. Their argument uses a differentiation formula and estimates for random paths. We use both ideas. The metric in~\eqref{lip} allows moving mass between finite times and infinity at a cost that decreases exponentially in the finite time. Our use of patterns imposes the restriction at $\vec p_c$ in~\eqref{use}.
+
+\subsection{What the traveler sees}
+
+Fix distinct sites $x,y$ with $n=|y-x|$. Use only simple paths. Write $\mathcal U$ and $\mathcal I$ for the union and the intersection of the finite minimizing paths from $x$ to $y$. Both are empty off connection. Denote the vertex set of the union by $\mathcal V$. These sets are finite almost surely by the cheap path bound recalled below.
+
+\begin{main}\label{emp}
+Under~\eqref{use}, for every Borel $A\subset[0,\infty)$,
+\begin{align}
+ \E\#\{b\in\mathcal U:X_b\in A\}
+      &\le C\int_A(1+n\exp(-ct))\,dF(t),\label{u}\\
+ \E\#\{b\in\mathcal I:X_b\in A\}
+      &\ge c_K n F(A\cap[0,K])\qquad(n\ge n_K).\label{i}
+\end{align}
+Here $K<\infty$ is arbitrary. Moreover for any fixed finite edge set $Q$ and event $E$ on its times,
+\begin{equation}\label{view}
+ \E\sum_{z\in\mathcal V}{\bf1}\{(X_{z+b})_{b\in Q}\in E\}
+      \le C_Q n\,\PP\{(X_b)_{b\in Q}\in E\}.
+\end{equation}
+\end{main}
+
+In~\eqref{u} the constant term allows a bridge near an endpoint. This term matters, for example, if the only open edge from $x$ is very expensive. Inequality~\eqref{view} holds also for independent identically distributed edge marks from which the times are obtained by a measurable map.
+
+Damron, Hanson, Janjigian, Lam and Shen~\cite{DHJLS} proved exponential suppression of the upper tail and bounds on the number of edges with times in a set. Compare in particular their Propositions 1.3--1.5. In their setting our upper estimate is linear in $F(A)$ also for sets reaching the very bottom of the support. The lower estimate counts edges common to all paths. For linear estimates on the intersection and union see Nakajima~\cite{N}. In~\eqref{view} we allow a test of the whole local environment, without normalizing by a random path length.
+
+\subsection{Method}
+
+Give one edge an arbitrary price. Count it if a geodesic would use it at that price. The expected count as a function of price is a decreasing function. Its integral against the difference of the distribution functions gives a comparison of the two models after averaging along the segment of laws. Its rate of decrease controls the effect of a spread.
+
+Two difficulties arise. A free edge need not be available in the original environment. We compensate for charging it the ordinary price by finding other edges nearby where a change is profitable. Conversely, to show that many decisions change at prices in a short interval, we place two routes in competition and force a traveler to use one of them. Their difference in cost can be made to have a density bounded below even at prices in gaps of the original support.
+
+The proof develops local changes and path counts used in~\cite{By,Ta,Tr}. We give all the arguments needed here from published inputs. In particular we need neither convergence of empirical measures nor any hypothesis about the shape apart from the definition of the time constant.
+
+\section{A measure of switching prices}\label{price}
+
+Let $U_b$ be the minimum cost of a path from $x$ to $y$ through $b$, setting its price to zero, and $V_b$ the minimum cost when $b$ is forbidden. We allow infinity in these definitions. Neither quantity uses $X_b$. At price $t<\infty$ the minimum is
+\begin{equation}\label{two}
+                    \min\{U_b+t,V_b\}.
+\end{equation}
+Define a measure $R_F$ on $[0,\infty]$, suppressing $x,y$, by
+\[
+ R_F(A)=\sum_b\PP\{U_b<\infty,\ V_b-U_b\in A\}.
+\]
+Thus we count only nonnegative switching prices. Write
+\[
+ D_F(t)=R_F([t,\infty]),\qquad D_F^-(t)=R_F((t,\infty]).
+\]
+For a set $A$ of finite times, the expectations on the left of~\eqref{u} and~\eqref{i} equal $\int_A D_F\,dF$ and $\int_A D_F^-\,dF$, respectively. This follows by conditioning on the other edges in~\eqref{two}, including equality for the union. At a tie, both minima are attained when finite.
+
+Here are the estimates on $R_F$ we will prove. For a law $\nu$ satisfying~\eqref{use} call $F=\nu$ the original law. We also consider laws $F$ in a weak neighborhood of $\nu$ supported on $[0,M]$, with arbitrary $M\ge1$. We call these the bounded laws. In estimates for the original law set $m=1$. For the bounded laws use $m=1+M$. The notation distinguishes two estimates even when the original law has bounded support. Constants and neighborhoods may depend on $\nu,d$.
+
+\begin{proposition}\label{profile}
+For both classes of laws, with a sufficiently small neighborhood, the following hold.
+\begin{enumerate}
+\item For $0\le t<\infty$,
+\begin{equation}\label{tail}
+       D_F(t)\le C(n+m^2)\exp(-ct)+C m^d .
+\end{equation}
+For an interval $I$ in $[0,\infty)$ of length $s$,
+\begin{equation}\label{rate}
+ R_F(I)\le C(n+m^2)\sup_{u\in\R}F([u,u+s]).
+\end{equation}
+More generally, if $W\ge0$ is bounded and measurable on $\R$,
+\begin{equation}\label{weighted}
+ \int_{[0,\infty)}W(t)\,R_F(dt)
+ \le C(n+m^2)\sup_{u\in\R,\ \sigma=\pm1}
+              \int_{[0,\infty)} W(u+\sigma t)\,dF(t).
+\end{equation}
+\item Given $K$ as in Theorem~\ref{weak}, after shrinking the neighborhood,
+\begin{equation}\label{surv}
+                D_F^-(K)\ge c_K n\qquad(n\ge C_K m^2).
+\end{equation}
+\item Suppose some convolution power of the finite part of $\nu$ has a nonzero absolutely continuous component. Fix $\beta>0$ and a finite $K\le\sup\supp\nu$. After shrinking the neighborhood, for $F\ge\beta\nu$ as measures and $n\ge C_{K,\beta}m^2$,
+\begin{equation}\label{dens}
+              R_F(dt)\ \ge\ c_{K,\beta} n\,dt
+                              \quad\text{on }[0,K].
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+The domination in the last part can be restricted to a compact interval of finite times used for the construction. In particular no bounded law has to dominate mass at infinity. We will need this part only for an original law of bounded support.
+
+\subsection{Comparison by interpolation}
+
+We first deduce the two time constant estimates. For bounded laws $F,G$ satisfying~\eqref{use}, supported on $[0,M]$, put $F_s=(1-s)F+sG$. All these laws satisfy~\eqref{use}. In fact the minimum of the two lower endpoints governs each interior mixture. Write $T_F$ for a passage time with law $F$ on the edges. Then
+\begin{equation}\label{russo}
+ \E T_G(x,y)-\E T_F(x,y)
+   =\int_0^1\int_0^M (F(t)-G(t))D_{F_s}(t)\,dt\,ds .
+\end{equation}
+To see this in a finite box, differentiate the product measure one edge at a time. For that edge integrate~\eqref{two} against $dG-dF$. On $[0,M]$ the slope is one up to the switching price and zero thereafter. If there is no path through the edge its contribution is zero. This proves~\eqref{russo} in the box.
+
+Use increasing boxes around $x$ containing a shortest lattice path. At any price in $[0,M]$ the optimal cost is at most $dMn$. The probability that a given remote edge can enter an optimum at price zero decays exponentially in its distance once the distance exceeds $C Mn$. Indeed restoring the actual edge time increases the cost by at most $M$, so the cheap path bound of Section~\ref{patterns} applies uniformly in $s$. This bound also proves that the finite constrained minima in~\eqref{two} are attained in a large enough box almost surely. Dominated convergence proves~\eqref{russo} on the lattice. Equivalently, writing $H=H_{F,G}$ with $B=M$, the right hand side is
+\begin{equation}\label{russo2}
+              \int_0^1\int_{[0,\infty]} H(r\wedge M)\,R_{F_s}(dr)\,ds .
+\end{equation}
+This form follows by changing the order of integration and handles all atoms.
+
+\begin{proof}[Proof of Theorem~\ref{weak} given Proposition~\ref{profile}]
+Take a smaller convex weak neighborhood so that capping its laws at any sufficiently large $M$ leaves their mixtures in the neighborhood of the proposition. This is possible by uniform convergence of the cap maps to the identity on the compactified line. Condition~\eqref{use} is open there. Indeed one can bound the mass below a point slightly above $a$ by a number strictly below the relevant threshold. When $a>0$, also bound the mass near zero by a number below $p_c$, and ensure that the new lower endpoint is below the chosen point. The supercriticality condition is open as well.
+
+Apply~\eqref{russo} to the two capped laws with $x=0,y=jv$ and $0\ne v\in\Z^d$. Divide by $j$ and let $j$ tend to infinity with $M$ fixed. The terms involving $m$ alone in~\eqref{tail} disappear. Since the distribution functions below $M$ were unchanged, this gives~\eqref{lip} for the capped time constants with the original right hand side. For the ordered case use~\eqref{surv} up to $K$ with $M>K$. Let $M$ tend to infinity by~\cite[Theorem 1.5]{GMPT}. Homogeneity and continuity in $v$ give both bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{convex} given Proposition~\ref{profile}]
+Write $H=H_{F,G}$, extended by zero to the left of 0 and by the constant $H(B)$ to the right of $B$. Two points about interpolation will be useful. First, even if $G$ fails~\eqref{use}, expected passage times cannot decrease as $s$ increases. Indeed~\eqref{russo2} on any finite box has nonnegative integrand on the whole segment. Pass to increasing boxes using the deterministic bound $dBn$. Second, there is $s_0\in(0,1/2)$ depending just on $F,d$ such that all mixtures up to $s_0$ are in the neighborhoods of parts two and three of the proposition for $\nu=F$, $K=B$, $\beta=1/2$. This works for every $G$.
+
+For the lower bound compare $F$ to $F_{s_0}$ using~\eqref{russo2}, equivalently integrating over $0\le s\le s_0$ with the original $H$. For large $n$ we have $D^-_{F_s}(B)\ge cn$ and $R_{F_s}(dt)\ge cn\,dt$ on $[0,B]$ throughout this range. This gives a difference of at least $cnL_{F,G}$ in expected times, hence the lower bound after passage to the limit.
+
+Now suppose $F$ has density bounded by $D$. For the upper bound we need only consider $G$ in a small convex weak neighborhood of $F$. Indeed on the complement, among laws on $[0,B]$ with $H\ge0$, the integral of $H$ is bounded below by a positive constant depending on $F$ and the neighborhood. Otherwise compactness gives a limiting $G$ with $H$ identically zero, hence $G=F$. Here $H(t)=\E(t-X_F)_+-\E(t-X_G)_+$ varies continuously under weak convergence. The trivial upper bound $dB|v|$ suffices on this complement.
+
+In the neighborhood,~\eqref{weighted} is uniform along the segment. We claim that for $u\in\R$ and $\sigma=\pm1$,
+\begin{equation}\label{shifted}
+ \int H(u+\sigma t)\,dF_s(t)\le H(B)+3D\int_0^B H(t)\,dt .
+\end{equation}
+This holds for $F$ in place of $F_s$ with $D$ in place of $3D$. For $G$ use the distributional identity $H''=dF-dG$. Since $H''\le D\,dt$, at any differentiability point $x$ we have
+\[
+  0\le H(y)\le H(x)+H'(x)(y-x)+\tfrac12D(y-x)^2
+                  \qquad(y\in\R).
+\]
+Minimizing gives $|H'|^2\le2DH$ almost everywhere. In particular for $J(t)=H(u+\sigma t)$, integration by parts on the line gives
+\[
+  \int J\,dG=\int J\,dF+\int J'(t)H'(t)\,dt
+       \le \int J\,dF+\|H'\|_2^2
+       \le \int J\,dF+2D\int_0^B H(t)\,dt .
+\]
+The derivative $H'$ has bounded variation and compact support, so this also accounts for possible endpoint atoms. This proves~\eqref{shifted}. Apply~\eqref{weighted} and then~\eqref{russo2} to obtain the upper bound. In the bounded model every $V_b$ is finite since $d\ge2$.
+\end{proof}
+
+Theorem~\ref{emp} apart from~\eqref{view} follows at once from~\eqref{tail} and~\eqref{surv} for the original law. If its upper endpoint is smaller than the $K$ of~\eqref{i}, use that endpoint in~\eqref{surv}.
+
+\section{Patterns at a fixed scale}\label{patterns}
+
+We collect estimates with the uniformity needed for interpolation. Balls and diameters use the maximum norm. We use $c,C$ for positive constants which can change from line to line. All probabilities in the neighborhood estimates, including~\eqref{payrare} below, refer to the current law $F$.
+
+\subsection{Access and length}
+
+Work with independent uniform variables on $[0,1]$ and the quantile construction. An edge is $q$-open if its variable is at most $q$. Write $\mathcal C_q$ for the infinite $q$-open cluster. Choose
+\[
+             p_c<p_0<q<p=\nu([0,\infty))\le1
+\]
+with $q$ sufficiently close to $p$. There is a fixed $H<\infty$ such that $q$-open edges have cost at most $H$ throughout a weak neighborhood. We use the following facts.
+
+\begin{enumerate}
+\item The probability of a simple path from a specified site with length at least $l$ and cost at most $c_0 l$ is at most $C\exp(-c_0 l)$, uniformly in the neighborhood. Indeed the times dominate a fixed positive multiple of a zero-one law with mass below $p_c$ at zero. Apply Kesten's bound, as in~\cite[Lemma A.2]{J}. This proves existence and finiteness of the set of minimizing paths whenever there is a finite competitor, also after changing finitely many times. For the latter assertion one may split a long path at the changed edges, using the bound from their endpoints as well as the initial site.
+\item A ball of radius $l$ misses $\mathcal C_q$ with probability at most $C\exp(-cl)$. Two points at distance at most $l$ connected by $q$-open edges can be joined in at most $Cl$ such steps, with failure probability at most $C\exp(-cl)$ for a prescribed pair. See~\cite{AP} and~\cite[Lemmas 3.1--3.2]{CNN}.
+\item For $q\le r\le1$ with $r-q\le\delta_0(p_0)$, except with probability $C\exp(-cl)$ a box of radius $l$ has a $q$-open crossing cluster and every $r$-open path in the box of diameter at least $l/2$ meets that cluster. Here a crossing cluster connects opposite faces in all coordinate directions. We use the crossing estimate and~\cite[Lemma B.1]{CNN} at equal scales. Choose $q$ so that this holds up to $r=p$ with room to spare if $p<1$.
+\end{enumerate}
+
+In the last assertion the cluster is in $\mathcal C_q$ except with probability $C\exp(-cl)$. Indeed a point of $\mathcal C_q$ within $l/4$ of the center supplies a path to the boundary. This also proves that the probability a specified site belongs to a finite $q$-cluster of radius at least $l$ is bounded by $C\exp(-cl)$. These statements remain valid with any fixed finite number of prescribed edges deleted at level $q$, at a cost of at most $(1-q)^{-1}$ per deletion, by conditioning. For statements involving a higher level one uses the conditional uniform variables on the deleted edges.
+
+\begin{lemma}\label{length}
+For either class of laws, with $m$ as in Section~\ref{price},
+\begin{equation}\label{long}
+ \PP\{\text{some geodesic from $x$ to $y$ has length at least }l\}
+       \le C\exp(-c l^{1/d})\qquad (l\ge C(n+m^2)).
+\end{equation}
+For a bounded law $T(x,y)\le C n$ except with probability $C\exp(-c\sqrt n)$ when $n\ge C m^2$.
+\end{lemma}
+\begin{proof}
+For bounded laws go to sites of $\mathcal C_q$ within $\sqrt l$ of the endpoints, paying at most $C M\sqrt l$. Join them at cost at most $CH(n+\sqrt l)$. The failure probabilities are at most $C\exp(-c\sqrt l)$ by the preceding estimates, taking a union bound over possible sites. For $l\ge C(n+m^2)$ this cost is less than $c_0 l$ by choosing $C$ large. The cheap path bound proves~\eqref{long}. Taking $l=n$ in the construction gives the last assertion.
+
+For the original law, finite edges are $p$-open. Let $R=\lfloor\eta l^{1/d}\rfloor$ with small fixed $\eta$. At each endpoint use the first portion of a proposed geodesic up to exit from the ball of radius $R$. Simplicity ensures that each such portion uses at most $l/4$ steps. With failure probability at most $C\exp(-cR)$ both portions meet $\mathcal C_q$ by the third fact above. The intervening arc has cost at most $CH(n+R)$ by the second fact and a union bound. Its length is at least $l/2$, which the first fact excludes except with the stated probability, again taking a union bound over the possible starting sites.
+\end{proof}
+
+\subsection{Counting rare visits}
+
+We give a short version of the greedy path estimate used below. Related estimates appear in~\cite{Ma,CNN}. Call a site marked by an event on edges within distance $r\ge1$ of the site, of probability at most $u$. Different sites may use different rules. Auxiliary independent fields are allowed. On paths from a fixed point of at most $l\ge1$ steps let $Z$ be the maximum number of distinct marked sites visited with pairwise distances greater than $2r+2$. Then for $1\le j\le l+1$,
+\begin{equation}\label{list}
+     \PP(Z\ge j)\le \left(\frac{Cl}{j}\right)^{dj}u^j,\qquad
+     \E Z^2\le C\big((lu^{1/d})^2+lu^{1/d}\big).
+\end{equation}
+Indeed, list the $j$ sites in order of first visit. Their integer increments starting from the fixed point have total absolute coordinate sum at most $l$. Counting the $dj$ absolute values by stars and bars and then their signs gives the first bound by independence. For the second, sum the tail above a large multiple of $lu^{1/d}$ as a geometric series. When $lu^{1/d}$ is small the series starting at one is $O(lu^{1/d})$. The total number of distinct marked sites on any one path is at most $Cr^dZ$ by maximal packing. The same proof covers edges, represented by the smaller endpoint and an axis.
+
+In particular on a measurably selected geodesic from $x$ to $y$, counting zero off connection, the expected number of marked sites or edges is at most
+\begin{equation}\label{count}
+                C r^d(n+m^2)u^{1/(2d)}.
+\end{equation}
+Use~\eqref{list} first at length $l_0=\lceil C(n+m^2)\rceil$ and then at $2^j l_0$, $j\ge1$, multiplying the second moment bound after taking square roots by the square root of the probability in~\eqref{long} at $2^{j-1}l_0$. No independence between the path and the marks is required.
+
+\subsection{Open patterns}
+
+A pattern specifies two boundary sites of a fixed rectangular lattice box and an event on its internal edges. A path takes it at a translate if it contains both specified sites with the arc between them in the box and the event holds. We use events open in the product topology, with positive probability for $\nu$, guaranteeing a finite internal connection. We choose the sites on faces with distinct outward normals. These are valid patterns in the sense of~\cite[Definition 1.2]{J}. Jacquet's theorem~\cite[Theorem 1.5]{J} bounds by $C\exp(-cl)$ the probability that a pair at distance $l$ has a geodesic with fewer than $cl$ occurrences. We need some care when the law varies. In particular a law close to one with closed edges can open them at a large finite price.
+
+\begin{lemma}\label{block}
+Fix such a pattern and $A<\infty$. For all sufficiently large $k$ the following event at $z$ has probability smaller than any prescribed inverse power of $k$ for the original law. There is a simple arc starting at $z$ of $k$ steps and cost at most $Ak$, minimizing between its endpoints within $B(z,C_A k)$, which does not take the pattern. The event is closed and depends only on the indicated ball for $k$ large.
+\end{lemma}
+\begin{proof}
+Choose $C_A$ so large that a path leaving the ball cannot cost at most $Ak$ except with exponentially small probability by the cheap path bound. We can then use global geodesics. Except with probability $C k^d\exp(-ck^{1/d})$ their other endpoint is at distance at least $ck$ by Lemma~\ref{length}. Apply Jacquet's theorem and sum over endpoints. For closedness, there are only finitely many candidate arcs. The cost and all competitor costs on this finite graph are continuous with values in $[0,\infty]$. Taking the pattern along a given arc is an open event. All translates needed fit in the ball.
+\end{proof}
+
+Fix $P>2d^2+4d$ and then $k$ large. By weak convergence, after shrinking the neighborhood the probability in Lemma~\ref{block} is at most $k^{-P}$. Call a site with this event bad. If a simple path of length at most $l$ from a fixed point has at least $\eta l/k$ distinct bad sites, it visits at least $c_A\eta l/k^d$ separated bad sites. For each fixed $\eta>0$ the probability of such a path is at most $C\exp(-cl)$ by~\eqref{list}, taking $k$ sufficiently large. Constants can depend on this fixed $k$. The same estimate applies when the list is restricted to bad sites with testing balls disjoint from a given set of edges. In that case the event of existence of the list, with the travel budget on the increments, uses no variables in the given set.
+
+\begin{corollary}\label{often}
+For the original law the expected number of occurrences on a selected geodesic, zero off connection, is at least $cn$ for large $n$. For bounded laws this holds in a neighborhood for $n\ge C m^2$.
+\end{corollary}
+\begin{proof}
+For the original law use Jacquet's theorem and the positive lower bound $\PP(0\in\mathcal C_q)^2$ on the probability of connection by positive association. For bounded laws split a selected path into successive arcs of $k$ steps. Except with probability tending uniformly to zero it has length between $n$ and $C n$ and cost at most $C n$. Choose $A$ large so at least $n/(2k)$ complete arcs have cost at most $Ak$. By the separated list estimate with $l=\lceil Cn\rceil$, at least $n/(4k)$ of these take the pattern except with exponentially small probability. Each translate can occur in at most a bounded number of these arcs by simplicity.
+\end{proof}
+
+\section{Paying for a local change}\label{pay}
+
+An edge would be used at price zero in many more environments than at its usual price. To count these environments we need to raise its price. We will lower the cost elsewhere on the path by a strictly larger amount.
+
+\subsection{Places to save}
+
+For some $\delta>0$ the interval $[0,a+\delta]$, where now $a=\inf\supp\nu$, has mass bounded below throughout the neighborhood. A step of cost greater than $a+4\delta$ gives an opportunity to save at least $\delta$ by redrawing that edge in the interval. If $\nu$ has two distinct finite support points, choose $\delta$ so that a finite weight greater than $a+4\delta$ has positive probability. A one-edge pattern, with time in a finite open interval above this threshold, then gives such an opportunity.
+
+There is one other case. If the only finite time is $a$, then $a>0$ and there is positive mass at infinity by~\eqref{use}. Use also three consecutive sides of a unit square of times in $(a-\delta,a+\delta)$ with the fourth of time greater than $5a$. This is an open pattern with the endpoints of the fourth side as terminals. For small $\delta$ a minimizing arc taking the pattern must follow the three sides. Redrawing the fourth side in $[0,a+\delta]$ gives a shortcut saving at least $\delta$. One can take a box of thickness zero in unused coordinates, or require all its additional edges to have time greater than $5a$. The one-edge pattern above can likewise use a unit cube, with adjacent terminals and all times in a narrow interval around the chosen high support point.
+
+We use the following local consequence. Let $Q_z$ be a translate of a fixed finite set of edges near $z$. Fix an integer $J$. Suppose a simple path has an arc of $l$ steps starting within a fixed distance of $z$, with all subarcs minimizing against competitors outside $Q_z$ and all its own steps outside $Q_z$. There is an event $B(z,l)$, using only edges outside $Q_z$ within distance $Cl$ of $z$, of probability at most $C\exp(-cl)$, such that outside this event the arc supplies $J$ opportunities with disjoint portions and distinct edges to redraw, all outside $Q_z$.
+
+Indeed divide the arc into successive blocks of the fixed length $k$ of Lemma~\ref{block}, taking $A=a+4\delta$. Discard blocks whose testing balls touch $Q_z$. There are at most a fixed number by simplicity. Every remaining block either contains a high step, contains the pattern, or starts at a bad site. An opportunity can be collected from each of the first two kinds. A bounded number of conflicts per chosen opportunity suffices to account for shared vertices or edges, since all portions have bounded size and the path is simple. If the collection fails, there must for large $l$ be at least $l/(2k)$ bad starts with testing balls disjoint from $Q_z$. Take the separated list event of Section~\ref{patterns} for these starts. For small $l$ use the sure event.
+
+We will also apply this conclusion when the path is minimizing after arbitrary changes on $Q_z$ and the arc itself can use edges in $Q_z$. The same proof works, discarding the blocks whose testing balls touch $Q_z$. In particular no condition on the original variables in $Q_z$ enters the exceptional event.
+
+\subsection{A counting lemma}
+
+Use an index at each $z$, with a bounded number of types there. Let $Q_z$ have one of finitely many fixed shapes as above. In the following lemma events may test the entire field. A price change is always to a nonnegative value, possibly zero. We use $n,m$ as before.
+
+\begin{lemma}\label{charge}
+Suppose a nonnegative measurable variable $Y_z$ has the following properties, with $E_z=\{Y_z>0\}$. An indicator is allowed.
+\begin{enumerate}
+\item On $E_z$ some change of the prices on $Q_z$ gives a finite geodesic $P$ from $x$ to $y$ passing within a fixed distance of $z$. Its changed cost is at most the original $T(x,y)$.
+\item Conditionally on the variables off $Q_z$ the expectation of $Y_z$ is at most $p_*$.
+\end{enumerate}
+Then
+\begin{equation}\label{paynormal}
+                     \sum_z\E Y_z\le C(n+m^2)p_* .
+\end{equation}
+If $E_z$ also requires an event $A_z$ of probability at most $u$ using only variables off $Q_z$ within radius $L\ge1$ about $z$, then
+\begin{equation}\label{payrare}
+       \sum_z\E Y_z\le C(n+m^2)p_* (1+L)^C u^c .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the proof with $A_z$, allowing $A_z$ sure and $L=1$. Fix one type. Choose $J$ so that $J\delta>|Q_z|(a+\delta)$. Let $l_z$ be the largest dyadic integer no greater than half the larger distance of $z$ to the two endpoints. For $z$ within a fixed bounded distance of both endpoints use the conditional bound directly. Otherwise a witnessing path has a portion starting near $z$ and extending at least $l_z$ steps toward one endpoint.
+
+Use the first dyadic length $k=1,2,4,\dots,l_z$ for which $B(z,k)$ fails. If there is none then $B(z,l_z)$ holds. This case costs at most
+\[
+           C p_* \sum_z\min\{u,C\exp(-cl_z)\}\le C p_* u^{1/2}
+\]
+by conditioning off $Q_z$ and summing about $x$. Otherwise every witnessing portion supplies $J$ opportunities by scale $k$. For $k>1$ we also have $B(z,k/2)$. Use the sure event in place of this last test at $k=1$.
+
+Let $f_1,\ldots,f_J$ be the edges to redraw. All are within $Ck$ of $z$ and outside $Q_z$. Use an independent copy of the field and exchange the entries on
+\[
+                      Q_z\cup\{f_1,\ldots,f_J\}.
+\]
+Demand that all incoming times be in $[0,a+\delta]$. This has probability bounded below independently of the witness. The new path, using the shortcuts where specified, costs strictly less than the old distance. Indeed the total increase on $Q_z$, measured from the witness prices, is at most $|Q_z|(a+\delta)$. Erasure of loops can only help. Thus in the new main field a fixed selection of an ordinary minimizing path must use at least one changed edge $g$. If the old distance was infinite, the same conclusion follows from the new finite connection.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.72cm,>=Latex]
+ \foreach \h in {0,-2.35}{
+  \foreach \i in {0,...,9}{\draw[shell,thin] (\i,\h-.4)--(\i,\h+1.35);}
+  \foreach \j in {0,1}{\draw[shell,thin] (-.25,\h+\j)--(9.25,\h+\j);}
+  \filldraw[fill=shell,draw=outward,rounded corners=3pt] (1.63,\h-.29) rectangle (3.31,\h+.32);
+ }
+ \draw[thick,outward] (0,0)--(5,0)--(5,1)--(6,1)--(6,0)--(9,0);
+ \draw[inward,densely dashed,very thick] (5,0)--(6,0);
+ \draw[inward,very thick] (7,0)--(8,0);
+ \draw[very thick,outward] (2,0)--(3,0);
+ \draw[thick,outward] (0,-2.35)--(9,-2.35);
+ \foreach \x in {2,5,7}{\draw[inward,very thick] (\x,-2.35)--(\x+1,-2.35);}
+ \node[above,outward] at (2.5,.36) {$Q_z$};
+ \node[below,inward] at (5.5,0) {$f_1$};
+ \node[below,inward] at (7.5,0) {$f_2$};
+ \node[left,level] at (-.35,.2) {Witness};
+ \node[left,level] at (-.35,-2.15) {Trial};
+ \draw[->,level] (9.5,-.05) to[bend left=22] (9.5,-2.24);
+\end{tikzpicture}
+\caption{A shortcut and a decrease on a used edge pay for redrawing a whole neighborhood. An output geodesic must visit a changed edge, even if it takes a different route from the trial path.}\label{swapfigure}
+\end{figure}
+
+For clarity, fix the label $(z,k,f_1,\dots,f_J)$ before making the exchange. This map preserves the product law of the two fields. Given the output main field and all auxiliary entries off $Q_z$, the input field off $Q_z$ is known. The input entries on $Q_z$ are still independent and fresh. Thus the conditional expectation of the input weight $Y_z$ is at most $p_*$, even if it used variables far from $z$. The input tests $A_z,B(z,k/2)$ are known in this conditioning. They can be read by restoring just the entries at the $f_i$ from the auxiliary field. The selected output path uses only the main field.
+
+For a given $g,k$ there are at most $C k^C$ possible labels. Mark $g$ if for one of them the two restored tests hold. This is a local event of radius $C(k+L)$ in the product field, with probability at most
+\[
+            \min\{1,C k^C\min(u,C\exp(-ck))\}.
+\]
+The bound at $k=1$ is obtained by adjusting $C$. Sum over the labels, paying at most their polynomial multiplicity at each marked $g$ on the selected output path. By~\eqref{count} the contribution is bounded by
+\[
+     C p_*(n+m^2)
+         \sum_{k\ {\rm dyadic}} k^C(k+L)^d
+                       u^{1/(4d)}\exp(-c k).
+\]
+We used $\min(u,v)\le\sqrt{uv}$. This proves~\eqref{payrare}. All unions here are over discrete labels. Equivalently, on each input with a success, the union of acceptable incoming draws has probability at least the fixed cost of one choice, and the sum over labels bounds that union from above.
+\end{proof}
+
+\subsection{Three applications}
+
+Use the original law and let $E_z$ require a visit to $z$ and the specified event on the translated neighborhood. No change of prices is needed for the witness. The conditional bound is the original probability of the local test. Lemma~\ref{charge} gives~\eqref{view}. Exchanging whole marks proves the marked version.
+
+For either class give edge $b$ price zero. The test $U_b<\infty$, $U_b\le V_b$ has the required witness with $Q_z=\{b\}$, using the smaller endpoint of $b$ and its axis as index. Take $p_*=1$. Thus
+\begin{equation}\label{free}
+                         D_F(0)\le C(n+m^2).
+\end{equation}
+
+Finally suppose $U_b<\infty$ and $V_b-U_b\in I\subset[0,\infty)$ with $I$ a finite interval. Take paths attaining $U_b,V_b$. At a vertex of $b$ at least one other incident edge $f$ belongs to exactly one path, since the symmetric difference has even degrees. Use separate tests for the finitely many choices of $f$. Conditional on the field off $Q_z=\{b,f\}$, split each of the minima $U_b,V_b$ according to use or avoidance of $f$. The cost among paths using $f$ is a fixed constant plus $X_f$ and that among paths avoiding it is fixed. On the specified test $X_f$ is finite and the difference is one of two constants plus or minus $X_f$. Its conditional probability of lying in $I$ with this choice of $f$ is at most $2\sup_u F([u,u+|I|])$. A witness is the path for $U_b$ with $b$ free. Lemma~\ref{charge} gives~\eqref{rate}. The interval for $X_f$ in this argument can depend on the entire field off $\{b,f\}$. More generally weight the test of finite nonnegative switching price by $W(V_b-U_b)$. For a given $f$ its conditional expectation is bounded by twice the supremum in~\eqref{weighted}. The same lemma gives~\eqref{weighted}.
+
+\section{An expensive edge}\label{high}
+
+We prove~\eqref{tail}. A geodesic using a very expensive edge in its interior must make a long excursion away from a cluster of cheap edges. For the original law all finite paths meet that cluster frequently. A nearby bounded law can open edges at very high prices. We need the stronger assertion that a long path missing the cluster pays many high prices. It is important that the evidence for an exceptional excursion can be read locally.
+
+\subsection{Opening a few more edges}
+
+Keep the choices $p_0,q,p,H$ of Section~\ref{patterns}. If $p<1$, choose
+\[
+           p<r<r'<1,\qquad r'-q\le\delta_0(p_0).
+\]
+If $p=1$ use $r=r'=1$. In a box of radius $l$, with failure probability $C\exp(-cl)$, there is a $q$-crossing cluster and every path of diameter at least $l/2$ missing it has at least $\eta l$ edges which are not $r$-open. Here $\eta>0$ is fixed.
+
+To prove this when $r<1$, expose the $q$- and $r$-open indicators. If there is a counterexample take one by a fixed rule, also choosing a missed crossing cluster. Increasing the level from $r$ to $r'$ opens each missing edge independently with probability $\rho=(r'-r)/(1-r)$. Thus with conditional probability at least $\rho^{\eta l}$ we have a counterexample to the crossing estimate of Section~\ref{patterns} at $r'$. Choose $\eta$ so small that division by this factor leaves exponential decay. Existence of a crossing cluster has the same error bound. At $r=1$ the original estimate suffices. One may require the assertion for every crossing cluster by the same argument.
+
+Choose $H'$ sufficiently large, after fixing $\eta$. For the bounded laws, shrink the weak neighborhood so that
+\begin{equation}\label{highcut}
+                         F([0,H'])\le r .
+\end{equation}
+This is possible since $\nu([0,H'])\le p$. Thus an edge which is not $r$-open has time greater than $H'$. This order of choosing the constants permits $H'/H$ to be as large as needed.
+
+\subsection{The end portions}
+
+Fix $b$ with smaller endpoint $z$. In the tests that follow delete $b$ from the $q$-open percolation and denote the resulting infinite cluster by $\mathcal C$. We can generate a separate conditional uniform variable on $(q,1]$ for $b$ in the percolation tests, leaving its price arbitrary. All probability bounds of Section~\ref{patterns} and the preceding paragraph still hold up to the factor $(1-q)^{-1}$. In counting failures of $r$-openness along a path we may always charge one for $b$. Equivalently declare $b$ missing at both levels. The bad event for paths with few missing edges is then a subset of the bad event under the conditional coupling. This convention makes all these tests functions of the field off $b$.
+
+Set $k=\min\{|z-x|,|z-y|\}$. On $\{U_b<\infty,\ U_b+t\le V_b\}$ choose an optimizer through $b$ at price $t$. Except on an event of probability at most
+\begin{equation}\label{end}
+                          C\exp(-ck/m)
+\end{equation}
+the optimizer has a contact with $\mathcal C$ on each side, allowing the two ends of $b$ as contacts. The exceptional event need not be local. For the original law the two portions from the ends of $b$ are finite-edge paths off $b$. Each reaches distance at least $k-1$ from its start. The crossing property at $p$ proves the assertion.
+
+For a bounded law consider either side in its entirety, with endpoints $w$ at one end of $b$ and $v$ one of $x,y$. Put $l=|v-w|\ge k-1$. We can assume $l\ge C m$, since otherwise~\eqref{end} is immediate with a larger constant. Its cost is at most $C_1 H l$ except with probability $C\exp(-c l/m)$, taking $H\ge1$. Indeed the two specified sites can be connected to $\mathcal C$ within distance $C l/m$ and the two contacts joined in at most $Cl$ open steps. A shortest lattice connection can avoid $b$ at a cost of two extra steps. The first and last pieces thus cost at most $C M(l/m+1)$, using the cap. The estimate for the open steps holds for all candidate contacts by a union bound with error $C l^{2d}\exp(-cl)$. This gives the stated comparison by optimality of the portion. Take $H'$ so large that $C_1 H/H'<\eta/4$. The arc inside the box about $w$ up to first distance $l$ has fewer than $\eta l$ missing edges by~\eqref{highcut}. It meets $\mathcal C$ by the preceding crossing argument and the estimate placing the crossing cluster in $\mathcal C$. This proves~\eqref{end}.
+
+\subsection{Local evidence in the middle}
+
+We state explicitly the localization used here. At each integer scale $l$ sufficiently large and all centers within $4l$ of $z$, the following assertions hold outside a union of events indexed by $j=0,1,\ldots$, each measurable off $b$ within distance $C 2^j l$ of $z$, of probability at most $C\exp(-c2^j l)$.
+\begin{enumerate}
+\item All pairs in $\mathcal C$ within $4l$ of $z$ have a $q$-open connection of at most $C_2 l$ steps.
+\item In a box of radius $\lfloor l/8\rfloor$ at any such center, each path of diameter at least half the radius with fewer than $\eta\lfloor l/8\rfloor$ missing edges meets $\mathcal C$.
+\end{enumerate}
+For the second assertion use the local crossing test. For the first require a short connection whenever two sites have $q$-open arms of length $l$ in distance. This is a local test with exponentially small failure probability by the chemical distance bound and the finite cluster bound. For the second assertion it remains to exclude a large finite cluster containing the crossing. A site with finite cluster of radius at least $l/10$ has, at a dyadic multiple of $l/10$, an arm to that radius and none to four times the radius. These are local events with the stated probabilities. Taking the union over possible sites costs only a polynomial factor in $l$. This proves the localization, with constants adjusted for integer roundings.
+
+Assume $t$ is large and let $l_0=\lfloor t/(2C_2 H)\rfloor$. Between the closest two contacts on either side of $b$ found above, consider the least scale $l=2^i l_0$, $i\ge0$, such that the whole intervening segment lies in the ball of radius $l$ about $z$. If the first assertion at $l$ holds, its cost is at most $C_2 H l$, so $l>l_0$ since it costs at least $t$. The segment must reach distance greater than $l/2$ from $z$. Its interior avoids $\mathcal C$. There is therefore an interior portion reaching distance $\lfloor l/8\rfloor$ from its own start in the box of this radius, for all large $l$. One may use the end of $b$ on the side reaching farthest, stopping well before the contact. In the bounded law the total number of missing edges on the segment is at most
+\[
+                            1+C_2 H l/H',
+\]
+and in the original law it is at most one. Choose $H'$ larger if necessary. The second assertion now gives a contradiction.
+
+We have proved that, apart from~\eqref{end}, use of $b$ at price $t$ requires one of the local exceptional events with radius $C 2^{i+j}l_0$. Apply~\eqref{payrare} with $Q_z=\{b\}$, $p_*=1$, and the free path as witness, since use at $t$ implies use at zero. Sum over $i,j\ge0$ to obtain $C(n+m^2)\exp(-ct)$. The sum of~\eqref{end} over $b$ is at most $C m^d$. For bounded $t$ use~\eqref{free}. This proves~\eqref{tail}.
+
+\section{Forcing a decision}\label{forcing}
+
+We turn to lower bounds. The device we use twice is to start with a pattern on an actual geodesic. A local change then forces every optimizer to pass through the portion where the decision is made.
+
+\subsection{Compulsory at a prescribed price}
+
+We prove~\eqref{surv}. Suppose first that $\sup\supp\nu=\infty$, including the case of mass at infinity. Fix a positive finite support point $h$. In a rectangle of width one and height $j$ prescribe a detour from one bottom corner to the other up the left side, across and down the right. Give these $2j+1$ edges times in a small interval about $h$ so that their total is greater than $K$. Give all other internal edges times greater than the largest possible total on the detour. The two bottom corners can be taken on the left and right faces. This open pattern has positive probability if $j$ is chosen sufficiently large. On taking it, a geodesic follows the detour. Changing only the bottom edge $b$ to price $K$ decreases the time strictly. Every optimizer must then use $b$, so $U_b+K<V_b$. Each translate specifies a different $b$. Corollary~\ref{often} proves the claim.
+
+Now let $B=\sup\supp\nu<\infty$. There is $h<B$ with $\nu([0,h))>0$. Choose $\epsilon>0$ small compared with $B-h$ and $B$. In the box
+\[
+                        [-1,4]\times[-1,1]^{d-1}
+\]
+prescribe all times in $(B-\epsilon,B+\epsilon)$ and take terminals on the axis at $-1,4$. A path taking this pattern traverses the five axial steps since $7(B-\epsilon)>5(B+\epsilon)$. Let $b$ be the central step from 1 to 2. Redraw the two flanking edges from 0 to 1 and 2 to 3 with independent times less than $h$ and put $b$ at price $B+\epsilon$. Each saving on a flank is greater than $2\epsilon$, the largest possible increase on $b$. Any new optimizer must use both flanks, since the trial path gets both savings and a path missing one cannot gain enough.
+
+Consequently it visits both inner sites 1 and 2. Every path between these sites avoiding $b$ has to leave the pair $\{0,1\}$ and enter the pair $\{2,3\}$ by two distinct guarded edges. All such edges have their times prescribed by the box. Since $2(B-\epsilon)>B+\epsilon$, the segment must use $b$. This holds even if one of the new flank times is zero.
+
+For each translate the original occurrence and successful independent draws have probability at least a fixed multiple of the occurrence probability. Exchanging the two flank entries with the auxiliary entries preserves the product law. In the output, the test $U_b+B+\epsilon<V_b$ does not use the value of $b$. Summing over translates and using Corollary~\ref{often} proves~\eqref{surv} up to $K=B+\epsilon$. All open intervals used for the successful draws have positive probability uniformly in a neighborhood.
+
+\subsection{An interval of switching prices}
+
+We prove~\eqref{dens}. Two routes around a rectangle will have the same cost at a random price $t$ of one edge $b$. We give the construction in detail since the lower bound is with respect to Lebesgue measure, including where the law of an edge may have no mass at all.
+
+\paragraph{A block of times.}
+Write $B=\sup\supp\nu$, allowing infinity. There is a compact interval $[u,v]\subset(0,B)$ and $k\ge1$ such that
+\begin{equation}\label{smooth}
+ \big(\nu|_{[u,v]}\big)^{*k}(ds)
+       \ge c\,{\bf1}_{[k(w-\delta),k(w+\delta)]}(s)\,ds,
+                 \qquad 0<u\le w\le v<B .
+\end{equation}
+Indeed, first remove atoms at 0 and, for finite $B$, at $B$. If every convolution of the remainder were singular, adding back finitely many atoms could only give a singular measure in each power. Exhaust the open interval by compact subintervals, using the same countable union argument. In a power with a nonzero density component keep a bounded nonzero subdensity of bounded support. Its convolution with itself is continuous, nonnegative and has positive integral. This gives~\eqref{smooth}. The width $\delta$ may be decreased at will.
+
+Choose positive finite support points $h_-<h<B$ in the interior $(0,B)$. These exist by the convolution hypothesis. We use times close to $h$ on long straight approach paths, lowering some to times close to $h_-$. Choose $v_0$ with $\max(v,h)<v_0<B$ and a finite $g<B$ with
+\begin{equation}\label{guard}
+                    g>v_0,\qquad 2g>K+v_0.
+\end{equation}
+Choose $\delta$ in~\eqref{smooth} much smaller than $g-v_0$.
+
+\paragraph{A rectangle.}
+Let $L=kq+1$ for a large integer $q$, and split $L=N_1+N_2$ with $|N_1-N_2|\le1$. In the first two coordinate directions use the two boundary routes $P_1,P_2$ from $a_0=(0,0)$ to $a_1=(N_1,N_2)$, each of length $L$. Choose an edge $b$ on $P_1$ and a corresponding edge on $P_2$, say the last edge of each. On the first $kq$ edges of each route impose $q$ successive blocks as in~\eqref{smooth}, each time in $[u,v]$ and each block sum in the indicated interval. Require the remaining edge of $P_2$ to have time in $[u,v]$. Write
+\begin{equation}\label{alpha}
+        t=\text{cost of }P_2-\text{cost of }P_1\setminus\{b\}.
+\end{equation}
+For independent draws from $F\ge\beta\nu$ the probability of these restrictions and $t\in I$ is at least $c|I|$ for every Borel $I\subset(0,K]$, where $|I|$ here denotes Lebesgue measure. Indeed the difference of the two sums of blocks has a subdensity bounded below on $[-v,K]$ when $2kq\delta>K+v+1$. Convolve the $q$ copies of the interval densities in~\eqref{smooth} and their reflections, with the appropriate factors of $\beta$. The result is continuous and strictly positive inside the sum interval. The last edge of $P_2$ only translates the requested range by a number in $[u,v]$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=1cm,>=Latex]
+ \fill[shell!57] (-3.82,-.63) rectangle (7.82,3.38);
+ \draw[level] (-3.82,-.63) rectangle (7.82,3.38);
+ \draw[outward,line width=1.6pt] (0,0)--(4,0)--(4,2.7);
+ \draw[inward,line width=1.6pt] (0,0)--(0,2.7)--(4,2.7);
+ \draw[very thick] (-3.82,0)--(0,0) (4,2.7)--(7.82,2.7);
+ \foreach \i/\j in {-1.85/0,4.35/2.7}{
+   \draw[white,line width=5pt] (\i,\j)--++(1.5,0);
+   \draw[level,line width=3pt] (\i,\j)--++(1.5,0);
+   \foreach \a in {0,.5,1,1.5}{\fill (\i+\a,\j) circle(1.4pt);}
+ }
+ \draw[white,line width=5pt] (4,1.92)--(4,2.63);
+ \draw[outward,densely dashed,very thick] (4,1.92)--(4,2.63);
+ \node[right,outward] at (4.02,2.18) {$b$};
+ \node[below] at (0,0) {$a_0$};
+ \node[above] at (4,2.7) {$a_1$};
+ \node[above,outward] at (2,0) {$P_1$};
+ \node[below,inward] at (2,2.7) {$P_2$};
+ \node[above] at (-1.1,.12) {\small lowered};
+ \node[below] at (5.1,2.56) {\small lowered};
+ \node[level] at (-2.62,2.54) {\small guards};
+ \node[level] at (6.56,.14) {\small guards};
+\end{tikzpicture}
+\caption{Two equal-length routes. Savings on each approach force a visit on that side. The approach paths continue to the boundary through a buffer, depicted here with its width reduced.}\label{figrect}
+\end{figure}
+
+\paragraph{Preventing shortcuts.}
+Extend a straight horizontal approach left from $a_0$ and another right from $a_1$. Call the two approaches and the rectangle boundary the network. Every edge in a surrounding box off this network has time greater than $g$. Approach times are positive and at most $v_0$. With the above draws, set the price of $b$ to $t\in(0,K]$. On the network define a function by accumulated time from the left terminal. It agrees at the end of the two routes by~\eqref{alpha}. We claim that every path within the box between network sites costs at least the absolute difference of these values.
+
+It suffices to check portions that leave the network and next return to it. Between sites on the same side or adjacent sides of the rectangle there is a boundary walk of length the lattice distance $j$. For $j\ge2$ its cost is at most
+\[
+                jv_0+(K-v_0)_+ < jg
+\]
+by~\eqref{guard}. For $j=1$ the network already contains the edge and any alternative uses at least three steps. For points on opposite sides, the value at a point reached after $i$ steps from $a_0$ differs from its value at $a_0$ plus $iw$ by at most
+\[
+                      \delta L+2kv+K+v .
+\]
+This follows by summing complete blocks and including the last incomplete block and possible exceptional step. The difference of the two indices is at most the lattice distance $j$, since the index is the sum of the two coordinates. Now $j\ge (L-1)/2$. The value difference is therefore less than $jg$ by choosing $\delta$ sufficiently small and then $q$ sufficiently large. For approach sites the same bounds follow by going through the adjoining corner, since the horizontal approach length adds to the lattice distance. For a single step from an approach to a corner the edge is on the network. These estimates prove the claim by splitting at successive visits to network sites.
+
+\paragraph{Forcing both approaches.}
+We now specify the original pattern. On all network edges, including $b$, prescribe times in a sufficiently narrow open interval about $h$. All other internal edges are guards of time greater than $g$. The terminals are the ends of the approach paths on opposite faces of the box. Every taking of the pattern uses both full approaches and one of the routes. Indeed these walks have minimum lattice length. At constant network time $h$ any longer internal walk or any minimum-length walk using a guard costs strictly more. This persists for a narrow enough interval once the finite box has been fixed.
+
+On each approach lower the first $J$ edges next to its corner by redrawing near $h_-$, so each saving is at least $(h-h_-)/2$. Independently redraw the two routes except $b$ as in~\eqref{alpha}. At price $t$ the absolute change from all rectangle edges on any simple path is at most $C_3 L$, where $C_3$ depends only on the fixed price and time bounds. Choose $J(h-h_-)/2>2C_3 L$. The old optimizer with its route repriced gains both groups of savings, up to loss $C_3 L$. Any path missing one group can gain at most the other group plus $C_3 L$. Thus every new optimizer must visit an edge of each lowered group.
+
+To finish specifying the box, extend the unaltered part of each approach by $S$ steps to the terminal, and put the other faces at distance at least $S$ from the rectangle. Take $S$ large after $J,L$. Every edge in the box off the rectangle has time bounded below by a fixed positive number before and after the change. To reach the boundary from a lowered edge one has to take at least $S-1$ steps off the rectangle. The cost of this exceeds the network cost between any two lowered edges for large $S$. A minimizing portion between visits to the two groups therefore stays in the box. The order of choices is consistent since the original interval about $h$ can be narrowed last.
+
+Take such a portion of a new optimizer. The preceding network comparison shows that it may be replaced by the corresponding approach pieces and either route, with the same optimal cost. Each replacement gives a simple geodesic. Indeed a repeated vertex would create a loop containing a positive edge of the replacement, contradicting optimality after erasure. In the route avoiding $b$ the rest of the optimizer cannot already contain $b$, by the same argument applied to the other replacement. Thus the global switching price is exactly $t$.
+
+For each translate, start with the original occurrence and exchange the indicated edges with auxiliary entries. The successful draws cost a factor at least $c_{K,\beta}|I|$ in probability. No draw for $b$ is needed. The output price test only uses other entries. Distinct translates give distinct $b$, so by Corollary~\ref{often},
+\[
+                         R_F(I)\ge c_{K,\beta}n|I|.
+\]
+This proves~\eqref{dens} and completes the proof of Proposition~\ref{profile}.
+
+\subsection{A limitation of the variance comparison}
+
+The upper bound in Theorem~\ref{convex} can fail for a law with just one atom in addition to a bounded density component. Take
+\[
+ F=\tfrac12\mathcal L(X)+\tfrac12\delta_1,\qquad
+                   X\ \text{uniform on }[0,2].
+\]
+Form $G_\epsilon$ by replacing every observation in $[1-\epsilon,1+\epsilon]$ by its conditional mean 1. Then $H=H_{F,G_\epsilon}\ge0$, the means agree, and
+\[
+        H(1)=\epsilon^2/8,\qquad
+        \Var X_F-\Var X_{G_\epsilon}=\epsilon^3/6 .
+\]
+We claim the time difference is at least $c|v|\epsilon^2$ for all sufficiently small $\epsilon>0$.
+
+Indeed in the preceding rectangle take all the new boundary times, except the unspecified $b$, equal to 1. The two routes tie at price 1. One may use $h=1$, $h_-=1/2$, guards above $3/2$, and a fixed square of side at least two. The potential at the tie increases exactly by one per step on both routes, so the same guard comparison applies. The original open pattern and the independent draws used to force both approaches have uniformly positive probability for $F_s=(1-s)F+sG_\epsilon$, since these laws converge uniformly in $s$ to $F$ in the weak topology and have mass at least $1/2$ at 1. Here only the redraws on the rectangle require exact times. The argument gives $R_{F_s}(\{1\})\ge cn$ uniformly for large $n$. In~\eqref{russo2} keep this atom alone to prove the claim. An atom in the switching price can thus detect the height of $H$ on an interval where its integral is much smaller.
+
+\begingroup
+\small
+\begin{thebibliography}{MMM}
+\setlength{\itemsep}{2pt}
+\bibitem{BK} J.~van den Berg and H.~Kesten, \emph{Inequalities for the time constant in first-passage percolation}, \href{https://ir.cwi.nl/pub/1540}{Ann.\ Appl.\ Probab.\ \textbf{3} (1993), 56--80}.
+\bibitem{CD} R.~Cerf and B.~Dembin, \emph{The time constant for Bernoulli percolation is Lipschitz continuous strictly above $p_c$}, \href{https://arxiv.org/abs/2101.11858}{arXiv:2101.11858}.
+\bibitem{GMPT} O.~Garet, R.~Marchand, E.~B.~Procaccia and M.~Th\'eret, \emph{Continuity of the time and isoperimetric constants in supercritical percolation}, \href{https://arxiv.org/abs/1512.00742}{arXiv:1512.00742}.
+\bibitem{DHJLS} M.~Damron, J.~Hanson, C.~Janjigian, W.-K.~Lam and X.~Shen, \emph{Estimates for the empirical distribution along a geodesic in first-passage percolation}, \href{https://arxiv.org/abs/2010.08072}{arXiv:2010.08072}.
+\bibitem{CT} R.~Cerf and M.~Th\'eret, \emph{Weak shape theorem in first passage percolation with infinite passage times}, \href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{By} \emph{Passage through a percolation cluster}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/81725ab5a86f63fa81a0aead99e951b1d1cb4d8b/papers/bypass-v1/bypass.pdf}{Companion manuscript, version~1}.
+\bibitem{Tr} \emph{Noise sensitivity in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/8ca184cc116d14824462cb72ba1e7ef8dc8dd895/papers/tremors-v1/tremors.pdf}{Companion manuscript, version~1}.
+\bibitem{J} A.~Jacquet,
+\emph{Geodesics cross any pattern in first-passage percolation without any moment assumption and with possibly infinite passage times},
+\href{https://arxiv.org/abs/2310.04091}{arXiv:2310.04091}.
+\bibitem{Ta} \emph{Edges common to all geodesics}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/25bf061914ac3adcfb395ff7618ff2d17a27ff04/papers/tangles-v1/tangles.pdf}{Companion manuscript, version~1}.
+\bibitem{N} S.~Nakajima, \emph{On properties of optimal paths in first passage percolation}, \href{https://arxiv.org/abs/1709.03647}{arXiv:1709.03647}.
+\bibitem{Ma} J.~B.~Martin, \emph{Linear growth for greedy lattice animals}, \href{https://doi.org/10.1016/S0304-4149(01)00142-9}{Stochastic Process.\ Appl.\ \textbf{98} (2002), 43--66}.
+\bibitem{CNN} V.~H.~Can, S.~Nakajima and V.~Q.~Nguyen,
+\emph{Lipschitz-continuity of time constant in generalized first-passage percolation},
+\href{https://arxiv.org/abs/2312.03550v2}{arXiv:2312.03550v2}.
+\bibitem{AP} P.~Antal and A.~Pisztora,
+\href{https://www.stat.berkeley.edu/~aldous/206-SNET/Papers/antal_pisztora.pdf}{On the chemical distance for supercritical Bernoulli percolation},
+\textit{Ann.\ Probab.} \textbf{24} (1996), 1036--1048.
+\end{thebibliography}
+\endgroup
+\end{document}

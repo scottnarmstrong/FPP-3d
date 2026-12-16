@@ -2,6 +2,15 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Dominoes v1
+
+[Changing the edge law in first-passage percolation](papers/dominoes-v1/dominoes.pdf#page=2) is a standalone manuscript in all lattice dimensions at least two.
+
+* Theorem A gives a quantitative version of the [van den Berg and Kesten comparison](https://ir.cwi.nl/pub/1540). Let $X$ have bounded support and bounded density. For any conditional mean $Y$ of $X$, the time constant increases by an amount comparable to $\mathbb E[(X-Y)^2]$ in every unit direction. The constants depend only on the dimension and the law of $X$. More generally a mean-preserving spread from any law to this fixed law decreases the time constant by an amount comparable to the variance gained. [Section 6.3](papers/dominoes-v1/dominoes.pdf#page=17) shows how a single atom can spoil the upper estimate.
+* Theorem B proposes a local Lipschitz bound in the Wasserstein distance of order one after the change of variable $t\mapsto 1-\exp(-ct)$. This allows changes in the probability of infinity. It assumes usefulness and a supercritical proportion of finite edges, with no moment condition.
+* [Theorem C](papers/dominoes-v1/dominoes.pdf#page=3) bounds the expected number of edges in a set of times even in the union of all geodesics. The estimate is linear in the original probability, including at the bottom of the support. The reverse bound on bounded sets counts edges common to all geodesics. The proof uses [Jacquet’s patterns](https://arxiv.org/abs/2310.04091) and a crossing estimate of [Can, Nakajima and Nguyen](https://arxiv.org/abs/2312.03550v2).
+* [Finite checks](checks/dominoes.py) cover 15,309 price tests, an exact integral under interpolation and 2,674 rectangular route comparisons. The infinite-volume arguments have had author review only.
+
 ## Passengers v1
 
 [The environment seen from a geodesic in first-passage percolation](papers/passengers-v1/passengers.pdf) treats useful independent identically distributed edge times with a supercritical proportion of finite edges, in every lattice dimension at least two.
