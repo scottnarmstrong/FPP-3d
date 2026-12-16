@@ -1,0 +1,27 @@
+@FPP3.fluctuation_lower_one_twenty_second : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {W : Ω → IsotropicVariance.WhiteNoiseConfig (IsotropicVariance.Pt 2)},
+  IsotropicVariance.IsWhiteNoise W P →
+    ∀ (f : TestFunction ⊤ ℝ ⊤),
+      (∀ (x : IsotropicVariance.Pt 2), 0 ≤ f x) →
+        (∀ (x y : IsotropicVariance.Pt 2), ‖x‖ = ‖y‖ → f x = f y) →
+          tsupport ⇑f ⊆ Metric.closedBall 0 1 →
+            0 < ∫ (x : IsotropicVariance.Pt 2), f x →
+              ∀ (σ : ℝ → ℝ),
+                ContDiff ℝ 2 σ →
+                  (∃ m M, 0 < m ∧ ∀ (z : ℝ), m ≤ σ z ∧ σ z ≤ M) →
+                    (∃ B, ∀ (z : ℝ), |deriv σ z| ≤ B ∧ |deriv (deriv σ) z| ≤ B) →
+                      ((∀ (z : ℝ), 0 < deriv σ z) ∨ ∀ (z : ℝ), deriv σ z < 0) →
+                        ∃ N,
+                          1 ≤ N ∧
+                            ∀ (n : ℝ),
+                              N ≤ n →
+                                ∀ (e : IsotropicVariance.Pt 2),
+                                  ‖e‖ = 1 →
+                                    have T := fun ω =>
+                                      IsotropicVariance.passageTime (IsotropicVariance.convolutionDensity f σ (W ω)) 0
+                                        (n • e);
+                                    n ^ (1 / 22) ≤ √(ProbabilityTheory.variance T P)
+'FPP3.fluctuation_lower_one_twenty_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPP3.Proofs.fluctuation_lower_one_twenty_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPP3.continuum_slow_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPP3.SlowLaw.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

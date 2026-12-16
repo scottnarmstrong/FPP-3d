@@ -1,30 +1,60 @@
-# An explicit lower power for the continuum model
+# Why the lower power is 1/22
 
-The goal is the eventual bound $n^{1/22}\le\sqrt{\mathrm{Var}(T(0,ne))}$, uniformly in unit vectors, under the assumptions of [the interval theorem](../Frozen/FluctuationInterval.lean). This is a separate lower estimate. The upper power retains its own positive slack.
+For the smooth isotropic Gaussian metric in dimension three, write $a(t)=\sqrt{\mathrm{Var}(T(0,te))}$ for a unit vector $e$. The [public theorem](../Frozen/LowerOneTwentySecond.lean) gives $a(t)\ge t^{1/22}$ for every sufficiently large real $t$. One threshold works in every direction.
 
-## What has been checked
+The [proof](../Proofs/LowerOneTwentySecond.lean) is a contradiction. If this lower bound fails at arbitrarily large distances, one can take a limit in which passage times grow too slowly. In that limit many local changes can drive an ordinary passage time far into its lower tail. The difficulty is that many different inputs might give the same output. A count of these coincidences gives the contradiction.
 
-The [target](../Frozen/LowerOneTwentySecond.lean) is frozen with a provisional proof. Production modules have no access to the target or its designated provider. The following deductions compile independently.
+## From passage times to a limiting law
 
-* [Failure of the lower estimate](../FPP3/Slow/ContinuumSlow.lean), together with the existing positive power, produces a [slow law](../FPP3/Slow/SlowLaw.lean) at records of a small positive power. Its two moment estimates use different powers on the two sides of unit time. The [fast crossing estimate](../FPP3/Slow/SlowFastPower.lean) supplies a forcing event for such a law.
-* [Finite paths](../FPP3/Slots/Track.lean) have a [measurable minimizing choice](../FPP3/Slots/WinnerMeas.lean). Two paths satisfying the local exchange inequalities [agree up to the marked step](../FPP3/Slots/Prefix.lean). A [maximal local saving](../FPP3/Slots/Gain.lean) preserves the chosen path.
-* The deterministic [guard geometry](../FPP3/Portal/Exchange.lean) proves both price comparisons by exchanging paths at contacts. The [spatial grid](../FPP3/Marks/Grid.lean) has a bounded number of nearby centers and admits [uniform counting over possible itineraries](../FPP3/Marks/Frequent.lean).
-* [Window allocation](../FPP3/Windows/Allocation.lean) chooses a fixed subset of slots for controls. The other slots serve as tests. The [first marked controls](../FPP3/Slots/Earlier.lean) give ordered records. A [change at a test](../FPP3/Slots/Lift.lean) can be carried across every continuation that retains a later record.
-* [Records](../FPP3/Slots/CutList.lean) consist of ordered, marked observations in a product space. The [reference measure](../FPP3/Slots/CutReference.lean) controls their total mass. A [budget estimate](../FPP3/Slots/CutBudget.lean) reduces the cost of the observations to squared conditional probabilities. The [one-step requirements](../FPP3/Slots/Moves.lean) suffice for [transport across a sequence of changes](../FPP3/Slots/MovesWeight.lean).
-* The [measured comparison](../FPP3/Relay/Tariff.lean) satisfies the [scalar recursion](../FPP3/Tariff/Rules.lean) in Section 4 of [Relays](../../papers/relays-v1/relays.tex). The [dyadic induction](../FPP3/Tariff/Induction.lean) and [full counting inequality](../FPP3/Relay/Count.lean) give constants independent of the number of records.
-* A [prediction bound](../FPP3/Prediction/Budget.lean) controls the total squared conditional probabilities by the second moment of a scalar observation, assuming that each marker has an appropriate later test.
-* [Scale selection](../FPP3/Scale/Parameters.lean) and the [numerical contradiction](../FPP3/Scale/Contradiction.lean) give explicit tolerances for the size of the reference measure, the budget and the fraction of marked steps.
-* The [abstract contradiction for rows](../FPP3/Scale/Finish.lean) discards the positions of largest reference mass and applies the count to the rest.
-* [A common finite grid](../FPP3/Track/SlotGrid.lean) captures the optimum with high probability. The [law of the restricted fields](../FPP3/Track/BlocksLaw.lean) allows the use of independent blocks.
-* [Three successive local changes](../FPP3/Pass/Triple.lean) prepare a marked step. Compact [sets of successful pairs](../FPP3/Slots/Chain.lean) keep the marks measurable. The [covering argument](../FPP3/Slots/Reach.lean) gives enough marks in one separated class.
-* The [cost of one change](../FPP3/Slots/Capacity.lean) and [predictable score test](../FPP3/Slots/Test.lean) supply the two estimates for the [marked row contradiction](../FPP3/Scale/Marked.lean). The [single-scale obstruction](../FPP3/Slots/Obstruction.lean) then [excludes the slow law](../FPP3/Slots/Exclusion.lean).
-
-## Why the strict inequality matters
-
-At distance of order $2^{22n}$ the proposed fluctuation scale is $2^n$. In the counting inequality, $2^d$ changes cost a factor $K^d$ with $K^2<2^{19}$. After squaring the inequality, the target comparison has a factor
+[Transfer of the law and isotropy](../FPP3/Slow/ContinuumSlow.lean) reduce the problem to a fixed axis. Normalize the time constant to one. For axial passage time $T_t$, use the [moment radius](../FPP3/Slow/MomentRadius.lean)
 
 $$
-\left(\frac{K^2}{2^{19}}\right)^n .
+D(t)=\inf\{s\ge 1\mid \mathbb E\exp(|T_t-t|/s)\le 2\}.
 $$
 
-The proof takes an auxiliary index $r$ and chooses $n/r$ to be a sufficiently large fixed integer. This absorbs every required fixed power of $2^r$. The width of each block is polynomial in the crossing height, so the [regularity error](../FPP3/Slots/PortalProbability.lean) remains small enough after counting the possible locations.
+Let $\varepsilon_0>0$ be the exponent from the [positive lower bound](../FPP3/Prism/ContinuumLower.lean) and put $\rho=\min(\varepsilon_0/2,1/100)$. Then $D(t)/t^\rho$ tends to infinity. The lower cutoff at one in $D$ is inactive at the large records used in the proof.
+
+The [record argument](../FPP3/Slow/NormalizedSlow.lean) gives more than an exceptional sequence of distances. For arbitrarily large $A$ it produces a [record](../FPP3/Slow/PowerRecords.lean) $u$ of $D(t)/t^\rho$ on $[1,u]$ for which
+
+$$
+\frac{D(u)}{u^\rho}\ge A,\qquad
+\frac{D(t)}{t^{1/22}}\le 2\frac{D(u)}{u^{1/22}}\quad (u\le t\le Au).
+$$
+
+[Passing to a subsequence](../FPP3/Slow/LongLaw.lean) gives [one limiting law](../FPP3/Slow/SlowLimit.lean) with control in both time ranges. For positive rational durations $t$ in the new units, the [exponential moment bounds](../FPP3/Slow/SlowLaw.lean) have scale $t^\rho$ before unit time and $2t^{1/22}$ after unit time. The same law supplies the [fast crossings](../FPP3/Slow/SlowFastPower.lean) needed for local changes.
+
+## How to change the path and count the inputs
+
+1. **Find a finite set of competitors.** The [grid estimate](../FPP3/Track/SlotGrid.lean) controls the optimum and all near minimizers with high probability. The [block law](../FPP3/Track/BlocksLaw.lean) allows independent time intervals. On the finite grid one can [choose a measurable minimizer](../FPP3/Slots/WinnerMeas.lean).
+2. **Mark places where a change is possible.** [Exchanges at contacts](../FPP3/Portal/Exchange.lean) give the cost comparisons needed for [three successive local changes](../FPP3/Pass/Triple.lean). Compact [sets of successful pairs](../FPP3/Slots/Chain.lean) keep these events measurable. A [covering argument](../FPP3/Slots/Reach.lean) finds enough marked steps at spatially separated centers.
+3. **Keep a record of what survives.** [Allocate windows](../FPP3/Windows/Allocation.lean) with distinct places for controls and tests. The first marked control in a window records the past and a label. The [prefix comparison](../FPP3/Slots/Prefix.lean) recovers [earlier records](../FPP3/Slots/Earlier.lean). An [earlier change](../FPP3/Slots/Lift.lean) works for every eligible continuation with the same later record. This gives [transport through repeated changes](../FPP3/Slots/MovesWeight.lean).
+4. **Bound the frequency of coincidences.** The [reference measure](../FPP3/Slots/CutReference.lean) bounds the mass needed to represent a record. The [sum of squared densities](../FPP3/Slots/CutBudget.lean) reduces to squared conditional probabilities. Each square measures the chance that two independent continuations of a common past both give the specified mark. A [score test](../FPP3/Slots/Test.lean) with weights determined by the past and a [prediction inequality](../FPP3/Prediction/Budget.lean) bound the sum by the second moment of a clipped passage time.
+5. **Count the changes.** The [one-change bound](../FPP3/Slots/Capacity.lean) starts a [recursion on intervals](../FPP3/Relay/Tariff.lean). As in [Relays, §3](../../papers/relays-v1/relays.tex#L246-L409), two different tests on the right interval control how much mass can be passed to the left and how often the resulting outputs overlap. The [dyadic induction](../FPP3/Tariff/Induction.lean) yields the [count used below](../FPP3/Relay/Count.lean).
+
+## The exponent calculation
+
+Use integers $j,r$ and write $M=2^{22j}$, $A=2^j$ and $Q=2^r$. The limiting law bounds the exponential moment scale over time $M$ by $2A$. The [choice of parameters](../FPP3/Scale/Parameters.lean) allows $j/r$ to be a sufficiently large fixed integer. The [regularity error](../FPP3/Slots/PortalProbability.lean) is small enough for all the local tests.
+
+The [marked steps](../FPP3/Scale/Marked.lean) provide an input event of probability $u\ge Q^{-20}$. After $2^{j+r+2}$ changes, the optimum must lie below $-QA$, an event of probability $v\le 1/M$. [Discarding the largest reference masses](../FPP3/Scale/Finish.lean) leaves $N$ positions, reference mass at most $H$ per position and a sum of squares $B$ satisfying
+
+$$
+N\ge M/Q^{42},\qquad H\le Q^{50}MA,\qquad B\le Q^{200}A^2.
+$$
+
+The count, with constants $P,C$ independent of $j,r$, gives
+
+$$
+u\le Pv+C\,64^{30r}K^{j+r+2}\frac{\sqrt{HB}}{N}.
+$$
+
+The [integer tests](../FPP3/Tariff/Grid.lean) and [185 checked subdivisions](../FPP3/Tariff/Data.lean) allow the [factor](../FPP3/Tariff/Prices.lean) $K=10^9/1381069$ with $K^2<2^{19}$. The first term is less than $u/2$. Squaring the remaining inequality and using $M/A^3=2^{19j}$ forces
+
+$$
+1\le 4C^2 Q^{734}K^{2r+4}\left(\frac{K^2}{2^{19}}\right)^j .
+$$
+
+Since the ratio in parentheses is strictly below one, the [geometric comparison](../FPP3/Scale/Gap.lean) makes the right side less than one. This is the [numerical contradiction](../FPP3/Scale/Contradiction.lean). The [grid obstruction](../FPP3/Slots/Obstruction.lean) and [exclusion of the limiting law](../FPP3/Slots/Exclusion.lean) put all the estimates at the same scale.
+
+## Scope
+
+This proof uses a dyadic count and the original positive lower power. It proves the eventual lower bound with coefficient one. The stronger [comparison between arbitrary scales in Relays](../../papers/relays-v1/relays.tex#L73-L91) and existence of a single fluctuation exponent remain outside this result. The [example](../../checks/lean/UseLower22.lean) combines the two public theorems and specializes them to an explicit kernel and response.

@@ -23,15 +23,25 @@ LOWER_SEAL = b"by exact FPP3.Proofs.fluctuation_lower_one_twenty_second"
 LOWER_IMPORT = b"import Proofs.LowerOneTwentySecond\n"
 LOWER_SEALED = "46237edca003f292b83eb4cbee3f331775b8da83b3557b399b3ff41b27da2bee"
 LOWER_PROVIDER = "85d1e74bce9983eb8d0a6253fbf39c86f31ac7467c8f16ff33a427c562d8fb11"
+# Changing the libraries, dependencies, compiler, or approval records
+# requires review even when the theorem files themselves have not changed.
+PINS = {
+    "lakefile.toml": "66132b6eb8dfd653204070305f355527fcbf577f0a89de327ec5c848987f5b8b",
+    "lean-toolchain": "8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a",
+    "manifests/anchors.json": "6ca39aa82d4955cc815d94a13049e6687cc7be43f2947e86b1ded39e4125fcfe",
+}
 SOURCE = {
     "prism": "7c21285f18760bfab2b79bd9dc07ea03be6e7775d6cb1a9fd3ec8f93fe8540c6",
     "braids": "16dcc673bf010a48322c48bfaedb77118222c5b0d09b24af365c36673c7affe2",
     "forecasts": "fb0aaad5aadf786f4a80965b9f57593a0dabaa311beba367e8d6d289a85431e6",
     "relays": "eb8253f53f9225914367178bcdb2b8024a34b8c0a9ce72319f25f1f87fa940e1",
 }
-IMPORT = re.compile(r"^(?:(?:public|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)\s*$")
+IMPORT = re.compile(r"^(?:public )?import ([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*)$")
 FORBIDDEN = re.compile(
-    r"\b(?:sorry|sorryAx|admit|axiom|unsafe|partial|native_decide|run_tac|set_option|"
+    r"\b(?:sorry|sorryAx|admit|axiom|axioms|unsafe|partial|native_decide|set_option|"
+    r"elab|elab_rules|macro|macro_rules|syntax|run_cmd|run_elab|run_meta|run_tac|by_elab|"
+    r"command_elab|term_elab|tactic|addDecl|mkAuxLemma|skipKernelTC|initialize|builtin_initialize|"
+    r"implemented_by|extern|meta|opaque|prelude|"
     r"fluctuation_interval|fluctuation_lower_one_twenty_second|Frozen|"
     r"Proofs\.FluctuationInterval|Proofs\.LowerOneTwentySecond)\b")
 
@@ -93,6 +103,9 @@ def lower_anchor(entry):
 
 
 def anchor():
+    for path, pin in PINS.items():
+        check(not (ROOT / path).is_symlink() and digest((ROOT / path).read_bytes()) == pin,
+              "Pinned file changed", path)
     manifest = json.loads((ROOT / "manifests/anchors.json").read_text())
     check(manifest["manifest_state"] == "AUTHOR_APPROVED", "Missing statement approval")
     [entry, lower] = manifest["anchors"]
@@ -120,30 +133,69 @@ def anchor():
         check(digest(path.read_bytes()) == hexdigest, "Source drift", name)
 
 
+# Preserve newlines while masking ordinary strings and nested comments.
+LITERAL = re.compile(r'--[^\n]*|"(?:\\.|[^"\\])*"|/-', re.S)
+BLOCK = re.compile(r"/-|-/")
+
+
+def code_mask(code):
+    parts = []
+    start = 0
+    while m := LITERAL.search(code, start):
+        parts.append(code[start:m.start()])
+        start = m.end()
+        depth = int(m[0] == "/-")
+        while depth:
+            b = BLOCK.search(code, start)
+            check(b is not None, "Unterminated comment")
+            depth += 1 if b[0] == "/-" else -1
+            start = b.end()
+        parts.append(re.sub(r"[^\n]", " ", code[m.start():start]))
+    return "".join(parts) + code[start:]
+
+
 # The two providers are in FPP3.Proofs. The other exports are in FPP3.
-EXPORT = re.compile(r"(?m)^(?:noncomputable )?(?:theorem|lemma|def|abbrev|instance|inductive|structure) ([^\s(:]+)")
+KIND = r"(?:theorem|lemma|def|abbrev|instance|inductive|structure|class)"
+DECL = re.compile(r"(?m)^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*((?:(?:public|protected|private|noncomputable) )*)"
+                  + KIND + r"[ \t]+([^\s(:]+)")
+KEYWORD = re.compile(r"(?<!\.)\b" + KIND + r"\b")
+
+
+def declarations(mod, masked):
+    prefix = "Proofs." if mod in ("Proofs.FluctuationInterval", LOWER_IMPL) else ""
+    names = DECL.findall(masked)
+    body = masked.replace("attribute [local instance]", "")
+    check(len(names) == len(KEYWORD.findall(body)), "Nonstandard declaration", mod)
+    return [prefix + name for modifiers, name in names if "private" not in modifiers]
 
 
 def public_names(mod, code):
-    prefix = "Proofs." if mod in ("Proofs.FluctuationInterval", LOWER_IMPL) else ""
-    return [prefix + name for name in EXPORT.findall(code)]
+    return declarations(mod, code_mask(code))
 
 
 def modules():
     found = {}
     exports = {}
+    for base in ("FPP3", "Proofs", "Frozen"):
+        directory = ROOT / base
+        check(not directory.is_symlink() and not any(p.is_symlink() for p in directory.rglob("*")),
+              "Symbolic link in source tree", base)
     for path in sorted(ROOT.rglob("*.lean")):
         rel = path.relative_to(ROOT)
         if rel.parts[0] in {".lake", ".scratch", ".build"}:
             continue
         check(not path.is_symlink() and ROOT in path.resolve().parents, "External file", rel)
         mod = ".".join(rel.with_suffix("").parts)
+        check(mod not in found and all(re.fullmatch(r"[A-Za-z0-9_]+", s)
+                                       for s in rel.with_suffix("").parts),
+              "Ambiguous module name", rel)
         check(rel.parts[0] == "FPP3" or str(rel) in (FROZEN, IMPLEMENTATION, LOWER_PATH, LOWER_PROOF),
               "Unexpected Lean file", rel)
         code = path.read_text()
         # Deliberately conservative. The checks include comments and string literals.
         check(code.startswith("module\n"), "Missing module header", rel)
-        check(not re.search(r"(?m)^[^/\n]*\bconstant\b", code), "Constant declaration", rel)
+        masked = code_mask(code)
+        check(not re.search(r"\bconstants?\b", masked), "Constant declaration", rel)
         reviewed = code
         if str(rel) == FROZEN:
             reviewed = reviewed.replace(PRIVATE_IMPORT.decode(), "").replace(SEAL.decode(), "")
@@ -153,9 +205,9 @@ def modules():
             reviewed = reviewed.replace(LOWER_IMPORT.decode(), "").replace(LOWER_SEAL.decode(), "")
         if str(rel) in (LOWER_PATH, LOWER_PROOF):
             reviewed = reviewed.replace("theorem " + LOWER_EXPORT + " :", "theorem checkedLower :", 1)
-        match = FORBIDDEN.search(reviewed)
+        match = FORBIDDEN.search(reviewed) or FORBIDDEN.search(masked if reviewed == code else code_mask(reviewed))
         check(match is None, "Quarantine or forbidden token", rel, match)
-        for name in public_names(mod, code):
+        for name in declarations(mod, masked):
             check(name not in exports, "Duplicate FPP3 name", name, exports.get(name), rel)
             exports[name] = rel
         deps = []

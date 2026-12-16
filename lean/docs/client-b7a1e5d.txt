@@ -1,0 +1,38 @@
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release) fresh
+Both endpoint bounds and the comparison bound match their types.
+Both interval theorems have the original separately elaborated approved type.
+Both 1/22 theorems match the separately elaborated approved type.
+Compiled imports match all 2545 sources. Lower import closure: 2205 modules.
+13759 constant entries inspected, including private and generated declarations.
+3 compiler recursion helpers. No logical references to them.
+All required proof dependencies found. No local axioms or direct uses of sorryAx.
+Client compiled and passed kernel replay.
+@Example3D.bounds : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {W : Ω → IsotropicVariance.WhiteNoiseConfig (IsotropicVariance.Pt 2)},
+  IsotropicVariance.IsWhiteNoise W P →
+    ∀ (f : TestFunction ⊤ ℝ ⊤),
+      (∀ (x : IsotropicVariance.Pt 2), 0 ≤ f x) →
+        (∀ (x y : IsotropicVariance.Pt 2), ‖x‖ = ‖y‖ → f x = f y) →
+          tsupport ⇑f ⊆ Metric.closedBall 0 1 →
+            0 < ∫ (x : IsotropicVariance.Pt 2), f x →
+              ∀ (σ : ℝ → ℝ),
+                ContDiff ℝ 2 σ →
+                  (∃ m M, 0 < m ∧ ∀ (z : ℝ), m ≤ σ z ∧ σ z ≤ M) →
+                    (∃ B, ∀ (z : ℝ), |deriv σ z| ≤ B ∧ |deriv (deriv σ) z| ≤ B) →
+                      ((∀ (z : ℝ), 0 < deriv σ z) ∨ ∀ (z : ℝ), deriv σ z < 0) →
+                        ∃ ε,
+                          0 < ε ∧
+                            ∃ N,
+                              1 ≤ N ∧
+                                ∀ (n : ℝ),
+                                  N ≤ n →
+                                    ∀ (e : IsotropicVariance.Pt 2),
+                                      ‖e‖ = 1 →
+                                        have T := fun sample =>
+                                          IsotropicVariance.passageTime
+                                            (IsotropicVariance.convolutionDensity f σ (W sample)) 0 (n • e);
+                                        n ^ (1 / 22) ≤ √(ProbabilityTheory.variance T P) ∧
+                                          √(ProbabilityTheory.variance T P) ≤ n ^ (1 / 3 - ε) ∧
+                                            n ^ (1 / 11) ≤ ProbabilityTheory.variance T P
+'Example3D.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Example3D.example_model' depends on axioms: [propext, Classical.choice, Quot.sound]

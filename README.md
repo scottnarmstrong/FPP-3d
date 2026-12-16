@@ -1,11 +1,11 @@
 # Three-dimensional first-passage percolation
 
-Private research archive. The manuscripts are AI-written research under review. Lean verifies a specific [two-sided bound](#lean-verification) in the smooth three-dimensional Gaussian model. The numerical estimates and lattice results below are manuscript arguments.
+Private research archive. The manuscripts are AI-written research under review. The [Lean project](#lean-verification) proves a numerical lower power of $1/22$ and an upper power strictly below $1/3$ for the smooth isotropic Gaussian model. The stronger lower power and the lattice estimates below are manuscript results.
 
 ## Current fluctuation bounds
 
 <!-- When a manuscript improves a bound, update this section and its theorem links. Keep the Lean status separate. -->
-**Smooth isotropic Gaussian model in three dimensions.** Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The proposed lower growth power is now **strictly above $1/22$**. With $b=40000/879999$ the manuscripts give
+**Smooth isotropic Gaussian model in three dimensions.** Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. [Lean proves](lean/Frozen/LowerOneTwentySecond.lean) $a(n)\ge n^{1/22}$ for every sufficiently large real $n$, uniformly in $e$. The manuscripts propose a slightly stronger lower power $b=40000/879999>1/22$ and the bounds
 
 $$
 b
@@ -20,7 +20,7 @@ $$
 c_\gamma (N/n)^\gamma \le \frac{a(N)}{a(n)} \le C(N/n)^{1/3-\varepsilon}.
 $$
 
-The threshold may depend on the metric. The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\mathcal W$ is white noise, $f$ is a smooth nonnegative radial kernel of compact support with positive integral, and $\sigma$ is bounded, uniformly positive and $C^2$ with derivative of one strict sign. See [page 1 of Relays](papers/relays-v1/relays.pdf#page=1) for the precise hypotheses.
+The threshold may depend on the metric. The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\mathcal W$ is white noise, $f$ is a smooth nonnegative radial kernel supported in the unit ball with positive integral, and $\sigma$ is bounded, uniformly positive and $C^2$ with bounded first and second derivatives. Its first derivative has one strict sign. See [page 1 of Relays](papers/relays-v1/relays.pdf#page=1) for the precise hypotheses.
 
 **Open questions.** Do the two limits agree? Is their common value $7/29$? [Bearings, Theorem A](papers/bearings-v1/bearings.pdf) reduces that prediction to a logarithmic average of $7/22$ for a ratio measured along unusually fast trips. [Ramp, Theorem C](papers/ramp-v1/ramp.pdf#page=27) gives another test using the two components of displacement along a ray in a directed limit. The predicted average in that test is $11/18$. Both averages remain unknown.
 
@@ -89,15 +89,17 @@ Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1
 
 ## Lean verification
 
-The [approved theorem](lean/Frozen/FluctuationInterval.lean) now has a Lean proof. It uses the smooth isotropic Gaussian metric in dimension three, with the kernel supported in the unit ball and bounded first and second derivatives of the response. One $\varepsilon>0$ and one threshold work for **all sufficiently large real distances and all unit directions**.
+The [numerical lower theorem](lean/Frozen/LowerOneTwentySecond.lean) and [original interval theorem](lean/Frozen/FluctuationInterval.lean) give, for some $\varepsilon>0$ and all sufficiently large real $n$,
 
 $$
-n^\varepsilon\le\sqrt{\mathrm{Var}(T(0,ne))}\le n^{1/3-\varepsilon}.
+n^{1/22}\le\sqrt{\mathrm{Var}(T(0,ne))}\le n^{1/3-\varepsilon}.
 $$
 
-The [proof map](lean/docs/ContinuumInterval.md) links the [lower estimate](lean/FPP3/Prism/ContinuumLower.lean), [strict upper estimate](lean/FPP3/Braids/ContinuumUpper.lean) and [joint proof](lean/Proofs/FluctuationInterval.lean). The formal proof gives no explicit value of $\varepsilon$. The claim above $1/22$, existence of an exponent and the prediction $7/29$ go beyond this theorem.
+One threshold works for every unit vector $e$. The [standalone example](checks/lean/UseLower22.lean) combines the results, proves $\mathrm{Var}(T(0,ne))\ge n^{1/11}$ and verifies all the model assumptions together for a concrete choice of kernel and response. The upper improvement $\varepsilon$ remains unspecified.
 
-The [clean build and kernel replay](lean/docs/replay-5cdf7ac.txt) passed for all 2,292 local modules against pinned cached dependencies. The [approved type check](lean/docs/Approval.md) and axiom checks also passed. The [Lean project](lean/README.md#checking) gives reproduction instructions.
+The [guide to the lower power](lean/docs/Lower22.md) explains how the count of local path changes yields $1/22$. See also the [original interval proof](lean/docs/ContinuumInterval.md), [approved statements](lean/docs/Approval.md) and [reproduction instructions](lean/README.md#checking). The formal results leave the comparison between arbitrary scales, the existence of a single growth exponent and the prediction $7/29$ open.
+
+The [clean Lean build and kernel replay](lean/docs/replay-b7a1e5d.txt) passed for all 2,545 local modules. The [verification record](lean/docs/ReplayHistory.md) gives the checks on the statements, compiled dependencies and axioms.
 
 ## Context and comparisons
 

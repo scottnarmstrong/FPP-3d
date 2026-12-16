@@ -1,6 +1,8 @@
 # Source map for the continuum interval
 
-The single approved target is [FPP3.fluctuation_interval](../Frozen/FluctuationInterval.lean).
+This map covers [FPP3.fluctuation_interval](../Frozen/FluctuationInterval.lean).
+The [explicit lower power](Lower22.md) uses the positive lower bound below
+and parts of the limiting field construction.
 Its state is **SEALED**. The [manifest](../manifests/anchors.json)
 records its identity. The table gives coarse dependencies, with proof obligations
 listed after their inputs. Each ID denotes a mathematical task, regardless of

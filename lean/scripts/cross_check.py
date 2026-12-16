@@ -1,0 +1,180 @@
+"""Check the exact theorem types and their full transitive proofs in an external format."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+from check import LOWER_EXPORT, check
+
+
+# Each ApprovedType module was compiled with the model imports alone.
+ROOTS = {
+    "fluctuation_interval": ("FluctuationInterval", "ApprovedType", "approvedType"),
+    LOWER_EXPORT: ("LowerOneTwentySecond", "ApprovedLowerType", "approvedLowerType"),
+}
+AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+AXIOM_TYPES = {
+    "axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α",
+    "axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : "
+    "r a b → Eq (Quot.mk r a) (Quot.mk r b)",
+    "axiom propext {a b : Prop} : Iff a b → Eq a b",
+}
+
+
+def fingerprint(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def agreements(roots):
+    for theorem, (_, _, prop) in roots.items():
+        yield "FPP3.audit_" + theorem, "FPP3." + prop, "FPP3." + theorem
+        yield "FPP3.audit_provider_" + theorem, "FPP3." + prop, "FPP3.Proofs." + theorem
+
+
+def add_agreements(out, binary, env):
+    """The kernel must accept each bare theorem constant at the isolated proposition."""
+    modules = [mod for frozen, spec, _ in ROOTS.values()
+               for mod in (spec, "Frozen." + frozen, "Proofs." + frozen)]
+    src = out / "ApprovedAgreement.lean"
+    source = "module\n" + "".join("public import " + m + "\n" for m in modules)
+    source += "\npublic section\nuniverse u\n"
+    for witness, target, proof in agreements(ROOTS):
+        source += f"theorem {witness} : {target}.{{u}} := @{proof}.{{u}}\n"
+    src.write_text(source)
+    subprocess.run(["nice", "-n", "19", binary / "lean", "-j1", "-DautoImplicit=false",
+                    "-DrelaxedAutoImplicit=false", "-R", out, "-o", src.with_suffix(".olean"), src],
+                   env=env, check=True)
+    env = dict(env, LEAN_PATH=str(out) + os.pathsep + env["LEAN_PATH"])
+    replay = subprocess.check_output(["nice", "-n", "19", binary / "leanchecker",
+                                      "-v", "ApprovedAgreement"], env=env, text=True)
+    check(replay.splitlines() == ["replaying ApprovedAgreement"], "Type agreement replay failed")
+    print("ApprovedAgreement built and replayed", flush=True)
+    return env
+
+
+def compare(data, roots):
+    """Check that the type comparisons pass without wrappers, argument changes or casts."""
+    constants = {}
+    params = {}
+    identifiers = {0: ""}
+    found = {}
+    axioms = set()
+    expected = {"FPP3." + s for theorem, (_, _, prop) in roots.items()
+                for s in (prop, theorem, "Proofs." + theorem)}
+    expected.update(w for w, _, _ in agreements(roots))
+    with data.open("rb") as f:
+        meta = json.loads(next(f))["meta"]
+        check(meta["lean"]["githash"] == "11acb17ec6b07a8f9e9173e6845197929540936b",
+              "Unexpected exporter toolchain")
+        print("Export format", meta["format"]["version"])
+        for line in f:
+            if not line.startswith((b'{"in":', b'{"axiom":', b'{"def":', b'{"thm":',
+                                    b'{"const":', b'{"il":')):
+                continue
+            row = json.loads(line)
+            if "in" in row:
+                token = row.get("str", row.get("num"))
+                parent = identifiers[token["pre"]]
+                leaf = str(token["str"] if "str" in token else token["i"])
+                check(row["in"] not in identifiers, "Duplicate identifier", row["in"])
+                identifiers[row["in"]] = leaf if not parent else parent + "." + leaf
+                continue
+            if "const" in row:
+                ref = row["const"]
+                name = identifiers[ref["name"]]
+                if name in expected:
+                    check(row["ie"] not in constants, "Duplicate constant expression")
+                    constants[row["ie"]] = (name, ref["us"])
+                continue
+            if "il" in row:
+                if "param" in row:
+                    check(row["il"] not in params, "Duplicate parameter level")
+                    params[row["il"]] = row["param"]
+                continue
+            [(kind, decl)] = row.items()
+            name = identifiers[decl["name"]]
+            if kind == "axiom":
+                axioms.add(name)
+            if name in expected:
+                check(name not in found, "Repeated export", name)
+                found[name] = (kind, decl)
+    check(axioms == AXIOMS, "Unexpected axioms", axioms)
+    check(found.keys() == expected, "Missing declarations", expected - found.keys())
+    print("Axioms in export:", ", ".join(sorted(axioms)))
+    for theorem, (_, _, prop) in roots.items():
+        kind, spec = found["FPP3." + prop]
+        check(kind == "def" and spec["safety"] == "safe", "Expected a type definition", prop)
+        check(spec.get("value") is not None and len(spec["levelParams"]) == 1,
+              "Invalid isolated proposition", prop)
+        for prefix in ("FPP3.", "FPP3.Proofs."):
+            name = prefix + theorem
+            kind, proof = found[name]
+            check(kind == "thm" and proof.get("value") is not None, "Missing proof", name)
+            check(proof.get("type") == found["FPP3." + theorem][1]["type"] and
+                  proof["levelParams"] == spec["levelParams"], "Different theorem type or levels", name)
+
+    # Exporter node numbers can differ for definitionally equal expressions.
+    # Require each audited theorem to be *the entire proof term* for the independently
+    # compiled proposition, at a free universe variable. Both external checkers then
+    # verify the required definitional equality in their own kernels.
+    for witness, target, theorem in agreements(roots):
+        kind, agreement = found[witness]
+        levels = agreement["levelParams"]
+        check(kind == "thm" and len(levels) == 1, "Invalid type comparison", witness)
+        for key, name in (("type", target), ("value", theorem)):
+            ref, us = constants.get(agreement.get(key), (None, []))
+            check(ref == name and len(us) == 1 and params.get(us[0]) == levels[0],
+                  "Expected a direct constant at the declared universe", name, witness)
+        print("Direct use of", theorem, "at isolated type", target)
+
+
+def run(out, binary, env):
+    """Export the seals and isolated specifications. Check the same file twice."""
+    modules = ["ApprovedAgreement"]
+    targets = [name for name, _, _ in agreements(ROOTS)]
+    env = dict(env, LEAN_NUM_THREADS="1", RAYON_NUM_THREADS="1")
+    for tool in ("leanexport", "con-ron", "nanoda_bin"):
+        print(tool, "SHA256", fingerprint(binary / tool), flush=True)
+    with tempfile.TemporaryDirectory(dir=out) as directory:
+        env = add_agreements(Path(directory), binary, env)
+        data = Path(directory) / "proofs.ndjson"
+        with data.open("xb") as f:
+            subprocess.run(["nice", "-n", "19", binary / "leanexport", *modules, "--", *targets],
+                           stdout=f, env=env, check=True)
+        check_export(data, Path(directory), binary, env)
+
+
+def check_export(data, directory, binary, env):
+    """Trace the direct type witnesses and submit the same byte stream to both checkers."""
+    digest = fingerprint(data)
+    print("Exported", data.stat().st_size, "bytes. SHA256", digest, flush=True)
+    compare(data, ROOTS)
+    config = Path(directory) / "nanoda.json"
+    config.write_text(json.dumps({
+        "export_file_path": str(data.resolve()), "use_stdin": False,
+        "permitted_axioms": sorted(AXIOMS), "unpermitted_axiom_hard_error": True,
+        "pp_declars": [], "pp_to_stdout": True,
+        "nat_extension": True, "string_extension": True, "print_success_message": True,
+    }))
+    for cmd, expected in [
+            ([binary / "con-ron", "--verified", "--jobs=1", data],
+             r"con-ron: accepted [1-9]\d* declarations \(--verified\)"),
+            ([binary / "nanoda_bin", config], r"Checked [1-9]\d* declarations with no errors")]:
+        print("Checking with", cmd[0].name, flush=True)
+        response = subprocess.run(["nice", "-n", "19", *cmd], env=env, text=True,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        print(response.stdout, end="", flush=True)
+        response.check_returncode()
+        lines = [s for s in response.stdout.splitlines() if s]
+        check(lines and re.fullmatch(expected, lines.pop()), "Unexpected checker output")
+        check(sorted(lines) == (sorted(AXIOM_TYPES) if cmd[0].name == "nanoda_bin" else []),
+              "Unexpected diagnostics or axiom statements")
+        check(fingerprint(data) == digest, "Export contents changed")

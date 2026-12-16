@@ -1,4 +1,12 @@
-# Approved statement
+# Approved statements
+
+The author gave standing approval for all Lean statements on 16 December
+2026 at 19:48:21 UTC. The project still records precise hypotheses and
+conclusions, checks them against their mathematical sources, and verifies
+the proof against a separately elaborated statement. The approvals below
+predate that standing instruction.
+
+## The original interval
 
 The author approved the full type, carriers and imports of
 `FPP3.fluctuation_interval` at 2026-12-14 17:34:51 UTC.
@@ -14,7 +22,7 @@ and following that body. All meaning-carrying definitions in the
 approved type are external to this package, pinned by the
 [Lake configuration](../lakefile.toml) and the [toolchain](../lean-toolchain).
 
-## Seal
+### Seal
 
 The [sealed file](../Frozen/FluctuationInterval.lean) adds one private import for the registered provider and replaces the provisional body with `by exact FPP3.Proofs.fluctuation_interval`. The [guard](../scripts/check.py) pins both complete files. Reversing just these two edits must recover the [approved file](https://github.com/scottnarmstrong/FPP-3d/blob/eeccecc4cba361c3f624f49bd8965788c12c2d8e/lean/Frozen/FluctuationInterval.lean) byte for byte, including the original SHA-256 digest and all three hashes in the manifest.
 
@@ -28,4 +36,6 @@ The author approved the [exact declaration](../Frozen/LowerOneTwentySecond.lean)
 
 The statement review checked the exact text against the source, the model definitions and the author's choice of conclusion. The sample space, measurable structure and measure are typing data. The probability law, white noise, smoothing kernel and response function have the same assumptions as in the original theorem. The threshold may depend on the model. It precedes the quantifiers over real lengths and directions. The assertion has no additional assumptions on moments, limiting fields or changes of paths.
 
-This file currently has one provisional proof recorded in the manifest. The default library build and the production audit exclude it. The import guard rejects references to the draft and to its designated provider. The [proof map](Lower22.md) records work on the separate lemmas.
+The [public theorem](../Frozen/LowerOneTwentySecond.lean) adds one private import and replaces the provisional body with `by exact FPP3.Proofs.fluctuation_lower_one_twenty_second`. Reversing precisely these edits recovers the [approved file](https://github.com/scottnarmstrong/FPP-3d/blob/31b14c1f7dd491bdba2185b92b025e15dd4e0866/lean/Frozen/LowerOneTwentySecond.lean) byte for byte. The sealed SHA-256 is `46237edca003f292b83eb4cbee3f331775b8da83b3557b399b3ff41b27da2bee`.
+
+The [implementation](../Proofs/LowerOneTwentySecond.lean) has SHA-256 `85d1e74bce9983eb8d0a6253fbf39c86f31ac7467c8f16ff33a427c562d8fb11`. The [type check](../scripts/cached_build.py) elaborates the approved proposition in isolation from the proof imports and checks the public theorem and implementation at an arbitrary universe level. The [proof map](Lower22.md) follows the argument from the original metric to the count.

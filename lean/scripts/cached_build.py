@@ -15,6 +15,7 @@ import tempfile
 
 sys.dont_write_bytecode = True
 from check import ROOT, LOWER_EXPORT, anchor, approved, approved_lower, check, modules, public_names
+import inspect_modules
 
 
 FPP_VARIANCE = "95ee324efc21343ba0149ef092418dffaf728ace"
@@ -33,6 +34,8 @@ def cache_paths(deps):
         p = deps / package
         head = subprocess.check_output(["git", "-C", str(p), "rev-parse", "HEAD"], text=True).strip()
         check(head == rev, "Dependency mismatch", p, head)
+        subprocess.run(["git", "-C", str(p), "diff", "--no-ext-diff", "--quiet", "HEAD", "--"],
+                       check=True)
         build = (p / ".lake/build/lib/lean").resolve()
         if package == "Cli" and not build.is_dir():
             continue  # Lake command-line programs only
@@ -55,8 +58,9 @@ def check_lower_type(out, lean, env):
     imports = ("import ApprovedLowerType\nimport Frozen.LowerOneTwentySecond\n"
                "import Proofs.LowerOneTwentySecond\n")
     probe.write_text(header.replace("module\n", "module\n" + imports, 1)
-                     + "example : approvedLowerType := @Proofs." + LOWER_EXPORT + "\n"
-                     + "example : approvedLowerType := @" + LOWER_EXPORT + "\n\nend FPP3\n")
+                     + "universe u\n"
+                     + "example : approvedLowerType.{u} := @Proofs." + LOWER_EXPORT + ".{u}\n"
+                     + "example : approvedLowerType.{u} := @" + LOWER_EXPORT + ".{u}\n\nend FPP3\n")
     subprocess.run([*lean, probe], env=env, check=True)
     print("Both 1/22 theorems match the separately elaborated approved type.")
 
@@ -85,22 +89,61 @@ def check_types(out, lean, env):
                      + "example : " + lower + " := @continuum_fluctuation_lower\n\n"
                      + "example : " + both + " := @continuum_subdiffusive_interval\n\n"
                      + "example : " + rhs + " := @continuum_fluctuation_upper\n\n"
-                     + "example : approvedType := @Proofs.fluctuation_interval\n"
-                     + "example : approvedType := @fluctuation_interval\n\nend FPP3\n")
+                     + "universe u\n"
+                     + "example : approvedType.{u} := @Proofs.fluctuation_interval.{u}\n"
+                     + "example : approvedType.{u} := @fluctuation_interval.{u}\n\nend FPP3\n")
     subprocess.run([*lean, probe], env=env, check=True)
     print("Both endpoint bounds and the comparison bound match their types.")
     print("Both interval theorems have the original separately elaborated approved type.")
     check_lower_type(out, lean, env)
 
 
-def validate(deps, replay):
+def check_axioms(exports, report):
+    """Require one complete report in source order for each declared public name."""
+    check(len(exports) == len(set(exports)) > 0, "Empty or nonunique declaration list")
+    lines = report.splitlines()
+    check(len(lines) == len(exports), "Unexpected number of axiom reports", len(lines))
+    for name, line in zip(exports, lines):
+        prefix = "'FPP3." + name + "' "
+        check(line.startswith(prefix), "Unexpected axiom report for", name, line)
+        body = line[len(prefix):]
+        if body == "does not depend on any axioms":
+            continue
+        match = re.fullmatch(r"depends on axioms: \[([^\]]+)\]", body)
+        check(match, "Unknown axiom report", line)
+        extra = {a.strip() for a in match.group(1).split(",")} - ALLOWED
+        check(not extra, "Unexpected axiom for", name, extra)
+
+
+def audit_axioms(out, lean, env, names, exports):
+    audit = out / "Audit.lean"
+    audit.write_text("module\n" + "".join(f"import {m}\n" for m in names)
+                     + "".join(f"#print axioms FPP3.{n}\n" for n in exports))
+    report = subprocess.check_output([*lean, audit], env=env, text=True)
+    check_axioms(exports, report)
+    for line in report.splitlines():
+        if line.startswith(("'FPP3.Proofs." + LOWER_EXPORT + "' ",
+                            "'FPP3." + LOWER_EXPORT + "' ",
+                            "'FPP3.continuum_slow_law' ",
+                            "'FPP3.SlowLaw.impossible' ",
+                            "'FPP3.continuum_fluctuation_lower' ",
+                            "'FPP3.continuum_subdiffusive_interval' ",
+                            "'FPP3.continuum_fluctuation_upper' ",
+                            "'FPP3.Proofs.fluctuation_interval' ",
+                            "'FPP3.fluctuation_interval' ")):
+            print(line)
+    print(len(names), "modules and", len(exports), "public declarations checked")
+
+
+def validate(deps, replay, cross_check):
     os.chdir(ROOT)
     anchor()
     names = list(modules())
     paths = cache_paths(deps)
     binary = Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip()) / "bin"
     version = subprocess.check_output(["lean", "--version"], text=True).strip()
-    check("version 4.35.0-rc2," in version, "Toolchain mismatch", version)
+    check("version 4.35.0-rc2," in version and
+          "11acb17ec6b07a8f9e9173e6845197929540936b" in version, "Toolchain mismatch", version)
     print(version)
     (ROOT / ".build").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=ROOT / ".build") as tmp:
@@ -129,31 +172,14 @@ def validate(deps, replay):
                       sorted("replaying " + m for m in batch),
                       "Unexpected kernel replay list", start, result.stdout)
                 print(result.stdout, end="", flush=True)
-        check(bool(exports), "No declarations to audit")
-        audit = out / "Audit.lean"
-        audit.write_text("module\n" + "".join(f"import {m}\n" for m in names)
-                         + "".join(f"#print axioms FPP3.{n}\n" for n in exports))
-        report = subprocess.check_output([*lean, audit], env=env, text=True)
-        for decl in exports:
-            prefix = re.escape("'FPP3." + decl + "' ")
-            if re.search(prefix + r"does not depend on any axioms", report):
-                continue
-            match = re.search(prefix + r"depends on axioms:\s*\[([^\]]*)\]", report)
-            check(match, "Missing axiom result for", decl)
-            extra = {a.strip() for a in match.group(1).split(",")} - ALLOWED
-            check(not extra, "Unexpected axiom for", decl, extra)
-        for line in report.splitlines():
-            if line.startswith(("'FPP3.Proofs." + LOWER_EXPORT + "' ",
-                                "'FPP3." + LOWER_EXPORT + "' ",
-                                "'FPP3.continuum_slow_law' ",
-                                "'FPP3.SlowLaw.impossible' ",
-                                "'FPP3.continuum_fluctuation_lower' ",
-                                "'FPP3.continuum_subdiffusive_interval' ",
-                                "'FPP3.continuum_fluctuation_upper' ",
-                                "'FPP3.Proofs.fluctuation_interval' ",
-                                "'FPP3.fluctuation_interval' ")):
-                print(line)
-        print(len(names), "modules and", len(exports), "public declarations checked")
+        audit_axioms(out, lean, env, names, exports)
+        if replay:
+            inspect_modules.inspect(out, names, inspect_modules.object_rows(out, lean, env, names))
+            inspect_modules.example(out, lean, binary, env)
+        if cross_check:
+            from cross_check import run
+            run(out, binary, env)
+        cache_paths(deps)
         print("Kernel replay", "passed" if replay else "not requested")
 
 
@@ -161,5 +187,7 @@ if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument("--deps", type=Path, required=True, help="directory of cached package checkouts")
     parser.add_argument("--replay", action="store_true", help="replay all local modules with leanchecker")
+    parser.add_argument("--cross-check", action="store_true",
+                        help="also export proofs and check with con-ron and nanoda_bin")
     args = parser.parse_args()
-    validate(args.deps.resolve(), args.replay)
+    validate(args.deps.resolve(), args.replay, args.cross_check)
