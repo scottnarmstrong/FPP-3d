@@ -15,6 +15,9 @@ The [target](../Frozen/LowerOneTwentySecond.lean) is frozen with a provisional p
 * A [prediction bound](../FPP3/Prediction/Budget.lean) controls the total squared conditional probabilities by the second moment of a scalar observation, assuming that each marker has an appropriate later test.
 * [Scale selection](../FPP3/Scale/Parameters.lean) and the [numerical contradiction](../FPP3/Scale/Contradiction.lean) give explicit tolerances for the size of the reference measure, the budget and the fraction of marked steps.
 * The [abstract contradiction for rows](../FPP3/Scale/Finish.lean) discards the positions of largest reference mass and applies the count to the rest.
+* [A common finite grid](../FPP3/Track/SlotGrid.lean) captures the optimum with high probability. The [law of the restricted fields](../FPP3/Track/BlocksLaw.lean) allows the use of independent blocks.
+* [Three successive local changes](../FPP3/Pass/Triple.lean) prepare a marked step. Compact [sets of successful pairs](../FPP3/Slots/Chain.lean) keep the marks measurable. The [covering argument](../FPP3/Slots/Reach.lean) gives enough marks in one separated class.
+* The [cost of one change](../FPP3/Slots/Capacity.lean) and [predictable score test](../FPP3/Slots/Test.lean) supply the two estimates for the [marked row contradiction](../FPP3/Scale/Marked.lean). The [single-scale obstruction](../FPP3/Slots/Obstruction.lean) then [excludes the slow law](../FPP3/Slots/Exclusion.lean).
 
 ## Why the strict inequality matters
 
@@ -24,4 +27,4 @@ $$
 \left(\frac{K^2}{2^{19}}\right)^n .
 $$
 
-The proof takes an auxiliary index $r$ and chooses $n/r$ to be a sufficiently large fixed integer. This absorbs every required fixed power of $2^r$. The remaining work is to construct the records from the field law and verify the estimates at those scales.
+The proof takes an auxiliary index $r$ and chooses $n/r$ to be a sufficiently large fixed integer. This absorbs every required fixed power of $2^r$. The width of each block is polynomial in the crossing height, so the [regularity error](../FPP3/Slots/PortalProbability.lean) remains small enough after counting the possible locations.
