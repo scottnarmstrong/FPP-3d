@@ -36,6 +36,20 @@ INTERNAL = {
     "FPP3.transverse_lower": "FPP3.Directed.TransverseLower",
     "FPP3.transverse_upper": "FPP3.Directed.TransverseUpper",
     "FPP3.transverse_fluctuations": "FPP3.Directed.Transverse",
+    "FPP3.midpoint_exponent_iff": "FPP3.Orbit.OrdinaryExponent",
+    "FPP3.midpoint_ratio_exponent": "FPP3.Orbit.RatioExponent",
+    "FPP3.continuum_window_test": "FPP3.Orbit.ContinuumTest",
+    "FPP3.SpaceTimeLimits.self_similar": "FPP3.Orbit.SelfSimilar",
+    "FPP3.SpaceTimeLimits.correction_criterion": "FPP3.Orbit.Corrections",
+    "FPP3.SpaceTimeLimits.sheet_windows": "FPP3.Orbit.SheetWindows",
+    "FPP3.SpaceTimeLimits.pair_criterion": "FPP3.Orbit.PairCriterion",
+    "FPP3.SpaceTimeLimits.grid_bracket": "FPP3.Orbit.GridBracket",
+    "FPP3.SpaceTimeLimits.narrow_test": "FPP3.Orbit.AdjustedRatio",
+    "FPP3.seven_of_eight_sheet_turn": "FPP3.Orbit.EightSheets",
+    "FPP3.broad_bracket": "FPP3.Orbit.Rates",
+    "FPP3.seven_of_power": "FPP3.Orbit.Rates",
+    "FPP3.SheetAncestors.reduce": "FPP3.Orbit.Ancestors",
+    "FPP3.DirectedLaw.sheet_step": "FPP3.Orbit.UnitZoom",
 }
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 AXIOM_TYPES = {

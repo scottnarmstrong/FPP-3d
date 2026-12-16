@@ -143,10 +143,21 @@ def inspect(out, names, rows):
                  "DirectedLaw.strict_bias", "common_axis_limits", "physical_cylinder",
                  "variance_axis_tubes", "slow_axis_tubes", "slow_canonical_tubes", "AxisTube.gaussian"):
         check("FPP3." + name in transverse, "Missing transverse dependency", name)
+    orbit = set()
+    for name, module in INTERNAL.items():
+        if module.startswith("FPP3.Orbit."):
+            orbit.update(reachable(graph, name))
+    for name in ("DirectedLaw.join_law", "DirectedLaw.four_sheet", "zoom_law_mul",
+                 "SpaceTimeLimits.saving_window", "SharpSlope.transfer", "SheetDynamics.total",
+                 "twoTest_best", "fourTest_best", "SpaceTimeLimits.saving_orbit",
+                 "SheetDynamics.orbit", "SpaceTimeLimits.compact_observation",
+                 "SpaceTimeLimits.turning_test", "SpaceTimeLimits.sheet_extremes",
+                 "SpaceTimeLimits.width_test", "dyadic_exponent_iff"):
+        check("FPP3." + name in orbit, "Missing sheet or exponent dependency", name)
     used = {m for n in scaling | indices | directed for m in owners[n]}
     missing = {m for m in names if m.startswith(("FPP3.Scaling.", "FPP3.Indices.",
-                                                 "FPP3.Directed."))} - used
-    check(not missing, "Unused scaling, index or directed module", sorted(missing))
+                                                 "FPP3.Directed.", "FPP3.Orbit."))} - used
+    check(not missing, "Unused scaling, index, directed or orbit module", sorted(missing))
     print(f"{total} constant entries inspected, including private and generated declarations.")
     print(f"{len(helpers)} compiler recursion helpers. No logical references to them.")
     print("All required proof dependencies found. No local axioms or direct uses of sorryAx.")
@@ -175,3 +186,5 @@ def example(out, lean, binary, env):
     check_client(out, lean, binary, env, "UseGrowth", ("uniform_absolute_power", "absorb"))
     check_client(out, lean, binary, env, "UseDirected",
                  ("annulus", "keep_half_mass", "tube_height", "curve_crosses"))
+    check_client(out, lean, binary, env, "UseOrbit",
+                 ("doubling_prediction", "average_prediction"))
