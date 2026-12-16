@@ -2,6 +2,21 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Curvature on a supercritical cluster
+
+[Tapers v1](papers/tapers-v1/tapers.pdf) · [TeX](papers/tapers-v1/tapers.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)
+
+This extends [Arbors](papers/arbors-v1/arbors.pdf) to edge laws with arbitrarily heavy tails and possibly infinite times. The finite edges must percolate strictly above the threshold, the law must be useful, and the sum of some fixed number of independent edge times must have a nonzero density component on the real line. These hypotheses still exclude a constant time on the open edges.
+
+The proposed regularity theorem covers every dimension at least two. The fluctuation bounds in three dimensions apply to passage times between projections onto the infinite cluster below a large threshold. There is no moment assumption on the original edge times. The lower curvature problem at a fixed axis remains open.
+
+### How to check the proof
+
+* Section 3 controls the motion of the paths when the cap on the weights varies with depth. A path spending a long time in a thin strip pays for moving in a direction separated from that of the trip.
+* Section 4 checks that raising the cap preserves every walk within a fixed cost of the minimum. The estimate uses the original cost units. For larger slacks the proof only uses the implication from the more expensive field to the cheaper one.
+* Sections 5 and 6 check the transfer of the independent crossing costs and of comparisons of nearly tied paths. A single lower cap for each window allows summation over the observation levels. For the smallest resolutions only the two actual paths need to pass to this common cap.
+* [Finite tests](checks/tapers.py) check the cap order and the direction of the slack implications in finite examples. They do not verify the probability estimates.
+
 ## Curvature with ties and singular edge laws
 
 [Arbors v1](papers/arbors-v1/arbors.pdf) · [TeX](papers/arbors-v1/arbors.tex) · [Hashes and receipts](README.md#pdfs-sources-and-timestamps)

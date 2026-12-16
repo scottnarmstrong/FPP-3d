@@ -55,7 +55,7 @@ Use the regularized time for $a(n)$ or assume the [moment condition on page 2](p
 
 **Almost every direction of travel** uses ordinary solid angle. [Pivots, Theorems A–C](papers/pivots-v1/pivots.pdf#page=2) gives the same interval in this measure. The proposed estimate between scales applies for $N/n$ larger than a suitable power of $\log n$, with any lower power below $40000/879999$. For each fixed such power and a fixed upper power strictly below $1/3$, exceptions to the asymptotic bounds have Hausdorff dimension strictly less than two. The argument gives a locally Lipschitz gradient for every limit of normalized shrinking tangent sections, and $F(v)=|v|^{2+o(1)}$ in almost every direction of travel. It leaves the two-sided quadratic estimate in an arbitrary direction open.
 
-**When a sum has a density component.** [Arbors, Theorems A and B](papers/arbors-v1/arbors.pdf#page=2) extend [Grips](papers/grips-v1/grips.pdf#page=2) to useful laws with all finite moments when a sum of finitely many independent copies has a nonzero absolutely continuous component. Examples include exponential and uniform times, suitable mixtures with atoms and certain singular laws. The manuscripts give a locally Lipschitz gradient away from zero and positive principal curvatures almost everywhere. For every $0<\gamma<40000/879999$, the powers $\gamma$ and $1/3-\varepsilon$ in the last two rows then apply simultaneously for all sufficiently large $N\ge n$ in almost every direction. The comparison constant has a positive moment over travel directions. Lower curvature at a prescribed coordinate axis remains open.
+**When a sum has a density component.** [Tapers, Theorems A and B](papers/tapers-v1/tapers.pdf#page=2) extend [Grips](papers/grips-v1/grips.pdf#page=2) and [Arbors](papers/arbors-v1/arbors.pdf#page=2) to useful laws with a supercritical proportion of finite times when some finite sum of independent copies has a nonzero absolutely continuous component. No moment assumption is needed on the edge times. Examples include exponential and uniform times, mixtures with atoms, certain singular laws, and heavy-tailed densities with independent edge closures above the threshold for open bonds. For the fluctuation bounds use endpoints projected onto the infinite cluster below a sufficiently large threshold. The manuscripts give a locally Lipschitz gradient away from zero and positive principal curvatures almost everywhere. For every $0<\gamma<40000/879999$, the powers $\gamma$ and $1/3-\varepsilon$ in the last two rows then apply simultaneously for all sufficiently large $N\ge n$ in almost every direction. The comparison constant has a positive moment over travel directions. Lower curvature at a prescribed coordinate axis remains open.
 
 ## Shape and geodesics on the lattice
 
@@ -105,6 +105,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Tapers v1](papers/tapers-v1/tapers.pdf) removes all moment conditions from Arbors and allows closed edges. The useful law must have a supercritical proportion of finite times, with a nonzero density component in some finite sum.
 - [Arbors v1](papers/arbors-v1/arbors.pdf) extends the proposed curvature and fluctuation theorems of Grips to useful laws with moments of all orders when some sum of independent copies has a nonzero density component. The law of one edge can have atoms or be singular.
 - [Frequencies v1](papers/frequencies-v1/frequencies.pdf) gives a proposed local limit theorem down to individual lattice masses or fixed intervals. When some sum of independent edge times has a nonzero density component, it also gives convergence in total variation along weakly convergent subsequences.
 - [Grips v1](papers/grips-v1/grips.pdf) compares nested tangent sections at arbitrary heights. Under a density hypothesis it gives positive curvature almost everywhere and bounds between arbitrary distances in almost every direction.
@@ -184,6 +185,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Tapers v1](papers/tapers-v1/tapers.pdf) | [TeX](papers/tapers-v1/tapers.tex) · [OTS](papers/tapers-v1/tapers.pdf.ots) · [Report](papers/tapers-v1/report.json) | 2026-12-16 10:19:22 | Pending |
 | [Arbors v1](papers/arbors-v1/arbors.pdf) | [TeX](papers/arbors-v1/arbors.tex) · [OTS](papers/arbors-v1/arbors.pdf.ots) · [Report](papers/arbors-v1/report.json) | 2026-12-16 09:47:10 | Pending |
 | [Frequencies v1](papers/frequencies-v1/frequencies.pdf) | [TeX](papers/frequencies-v1/frequencies.tex) · [OTS](papers/frequencies-v1/frequencies.pdf.ots) · [Report](papers/frequencies-v1/report.json) | 2026-12-16 09:27:16 | Pending |
 | [Grips v1](papers/grips-v1/grips.pdf) | [TeX](papers/grips-v1/grips.tex) · [OTS](papers/grips-v1/grips.pdf.ots) · [Report](papers/grips-v1/report.json) | 2026-12-16 08:33:06 | Pending |
@@ -264,6 +266,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+547f2c73ce47012eeb76ab0ced9da182b163ccd2a8fc7c9f92d295ce99d6aeed  papers/tapers-v1/tapers.pdf
 426bcce45b596cfccdb619201286cbbb3e65fa1b73ba00cc4b967e2ae0da10aa  papers/arbors-v1/arbors.pdf
 5b3ee397694aada6b8b359cc1593438ccce867d24d841347e480d9c0cfc75b69  papers/frequencies-v1/frequencies.pdf
 a506e5ba5806dbd145979141e3a1abf3f1a8dca6b768617d180b6d03f299af33  papers/grips-v1/grips.pdf

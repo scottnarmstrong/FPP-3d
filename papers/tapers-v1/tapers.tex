@@ -1,0 +1,609 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Curvature of the limit shape without moment assumptions}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Curvature without moment assumptions}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\allowdisplaybreaks[1]
+
+\setcounter{tocdepth}{1}
+
+\newcommand{\B}{\mathbb B}
+\newcommand{\W}{\mathcal W}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Fp}{\mathcal F}
+\newcommand{\Ind}{\mathbf 1}
+\newcommand{\Cal}{\mathcal C}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\dist}{\mathrm{dist}}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\mean}{\mathop{\mathrm{av}}}
+\newcommand{\bad}{\mathcal B}
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\lk}{\mathsf l}
+\newcommand{\fil}{\mathsf f}
+\newcommand{\piv}{\mathsf J}
+\newcommand{\oc}{\mathsf T}
+\newcommand{\cost}{\mathsf T}
+\newcommand{\prc}{\mathcal P}
+\newcommand{\act}{\mathcal A}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\gr}{\mathfrak D}
+\begin{center}
+  {\LARGE Curvature of the limit shape without moment assumptions\par}
+  \vspace{5pt}
+  {\large First-passage percolation on a supercritical cluster}
+\end{center}
+\begin{abstract}
+We extend the quadratic comparison of nested tangent sections to useful edge laws with a supercritical proportion of finite edges, assuming that a sum of finitely many edge times has a nonzero density component. The gradient of the time constant is locally Lipschitz off zero and the principal curvatures of the limit shape are positive almost everywhere. In dimension three we obtain bounds on the growth of fluctuations at almost every direction. We impose no moment condition. The proof uses the comparison of two almost minimizing paths in companion manuscripts. Its main difficulty here is that the distance between two observations can be arbitrarily small compared with the length of the trip. We reduce a cap on the edge times near each observation, then use a common lower cap to count encounters.
+\end{abstract}
+\tableofcontents
+
+\section{Results}
+
+Let $T$ denote passage time on the nearest-neighbor lattice $\Z^d$, $d\ge2$, with independent edge times of common law $\nu$ on $[0,\infty]$. Write $a_*=\inf\supp\nu$, let $\nu_f$ be the restriction to finite times and assume
+\begin{equation}\label{law}
+ \begin{split}
+ &\nu_f([0,\infty))>p_c,\qquad
+ \nu(\{a_*\})<
+ \begin{cases}
+     p_c & a_*=0,\\
+     \vec p_c & a_*>0,
+ \end{cases}\\
+ &\nu_f^{*q}\text{ has a nonzero absolutely continuous component for some }q\ge1 .
+ \end{split}
+\end{equation}
+The thresholds are for bond and oriented bond percolation. The first line consists of supercriticality and usefulness. The second line is called the spread-out condition. For example, edges may be closed independently, and an open edge may have a density with no positive moments. Only part of the convolution power needs a density. The spread-out condition excludes a constant time on the open edges.
+
+Choose $B$ sufficiently large. Write $\mathcal C_B$ for the infinite cluster of edges with times at most $B$, and $x^*$ for a nearest site to $x$ on this cluster in lattice distance, with lexicographic ties. Let $\mu$ be the time constant defined by the limit of $\E T(0^*,(nz)^*)/n$ for $z\in\Z^d$, extended by homogeneity and continuity. We use the notation and estimates of~\cite{By,Lo}. For $\mu(e)=1$ put
+\[
+  g=\nabla\mu(e),\qquad F(v)=\mu(e+v)-1,\qquad
+  E_s=\{v\in\ker g:F(v)+F(-v)\le s\}.
+\]
+In a chart of directions write $f(x)=\mu(1,x)$ and
+\[
+   S_x(s)=\{z:f(x+z)+f(x-z)-2f(x)\le s\}.
+\]
+Allow permutations and reflections of the coordinates.
+
+\begin{main}\label{shape}
+Under~\eqref{law}, for uniform $c,s_0>0$,
+\begin{equation}\label{nest}
+           c\sqrt{u/s}\,E_s\subset E_u
+                              \qquad(0<u\le s\le s_0).
+\end{equation}
+The same holds for $S_x$ on compact parts of the chart. The gradient of $\mu$ is locally Lipschitz off zero. The principal curvatures of the boundary of the limit shape are positive almost everywhere.
+\end{main}
+
+In particular $F(tv)\le C t^2 F(v)$ for $0\le t\le1$ and small $v\in\ker g$. A quadratic \emph{lower} bound at a prescribed direction remains open.
+
+For a real distance $n$ use a nearest site $\ce{ne}$ with fixed ties and put
+\[
+          a_e(n)=\sqrt{\Var T(0^*,\ce{ne}^*)},\qquad e_x=(1,x)/f(x).
+\]
+Here $\ce{ne}^*$ means projection after rounding. These units are finite even when the passage time from the origin to its nearest neighbor is infinite with positive probability.
+
+\begin{main}\label{powers}
+In dimension three under~\eqref{law} there exist $\delta,\theta>0$ with the following property. Put
+\[
+                b_2=\frac{40000}{879999},\qquad
+                b_1=\frac{56000}{1879999}.
+\]
+For $k=1,2$ and $0<\gamma<b_k$, on every fixed affine $k$-plane $P$ of the chart there is $C_\gamma\ge1$ with
+$\int_{P\cap[-1,1]^2} C_\gamma^\theta\le C(\gamma)$, such that for almost every $x$ there, simultaneously for $N\ge n\ge n_0(\gamma)$,
+\[
+           C_\gamma(x)^{-1}(N/n)^\gamma
+              \le\frac{a_{e_x}(N)}{a_{e_x}(n)}
+              \le C_\gamma(x)(N/n)^{1/3-\delta}.
+\]
+\end{main}
+
+We prove the comparison~\eqref{nest}. All further assertions then follow as in~\cite[\S2]{Gr}. That proof uses the projected units in the geometric and fluctuation estimates of~\cite{Lo,Sk,Pi}. It also gives a uniform negative moment of the least Hessian eigenvalue in coordinates normalizing any small section on a fixed slice. The comparison with passage times between other choices of sites requires separate hypotheses, as in~\cite{By}.
+
+\subsection{Plan of the proof}
+
+This paper continues the proof in~\cite{Ar}, where all positive moments of the edge times were assumed finite. We rely on that manuscript and~\cite{Gr} for the comparison argument. These and the other companion estimates used here are under review.
+
+In the experiment of~\cite[\S3]{Gr} the destination can vary on a plane. Shifting the connections at any intermediate plane shifts the destination in law. One estimates this response by comparing the two least costs when they are very close. Summing over the intermediate planes gives the quadratic estimate.
+
+With a uniformly bounded cap on edge times one changes the shape. A cap growing with the length of the trip avoids that problem, but is too expensive at two observations only a short distance apart. Even the cost of reaching a nearby point of the infinite cluster can be too large in the local units. We use three versions of the experiment.
+\begin{enumerate}
+\item Choose the two actual paths using a constant cap determined by the length of the trip.
+\item Compute each local observation using a cap which is smaller near the observation. We prove that raising this cap preserves the entire set of paths sufficiently close in cost to the best one.
+\item To compare two observations, use the smaller of their two caps. When summing over locations, lower the cap further to a single function common to a whole window of locations.
+\end{enumerate}
+The last step uses only one direction of comparison. A pair with a specified slack in the more expensive field still has this slack allowance in the cheaper one if the minima agree. The paths need not be minimizing between their own endpoints.
+
+
+\section{The experiment and the caps}\label{caps}
+
+\subsection{Two length parameters}
+
+Fix a large integer $n$ and a large power of two $T_0$. Suppress $e$ in $a_e$ and use the units
+\[
+  A(r)=a(nr)/a(n),\qquad s_r=a(nr)/(nr),\qquad
+  \W_r=nr E_{s_r},\qquad \pi x=x-g(x)e .
+\]
+Choose a signed coordinate $\ell$ maximized on $e$ among the signed coordinates. Depth $r$ means $\ell=nr$, up to rounding. Write $|x|_r$ for Euclidean length of $\pi x$ in a linear frame taking $\W_r$ between two fixed balls about zero. We call $\pi x$ the position. Passage costs are divided by $a(n)$ unless original units are specified. The excess is the passage cost less $g$ of the displacement in the same units. By~\cite[Theorem A]{Lo} we have for $R\ge r\ge1$
+\begin{equation}\label{grow}
+\begin{split}
+      c(R/r)^\sigma\le A(R)/A(r)&\le C(R/r)^\beta,\qquad 0<\sigma\le\beta<1,\\
+      c(R/r)^\lambda\W_r&\subset\W_R
+                               \subset C(R/r)^{1-\lambda}\W_r,\qquad \lambda>0.
+\end{split}
+\end{equation}
+The same powers hold at large absolute lengths. The radii of $\W_r$ are between $c(nr)^\lambda$ and $C(nr)^{1-\lambda}$ after decreasing $\lambda$, and the inradius exceeds $a(nr)$ by a power of $nr$. For $0\le b\le1$ and small $v\in\ker g$ we use also the uniform bounds of~\cite{Lo}
+\begin{equation}\label{angles}
+ F(-v)\asymp F(v),\qquad
+ c b^{q_0} F(v)\le F(bv)\le C b^{p_0} F(v),
+ \qquad 1<p_0\le q_0<\infty .
+\end{equation}
+
+Take a nonzero linear form $p$ with $p(e)=0$, normalized by $\sup_{\W_1} p=1$. Put $w=\sup_{\W_{T_0}} p$. Choose a lattice vector $v$ parallel to the faces of constant depth with $|v|_1\le C$ and $\chi=p(v)\ge c$. One can lift a maximizing point to $\ell=0$ along $e$, then round there. Our goal is
+\begin{equation}\label{goal}
+                       w^2\ge c T_0 A(T_0).
+\end{equation}
+
+For raw weights $X$ of law $\nu$ use independent $U$ uniform on $[1,2]$, and give an edge of midpoint depth $s$ the time
+\begin{equation}\label{weight}
+              X\wedge H(s)+\eps U .
+\end{equation}
+The cap is deterministic. At fixed $n,T_0$ choose $\eps>0$ arbitrarily small as in~\cite[\S\S2--3]{Ar}, after fixing the finite list of estimates and their accuracies. In particular on polynomial ranges of lengths below, perturbations of path costs are at most one in original units. The width of a near tie will go to zero with $\eps$ fixed. This order matters.
+
+Start at zero, end anywhere on the plane of depth $T_0$ and charge at the destination $y$ the price
+\[
+              (U'_y-g(y))/a(n)-t p(y),\qquad |t|\le A(T_0)/w,
+\]
+where the $U'_y$ are independent uniform times in $[0,1]$, independent of the medium. Use at most $(nT_0)^2$ steps for the two-path comparison. We also use unrestricted minima. Observe the first visits to planes at integer depths $s_i$ in the middle third. Put a jump of $b v$ immediately after any one of these planes, reconnecting all edges across the cut and charging $b g(v)/a(n)$ in the forward direction with opposite charge on a return. For the least cost $M$ and the $p$-coordinate $Y$ of the winner,
+\begin{equation}\label{move}
+                (M^b,Y^b)\ \overset{\rm law}=(M-bt\chi,Y+b\chi).
+\end{equation}
+Indeed, translating all higher layers permutes the variables, preserving every midpoint depth. All estimates for jumps allow any fixed finite range of integer $b$. Geometry in a field with a jump may always be tested after undoing the translation.
+
+\subsection{Which cap is used?}
+
+Write $L(u)=C_0\log^5(2+u)$, with $C_0$ a large fixed constant. We allow rounding $u$ up to a power of two. Use $H_0=L(nT_0)$ for the actual paths. All caps equal $H_0$ outside the middle band $T_0/6\le s\le5T_0/6$. In particular the prices of entering from the origin and leaving at the destination are protected. Within the band put
+\begin{equation}\label{single}
+ H_{i,h}(s)=\min\{H_0,L(n\max(20h,|s-s_i|))\}.
+\end{equation}
+The size $h$ is large and $h\ll T_0$. This cap is constant throughout the observation, including its collars. Use also $H_{i,h}\wedge H_{j,h'}$ and minima with the sizes doubled at either center. We call these the local caps.
+
+Suppose that two observations are at distance between $D$ and $2D$. For a terminal comparison set $D=T_0$ and take the destination plane as the second observation. Fix a cut $s_*$ in the middle half between the observations. For fixed small $c_0>0$ put
+\begin{equation}\label{common}
+ I_*=[s_*-5D,s_*+5D],\qquad
+ H_*(s)=\min\{H_0,L(n\max(D^{c_0/2},\dist(s,I_*)))\}
+\end{equation}
+inside the band. If $s_i,s_j\in I_*$ and $h,h'\ge D^{c_0}$, then $H_*$ lies below both local caps. It is the same for all pairs with this $D,s_*$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.07cm,y=.81cm]
+\fill[shell] (1,0) rectangle (9,3.8);
+\draw[->] (-.15,0)--(10.5,0) node[right]{depth};
+\draw[densely dotted,level] (3.4,0)--(3.4,3.55) (6.6,0)--(6.6,3.55);
+\draw[very thick,level] (0,3.55)--(10,3.55) node[right]{$H_0$};
+\draw[thick,outward] (1,3.55)--(1,2.95)--(3,1.34)--(3.8,1.34)--(7.16,3.55);
+\draw[thick,inward] (2.84,3.55)--(6.2,1.34)--(7,1.34)--(9,2.95)--(9,3.55);
+\draw[very thick,black,dashed] (1,3.55)--(1,2.38)--(2.6,.6)--(7.4,.6)--(9,2.38)--(9,3.55);
+\node at (5,.99){$H_*$};
+\node[outward,fill=shell,inner sep=.8pt] at (3.4,1.8){$H_{i,h}$};
+\node[inward,fill=shell,inner sep=.8pt] at (6.6,1.8){$H_{j,h'}$};
+\node[below] at (3.4,0){$s_i$};
+\node[below] at (6.6,0){$s_j$};
+\node[below] at (5,0){$s_*$};
+\end{tikzpicture}
+\caption{Cap comparisons, schematically. We compute each observation with its own local cap. We compare the two observations with the lower envelope of the two colored graphs. The dashed cap is used to count approaches for many choices of $s_i,s_j$ at once.}
+\end{figure}
+
+An error negligible at $R$ means at most $C_J R^{-J}$ to any prescribed order $J$. A logarithmic bound at $R$ means $C\log^C(2+R)$. We write $\lk(R)=\log(2+R)$. The distinction between $R$ and $nR$ will be important. Constants are uniform in $n,T_0,e,t$. They may depend on fixed powers in the ranges and on the law.
+
+
+\section{Passage estimates with a varying cap}\label{geometry}
+
+We prove the estimates needed to use~\cite[\S\S4--5]{Gr} and~\cite[\S2]{Ar}. For a polynomial range at $R$ we allow polynomially many centers and distances at most polynomial in $R$ in the depth and position coordinates at size one. Length scales $l$ in use are between fixed positive powers of $R$, with fixed-factor changes allowed. The absolute size is $M_0=nR$. In ordinary lattice coordinates the corresponding balls have polynomial radii in $M_0$. Simultaneous estimates on individual sites in these balls must have errors negligible at $M_0$.
+
+\subsection{The thin parts of a cap}
+
+In a polynomial range centered at an observation with $h\le R^C$, the cap~\eqref{single}, or its minimum with another local cap, is bounded above by $C\lk(M_0)^5$. This holds also for~\eqref{common} within polynomial distance of $I_*$ when $D\le R^C$. If the range reaches outside the middle band while centered in the middle third, $T_0$ is polynomial in $R$ and the same bound holds. In the full terminal problem use $R=T_0$.
+
+All caps are bounded below by a sufficiently large fixed $B_0$. For every fixed $\xi>0$, outside at most two depth intervals of length $C M_0^\xi$ in ordinary units they are at least
+\[
+                          L(M_0^{\xi'})
+\]
+for some $\xi'>0$. This is immediate for~\eqref{single}. For~\eqref{common}, if $nD^{c_0/2}<M_0^{\xi'}$ we have $nD\le M_0^{2\xi'/c_0}$, so choose $\xi'<\xi c_0/4$. We take $\xi$ as small as needed after the positive powers in the polynomial range are fixed. We refer to the exceptional intervals, enlarged by two ordinary steps, as the thin intervals.
+
+\begin{lemma}\label{motion}
+In the ranges just described the following hold with negligible error at $R$. Write $u$ for slack in original units, at most polynomial in $M_0$.
+\begin{enumerate}
+\item On a chord of depth comparable to $l$ with direction sufficiently close to $e$, the optimal cost differs from that with a constant cap $L(M_0^{\xi'})$ by at most $C M_0^{2\xi}$ in original units, with error negligible at $M_0$. Here and below we decrease $\xi'$ if needed.
+\item On walks of slack $u$ on such a chord, portions of time at least $C(u+M_0^{2\xi})$ gain depth comparable to their time, in ordinary units. On simple paths one may use length. This assertion has error negligible at $M_0$.
+\item For a chord of depth comparable to $R$ and logarithmic displacement at $R$, let $l\le R$ and $u\le a(nl)\lk(R)^B$. All such walks have logarithmic motion in $|\cdot|_l$ over depth intervals of length $Cl$ and absolute excess at most $A(l)\lk(R)^C$ on subarcs there. The repairs of~\cite[\S4.1]{Gr} apply at cost $A(l)\lk(R)^C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use first the simultaneous estimates of~\cite[\S2]{By} at the two constant caps $L(M_0^{\xi'})$ and $C\lk(M_0)^5$, with the second constant increased as needed. At both caps we have the rough error $C|z|^{3/4}+C M_0^\xi$ about $\mu(z)$ on a polynomial ball, by the concentration and norm comparison there. The two distances differ by at most a logarithmic power of $M_0$ by going to nearby sites of $\mathcal C_B$, on which the distances agree. All these estimates have errors negligible at $M_0$. Indeed the lower cap eventually exceeds every prescribed constant times $\lk(M_0)^3$ and the exponential error in the norm comparison beats every polynomial. They apply on fixed polynomial enlargements. The cheap path estimate at $B_0$ holds throughout. Perturbations on all polynomial lengths in use cost at most one.
+
+Here is a rough lower bound inside the thin intervals. Take the support functions $g'$ of $\mu$ at all directions in a small fixed neighborhood of $e$. On the unit sphere of $\mu$ with $\ell=0$ they are bounded away from one, by strict convexity and compactness. By~\cite[Lemma 2.3]{By} choose $B_0$ so large that uniformly in these functions
+\[
+             \mu_{B_0}(z)\ge g'(z)+c|z|-C|\ell(z)|,
+\]
+where $\mu_{B_0}$ is the time constant at cap $B_0$. For a portion joining two visits to the same thin interval, the time $j$ therefore satisfies
+\begin{equation}\label{tangent}
+                  j\ge g'(z)+c'|z|-C M_0^\xi .
+\end{equation}
+Use the rough lower bound at $B_0$, absorbing $C|z|^{3/4}$. The portion may go outside the interval.
+
+Cut any walk at its first and last contacts with the first thin interval it meets. On the remainder after the last contact repeat for the other interval if necessary. Enlarge contacts by one edge. The at most two intervening portions satisfy~\eqref{tangent}. On the other portions use the lower constant cap. The sum of the ordinary displacements in norm is at most $C(j+M_0^\xi)$ for a walk of time $j$, by erasing loops and using the cheap path bound on each piece. Addition gives a simultaneous lower bound for displacement $z$,
+\begin{equation}\label{rough}
+                    j\ge\sup_{g'}g'(z)-C(j^{3/4}+M_0^\xi).
+\end{equation}
+All these arguments can be made in a larger polynomial ball. A direct path at the upper cap and the cheap path estimate confine the optimizing paths and walks of the indicated slacks there. For local estimates with only a local upper cap one can use the direct path in the enlarged range. At distances beyond the polynomial range the lower bound at $B_0$ still applies.
+
+For clarity we give the progress argument with this restricted set of supports. For any direction $e'$ in a smaller neighborhood and $g_{e'}=\nabla\mu(e')$,
+\begin{equation}\label{gprime}
+      \sup_{g'}g'(z)-g_{e'}(z)
+           \ge c |z|\big|z/|z|-e'/|e'|\big|^{q_0}\qquad (z\ne0).
+\end{equation}
+For directions in the first neighborhood this follows from~\eqref{angles} by homogeneity. Away from that neighborhood the difference on the left is strictly positive on unit vectors. Indeed, for noncollinear $e',z$ move a short way from $e'$ toward $z/|z|$ along the segment. The support at the new point exceeds $g_{e'}$ on $z/|z|$ by strict convexity. For the opposite ray use any support in the neighborhood different from $g_{e'}$. Compactness gives a uniform lower bound on the remaining closed range. This proves~\eqref{gprime}.
+
+For a subwalk of time $j$ and direction in the smaller neighborhood the upper chord bound gives
+\[
+                     j\le\mu(z)+C j^{3/4}+C M_0^\xi+u.
+\]
+Use~\eqref{rough} on both pieces of a division in comparable times, with the parent support. If $j\ge C_1(u+M_0^{2\xi})$, the displacements of the pieces are comparable to $j$ in length by the same upper bound for each, and their directions differ from the parent direction by at most
+\[
+             C\big(j^{-1/4}+(u+M_0^\xi)/j\big)^{1/q_0}.
+\]
+An overshoot on cutting is logarithmic in $M_0$. One may double any prescribed subinterval of time to the full interval, extending on either side as available. On the last extension the complement may be short. Apply~\eqref{rough} to both components of the complement and~\eqref{gprime} just to the prescribed part, which is of comparable length. The same calculation applies with two components at any step. The errors have arbitrarily small sum for $C_1$ large. Starting with the full direction sufficiently close to $e$ proves progress. The cheap path bound gives the length version. For shorter portions the diameter is bounded by the same cutoff, also for walks by loop erasure.
+
+On an optimizer the time between first and last visits to the same thin interval is consequently $O(M_0^{2\xi})$. Replace these portions, in the order used above, by paths in the lower constant cap. The cost is at most $C M_0^{2\xi}$ by the linear upper bound with logarithmic error in~\cite[Lemma 2.2]{By}. Elsewhere the lower cap only decreases costs. The opposite comparison follows from the upper constant cap. This proves part 1.
+
+On a walk of slack $u$ the same replacement costs $C(u+M_0^{2\xi})$. Both old and new portions have ordinary diameter at most this bound, using the cheap path estimate. The resulting walk has slack at most $C(u+M_0^{2\xi})$ for the homogeneous lower cap. Take $M_0^{2\xi}$ smaller by a power than the smallest $a(nl)$ in use. The motion argument of~\cite[\S4.1]{Gr} for that cap now applies, and the changed portions have diameter smaller by a power than the inradius at $l$. For the excess of any subarc use the same replacement on it and on its complementary pieces. Outside replaced portions the total difference of the two costs is nonnegative and at most $C(u+M_0^{2\xi})$ by part 1 and optimality in the lower cap. This gives the asserted absolute bound. Equivalently one can use the bisection estimate in~\cite[\S4.1]{Gr} directly with the error from part 1 at each length. All the homogeneous estimates invoked here are the capped estimates of~\cite[Lemma 3.1]{Co} and~\cite[Lemma 3.1]{Me}. Their use at a constant multiple of $\lk(M_0)^5$ changes the projection errors by a logarithmic power in absolute units, as in~\cite[\S2]{Ar}.
+
+For repair use the upper chord bounds to a prescribed position within logarithmic distance at $l$ of a visit, keeping portions at distances comparable to $l$ on either side. To stay in a fresh slab move a boundary site $C M_0^{2\xi}$ steps into it, then use progress for a minimizing chord. The short connection costs at most $C M_0^{3\xi}$ by the upper cap. Choose even this quantity smaller than $a(nl)$ by a power. This proves the repair estimate including bounded jumps, just as in~\cite[\S4.1]{Gr}.
+\end{proof}
+
+
+\subsection{Localization at one observation}\label{local}
+
+In the terminal problem every simple path of slack at most $A(T_0)$ has length at most $C n T_0$ with error negligible at $nT_0$, and the largest $|y|_{T_0}$ on their terminal sites has bounded moments of each fixed order. Here and below a slack in the displayed units corresponds to $a(n)$ times this slack in original units. To check the assertions of~\cite[\S3]{Gr}, first exclude sites outside a small cone about $e$ and distances greater than $C nT_0$. Use the rough estimate at $B_0$ on ordinary annuli. The gap above $g$ outside the cone is linear even at this cap if $B_0$ is large, and the tilt coefficient in original units tends to zero by~\eqref{angles}. A trial to a rounded central site uses the upper cap. The cheap path estimate gives the length cutoff. In the cone use Lemma~\ref{motion}, part 1, and~\cite[Lemma 3.1]{Co}. The error in part 1 is smaller than $a(nT_0)$, while the defect dominates $c A(T_0)|y|_{T_0}^{p_0}$ for $|y|_{T_0}\ge1$ and the credit is at most $A(T_0)|y|_{T_0}$. These are exactly the estimates in~\cite[\S3]{Gr}. The exceptional probabilities on annuli are summable with every fixed polynomial weight. In particular unrestricted minima exist, also for the arms to and from any fixed site.
+
+\begin{lemma}\label{loc}
+At an observation $s_i$ in the middle third use a cap containing the local factor~\eqref{single}, and let $h\le S^C$, $1\ll S\le T_0$. With negligible error at $S$ the following hold for the terminal problem.
+\begin{enumerate}
+\item All visits at $s_i$ of walks of slack $A(S)\lk(S)^B$ are covered by $S^\eta$ unit balls in $|\cdot|_S$, for any fixed $\eta>0$. Over a fixed multiple of $S$ in depth, their motion and excess satisfy Lemma~\ref{motion} at $S$, including progress with no returns from beyond a fixed enlargement.
+\item A slab of half-width $S$ fitting with fixed margins may be replaced by independent data with repairs costing at most $A(S)\lk(S)^C$. A polynomial enlargement of the visits can be covered for local tests independently of the data to be tested, as in~\cite[\S4.3]{Gr}.
+\end{enumerate}
+The same holds for~\eqref{common} at observations within $O(D)$ of its cut when $D\le S^C$. One may use the assertions with a fixed large initial length in place of $n$, at the corresponding absolute scales.
+\end{lemma}
+
+\begin{proof}
+We check the two inputs to the induction of~\cite[Lemma 4.1]{Gr}. The first consists of progress, motion and repair on polynomial ranges, just proved. The proof uses the same deterministic doubling and bisection estimates as~\cite[\S3]{Ri}. For the second, a scalar test at scale $l$ uses two guard sets near the observation at distances $2l$ on either side, with a logarithmic range of positions in $|\cdot|_l$. Hide the edges in the core of half-width $l$, and allow arbitrary separate prices on the two sets, measurable off this core. Restrict the crossing to the slab of half-width $3l$. With negligible error on the exterior the distribution function $F$ of its minimum satisfies, uniformly in the prices and sets,
+\begin{equation}\label{haz}
+    F(z)-F(z-A(l)l^{-\delta})\le C l^{-c\delta}F(z)+C_J l^{-J}
+\end{equation}
+for every sufficiently small fixed $\delta>0$ and every fixed $J$. Indeed use~\cite[Theorem C]{Ba} for the constant cap as in~\cite[\S4.2]{Gr}. Lemma~\ref{motion} compares all the chords with that cap to error smaller than $a(nl)l^{-\delta}$ by a power in original units. The guard margins give confinement. Apply Markov's inequality to the simultaneous errors on conditioning. With $b=A(l)l^{-\delta}$, the mass $m$ in $[z-2b,z+b]$ in the homogeneous problem satisfies $m\le C l^{-c\delta}(F(z)+m)+C_Jl^{-J}$ by the estimate with an enlarged interval. Absorb $m$ on the right. This gives~\eqref{haz}. Densities for fixed $\eps>0$ suffice in the ordered-minimum calculation of~\cite[\S2.2]{Ar}. Thus for a polynomial list of tiles the probability of visits in $k$ tiles at logarithmic mutual separation at scale $l$, within the indicated slack, is at most
+\[
+           C_k\lk(l)^{Ck} l^{-c\delta(k-1)}+C_J l^{-J},
+\]
+plus errors of motion and progress. Independence of the separate tube fillings used there holds for deterministic caps, copying the variables with the cap of their own edge.
+
+For the induction, at size $S^{16}$ replace a central slab by independent data, keeping the cap. By the parent cover and two-way repair, the visits at slack $A(S^{16})$ in the original sample are in the enlarged cover in the replaced sample. The latter is independent of the original slab. All the preceding tests for motion at $S$ and packing at $S^{3/2}$ can be applied on that polynomial enlargement, with buffers about the slab, giving the bounded cover at $S^2$ of~\cite[\S4.3]{Gr}. All cap bounds hold there since $h$ or $D$ is at most polynomial in $S$. The two parent errors of order $S^{-16J}$ can be absorbed as there. The induction starts with the polynomial range at $T_0$ and the terminal bounds above. Repeating the packing test at $S^{1+\delta'}$, $\delta'$ arbitrarily small, gives part 1. Part 2 uses the same repair with a larger power in place of $16$ to fit the test region in the interior of the independent slab. The resulting cover for testing may use polynomially many balls in the tested frame.
+
+For absolute scales, use a fixed large base and round the depth ratios and centers. The actual cap is kept unchanged. The polynomial bounds on the cap and its thin intervals have the same form. The terminal price in original units is still bounded by the support width prescription at the total length, since $p/w$ has supremum one on $\W_{T_0}$. Bounded factors in that prescription and bounded rounding of faces do not change the estimates. This proves the last assertion.
+\end{proof}
+
+
+\section{Raising a cap}\label{raise}
+
+We need an exact assertion at the original cost scale. Two distances differing by one might give completely different contributions after division by the width of a near tie.
+
+\begin{lemma}\label{lift}
+For~\eqref{single}, with error negligible at $nh$, raising the cap to $H_0$ preserves the minimum, the walks of slack at most $K$ in \emph{original} units and all their costs, for any fixed $K$. Use unrestricted paths or the terminal length bound, and allow a fixed jump. For two observations at distance in $[D,2D]$ with
+\begin{equation}\label{pairrange}
+                   D^{c_0}\le h,h'\le D^{c_1},
+                        \qquad 0<c_0\le c_1<1/4 ,
+\end{equation}
+the same holds for the double cap and for~\eqref{common}, with error negligible at $nD$.
+
+Suppose two caps in this comparison are ordered and agree to depth distance $cD$ on both sides of a prescribed site near one observation. For paths forced through that site use optimal arms, allowing fixed extra slack $K$ on each arm in original units. The costs of the arms are unchanged on raising the cap if their concatenation has slack at most $A(D)$ in the lower field. This holds simultaneously over the sites within this test. It also applies on raising the cap near the other observation for a forced path of that slack in the higher field.
+\end{lemma}
+
+\begin{proof}
+In the first case divide changed depths into a central interval of radius $O(nh)$ in lattice units and dyadic annuli about $ns_i$. For a pair begin with a central interval of radius $O(nD)$ about the cut containing both observations. On a piece of ordinary size $m$ the cap in the lower field is at least $c\lk(m)^5$ and at most $C\lk(m)^5$, also on a neighborhood of radius $\lk(m)^{20}$ about any changed edge. In the central interval use~\eqref{pairrange} or~\eqref{common}. At a boundary of the middle band $m$ is comparable to $nT_0$. Upper and lower constants may depend on $c_0$.
+
+Use Lemma~\ref{loc} at absolute scale $m$, centered at the observation and with fixed enlargements. For~\eqref{common} we can use the nearer observation of the pair. For a terminal comparison use the global estimate. The tested slack is bounded by a fixed multiple of $a(m)$ in original units, by~\eqref{grow}. Thus all possible visits on the piece are in a polynomial number of ordinary polynomial balls chosen independently of the local tests. More precisely, for $m$ small relative to the total length, replace a larger slab of width polynomial in $m$ first and use part 2 of that lemma. The positions in this slab that require testing are in the polynomial enlargement of its cover, by motion at $m$. In the global case the length estimate suffices. Apply the simultaneous cluster and cheap path estimates of~\cite[Lemma 2.1]{By} in these balls with error negligible at $m$. If the infinite cluster is used in this description, the tests can be made in an independent extension of the larger slab. Only open connections and intersections with the crossing cluster inside the balls are needed. We use the notation $\mathcal C_B$ for that cluster.
+
+Consider a changed edge on a walk of the stated slack. On the arm version the edge is remote from the forced site, and in all cases the ends of the relevant walk or arm are far from this edge. On either side run to the first exit of a ball of radius $\lk(m)^{15}$ centered at the edge. Each portion has slack at most $K$ between its ends. There is a connection of cost $O(\lk(m)^{15})$ there, by joining to nearby threshold sites in $O(\lk(m)^3)$ steps at the local cap and using the open connection bound. The connection stays in the enlarged ball. If the portion had no visit to $\mathcal C_B$, at least $c\lk(m)^{12}$ originally infinite edges would be needed. Indeed every stretch of finite edges avoiding the cluster has diameter at most $C\lk(m)^3$. These infinite edges would cost at least $c\lk(m)^{17}$. This contradicts the slack bound.
+
+Take the last and first cluster visits about the edge, allowing a visit at either endpoint. With $k$ originally infinite edges on this excursion, the distance between its endpoints is at most $C(k+1)\lk(m)^3$. The competing open path costs at most this bound with an enlarged constant, also with the perturbation. Thus $k=0$, since the $k$ edges alone would cost at least $c k\lk(m)^5$. Even a single finite weight affected by the lower cap would cost too much. Consequently no edge on the tested path changes.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.07cm,y=.9cm]
+\draw[rounded corners,fill=shell,draw=none] (.3,1)--(2.5,2.5)--(4.7,1.8)--(6.6,2.7)--(9.4,1)--(9.4,3.3)--(.3,3.3)--cycle;
+\draw[line width=1.1pt,level] (0,.58)--(1.45,.95)--(2,2.08);
+\draw[line width=1.1pt,level] (7.65,2.22)--(8.4,.74)--(9.9,.45);
+\draw[line width=1.2pt,outward] (2,2.08)--(2.75,2.78)--(4.2,2.34)--(5.1,2.9)--(5.9,2.62)--(6.5,3.02)--(7.65,2.22);
+\draw[line width=1pt] (2,2.08)--(2.77,.68)--(3.55,.8) (4.15,.85)--(4.8,.49)--(5.4,.61) (6.1,.94)--(6.7,.77)--(7.65,2.22);
+\draw[line width=2.4pt,inward] (3.55,.8)--(4.15,.85) (5.4,.61)--(6.1,.94);
+\fill (2,2.08) circle (2pt) (7.65,2.22) circle (2pt);
+\node[left] at (1.95,2.28){$u$};
+\node[right] at (7.7,2.4){$v$};
+\node[outward,fill=white,inner sep=2pt] at (4.83,2){open connection};
+\node[inward] at (4.9,.13){two closed edges};
+\end{tikzpicture}
+\caption{Between successive visits $u,v$ to the threshold cluster, each finite stretch has diameter at most $C\lk(m)^3$. With $k$ closed edges the open connection costs at most $C(k+1)\lk(m)^3$, while the closed edges alone cost at least $c k\lk(m)^5$.}
+\end{figure}
+
+For unrestricted walks a subwalk always has slack at most the full slack between its ends. When a length restriction is used the unrestricted minima agree with the restricted ones by the length bound. In the arm version the assertion concerns the subwalk slack on each arm. The full slack there is used only for the cover. The same proof applies to a jump in the translated coordinates. Summation over the dyadic annuli proves the indicated accuracies.
+
+The minimum in the cheaper field survives, so the two minima agree. Every walk in the more expensive field within the stated slack now qualifies for the cheaper test. For a high-field forced path the cheaper forced gap is no larger. Use the already proved assertion on its optimal arms in the cheaper field and compare in both directions. The arms are separately optimal, so equality of their sum suffices. This proves the lemma.
+\end{proof}
+
+We will use two consequences. In the first, the terminal minimum agrees, so \emph{any} walk of slack $u$ in the higher field is of slack at most $u$ in the lower one, with all its sites and visits retained. We make no assertion about equality of its cost when $u$ is large. In the second, one can switch caps away from an observation when computing optimal arrival and continuation prices at nearby guards. The unrestricted arms already avoid the core by progress when the guards have a fixed margin. For prices at a point in a fixed enlargement of a near visit, the hypothesis on the forced gap is checked by reconnection on a scale much smaller than $D$.
+
+
+\section{The local observation}\label{observation}
+
+We specify how to use the observation of~\cite[\S7]{Ar}. For a dyadic resolution $r$, $r_0\le r\le T_0^2$, put
+\[
+                        h=2^{\lfloor\omega\log_2 r\rfloor}.
+\]
+Here $\omega$ is sufficiently small and $r_0$ sufficiently large. Compute everything at this observation with cap $H_{i,h}$, including the reference, the arm prices and the distribution used to evaluate a local function. A reference replaces the core of half-width $h$ by an independent copy. Use the same copies at adjacent sizes. All auxiliary copies are copies of raw weights and perturbations. Always impose the indicated deterministic cap after copying.
+
+\subsection{Scalar crossings}
+
+The estimates of~\cite[\S\S3--6]{Ar} hold for the local observation. We explain the reduction since variation distance between costs is used in those estimates. A comparison of the costs to within a logarithmic error would not suffice.
+
+The scalar crossing has guards at distances $2h$, a hidden core of half-width $h$ and margins extending to $3h$. In these regions the cap is constant, $L(20nh)$, with the harmless truncation at $H_0$. For fixed guard sites the crossing in the allowed slab agrees with a homogeneous capped chord, simultaneously outside an error negligible at $nh$. This follows from progress with fixed margins. In the proof of the first translation estimate of~\cite[Lemma 3.1]{Ar}, take the metric capped at this very value. The chord with most of the data fixed uses the conditional estimates of~\cite[Proposition 2.1]{Ch} and~\cite[Theorem C]{Fr}. These are estimates for the capped metric. One may use $L(20nh)$ at absolute length comparable to $nh$, by the cap convention in~\cite[\S2]{Fr}. More explicitly, in the unperturbed calculation put separate endpoint prices on threshold sites within logarithmic distance, using initial and final connections in this cap. With error negligible at $nh$ the middle cost is exactly the same for any of the prescribed caps by~\cite[Lemmas 2.1--2.2]{By}. A minimizing chord visits the cluster within logarithmic distance of each end by those lemmas. Conversely all the concatenations use the given cap. The endpoints of the middle chord are far from the thin region left fresh in~\cite[\S3]{Ar}. Thus the reduction works with exterior multipliers, by the simultaneous estimate and conditioning. Testing connection to a larger logarithmic distance suffices to select the threshold sites as in~\cite[\S6]{Ch}.
+
+Choose a bounded set $C$ of original sums with
+\[
+        \nu_f^{*q}(C)>0,\qquad \Ind_C\nu_f^{*q}\le C'\dd z .
+\]
+An active block consists of $q$ successive edges parallel to the first coordinate, in either traversal order, with raw sum in $C$. Its costs are unaffected by any cap. For guard chords, and for all fixed subchords in the proof of~\cite[\S3]{Ar}, a minimizing path traverses such a block in the indicated interior region with error negligible at the absolute length. Indeed, before perturbation its middle portion between threshold sites is an original geodesic by~\cite[Lemma 2.2]{By}. The removed portions have logarithmic diameter. In the interior region apply Jacquet's pattern theorem~\cite[Theorem 1.5]{J} to all pairs of sites at the prescribed power separation, as in~\cite[\S3.1]{Ar}. This theorem allows infinite times. The row with the indicated sum is a finite connection and the endpoints are on opposite faces. With $\eps$ sufficiently small the optimizer is one of the unperturbed minimizers on every finite search in use except on an event of arbitrarily small probability, by the positive gap to the next distinct value. This proves the block test also after perturbation.
+
+The return to the perturbed chord in total variation in~\cite[\S3.2]{Ar} uses precisely this test. On the event of a specified winning path carrying an active block, its conditional unperturbed time has an absolutely continuous sublaw by integrating the block sum. After fixing the perturbation variables its time is translated by a number tending to zero. Translation continuity in $L^1$, finite summation and dominated convergence on the exterior suffice. For any fixed $n,T_0$ there are only finitely many sizes, cap recipes and site pairs in the finite searches. We may choose $\eps$ after all required accuracies. Tests on translated balls have the same probabilities along a face.
+
+The remaining geometric inputs for~\cite[\S\S3--4]{Ar} concern polynomial ranges at $h$ in homogeneous caps. We record explicitly why the approach estimate of~\cite[Proposition 5.1, part 1]{Gr} applies. On such ranges a cap between fixed positive multiples of $\lk(nh)^5$ gives the progress and crossing bounds of Section~\ref{geometry}. In the list and meeting estimates of~\cite[Lemma 3.2 and Proposition 4.1]{Me} use the lower constant cap. The excess can only decrease there. The strip coefficients for upper connections can use the upper constant cap. The short boundary adjustments have logarithmic cost at $nh$. For the change in one cylinder in~\cite[\S5]{Gr}, take the two thresholds for the actual capped and perturbed weights in the cylinder. The upper probability bound follows by the lower constant cap. The lower bound by concatenation at smaller fixed fractions of the scale follows by the upper constant cap and the same fixed-endpoint saving, with a fixed smaller margin as in~\cite[\S2]{Ar}. This is allowed because the homogeneous chord comparisons cost only a logarithmic power in absolute units, and the number of fractions is fixed after choosing the saving threshold. Positive association and disjoint occurrence apply to the independent weights~\eqref{weight}. Equivalently for a varying cap one can use the decreasing saving event at the upper cap, and the exclusions at the lower cap, increasing the errors in the thresholds by a fixed small fraction. We only require the varying-cap version in a region where the common cap is constant or bounded between the stated multiples. All these estimates have exponents independent of the two fixed multiples, for sufficiently large sizes.
+
+Consequently the translation, smoothing and conditional comparison arguments in~\cite[\S\S3--6]{Ar} use the same hypotheses here. In the successive resolutions for the fourth power bound there, one holds the \emph{absolute} slab and its cap fixed. In particular no passage time needs to be compared in total variation with an approximation to that time having a small but nonzero error.
+
+\subsection{The list at one observation}
+
+We recall the rules from~\cite[\S7]{Gr} and~\cite[\S7]{Ar} to specify the comparisons of different caps. In the reference let $G(z)$ be the sum of the unrestricted optimal arm prices through a site $z$ on the central face, and set $g_*=\min G$. The site is active if
+\[
+      G(z)\le A(h)\lk(h)^B+
+                  \min\{G(y):|y-z|_1\le h^4,\ y\text{ on this face}\}.
+\]
+Join active sites at distance at most $\lk(h)^E$ at $h$ and keep groups of diameter at most $h^\nu$ at $h$, stopping a local search at violation. For a maximal unit net of each group take products of guard balls of logarithmic radius at $h$ about its sites. The prices at the two guards are the actual optimal arm prices avoiding the core. For each group $A$ use the actual core within the tube of radius $\lk(h)^{E-1}$ at $h$ about it, and an independent private filling elsewhere in that core. Denote the scalar minimum by $Z_A(b)$, including the jump charge. Given the exterior and reference these entries are independent since the tubes are disjoint. The same private filling is used whenever the same group is evaluated, with indices as in~\cite[\S7.1]{Gr}.
+
+The local value $V_i^r(z)$ on a group is the clipped function $v_A(Z_A(0))$ of~\cite[Lemma 6.2]{Ar}, zero where undefined. The function uses the subdensity on active blocks and the full distribution functions for a fixed stencil of jumps. It is bounded by $h^{C_1}$ with a fixed exponent and is invariant under additions of constants to the arm prices. Only for the comparison retain groups with a site of gap at most $A(h)\lk(h)^B/10$ above $g_*$. Impose the count cutoff $h^{\eta_2}$ and the exterior tests of~\cite[\S7.2]{Ar} on the list. The local value itself uses no such global tests.
+
+Use the same order of parameters as there. In particular the guard radius is chosen for motion of the contenders, $E$ can be taken larger than the motion powers of all guard chords, and $\eta_2,\nu$ are sufficiently small for the scalar estimates. For adjacent resolutions $r,2r$ use the common map $\Pi_i^r$ of~\cite[\S7.2]{Gr}. It uses the larger reference at $h_+=h(2r)$, now with cap $H_{i,h_+}$. Increase $B$ to $B'$, join at distance $h_+^{2\nu}$ and use diameter cutoff $h_+^{3\nu}$. Send each site in an accepted component to its first site in lexicographic order and fix other sites. We have $|\Pi_i^r(z)-z|_1\le r/10$. For a single unfiltered list one may label a group by its first site.
+
+
+\begin{lemma}\label{lists}
+With negligible error at $h$ the representation and common labels of~\cite[Lemma 7.1]{Gr} apply to winners and walks of slack one in original units for $H_0$. In particular the following hold.
+\begin{enumerate}
+\item All such walks at each common stencil jump use retained groups at both resolutions, with the prescribed guards and exterior arms. The minimum over entries is the true minimum. Entries within one original unit of it give walks of those costs in the true field.
+\item The common label is constant on each retained group in either list. For individual stencil jumps assigned to the common labels the two lists have the same least cost and winning labels.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First work at either local cap separately. Lemma~\ref{loc} gives the cover and repair used in~\cite[\S7.2]{Gr}. The analytic tests of the preceding subsection are uniform over the price lists on a larger independent cover. At either size the representation argument there applies for slack up to $A(h)$ in the local field. Indeed a visit is retained by repair preserving its site, the guard products include its two positions by motion, and the arms avoid the core by progress. Conversely the actual and private guard chord calculations agree, since all their core visits are in the same tube. Any such near entry gives a walk. Its visit at the central face belongs to that group, by the motion bound for its guard pair and repair. As there, a chain from a retained site up to the diameter cutoff has all gaps at most $2A(h)\lk(h)^B$. The cover of Lemma~\ref{loc} with exponent less than $\nu/4$ and $\eta_2/2$ bounds the chain diameter and the count. We can use fixed enlargements of the logarithmic thresholds by the same estimates. Lemma~\ref{lift} gives part 1.
+
+For the label, transfer the sites of either group to the larger reference by a repair at size $100h_+$. The caps are identical outside this range since $h_+\le2h$. The two minima compare by the same repairs in both directions. Every transferred site has gap smaller than $A(h_+)\lk(h_+)^{B'}/10$ for $B'$ sufficiently large. The cover at this larger threshold proves the label assertion exactly as in~\cite[\S7.2]{Gr}.
+
+For separately assigned jumps a winner need only have slack $C A(h^{1/4})\lk(h)^C$ for its own jump, as in that proof. Indeed, undo the jump on this shorter length in the monitored region, retaining the central site and using the motion and guard estimates. One can give the zero-jump winner the jump of its own label there. The lower bound follows from the minimum with a common jump. Lemma~\ref{lift} compares the ordinary minima for each jump.
+
+We check why a separate assignment causes no problem when the two local caps differ. The winner of the assignment in the cheaper cap gives a walk of the last stated slack. At any changed edge the short connection used in Lemma~\ref{lift} to rule out payment of the lower cap can still be tested. Indeed the changed depths are within $40h$ of the observation. The short subwalks and their substitutes have logarithmic diameter in ordinary units at $nh$, after translating away the jump. A replacement lowering the cost keeps a walk of the stated slack for that jump. Both the original and new central visits have the same label. If the replacement touches the face, the visits there are within a logarithmic distance at $h$ by motion and the short diameter, so they join in the enlarged grouping. Otherwise an unchanged central visit suffices. The representation in the cheaper list would now give a strictly cheaper entry with that label. Thus every such subwalk is locally minimizing against the short connections in the proof of Lemma~\ref{lift}. No changed edge is used. The walk survives at the higher cap, where the representation gives the same label at no greater cost. In the reverse direction lower the cap on a winning walk. Its slack for its own jump is still within the allowance since the ordinary minima agree. Use the same common label. This proves part 2, including equality of the sets of winning labels. Only the finite list of common jumps was tested probabilistically.
+\end{proof}
+
+\section{Two observations and the sum}\label{comparison}
+
+\subsection{The form and the probability bounds}
+
+At fixed $n,T_0,\eps,t$ let $P,Q$ be the two best simple paths within slack $\tau$ of the best in the actual field $H_0$, repeating the first if needed. As in~\cite[\S7.1]{Ar}, three distinct paths in this test with slack $2\tau$ have probability $O_{n,T_0,\eps}(\tau^2)$, by the rank of the two differences of their incidence vectors and the perturbations. For antisymmetric functions define
+\[
+ [X,Z]_\tau=\frac{\E(XZ)}{2\tau},\qquad
+ X_0=\varphi(p(y_P))-\varphi(p(y_Q)),\qquad \varphi(y)=w\arctan(y/w).
+\]
+Here $y_P,y_Q$ are the terminal sites. Write $P_i,Q_i$ for the visits observed at $s_i$. Use the difference
+\[
+              \piv_i^r=V_i^r(P_i)-V_i^r(Q_i)
+\]
+only when the comparison passes, and zero otherwise. The comparison is that of~\cite[\S8]{Gr} and~\cite[\S7.2]{Ar}. It requires distinct retained groups $A,B$, the prescribed guard products, exterior arms and all core visits in the respective tubes, lengths at most $(nT_0)^2/3$, and agreement with the entries including their costs. In particular it requires
+\begin{equation}\label{strip}
+                 |Z_A(0)-Z_B(0)|\le\tau,\qquad E_A,\ E_B ,
+\end{equation}
+where $E_A,E_B$ require an active block in the hidden core on each winning scalar crossing. The same conditions are used on the two least independent entries.
+
+We explain the probability bounds for using the preceding lemmas on~\eqref{strip}. It is essential that one cannot simply discard a small error after division by $\tau$. By~\cite[\S7.3]{Ar}, including a union over the retained list, the probability of~\eqref{strip} together with an event of probability $q'$ is at most
+\[
+   C\tau h^C q'\quad\text{for an exterior event},\qquad
+   C\tau h^C\sqrt{q'}\quad\text{for an event missing one of the two
+      entries}.
+\]
+In the second case the event omits the variables of one tube and its private filling. These estimates use the conditional fourth power bound on the two subdensities and remain unchanged.
+
+For the additional errors of Lemma~\ref{lift} we can afford a polynomial in the absolute size. Here is the full argument. An active block of one crossing has at most $(nh)^C$ possible locations in its bounded search, including private samples. For any location fix all other raw weights and all perturbations. On use of the block the crossing cost in original units is the sum of its raw weights plus a constant. The competing entry is fixed. The admissible sums thus have measure at most $C\tau a(n)$ under the restricted sum law. On a fiber where the failure in the lifting test occurs with the block active, replace the $q$ weights by fresh bounded weights in a range having probability at least $1/2$. This changes costs of simple paths and of concatenations of two simple arms by at most a fixed constant in original units, in each field separately. In particular the offending path still has the enlarged slack and still witnesses use of a changed edge, which was outside the bounded block. In checking the latter test use the event that some edge of the path would change upon raising the cap. A changed edge has raw weight above both the old and fresh bounded ranges. The same argument applies to two optimal arms with the fixed additive allowance increased. The length and coarse progress exceptions are treated in~\cite[\S7.3]{Ar} with this same enlargement. For loops when $\tau$ is small use positivity of $\eps$.
+
+Consequently these errors can be bounded by $\tau$ times a polynomial in $nD$ times the ordinary enlarged failure probabilities at absolute size $nD$, when $h\le D^C$. Use $h$ in place of $D$ for a single lift and $T_0$ for terminal length. The resulting errors after division are negligible at the respective sizes. If a location belongs to a private filling the argument is identical, and unchanged fields are allowed among the tests. All enlarged tests just described are ordinary events for specified cap functions and the affected paths. They do not require a fixed route still to be selected after changing the block. The tests on prescribed forced sites are simultaneous over those sites. In using this argument for a failure in the original sample, or after a whole core replacement at the other observation, the tested cap and the replacement region are deterministic for the given pair and resolutions. The block location and the choice of group can be fixed from outside the paying core. For an auxiliary field obtained by replacing a random tube we instead use the bound for events missing one entry.
+
+\subsection{Counting approaches with one cap}
+
+We record explicitly the counting estimate used below. At a fixed intervening cut $s_*$ count observation levels $s$ at distance comparable to $D$, in the middle part with fixed margins, satisfying the following conditions in the field $H_*$. Two terminal walks have slack at most $D^{b_*}$, meet the level $s$ at distance at most $D^{b_*}$ in $|\cdot|_1$, and have disjoint portions from the cut up to depth distance $D^{b_*}$ before $s$, in the appropriate orientation. For some $b_*,c_*>0$ the expected count is at most
+\begin{equation}\label{count}
+                           C D^{-c_*}.
+\end{equation}
+This is~\cite[Proposition 5.1, part 2]{Gr}. Its localization is Lemma~\ref{loc}. In the middle window all caps are between positive multiples of $\lk(nD)^5$. The proof uses the one-minimum separated-visit estimate, the list and meeting estimates and the change in one cylinder, verified in Sections~\ref{geometry} and~\ref{observation}. The cylinder argument can be performed inside the middle band and $I_*$, using fixed fractional margins, since the observation levels lie in the middle third. In particular the cap there is constant. The arm prices for that argument can use the whole exterior with its specified cap. Thus the counting proof applies with the same exponents. The threshold on $D$ can depend on $c_0$.
+
+For a pair of observations satisfying~\eqref{pairrange}, any such approach occurring in a reference with single or double cap gives the very same approach with cap $H_*$, outside a negligible error at $nD$. Indeed the latter is cheaper and the minima agree by Lemma~\ref{lift}. We use this implication also with one or both observation cores replaced in the reference. Each reference has the ordinary marginal law after applying $H_*$. Thus the probabilities can be summed using~\eqref{count}, even though the original cap varied with the level being counted. In a terminal comparison the same argument applies at $D=T_0$ with one observation.
+
+Choose $O(T_0/D)$ intervening cuts as in~\cite[\S9.1]{Gr}, so every pair can use one with fixed fractional margins. Allow logarithmically many choices of sizes and a bounded number of cut adjustments. Let $\bad_{ij}$ denote the exterior approaches required there, using the whole-core reference covering the observation whose comparison is tested, and the indicated replacements at the other observation. The preceding argument gives
+\begin{equation}\label{sum}
+ \sum_{D\le |s_i-s_j|<2D}\PP(\bad_{ij})\le C T_0 D^{-c_*}\lk(D)^C,
+ \qquad
+ \sum_i\PP(\bad_{i0})\le C T_0^{-c_*}\lk(T_0)^C .
+\end{equation}
+There are $O(D)$ partners per level in the first estimate and one in the second. For each summand the reference must omit the entire tested core. No joint realization of all the possible references is required for the sum.
+
+
+\subsection{Which field to use in the comparison}
+
+Define
+\[
+  \fil_i^r=\Ind_{\{|\Pi_i^r(P_i)-\Pi_i^r(Q_i)|_1\ge r\}},\qquad
+  X_i=\piv_i^{r_0}+\sum_{r_0\le r<T_0^2}\fil_i^r(\piv_i^{2r}-\piv_i^r),
+\]
+with dyadic resolutions. We verify the hypotheses used in~\cite[\S\S8--10]{Gr} and~\cite[\S7.4]{Ar} to sum the form. All probability statements for a comparison below include the event~\eqref{strip}. A negligible error there means after division by $\tau$ and taking the upper limit. For a common jump on an ordinary winner the corresponding errors are in ordinary probability.
+
+\paragraph{One comparison.}
+At one observation use $H_{i,h}$. By the absolute estimate for Lemma~\ref{lift} the actual contenders are precisely the contenders in this cap with the same costs. Use the three auxiliary fields of~\cite[\S8.2]{Gr}, obtained by independently filling the tube of $A$, that of $B$, or both. Each can be tested by the bound for an event missing one entry. Their costs all use $H_{i,h}$. The comparison of optimal arm prices, the lower bound between the tubes and the transfer of motion in that proof now apply. Their inputs are Lemmas~\ref{motion} and~\ref{loc} and ordinary estimates missing one tube. In particular these comparisons give the representation of the contenders also on~\eqref{strip}, even when one starts with the two least independent entries. For the latter direction, the concatenations giving walks in the local cap survive in $H_0$ by Lemma~\ref{lift}. For contributions with $\tau$ tending to zero the slack is eventually less than one in original units. The exclusion of a third path and the analogous exclusion on the finite list at fixed $\eps$ are as in~\cite[\S7]{Ar}. This proves agreement of the two ways of evaluating the comparison.
+
+\paragraph{Upper and lower cutoffs.}
+The probability of two retained groups separated by $r/2$ in $|\cdot|_1$ is at most $Cr^{-c_2}$ with $c_2>0$ independent of small $\omega$, as in~\cite[(7.3)]{Gr}. Indeed apply the separated-visit estimate of Lemma~\ref{loc} at $r^{1/4}$, which can use the local factor since $h$ is smaller by a power. A nonzero filter forces separation at least $4r/5$. The exterior bound for~\eqref{strip} and clipping give
+\begin{equation}\label{diag}
+   [\fil_i^r\piv_i^l,\fil_i^r\piv_i^l]_\tau\le C r^{C_2\omega-c_2}
+                                    \qquad(l=r,2r).
+\end{equation}
+This bounds each diagonal by a constant and gives a summable tail.
+
+For estimates at distance $D$ keep resolutions from $r_-\asymp D^a$ to $r_+=\min(T_0^2,D^{K_0})$, starting the sum with $\piv_i^{r_-}$, and likewise at $j$ if $j\ne0$. Take $a$ small and $K_0$ large, then $\omega$ small, with
+\[
+       c_0=a\omega/2,\qquad c_1=2K_0\omega .
+\]
+Round cutoffs dyadically, using the diagonal bound at bounded separations. The upper truncation uses~\eqref{diag}. At the lower end the omitted terms have factor $1-\fil_i^r$, hence separation at most $2D^a$. Here $h$ may stay bounded as $D$ increases. We do \emph{not} compare $H_{i,h}$ with $H_*$.
+
+Indeed the defining comparison already supplies two genuine contenders in $H_0$, each avoiding the other tube. When the product with the other observation is nonzero they are disjoint between the two observations, up to the margins in~\cite[\S8.3]{Gr}. A meeting would give a loop or a third path by exchanging tails, using the length bounds. For the terminal use distinct terminal sites. Pass directly from $H_0$ to $H_*$ by the absolute estimate of Lemma~\ref{lift} at $nD$. Keep the paths separately in the fields replacing the opposite tube, now with cap $H_*$. The detour in~\cite[\S9.2]{Gr} compares their costs with the two minima. In detail, at size $S_1=D^{d_1}$ much larger than $h$ use the optimizer in the field with both tubes replaced. Between its two outer positions prescribe a position separated from the tubes in the $S_1$ frame, on two faces at smaller distances $D^{d'}$ on either side, with $2c_1<d'<d_1/2$. Choose $D^{5c_1}\ll D^{\lambda d'}$. The middle chord misses both tubes by motion and the outer chords avoid the core by progress. This bounds the actual minimum above by the ordinary minimum plus $C A(S_1)\lk(D)^C$ in this cap. The single replacements have minima within the same tolerance by ordinary repair. All these estimates omit at least one original tube. Although the tube choices were made with another cap, they are exterior choices and still give ordinary fields after replacement.
+
+Repair both walks to the whole-core reference in $H_*$ at size $S=D^{d_0}$ with $d_1\ll d_0<b_*/10$. This keeps the close sites and the portions toward the cut beyond $2S$. The two paths give the exterior approach counted in~\eqref{sum}. The error in the omitted terms thus uses the exterior bound, with only powers of $h$ and the clipping bounds. This argument explains why we required \emph{actual} paths in the definition of the comparison at small resolutions.
+
+\paragraph{The retained resolutions.}
+Now~\eqref{pairrange} holds. Use the double cap $H_{i,h}\wedge H_{j,h'}$ in the comparison at these two sizes, also in the three auxiliary fields at the tested observation $i$. Use just $H_{i,h}$ for the terminal. The true contenders and their costs are unchanged by Lemma~\ref{lift}. We detail the identification of the local rules and of the predictions needed for cancellation.
+
+First the double cap agrees with the cap of each observation throughout a neighborhood of depth radius $D/4$ of that observation. The scalar laws, including the block event, are identical there for identical guard prices. In a reference at either observation, all the forced costs that enter the local rules near the relevant visits agree with those for its single cap. In fact if the gap in either version is at most $A(D)$ the gap in the lower field is at most this large. Lemma~\ref{lift} gives equality of the optimal arms. For guard prices one uses unrestricted optimal arms, which avoid the core by progress on the arms. The estimates below give the gap bound on the full neighborhoods. Notice also that membership below any of the smaller retention thresholds agrees by this argument, even before enlarging the neighborhoods.
+
+To see the size of the neighborhoods, use the intermediate scales of~\cite[\S9.3]{Gr},
+\[
+     h,h'\ll S_1\ll S_2\ll S_3\ll S\ll D^{b_*}.
+\]
+Each is a fixed small power of $D$, much smaller than both the cost and the minimum spatial expansion at the next size in~\eqref{grow}. Take $c_1$ sufficiently small after the intermediate powers. The three-field estimates at $i$ give the lower bound for traversing both tubes and compare the minima to within $C A(h)\lk(D)^C$. Their proof works with the double cap by Lemma~\ref{loc}. Thus at $j$ a near visit transfers to the whole-core reference at $i$ with slack at most $C A(S_1)\lk(D)^C$, retaining the portion from the cut to $j$. For clarity, for a walk also using the tubes in the tested core, replace the prefix to its last contact by the optimal prefix in the field with both replaced. The sum of the run and transition inequalities in~\cite[\S8.2]{Gr} bounds the increase by $C A(h)\lk(D)^C$. Then use ordinary repair. Reverse the orientation if $i$ is later. The same holds with the $j$ core replaced for testing its reference. In the reverse transfer use the detour avoiding both tubes. Reconnection at $S_2$ in the ordinary reference, then transfer back at $S_3$, bounds the forced gaps on the $S_2$ enlargement by $C A(S_3)\lk(D)^C<A(D)$. This contains every search of radius $O((h')^4)$ in $|\cdot|_1$ and the guard sites in use. The argument at $i$ itself uses ordinary repairs in its reference.
+
+All tests on these transfers are those of~\cite[\S9.3]{Gr}. The motion at $j$ follows by descent on its own portion, with its own subwalk slack, in the monitored neighborhood of the ordinary reference. This gives in particular the progress needed for guard prices. On the active comparison the only additional tests are the absolute cap comparisons above, for which Section~\ref{comparison} gave the probability bound. Thus working in the double cap gives precisely the local rules originally defined in the single caps.
+
+Next compare the actual field with the whole-core reference at $i$ in this same double cap. A difference of arrival prices at $j$ which is not an additive constant gives a strictly better assignment of two arms. The arms cannot meet between the cut and $j$, by exchange. After the preceding transfers this gives the exterior approach at $j$. The reverse argument applies to continuation prices. The neighborhood count, including testing retention at the possibly smaller cost scale $A(h')$, uses local gaps after cancellation of those constants, as in~\cite[\S9.3]{Gr}. Its packing input is~\eqref{haz}. The active-block tests on all minimizing guard chords at $j$ use the unchanged data there in the ordinary reference, as in~\cite[\S7.4]{Ar}. The result is the same local value at $j$ in the two fields off the exterior approaches. It holds also for the label map using the adjacent larger local cap at $j$, by doing this comparison for that size.
+
+Finally predict the observation at $j$ from the optimal arm out of the label site $G$ at $i$ in its larger reference. Use the cap at the larger size at $i$ in this prediction. Changing between the two adjacent caps at $i$ affects only the region within $40h_+$, as does changing the reference core. All transfers toward the cut can use a repair enclosing this region at $S_1$, preserving the site and leaving the portion beyond $2S_1$ unchanged. In the comparison of the two arm price assignments just made one may likewise include this enlargement at $i$ by ordinary repair between the two references. An arm to a relevant label has small enough gap in the larger reference by the label construction. If it does not meet the transferred arm before the cut and beyond distance $D^{b_*}$ from $i$, we have the approach at $i$. If it meets, the remainder can be exchanged beyond all changed edges, by progress. Uniqueness gives equality of the predicted and actual visits for the ordinary winner. For the near pair, the gap to the second optimal arm in the finite prediction list is positive almost surely at fixed $n,T_0,\eps$. The event that it is at most $\tau$ is exterior to the tested core. Its probability tends to zero, so its contribution after division by $\tau$ tends to zero by the exterior bound. This proves the prediction of~\cite[\S9.4]{Gr} with the \emph{same} exterior prediction for both resolutions at $i$. For a terminal observation predict $\varphi(Y)$ on the arm. For an ordinary common jump the same proof uses the jump repair, and no division by a tie width.
+
+These arguments also apply when the comparison starts with the two least entries in~\eqref{strip}, by the one-observation result. The bounds on all exterior approaches are~\eqref{sum}. This completes the checks for changing caps.
+
+
+\subsection{Cancellation}
+
+We recall the last calculation to display where the uniformity in $D$ enters. Write $\gr_b$ for the derivative at zero of the polynomial interpolating at $b=0,\dots,k$. For a label $G$ at $i$ let $W_G$ be the prediction at the second observation just constructed, and set $m_j=1$ for $j\ne0$, $m_0=w$. For a filtered term at $i$ the relevant antisymmetric coefficient for labels $G,G'$ is
+\[
+           \Ind_{\{|G-G'|_1\ge r\}}\,(W_G-W_{G'})
+\]
+times any second separation filter, evaluated on the predicted sites. By~\cite[\S6.3]{Ar} the contribution of the two least entries to the form with this coefficient equals, up to negligible error, the sum of the coefficients times
+\[
+        \gr_b\,\PP\{G'\text{ wins when only the entries of }G
+                        \text{ have jump }b\mid\text{exterior}\}.
+\]
+Indeed the two entries are counted on their active-block events exactly as in that formula. This uses the conditional scalar estimates of Section~\ref{observation}. The derivatives are taken on a fixed stencil with $k$ sufficiently large after choosing the accuracy. After integration this expression is the same at the two resolutions by Lemma~\ref{lists}, since the exterior coefficient is common. On the probability side no division by $\tau$ occurs. The two filtered terms cancel. Repeat with the observations reversed.
+
+For the two unfiltered terms the coefficient is $W_G-W_{G'}$. The product formula of~\cite[\S6.3]{Ar} gives the negative derivative of the expected predicted value on the winner under a common jump. At a second interior observation this derivative vanishes up to the prediction errors. Indeed the translating permutation for~\eqref{move} preserves every cap schedule and translates the auxiliary variables and lexicographic choices in the local rule. The predicted value on an ordinary winner can thus be replaced by a local observation with constant expectation on the stencil. At the terminal the derivative before the minus sign is
+\[
+       \gr_b \E\varphi(Y+b\chi)=\chi\E\varphi'(Y)+O_k(1/w)\ge c ,
+\]
+by terminal localization, exact differentiation of linear functions and $w\ge c T_0^\lambda$.
+
+For precision, in these comparisons the error per pair in the upper limit is bounded by
+\[
+                C m_j\big(D^{C_3 K_0\omega}\PP(\bad_{ij})
+                                         +D^{-10}\big),
+\]
+up to logarithmic factors. This is the size count of~\cite[\S9.1]{Gr} and~\cite[\S7.4]{Ar}. The powers are from the list sizes, clipping and the subdensity bounds. The extra cap comparisons involve a bounded number of absolute tests for each term, with arbitrarily high accuracy at $nD$. They do not enter $C_3$. Choose $K_0$ large enough for the upper tail from~\eqref{diag}, then $\omega$ small enough for all intermediate sizes and $C_3 K_0\omega<c_*/4$. The counting exponent in~\eqref{count} did not require a fixed lower bound on $c_0$. Choose the stencil accuracy to cover the displayed powers, then $r_0$ large. Thus~\eqref{sum} bounds the sum of errors at distance $D$ by $C T_0 D^{-c}$ for the interior observations and $C w T_0^{-c}$ for the terminal. Since $w\le C T_0^{1-\lambda}$, summation yields
+\[
+  \limsup_{\tau\downarrow0}\sum_{i,j\ne0}|[X_i,X_j]_\tau|\le C T_0,\qquad
+  \liminf_{\tau\downarrow0}-\sum_{i\ne0}[X_i,X_0]_\tau\ge c T_0.
+\]
+
+By Cauchy--Schwarz, $\liminf_{\tau\downarrow0}[X_0,X_0]_\tau\ge c T_0$. The average of this last diagonal over the allowed tilts is at most $C w^2/A(T_0)$ in the upper limit. Indeed, at a switch of the terminal minimizer with increase $l$ in its $p$-coordinate, the interval of competition has length at most $2\tau/l$ and the change of $\varphi$ is at most $l$. The sum of increases has expectation at most $Cw$ by localization. At fixed parameters the finite list and the continuous tolls justify this integration as in~\cite[\S3]{Gr}. Fatou's lemma proves~\eqref{goal}.
+
+Taking all transverse linear forms gives $c\sqrt{T_0 A(T_0)}\,\W_1\subset\W_{T_0}$. Division by $nT_0$ gives~\eqref{nest} at the two heights $s_1,s_{T_0}$. Take dyadic first downward crossings of $s,u$ by $a(2^j)/2^j$. The successive heights are comparable by~\eqref{grow}, so~\eqref{angles} absorbs the fixed factors, including bounded distance ratios. This proves Theorem~\ref{shape} and hence Theorem~\ref{powers} by the deterministic argument indicated in Section 1. \qed
+
+\clearpage
+\begingroup\small\raggedright
+\begin{thebibliography}{MMM}
+\setlength{\itemsep}{2pt}
+\bibitem{Ar} \emph{Curvature of the limit shape for spread-out edge laws}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/0d48c3679cde3fa4839adea89a1c4948007914cd/papers/arbors-v1/arbors.pdf}{Companion manuscript, version~1}.
+\bibitem{Gr} \emph{Curvature on nested sections of the limit shape in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3ef3d4dc6eff63f73f739bb9833584c9d1472bb/papers/grips-v1/grips.pdf}{Companion manuscript, version~1}.
+\bibitem{Fr} \emph{Local limits in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/73226e4c20d1cd1c7ef3d95b5b73bc77c356278d/papers/frequencies-v1/frequencies.pdf}{Companion manuscript, version~1}.
+\bibitem{Ch} \emph{Densities in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/cbd9413b43b7fbc284e7443b4f02fbe627f106a8/papers/chimes-v1/chimes.pdf}{Companion manuscript, version~1}.
+\bibitem{Ba} \emph{Small intervals for passage times and Busemann functions}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/9d1d3fead8c473fa03d36736f5e92082c20fb965/papers/bands-v1/bands.pdf}{Companion manuscript, version~1}.
+\bibitem{By} \emph{Passage through a percolation cluster}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/81725ab5a86f63fa81a0aead99e951b1d1cb4d8b/papers/bypass-v1/bypass.pdf}{Companion manuscript, version~1}.
+\bibitem{Co} \emph{Geodesic rays and Busemann functions in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/dd3af2ab063d45182b5fb525c4413c1efb193201/papers/compass-v1/compass.pdf}{Companion manuscript, version~1}.
+\bibitem{Lo} \emph{Growth of fluctuations between arbitrary distances in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/875a0aea36e776523476d1998986d77df3f5dbfc/papers/locks-v1/locks.pdf}{Companion manuscript, version~1}.
+\bibitem{Me} \emph{Geodesics through a site in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/169d7d546973d68fa1e54bc9b4a12d846129bc8f/papers/meridians-v1/meridians.pdf}{Companion manuscript, version~1}.
+\bibitem{Ri} \emph{Lipschitz gradients for the time constant in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/1871793553b009f8b347107f115ccd156ed9533e/papers/rivets-v1/rivets.pdf}{Companion manuscript, version~1}.
+\bibitem{Sk} \emph{Variance and transverse widths in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/71f54e4c5d4e11ddcfc412550a0c4a22e12a0324/papers/skein-v1/skein.pdf}{Companion manuscript, version~1}.
+\bibitem{Pi} \emph{Quadratic upper bounds on rescaled limit shapes in first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/96b7483f6feb6bf2519b0a254b72dd3e0552c137/papers/pivots-v1/pivots.pdf}{Companion manuscript, version~1}.
+\bibitem{J} A.~Jacquet,
+\emph{Geodesics cross any pattern in first-passage percolation without any moment assumption and with possibly infinite passage times},
+\href{https://arxiv.org/abs/2310.04091}{arXiv:2310.04091}.
+\end{thebibliography}
+\endgroup
+\end{document}
