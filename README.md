@@ -191,10 +191,10 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
 | [Chorus v1](papers/chorus-v1/chorus.pdf) | [TeX](papers/chorus-v1/chorus.tex) · [OTS](papers/chorus-v1/chorus.pdf.ots) · [Report](papers/chorus-v1/report.json) | 2026-12-16 11:40:14 | Pending |
-| [Echoes v1](papers/echoes-v1/echoes.pdf) | [TeX](papers/echoes-v1/echoes.tex) · [OTS](papers/echoes-v1/echoes.pdf.ots) · [Report](papers/echoes-v1/report.json) | 2026-12-16 11:19:48 | Pending |
-| [Tremors v1](papers/tremors-v1/tremors.pdf) | [TeX](papers/tremors-v1/tremors.tex) · [OTS](papers/tremors-v1/tremors.pdf.ots) · [Report](papers/tremors-v1/report.json) | 2026-12-16 10:56:33 | Pending |
-| [Tapers v1](papers/tapers-v1/tapers.pdf) | [TeX](papers/tapers-v1/tapers.tex) · [OTS](papers/tapers-v1/tapers.pdf.ots) · [Report](papers/tapers-v1/report.json) | 2026-12-16 10:19:22 | Pending |
-| [Arbors v1](papers/arbors-v1/arbors.pdf) | [TeX](papers/arbors-v1/arbors.tex) · [OTS](papers/arbors-v1/arbors.pdf.ots) · [Report](papers/arbors-v1/report.json) | 2026-12-16 09:47:10 | Pending |
+| [Echoes v1](papers/echoes-v1/echoes.pdf) | [TeX](papers/echoes-v1/echoes.tex) · [OTS](papers/echoes-v1/echoes.pdf.ots) · [Report](papers/echoes-v1/report.json) | 2026-12-16 11:19:48 | 980400 |
+| [Tremors v1](papers/tremors-v1/tremors.pdf) | [TeX](papers/tremors-v1/tremors.tex) · [OTS](papers/tremors-v1/tremors.pdf.ots) · [Report](papers/tremors-v1/report.json) | 2026-12-16 10:56:33 | 980398, 980400 |
+| [Tapers v1](papers/tapers-v1/tapers.pdf) | [TeX](papers/tapers-v1/tapers.tex) · [OTS](papers/tapers-v1/tapers.pdf.ots) · [Report](papers/tapers-v1/report.json) | 2026-12-16 10:19:22 | 980398, 980400 |
+| [Arbors v1](papers/arbors-v1/arbors.pdf) | [TeX](papers/arbors-v1/arbors.tex) · [OTS](papers/arbors-v1/arbors.pdf.ots) · [Report](papers/arbors-v1/report.json) | 2026-12-16 09:47:10 | 980398, 980400 |
 | [Frequencies v1](papers/frequencies-v1/frequencies.pdf) | [TeX](papers/frequencies-v1/frequencies.tex) · [OTS](papers/frequencies-v1/frequencies.pdf.ots) · [Report](papers/frequencies-v1/report.json) | 2026-12-16 09:27:16 | 980392 |
 | [Grips v1](papers/grips-v1/grips.pdf) | [TeX](papers/grips-v1/grips.tex) · [OTS](papers/grips-v1/grips.pdf.ots) · [Report](papers/grips-v1/report.json) | 2026-12-16 08:33:06 | 980390, 980392 |
 | [Rivets v1](papers/rivets-v1/rivets.pdf) | [TeX](papers/rivets-v1/rivets.tex) · [OTS](papers/rivets-v1/rivets.pdf.ots) · [Report](papers/rivets-v1/report.json) | 2026-12-16 07:44:30 | 980384 |
