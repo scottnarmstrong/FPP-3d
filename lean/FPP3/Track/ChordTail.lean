@@ -28,7 +28,7 @@ variable {X Y : RationalField} {x y z : BraidSpace} {p q : ℕ → BraidSpace}
     {a b c d o s t u W T : ℚ} {n k m j l M N : ℕ}
     {α β γ η ε ζ δ ξ C K R D H A B Q L S V v θ r : ℝ}
 
-theorem TrackScale.chord (hs : TrackScale W M D r H) (hM : (M:ℝ) = D^22)
+theorem TrackScale.chord (hs : TrackScale W M D r H) (hM : (M:ℝ)^50 ≤ D^1099)
     (hi : i < j) (hj : j ≤ M)
     (he : TrackWindow X (trackTime W i) (trackTime W j - trackTime W i)
       0 ((W:ℝ)^2*(M:ℝ)) r) (x y : BraidSpace) :
@@ -41,14 +41,15 @@ theorem TrackScale.chord (hs : TrackScale W M D r H) (hM : (M:ℝ) = D^22)
   rw [sq,mul_assoc]
   exact mul_le_mul_of_nonneg_left (hs.length_power hM hi hj) (by linarith [hs.size])
 
-theorem SlowLaw.chord_tail (hν : SlowLaw ν ρ) (hρ : 0 < ρ) (hr : ρ ≤ 1/100) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ (W : ℚ) (M : ℕ) (D r H : ℝ),
-      TrackScale W M D r H → (M:ℝ) = D^22 →
+theorem SlowLaw.chord_tail (hρ : 0 < ρ) (hr : ρ ≤ 1/100) :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ (ν : ProbabilityMeasure RationalField),
+      SlowBase ν ρ → ∀ (W : ℚ) (M : ℕ) (D r H : ℝ),
+      TrackScale W M D r H → (M:ℝ)^50 ≤ D^1099 → FutureMoment ν (2*(W:ℝ)*M) →
       (ν : Measure RationalField).real {X | ¬TrackChords X W M D r} ≤
         ((M:ℝ)+1)^2 * (C*((W:ℝ)^2*(M:ℝ))^32 * exp (-(r/C))) := by
-  obtain ⟨C,hC,hh⟩ := hν.track_tail hρ hr
+  obtain ⟨C,hC,hh⟩ := SlowLaw.track_tail hρ hr
   refine ⟨C,hC,?_⟩
-  intro W M D r H hs hM
+  intro ν hν W M D r H hs hM hf
   rw [← Nat.cast_one (R := ℝ),← Nat.cast_add]
   refine track_pair_bound
     (fun i j X => i.val < j.val →
@@ -57,7 +58,10 @@ theorem SlowLaw.chord_tail (hν : SlowLaw ν ρ) (hρ : 0 < ρ) (hr : ρ ≤ 1/1
   · intro i j
     by_cases hij : i.val < j.val
     · simp only [hij,true_implies]
-      exact hh _ _ _ _ _ (hs.length hij) hs.window (by linarith [hs.size])
+      refine hh ν hν _ _ _ _ _ (hs.length hij) hs.window (by linarith [hs.size]) (hf.restrict ?_)
+      rw [Rat.cast_sub,trackTime_length]
+      exact mul_le_mul_of_nonneg_left ((sub_le_self _ (Nat.cast_nonneg _)).trans
+        (by exact_mod_cast (Nat.le_of_lt_succ j.isLt))) (by linarith [hs.pos])
     have hcp : 0 < C := by linarith
     simp only [hij,false_implies,not_true_eq_false,ofPred_false,measureReal_empty]
     positivity

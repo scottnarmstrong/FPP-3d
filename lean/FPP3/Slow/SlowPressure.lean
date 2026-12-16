@@ -48,7 +48,7 @@ variable {U : ℝ} {p₀ : CubePair 2} {N : ℕ}
 theorem slow_jump_mean_convergence (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R) (k : BraidLabel) :
     Integrable (jumpReward i r R k) (ν : Measure RationalField) ∧
@@ -65,7 +65,7 @@ theorem slow_jump_mean_convergence (hμ : IsWhiteNoise id μ)
 theorem slow_pressure_convergence (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R) :
     Summable (jumpMean ν i r R) ∧
@@ -86,7 +86,7 @@ theorem slow_pressure_convergence (hμ : IsWhiteNoise id μ)
 theorem slow_rational_pressure_lower (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R) :
     1 ≤ ∑' k, jumpMean ν i r R k := by
@@ -99,7 +99,7 @@ theorem slow_rational_pressure_lower (hμ : IsWhiteNoise id μ)
 theorem slow_rational_pressure (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν)) :
     RationalPressure ν := by
   intro i r R hr hR

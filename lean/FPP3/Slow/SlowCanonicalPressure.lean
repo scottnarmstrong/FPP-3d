@@ -48,7 +48,7 @@ open IsotropicVariance.Paper.Proofs IsotropicVariance.Infra.WhiteNoiseProps
 theorem slow_canonical_pressure_of_summable (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R)
     (hδ : 0 < δ) :
     ∀ᶠ j in atTop, Summable (slowJumpWeight μ hf hσ hb L M j i r R) →
@@ -98,7 +98,7 @@ variable {U : ℝ} {p₀ : CubePair 2} {N : ℕ}
 theorem slowRecord_summability (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R) :
     ∀ᶠ j in atTop, Summable (slowJumpWeight μ hf hσ hb L M j i r R) := by
   obtain ⟨c,K,hc,_,hh⟩ := slow_gaussian_jump_tail hμ hrad hf hσ ha hb hX h i hr hR
@@ -108,7 +108,7 @@ theorem slowRecord_summability (hμ : IsWhiteNoise id μ)
 theorem slow_canonical_pressure (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R)
     (hδ : 0 < δ) :
     ∀ᶠ j in atTop, exp (-δ) ≤ ∑' k, slowJumpWeight μ hf hσ hb L M j i r R k := by

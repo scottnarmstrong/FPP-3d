@@ -41,12 +41,12 @@ variable {S : Set (Pt 2)} {u₁ u₂ : Pt 2} {ρ : Pt 2 → ℝ}
 variable {w v : BraidSpace}
 variable {E E₁ E₂ : Set BraidSpace} {N R : ℕ} {A : ℝ}
 
-theorem tendsto_slow_width (h : SlowRecords P F M L) :
+theorem tendsto_slow_width (h : SlowEnvelope P F M L) :
     Tendsto (fun j => slowWidth M j (L j)) atTop atTop :=
   Real.tendsto_sqrt_atTop.comp
     ((tendsto_slow_length h).atTop_mul_atTop₀ (tendsto_slow_scale h))
 
-theorem slow_spatialRegion_eventually (h : SlowRecords P F M L)
+theorem slow_spatialRegion_eventually (h : SlowEnvelope P F M L)
     (hδ : 0 < δ) (hsep : ∀ x ∈ E₁, ∀ y ∈ E₂, 3*δ < dist x y) :
     ∀ᶠ j in atTop, Disjoint (spatialRegion (slowWidth M j (L j)) δ E₁)
       (spatialRegion (slowWidth M j (L j)) δ E₂) := by
@@ -104,7 +104,7 @@ theorem slow_mesh_clearance_bound [IsFiniteMeasure μ] (hw : 0 ≤ slowWidth M j
 theorem slow_short_step_bound (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hH : 0 ≤ H) (hδ : 0 < δ) :
     ∃ C : ℝ, 0 < C ∧ ∀ s : ℝ, 0 < s → s ≤ 1 → √s ≤ δ/2 → ∀ᶠ j in atTop,
       ∀ t u : ℝ, u-t = s → ∀ (E : Set BraidSpace) (B : ℝ) (N R : ℕ),
@@ -125,7 +125,7 @@ theorem slow_short_step_bound (hμ : IsWhiteNoise id μ)
 theorem slow_regional_step_bound (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hH : 0 ≤ H) (hδ : 0 < δ) (B : ℝ) (hA : 0 < A) :
     ∃ D : ℝ, 0 < D ∧ ∀ᶠ N : ℕ in atTop, ∀ᶠ j in atTop,
       ∀ t u : ℝ, u-t = A/N → ∀ E : Set BraidSpace,

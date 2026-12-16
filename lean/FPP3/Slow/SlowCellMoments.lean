@@ -1,5 +1,6 @@
 module
 
+public import FPP3.Slow.EnvelopeProfile
 public import FPP3.Slow.SlowCellScale
 public import FPP3.Slow.SlowExpectations
 public import FPP3.Slow.SlowField
@@ -39,7 +40,7 @@ open IsotropicVariance.Paper.Proofs IsotropicVariance.Infra.WhiteNoiseProps
 theorem slow_cells (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L) :
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L) :
     ∃ C : ℝ, 0 < C ∧ ∀ s : ℝ, 0 < s → s ≤ 1 → ∀ B : ℝ,
       ∀ᶠ j in atTop, ∀ (t u : ℝ) (p q : BraidSpace),
       u-t ∈ Icc s (2*s) → ‖p‖ ≤ B → ‖q‖ ≤ B →
@@ -55,7 +56,7 @@ theorem slow_cells (hμ : IsWhiteNoise id μ)
     rw [div_eq_inv_mul]
     rfl
   have hp (j : ℕ) : ProfileScale X (slowAmplitude M j) (slowIndex M) (L j) :=
-    profileScale_canonical hμ hrad hf hσ ha hb (slowAmplitude_pos h.1 j) (h.2 j).1
+    h.profile hμ hrad hf hσ ha hb j
   have hb' := ha.le.trans ((hb 0).1.trans (hb 0).2)
   exact slow_cell_estimate h hb' (fun _ _ => (hb _).2) hn hp
 
@@ -77,7 +78,7 @@ variable {C : ℝ}
 theorem slow_cell_correction (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L) :
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L) :
     ∃ C : ℝ, 0 < C ∧ ∀ s : ℝ, 0 < s → s ≤ 1 → ∀ B : ℝ,
       ∀ᶠ j in atTop, ∀ (t u : ℝ) (p q : BraidSpace),
       u-t ∈ Icc s (2*s) → ‖p‖ ≤ B → ‖q‖ ≤ B →
@@ -132,7 +133,7 @@ open IsotropicVariance.Cited IsotropicVariance.Infra.Os
 theorem cellMaximum_slow (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L) :
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L) :
     ∃ C : ℝ, 0 < C ∧ ∀ i : RationalStep, stepSize i ≤ 1 → ∀ p q : BraidSpace,
       ∀ᶠ j in atTop, IsOs μ 1 (C*(stepSize i)^(slowIndex M))
         (fun ω => cellMaximum i p q ((stepSize i)^((2:ℝ)/3)) (slowRational hf hσ hb L M j ω)) := by
@@ -157,7 +158,7 @@ def SlowCellMoments (ν : ProbabilityMeasure RationalField) (χ : ℝ) : Prop :=
 theorem slow_rational_cell_moments (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν)) :
     SlowCellMoments ν (slowIndex M) := by
   obtain ⟨C,hC,hh⟩ := cellMaximum_slow hμ hrad hf hσ ha hb hX h

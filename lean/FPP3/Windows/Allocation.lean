@@ -38,7 +38,7 @@ theorem window_assignment {M Q : ℕ} (hQ : 100 ≤ Q) (hM : 0 < M) (hd : Q ^ 40
 a single deterministic plan with many usable windows. -/
 theorem window_allocation {n r : ℕ} (hr : 16 ≤ r) (hn : 1000 * r ≤ n)
     (hq : 100 * (n + 1) ≤ 2 ^ r) :
-    let M := (2 : ℕ) ^ (22 * n)
+    let M := (2 : ℕ) ^ (1099 * n / 50)
     let Q := (2 : ℕ) ^ r
     ∀ {A : Fin M → Set Ω} {V : Set Ω}, (∀ i, MeasurableSet (A i)) → MeasurableSet V →
       (M : ℝ) / (Q : ℝ) ^ 14 ≤ ∑ i, P.real (V ∩ A i) →

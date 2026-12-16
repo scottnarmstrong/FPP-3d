@@ -36,7 +36,7 @@ variable {R k : ℕ}
 variable {D : ℝ} {I : Type} {α β : I → ℝ}
 open IsotropicVariance.Infra.Slab
 
-theorem slowRecord_slab_pair (h : SlowRecords P F M L)
+theorem slowRecord_slab_pair (h : SlowEnvelope P F M L)
     (htu : t < u) (x y : BraidSpace) :
     ∀ᶠ j in atTop, 2 < (scaledSlab (L j) t u).width ∧
       Contracts.IsSlabPair (scaledSlab (L j) t u) (slowPoint L M j t x)
@@ -71,7 +71,7 @@ variable {X : Setting 2} {θ : ℝ} {Y : ℕ → Ω → ℝ}
 open IsotropicVariance.Infra.Slab
 
 theorem slow_slab_comparison_limit (hX : X.IsNormalized) (hb : X.IsUpperBound b)
-    (h : SlowRecords P F M L) (htu : t < u) (x y : BraidSpace) :
+    (h : SlowEnvelope P F M L) (htu : t < u) (x y : BraidSpace) :
     TendstoInMeasure X.P (fun j ω =>
       (X.slabTime b (scaledSlab (L j) t u) ω (slowPoint L M j t x) (slowPoint L M j u y) -
         (u-t)*L j)/slowScale M j (L j) -
@@ -90,7 +90,7 @@ theorem slow_slab_comparison_limit (hX : X.IsNormalized) (hb : X.IsUpperBound b)
   rw [scaled_slab_abs _ _ _ _ hp]
   exact hu ω
 
-theorem slow_slab_single_version (hb : X.IsUpperBound b) (h : SlowRecords P F M L)
+theorem slow_slab_single_version (hb : X.IsUpperBound b) (h : SlowEnvelope P F M L)
     (htu : t < u) (x y : BraidSpace) (j : ℕ) :
     ∃ V : X.Ω → ℝ, Measurable[X.info (scaledSlab (L j) t u).set] V ∧
       ∀ᵐ ω ∂X.P, V ω =
@@ -108,7 +108,7 @@ theorem slow_slab_single_version (hb : X.IsUpperBound b) (h : SlowRecords P F M 
   exact congrArg (fun c => (c - (u-t)*L j)/slowScale M j (L j)) (hω _ hx _ hy)
 
 theorem slow_slab_coordinates (hX : X.IsNormalized) (hb : X.IsUpperBound b)
-    (h : SlowRecords P F M L) (htu : t < u) (x y : BraidSpace) :
+    (h : SlowEnvelope P F M L) (htu : t < u) (x y : BraidSpace) :
     ∃ V : ℕ → X.Ω → ℝ, (∀ j, Measurable[X.info (scaledSlab (L j) t u).set] (V j)) ∧
       TendstoInMeasure X.P (fun j ω => V j ω -
         (X.passTime ω (slowPoint L M j t x) (slowPoint L M j u y) -
@@ -145,7 +145,7 @@ variable {I : Type} {α β : I → ℝ} {D : Setting 2} {ρ : ℝ}
 variable {U : ℕ → D.Ω → RationalField}
 
 theorem slow_slab_restriction (hD : D.IsNormalized) (hb : D.IsUpperBound b)
-    (h : SlowRecords P F M L)
+    (h : SlowEnvelope P F M L)
     (hU : ∀ j ω i x y, U j ω i (x,y) =
       (D.passTime ω (slowPoint L M j (stepStart i) x) (slowPoint L M j (stepEnd i) y) -
         (stepEnd i-stepStart i)*L j)/slowScale M j (L j))

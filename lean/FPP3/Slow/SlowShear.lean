@@ -40,7 +40,7 @@ variable {τ υ : ℕ → ℝ} {ξ ψ : ℕ → BraidSpace}
 theorem slow_moving_error_transport (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (htu : t < u)
     (ht : Tendsto τ atTop (𝓝 t)) (hu : Tendsto υ atTop (𝓝 u))
     (hx : Tendsto ξ atTop (𝓝 x)) (hy : Tendsto ψ atTop (𝓝 y))
@@ -84,7 +84,7 @@ open IsotropicVariance.Paper.Proofs.Bridge
 theorem slowRecord_tilt_comparison (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (ι : Fin 2) (w : ℝ) (htu : t < u) (x y : BraidSpace) :
     TendstoInMeasure μ (fun j ω =>
       fieldCorrection (slowField f σ L M j (whiteAct (slowTilt L M ι w j) ω)) t u
@@ -124,7 +124,7 @@ variable {ι : Fin 2} {w : ℝ}
 theorem slow_rational_axis_invariance (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (ι : Fin 2) (w : ℝ) :
     MeasurePreserving (shearRational (axisVelocity ι w))
@@ -142,7 +142,7 @@ theorem slow_rational_axis_invariance (hμ : IsWhiteNoise id μ)
 theorem slow_rational_shear_invariant (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν)) :
     RationalShearInvariant ν := by
   intro v

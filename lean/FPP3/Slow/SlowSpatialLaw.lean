@@ -35,7 +35,7 @@ attribute [local instance] rational_second_countable rational_borel_space
 theorem slow_local_mesh_event (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hcomp : ∀ᵐ X ∂(ν : Measure RationalField), RationalComposes X)
     (hδ : 0 < δ) (hst : s < t) (hH : 0 ≤ H) (hc : IsCompact K)
     (hK : K ⊆ pathWindow (Icc s t) E B H) (c : ℝ) :
@@ -61,7 +61,7 @@ theorem slow_local_mesh_event (hμ : IsWhiteNoise id μ)
 theorem slow_spatial_local_event (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hcomp : ∀ᵐ X ∂(ν : Measure RationalField), RationalComposes X)
     (hδ : 0 < δ) (hA : A ∈ spatialEvents E) :
     LocalEvent μ (fun j => slowRational hf hσ hb L M (φ j))
@@ -71,7 +71,7 @@ theorem slow_spatial_local_event (hμ : IsWhiteNoise id μ)
   exact slow_local_mesh_event hμ hrad hf hσ ha hb hX h hφ hcomp hδ hst hH hc hK c
 
 theorem slow_spatial_noise_indep (hμ : IsWhiteNoise id μ)
-    (h : SlowRecords μ (axialError f σ) M L)
+    (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hδ : 0 < δ) (hsep : ∀ x ∈ E₁, ∀ y ∈ E₂, 3*δ < dist x y) :
     ∀ᶠ j in atTop, Indep
       (regionInfo (spatialRegion (slowWidth M (φ j) (L (φ j))) δ E₁))
@@ -82,7 +82,7 @@ theorem slow_spatial_noise_indep (hμ : IsWhiteNoise id μ)
 theorem slow_rational_spatial_independence (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (hcomp : ∀ᵐ X ∂(ν : Measure RationalField), RationalComposes X) :
     RationalSpatialIndependence ν := by

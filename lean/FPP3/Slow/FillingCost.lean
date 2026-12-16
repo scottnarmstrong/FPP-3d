@@ -82,19 +82,20 @@ theorem peak_variance (hμ : IsWhiteNoise id μ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
     (hX : NormalizedDirection μ f σ) (hf₀ : ∀ x, 0 ≤ f x)
     (hm : ∀ u v, d*u ≤ d*v → σ u ≤ σ v)
+    {η : ℝ} (hB : b+1 ≤ fillingAllowance η D α * axisRadius μ f σ u)
     (hα : 0 ≤ α) (hD : 1 ≤ D) (hu : 1 ≤ u) (hun : u ≤ n) (hn : n < D*u)
     (hh : ∀ t ∈ Icc 1 n, powerRatio (axisRadius μ f σ) α t ≤ powerRatio (axisRadius μ f σ) α u) :
     let Q := axisRadius μ f σ u
-    let H := fillingAllowance b D α + 1
+    let H := fillingAllowance η D α + 1
     μ.real (quickTrip f σ 0 (u • e₁) (u-H*Q)) * Q^2 ≤
       2 * (axisFluctuation μ id f σ n)^2 := by
   intro Q H
   let : IsProbabilityMeasure μ := isProbabilityMeasure hμ
   have hp := zero_lt_one.trans_le (axisRadius_one (μ := μ) hf hσ ha hb (zero_le_one.trans hu))
   have he := quickTrip_product hμ hf hσ ha hb hf₀ hm 0 (u • e₁) (n • e₁)
-    (u-H*Q) (n-u+fillingAllowance b D α*Q)
-  rw [show u-H*Q+(n-u+fillingAllowance b D α*Q)=n-Q by unfold H; ring] at he
-  have hh' := filling_half_mass hμ hrad hf hσ ha hb hα hD hu hun hn hh
+    (u-H*Q) (n-u+fillingAllowance η D α*Q)
+  rw [show u-H*Q+(n-u+fillingAllowance η D α*Q)=n-Q by unfold H; ring] at he
+  have hh' := filling_half_mass hμ hrad hf hσ ha hb hB hα hD hu hun hn hh
   have hv := quickTrip_variance hμ hf hσ ha hb hX ((zero_le_one.trans hu).trans hun) hp
   have hl := (mul_le_mul_of_nonneg_left hh'
     (measureReal_nonneg (μ := μ) (s := quickTrip f σ 0 (u • e₁) (u-H*Q)))).trans he

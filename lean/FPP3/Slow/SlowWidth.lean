@@ -54,7 +54,7 @@ theorem slowWidth_dilate (hM : M.Valid) (j : ℕ) (hs : 0 < s) (ht : 0 < t)
     (slowScale_pos hM j hs).le (mul_pos hd₀ ht).le
   linarith only [hh]
 
-theorem slow_relative_width (h : SlowRecords P F M L)
+theorem slow_relative_width (h : SlowEnvelope P F M L)
     (hc : 0 < c) (d : ℝ) (hε : 0 < ε) :
     ∀ᶠ j in atTop, ∀ n ∈ Icc (c*(L j)) (d*(L j)), 256 ≤ n ∧ slowWidth M j n ≤ ε*n := by
   have hd := le_max_left (1:ℝ) d
@@ -98,7 +98,7 @@ variable {w v : BraidSpace}
 variable {I : Type} {v₀ : I → BraidSpace} {V : ℕ → I → BraidSpace}
     {α : ℕ → ℝ} {β : ℕ → ℕ}
 
-theorem slow_width_lower (h : SlowRecords P F M L) :
+theorem slow_width_lower (h : SlowEnvelope P F M L) :
     ∀ᶠ j in atTop, 1 ≤ slowWidth M j (L j) := by
   filter_upwards [(tendsto_slow_scale h).eventually (eventually_ge_atTop 1)] with j hj
   have hw := slowWidth_pos h.1 j (slow_length_pos h j)
@@ -121,7 +121,7 @@ open IsotropicVariance.Cited IsotropicVariance.Infra.Os
 variable {C : ℝ}
 variable {R k : ℕ}
 
-theorem slow_slab_logs (h : SlowRecords P F M L)
+theorem slow_slab_logs (h : SlowEnvelope P F M L)
     (hC : 0 < C) (hs : 0 < s) (hε : 0 < ε) :
     ∀ᶠ j in atTop, C * log (2 + s * L j) ^ 2 ≤ ε * slowScale M j (L j) := by
   obtain ⟨N,hN⟩ := exists_nat_gt s

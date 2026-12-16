@@ -29,7 +29,7 @@ variable {x y z p q : BraidSpace}
 variable {L : ℕ → ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {F : ℝ → Ω → ℝ}
 
-theorem slow_cell_width_lower (h : SlowRecords P F M L) (hs : 0 < s) (hs' : s ≤ 1) (j : ℕ) :
+theorem slow_cell_width_lower (h : SlowEnvelope P F M L) (hs : 0 < s) (hs' : s ≤ 1) (j : ℕ) :
     s^((2:ℝ)/3) * slowWidth M j (L j) ≤ slowWidth M j (s*L j) := by
   have hl := slow_length_pos h j
   have hh : (s^((2:ℝ)/3))^2 = s * s^((1:ℝ)/3) := by
@@ -42,7 +42,7 @@ theorem slow_cell_width_lower (h : SlowRecords P F M L) (hs : 0 < s) (hs' : s �
     slowScale_rescale M j hs.le hl.le]
   linarith only [mul_le_mul_of_nonneg_right he (mul_pos (mul_pos hs hl) hq).le]
 
-theorem slow_cell_scale_upper (h : SlowRecords P F M L) (hs : 0 < s) :
+theorem slow_cell_scale_upper (h : SlowEnvelope P F M L) (hs : 0 < s) :
     ∀ᶠ j in atTop, ∀ r : ℝ, 0 < r → r ≤ 3*s*L j →
       slowScale M j r ≤ 3^(slowIndex M)*s^(slowIndex M)*slowScale M j (L j) := by
   have hv : 0 < 3*s := by positivity
@@ -53,7 +53,7 @@ theorem slow_cell_scale_upper (h : SlowRecords P F M L) (hs : 0 < s) :
   exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hr.le hr' h.1.1.le)
     (slowAmplitude_pos h.1 j).le
 
-theorem slow_cell_distances (h : SlowRecords P F M L) (hs : 0 < s) (B : ℝ) :
+theorem slow_cell_distances (h : SlowEnvelope P F M L) (hs : 0 < s) (B : ℝ) :
     ∀ᶠ j in atTop, ∀ (t u : ℝ) (p q : BraidSpace),
       u-t ∈ Icc s (2*s) → ‖p‖ ≤ B → ‖q‖ ≤ B →
       dist (slowPoint L M j t p) (slowPoint L M j u q) ∈ Icc (s*L j) (3*s*L j) ∧
@@ -81,7 +81,7 @@ theorem slow_cell_distances (h : SlowRecords P F M L) (hs : 0 < s) (B : ℝ) :
   · have hh := (mul_le_mul_of_nonneg_right (le_max_right _ _) hw.le).trans hj
     linarith only [hh,h₁]
 
-theorem slow_cell_width_control (h : SlowRecords P F M L) (hs : 0 < s) (hs' : s ≤ 1)
+theorem slow_cell_width_control (h : SlowEnvelope P F M L) (hs : 0 < s) (hs' : s ≤ 1)
     {D : ℝ} (hD : 1 ≤ D) (hr : s*L j ≤ r) :
     (√2 * (s^((2:ℝ)/3) * slowWidth M j (L j)))^2 ≤ 2*r*(D*slowAmplitude M j*r^(slowIndex M)) := by
   have hl := slow_length_pos h j
@@ -100,7 +100,7 @@ theorem slow_cell_width_control (h : SlowRecords P F M L) (hs : 0 < s) (hs' : s 
   rw [mul_pow,sq_sqrt (by norm_num : (0:ℝ) ≤ 2),mul_assoc 2 r]
   exact mul_le_mul_of_nonneg_left hh (by norm_num)
 
-theorem slowPoint_cell (h : SlowRecords P F M L)
+theorem slowPoint_cell (h : SlowEnvelope P F M L)
     (hx : dist x p ≤ s^((2:ℝ)/3)) :
     slowPoint L M j t x ∈ fiberBox (slowPoint L M j t p) (s^((2:ℝ)/3) * slowWidth M j (L j)) :=
   braidPoint_fiberBox (slowWidth_pos h.1 j (slow_length_pos h j)).le _ _ hx
@@ -119,7 +119,7 @@ open IsotropicVariance.Cited IsotropicVariance.Infra.Os
 variable {C V : ℝ}
 variable {X : Setting 2} {D : ℝ}
 
-theorem slow_cell_profile (h : SlowRecords P F M L) (hs : 0 < s) (hs' : s ≤ 1)
+theorem slow_cell_profile (h : SlowEnvelope P F M L) (hs : 0 < s) (hs' : s ≤ 1)
     (hD : 1 ≤ D) (hA : 1 ≤ slowAmplitude M j)
     (hp : ProfileScale X (D*slowAmplitude M j) (slowIndex M) (6*L j))
     (hb : 0 ≤ b) (hb' : ∀ ω y, X.ρ ω y ≤ b)

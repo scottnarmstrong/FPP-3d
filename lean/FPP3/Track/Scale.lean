@@ -29,7 +29,7 @@ variable {X Y : RationalField} {p q x y z : BraidSpace}
 theorem track_window_of_interpolation (hρ : 0 < ρ) (hC : 0 ≤ C)
     (hK : interpolationFactor ρ C ≤ K) (hR : 0 < R) (hn : R ≤ (2:ℝ)^n)
     (hv : 0 ≤ v) (hL : 2*K * (v + 32 + 16*n) = L)
-    (hu : 0 < u) (hB : 1 ≤ B) (hQ : Q = 2*(u:ℝ)^((1:ℝ)/22))
+    (hu : 0 < u) (hB : 1 ≤ B) (hQ : Q = 2*(u:ℝ)^((50:ℝ)/1099))
     (hU : B^2 = (u:ℝ)*Q)
     (h : RationalInterpolation (boxField hu B Q o z X) 0 ρ C v) :
     TrackWindow X o u z R L := by
@@ -43,8 +43,8 @@ theorem track_window_of_interpolation (hρ : 0 < ρ) (hC : 0 ≤ C)
   refine (mul_le_mul_of_nonneg_right
     (track_interpolation hρ hC hK hR hn hv h ha' (localTime_strict hu o hab) hb' _ _) hQ₀.le).trans ?_
   rw [mul_right_comm _ _ Q,localPoint_norm hb₀,localPoint_norm hb₀,hQ,← hL]
-  have he : K * (v + 32 + 16 * ↑n) * (2 * (u : ℝ) ^ ((1 : ℝ) / 22)) =
-      2 * K * (v + 32 + 16 * ↑n) * (u : ℝ) ^ ((1 : ℝ) / 22) := by ring
+  have he : K * (v + 32 + 16 * ↑n) * (2 * (u : ℝ) ^ ((50 : ℝ) / 1099)) =
+      2 * K * (v + 32 + 16 * ↑n) * (u : ℝ) ^ ((50 : ℝ) / 1099) := by ring
   rw [he]
   refine mul_le_mul_of_nonneg_left (add_le_add le_rfl
     (div_le_div_of_nonneg_right (add_le_add ?_ ?_) hR.le)) (by positivity)

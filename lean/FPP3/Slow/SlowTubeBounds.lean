@@ -35,7 +35,7 @@ variable {n C₀ : ℝ} {g : Pt m ≃ᵃⁱ[ℝ] Pt m}
 
 variable {K : ℝ}
 
-theorem slow_tubes (hm : 1 ≤ m) (h : SlowRecords P F M L)
+theorem slow_tubes (hm : 1 ≤ m) (h : SlowEnvelope P F M L)
     (ha : 0 < a) (ha' : ∀ ω y, a ≤ X.ρ ω y)
     (hb : 0 ≤ b) (hb' : ∀ ω y, X.ρ ω y ≤ b) (hX : X.IsNormalized)
     (hp : ∀ j, ProfileScale X (slowAmplitude M j) (slowIndex M) (L j))
@@ -48,7 +48,7 @@ theorem slow_tubes (hm : 1 ≤ m) (h : SlowRecords P F M L)
       (∀ v ∈ B', dist v (g (r • e₁)) ≤ K * slowWidth M j n) →
       ∃ U : X.Ω → ℝ, IsOs X.P 1 (C * slowScale M j n) U ∧
         (∀ ω, 0 ≤ U ω) ∧ ∀ ω, ∀ u ∈ B, ∀ v ∈ B', ∀ z,
-          X.passTime ω u z + X.passTime ω z v ≤ X.passTime ω u v + 1 →
+          X.passTime ω u z + X.passTime ω z v ≤ X.passTime ω u v + max 1 (slowScale M j n) →
           ‖Pt.tr (g.symm z)‖^2 ≤ n * U ω := by
   let C₀ := tubeReach a b
   have hc : 1 ≤ C₀ := tubeReach_one ha hb

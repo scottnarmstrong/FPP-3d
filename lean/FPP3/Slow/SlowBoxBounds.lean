@@ -92,7 +92,7 @@ variable {c d D R ε δ H : ℝ}
 variable {L : ℕ → ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {F : ℝ → Ω → ℝ}
 
-theorem slow_box_moments (hm : 1 ≤ m) (h : SlowRecords P F M L)
+theorem slow_box_moments (hm : 1 ≤ m) (h : SlowEnvelope P F M L)
     (hb : 0 ≤ b) (hb' : ∀ ω y, X.ρ ω y ≤ b) (hX : X.IsNormalized)
     (hp : ∀ j, ProfileScale X (slowAmplitude M j) (slowIndex M) (L j))
     (hc : 0 < c) (hd : 0 < d) (hδ : 0 < δ)

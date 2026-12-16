@@ -57,7 +57,7 @@ variable {C V : ℝ}
 variable {X : Setting 2} {D : ℝ}
 
 theorem slow_cell_scale {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'}
-    (h : SlowRecords P F M L) (hb : 0 ≤ b)
+    (h : SlowEnvelope P F M L) (hb : 0 ≤ b)
     (hD : 1 ≤ D) (hr : 0 < r) (he : slowScale M j r ≤ 3^(slowIndex M)*s^(slowIndex M)*slowScale M j (L j))
     {U : Ω' → ℝ} (hU : IsOs P' 1 (boxBudget 2 (slowIndex M) b 2 * (D*slowAmplitude M j*r^(slowIndex M))) U) :
     IsOs P' 1 (slowCellBudget (slowIndex M) b D * s^(slowIndex M))
@@ -72,7 +72,7 @@ theorem slow_cell_scale {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'}
   unfold slowScale at he ⊢
   linarith only [mul_le_mul_of_nonneg_left he (mul_pos hp hd).le]
 
-theorem slow_cell_metric_estimate (h : SlowRecords P F M L) (hs : 0 < s) (hs' : s ≤ 1)
+theorem slow_cell_metric_estimate (h : SlowEnvelope P F M L) (hs : 0 < s) (hs' : s ≤ 1)
     (hD : 1 ≤ D) (hA : 1 ≤ slowAmplitude M j)
     (hp : ProfileScale X (D*slowAmplitude M j) (slowIndex M) (6*L j))
     (hb : 0 ≤ b) (hb' : ∀ ω y, X.ρ ω y ≤ b)
@@ -92,7 +92,7 @@ theorem slow_cell_metric_estimate (h : SlowRecords P F M L) (hs : 0 < s) (hs' : 
   rw [abs_div,abs_of_pos hq,inv_mul_eq_div]
   exact div_le_div_of_nonneg_right (hh ω x y hx hy) hq.le
 
-theorem slow_cell_estimate (h : SlowRecords P F M L)
+theorem slow_cell_estimate (h : SlowEnvelope P F M L)
     (hb : 0 ≤ b) (hb' : ∀ ω y, X.ρ ω y ≤ b) (hX : X.IsNormalized)
     (hp : ∀ j, ProfileScale X (slowAmplitude M j) (slowIndex M) (L j)) :
     ∃ C : ℝ, 0 < C ∧ ∀ s : ℝ, 0 < s → s ≤ 1 → ∀ B : ℝ,

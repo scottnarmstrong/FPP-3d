@@ -1,5 +1,6 @@
 module
 
+public import FPP3.Slow.LinearReach
 public import FPP3.Slow.SlowTubeBox
 public import FPP3.Slow.SlowTubeRoute
 public import FPP3.Braids.TubeRadius
@@ -51,7 +52,7 @@ theorem slow_tube_cost (hm : 1 ≤ m) (hA : 1 ≤ A) (hD : 1 ≤ D)
     (hu : ∀ u ∈ B, dist u (g 0) ≤ w) (hv : ∀ v ∈ B', dist v (g (r • e₁)) ≤ w) :
     ∃ U : X.Ω → ℝ, IsOs X.P 1 (slowTubeCostBudget χ m b D C₀ Λ * (A*n^χ)) U ∧
       (∀ ω, 0 ≤ U ω) ∧ ∀ ω, ∀ u ∈ B, ∀ v ∈ B', ∀ z,
-        X.passTime ω u z + X.passTime ω z v ≤ X.passTime ω u v + 1 →
+        X.passTime ω u z + X.passTime ω z v ≤ X.passTime ω u v + max 1 (A*n^χ) →
         1 / (4 * boxL m C₀) * ‖Pt.tr (g.symm z)‖^2 / n ≤
           U ω + tubeCharge m C₀ Λ * (A*n^χ) := by
   have hn₁ : 1 ≤ n := by linarith only [hn]
@@ -67,9 +68,16 @@ theorem slow_tube_cost (hm : 1 ≤ m) (hA : 1 ≤ A) (hD : 1 ≤ D)
   rw [← add_mul] at hs
   refine ⟨_,hs,(fun ω => add_nonneg (hU' ω) (hV' ω)),?_⟩
   intro ω u hu' v hv' z hz
+  rw [max_eq_right hq] at hz
   have hzz : ‖g.symm z‖ ≤ C₀*n := by
     rw [hC]
-    exact tube_reach hn₁ ha ha' hb hb' hw' hr₀ hr' g ω (hu u hu') (hv v hv') hz
+    have hn' : 0 < n := zero_lt_one.trans_le hn₁
+    have he : A*n^χ ≤ n := by
+      apply le_of_mul_le_mul_left _ hn'
+      rw [← hWQ,← sq]
+      exact pow_le_pow_left₀ hW.le hWn _
+    exact tube_reach_linear hn₁ ha ha' hb hb' hw' hr₀ hr' g ω (hu u hu') (hv v hv')
+      (hz.trans (add_le_add le_rfl he))
   have hl := hk ω (g.symm z) ((abs_lon_le_norm _).trans hzz) ((norm_tr_le_norm _).trans hzz)
   rw [g.apply_symm_apply] at hl
   have ht := passTime_triangle hb' ω (anchorA g n C₀) u z
@@ -104,7 +112,7 @@ theorem slow_tube_radius (hm : 1 ≤ m) (hA : 1 ≤ A) (hD : 1 ≤ D)
     (hu : ∀ u ∈ B, dist u (g 0) ≤ w) (hv : ∀ v ∈ B', dist v (g (r • e₁)) ≤ w) :
     ∃ U : X.Ω → ℝ, IsOs X.P 1 (slowTubeRadiusBudget χ m b D C₀ Λ * (A*n^χ)) U ∧
       (∀ ω, 0 ≤ U ω) ∧ ∀ ω, ∀ u ∈ B, ∀ v ∈ B', ∀ z,
-        X.passTime ω u z + X.passTime ω z v ≤ X.passTime ω u v + 1 →
+        X.passTime ω u z + X.passTime ω z v ≤ X.passTime ω u v + max 1 (A*n^χ) →
         ‖Pt.tr (g.symm z)‖^2 ≤ n * U ω := by
   have hn₀ : 0 < n := by linarith only [hn]
   have hc : 1 ≤ C₀ := hC.symm ▸ tubeReach_one ha hb

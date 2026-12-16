@@ -129,7 +129,7 @@ theorem slow_catalogue_failure [Fintype I] [IsFiniteMeasure μ] (hε : 0 < ε)
 theorem slow_catalogue_bound [Fintype I] (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hH : 0 ≤ H) (hδ : 0 < δ) (B : ℝ) (hl : ∀ i, l₀ i < l₁ i) (hε : 0 < ε) :
     ∀ᶠ N : ℕ in atTop, ∀ᶠ j in atTop, μ.real {ω | ¬ SlowCatalogueClearance L M j δ B H l₀ l₁ N (convolutionDensity f σ ω)} ≤ ε := by
   let : IsProbabilityMeasure μ := Infra.WhiteNoiseProps.isProbabilityMeasure hμ
@@ -160,7 +160,7 @@ theorem slow_mesh_list (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous
 theorem slowRecord_mesh_pair [Fintype I] [Countable J] (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hf₀ : ∀ x, 0 ≤ f x) (hm : ∀ u v, d*u ≤ d*v → σ u ≤ σ v)
     (hH : 0 ≤ H) (hδ : 0 < δ) (hl : ∀ i, l₀ i < l₁ i)
     (hx : ∀ r, X₀ r ∈ pathWindow (Icc (l₀ (α r)) (l₁ (α r))) univ B H)

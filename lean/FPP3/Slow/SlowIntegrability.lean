@@ -40,7 +40,7 @@ variable {η v t' u' : ℝ}
 variable {T D : ℝ}
 
 theorem slow_origin_early (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (h : SlowRecords μ (axialError f σ) M L) (hc : 0 < c) (htu : u-t ∈ Icc c d) (j : ℕ)
+    (h : SlowEnvelope μ (axialError f σ) M L) (hc : 0 < c) (htu : u-t ∈ Icc c d) (j : ℕ)
     (ω : WhiteNoiseConfig (Pt 2)) :
     |slowField f σ L M j ω t u 0 0| ≤ (b+1)*(d*L j) / slowScale M j (L j) := by
   have hb₀ := ha.le.trans ((hb 0).1.trans (hb 0).2)
@@ -55,7 +55,7 @@ theorem slow_origin_early (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
     (slowScale_pos h.1 j (slow_length_pos h j)).le
 
 theorem slow_origin_finite (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (h : SlowRecords μ (axialError f σ) M L) (hc : 0 < c) (d : ℝ) (N : ℕ) :
+    (h : SlowEnvelope μ (axialError f σ) M L) (hc : 0 < c) (d : ℝ) (N : ℕ) :
     ∃ K : ℝ, ∀ j < N, ∀ t u : ℝ, u-t ∈ Icc c d →
       ∀ ω, |slowField f σ L M j ω t u 0 0| ≤ K := by
   obtain ⟨K,hK⟩ := ((finite_lt_nat N).image (fun j => (b+1)*(d*L j) / slowScale M j (L j))).bddAbove
@@ -65,7 +65,7 @@ theorem slow_origin_finite (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
 theorem slow_origin_late (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) (hδ : 0 < δ) :
     ∃ K : ℝ, 0 < K ∧ ∀ᶠ j in atTop, ∀ t u : ℝ, u-t ∈ Icc c d →
       μ.real {ω | ¬ |slowField f σ L M j ω t u 0 0| ≤ K} ≤ δ := by
@@ -95,7 +95,7 @@ theorem slow_origin_late (hμ : IsWhiteNoise id μ)
 theorem slow_origin_tight (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) (hδ : 0 < δ) :
     ∃ K : ℝ, 0 < K ∧ ∀ j : ℕ, ∀ t u : ℝ, u-t ∈ Icc c d →
       μ.real {ω | ¬ |slowField f σ L M j ω t u 0 0| ≤ K} ≤ δ := by
@@ -138,7 +138,7 @@ variable {R : ℝ}
 theorem slow_limit_origin_exp (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (i : RationalStep) (hR : 0 < R) :
     Integrable (fun X => exp (R * |rationalOrigin i X|)) (ν : Measure RationalField) := by
@@ -149,7 +149,7 @@ theorem slow_limit_origin_exp (hμ : IsWhiteNoise id μ)
 theorem slow_limit_origin_integrable (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (i : RationalStep) :
     Integrable (rationalOrigin i) (ν : Measure RationalField) :=

@@ -37,7 +37,7 @@ theorem RelayChanges.apply_full (D : RelayChanges r p₀) (e : D.estimate N h p 
 /-- Uniform in the measured space, reference mass, number of cells, and
 one-change price. The number of changes is `2^d`. -/
 theorem relay_count_dyadic :
-    ∃ K : ℝ, 1 < K ∧ K ^ 2 < 2 ^ 19 ∧ ∃ P C : ℝ, 0 < P ∧ 0 < C ∧
+    ∃ K : ℝ, 1 < K ∧ (K ^ 2) ^ 50 < 2 ^ 949 ∧ ∃ P C : ℝ, 0 < P ∧ 0 < C ∧
       ∀ (n : ℕ) (p₀ : ℝ), p₀ ≤ 2 ^ n →
       ∀ {Ω : Type u} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
         {N : ℕ} {H : ℝ} {r : RelayRecords μ N H} (D : RelayChanges r p₀),

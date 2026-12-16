@@ -42,7 +42,7 @@ def SlowMeshBoxClearance (L : ℕ → ℝ) (M : SlowParameters) (j : ℕ) (δ B 
   ∀ k < N, SlowBoxClearance L M j δ B H (((t:ℝ)-(s:ℝ))/N)
     (uniformTimes s t N k) (uniformTimes s t N (k+1)) ρ
 
-theorem slow_pathRegion_disjoint (h : SlowRecords μ (axialError f σ) M L) (hδ : 0 < δ) :
+theorem slow_pathRegion_disjoint (h : SlowEnvelope μ (axialError f σ) M L) (hδ : 0 < δ) :
     ∀ᶠ j in atTop, ∀ s t p q w w', GraphSeparated δ s t p q w w' →
       Disjoint (slowPathRegion L M j δ s t w) (slowPathRegion L M j δ p q w') := by
   have ht := Tendsto.const_mul_atTop hδ (tendsto_slow_length h)
@@ -72,7 +72,7 @@ theorem SlowMeshBoxClearance.path (h : SlowMeshBoxClearance L M j δ B H s t N �
 theorem slow_box_grid_bound (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hH : 0 ≤ H) (hδ : 0 < δ) (B : ℝ) (hst : s < t) (hε : 0 < ε) :
     ∀ᶠ N : ℕ in atTop, ∀ᶠ j in atTop,
       μ.real {ω | ¬ SlowMeshBoxClearance L M j δ B H s t N (convolutionDensity f σ ω)} ≤ ε := by

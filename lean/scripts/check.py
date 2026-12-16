@@ -28,20 +28,25 @@ GROW_EXPORT = "fluctuation_growth"
 GROW_IMPL = "Proofs.FluctuationGrowth"
 GROW_PROOF = "Proofs/FluctuationGrowth.lean"
 GROW_DIGEST = "acbc4252c51f599e30c9e8ac0042cde9f71284553e97ff8a4bcd4232223841b9"
+GROW_SEAL = b"by exact FPP3.Proofs.fluctuation_growth"
+GROW_IMPORT = b"import Proofs.FluctuationGrowth\n"
+GROW_SEALED = "c7c8aa5a08665f27bbe5926d07f31adfb3016060f4325976248a3d02f339e2aa"
+GROW_PROVIDER = "ead91ff9352333193708deb6bb01158446f5bf2afb71853b8adad99e434d3102"
 # Changing the libraries, dependencies, compiler, or approval records
 # requires review even when the theorem files themselves have not changed.
 PINS = {
     "docs/GrowthSource.md": "9e0ef04b3d3a35a73e00fbb2e607411c1761460e3ff08a44901bfd39712f7f8f",
     "docs/GrowthSignature.txt": "aec2fdb30090d02ab15f574eaae4d926e98816fe45902aebe54840b83abf6a8b",
-    "lakefile.toml": "745adbaf68436b9aae1866d92c0feeccfa40abb3411441bc14d0d88f82717aca",
+    "lakefile.toml": "66132b6eb8dfd653204070305f355527fcbf577f0a89de327ec5c848987f5b8b",
     "lean-toolchain": "8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a",
-    "manifests/anchors.json": "81c31a1b80ef456f941ec934bd6bdfbe6c67f9c1e33ae81aa7803c8702cb3fd9",
+    "manifests/anchors.json": "ee6053883c9d5f1322135e42e78f5cc88a00f3bd88d1b7756ce5c43e191c3a74",
 }
 SOURCE = {
     "prism": "7c21285f18760bfab2b79bd9dc07ea03be6e7775d6cb1a9fd3ec8f93fe8540c6",
     "braids": "16dcc673bf010a48322c48bfaedb77118222c5b0d09b24af365c36673c7affe2",
     "forecasts": "fb0aaad5aadf786f4a80965b9f57593a0dabaa311beba367e8d6d289a85431e6",
     "relays": "eb8253f53f9225914367178bcdb2b8024a34b8c0a9ce72319f25f1f87fa940e1",
+    "pulses": "72f48947bc3bea4e8a3ef4d7a5755da67aa79cfe9a572e09e4c486ee284e28ff",
 }
 IMPORT = re.compile(r"^(?:public )?import ([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*)$")
 FORBIDDEN = re.compile(
@@ -105,13 +110,22 @@ def lower_anchor(entry):
         check(term in proof, "Missing 1/22 proof input", term)
     for k, data in [("prefix", prefix), ("suffix", suffix), ("abi", prefix + suffix)]:
         check(entry[k + "_sha256"] == digest(data), "Incorrect 1/22 hash", k)
-    check('globs = ["FPP3.+", "Proofs.FluctuationInterval", "Proofs.LowerOneTwentySecond", "Frozen.FluctuationInterval", "Frozen.LowerOneTwentySecond"]' in (ROOT / "lakefile.toml").read_text(),
+    check('globs = ["FPP3.+", "Proofs.+", "Frozen.+"]' in (ROOT / "lakefile.toml").read_text(),
           "The default library must include the proofs and exports")
+
+
+def approved_growth():
+    raw = (ROOT / GROW_PATH).read_bytes()
+    check(digest(raw) == GROW_SEALED, "Sealed growth file drift")
+    check(raw.count(GROW_SEAL) == raw.count(GROW_IMPORT) == 1, "Invalid growth seal")
+    original = raw.replace(GROW_IMPORT, b"").replace(GROW_SEAL, DRAFT)
+    check(digest(original) == GROW_DIGEST, "Approved growth statement drift")
+    return original
 
 
 def growth_anchor(entry):
     check(entry["path"] == GROW_PATH and entry["export"] == "FPP3." + GROW_EXPORT
-          and entry["id"] == "continuum.growth" and entry["state"] == "DRAFT_SORRY",
+          and entry["id"] == "continuum.growth" and entry["state"] == "SEALED",
           "Incorrect growth registration")
     check(entry["author_approval"]["approved_by"] == "user" and
           entry["source"]["revision"] == "4de481e83e514d4b7f264f87dbce093fdf7f633f" and
@@ -122,10 +136,17 @@ def growth_anchor(entry):
           "Incorrect growth provider")
     check(entry["draft_allowlist"] == {"frozen_paths": [], "audit_paths": []}
           and entry["definition_closure"] == [], "Incorrect growth quarantine")
-    raw = (ROOT / GROW_PATH).read_bytes()
-    check(digest(raw) == entry["approved_sha256"] == GROW_DIGEST, "Growth draft drift")
-    check(entry["draft_body"].encode() == DRAFT and raw.count(DRAFT) == 1, "Invalid growth body")
-    prefix, suffix = raw.split(DRAFT)
+    check(entry["approved_sha256"] == GROW_DIGEST and entry["sealed_sha256"] == GROW_SEALED,
+          "Incorrect growth seal hashes")
+    prefix, suffix = approved_growth().split(DRAFT)
+    proof = (ROOT / GROW_PROOF).read_bytes()
+    check(digest(proof) == entry["provider_sha256"] == GROW_PROVIDER, "Growth provider drift")
+    declaration = f"theorem {GROW_EXPORT} : ".encode()
+    check(proof.count(declaration) == 1 and
+          proof.split(declaration)[1].split(b" := by\n")[0] + b" := " == prefix.split(declaration)[1],
+          "Growth provider type differs from approved text")
+    for term in (b"common_axis_growth", b"Bridge.isWhiteNoise_id_map hW", b"canonical_axisFluctuation"):
+        check(term in proof, "Missing growth proof input", term)
     for k, data in [("prefix", prefix), ("suffix", suffix), ("abi", prefix + suffix)]:
         check(entry[k + "_sha256"] == digest(data), "Incorrect growth hash", k)
 
@@ -183,7 +204,7 @@ def code_mask(code):
     return "".join(parts) + code[start:]
 
 
-# The two providers are in FPP3.Proofs. The other exports are in FPP3.
+# The providers are in FPP3.Proofs. The other exports are in FPP3.
 KIND = r"(?:theorem|lemma|def|abbrev|instance|inductive|structure|class)"
 DECL = re.compile(r"(?m)^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*((?:(?:public|protected|private|noncomputable) )*)"
                   + KIND + r"[ \t]+([^\s(:]+)")
@@ -191,7 +212,7 @@ KEYWORD = re.compile(r"(?<!\.)\b" + KIND + r"\b")
 
 
 def declarations(mod, masked):
-    prefix = "Proofs." if mod in ("Proofs.FluctuationInterval", LOWER_IMPL) else ""
+    prefix = "Proofs." if mod in ("Proofs.FluctuationInterval", LOWER_IMPL, GROW_IMPL) else ""
     names = DECL.findall(masked)
     body = masked.replace("attribute [local instance]", "")
     check(len(names) == len(KEYWORD.findall(body)), "Nonstandard declaration", mod)
@@ -214,14 +235,11 @@ def modules():
         if rel.parts[0] in {".lake", ".scratch", ".build"}:
             continue
         check(not path.is_symlink() and ROOT in path.resolve().parents, "External file", rel)
-        if str(rel) == GROW_PATH:
-            check(digest(path.read_bytes()) == GROW_DIGEST, "Unregistered draft")
-            continue
         mod = ".".join(rel.with_suffix("").parts)
         check(mod not in found and all(re.fullmatch(r"[A-Za-z0-9_]+", s)
                                        for s in rel.with_suffix("").parts),
               "Ambiguous module name", rel)
-        check(rel.parts[0] == "FPP3" or str(rel) in (FROZEN, IMPLEMENTATION, LOWER_PATH, LOWER_PROOF),
+        check(rel.parts[0] == "FPP3" or str(rel) in (FROZEN, IMPLEMENTATION, LOWER_PATH, LOWER_PROOF, GROW_PATH, GROW_PROOF),
               "Unexpected Lean file", rel)
         code = path.read_text()
         # Deliberately conservative. The checks include comments and string literals.
@@ -237,6 +255,10 @@ def modules():
             reviewed = reviewed.replace(LOWER_IMPORT.decode(), "").replace(LOWER_SEAL.decode(), "")
         if str(rel) in (LOWER_PATH, LOWER_PROOF):
             reviewed = reviewed.replace("theorem " + LOWER_EXPORT + " :", "theorem checkedLower :", 1)
+        if str(rel) == GROW_PATH:
+            reviewed = reviewed.replace(GROW_IMPORT.decode(), "").replace(GROW_SEAL.decode(), "")
+        if str(rel) in (GROW_PATH, GROW_PROOF):
+            reviewed = reviewed.replace("theorem " + GROW_EXPORT + " :", "theorem checkedGrowth :", 1)
         match = FORBIDDEN.search(reviewed) or FORBIDDEN.search(masked if reviewed == code else code_mask(reviewed))
         check(match is None, "Quarantine or forbidden token", rel, match)
         for name in declarations(mod, masked):
@@ -249,7 +271,8 @@ def modules():
             match = IMPORT.fullmatch(line)
             check(match, "Nonstandard import", rel, line)
             dep = match.group(1)
-            if (str(rel), dep) in ((FROZEN, "Proofs.FluctuationInterval"), (LOWER_PATH, LOWER_IMPL)):
+            if (str(rel), dep) in ((FROZEN, "Proofs.FluctuationInterval"), (LOWER_PATH, LOWER_IMPL),
+                                  (GROW_PATH, GROW_IMPL)):
                 deps.append(dep)
                 continue
             check(dep.startswith(("Mathlib.", "IsotropicVariance.", "FPP3.")),
@@ -257,6 +280,8 @@ def modules():
             if dep.startswith("FPP3."):
                 deps.append(dep)
         found[mod] = deps
+    check(found.get("Frozen.FluctuationGrowth") == [GROW_IMPL], "Unexpected growth seal imports")
+    check(found.get(GROW_IMPL) == ["FPP3.Growth.CommonAxis"], "Missing growth proof inputs")
     check("FPP3.Baseline" in found, "Missing baseline module")
     check(found.get("Frozen.LowerOneTwentySecond") == [LOWER_IMPL], "Unexpected 1/22 seal imports")
     check(set(found.get(LOWER_IMPL, [])) == {"FPP3.Slow.ContinuumSlow", "FPP3.Slots.Exclusion"},
@@ -278,7 +303,7 @@ def modules():
 if __name__ == "__main__":
     anchor()
     print("Production modules", len(list(modules())))
-    print("DRAFT_ANCHORS: 1", GROW_PATH)
+    print("DRAFT_ANCHORS: 0")
     print("UNREGISTERED_SORRIES: 0")
     print("DRAFT_IMPORT_VIOLATIONS: 0")
-    print("SEALED_THIS_TURN: 0")
+    print("SEALED_THIS_TURN: 2 FPP3." + LOWER_EXPORT + " FPP3." + GROW_EXPORT)

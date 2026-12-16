@@ -4,7 +4,8 @@ from pathlib import Path
 import re
 import subprocess
 
-from check import ROOT, LOWER_EXPORT, check, public_names
+from check import ROOT, LOWER_EXPORT, GROW_EXPORT, check, public_names
+from cross_check import INTERNAL
 
 
 CLIENTS = ROOT.parent / "checks/lean"
@@ -36,8 +37,8 @@ def reachable(graph, root):
 
 
 def inspect(out, names, rows):
-    """Check all direct imports, read private declarations and trace the lower proof."""
-    imports, graph, helpers = {}, {}, set()
+    """Check all direct imports and trace the lower and two-scale proofs."""
+    imports, graph, helpers, owners = {}, {}, set(), {}
     it = iter(rows)
     total = 0
     for mod in names:
@@ -65,6 +66,7 @@ def inspect(out, names, rows):
             check(decl not in graph or re.search(r"\.(?:eq_(?:def|\d+)|congr_simp)$", decl),
                   "Repeated declaration", decl)
             graph.setdefault(decl, set()).update(set(deps) - {""})
+            owners.setdefault(decl, set()).add(mod)
             local.add(decl)
         total += len(local)
         expected_names = {"FPP3." + n for n in public_names(mod, src)}
@@ -80,31 +82,96 @@ def inspect(out, names, rows):
     for name in ("Proofs." + LOWER_EXPORT, "continuum_fluctuation_lower", "continuum_slow_law",
                  "slow_law_limit", "SlowLaw.impossible", "SlowLaw.slot_grid", "SlowLaw.fast_power",
                  "SlowLaw.grid_obstruction", "slot_stages", "marked_incompatible", "slots_incompatible",
-                 "prediction_budget", "relay_count_dyadic", "exists_tariff_table", "scale_contradiction"):
+                 "prediction_budget", "relay_count_dyadic", "exists_tariff_table", "scale_contradiction",
+                 "scale_floor_gap", "finite_future_obstruction", "continuum_slow_law_of_power"):
         check("FPP3." + name in proof, "Missing proof dependency", name)
     lower = reachable(imports, "Frozen.LowerOneTwentySecond")
     check(lower.isdisjoint({"Frozen.FluctuationInterval", "Proofs.FluctuationInterval",
                              "FPP3.Braids.ContinuumUpper"}), "Unexpected upper dependency")
     print(f"Compiled imports match all {len(names)} sources. Lower import closure: {len(lower)} modules.")
+    growth = reachable(graph, "FPP3." + GROW_EXPORT)
+    for name in ("Proofs." + GROW_EXPORT, "canonical_axisFluctuation", "common_axis_growth"):
+        check("FPP3." + name in growth, "Missing growth export dependency", name)
+    for name in ("common_power_maximum", "gain_twice", "common_record_tail", "finite_future_obstruction",
+                 "scale_floor_gap", "exists_tariff_table", "SlowLaw.impossible", "continuum_slow_law",
+                 "upper_of_origin_gap", "power_upper_from_record", "common_origin_gap", "no_power_peak",
+                 "finite_past_obstruction", "ScaleLimit.slow_base", "ScaleLimit.pairs", "ScaleLimit.spatial",
+                 "spatial_mixing", "SlowBase.exclude_critical", "MomentLimit.impossible",
+                 "normalized_mean_comparison", "axial_error_lower", "laplace_mean_lower",
+                 "single_trip_laplace", "axial_weight_power", "tripWeight_product",
+                 "regional_harris", "layer_product_le"):
+        check("FPP3." + name in growth, "Missing two-scale proof dependency", name)
+    used = {m for n in growth for m in owners[n]}
+    check({m for m in names if m.startswith("FPP3.Growth.")} <= used, "Unused growth module")
+    closure = reachable(imports, "FPP3.Growth.CommonAxis")
+    check(all(m.startswith("FPP3.") for m in closure), "Dependency on an export or provider")
+    print(f"Common axis growth uses {len(closure)} internal modules in its import closure.")
+    check(reachable(imports, "Frozen.FluctuationGrowth") ==
+          closure | {"Proofs.FluctuationGrowth", "Frozen.FluctuationGrowth"},
+          "Unexpected growth dependencies")
+    scaling = reachable(graph, "FPP3.common_axis_limits")
+    for name in ("common_axis_growth", "space_time_limits", "all_scales_tight",
+                 "scale_windows", "uniform_window_control", "window_high_probability",
+                 "early_scale_field", "variance_envelope", "real_law_subsequence",
+                 "real_limit_restriction", "all_time_growth", "real_axis_profile",
+                 "real_axis_radius", "real_unit_variance", "weak_two_moments"):
+        check("FPP3." + name in scaling, "Missing scaling dependency", name)
+    indices = (reachable(graph, "FPP3.SpaceTimeLimits.fixed_ratio") |
+               reachable(graph, "FPP3.SpaceTimeLimits.variance_tests"))
+    for name in ("SpaceTimeLimits.extremes", "SpaceTimeLimits.select", "AxisPowers.exponent",
+                 "SharpSlope.centers", "common_origin", "count_drops", "count_reverse_drops",
+                 "SlopeCenters.limit", "limit_sandwich", "SpaceTimeLimits.squeeze",
+                 "SpaceTimeLimits.bias_tests", "LimitRatios.test", "LimitRatios.support",
+                 "SharpSlope.forward_centers", "SharpSlope.forward_window"):
+        check("FPP3." + name in indices, "Missing index dependency", name)
+    directed = set()
+    for name, module in INTERNAL.items():
+        check(module in owners.get(name, ()), "Wrong internal declaration owner", name)
+        directed.update(reachable(graph, name))
+    for name in ("real_composes", "real_geodesics", "real_independent", "real_associated",
+                 "real_stationary", "real_shear", "realFluctuationLaw_reversible",
+                 "DirectedLaw.unique_split", "StationaryPotential.unique",
+                 "DirectedLaw.split_stationary", "DirectedLaw.independent_sheets",
+                 "DirectedLaw.unique_contacts", "DirectedLaw.gain_mean",
+                 "DirectedLaw.gain_average", "DirectedLaw.middle_product",
+                 "DirectedLaw.strict_bias", "DirectedLaw.not_flat", "FlatSheet.double",
+                 "DirectedLaw.quadratic_increments", "SheetBound.is_flat", "independent_bound"):
+        check("FPP3." + name in directed, "Missing directed field dependency", name)
+    transverse = reachable(graph, "FPP3.transverse_fluctuations")
+    for name in ("frame_amplitude", "TripFrame.avoid", "TripFrame.upper", "canonical_axis_gap",
+                 "SpaceTimeLimits.cylinders", "SpaceTimeLimits.fixed_cylinder", "DirectedLaw.detour",
+                 "DirectedLaw.strict_bias", "common_axis_limits", "physical_cylinder",
+                 "variance_axis_tubes", "slow_axis_tubes", "slow_canonical_tubes", "AxisTube.gaussian"):
+        check("FPP3." + name in transverse, "Missing transverse dependency", name)
+    used = {m for n in scaling | indices | directed for m in owners[n]}
+    missing = {m for m in names if m.startswith(("FPP3.Scaling.", "FPP3.Indices.",
+                                                 "FPP3.Directed."))} - used
+    check(not missing, "Unused scaling, index or directed module", sorted(missing))
     print(f"{total} constant entries inspected, including private and generated declarations.")
     print(f"{len(helpers)} compiler recursion helpers. No logical references to them.")
     print("All required proof dependencies found. No local axioms or direct uses of sorryAx.")
 
 
-def example(out, lean, binary, env):
-    """A standalone client importing only the two public results and external packages."""
-    name = "UseLower22"
+def check_client(out, lean, binary, env, name, declarations):
+    """Rebuild and replay each example as a client outside the production package."""
     src = CLIENTS / (name + ".lean")
     subprocess.run([*lean, "-R", CLIENTS, "-o", out / (name + ".olean"), src], env=env, check=True)
     replay = subprocess.check_output(["nice", "-n", "19", binary / "leanchecker", "-v", name],
                                      env=env, text=True)
     check(replay.splitlines() == ["replaying " + name], "Client replay failed")
     probe = out / "ClientCheck.lean"
-    probe.write_text("module\nimport UseLower22\n#check @Example3D.bounds\n"
-                     "#print axioms Example3D.bounds\n#print axioms Example3D.example_model\n")
+    probe.write_text(f"module\nimport {name}\n#check @Example3D.{declarations[0]}\n" +
+                     "".join(f"#print axioms Example3D.{decl}\n" for decl in declarations))
     report = subprocess.check_output([*lean, probe], env=env, text=True)
-    for decl in ("bounds", "example_model"):
+    for decl in declarations:
         wanted = f"'Example3D.{decl}' depends on axioms: [propext, Classical.choice, Quot.sound]"
         check(wanted in report.splitlines(), "Unexpected client axioms", decl)
-    print("Client compiled and passed kernel replay.")
+    print(name, "compiled and passed kernel replay.")
     print(report, end="")
+
+
+def example(out, lean, binary, env):
+    check_client(out, lean, binary, env, "UseLower22", ("bounds", "example_model"))
+    check_client(out, lean, binary, env, "UseGrowth", ("uniform_absolute_power", "absorb"))
+    check_client(out, lean, binary, env, "UseDirected",
+                 ("annulus", "keep_half_mass", "tube_height", "curve_crosses"))

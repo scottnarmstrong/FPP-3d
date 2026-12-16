@@ -26,16 +26,16 @@ variable {X Y : RationalField} {x y z : BraidSpace} {p q : ℕ → BraidSpace}
     {a b c d o s t u W T : ℚ} {n k m j l M N : ℕ}
     {α β γ η ε ζ δ ξ C K R D H A B Q L S V v θ r : ℝ}
 
-theorem track_log_blocks (hm : M = 2^(22*n)) (hn : (n:ℝ) ≤ v) :
+theorem track_log_blocks (hm : M = 2^(1099*n/50)) (hn : (n:ℝ) ≤ v) :
     Real.log (M:ℝ) ≤ 22*v := by
-  subst M
-  rw [Nat.cast_pow,Real.log_pow,Nat.cast_mul]
-  push_cast
+  rw [hm,Nat.cast_pow,Nat.cast_ofNat,Real.log_pow]
   have he : Real.log 2 ≤ 1 := by linarith [Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2)]
-  linarith only [hn,mul_le_mul_of_nonneg_left he (Nat.cast_nonneg (α := ℝ) n)]
+  have hi : ((1099*n/50:ℕ):ℝ) ≤ 22*(n:ℝ) := by
+    exact_mod_cast (show 1099*n/50 ≤ 22*n by omega)
+  exact (mul_le_of_le_one_right (by positivity) he).trans (hi.trans (by linarith))
 
 theorem track_log_volume (hc : 1 ≤ C) (hv : 10000*C ≤ v)
-    (hw : (W:ℝ) = v^8) (hm : M = 2^(22*n)) (hn : (n:ℝ) ≤ v) :
+    (hw : (W:ℝ) = v^8) (hm : M = 2^(1099*n/50)) (hn : (n:ℝ) ≤ v) :
     Real.log (((M:ℝ)+1)^2 * (C*((W:ℝ)^2*(M:ℝ))^32) * (2*(M:ℝ))) ≤ v^2/C := by
   have hp : 0 < v := by linarith
   have hc' : 0 < C := by linarith

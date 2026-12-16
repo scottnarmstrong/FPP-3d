@@ -41,7 +41,7 @@ variable {I J : Type*} {l₀ l₁ : I → ℚ} {α β : J → I}
 theorem slow_rational_time_limit (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν)) :
     RationalTimeContinuous ν := by
   let : IsProbabilityMeasure μ := Infra.WhiteNoiseProps.isProbabilityMeasure hμ
@@ -95,7 +95,7 @@ variable {η v t' u' : ℝ}
 theorem slowRecord_spatial_modulus (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) (hB : 0 < B) (hε : 0 < ε) (hδ : 0 < δ) :
     ∃ η : ℝ, 0 < η ∧ ∀ j : ℕ, ∀ t u : ℝ, u-t ∈ Icc c d →
       μ.real {ω | ¬ HasSpatialModulus (spatialSlice (slowField f σ L M j ω) t u) B η ε} ≤ δ := by
@@ -130,7 +130,7 @@ variable {α : ℕ → ℝ≥0} {ζ : ℝ≥0∞}
 theorem slow_slice_containment (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) (hζ : 0 < ζ) :
     ∃ S : Set BraidSlice, IsCompact S ∧ ∀ j : ℕ, ∀ t u : ℝ, u-t ∈ Icc c d →
       μ {ω | slowSlice hf hσ hb L M j t u ω ∉ S} ≤ ζ := by

@@ -50,16 +50,16 @@ theorem normalized_slow_law (hμ : IsWhiteNoise id μ)
       braidMoment μ (axialError f σ t) (C * √t) ≤ 2)
     (hK : 0 < K) (hε : 0 < ε)
     (hlower : ∀ᶠ n : ℝ in atTop, K*n^ε ≤ axisFluctuation μ id f σ n)
-    (hbad : ∀ N : ℝ, 1 ≤ N → ∃ n, N ≤ n ∧ axisFluctuation μ id f σ n ≤ K*n^((1:ℝ)/22)) :
+    (hbad : ∀ N : ℝ, 1 ≤ N → ∃ n, N ≤ n ∧ axisFluctuation μ id f σ n ≤ K*n^((50:ℝ)/1099)) :
     ∃ (ρ : ℝ) (ν : ProbabilityMeasure RationalField), 0 < ρ ∧ ρ ≤ 1/100 ∧ SlowLaw ν ρ := by
   let : IsProbabilityMeasure μ := isProbabilityMeasure hμ
   let ρ := min (ε/2) (1/100)
   have hρ : 0 < ρ := lt_min (half_pos hε) (by norm_num)
   have hr : ρ ≤ 1/100 := min_le_right _ _
-  have hα : ρ ≤ 1/22 := by linarith only [hr]
+  have hα : ρ ≤ 50/1099 := by linarith only [hr]
   have hερ : ρ < ε := lt_of_le_of_lt (min_le_left _ _) (half_lt_self hε)
   have ht := axisRadius_grows hf hσ ha hb hερ hK hlower
-  have h : LongRecords (axisRadius μ f σ) ρ ((1:ℝ)/22) := by
+  have h : LongRecords (axisRadius μ f σ) ρ ((50:ℝ)/1099) := by
     by_contra hn
     obtain ⟨D,hD,hh⟩ := power_peak_near_subsequence
       (axisRadius_continuous hf hσ ha hb)

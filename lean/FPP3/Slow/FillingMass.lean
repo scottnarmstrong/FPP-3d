@@ -53,11 +53,11 @@ theorem radius_half_mass [IsProbabilityMeasure μ] (hf : tsupport ⇑f ⊆ close
   rw [measureReal_compl hm',probReal_univ] at h
   linarith only [h]
 
-theorem filling_radius [IsProbabilityMeasure μ] (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
+theorem filling_radius {η : ℝ} [IsProbabilityMeasure μ] (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
     (hα : 0 ≤ α) (hD : 1 ≤ D) (hu : 1 ≤ u) (ht : 1 ≤ t) (htu : t ≤ D*u)
     (hh : powerRatio (axisRadius μ f σ) α t ≤ powerRatio (axisRadius μ f σ) α u) :
-    axisRadius μ f σ t * log 4 ≤ fillingAllowance b D α * axisRadius μ f σ u := by
+    axisRadius μ f σ t * log 4 ≤ fillingAllowance η D α * axisRadius μ f σ u := by
   let Q := axisRadius μ f σ u
   have hu' := zero_lt_one.trans_le hu
   have hp : 0 < Q := zero_lt_one.trans_le (axisRadius_one hf hσ ha hb (zero_le_one.trans hu))
@@ -76,10 +76,11 @@ theorem filling_radius [IsProbabilityMeasure μ] (hf : tsupport ⇑f ⊆ closedB
 theorem filling_half_mass (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
+    {η : ℝ} (hB : b+1 ≤ fillingAllowance η D α * axisRadius μ f σ u)
     (hα : 0 ≤ α) (hD : 1 ≤ D) (hu : 1 ≤ u) (hun : u ≤ n) (hn : n < D*u)
     (hh : ∀ t ∈ Icc 1 n, powerRatio (axisRadius μ f σ) α t ≤ powerRatio (axisRadius μ f σ) α u) :
     1/2 ≤ μ.real {ω | passageTime (convolutionDensity f σ ω) (u • e₁) (n • e₁)
-       ≤ (n-u) + fillingAllowance b D α * axisRadius μ f σ u} := by
+       ≤ (n-u) + fillingAllowance η D α * axisRadius μ f σ u} := by
   let : IsProbabilityMeasure μ := isProbabilityMeasure hμ
   have hu' := zero_le_one.trans hu
   have ht := sub_nonneg.mpr hun
@@ -89,21 +90,19 @@ theorem filling_half_mass (hμ : IsWhiteNoise id μ)
     (u • e₁) (n • e₁)
   rw [hd] at hi
   have he := hi.measure_mem_eq
-    (measurableSet_Iic (a := n-u + fillingAllowance b D α * axisRadius μ f σ u))
+    (measurableSet_Iic (a := n-u + fillingAllowance η D α * axisRadius μ f σ u))
   refine le_trans ?_ (congrArg ENNReal.toReal he).symm.le
   rcases le_total 1 (n-u) with h | h
   · have h' := sub_le_self n hu'
     exact radius_half_mass hf hσ ha hb ht
       (filling_radius hf hσ ha hb hα hD hu h (h'.trans hn.le) (hh _ ⟨h,h'⟩))
   have hb' := ha.trans_le ((hb 0).1.trans (hb 0).2)
-  have hp := axisRadius_one (μ := μ) hf hσ ha hb hu'
   refine le_trans (by norm_num : (1:ℝ)/2 ≤ 1) ?_
   rw [← probReal_univ (μ := μ)]
   refine measureReal_mono ?_
   intro ω _
   have hx := (le_abs_self _).trans (axialError_bound f ha hb ht ω)
-  have hs := mul_le_mul (show b+1 ≤ fillingAllowance b D α from le_max_left _ _)
-    (h.trans hp) ht ((show 0 ≤ b+1 by positivity).trans (le_max_left _ _))
+  have hs := (mul_le_of_le_one_right (by positivity : 0 ≤ b+1) h).trans hB
   exact sub_le_iff_le_add'.mp (hx.trans hs)
 
 end FPP3

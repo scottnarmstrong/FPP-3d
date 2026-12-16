@@ -44,7 +44,7 @@ variable {g : Pt 2 ≃ᵃⁱ[ℝ] Pt 2} {v : BraidSpace}
 variable {D : ℝ} {a₁ a₂ : ℕ} {u₁ u₂ : Pt 2}
 variable {U : ℝ} {p₀ : CubePair 2} {N : ℕ}
 
-theorem slow_eventual_moderate_jump (h : SlowRecords P F M L)
+theorem slow_eventual_moderate_jump (h : SlowEnvelope P F M L)
     (i : RationalStep) (r : ℝ) (k : BraidLabel) :
     ∀ᶠ j in atTop, r*slowWidth M j (L j) * zNorm k ≤ stepSize i*L j/2 := by
   have he := (slow_width_ratio h).const_mul (r*zNorm k)
@@ -55,7 +55,7 @@ theorem slow_eventual_moderate_jump (h : SlowRecords P F M L)
 
 theorem slowJumpWeight_eventually (μ : Measure (WhiteNoiseConfig (Pt 2)))
     (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
-    (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b) (h : SlowRecords P F M L)
+    (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b) (h : SlowEnvelope P F M L)
     (i : RationalStep) (r R : ℝ) (k : BraidLabel) :
     (fun j => slowJumpWeight μ hf hσ hb L M j i r R k) =ᶠ[atTop]
       (fun j => slowJumpMean μ hf hσ hb L M j i r R k) := by
@@ -65,7 +65,7 @@ theorem slowJumpWeight_eventually (μ : Measure (WhiteNoiseConfig (Pt 2)))
 theorem slow_gaussian_jump_tail (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R) :
     ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∀ᶠ j in atTop, ∀ k : BraidLabel,
       slowJumpWeight μ hf hσ hb L M j i r R k ≤ K * exp (-c * zNorm k ^ 2) := by
@@ -83,7 +83,7 @@ theorem slow_gaussian_jump_tail (hμ : IsWhiteNoise id μ)
 theorem slowRecord_jump_moments (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R)
     (k : BraidLabel) :
     ∃ K : ℝ, 0 < K ∧ ∀ᶠ j in atTop,

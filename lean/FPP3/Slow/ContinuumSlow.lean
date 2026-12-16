@@ -47,7 +47,7 @@ theorem canonical_axisFluctuation (hW : IsWhiteNoise W P)
   rw [(passage_identDistrib hW hμ hf hσ 0 (n • e)).variance_eq,
     sqrt_variance_eq_axisFluctuation (by decide : 1 ≤ 2) hμ hrad hf hσ ⟨a,b,ha,hb⟩ hn he]
 
-theorem continuum_slow_law (hW : IsWhiteNoise W P)
+theorem continuum_slow_law_of_power {χ : ℝ} (hχ : χ ≤ 50/1099) (hW : IsWhiteNoise W P)
     (hpos : ∀ x, 0 ≤ f x) (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y)
     (hf : tsupport ⇑f ⊆ Metric.closedBall 0 1) (hI : 0 < (∫ x, f x))
     (hσ : ContDiff ℝ 2 σ)
@@ -57,7 +57,7 @@ theorem continuum_slow_law (hW : IsWhiteNoise W P)
     (hfail : ¬ ∃ N : ℝ, 1 ≤ N ∧ ∀ n : ℝ, N ≤ n →
       ∀ e : Pt 2, ‖e‖ = 1 →
         let T := fun ω => passageTime (convolutionDensity f σ (W ω)) 0 (n • e)
-        n ^ ((1 : ℝ) / 22) ≤ Real.sqrt (variance T P)) :
+        n ^ χ ≤ Real.sqrt (variance T P)) :
     ∃ (ρ : ℝ) (ν : ProbabilityMeasure RationalField), 0 < ρ ∧ ρ ≤ 1/100 ∧ SlowLaw ν ρ := by
   obtain ⟨ε,hε,N,hN,hL⟩ := continuum_fluctuation_lower hW f hpos hrad hf hI σ hσ hb hD hsign
   obtain ⟨a,b,ha,hb⟩ := hb
@@ -86,6 +86,21 @@ theorem continuum_slow_law (hW : IsWhiteNoise W P)
     ((zero_le_one.trans hT).trans hn) he]
   have hh := h n hn
   rw [axisFluctuation_div_response μ f σ hu] at hh
-  exact ((mul_lt_mul_iff_right₀ (inv_pos.mpr hu)).mp hh).le
+  exact (Real.rpow_le_rpow_of_exponent_le (hT.trans hn) hχ).trans
+    ((mul_lt_mul_iff_right₀ (inv_pos.mpr hu)).mp hh).le
+
+theorem continuum_slow_law (hW : IsWhiteNoise W P)
+    (hpos : ∀ x, 0 ≤ f x) (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y)
+    (hf : tsupport ⇑f ⊆ Metric.closedBall 0 1) (hI : 0 < (∫ x, f x))
+    (hσ : ContDiff ℝ 2 σ)
+    (hb : ∃ m M : ℝ, 0 < m ∧ ∀ z, m ≤ σ z ∧ σ z ≤ M)
+    (hD : ∃ B : ℝ, ∀ z, |deriv σ z| ≤ B ∧ |deriv (deriv σ) z| ≤ B)
+    (hsign : (∀ z, 0 < deriv σ z) ∨ (∀ z, deriv σ z < 0))
+    (hfail : ¬ ∃ N : ℝ, 1 ≤ N ∧ ∀ n : ℝ, N ≤ n →
+      ∀ e : Pt 2, ‖e‖ = 1 →
+        let T := fun ω => passageTime (convolutionDensity f σ (W ω)) 0 (n • e)
+        n ^ ((1 : ℝ) / 22) ≤ Real.sqrt (variance T P)) :
+    ∃ (ρ : ℝ) (ν : ProbabilityMeasure RationalField), 0 < ρ ∧ ρ ≤ 1/100 ∧ SlowLaw ν ρ := by
+  exact continuum_slow_law_of_power (by norm_num) hW hpos hrad hf hI hσ hb hD hsign hfail
 
 end FPP3

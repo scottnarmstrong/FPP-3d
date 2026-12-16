@@ -31,19 +31,21 @@ variable {p q : Fin (M+1) → BraidSpace} {G : Finset BraidSpace}
 /-- The selected grid is deterministic. Off an event of probability at most
 the reciprocal of the number of blocks, its minimum stays in the central
 interval and every competitor within three heights has short steps. -/
-theorem SlowLaw.slot_grid (hν : SlowLaw ν ρ) (hρ : 0 < ρ) (hr : ρ ≤ 1/100) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ (n M : ℕ), 1 ≤ n → M = 2^(22*n) →
+theorem SlowLaw.slot_grid (hρ : 0 < ρ) (hr : ρ ≤ 1/100) :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ (ν : ProbabilityMeasure RationalField),
+      SlowBase ν ρ → ∀ (n M : ℕ), 1 ≤ n → M = 2^(1099*n/50) →
       ∀ (W : ℚ) (H S R : ℝ), 1 ≤ H → C*(H+(n:ℝ))^8 ≤ (W:ℝ) →
         C*(H+(n:ℝ))*(W:ℝ)*2^n ≤ S →
         C*(H+(n:ℝ))*(W:ℝ)^2*√((M:ℝ)*2^n) ≤ R →
+        FutureMoment ν (2*(W:ℝ)*M) →
         ∃ G : Finset BraidSpace, 0 ∈ G ∧ (∀ x ∈ G, dist x 0 ≤ R) ∧
           (Measure.pi (fun _ : Fin M => (ν : Measure RationalField))).real
             {X | ¬SlotSafe X G W H S} ≤ 1 / (M:ℝ) := by
-  obtain ⟨C,hC,hh⟩ := hν.chain_bounds hρ hr
+  obtain ⟨C,hC,hh⟩ := SlowLaw.chain_bounds hρ hr
   have hc : 1 ≤ C := by linarith only [hC]
   refine ⟨C,hc,?_⟩
-  intro n M _ hm W H S R hH hw hS hR
-  obtain ⟨r,hs,hr',he⟩ := hh n M hm W H hH hw
+  intro ν hν n M _ hm W H S R hH hw hS hR hf
+  obtain ⟨r,hs,hr',he⟩ := hh ν hν n M hm W H hH hw hf
   obtain ⟨E,hk,hx,hp⟩ := track_law_compact hν.composes hs.blocks he
   obtain ⟨G,hG,hg,hu⟩ := track_grid_compact hk hx hs hm hr'
     (hs.target_budget hC hS) (hs.target_radius hc hR)

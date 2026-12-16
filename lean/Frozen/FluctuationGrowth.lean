@@ -4,6 +4,7 @@ public import IsotropicVariance.Statements.Curves.PassageTime
 public import IsotropicVariance.Statements.Density.ConvolutionDensity
 public import IsotropicVariance.Statements.Noise.IsWhiteNoise
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Proofs.FluctuationGrowth
 
 public section
 
@@ -30,6 +31,6 @@ theorem fluctuation_growth : ∃ ε c : ℝ, 0 < ε ∧ 0 < c ∧
         let B := Real.sqrt (variance (fun ω =>
           passageTime (convolutionDensity f σ (W ω)) 0 (n • g)) P)
         0 < A ∧ c * (n / m) ^ ((50 : ℝ) / 1099 + ε) ≤ B / A ∧
-          B / A ≤ c⁻¹ * (n / m) ^ ((1 : ℝ) / 3 - ε) := by sorry
+          B / A ≤ c⁻¹ * (n / m) ^ ((1 : ℝ) / 3 - ε) := by exact FPP3.Proofs.fluctuation_growth
 
 end FPP3

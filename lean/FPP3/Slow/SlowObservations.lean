@@ -139,7 +139,7 @@ variable {w v : BraidSpace}
 theorem slow_site_clearance (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L) (z : RationalSite) :
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L) (z : RationalSite) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ j in atTop, ∀ v : BraidSpace, ∀ H : ℝ, 0 ≤ H →
       μ {ω | ¬ PriceClearance (transverseTube (slowWidth M j (L j)) H v) (convolutionDensity f σ ω)
         (slowPoint L M j (stepStart z.1) (z.2.1+v)) (slowPoint L M j (stepEnd z.1) (z.2.2+v))} ≤ ENNReal.ofReal (2*exp (-(H^2/C))) := by
@@ -158,7 +158,7 @@ theorem slow_site_clearance (hμ : IsWhiteNoise id μ)
 theorem slow_tube_observation_tail (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L) (z : RationalSite) :
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L) (z : RationalSite) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ j in atTop, ∀ v : BraidSpace, ∀ H : ℝ, 0 ≤ H →
       μ {ω | slowTubeObservation hf hσ ha hb L M j H v ω z ≠
         rationalObservation (translateRational 0 v (slowRational hf hσ hb L M j ω)) z} ≤

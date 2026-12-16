@@ -39,7 +39,7 @@ variable {η v t' u' : ℝ}
 theorem slowRecord_crossing_tolerance (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) (hB : 0 < B) (hδ : 0 < δ) :
     ∃ H : ℝ, B ≤ H ∧ ∀ᶠ j in atTop, ∀ t u : ℝ, u-t ∈ Icc c d →
       μ.real {ω | ¬ HasCrossingBound (slowField f σ L M j ω) t u B H} ≤ δ := by
@@ -73,7 +73,7 @@ variable {X : RationalField} {i i₁ i₂ : RationalStep} {ζ : ℝ≥0∞}
 
 theorem slowRecord_compactSplit (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (h : SlowRecords μ (axialError f σ) M L) (hlm : l < m) (hmn : m < n)
+    (h : SlowEnvelope μ (axialError f σ) M L) (hlm : l < m) (hmn : m < n)
     {ω : WhiteNoiseConfig (Pt 2)}
     (hC : HasCrossingBound (slowField f σ L M j ω) l n B H) :
     CompactSplit (slowRational hf hσ hb L M j ω) (rationalStep l n (hlm.trans hmn)) (rationalStep l m hlm) (rationalStep m n hmn) B H := by
@@ -86,7 +86,7 @@ theorem slowRecord_compactSplit (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : C
 theorem slowRecord_compactSplit_failure (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hlm : l < m) (hmn : m < n) (hB : 0 < B) (hδ : 0 < δ) :
     ∃ H : ℝ, B ≤ H ∧ ∀ᶠ j in atTop,
       μ.real {ω | ¬ CompactSplit (slowRational hf hσ hb L M j ω) (rationalStep l n (hlm.trans hmn)) (rationalStep l m hlm) (rationalStep m n hmn) B H} ≤ δ := by
@@ -102,7 +102,7 @@ theorem slowRecord_compactSplit_failure (hμ : IsWhiteNoise id μ)
 theorem slow_limit_compactSplit_failure (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (hlm : l < m) (hmn : m < n) (hB : 0 < B) (hδ : 0 < δ) :
     ∃ H : ℝ, B ≤ H ∧ (ν : Measure RationalField).real {X | ¬ CompactSplit X (rationalStep l n (hlm.trans hmn)) (rationalStep l m hlm) (rationalStep m n hmn) B H} ≤ δ := by
@@ -113,7 +113,7 @@ theorem slow_limit_compactSplit_failure (hμ : IsWhiteNoise id μ)
 theorem slow_limit_compactSplit (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (hlm : l < m) (hmn : m < n) (hB : 0 < B) :
     ∀ᵐ X ∂(ν : Measure RationalField), ∃ H, CompactSplit X (rationalStep l n (hlm.trans hmn)) (rationalStep l m hlm) (rationalStep m n hmn) B H := by
@@ -129,7 +129,7 @@ theorem slow_limit_compactSplit (hμ : IsWhiteNoise id μ)
 theorem slow_rational_compose (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν)) :
     ∀ᵐ X ∂(ν : Measure RationalField), RationalComposes X := by
   unfold RationalComposes

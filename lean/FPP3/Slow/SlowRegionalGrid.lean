@@ -66,7 +66,7 @@ theorem slow_grid_failure_bound [IsFiniteMeasure μ] (hN : 0 < N)
 theorem slow_regional_grid_bound (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hH : 0 ≤ H) (hδ : 0 < δ) (B : ℝ) (hst : s < t) :
     ∃ D : ℝ, 0 < D ∧ ∀ᶠ N : ℕ in atTop, ∀ᶠ j in atTop,
       ∀ E : Set BraidSpace, μ.real {ω | ¬ SlowGridClearance L M j (spatialRegion (slowWidth M j (L j)) δ E) E B H s t N
@@ -133,7 +133,7 @@ theorem slow_regional_minimum (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Con
 theorem slow_regional_cost (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hH : 0 ≤ H) (hδ : 0 < δ) (hst : s < t)
     (hK : K ⊆ pathWindow (Icc s t) E B H) (hε : 0 < ε) :
     ∀ᶠ N : ℕ in atTop, ∀ᶠ j in atTop,

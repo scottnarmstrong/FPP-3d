@@ -37,7 +37,7 @@ theorem trackBlocks_restrict (W : ℚ) (i : Fin M) (X : RationalField) :
       stepEnd (translateStep (trackCenter W i.val) k) ≤ (trackTime W (i.val+1):ℝ)) ↔
       -(W:ℝ) ≤ stepStart k ∧ stepEnd k ≤ (W:ℝ) := by
     rw [translateStep_start,translateStep_end,← track_left W i.val,← track_right W i.val]
-    simp only [Rat.cast_add,Rat.cast_neg,add_le_add_iff_left,add_le_add_iff_right]
+    simp only [Rat.cast_add,Rat.cast_neg,add_le_add_iff_right]
   unfold trackBlocks
   by_cases hh : -(W:ℝ) ≤ stepStart k ∧ stepEnd k ≤ (W:ℝ)
   · rw [restrictRational_eq hh.1 hh.2]

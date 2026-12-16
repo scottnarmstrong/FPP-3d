@@ -26,13 +26,13 @@ class GuardTests(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         cls.root = Path(tmp.name) / "lean"
         files = [guard.FROZEN, guard.IMPLEMENTATION, guard.LOWER_PATH, guard.LOWER_PROOF,
-                 guard.GROW_PATH, *guard.PINS, *(f"../papers/{s}-v1/{s}.tex" for s in guard.SOURCE)]
+                 guard.GROW_PATH, guard.GROW_PROOF, *guard.PINS, *(f"../papers/{s}-v1/{s}.tex" for s in guard.SOURCE)]
         for f in files:
             path = cls.root / f
             path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(guard.ROOT / f, path)
         for mod in ("Baseline", "Moments", "Prism/ContinuumLower", "Braids/ContinuumUpper",
-                    "Slow/ContinuumSlow", "Slots/Exclusion"):
+                    "Slow/ContinuumSlow", "Slots/Exclusion", "Growth/CommonAxis"):
             path = cls.root / "FPP3" / (mod + ".lean")
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("module\n")
@@ -55,9 +55,10 @@ class GuardTests(unittest.TestCase):
 
     def test_approval(self):
         for file, old, new, why in [
-            (guard.GROW_PATH, "/ 1099", "/ 1100", "Growth draft drift"),
+            (guard.GROW_PATH, "/ 1099", "/ 1100", "Sealed growth file drift"),
             ("docs/GrowthSource.md", "50/1099", "1/22", "Pinned file changed"),
             ("manifests/anchors.json", "18:50:34", "18:49:34", "Pinned file changed"),
+            (guard.GROW_PROOF, "∃ ε c", "True → ∃ ε c", "Growth provider drift"),
             (guard.LOWER_PATH, "import Proofs.", "public import Proofs.", "Sealed 1/22 file drift"),
             (guard.LOWER_PATH, " / 22", " / 23", "Sealed 1/22 file drift"),
             (guard.LOWER_PROOF, "∃ N", "True → ∃ N", "1/22 provider drift"),
@@ -69,6 +70,7 @@ class GuardTests(unittest.TestCase):
             ("manifests/anchors.json", "73–91", "73–79", "Pinned file changed"),
             ("manifests/anchors.json", "14:01:58", "14:01:59", "Pinned file changed"),
             ("../papers/relays-v1/relays.tex", "1/22", "1/23", "Source drift"),
+            ("../papers/pulses-v1/pulses.tex", "m(n)", "b(n)", "Source drift"),
         ]:
             with self.subTest(file=file, old=old), self.change(file, old, new):
                 with self.assertRaisesRegex(ValueError, why):
@@ -155,12 +157,23 @@ class GuardTests(unittest.TestCase):
         rows += [{"thm": {"name": i, "levelParams": [7], "type": 45, "value": j}}
                  for i, j in [(13, 46), (14, 47)]]
 
-        def verify(records):
+        def verify(records, internal=()):
             path.write_text("".join(json.dumps(r) + "\n" for r in records))
             with redirect_stdout(StringIO()):
-                cross_check.compare(path, roots)
+                cross_check.compare(path, roots, internal)
 
         verify(rows)
+        # A requested internal theorem must also be present as a proof.
+        extra = ["FPP3.SpaceTimeLimits.fixed_ratio"]
+        self.assertIn(extra[0], cross_check.INTERNAL)
+        ext = rows + [{"in": 11, "str": {"pre": 1, "str": "SpaceTimeLimits"}},
+                      {"in": 12, "str": {"pre": 11, "str": "fixed_ratio"}},
+                      {"thm": {"name": 12, "levelParams": [], "type": 25, "value": 55}}]
+        verify(ext, extra)
+        with self.assertRaisesRegex(ValueError, "Missing declarations"):
+            verify(ext[:-1], extra)
+        with self.assertRaisesRegex(ValueError, "Missing internal theorem proof"):
+            verify(ext[:-1] + [{"thm": dict(ext[-1]["thm"], value=None)}], extra)
         alterations = [rows[:-1], rows + rows[-1:], rows + [{"axiom": {"name": 4}}]]
         for field, value in (("type", 21), ("levelParams", [8]), ("value", None),
                              ("value", 46), ("value", 44), ("type", 46)):
@@ -174,6 +187,21 @@ class GuardTests(unittest.TestCase):
         for i, case in enumerate(alterations):
             with self.subTest(case=i), self.assertRaises(ValueError):
                 verify(case)
+
+    def test_external_messages(self):
+        accepted = "con-ron: accepted 83146 declarations (--verified)"
+        normal = cross_check.CONRON_SYNTAX + "\n" + accepted
+        nano = "\n".join(sorted(cross_check.AXIOM_TYPES)) + "\nChecked 91 declarations with no errors"
+        cross_check.check_messages("con-ron", normal)
+        cross_check.check_messages("con-ron", accepted)
+        cross_check.check_messages("nanoda_bin", nano)
+        for log in (normal.replace("Lean.Syntax", "Fake"), normal.replace("30", "29"),
+                    accepted.replace("verified", "trusted"), "Skipped\n" + accepted):
+            with self.assertRaises(ValueError):
+                cross_check.check_messages("con-ron", log)
+        for log in (nano.replace("Quot.sound", "Quot.unsound"), "warning\n" + nano, nano[:-1]):
+            with self.assertRaises(ValueError):
+                cross_check.check_messages("nanoda_bin", log)
 
     def test_axiom_report(self):
         names = ["left", "right"]

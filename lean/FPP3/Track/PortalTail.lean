@@ -45,22 +45,24 @@ theorem track_portal_factor (hw : 1 ≤ W) (hC : 1 ≤ C)
   rw [← Real.rpow_natCast]
   exact Real.rpow_le_rpow_of_exponent_le (by linarith) (by exact_mod_cast hd)
 
-theorem SlowLaw.portal_tail (hν : SlowLaw ν ρ)
+theorem SlowLaw.portal_tail
     (hρ : 0 < ρ) (hr : ρ ≤ 1/100) (hθ : 0 < θ) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ (W : ℚ) (z : BraidSpace) (H : ℝ), 1 ≤ W → 1 ≤ H →
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ (ν : ProbabilityMeasure RationalField),
+      SlowBase ν ρ → ∀ (W : ℚ) (z : BraidSpace) (H : ℝ), 1 ≤ W → 1 ≤ H →
+      FutureMoment ν (2+2*(W:ℝ)) →
       (ν : Measure RationalField).real {X | ¬PortalRegular X W z H θ} ≤
         C*(1+(W:ℝ))^C * exp (-H/C) := by
-  obtain ⟨C,hC,hh⟩ := hν.portal_window_bound hρ hr hθ
+  obtain ⟨C,hC,hh⟩ := SlowLaw.portal_window_bound hρ hr hθ
   let D := max 66 (max (4*C) (2*C/θ))
   have hd : 66 ≤ D := le_max_left _ _
   have hD : 4*C ≤ D := (le_max_left _ _).trans (le_max_right _ _)
   have hD' : 2*C/θ ≤ D := (le_max_right _ _).trans (le_max_right _ _)
   refine ⟨D,by linarith only [hd],?_⟩
-  intro W z H hw hH
+  intro ν hν W z H hw hH hf
   have hcp : 0 < C := by linarith
   have hdp : 0 < D := by linarith
   have hh₀ : 0 < H := by linarith
-  refine (hh W z H hw hH).trans ?_
+  refine (hh ν hν W z H hw hH hf).trans ?_
   rw [← mul_assoc,neg_div]
   refine mul_le_mul (track_portal_factor hw hC hD hd)
     (Real.exp_le_exp.mpr (neg_le_neg ?_)) (by positivity)

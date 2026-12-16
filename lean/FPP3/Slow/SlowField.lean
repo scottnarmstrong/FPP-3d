@@ -54,7 +54,7 @@ noncomputable def slowMetricError (f : 𝓓((⊤ : Opens (Pt 2)), ℝ)) (σ : �
     (passageTime (convolutionDensity f σ ω) (slowPoint L M j t x) (slowPoint L M j u y) -
       dist (slowPoint L M j t x) (slowPoint L M j u y)) / slowScale M j (L j)
 
-theorem slow_euclidean (h : SlowRecords P F M L)
+theorem slow_euclidean (h : SlowEnvelope P F M L)
     (hδ : 0 < δ) (B : ℝ) (hε : 0 < ε) :
     ∀ᶠ j in atTop, ∀ t u : ℝ, ∀ x y : BraidSpace,
       δ ≤ u-t → ‖x‖ ≤ B → ‖y‖ ≤ B →
@@ -74,7 +74,7 @@ theorem slowRecord_field_split (f : 𝓓((⊤ : Opens (Pt 2)), ℝ)) (σ : ℝ �
   unfold slowField directedCost slowMetricError slowPoint slowExcess distanceExcess
   rw [← add_div,sub_add_sub_cancel]
 
-theorem slow_correction (h : SlowRecords P F M L)
+theorem slow_correction (h : SlowEnvelope P F M L)
     (hδ : 0 < δ) (B : ℝ) (hε : 0 < ε)
     (f : 𝓓((⊤ : Opens (Pt 2)), ℝ)) (σ : ℝ → ℝ) :
     ∀ᶠ j in atTop, ∀ t u : ℝ, ∀ x y : BraidSpace,
@@ -87,7 +87,7 @@ theorem slow_correction (h : SlowRecords P F M L)
 
 theorem slowRecord_compose (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (h : SlowRecords μ (axialError f σ) M L) (j : ℕ) (ω : WhiteNoiseConfig (Pt 2)) :
+    (h : SlowEnvelope μ (axialError f σ) M L) (j : ℕ) (ω : WhiteNoiseConfig (Pt 2)) :
     CostComposes (slowField f σ L M j ω) := by
   have hm : Measurable (convolutionDensity f σ ω) :=
     (hσ.comp (Infra.Example.continuous_convolution f hf ω)).measurable
@@ -95,7 +95,7 @@ theorem slowRecord_compose (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Contin
   exact directed_compose hm ha (fun _ => hb _) hl
     (slowScale_pos h.1 j hl) (slowWidth_pos h.1 j hl)
 
-theorem slowRecord_exact_iff (h : SlowRecords μ (axialError f σ) M L) {ω : WhiteNoiseConfig (Pt 2)} :
+theorem slowRecord_exact_iff (h : SlowEnvelope μ (axialError f σ) M L) {ω : WhiteNoiseConfig (Pt 2)} :
     slowField f σ L M j ω t u x y =
       slowField f σ L M j ω t s x z + slowField f σ L M j ω s u z y ↔
       passageTime (convolutionDensity f σ ω) (slowPoint L M j t x) (slowPoint L M j u y) =

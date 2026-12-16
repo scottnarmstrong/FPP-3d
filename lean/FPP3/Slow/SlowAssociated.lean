@@ -69,7 +69,7 @@ theorem slow_associated (hμ : IsWhiteNoise id μ)
 theorem slow_limit_associated (hμ : IsWhiteNoise id μ)
     (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (h : SlowRecords μ (axialError f σ) M L)
+    (h : SlowEnvelope μ (axialError f σ) M L)
     (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (hf₀ : ∀ x, 0 ≤ f x) (hm : ∀ u v, d*u ≤ d*v → σ u ≤ σ v) :
     RationalAssociated ν := by

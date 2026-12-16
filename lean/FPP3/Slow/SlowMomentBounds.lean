@@ -29,7 +29,7 @@ variable {c d D R ε δ H : ℝ}
 variable {L : ℕ → ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {F : ℝ → Ω → ℝ}
 
-theorem slow_moments_axis (hm : 1 ≤ m) (h : SlowRecords P F M L)
+theorem slow_moments_axis (hm : 1 ≤ m) (h : SlowEnvelope P F M L)
     (hb : 0 ≤ b) (hb' : ∀ ω y, X.ρ ω y ≤ b) (hX : X.IsNormalized)
     (hp : ∀ j, ProfileScale X (slowAmplitude M j) (slowIndex M) (L j))
     (hc : 0 < c) (hd : 0 < d) (hδ : 0 < δ) :
@@ -46,7 +46,7 @@ theorem slow_moments_axis (hm : 1 ≤ m) (h : SlowRecords P F M L)
   intro t ht
   exact slow_row_moment hm h hb hb' hS hc hd hN hd' hδ' hj.1 (hp j) ht (hj.2 t ht)
 
-theorem slow_moments_pair (hm : 1 ≤ m) (h : SlowRecords P F M L)
+theorem slow_moments_pair (hm : 1 ≤ m) (h : SlowEnvelope P F M L)
     (hb : 0 ≤ b) (hb' : ∀ ω y, X.ρ ω y ≤ b) (hX : X.IsNormalized)
     (hp : ∀ j, ProfileScale X (slowAmplitude M j) (slowIndex M) (L j))
     (hc : 0 < c) (hd : 0 < d) (hδ : 0 < δ) :
@@ -61,7 +61,7 @@ theorem slow_moments_pair (hm : 1 ≤ m) (h : SlowRecords P F M L)
     (f := fun z => |z - dist x y| - H * slowScale M j (L j))
     (by fun_prop) x y (hj _ hxy)
 
-theorem slow_extended_profile (hm : 1 ≤ m) (h : SlowRecords P F M L)
+theorem slow_extended_profile (hm : 1 ≤ m) (h : SlowEnvelope P F M L)
     (hb : 0 ≤ b) (hb' : ∀ ω y, X.ρ ω y ≤ b) (hX : X.IsNormalized)
     (hp : ∀ j, ProfileScale X (slowAmplitude M j) (slowIndex M) (L j))
     (hd : 0 < d) :

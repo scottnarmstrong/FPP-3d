@@ -44,7 +44,17 @@ def SlowRecords (P : Measure Ω) (F : ℝ → Ω → ℝ) (M : SlowParameters) (
   M.Valid ∧ ∀ j, FirstCrossing P F (slowAmplitude M j) (slowIndex M) (L j) ∧
     slowScale M j (L j) ≤ 2 * slowReference M * √(L j)
 
+/-- The compactness and structure arguments need the exponential-moment
+bound up to the reference distance. Equality at that distance is only
+used when the limiting field must have a prescribed exponential moment. -/
+def SlowEnvelope (P : Measure Ω) (F : ℝ → Ω → ℝ) (M : SlowParameters) (L : ℕ → ℝ) : Prop :=
+  M.Valid ∧ ∀ j, (1 ≤ L j ∧ ∀ t ∈ Icc 1 (L j), braidMoment P (F t) (slowScale M j t) ≤ 2) ∧
+    slowScale M j (L j) ≤ 2 * slowReference M * √(L j)
+
 variable {M : SlowParameters}
+
+theorem SlowRecords.envelope (h : SlowRecords P F M L) : SlowEnvelope P F M L :=
+  ⟨h.1,fun j => ⟨⟨(h.2 j).1.1,(h.2 j).1.2.2⟩,(h.2 j).2⟩⟩
 
 theorem SlowParameters.Valid.le_one (h : M.Valid) : slowIndex M ≤ 1 := by
   linarith only [h.2.1]
@@ -72,31 +82,31 @@ theorem tendsto_slowAmplitude (hM : M.Valid) :
     (tendsto_atTop_mono (fun j => by linarith : ∀ j : ℕ, (j:ℝ) ≤ (j:ℝ)+1)
       tendsto_natCast_atTop_atTop))
 
-theorem slow_length_pos (h : SlowRecords P F M L) (j : ℕ) : 0 < L j :=
+theorem slow_length_pos (h : SlowEnvelope P F M L) (j : ℕ) : 0 < L j :=
   zero_lt_one.trans_le (h.2 j).1.1
 
-theorem slow_amplitude_le (h : SlowRecords P F M L) (j : ℕ) :
+theorem slow_amplitude_le (h : SlowEnvelope P F M L) (j : ℕ) :
     slowAmplitude M j ≤ slowScale M j (L j) :=
   le_mul_of_one_le_right (slowAmplitude_pos h.1 _).le
     (one_le_rpow (h.2 j).1.1 h.1.1.le)
 
-theorem slow_length (h : SlowRecords P F M L) (j : ℕ) :
+theorem slow_length (h : SlowEnvelope P F M L) (j : ℕ) :
     (j:ℝ)+1 ≤ √(L j) := by
   have hp := mul_pos (by norm_num : (0:ℝ) < 2) h.1.2.2.1
   exact (mul_le_mul_iff_right₀ hp).mp
     ((h.1.2.2.2 j).trans ((slow_amplitude_le h j).trans (h.2 j).2))
 
-theorem tendsto_slow_length (h : SlowRecords P F M L) : Tendsto L atTop atTop := by
+theorem tendsto_slow_length (h : SlowEnvelope P F M L) : Tendsto L atTop atTop := by
   refine tendsto_atTop_mono (f := fun j : ℕ => (j:ℝ)) (fun j => ?_)
     tendsto_natCast_atTop_atTop
   have hs := Real.sq_sqrt (slow_length_pos h j).le
   nlinarith only [hs,slow_length h j,sq_nonneg (√(L j)-1)]
 
-theorem tendsto_slow_scale (h : SlowRecords P F M L) :
+theorem tendsto_slow_scale (h : SlowEnvelope P F M L) :
     Tendsto (fun j => slowScale M j (L j)) atTop atTop :=
   tendsto_atTop_mono (slow_amplitude_le h) (tendsto_slowAmplitude h.1)
 
-theorem slow_scale_ratio (h : SlowRecords P F M L) :
+theorem slow_scale_ratio (h : SlowEnvelope P F M L) :
     Tendsto (fun j => slowScale M j (L j) / L j) atTop (𝓝 0) := by
   have ht := (Real.tendsto_sqrt_atTop.comp (tendsto_slow_length h)).const_div_atTop (2*slowReference M)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ht
@@ -109,7 +119,7 @@ theorem slow_scale_ratio (h : SlowRecords P F M L) :
   refine (div_le_div_of_nonneg_right (h.2 j).2 hl.le).trans_eq ?_
   rw [div_eq_div_iff hl.ne' hs.ne',mul_assoc,← sq,Real.sq_sqrt hl.le]
 
-theorem slow_width_ratio (h : SlowRecords P F M L) :
+theorem slow_width_ratio (h : SlowEnvelope P F M L) :
     Tendsto (fun j => slowWidth M j (L j) / L j) atTop (𝓝 0) := by
   have ht := (slow_scale_ratio h).sqrt
   rw [Real.sqrt_zero] at ht
@@ -120,11 +130,11 @@ theorem slow_width_ratio (h : SlowRecords P F M L) :
     div_eq_div_iff hs.ne' hl.ne']
   rw [mul_right_comm,← sq,Real.sq_sqrt hl.le,mul_comm]
 
-theorem slow_moment_scaled (h : SlowRecords P F M L) (j : ℕ)
+theorem slow_moment_scaled (h : SlowEnvelope P F M L) (j : ℕ)
     (hs : 0 < s) (hs' : s ≤ 1) (ht : 1 ≤ s * L j) :
     braidMoment P (F (s*L j)) (s ^ slowIndex M * slowScale M j (L j)) ≤ 2 := by
   have hl := slow_length_pos h j
   rw [← slowScale_rescale M j hs.le hl.le]
-  exact (h.2 j).1.2.2 _ ⟨ht,mul_le_of_le_one_left hl.le hs'⟩
+  exact (h.2 j).1.2 _ ⟨ht,mul_le_of_le_one_left hl.le hs'⟩
 
 end FPP3

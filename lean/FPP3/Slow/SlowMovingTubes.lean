@@ -44,7 +44,7 @@ variable {I : Type} {v₀ : I → BraidSpace} {V : ℕ → I → BraidSpace}
 theorem slow_moving_tube (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hα : Tendsto α atTop atTop) (hβ : Tendsto β atTop atTop)
     (V : ℕ → I → BraidSpace) (i : I) (z : RationalSite) :
     TendstoInMeasure μ (fun n ω => slowTubeObservation hf hσ ha hb L M (β n) (α n) (V n i) ω z -
@@ -59,7 +59,7 @@ theorem slow_moving_tube (hμ : IsWhiteNoise id μ)
 theorem slow_independent_tubes (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hα : Tendsto α atTop atTop) (hβ : Tendsto β atTop atTop)
     (hW : ∀ n, 1 ≤ slowWidth M (β n) (L (β n)))
     (hd : ∀ n, Pairwise fun i k => 2*α n + 2 < dist (V n i) (V n k)) :

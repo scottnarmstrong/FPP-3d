@@ -52,7 +52,7 @@ noncomputable def slowJumpError (f : 𝓓((⊤ : Opens (Pt 2)), ℝ)) (σ : ℝ 
     WhiteNoiseConfig (Pt 2) → ℝ :=
   boxError f σ (slowJumpBox L M j i r k).first (slowJumpBox L M j i r k).second
 
-theorem slow_jump_box_threshold (h : SlowRecords P F M L) (r : ℝ) (hN : 1 ≤ N) :
+theorem slow_jump_box_threshold (h : SlowEnvelope P F M L) (r : ℝ) (hN : 1 ≤ N) :
     ∀ᶠ j in atTop, 16 * (2 * √2 * (r*slowWidth M j (L j))) ≤ L j / N := by
   have hn : (0:ℝ) < N := by exact_mod_cast hN
   have he := (slow_width_ratio h).const_mul (16 * 2 * √2 * r)
@@ -61,13 +61,13 @@ theorem slow_jump_box_threshold (h : SlowRecords P F M L) (r : ℝ) (hN : 1 ≤ 
   rw [← mul_div_assoc,div_le_iff₀ (slow_length_pos h j),one_div,inv_mul_eq_div] at hj
   linarith only [hj]
 
-theorem slow_jump_box_radius_sq (h : SlowRecords P F M L) (r : ℝ) (j : ℕ) :
+theorem slow_jump_box_radius_sq (h : SlowEnvelope P F M L) (r : ℝ) (j : ℕ) :
     (2 * √2 * (r*slowWidth M j (L j))) ^ 2 = (8*r^2) * L j * slowScale M j (L j) := by
   rw [mul_pow,mul_pow,Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2),mul_pow,
     slowWidth_square h.1 j (slow_length_pos h j)]
   ring
 
-theorem slow_jumpBox_admissible (h : SlowRecords P F M L) (hr : 0 ≤ r)
+theorem slow_jumpBox_admissible (h : SlowEnvelope P F M L) (hr : 0 ≤ r)
     (hk : r*slowWidth M j (L j) * zNorm k ≤ stepSize i*L j/2) :
     (slowJumpBox L M j i r k).IsAdmissible (stepSize i*L j) (r*slowWidth M j (L j)) 1 := by
   have hp := slow_length_pos h j
@@ -75,7 +75,7 @@ theorem slow_jumpBox_admissible (h : SlowRecords P F M L) (hr : 0 ≤ r)
     (mul_nonneg hr (slowWidth_pos h.1 _ hp).le)
   rwa [sub_zero]
 
-theorem slow_jump_curvature (h : SlowRecords P F M L)
+theorem slow_jump_curvature (h : SlowEnvelope P F M L)
     (hr : 0 < r) (hw : 4 * √2 * (r*slowWidth M j (L j)) ≤ stepSize i*L j/128)
     (hk : r*slowWidth M j (L j) * zNorm k ≤ stepSize i*L j/2)
     (hu : u₁ ∈ (slowJumpBox L M j i r k).first)
@@ -101,7 +101,7 @@ theorem slow_jump_curvature (h : SlowRecords P F M L)
 theorem slow_jump_box_moments (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (i : RationalStep) (hr : 0 < r) (hR : 0 < R) :
     ∃ K : ℝ, 0 < K ∧ ∀ᶠ j in atTop, ∀ k : BraidLabel,
       r*slowWidth M j (L j) * zNorm k ≤ stepSize i*L j/2 →
@@ -121,7 +121,7 @@ theorem slow_jump_box_moments (hμ : IsWhiteNoise id μ)
 
 theorem slow_physical_reward_bound (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b) (hR : 0 < R)
-    (h : SlowRecords P F M L)
+    (h : SlowEnvelope P F M L)
     (hr : 0 < r) (hw : 4 * √2 * (r*slowWidth M j (L j)) ≤ stepSize i*L j/128)
     (hk : r*slowWidth M j (L j) * zNorm k ≤ stepSize i*L j/2)
     (hu : u₁ ∈ (slowJumpBox L M j i r k).first)

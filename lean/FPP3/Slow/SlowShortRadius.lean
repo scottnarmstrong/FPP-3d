@@ -1,5 +1,6 @@
 module
 
+public import FPP3.Slow.EnvelopeProfile
 public import FPP3.Slow.SlowMomentBounds
 public import FPP3.Slow.SlowRecords
 public import FPP3.Slow.SlowTubeRadius
@@ -68,7 +69,7 @@ variable {n C₀ : ℝ} {g : Pt m ≃ᵃⁱ[ℝ] Pt m}
 
 variable {K : ℝ}
 
-theorem slow_scale_tubes (hm : 1 ≤ m) (h : SlowRecords P F M L)
+theorem slow_scale_tubes (hm : 1 ≤ m) (h : SlowEnvelope P F M L)
     (ha : 0 < a) (ha' : ∀ ω y, a ≤ X.ρ ω y)
     (hb : 0 ≤ b) (hb' : ∀ ω y, X.ρ ω y ≤ b) (hX : X.IsNormalized)
     (hp : ∀ j, ProfileScale X (slowAmplitude M j) (slowIndex M) (L j))
@@ -111,7 +112,8 @@ theorem slow_scale_tubes (hm : 1 ≤ m) (h : SlowRecords P F M L)
   obtain ⟨U,hU,hU',ht⟩ := slow_tube_radius hm hA hD h.1.1
     (by linarith only [h.1.2.1]) hj hn₁ rfl hL ha ha' hb hb' hWQ hε'
     (slowWidth_pos h.1 j hn₀) hWn (sq_nonneg K) hw₂ hw' hr hr' g hB hB' hu hv
-  refine ⟨U,?_,hU',ht⟩
+  refine ⟨U,?_,hU',fun ω u hu' v hv' z hz => ht ω u hu' v hv' z
+    (hz.trans (add_le_add le_rfl (le_max_left _ _)))⟩
   have hh := slow_scaled_radius_budget h.1.1 m hb hD hc hs' (K^2)
   rw [hR] at hh
   have hQ := slowScale_pos h.1 j hn₀
@@ -136,7 +138,7 @@ open IsotropicVariance.Paper.Proofs.Profiles
 theorem slow_canonical_scale_tubes (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hd : 0 < d) (R₀ : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ s K : ℝ, 0 < s → s ≤ 1 → 0 < K → s*K^2 = 2*R₀^2 →
       ∀ c : ℝ, 0 < c → ∀ᶠ j in atTop,
@@ -158,7 +160,7 @@ theorem slow_canonical_scale_tubes (hμ : IsWhiteNoise id μ)
     rw [div_eq_inv_mul]
     rfl
   have hp (j : ℕ) : ProfileScale X (slowAmplitude M j) (slowIndex M) (L j) :=
-    profileScale_canonical hμ hrad hf hσ ha hb (slowAmplitude_pos h.1 j) (h.2 j).1
+    h.profile hμ hrad hf hσ ha hb j
   have hb' := ha.le.trans ((hb 0).1.trans (hb 0).2)
   exact slow_scale_tubes (by decide : 1 ≤ 2) h ha (fun _ _ => (hb _).1) hb'
     (fun _ _ => (hb _).2) hn hp hd R₀

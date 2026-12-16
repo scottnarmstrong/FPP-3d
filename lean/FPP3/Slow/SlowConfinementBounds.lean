@@ -1,5 +1,6 @@
 module
 
+public import FPP3.Slow.EnvelopeProfile
 public import FPP3.Slow.SlowField
 public import FPP3.Slow.SlowOrigin
 public import FPP3.Slow.SlowRecords
@@ -36,7 +37,7 @@ open IsotropicVariance.Paper.Proofs.Profiles
 theorem slow_canonical_tubes (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hd : 0 < d) (hK : 0 < K) :
     ∃ C : ℝ, 0 < C ∧ ∀ c : ℝ, 0 < c → ∀ᶠ j in atTop,
       ∀ (n r : ℝ) (g : Pt 2 ≃ᵃⁱ[ℝ] Pt 2) (B B' : Set (Pt 2)),
@@ -46,7 +47,8 @@ theorem slow_canonical_tubes (hμ : IsWhiteNoise id μ)
       (∀ v ∈ B', dist v (g (r • e₁)) ≤ K * slowWidth M j n) →
       ∃ U : WhiteNoiseConfig (Pt 2) → ℝ, IsOs μ 1 (C * slowScale M j n) U ∧
         (∀ ω, 0 ≤ U ω) ∧ ∀ ω, ∀ u ∈ B, ∀ v ∈ B', ∀ z,
-          passageTime (convolutionDensity f σ ω) u z + passageTime (convolutionDensity f σ ω) z v ≤ passageTime (convolutionDensity f σ ω) u v + 1 →
+          passageTime (convolutionDensity f σ ω) u z + passageTime (convolutionDensity f σ ω) z v ≤
+            passageTime (convolutionDensity f σ ω) u v + max 1 (slowScale M j n) →
           ‖Pt.tr (g.symm z)‖^2 ≤ n * U ω := by
   let : StandardBorelSpace (WhiteNoiseConfig (Pt 2)) := Infra.Instances.standardBorel_whiteNoiseConfig
   let : IsProbabilityMeasure μ := isProbabilityMeasure hμ
@@ -57,7 +59,7 @@ theorem slow_canonical_tubes (hμ : IsWhiteNoise id μ)
     rw [div_eq_inv_mul]
     rfl
   have hp (j : ℕ) : ProfileScale X (slowAmplitude M j) (slowIndex M) (L j) :=
-    profileScale_canonical hμ hrad hf hσ ha hb (slowAmplitude_pos h.1 j) (h.2 j).1
+    h.profile hμ hrad hf hσ ha hb j
   have hb' := ha.le.trans ((hb 0).1.trans (hb 0).2)
   exact slow_tubes (by decide : 1 ≤ 2) h ha (fun _ _ => (hb _).1) hb'
     (fun _ _ => (hb _).2) hn hp hd hK
@@ -75,7 +77,7 @@ variable {L : ℕ → ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 open IsotropicVariance.Cited IsotropicVariance.Infra.Os
 variable {C V : ℝ}
 
-theorem slow_window_tube_radius (h : SlowRecords P F M L)
+theorem slow_window_tube_radius (h : SlowEnvelope P F M L)
     (hc : 0 < c) (hs : u-t ∈ Icc c d) (hV : 0 ≤ V)
     (hz : ‖Pt.tr ((axisFrame (L j) t).symm (slowPoint L M j s z))‖ ^ 2 ≤ ((u-t)*L j) * V) :
     ‖z‖^2 ≤ d / slowScale M j (L j) * V := by
@@ -87,7 +89,7 @@ theorem slow_window_tube_radius (h : SlowRecords P F M L)
   exact le_of_mul_le_mul_left
     (by linarith only [hz,mul_le_mul_of_nonneg_right (slow_window_length h hc hs j).2.2 hV]) hl
 
-theorem slow_window_tube_budget (h : SlowRecords P F M L)
+theorem slow_window_tube_budget (h : SlowEnvelope P F M L)
     (hc : 0 < c) (hs : u-t ∈ Icc c d) (hC : 0 < C)
     {U : Ω → ℝ} (hU : IsOs P 1 (C*slowScale M j ((u-t)*L j)) U) :
     IsOs P 1 (d * (C * max 1 d)) (fun ω => d / slowScale M j (L j) * U ω) := by
@@ -118,7 +120,7 @@ variable {C : ℝ}
 theorem slowRecord_tubes (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) (hB : 0 < B) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ j in atTop, ∀ t u : ℝ, u-t ∈ Icc c d →
       ∃ U : WhiteNoiseConfig (Pt 2) → ℝ, IsOs μ 1 C U ∧ (∀ ω, 0 ≤ U ω) ∧
@@ -158,12 +160,12 @@ theorem slowRecord_tubes (hμ : IsWhiteNoise id μ)
     braidPoint_fiberBox hw.le _ _ (by rwa [dist_zero_right])
   refine slow_window_tube_radius (s := s) h hc hs (hU' ω) (hk ω _ hx' _ hy' _ ?_)
   rw [← (slowRecord_exact_iff h).mp hz]
-  linarith
+  exact le_add_of_nonneg_right (zero_le_one.trans (le_max_left _ _))
 
 theorem slowRecord_confinement (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) (hB : 0 < B) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ j in atTop, ∀ t u : ℝ, u-t ∈ Icc c d →
       ∀ H : ℝ, 0 ≤ H →
@@ -187,7 +189,7 @@ theorem slowRecord_confinement (hμ : IsWhiteNoise id μ)
 theorem slowRecord_crossing_failure (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) (hB : 0 < B) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ j in atTop, ∀ t u : ℝ, u-t ∈ Icc c d →
       ∀ H : ℝ, 0 ≤ H →

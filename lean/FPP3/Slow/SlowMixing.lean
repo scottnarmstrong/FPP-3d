@@ -50,7 +50,7 @@ variable {κ : ProbabilityMeasure (I → RationalField)}
 theorem slowRecord_diagonal (hμ : IsWhiteNoise id μ)
     (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (h : SlowRecords μ (axialError f σ) M L)
+    (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (hκ : Tendsto (fun n => ν.map (shiftSamples (V n))) atTop (𝓝 κ)) :
     ∃ β : ℕ → ℕ, Tendsto β atTop atTop ∧ (∀ n, 1 ≤ slowWidth M (β n) (L (β n))) ∧
@@ -83,7 +83,7 @@ theorem slow_diagonal_distribution [IsProbabilityMeasure μ] (hμ : IsWhiteNoise
 theorem slow_distant_samples_independent (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (hα : Tendsto α atTop atTop)
     (hd : ∀ n, Pairwise fun i k => 2*α n + 2 < dist (V n i) (V n k))
@@ -104,7 +104,7 @@ theorem slow_distant_samples_independent (hμ : IsWhiteNoise id μ)
 theorem slow_separated_subsequence (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (hα : Tendsto α atTop atTop)
     (hd : ∀ n, Pairwise fun i k => 2*α n + 2 < dist (V n i) (V n k)) :
@@ -121,7 +121,7 @@ theorem slow_separated_subsequence (hμ : IsWhiteNoise id μ)
 theorem slow_rational_mixing (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν)) :
     RationalMixing ν := by
   intro I _ V hd

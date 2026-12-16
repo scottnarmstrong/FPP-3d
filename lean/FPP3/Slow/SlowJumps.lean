@@ -75,7 +75,7 @@ theorem slowRecord_jump_formula (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : C
 
 theorem slowJump_bound (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (h : SlowRecords P F M L) (i : RationalStep) (hr : 0 ≤ r) (hR : 0 < R)
+    (h : SlowEnvelope P F M L) (i : RationalStep) (hr : 0 ≤ r) (hR : 0 < R)
     (j : ℕ) (k : BraidLabel) (ω : WhiteNoiseConfig (Pt 2)) :
     slowJump hf hσ hb L M j i r R k ω ≤
       exp (R * (stepSize i * L j) / slowScale M j (L j)) := by
@@ -89,7 +89,7 @@ theorem slowJump_bound (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous
 theorem slowJump_integrable (hμ : IsWhiteNoise id μ)
     (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b) (ha : 0 < a)
-    (h : SlowRecords P F M L) (i : RationalStep) (hr : 0 ≤ r) (hR : 0 < R)
+    (h : SlowEnvelope P F M L) (i : RationalStep) (hr : 0 ≤ r) (hR : 0 < R)
     (j : ℕ) (k : BraidLabel) :
     Integrable (slowJump hf hσ hb L M j i r R k) μ := by
   let : IsProbabilityMeasure μ := Infra.WhiteNoiseProps.isProbabilityMeasure hμ

@@ -39,7 +39,7 @@ variable {η v t' u' : ℝ}
 theorem slowRecord_endpoint_modulus (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) (hB : 0 < B) (hε : 0 < ε) (hδ : 0 < δ) :
     ∃ η : ℝ, 0 < η ∧ ∀ᶠ j in atTop, ∀ t u t' u' : ℝ,
       u-t ∈ Icc c d → u'-t' ∈ Icc c d → |t-t'| ≤ η → |u-u'| ≤ η →
@@ -79,7 +79,7 @@ variable {η' : ℝ}
 theorem slowRecord_uniform_modulus (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) (hB : 0 < B) (hε : 0 < ε) (hδ : 0 < δ) :
     ∃ η : ℝ, 0 < η ∧ ∀ j : ℕ, ∀ t u t' u' : ℝ,
       u-t ∈ Icc c d → u'-t' ∈ Icc c d → |t-t'| ≤ η → |u-u'| ≤ η →

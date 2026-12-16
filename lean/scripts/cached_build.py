@@ -14,7 +14,8 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-from check import ROOT, LOWER_EXPORT, anchor, approved, approved_lower, check, modules, public_names
+from check import (ROOT, LOWER_EXPORT, GROW_EXPORT, anchor, approved, approved_lower,
+                   approved_growth, check, modules, public_names)
 import inspect_modules
 
 
@@ -65,6 +66,29 @@ def check_lower_type(out, lean, env):
     print("Both 1/22 theorems match the separately elaborated approved type.")
 
 
+def check_growth_type(out, lean, env):
+    """Make sure both constants precede the model and both exponents share the same slack."""
+    header, rest = approved_growth().decode().split("theorem " + GROW_EXPORT + " : ")
+    statement, _ = rest.split(" := by sorry")
+    check(statement.startswith("∃ ε c : ℝ, 0 < ε ∧ 0 < c ∧\n    ∀ {Ω : Type*}") and
+          "0 < A ∧ c * (n / m) ^ ((50 : ℝ) / 1099 + ε) ≤ B / A ∧" in statement and
+          statement.endswith("B / A ≤ c⁻¹ * (n / m) ^ ((1 : ℝ) / 3 - ε)"),
+          "Unexpected power comparison")
+    spec = out / "ApprovedGrowthType.lean"
+    spec.write_text(header + "@[expose] def approvedGrowthType : Prop := " + statement +
+                    "\n\nend FPP3\n")
+    subprocess.run([*lean, "-R", out, "-o", out / "ApprovedGrowthType.olean", spec], env=env, check=True)
+    probe = out / "GrowthTypeCheck.lean"
+    imports = ("import ApprovedGrowthType\nimport Frozen.FluctuationGrowth\n"
+               "import Proofs.FluctuationGrowth\n")
+    probe.write_text(header.replace("module\n", "module\n" + imports, 1)
+                     + "universe u\n"
+                     + "example : approvedGrowthType.{u} := @Proofs." + GROW_EXPORT + ".{u}\n"
+                     + "example : approvedGrowthType.{u} := @" + GROW_EXPORT + ".{u}\n\nend FPP3\n")
+    subprocess.run([*lean, probe], env=env, check=True)
+    print("Both growth theorems match the separately elaborated approved type.")
+
+
 def check_types(out, lean, env):
     """Elaborate the inferred target parts directly from the pinned declaration."""
     raw = approved().decode()
@@ -96,6 +120,7 @@ def check_types(out, lean, env):
     print("Both endpoint bounds and the comparison bound match their types.")
     print("Both interval theorems have the original separately elaborated approved type.")
     check_lower_type(out, lean, env)
+    check_growth_type(out, lean, env)
 
 
 def check_axioms(exports, report):
@@ -122,8 +147,35 @@ def audit_axioms(out, lean, env, names, exports):
     report = subprocess.check_output([*lean, audit], env=env, text=True)
     check_axioms(exports, report)
     for line in report.splitlines():
-        if line.startswith(("'FPP3.Proofs." + LOWER_EXPORT + "' ",
+        if line.startswith(("'FPP3.Proofs." + GROW_EXPORT + "' ",
+                            "'FPP3." + GROW_EXPORT + "' ",
+                            "'FPP3.Proofs." + LOWER_EXPORT + "' ",
                             "'FPP3." + LOWER_EXPORT + "' ",
+                            "'FPP3.common_axis_growth' ",
+                            "'FPP3.common_axis_limits' ",
+                            "'FPP3.all_scales_tight' ",
+                            "'FPP3.real_limit_restriction' ",
+                            "'FPP3.all_time_growth' ",
+                            "'FPP3.SpaceTimeLimits.extremes' ",
+                            "'FPP3.SpaceTimeLimits.squeeze' ",
+                            "'FPP3.SpaceTimeLimits.fixed_ratio' ",
+                            "'FPP3.SpaceTimeLimits.variance_tests' ",
+                            "'FPP3.SpaceTimeLimits.bias_dyadic' ",
+                            "'FPP3.SpaceTimeLimits.variance_dyadic' ",
+                            "'FPP3.SpaceTimeLimits.directed' ",
+                            "'FPP3.SpaceTimeLimits.unique_geodesic' ",
+                            "'FPP3.SpaceTimeLimits.gain_criterion' ",
+                            "'FPP3.SpaceTimeLimits.gain_extremes' ",
+                            "'FPP3.SpaceTimeLimits.mean_saving' ",
+                            "'FPP3.DirectedLaw.independent_copies' ",
+                            "'FPP3.DirectedLaw.positive_gain' ",
+                            "'FPP3.continuum_reversible' ",
+                            "'FPP3.transverse_lower' ",
+                            "'FPP3.transverse_upper' ",
+                            "'FPP3.transverse_fluctuations' ",
+                            "'FPP3.normalized_mean_comparison' ",
+                            "'FPP3.finite_future_obstruction' ",
+                            "'FPP3.finite_past_obstruction' ",
                             "'FPP3.continuum_slow_law' ",
                             "'FPP3.SlowLaw.impossible' ",
                             "'FPP3.continuum_fluctuation_lower' ",

@@ -27,8 +27,10 @@ theorem tariff_grid_pos : 0 < (tariffGrid : ℝ) := by norm_num [tariffGrid]
 theorem one_lt_tariffFactor : 1 < tariffFactor := by
   norm_num [tariffFactor, tariffGrid, tariffShrink]
 
-theorem tariffFactor_sq_lt : tariffFactor^2 < 2^19 := by
-  norm_num [tariffFactor, tariffGrid, tariffShrink]
+theorem tariffFactor_sq_lt : (tariffFactor^2)^50 < 2^949 := by
+  have h : 0 < (tariffShrink : ℝ) := by norm_num [tariffShrink]
+  rw [tariffFactor,div_pow,div_pow,div_lt_iff₀ (by positivity)]
+  exact_mod_cast (show (tariffGrid^2)^50 < 2^949*(tariffShrink^2)^50 from by decide +kernel)
 
 theorem tariffFactor_mul_shrink : tariffFactor * tariffFraction tariffShrink = 1 := by
   norm_num [tariffFactor, tariffFraction, tariffGrid, tariffShrink]

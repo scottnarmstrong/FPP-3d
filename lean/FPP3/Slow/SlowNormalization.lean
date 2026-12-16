@@ -44,7 +44,7 @@ variable {R : ℝ}
 theorem slow_rational_origin_mean (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν))
     (hm : 0 < m) :
     0 ≤ ∫ X, rationalOrigin (rationalStep 0 m hm) X ∂(ν : Measure RationalField) := by
@@ -67,7 +67,7 @@ theorem slow_rational_origin_unit (hμ : IsWhiteNoise id μ)
     Integrable (fun X => exp |rationalOrigin (rationalStep 0 1 zero_lt_one) X|) (ν : Measure RationalField) ∧
       (∫ X, exp |rationalOrigin (rationalStep 0 1 zero_lt_one) X| ∂(ν : Measure RationalField)) = 2 := by
   let i := rationalStep 0 1 zero_lt_one
-  obtain ⟨_,_,hh⟩ := slow_rationalOrigin_moment hμ hrad hf hσ ha hb hX h i (by norm_num : (0:ℝ) < 2)
+  obtain ⟨_,_,hh⟩ := slow_rationalOrigin_moment hμ hrad hf hσ ha hb hX h.envelope i (by norm_num : (0:ℝ) < 2)
   have he : Continuous (fun X => exp |rationalOrigin i X|) :=
     continuous_exp.comp (rationalOrigin_continuous i).abs
   refine slow_rational_exact_expectation hμ hf hσ ha hb hφ hν he
@@ -84,8 +84,8 @@ theorem slow_rational_normalized (hμ : IsWhiteNoise id μ)
     (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν)) :
     RationalNormalized ν :=
-  ⟨slow_limit_origin_integrable hμ hrad hf hσ ha hb hX h hφ hν,fun _ hm =>
-    slow_rational_origin_mean hμ hrad hf hσ ha hb hX h hφ hν hm,
+  ⟨slow_limit_origin_integrable hμ hrad hf hσ ha hb hX h.envelope hφ hν,fun _ hm =>
+    slow_rational_origin_mean hμ hrad hf hσ ha hb hX h.envelope hφ hν hm,
     slow_rational_origin_unit hμ hrad hf hσ ha hb hX h hφ hν⟩
 
 end FPP3

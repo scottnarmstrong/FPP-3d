@@ -8,13 +8,34 @@ import re
 import subprocess
 import tempfile
 
-from check import LOWER_EXPORT, check
+from check import GROW_EXPORT, LOWER_EXPORT, check
 
 
 # Each ApprovedType module was compiled with the model imports alone.
 ROOTS = {
     "fluctuation_interval": ("FluctuationInterval", "ApprovedType", "approvedType"),
     LOWER_EXPORT: ("LowerOneTwentySecond", "ApprovedLowerType", "approvedLowerType"),
+    GROW_EXPORT: ("FluctuationGrowth", "ApprovedGrowthType", "approvedGrowthType"),
+}
+INTERNAL = {
+    "FPP3.common_axis_limits": "FPP3.Scaling.CommonLimits",
+    "FPP3.SpaceTimeLimits.fixed_ratio": "FPP3.Indices.FixedRatio",
+    "FPP3.SpaceTimeLimits.variance_tests": "FPP3.Indices.PowerTests",
+    "FPP3.SpaceTimeLimits.geodesics": "FPP3.Directed.RegularLimits",
+    "FPP3.SpaceTimeLimits.bias_dyadic": "FPP3.Indices.DyadicBias",
+    "FPP3.SpaceTimeLimits.variance_dyadic": "FPP3.Indices.DyadicBias",
+    "FPP3.SpaceTimeLimits.directed": "FPP3.Directed.DirectedLaw",
+    "FPP3.SpaceTimeLimits.unique_geodesic": "FPP3.Directed.UniqueGeodesic",
+    "FPP3.SpaceTimeLimits.gain_criterion": "FPP3.Directed.GainTests",
+    "FPP3.SpaceTimeLimits.gain_extremes": "FPP3.Directed.GainTests",
+    "FPP3.SpaceTimeLimits.mean_saving": "FPP3.Directed.MeanSaving",
+    "FPP3.DirectedLaw.independent_copies": "FPP3.Directed.IndependentCopies",
+    "FPP3.DirectedLaw.middle_product": "FPP3.Directed.MiddleLaw",
+    "FPP3.DirectedLaw.positive_gain": "FPP3.Directed.LimitDetour",
+    "FPP3.continuum_reversible": "FPP3.Directed.Reversible",
+    "FPP3.transverse_lower": "FPP3.Directed.TransverseLower",
+    "FPP3.transverse_upper": "FPP3.Directed.TransverseUpper",
+    "FPP3.transverse_fluctuations": "FPP3.Directed.Transverse",
 }
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 AXIOM_TYPES = {
@@ -60,7 +81,7 @@ def add_agreements(out, binary, env):
     return env
 
 
-def compare(data, roots):
+def compare(data, roots, internal=()):
     """Check that the type comparisons pass without wrappers, argument changes or casts."""
     constants = {}
     params = {}
@@ -69,6 +90,7 @@ def compare(data, roots):
     axioms = set()
     expected = {"FPP3." + s for theorem, (_, _, prop) in roots.items()
                 for s in (prop, theorem, "Proofs." + theorem)}
+    expected.update(internal)
     expected.update(w for w, _, _ in agreements(roots))
     with data.open("rb") as f:
         meta = json.loads(next(f))["meta"]
@@ -109,6 +131,11 @@ def compare(data, roots):
     check(axioms == AXIOMS, "Unexpected axioms", axioms)
     check(found.keys() == expected, "Missing declarations", expected - found.keys())
     print("Axioms in export:", ", ".join(sorted(axioms)))
+    for name in internal:
+        kind, proof = found[name]
+        check(kind == "thm" and proof.get("type") is not None and proof.get("value") is not None,
+              "Missing internal theorem proof", name)
+        print("Additional theorem in export", name)
     for theorem, (_, _, prop) in roots.items():
         kind, spec = found["FPP3." + prop]
         check(kind == "def" and spec["safety"] == "safe", "Expected a type definition", prop)
@@ -140,6 +167,8 @@ def run(out, binary, env):
     """Export the seals and isolated specifications. Check the same file twice."""
     modules = ["ApprovedAgreement"]
     targets = [name for name, _, _ in agreements(ROOTS)]
+    modules.extend(sorted(set(INTERNAL.values())))
+    targets.extend(INTERNAL)
     env = dict(env, LEAN_NUM_THREADS="1", RAYON_NUM_THREADS="1")
     for tool in ("leanexport", "con-ron", "nanoda_bin"):
         print(tool, "SHA256", fingerprint(binary / tool), flush=True)
@@ -152,11 +181,31 @@ def run(out, binary, env):
         check_export(data, Path(directory), binary, env)
 
 
+CONRON_SYNTAX = (
+    "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax "
+    "(30 generated records, checked by the fold as declarations and not counted as records of the file)"
+)
+
+
+def check_messages(tool, output):
+    """Allow only the documented Lean.Syntax expansion and the three printed axiom types."""
+    lines = [s for s in output.splitlines() if s]
+    if tool == "con-ron":
+        check(lines and re.fullmatch(r"con-ron: accepted [1-9]\d* declarations \(--verified\)",
+                                     lines.pop()), "Missing verified acceptance")
+        check(lines in ([], [CONRON_SYNTAX]), "Unexpected con-ron diagnostics", lines)
+    else:
+        check(tool == "nanoda_bin" and lines and
+              re.fullmatch(r"Checked [1-9]\d* declarations with no errors", lines.pop()),
+              "Missing NanoDa acceptance")
+        check(sorted(lines) == sorted(AXIOM_TYPES), "Unexpected diagnostics or axiom statements")
+
+
 def check_export(data, directory, binary, env):
     """Trace the direct type witnesses and submit the same byte stream to both checkers."""
     digest = fingerprint(data)
     print("Exported", data.stat().st_size, "bytes. SHA256", digest, flush=True)
-    compare(data, ROOTS)
+    compare(data, ROOTS, INTERNAL)
     config = Path(directory) / "nanoda.json"
     config.write_text(json.dumps({
         "export_file_path": str(data.resolve()), "use_stdin": False,
@@ -164,17 +213,12 @@ def check_export(data, directory, binary, env):
         "pp_declars": [], "pp_to_stdout": True,
         "nat_extension": True, "string_extension": True, "print_success_message": True,
     }))
-    for cmd, expected in [
-            ([binary / "con-ron", "--verified", "--jobs=1", data],
-             r"con-ron: accepted [1-9]\d* declarations \(--verified\)"),
-            ([binary / "nanoda_bin", config], r"Checked [1-9]\d* declarations with no errors")]:
+    for cmd in ([binary / "con-ron", "--verified", "--jobs=1", data],
+                [binary / "nanoda_bin", config]):
         print("Checking with", cmd[0].name, flush=True)
         response = subprocess.run(["nice", "-n", "19", *cmd], env=env, text=True,
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         print(response.stdout, end="", flush=True)
         response.check_returncode()
-        lines = [s for s in response.stdout.splitlines() if s]
-        check(lines and re.fullmatch(expected, lines.pop()), "Unexpected checker output")
-        check(sorted(lines) == (sorted(AXIOM_TYPES) if cmd[0].name == "nanoda_bin" else []),
-              "Unexpected diagnostics or axiom statements")
+        check_messages(cmd[0].name, response.stdout)
         check(fingerprint(data) == digest, "Export contents changed")

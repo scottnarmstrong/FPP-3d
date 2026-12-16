@@ -56,7 +56,7 @@ once the main scale index exceeds a fixed multiple of the auxiliary one. -/
 theorem slots_incompatible :
     ∃ L : ℕ, 1000 ≤ L ∧ ∀ n r : ℕ, L * r ≤ n → 16 ≤ r →
       let Q := (2 : ℝ) ^ r
-      let M := (2 : ℝ) ^ (22 * n)
+      let M := (2 : ℝ) ^ (1099 * n / 50)
       ∀ {Ω ι : Type} [MeasurableSpace Ω] [TopologicalSpace Ω] [PolishSpace Ω] [BorelSpace Ω]
         [Fintype ι] {P : Measure Ω} [IsProbabilityMeasure P] {N : ℕ} {u : CutList P N ι}
         (d : CutMoves u) {U V : Set Ω}, M / Q ^ 40 ≤ N →

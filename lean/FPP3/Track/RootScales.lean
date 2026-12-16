@@ -26,13 +26,14 @@ variable {X Y : RationalField} {x y z : BraidSpace} {p q : ℕ → BraidSpace}
     {a b c d o s t u W T : ℚ} {n k m j l M N : ℕ}
     {α β γ η ε ζ δ ξ C K R D H A B Q L S V v θ r : ℝ}
 
-theorem track_blocks_root (hm : M = 2^(22*n)) :
-    (M:ℝ) = ((2:ℝ)^n)^22 := by
-  rw [hm,Nat.cast_pow,Nat.cast_ofNat,← pow_mul,Nat.mul_comm]
+theorem track_blocks_root (hm : M = 2^(1099*n/50)) :
+    (M:ℝ)^50 ≤ ((2:ℝ)^n)^1099 := by
+  rw [hm,Nat.cast_pow,Nat.cast_ofNat,← pow_mul,← pow_mul]
+  exact pow_le_pow_right₀ (by norm_num) (by omega)
 
 theorem track_scales_of_root (hv : 10000 ≤ v) (hw : (W:ℝ) = v^8)
-    (hm : M = 2^(22*n)) (hn : (n:ℝ) ≤ v) (hH : 1 ≤ H) (hh : H ≤ v) :
-    TrackScale W M ((2:ℝ)^n) (v^2) H ∧ 80*((22*n:ℕ):ℝ) ≤ v^2 := by
+    (hm : M = 2^(1099*n/50)) (hn : (n:ℝ) ≤ v) (hH : 1 ≤ H) (hh : H ≤ v) :
+    TrackScale W M ((2:ℝ)^n) (v^2) H ∧ 80*((1099*n/50:ℕ):ℝ) ≤ v^2 := by
   have hp : 0 < v := by linarith
   have hv' : 10000*v ≤ v^2 := by rw [sq]; exact mul_le_mul_of_nonneg_right hv hp.le
   have hd : 1 ≤ (2:ℝ)^n := one_le_pow₀ (by norm_num)
@@ -42,9 +43,10 @@ theorem track_scales_of_root (hv : 10000 ≤ v) (hw : (W:ℝ) = v^8)
     exact one_le_pow₀ (by decide)
   · rw [hw,← pow_mul]
   · exact hh.trans (he.trans (le_self_pow₀ (by linarith) (by decide)))
-  · rw [track_blocks_root hm]
-    exact le_self_pow₀ hd (by decide)
-  push_cast
+  · rw [hm,Nat.cast_pow,Nat.cast_ofNat]
+    exact pow_le_pow_right₀ (by norm_num) (by omega)
+  have hi : ((1099*n/50:ℕ):ℝ) ≤ 22*(n:ℝ) := by
+    exact_mod_cast (show 1099*n/50 ≤ 22*n by omega)
   linarith
 
 theorem TrackScale.target_budget (hs : TrackScale W M D r H)

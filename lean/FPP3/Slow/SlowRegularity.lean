@@ -70,7 +70,10 @@ theorem slow_regularity (hρ : 0 < ρ) (hcell : SlowCellMoments ν ρ)
   obtain ⟨v,_,hi⟩ := hX o
   exact hi.small hρ
 
-theorem slow_origin_mean (hN : RationalNormalized ν) (ht : RationalStationary ν)
+theorem slow_origin_mean
+    (hN : ∀ (m : ℚ) (hm : 0 < m),
+      0 ≤ ∫ X, rationalOrigin (rationalStep 0 m hm) X ∂(ν : Measure RationalField))
+    (ht : RationalStationary ν)
     (i : RationalStep) : 0 ≤ ∫ X, rationalOrigin i X ∂(ν : Measure RationalField) := by
   let j := rationalStep 0 (i.val.2-i.val.1) (sub_pos.mpr i.property)
   have he : translateStep i.val.1 j = i := by
@@ -79,6 +82,6 @@ theorem slow_origin_mean (hN : RationalNormalized ν) (ht : RationalStationary �
   have hh := integral_map (μ := (ν : Measure RationalField)) (ht i.val.1 0).measurable.aemeasurable
     (rationalOrigin_continuous j).measurable.aestronglyMeasurable
   simp only [(ht i.val.1 0).map_eq,origin_translate,he] at hh
-  exact (hN.2.1 _ (sub_pos.mpr i.property)).trans_eq hh
+  exact (hN _ (sub_pos.mpr i.property)).trans_eq hh
 
 end FPP3

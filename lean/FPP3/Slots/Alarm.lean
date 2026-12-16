@@ -29,7 +29,7 @@ variable {W : ℕ} {R S : ℝ} (A : MarkGrid W R)
 
 local notation "P" => Measure.pi (fun _ : Fin M => ν.toMeasure)
 
-theorem SlowLaw.chain_exists (hν : SlowLaw ν ρ)
+theorem SlowBase.chain_exists (hν : SlowBase ν ρ)
     (hs : PortalScale g.W H ε ζ Λ θ) (hδ : 0 < δ) (hd : δ ≤ 1 / 2)
     (hf : SlowFastCrossing ν H ε ζ δ Λ) (hp : 0 < unitTail ν H) (z : BraidSpace) :
     Nonempty (SlotChain ν g z H ε ζ Λ θ δ) := by

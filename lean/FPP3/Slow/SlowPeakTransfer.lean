@@ -43,7 +43,7 @@ theorem slow_fast_frequently (hμ : IsWhiteNoise id μ)
   have hh : (ν : Measure RationalField).real (belowOrigin unitStep (-H)) ≤ unitTail ν (H+1)/2 := by
     refine slow_rational_open_real hμ hf hσ ha hb hφ hν (belowOrigin_open _ _) (half_pos hp).le ?_
     filter_upwards [not_frequently.mp hn] with j hj
-    exact (measureReal_mono (slowRational_fast_start hf hσ hb h j H)).trans (le_of_not_gt hj)
+    exact (measureReal_mono (slowRational_fast_start hf hσ hb h.envelope j H)).trans (le_of_not_gt hj)
   refine (half_lt_self hp).not_ge ((measureReal_mono ?_).trans hh)
   intro X hx
   change rationalOrigin unitStep X ≤ -(H+1) at hx

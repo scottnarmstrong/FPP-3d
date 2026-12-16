@@ -27,9 +27,10 @@ variable {X Y : RationalField} {p q x y z : BraidSpace}
     {a b c d o s t u W T : ℚ} {n k m j M N : ℕ}
     {α β γ η ε ζ δ ξ C K R D H A B Q L S V v θ r : ℝ}
 
-theorem SlowLaw.track_tail (hν : SlowLaw ν ρ) (hρ : 0 < ρ) (hr : ρ ≤ 1/100) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ (o u : ℚ) (z : BraidSpace) (R L : ℝ),
-      1 ≤ u → 1 ≤ R → 0 ≤ L →
+theorem SlowLaw.track_tail (hρ : 0 < ρ) (hr : ρ ≤ 1/100) :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ (ν : ProbabilityMeasure RationalField),
+      SlowBase ν ρ → ∀ (o u : ℚ) (z : BraidSpace) (R L : ℝ),
+      1 ≤ u → 1 ≤ R → 0 ≤ L → FutureMoment ν (u:ℝ) →
       (ν : Measure RationalField).real {X | ¬TrackWindow X o u z R L} ≤
         C*R^32*exp (-(L/C)) := by
   obtain ⟨C,hC,hh⟩ := uniform_interpolation hρ (by linarith only [hr])
@@ -38,7 +39,7 @@ theorem SlowLaw.track_tail (hν : SlowLaw ν ρ) (hρ : 0 < ρ) (hr : ρ ≤ 1/1
   have hK : 1 ≤ K := le_max_left _ _
   have hD : 2*K ≤ D := le_max_right _ _
   refine ⟨D,by linarith only [hK,hD],?_⟩
-  intro o u z R L hu hR hL
+  intro ν hν o u z R L hu hR hL hf
   obtain ⟨m,hm,hm'⟩ := exists_nat_pow_near hR (show (1:ℝ) < 2 by norm_num)
   let n := m+1
   have hn : (2:ℝ)^n ≤ 2*R := by
@@ -62,7 +63,7 @@ theorem SlowLaw.track_tail (hν : SlowLaw ν ρ) (hρ : 0 < ρ) (hr : ρ ≤ 1/1
     have he := hp.measure_preimage_le {X | ¬ RationalInterpolation X 0 ρ C v}
     refine (measureReal_mono ?_).trans
       ((ENNReal.toReal_mono (measure_ne_top _ _) he).trans
-        (hh _ (hν.stretch hr hu₀ (by linarith only [hB]) hU) 0 v hv))
+        (hh _ (hν.stretch hr hu₀ (by linarith only [hB]) hU hf) 0 v hv))
     exact fun X hX hv' => hX (track_window_of_interpolation hρ hC.le (le_max_right _ _)
       (by linarith only [hR]) hm'.le hv hL' hu₀ hB (slowBudget_long ρ hu') hU hv')
   have he : 1 ≤ exp (-v) := Real.one_le_exp_iff.mpr (by linarith only [hv])

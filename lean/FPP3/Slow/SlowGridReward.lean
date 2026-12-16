@@ -51,7 +51,7 @@ noncomputable def slowGrid (L : ℕ → ℝ) (M : SlowParameters) (j : ℕ) (i :
 
 theorem slow_grid_translation_reward (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (h : SlowRecords P F M L) (i : RationalStep) (hr : 0 ≤ r) (hR : 0 < R)
+    (h : SlowEnvelope P F M L) (i : RationalStep) (hr : 0 ≤ r) (hR : 0 < R)
     (j n : ℕ) (k k' : BraidLabel)
     (ω : WhiteNoiseConfig (Pt 2)) :
     ∀ u ∈ (gridPair (stepSize i*L j) (r*slowWidth M j (L j)) n k k').first,
@@ -84,7 +84,7 @@ noncomputable def slowJumpMean (μ : Measure (WhiteNoiseConfig (Pt 2)))
 theorem slow_grid_translation_average (hμ : IsWhiteNoise id μ)
     (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b) (ha : 0 < a)
-    (h : SlowRecords P F M L) (i : RationalStep) (hr : 0 ≤ r) (hR : 0 < R)
+    (h : SlowEnvelope P F M L) (i : RationalStep) (hr : 0 ≤ r) (hR : 0 < R)
     (j : ℕ) (k : BraidLabel)
     (g : Pt 2 ≃ᵃⁱ[ℝ] Pt 2) :
     (∫⁻ ω, ENNReal.ofReal (slowJump hf hσ hb L M j i r R k (whiteAct g ω)) ∂μ) =
@@ -116,7 +116,7 @@ theorem slowJumpWeight_nonneg (μ : Measure (WhiteNoiseConfig (Pt 2)))
 theorem slow_physical_jump_bound (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (h : SlowRecords P F M L) (i : RationalStep) (hr : 0 ≤ r) (hR : 0 < R) (j : ℕ) :
+    (h : SlowEnvelope P F M L) (i : RationalStep) (hr : 0 ≤ r) (hR : 0 < R) (j : ℕ) :
     ∀ n : ℕ, ∀ k k' : BraidLabel, r*slowWidth M j (L j) * zNorm (k'-k) ≤ stepSize i*L j/2 →
       ∃ Z : WhiteNoiseConfig (Pt 2) → ℝ≥0∞,
         (∫⁻ ω, Z ω ∂μ) ≤ ENNReal.ofReal (slowJumpWeight μ hf hσ hb L M j i r R (k'-k)) ∧
@@ -162,7 +162,7 @@ variable {U : ℝ} {p₀ : CubePair 2} {N : ℕ}
 theorem slow_centered_reward_bound (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y)
     (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b) (hR : 0 < R)
-    (h : SlowRecords P F M L)
+    (h : SlowEnvelope P F M L)
     (hr : 0 < r) (hw : 4 * √2 * (r*slowWidth M j (L j)) ≤ stepSize i*L j/128)
     (hk : r*slowWidth M j (L j) * zNorm k ≤ stepSize i*L j/2)
     (ω : WhiteNoiseConfig (Pt 2)) :
@@ -187,7 +187,7 @@ theorem slow_centered_reward_bound (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = 
 theorem slow_integrated_reward (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b) (hR : 0 < R)
-    (h : SlowRecords P F M L)
+    (h : SlowEnvelope P F M L)
     (hr : 0 < r) (hw : 4 * √2 * (r*slowWidth M j (L j)) ≤ stepSize i*L j/128)
     (hk : r*slowWidth M j (L j) * zNorm k ≤ stepSize i*L j/2)
     (hI : Integrable (fun ω => exp (R * slowJumpError f σ L M j i r k ω / slowScale M j (L j))) μ)

@@ -45,7 +45,7 @@ variable {w v : BraidSpace}
 variable {E E₁ E₂ : Set BraidSpace} {N R : ℕ} {A : ℝ}
 variable {D : ℝ}
 
-theorem slow_band_length (h : SlowRecords P F M L)
+theorem slow_band_length (h : SlowEnvelope P F M L)
     (he : b*s < a*δ) (H : ℝ) :
     ∀ᶠ j in atTop, b * (s * L j + slowWidth M j (L j) * (H*√s)) + 1 ≤ a*(δ*L j) := by
   have ht := ((tendsto_const_nhds (x := s)).add
@@ -58,7 +58,7 @@ theorem slow_band_length (h : SlowRecords P F M L)
   field_simp at hj
   linarith only [hj]
 
-theorem slow_short_time_band (h : SlowRecords P F M L)
+theorem slow_short_time_band (h : SlowEnvelope P F M L)
     (ha : 0 < a) (hb : 0 ≤ b) (hδ : 0 < δ) (hA : 0 < A) (H : ℝ) :
     ∀ᶠ N : ℕ in atTop, ∀ᶠ j in atTop, ∀ t u : ℝ, u-t = A/N →
       ∀ x y : BraidSpace, dist x y ≤ H*√(A/N) →
@@ -142,7 +142,7 @@ theorem slow_box_clearance_failure [IsFiniteMeasure μ] (hw : 0 ≤ slowWidth M 
 theorem slow_box_step_bound (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hH : 0 ≤ H) (hδ : 0 < δ) (B : ℝ) (hA : 0 < A) :
     ∃ D : ℝ, 0 < D ∧ ∀ᶠ N : ℕ in atTop, ∀ᶠ j in atTop,
       ∀ t u : ℝ, u-t = A/N →

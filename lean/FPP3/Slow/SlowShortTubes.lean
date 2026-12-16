@@ -42,7 +42,7 @@ open IsotropicVariance.Cited IsotropicVariance.Infra.Os
 variable {S : Set (Pt 2)} {u₁ u₂ : Pt 2} {ρ : Pt 2 → ℝ}
 variable {w v : BraidSpace}
 
-theorem slow_small_window_budget (h : SlowRecords P F M L)
+theorem slow_small_window_budget (h : SlowEnvelope P F M L)
     (hs : 0 < s) (hC : 0 < C)
     {U : Ω → ℝ} (hU : IsOs P 1 (C/s*slowScale M j (s*L j)) U) :
     IsOs P 1 (C * s^(slowIndex M)) (fun ω => s / slowScale M j (L j) * U ω) := by
@@ -57,7 +57,7 @@ theorem slow_small_window_budget (h : SlowRecords P F M L)
 theorem slow_small_shifted_window (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hB : 0 < B) :
     ∃ C : ℝ, 0 < C ∧ ∀ s : ℝ, 0 < s → s ≤ 1 → ∀ᶠ j in atTop,
       ∀ t u : ℝ, u-t = s → ∀ v : BraidSpace,
@@ -104,7 +104,7 @@ theorem slow_small_shifted_window (hμ : IsWhiteNoise id μ)
 theorem slow_small_shifted_tube (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hB : 0 < B) :
     ∃ C : ℝ, 0 < C ∧ ∀ s : ℝ, 0 < s → s ≤ 1 → ∀ᶠ j in atTop,
       ∀ t u : ℝ, u-t = s → ∀ v : BraidSpace,

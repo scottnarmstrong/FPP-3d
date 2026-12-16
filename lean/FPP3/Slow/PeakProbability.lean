@@ -55,14 +55,20 @@ theorem failing_peak_upper (hμ : IsWhiteNoise id μ)
     let Q := axisRadius μ f σ u
     let H := fillingAllowance b D α + 1
     μ.real (quickTrip f σ 0 (u • e₁) (u-H*Q)) ≤ 2*(K*D^α)^2/A^2 := by
-  exact small_peak_probability measureReal_nonneg hα hK hD hA hu hun hn
+  let : IsProbabilityMeasure μ := isProbabilityMeasure hμ
+  refine small_peak_probability measureReal_nonneg hα hK hD hA hu hun hn
     ((le_div_iff₀ (Real.rpow_pos_of_pos (zero_lt_one.trans_le hu) α)).mp hq)
     (axisFluctuation_nonneg _) hbad
-    (peak_variance hμ hrad hf hσ ha hb hX hf₀ hm hα hD hu hun hn hh)
+    (peak_variance hμ hrad hf hσ ha hb hX hf₀ hm ?_ hα hD hu hun hn hh)
+  have hc : 0 < b := ha.trans_le ((hb 0).1.trans (hb 0).2)
+  have hB : b+1 ≤ fillingAllowance b D α := le_max_left _ _
+  exact hB.trans (le_mul_of_one_le_right
+    ((show 0 ≤ b+1 by positivity).trans hB)
+    (axisRadius_one hf hσ ha hb (zero_le_one.trans hu)))
 
 theorem slowRational_fast_start (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    {L : ℕ → ℝ} {M : SlowParameters} (h : SlowRecords μ (axialError f σ) M L)
+    {L : ℕ → ℝ} {M : SlowParameters} (h : SlowEnvelope μ (axialError f σ) M L)
     (j : ℕ) (H : ℝ) :
     {ω | rationalOrigin unitStep (slowRational hf hσ hb L M j ω) < -H} ⊆
       quickTrip f σ 0 (L j • e₁) (L j - H * slowScale M j (L j)) := by

@@ -1,8 +1,8 @@
-# Why the lower power is 1/22
+# How a count of path changes gives the lower power
 
-For the smooth isotropic Gaussian metric in dimension three, write $a(t)=\sqrt{\mathrm{Var}(T(0,te))}$ for a unit vector $e$. The [public theorem](../Frozen/LowerOneTwentySecond.lean) gives $a(t)\ge t^{1/22}$ for every sufficiently large real $t$. One threshold works in every direction.
+For the smooth isotropic Gaussian metric in dimension three, write $a(t)=\sqrt{\mathrm{Var}(T(0,te))}$ for a unit vector $e$. The [public theorem](../Frozen/LowerOneTwentySecond.lean) gives $a(t)\ge t^{1/22}$ for every sufficiently large real $t$. One threshold works in every direction. We give the argument with $b=50/1099>1/22$, using the improved weights. The [growth estimate](Growth.md) uses the same count a second time to compare arbitrary pairs of distances.
 
-The [proof](../Proofs/LowerOneTwentySecond.lean) is a contradiction. If this lower bound fails at arbitrarily large distances, one can take a limit in which passage times grow too slowly. In that limit many local changes can drive an ordinary passage time far into its lower tail. The difficulty is that many different inputs might give the same output. A count of these coincidences gives the contradiction.
+The [proof](../Proofs/LowerOneTwentySecond.lean) is a contradiction. Failure at arbitrarily large distances gives a sequence with $a(t)\le t^{1/22}\le t^b$. The [reduction](../FPP3/Slow/ContinuumSlow.lean) only needs $a(t)\le t^b$ to obtain a limit in which passage times grow too slowly. In that limit many local changes can drive an ordinary passage time far into its lower tail. The difficulty is that many different inputs might give the same output. A count of these coincidences gives the contradiction.
 
 ## From passage times to a limiting law
 
@@ -18,10 +18,10 @@ The [record argument](../FPP3/Slow/NormalizedSlow.lean) gives more than an excep
 
 $$
 \frac{D(u)}{u^\rho}\ge A,\qquad
-\frac{D(t)}{t^{1/22}}\le 2\frac{D(u)}{u^{1/22}}\quad (u\le t\le Au).
+\frac{D(t)}{t^b}\le 2\frac{D(u)}{u^b}\quad (u\le t\le Au).
 $$
 
-[Passing to a subsequence](../FPP3/Slow/LongLaw.lean) gives [one limiting law](../FPP3/Slow/SlowLimit.lean) with control in both time ranges. For positive rational durations $t$ in the new units, the [exponential moment bounds](../FPP3/Slow/SlowLaw.lean) have scale $t^\rho$ before unit time and $2t^{1/22}$ after unit time. The same law supplies the [fast crossings](../FPP3/Slow/SlowFastPower.lean) needed for local changes.
+[Passing to a subsequence](../FPP3/Slow/LongLaw.lean) gives [one limiting law](../FPP3/Slow/SlowLimit.lean) with control in both time ranges. For positive rational durations $t$ in the new units, the [exponential moment bounds](../FPP3/Slow/SlowLaw.lean) have scale $t^\rho$ before unit time and $2t^b$ after unit time. The same law supplies the [fast crossings](../FPP3/Slow/SlowFastPower.lean) needed for local changes.
 
 ## How to change the path and count the inputs
 
@@ -33,7 +33,7 @@ $$
 
 ## The exponent calculation
 
-Use integers $j,r$ and write $M=2^{22j}$, $A=2^j$ and $Q=2^r$. The limiting law bounds the exponential moment scale over time $M$ by $2A$. The [choice of parameters](../FPP3/Scale/Parameters.lean) allows $j/r$ to be a sufficiently large fixed integer. The [regularity error](../FPP3/Slots/PortalProbability.lean) is small enough for all the local tests.
+Use integers $j,r$ and write $M=2^{\lfloor1099j/50\rfloor}$, $A=2^j$ and $Q=2^r$. Since $M^b\le A$, the limiting law bounds the exponential moment scale over time $M$ by $2A$. The [choice of parameters](../FPP3/Scale/Parameters.lean) allows $j/r$ to be a sufficiently large fixed integer. The [regularity error](../FPP3/Slots/PortalProbability.lean) is small enough for all the local tests.
 
 The [marked steps](../FPP3/Scale/Marked.lean) provide an input event of probability $u\ge Q^{-20}$. After $2^{j+r+2}$ changes, the optimum must lie below $-QA$, an event of probability $v\le 1/M$. [Discarding the largest reference masses](../FPP3/Scale/Finish.lean) leaves $N$ positions, reference mass at most $H$ per position and a sum of squares $B$ satisfying
 
@@ -47,14 +47,16 @@ $$
 u\le Pv+C\,64^{30r}K^{j+r+2}\frac{\sqrt{HB}}{N}.
 $$
 
-The [integer tests](../FPP3/Tariff/Grid.lean) and [185 checked subdivisions](../FPP3/Tariff/Data.lean) allow the [factor](../FPP3/Tariff/Prices.lean) $K=10^9/1381069$ with $K^2<2^{19}$. The first term is less than $u/2$. Squaring the remaining inequality and using $M/A^3=2^{19j}$ forces
+The [integer tests](../FPP3/Tariff/Grid.lean) and [185 checked subdivisions](../FPP3/Tariff/Data.lean) allow the [factor](../FPP3/Tariff/Prices.lean) $K=10^9/1390800$ with $K^{100}<2^{949}$. The [reproduction script](../../checks/reweight.py) starts from the [original weights](../../checks/relays/one.txt), takes their three-halves powers on an integer grid and iterates the rounded cost update 44 times. The kernel checks the resulting inequalities directly.
+
+The first term in the estimate of $u$ is less than $u/2$. Square the remaining inequality and use $M/A^3=2^{\lfloor949j/50\rfloor}$ to obtain
 
 $$
-1\le 4C^2 Q^{734}K^{2r+4}\left(\frac{K^2}{2^{19}}\right)^j .
+2^{\lfloor949j/50\rfloor}\le 4C^2 Q^{734}K^{2(j+r+2)}.
 $$
 
-Since the ratio in parentheses is strictly below one, the [geometric comparison](../FPP3/Scale/Gap.lean) makes the right side less than one. This is the [numerical contradiction](../FPP3/Scale/Contradiction.lean). The [grid obstruction](../FPP3/Slots/Obstruction.lean) and [exclusion of the limiting law](../FPP3/Slots/Exclusion.lean) put all the estimates at the same scale.
+Rounding down loses at most a factor of two. Raising both sides to the fiftieth power leaves a geometric gain of $2^{949}/K^{100}>1$ for each increment of $j$. For $j/r$ large the [geometric comparison](../FPP3/Scale/Gap.lean) reverses the displayed inequality. This is the [numerical contradiction](../FPP3/Scale/Contradiction.lean). The [grid obstruction](../FPP3/Slots/Obstruction.lean) and [exclusion of the limiting law](../FPP3/Slots/Exclusion.lean) put all the estimates at the same scale.
 
 ## Scope
 
-This proof uses a dyadic count and the original positive lower power. It proves the eventual lower bound with coefficient one. The stronger [comparison between arbitrary scales in Relays](../../papers/relays-v1/relays.tex#L73-L91) and existence of a single fluctuation exponent remain outside this result. The [example](../../checks/lean/UseLower22.lean) combines the two public theorems and specializes them to an explicit kernel and response.
+This proof uses a dyadic count and the original positive lower power. It proves the eventual lower bound with coefficient one. The [two-scale argument](Growth.md) also uses the finite duration of the largest test. The existence of a single fluctuation exponent remains open. The [example](../../checks/lean/UseLower22.lean) combines the two public theorems and specializes them to an explicit kernel and response.

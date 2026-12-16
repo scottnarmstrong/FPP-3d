@@ -33,7 +33,7 @@ The spatial weight is measured from an arbitrary center. -/
 def TrackWindow (X : RationalField) (o u : ℚ) (z : BraidSpace) (R L : ℝ) : Prop :=
   ∀ a b : ℚ, o ≤ a → a < b → b ≤ o + u → ∀ x y : BraidSpace,
     |rationalError X a b x y| ≤
-      L * (u : ℝ)^((1 : ℝ)/22) * (1 + (dist x z + dist y z) / R)
+      L * (u : ℝ)^((50 : ℝ)/1099) * (1 + (dist x z + dist y z) / R)
 
 theorem track_interpolation (hρ : 0 < ρ) (hC : 0 ≤ C)
     (hK : interpolationFactor ρ C ≤ K) (hR : 0 < R) (hn : R ≤ (2:ℝ)^n)

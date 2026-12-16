@@ -36,7 +36,7 @@ variable {R k : ℕ}
 theorem slow_cell_failure (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L) (hε : 0 < ε) :
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L) (hε : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 1 ≤ k → ∀ B : ℝ,
       ∀ᶠ j in atTop, ∀ (t u : ℝ), u-t ∈ Icc (meshTime k) (2*meshTime k) →
       ∀ p q : BraidSpace, ‖p‖ ≤ B → ‖q‖ ≤ B →
@@ -67,7 +67,7 @@ theorem slow_cell_failure (hμ : IsWhiteNoise id μ)
 theorem slowRecord_short_failure (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (B : ℝ) (hε : 0 < ε) (hδ : 0 < δ) :
     ∀ᶠ k in atTop, ∀ᶠ j in atTop, ∀ (t u : ℝ), u-t ∈ Icc (meshTime k) (2*meshTime k) →
       μ.real {ω | ¬ HasWindowBound (slowField f σ L M j ω) t u B ε} ≤ δ := by

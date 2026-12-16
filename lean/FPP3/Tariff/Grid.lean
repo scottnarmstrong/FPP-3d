@@ -17,7 +17,7 @@ the number of changes.
 namespace FPP3
 
 abbrev tariffGrid : ℕ := 1000000000
-abbrev tariffShrink : ℕ := 1381069
+abbrev tariffShrink : ℕ := 1390800
 
 /-- At the last price the interpolation stays at that price. -/
 def tariffNext {n : ℕ} (i : Fin n) : Fin n :=

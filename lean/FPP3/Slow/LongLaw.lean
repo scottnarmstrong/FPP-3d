@@ -45,7 +45,7 @@ theorem slow_law_of_long (hμ : IsWhiteNoise id μ)
     (hm : ∀ u v, d*u ≤ d*v → σ u ≤ σ v)
     (hρ : 0 < ρ) (hr : ρ ≤ 1/100) (hC : 0 < C)
     (hbase : ∀ t : ℝ, 1 ≤ t → braidMoment μ (axialError f σ t) (C * √t) ≤ 2)
-    (h : LongRecords (axisRadius μ f σ) ρ ((1:ℝ)/22)) :
+    (h : LongRecords (axisRadius μ f σ) ρ ((50:ℝ)/1099)) :
     ∃ ν : ProbabilityMeasure RationalField, SlowLaw ν ρ := by
   let : IsProbabilityMeasure μ := isProbabilityMeasure hμ
   choose L hL hA hF using fun j => h _ (peakThreshold_gt C j).le
@@ -53,8 +53,8 @@ theorem slow_law_of_long (hμ : IsWhiteNoise id μ)
     (fun j => (peakThreshold_gt C j).trans_le (hA j))
     (fun j => (le_max_right _ _).trans (hA j))
   have he (t : ℝ) (ht : 1 ≤ t) : ∀ᶠ j in atTop,
-      powerRatio (axisRadius μ f σ) ((1:ℝ)/22) (t*L j) ≤
-        2 * powerRatio (axisRadius μ f σ) ((1:ℝ)/22) (L j) := by
+      powerRatio (axisRadius μ f σ) ((50:ℝ)/1099) (t*L j) ≤
+        2 * powerRatio (axisRadius μ f σ) ((50:ℝ)/1099) (L j) := by
     filter_upwards [(peakThreshold_grows C).eventually (eventually_ge_atTop t)] with j hj
     have hl := zero_le_one.trans (hL j).1
     exact hF j _ ⟨le_mul_of_one_le_left hl ht,mul_le_mul_of_nonneg_right hj hl⟩

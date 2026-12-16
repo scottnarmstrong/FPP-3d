@@ -44,7 +44,7 @@ variable {I : Type} {α β : I → ℝ} {D : Setting 2} {ρ : ℝ}
 variable {U : ℕ → D.Ω → RationalField}
 
 theorem slow_slab_array [Countable I] (hD : D.IsNormalized) (hb : D.IsUpperBound b)
-    (h : SlowRecords P F M L)
+    (h : SlowEnvelope P F M L)
     (hU : ∀ j ω i x y, U j ω i (x,y) =
       (D.passTime ω (slowPoint L M j (stepStart i) x) (slowPoint L M j (stepEnd i) y) -
         (stepEnd i-stepStart i)*L j)/slowScale M j (L j))
@@ -89,7 +89,7 @@ open IsotropicVariance.Paper.Proofs IsotropicVariance.Infra.WhiteNoiseProps
 theorem slow_canonical_slab_array [Countable I] (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hd : Pairwise (Function.onFun Disjoint fun i => Ioo (α i) (β i))) :
     ∃ V : ℕ → I → WhiteNoiseConfig (Pt 2) → RationalSite → ℝ,
       (∀ j i, Measurable (V j i)) ∧ (∀ j, iIndepFun (V j) μ) ∧
@@ -134,7 +134,7 @@ variable {I : Type} {α β : I → ℝ} {D : Setting 2} {ρ : ℝ}
 theorem slow_rational_independent (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν)) :
     RationalIndependent ν := by
   let : IsProbabilityMeasure μ := Infra.WhiteNoiseProps.isProbabilityMeasure hμ

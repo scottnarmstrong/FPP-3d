@@ -30,7 +30,7 @@ variable {m : ℕ} {X : Setting m} {a b C n D R : ℝ}
 variable {F : ℝ → Ω → ℝ} {M : SlowParameters} {L : ℕ → ℝ}
 
 theorem slow_chain_allowance (hm : 1 ≤ m) (hX : X.IsNormalized) (hb : X.IsUpperBound b)
-    (h : SlowRecords P F M L) (hs : 0 < s) (hR : 0 < R) (hδ : 0 < δ) :
+    (h : SlowEnvelope P F M L) (hs : 0 < s) (hR : 0 < R) (hδ : 0 < δ) :
     ∀ᶠ j in atTop, ∃ N : ℕ, 1 ≤ N ∧
       Integrable (chainReward X b N (s*L j) (slowScale M j (L j)) R) X.P ∧
       (N : ℝ) * (-δ) ≤
@@ -63,7 +63,7 @@ variable {m : BraidLabel → ℝ}
 open IsotropicVariance.Paper.Proofs IsotropicVariance.Infra.Slab
 variable {F : ℝ → Ω → ℝ} {M : SlowParameters} {L : ℕ → ℝ}
 
-theorem slow_grid_width (h : SlowRecords P F M L)
+theorem slow_grid_width (h : SlowEnvelope P F M L)
     (hs : 0 < s) (r : ℝ) :
     ∀ᶠ j in atTop, 4 * √2 * (r*slowWidth M j (L j)) ≤ s*L j / 128 := by
   have he := (slow_width_ratio h).const_mul (4*√2*r)
@@ -73,7 +73,7 @@ theorem slow_grid_width (h : SlowRecords P F M L)
   linarith only [hj]
 
 theorem slow_pressure (hX : X.IsNormalized) (hb : X.IsUpperBound b)
-    (h : SlowRecords P F M L) (hs : 0 < s) (hr : 0 < r)
+    (h : SlowEnvelope P F M L) (hs : 0 < s) (hr : 0 < r)
     (hR : 0 < R) (hδ : 0 < δ) :
     ∀ᶠ j in atTop, ∀ m : BraidLabel → ℝ, (∀ a, 0 ≤ m a) → Summable m →
       FreeJumpBound X (s*L j) (r*slowWidth M j (L j)) (slowScale M j (L j)) R m →

@@ -24,20 +24,21 @@ variable {ν : ProbabilityMeasure RationalField} {o W : ℚ} {z : BraidSpace}
     {H ε ζ Λ θ ρ δ : ℝ} {a b : BraidSpace} {g : SlotGrid} {u v : RationalField}
     {M : ℕ} {i : Fin M} {X Y : Fin M → RationalField}
 
-theorem SlowLaw.portal_polynomial (hν : SlowLaw ν ρ)
+theorem SlowLaw.portal_polynomial
     (hρ : 0 < ρ) (hr : ρ ≤ 1/100) (hθ : 0 < θ) (B K : ℕ) :
-    ∀ᶠ H : ℝ in atTop, ∀ W : ℚ, 1 ≤ W → (W:ℝ) ≤ H^B → ∀ z,
+    ∀ᶠ H : ℝ in atTop, ∀ (ν : ProbabilityMeasure RationalField), SlowBase ν ρ →
+    ∀ W : ℚ, 1 ≤ W → (W:ℝ) ≤ H^B → FutureMoment ν (2+2*(W:ℝ)) → ∀ z,
       ν.toMeasure.real {u | ¬PortalRegular u W z H θ} ≤ (H^K)⁻¹ := by
-  obtain ⟨C,hC,h⟩ := hν.portal_tail hρ hr hθ
+  obtain ⟨C,hC,h⟩ := SlowLaw.portal_tail hρ hr hθ
   have hc := zero_lt_one.trans_le hC
   have hf : PowerBound (fun H => C * (1+H^B)^C * H^K) :=
     ((powerBound_const hc.le).mul
       ((powerBound_one.add (powerBound_id.pow B)).rpow hc.le)).mul (powerBound_id.pow K)
   filter_upwards [eventually_ge_atTop (1:ℝ),hf.exp_small (inv_pos.mpr hc) zero_lt_one]
     with H hH hh
-  intro W hw hW z
+  intro ν hν W hw hW hF z
   have hw' : 1 ≤ (W:ℝ) := by exact_mod_cast hw
-  refine (h W z H hw hH).trans ?_
+  refine (h ν hν W z H hw hH hF).trans ?_
   have h₀ : 0 < H := zero_lt_one.trans_le hH
   rw [← one_div,le_div_iff₀ (by positivity),mul_right_comm _ (Real.exp _)]
   rw [show -C⁻¹*H = -H/C by ring] at hh

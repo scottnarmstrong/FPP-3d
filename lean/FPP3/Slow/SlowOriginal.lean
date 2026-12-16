@@ -1,5 +1,6 @@
 module
 
+public import FPP3.Slow.EnvelopeProfile
 public import FPP3.Slow.SlowBoxBounds
 public import FPP3.Slow.SlowMomentBounds
 public import FPP3.Slow.SlowRecords
@@ -31,7 +32,7 @@ variable {L : ℕ → ℝ} {c d δ H K : ℝ}
 theorem slow_canonical_moments_pair (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) (hδ : 0 < δ) :
     ∃ H : ℝ, 0 < H ∧ ∀ᶠ j in atTop, ∀ x y : Pt 2, dist x y ∈ Icc (c*(L j)) (d*(L j)) →
       IsOs μ 1 (δ * slowScale M j (L j))
@@ -45,7 +46,7 @@ theorem slow_canonical_moments_pair (hμ : IsWhiteNoise id μ)
     rw [div_eq_inv_mul]
     rfl
   have hp (j : ℕ) : ProfileScale X (slowAmplitude M j) (slowIndex M) (L j) :=
-    profileScale_canonical hμ hrad hf hσ ha hb (slowAmplitude_pos h.1 j) (h.2 j).1
+    h.profile hμ hrad hf hσ ha hb j
   have hb' := ha.le.trans ((hb 0).1.trans (hb 0).2)
   exact slow_moments_pair (by decide : 1 ≤ 2) h hb'
     (fun _ _ => (hb _).2) hn hp hc hd hδ
@@ -53,7 +54,7 @@ theorem slow_canonical_moments_pair (hμ : IsWhiteNoise id μ)
 theorem slow_original_box_moments (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) {R : ℝ} (hR : 0 < R) (hΛ : 0 ≤ Λ) :
     ∃ (N : ℕ) (K : ℝ), 1 ≤ N ∧ 0 < K ∧ ∀ᶠ j in atTop,
       ∀ (s w : ℝ) (x y e : Pt 2) (B B' : Set (Pt 2)),
@@ -71,7 +72,7 @@ theorem slow_original_box_moments (hμ : IsWhiteNoise id μ)
     rw [div_eq_inv_mul]
     rfl
   have hp (j : ℕ) : ProfileScale X (slowAmplitude M j) (slowIndex M) (L j) :=
-    profileScale_canonical hμ hrad hf hσ ha hb (slowAmplitude_pos h.1 j) (h.2 j).1
+    h.profile hμ hrad hf hσ ha hb j
   have hb' := ha.le.trans ((hb 0).1.trans (hb 0).2)
   obtain ⟨N,H,hN,_,hh⟩ := slow_box_moments (by decide : 1 ≤ 2) h hb'
     (fun _ _ => (hb _).2) hn hp hc hd (by positivity : 0 < 1/R) hΛ
@@ -84,7 +85,7 @@ theorem slow_original_box_moments (hμ : IsWhiteNoise id μ)
 theorem slow_canonical_point_moments (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) {R : ℝ} (hR : 0 < R) :
     ∃ K : ℝ, 0 < K ∧ ∀ᶠ j in atTop, ∀ x y : Pt 2, dist x y ∈ Icc (c*(L j)) (d*(L j)) →
       Integrable (fun ν => exp (R * |passageTime (convolutionDensity f σ ν) x y - dist x y| / slowScale M j (L j))) μ ∧

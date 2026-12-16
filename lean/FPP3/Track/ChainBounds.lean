@@ -30,20 +30,22 @@ variable {X Y : RationalField} {x y z : BraidSpace} {p q : ℕ → BraidSpace}
     {a b c d o s t u W T : ℚ} {n k m j l M N : ℕ}
     {α β γ η ε ζ δ ξ C K R D H A B Q L S V v θ r : ℝ}
 
-theorem SlowLaw.chain_bounds (hν : SlowLaw ν ρ) (hρ : 0 < ρ) (hr : ρ ≤ 1/100) :
-    ∃ C : ℝ, 2 ≤ C ∧ ∀ (n M : ℕ), M = 2^(22*n) →
+theorem SlowLaw.chain_bounds (hρ : 0 < ρ) (hr : ρ ≤ 1/100) :
+    ∃ C : ℝ, 2 ≤ C ∧ ∀ (ν : ProbabilityMeasure RationalField),
+      SlowBase ν ρ → ∀ (n M : ℕ), M = 2^(1099*n/50) →
       ∀ (W : ℚ) (H : ℝ), 1 ≤ H → C*(H+(n:ℝ))^8 ≤ (W:ℝ) →
-      ∃ r : ℝ, TrackScale W M ((2:ℝ)^n) r H ∧ 80*((22*n:ℕ):ℝ) ≤ r ∧
+      FutureMoment ν (2*(W:ℝ)*M) →
+      ∃ r : ℝ, TrackScale W M ((2:ℝ)^n) r H ∧ 80*((1099*n/50:ℕ):ℝ) ≤ r ∧
         (ν : Measure RationalField).real {X | ¬TrackChords X W M ((2:ℝ)^n) r} ≤
           (2*(M:ℝ))⁻¹ := by
-  obtain ⟨C,hC,hh⟩ := hν.chord_tail hρ hr
+  obtain ⟨C,hC,hh⟩ := SlowLaw.chord_tail hρ hr
   have hc : 2 ≤ (10000*C)^8 :=
     le_trans (by linarith : 2 ≤ 10000*C) (le_self_pow₀ (by linarith) (by decide))
   refine ⟨(10000*C)^8,hc,?_⟩
-  intro n M hm W H hH hw
+  intro ν hν n M hm W H hH hw hf
   obtain ⟨v,hv,hn,hv',he⟩ := track_root_exists hC hH hw
   obtain ⟨hs,hb⟩ := track_scales_of_root (by linarith : 10000 ≤ v) he hm hn hH hv'
-  exact ⟨v^2,hs,hb,(hh _ _ _ _ _ hs (track_blocks_root hm)).trans
+  exact ⟨v^2,hs,hb,(hh ν hν _ _ _ _ _ hs (track_blocks_root hm) hf).trans
     (track_tail_volume hC hv he hm hn)⟩
 
 end FPP3

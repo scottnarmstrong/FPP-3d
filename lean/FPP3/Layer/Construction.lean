@@ -49,7 +49,7 @@ private theorem SlowBase.layer_regular (hν : SlowBase ν ρ)
   (h.1.quasiMeasurePreserving.ae hν.regular).and
     (h.2.1.quasiMeasurePreserving.ae (ae_iff.mpr (cond_absolutelyContinuous (ae_iff.mp hν.regular))))
 
-theorem SlowLaw.layer_exists (hν : SlowLaw ν ρ) (hS : PortalScale W H ε ζ Λ θ)
+theorem SlowBase.layer_exists (hν : SlowBase ν ρ) (hS : PortalScale W H ε ζ Λ θ)
     (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2) (hf : SlowFastCrossing ν H ε ζ δ Λ)
     (hp : 0 < unitTail ν H) (o : ℚ) (z : BraidSpace) :
     Nonempty (SlotLayer ν o z H ε ζ Λ δ) := by
@@ -61,10 +61,10 @@ theorem SlowLaw.layer_exists (hν : SlowLaw ν ρ) (hS : PortalScale W H ε ζ �
   have ha : MeasurableSet A := spatialActionInfo_le _ _ hs
   have hv : restrictRational o (o + 1 : ℚ) ⁻¹' A = A :=
     windowHit_restrict le_rfl le_rfl _ _ _
-  have hm := hν.base.layer_mass hf hδ' o z
+  have hm := hν.layer_mass hf hδ' o z
   have hn : (ν : Measure RationalField) A ≠ 0 :=
     (measureReal_ne_zero_iff (measure_ne_top _ _)).mp ((half_pos hp).trans_le hm).ne'
-  obtain ⟨B, hb, hu, hb', he⟩ := hν.base.layer_exceptional hf o z
+  obtain ⟨B, hb, hu, hb', he⟩ := hν.layer_exceptional hf o z
   have hr := Real.sqrt_pos.mpr hS.pos
   have hd : ∀ x ∈ V, ∀ y ∈ (ball z √(Λ * H))ᶜ, 3 * (δ * √(Λ * H) / 8) < dist x y := by
     intro x hx y hy
@@ -72,17 +72,17 @@ theorem SlowLaw.layer_exists (hν : SlowLaw ν ρ) (hS : PortalScale W H ε ζ �
     have hy' := not_lt.mp (mt mem_ball.mpr hy)
     rw [dist_comm x y]
     linarith only [hx', hy', hr, dist_triangle y x z, mul_le_mul_of_nonneg_right hδ' hr.le]
-  obtain ⟨R, hl⟩ := local_lowering hν.base.associated hν.base.independent hν.base.spatial
+  obtain ⟨R, hl⟩ := local_lowering hν.associated hν.independent hν.spatial
     (show 0 < δ * √(Λ * H) / 8 by positivity) hd isOpen_ball.isClosed_compl
     hs hv (windowHit_lower _ _ _ _ _) hn
   refine ⟨⟨A, B, R, ha, hb, hm, hu, hl, ?_, ?_, he, hs⟩⟩
-  · filter_upwards [hν.base.layer_regular hl.1, hl.1.2.2, hl.2] with t hreg hle hloc
+  · filter_upwards [hν.layer_regular hl.1, hl.1.2.2, hl.2] with t hreg hle hloc
     exact fun h => ⟨hreg.1, hreg.2, hle, hloc.2.1, hloc.2.2,
       confinedCrossing_price ht hloc.1, mt (hb' _) h⟩
   intro s t E h
   exact hv ▸ layer_exterior_restriction E h ha
 
-noncomputable def SlowLaw.layer (hν : SlowLaw ν ρ) (hS : PortalScale W H ε ζ Λ θ)
+noncomputable def SlowBase.layer (hν : SlowBase ν ρ) (hS : PortalScale W H ε ζ Λ θ)
     (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2) (hf : SlowFastCrossing ν H ε ζ δ Λ)
     (hp : 0 < unitTail ν H) (o : ℚ) (z : BraidSpace) : SlotLayer ν o z H ε ζ Λ δ :=
   Classical.choice (hν.layer_exists hS hδ hδ' hf hp o z)

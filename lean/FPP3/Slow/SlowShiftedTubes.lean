@@ -61,7 +61,7 @@ theorem slow_physicalShift_radius (L : ℕ → ℝ) (M : SlowParameters) (j : �
   change slowWidth M j (L j) • v + Pt.tr ((slowPhysicalShift L M j t v).symm z) = Pt.tr z at he
   rw [← he,add_sub_cancel_left]
 
-theorem slow_loss_of_clearance {V : ℝ} (h : SlowRecords P F M L)
+theorem slow_loss_of_clearance {V : ℝ} (h : SlowEnvelope P F M L)
     (hc : 0 < c) (hs : u-t ∈ Icc c d) (hV : 0 ≤ V) (hH : 0 ≤ H)
     (hz : ∀ z, passageTime ρ u₁ z + passageTime ρ z u₂ ≤ passageTime ρ u₁ u₂ + 1 →
       ‖Pt.tr ((slowPhysicalShift L M j t v).symm z)‖ ^ 2 ≤ ((u-t)*L j) * V)
@@ -86,7 +86,7 @@ theorem slow_loss_of_clearance {V : ℝ} (h : SlowRecords P F M L)
 theorem slow_shifted_window (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) (hB : 0 < B) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ j in atTop, ∀ t u : ℝ, u-t ∈ Icc c d → ∀ v : BraidSpace,
       ∃ U : WhiteNoiseConfig (Pt 2) → ℝ, IsOs μ 1 C U ∧ (∀ ω, 0 ≤ U ω) ∧
@@ -124,12 +124,13 @@ theorem slow_shifted_window (hμ : IsWhiteNoise id μ)
     braidPoint_fiberBox hw.le _ _ (by simpa using hx)
   have hy' : slowPoint L M j u (y+v) ∈ J :=
     braidPoint_fiberBox hw.le _ _ (by simpa using hy)
-  exact slow_loss_of_clearance h hc hs (hU' ω) hH (hk ω _ hx' _ hy') hC'
+  exact slow_loss_of_clearance h hc hs (hU' ω) hH
+    (fun z hz => hk ω _ hx' _ hy' z (hz.trans (add_le_add le_rfl (le_max_left _ _)))) hC'
 
 theorem slow_shifted_tube (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hc : 0 < c) (hd : 0 < d) (hB : 0 < B) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ j in atTop, ∀ t u : ℝ, u-t ∈ Icc c d → ∀ v : BraidSpace,
       ∀ H : ℝ, 0 ≤ H →

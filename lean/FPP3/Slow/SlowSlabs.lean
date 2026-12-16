@@ -28,7 +28,7 @@ variable {c d D R ε δ H : ℝ}
 variable {L : ℕ → ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {F : ℝ → Ω → ℝ}
 
-theorem slow_eventual_row_threshold (h : SlowRecords P F M L)
+theorem slow_eventual_row_threshold (h : SlowEnvelope P F M L)
     (hc : 0 < c) (hN : 1 ≤ N) (hC : 0 < C) (m : ℕ) :
     ∀ᶠ j in atTop, 1 ≤ slowAmplitude M j ∧
       ∀ s, c*(L j) ≤ s → 3*s ≤ L j →
@@ -49,7 +49,7 @@ theorem slow_eventual_row_threshold (h : SlowRecords P F M L)
   exact ⟨h₁,hmax,relative_width_bound (slowAmplitude_pos h.1 _) h.1.1.le
     hp (by linarith only [hp,hmax]) hmin hw',hR s h₂ hA le_rfl⟩
 
-theorem slow_eventual_chord_parameters (h : SlowRecords P F M L)
+theorem slow_eventual_chord_parameters (h : SlowEnvelope P F M L)
     (hc : 0 < c) (hN : 1 ≤ N) (hd' : 3*d ≤ (N:ℝ)) (hC : 0 < C) (m : ℕ) :
     ∀ᶠ j in atTop, 1 ≤ slowAmplitude M j ∧
       ∀ t ∈ Icc (c*(L j)) (d*(L j)),
@@ -64,7 +64,7 @@ theorem slow_eventual_chord_parameters (h : SlowRecords P F M L)
     exact div_le_div_of_nonneg_right ht.1 hn.le
   exact hj.2 _ hs (short_scale_range hN hd' hl ht.2).2.1
 
-theorem slow_step_size (h : SlowRecords P F M L) (j : ℕ)
+theorem slow_step_size (h : SlowEnvelope P F M L) (j : ℕ)
     (hc : 0 < c) (hN : 1 ≤ N) (hd : 0 < d) (hd' : 3*d ≤ (N:ℝ))
     (ht : t ∈ Icc (c*(L j)) (d*(L j))) :
     slowScale M j (t/N) ≤ (d/N)^(slowIndex M) * slowScale M j (L j) ∧
@@ -73,7 +73,7 @@ theorem slow_step_size (h : SlowRecords P F M L) (j : ℕ)
   exact short_scale_power h.1.1 le_rfl
     (slowAmplitude_pos h.1 j) hN hd hd' hl ((mul_pos hc hl).trans_le ht.1) ht.2
 
-theorem slow_row_moment (hm : 1 ≤ m) (h : SlowRecords P F M L)
+theorem slow_row_moment (hm : 1 ≤ m) (h : SlowEnvelope P F M L)
     (hb : 0 ≤ b) (hb' : ∀ ω y, X.ρ ω y ≤ b) (hS : SlabBudget X b C)
     (hc : 0 < c) (hd : 0 < d)
     (hN : 1 ≤ N) (hd' : 3*d ≤ (N:ℝ))

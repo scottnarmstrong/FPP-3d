@@ -32,14 +32,14 @@ variable {x y z p q : BraidSpace}
 variable {L : ℕ → ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {F : ℝ → Ω → ℝ}
 
-theorem slow_window_length (h : SlowRecords P F M L)
+theorem slow_window_length (h : SlowEnvelope P F M L)
     (hc : 0 < c) (hs : u-t ∈ Icc c d) (j : ℕ) :
     0 < (u-t)*L j ∧ (u-t)*L j ∈ Icc (c*L j) (d*L j) := by
   have hl := slow_length_pos h j
   exact ⟨mul_pos (hc.trans_le hs.1) hl,mul_le_mul_of_nonneg_right hs.1 hl.le,
     mul_le_mul_of_nonneg_right hs.2 hl.le⟩
 
-theorem slow_window_scale (h : SlowRecords P F M L)
+theorem slow_window_scale (h : SlowEnvelope P F M L)
     (hc : 0 < c) (hs : u-t ∈ Icc c d) (j : ℕ) :
     slowScale M j ((u-t)*L j) ≤ max 1 d * slowScale M j (L j) := by
   have hv := slow_window_length h hc hs j
@@ -47,7 +47,7 @@ theorem slow_window_scale (h : SlowRecords P F M L)
   exact slowScale_dilate h.1 j hv.1 hl (le_max_left _ _)
     (hv.2.2.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hl.le))
 
-theorem slow_window_width (h : SlowRecords P F M L)
+theorem slow_window_width (h : SlowEnvelope P F M L)
     (hc : 0 < c) (hs : u-t ∈ Icc c d) (j : ℕ) :
     slowWidth M j (L j) ≤ max 1 (1/c) * slowWidth M j ((u-t)*L j) := by
   have hv := slow_window_length h hc hs j
@@ -57,7 +57,7 @@ theorem slow_window_width (h : SlowRecords P F M L)
   rw [one_div,inv_mul_eq_div,le_div_iff₀ hc,mul_comm (L j)]
   exact hv.2.1
 
-theorem slow_window_radius (h : SlowRecords P F M L)
+theorem slow_window_radius (h : SlowEnvelope P F M L)
     (hc : 0 < c) (hs : u-t ∈ Icc c d) (j : ℕ) (hB : 0 < B)
     {p v : Pt 2} (hv : v ∈ fiberBox p (B*slowWidth M j (L j))) :
     dist v p ≤ (√2 * B * max 1 (1/c)) * slowWidth M j ((u-t)*L j) := by
@@ -86,7 +86,7 @@ variable {R k : ℕ}
 variable {η v t' u' : ℝ}
 variable {T D : ℝ}
 
-theorem slow_origin_value_eq (h : SlowRecords μ (axialError f σ) M L) (htu : t < u) (j : ℕ)
+theorem slow_origin_value_eq (h : SlowEnvelope μ (axialError f σ) M L) (htu : t < u) (j : ℕ)
     (ω : WhiteNoiseConfig (Pt 2)) :
     |slowField f σ L M j ω t u 0 0| =
       |passageTime (convolutionDensity f σ ω) (slowPoint L M j t 0) (slowPoint L M j u 0) -
@@ -95,7 +95,7 @@ theorem slow_origin_value_eq (h : SlowRecords μ (axialError f σ) M L) (htu : t
   rw [slowField,directedCost,abs_div,abs_of_pos (slowScale_pos h.1 j hl),
     slowPoint,slowPoint,braidPoint_axis_dist hl htu]
 
-theorem slowPoint_axis_window (h : SlowRecords P F M L)
+theorem slowPoint_axis_window (h : SlowEnvelope P F M L)
     (hc : 0 < c) (htu : u-t ∈ Icc c d) (j : ℕ) :
     dist (slowPoint L M j t 0) (slowPoint L M j u 0) ∈ Icc (c*L j) (d*L j) := by
   rw [slowPoint,slowPoint,braidPoint_axis_dist (slow_length_pos h j)
@@ -134,7 +134,7 @@ theorem rationalOrigin_slow (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Conti
 theorem slow_rationalOrigin_moment (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (i : RationalStep) (hR : 0 < R) :
     ∃ K : ℝ, 0 < K ∧ ∀ᶠ j in atTop,
       Integrable (fun ω => exp (R * |rationalOrigin i (slowRational hf hσ hb L M j ω)|)) μ ∧
@@ -171,7 +171,7 @@ variable {i : RationalStep} {R : ℝ}
 theorem slow_origin_moments (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (hφ : StrictMono φ) (hν : Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν)) :
     OriginMoments ν := by
   intro c d R hc hd hR
@@ -211,7 +211,7 @@ theorem slowRecord_origin_zero (f : 𝓓((⊤ : Opens (Pt 2)), ℝ)) (σ : ℝ �
 theorem slowRecord_origin_mean (hμ : IsWhiteNoise id μ)
     (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L) (ht : 0 < t) (j : ℕ) :
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L) (ht : 0 < t) (j : ℕ) :
     0 ≤ ∫ ω, slowField f σ L M j ω 0 t 0 0 ∂μ := by
   let : IsProbabilityMeasure μ := Infra.WhiteNoiseProps.isProbabilityMeasure hμ
   have hl := slow_length_pos h j
@@ -225,7 +225,7 @@ theorem slowRecord_origin_mean (hμ : IsWhiteNoise id μ)
 
 theorem slowRecord_origin_unit (h : SlowRecords μ (axialError f σ) M L) (j : ℕ) :
     (∫ ω, exp (|slowField f σ L M j ω 0 1 0 0|) ∂μ) = 2 := by
-  have hq := slowScale_pos h.1 j (slow_length_pos h j)
+  have hq := slowScale_pos h.1 j (slow_length_pos h.envelope j)
   simp only [slowRecord_origin_zero,one_mul,abs_div,abs_of_pos hq]
   exact (h.2 j).1.2.1
 

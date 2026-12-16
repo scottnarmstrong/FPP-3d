@@ -43,25 +43,25 @@ noncomputable def slowAspect (L : ℕ → ℝ) (M : SlowParameters) (j : ℕ) : 
 noncomputable def slowTilt (L : ℕ → ℝ) (M : SlowParameters) (ι : Fin 2) (w : ℝ) (j : ℕ) :
     Pt 2 ≃ᵃⁱ[ℝ] Pt 2 := tiltMotion ι w (slowAspect L M j)
 
-theorem slow_rotated_time (h : SlowRecords P F M L) (ι : Fin 2) (w t : ℝ) (x : BraidSpace) :
+theorem slow_rotated_time (h : SlowEnvelope P F M L) (ι : Fin 2) (w t : ℝ) (x : BraidSpace) :
     Tendsto (fun j => tiltTime ι w t x (slowAspect L M j)) atTop (𝓝 t) := by
   simpa only [Function.comp_def,slowAspect,tiltTime_zero] using
     ((tiltTime_continuous ι w t x).tendsto 0).comp (slow_width_ratio h)
 
-theorem slow_rotated_space (h : SlowRecords P F M L) (ι : Fin 2) (w t : ℝ) (x : BraidSpace) :
+theorem slow_rotated_space (h : SlowEnvelope P F M L) (ι : Fin 2) (w t : ℝ) (x : BraidSpace) :
     Tendsto (fun j => tiltSpace ι w t x (slowAspect L M j)) atTop
       (𝓝 (x + t • axisVelocity ι w)) := by
   simpa only [Function.comp_def,slowAspect,tiltSpace_zero] using
     ((tiltSpace_continuous ι w t x).tendsto 0).comp (slow_width_ratio h)
 
-theorem slowPoint_tilt (h : SlowRecords P F M L) (ι : Fin 2) (w t : ℝ)
+theorem slowPoint_tilt (h : SlowEnvelope P F M L) (ι : Fin 2) (w t : ℝ)
     (x : BraidSpace) (j : ℕ) :
     slowTilt L M ι w j (slowPoint L M j t x) =
       slowPoint L M j (tiltTime ι w t x (slowAspect L M j))
         (tiltSpace ι w t x (slowAspect L M j)) :=
   braidPoint_tilt ι w t x (slow_length_pos h j) _
 
-theorem slowMetricError_tilt (h : SlowRecords P F M L)
+theorem slowMetricError_tilt (h : SlowEnvelope P F M L)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (σ : ℝ → ℝ)
     (ι : Fin 2) (w t u : ℝ) (x y : BraidSpace) (j : ℕ) (ω : WhiteNoiseConfig (Pt 2)) :
     slowMetricError f σ L M j (whiteAct (slowTilt L M ι w j) ω)
@@ -89,7 +89,7 @@ variable {R k : ℕ}
 variable {ι : Fin 2} {w : ℝ}
 variable {τ υ : ℕ → ℝ} {ξ ψ : ℕ → BraidSpace}
 
-theorem slow_moving_excess (h : SlowRecords P F M L) (htu : t < u)
+theorem slow_moving_excess (h : SlowEnvelope P F M L) (htu : t < u)
     (ht : Tendsto τ atTop (𝓝 t)) (hu : Tendsto υ atTop (𝓝 u))
     (hx : Tendsto ξ atTop (𝓝 x)) (hy : Tendsto ψ atTop (𝓝 y)) :
     Tendsto (fun j => slowExcess L M j (τ j) (υ j) (ξ j) (ψ j))
@@ -110,7 +110,7 @@ theorem slow_moving_excess (h : SlowRecords P F M L) (htu : t < u)
 theorem moving_slow (hμ : IsWhiteNoise id μ)
     (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y) (hf : tsupport ⇑f ⊆ closedBall 0 1) (hσ : Continuous σ)
     (ha : 0 < a) (hb : ∀ z, a ≤ σ z ∧ σ z ≤ b)
-    (hX : NormalizedDirection μ f σ) (h : SlowRecords μ (axialError f σ) M L)
+    (hX : NormalizedDirection μ f σ) (h : SlowEnvelope μ (axialError f σ) M L)
     (htu : t < u)
     (ht : Tendsto τ atTop (𝓝 t)) (hu : Tendsto υ atTop (𝓝 u))
     (hx : Tendsto ξ atTop (𝓝 x)) (hy : Tendsto ψ atTop (𝓝 y)) :

@@ -32,13 +32,13 @@ def SlowBase (ν : ProbabilityMeasure RationalField) (ρ : ℝ) : Prop :=
 
 def SlowLaw (ν : ProbabilityMeasure RationalField) (ρ : ℝ) : Prop :=
   SlowBase ν ρ ∧ ∀ i : RationalStep, 1 ≤ stepSize i →
-    IsOs (ν : Measure RationalField) 1 (2 * (stepSize i)^((1:ℝ)/22))
+    IsOs (ν : Measure RationalField) 1 (2 * (stepSize i)^((50:ℝ)/1099))
       (fun X => |rationalOrigin i X|)
 
 theorem SlowLaw.base (h : SlowLaw ν ρ) : SlowBase ν ρ := h.1
 
 theorem SlowLaw.future (h : SlowLaw ν ρ) (i : RationalStep) (hi : 1 ≤ stepSize i) :
-    IsOs (ν : Measure RationalField) 1 (2 * (stepSize i)^((1:ℝ)/22))
+    IsOs (ν : Measure RationalField) 1 (2 * (stepSize i)^((50:ℝ)/1099))
       (fun X => |rationalOrigin i X|) := h.2 i hi
 
 theorem SlowBase.scaled (h : SlowBase ν ρ) :
