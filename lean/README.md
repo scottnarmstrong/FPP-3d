@@ -8,7 +8,7 @@ $$
 
 It applies to the smooth isotropic Gaussian metric on $\mathbb R^3$. It leaves the numerical values of the powers and existence of a single limiting exponent open.
 
-The [explicit lower power project](docs/Lower22.md) records progress toward a separate lower bound with exponent $1/22$.
+The [explicit lower power project](docs/Lower22.md) records progress toward a separate lower bound with exponent $1/22$. Its [approved target](Frozen/LowerOneTwentySecond.lean) has a provisional proof and is excluded from production.
 
 ## Model
 
@@ -37,8 +37,8 @@ python3 scripts/cached_build.py --deps /path/to/cached-packages --replay
 The cache directory holds the pinned checkouts named `FPPVariance`, `mathlib` and their transitive packages with their Lake builds. The checks trust the installed toolchain and the cached dependencies. These results have not received an independent mathematical audit.
 
 ```text
-DRAFT_ANCHORS: 0
+DRAFT_ANCHORS: 1 Frozen/LowerOneTwentySecond.lean
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
-SEALED_THIS_TURN: 1 FPP3.fluctuation_interval
+SEALED_THIS_TURN: 0
 ```

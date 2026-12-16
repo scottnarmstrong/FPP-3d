@@ -4,11 +4,14 @@ The goal is the eventual bound $n^{1/22}\le\sqrt{\mathrm{Var}(T(0,ne))}$, unifor
 
 ## What has been checked
 
-The intermediate estimates below compile. The deduction of the numerical bound for the continuum model is in progress.
+The [target](../Frozen/LowerOneTwentySecond.lean) is frozen with a provisional proof. Production modules have no access to the target or its designated provider. The following deductions compile independently.
 
-* [Slow laws](../FPP3/Slow/SlowLaw.lean) describe a candidate limiting field obtained at records of a small positive power. Its two moment estimates use different powers on the two sides of unit time. The [fast crossing estimate](../FPP3/Slow/SlowFastPower.lean) supplies a forcing event for such a law.
+* [Failure of the lower estimate](../FPP3/Slow/ContinuumSlow.lean), together with the existing positive power, produces a [slow law](../FPP3/Slow/SlowLaw.lean) at records of a small positive power. Its two moment estimates use different powers on the two sides of unit time. The [fast crossing estimate](../FPP3/Slow/SlowFastPower.lean) supplies a forcing event for such a law.
+* [Finite paths](../FPP3/Slots/Track.lean) have a [measurable minimizing choice](../FPP3/Slots/WinnerMeas.lean). Two paths satisfying the local exchange inequalities [agree up to the marked step](../FPP3/Slots/Prefix.lean). A [maximal local saving](../FPP3/Slots/Gain.lean) preserves the chosen path.
 * [Records](../FPP3/Slots/CutList.lean) consist of ordered, marked observations in a product space. The [reference measure](../FPP3/Slots/CutReference.lean) controls their total mass. A [budget estimate](../FPP3/Slots/CutBudget.lean) reduces the cost of the observations to squared conditional probabilities. The [one-step requirements](../FPP3/Slots/Moves.lean) suffice for [transport across a sequence of changes](../FPP3/Slots/MovesWeight.lean).
 * The [measured comparison](../FPP3/Relay/Tariff.lean) satisfies the [scalar recursion](../FPP3/Tariff/Rules.lean) in Section 4 of [Relays](../../papers/relays-v1/relays.tex). The [dyadic induction](../FPP3/Tariff/Induction.lean) and [full counting inequality](../FPP3/Relay/Count.lean) give constants independent of the number of records.
+* A [prediction bound](../FPP3/Prediction/Budget.lean) controls the total squared conditional probabilities by the second moment of a scalar observation, assuming that each marker has an appropriate later test.
+* [Scale selection](../FPP3/Scale/Parameters.lean) and the [numerical contradiction](../FPP3/Scale/Contradiction.lean) give explicit tolerances for the size of the reference measure, the budget and the fraction of marked steps.
 
 ## Why the strict inequality matters
 
@@ -18,4 +21,4 @@ $$
 \left(\frac{K^2}{2^{19}}\right)^n .
 $$
 
-This tends to zero even with losses of size $2^{o(n)}$. The remaining work is to produce the records and verify those bounds on the losses from the field law.
+The proof takes an auxiliary index $r$ and chooses $n/r$ to be a sufficiently large fixed integer. This absorbs every required fixed power of $2^r$. The remaining work is to construct the records from the field law and verify the estimates at those scales.
