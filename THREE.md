@@ -2,6 +2,14 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Detours v1
+
+[The cost of passing through a point](papers/detours-v1/detours.pdf) · [source](papers/detours-v1/detours.tex) · [finite checks](checks/detours.py)
+
+For each dyadic radius take the first exits of a marked two-sided walk on opposite sides in traversal order. Theorem A proposes that almost surely every such walk unbounded both ways saves at least a constant times the scale of fluctuations of its chord by taking a shortcut, on a positive fraction of the radii. For radius $n$ the probability of a walk avoiding this conclusion up to that radius is bounded by $C_\epsilon n^\epsilon Z(n)$ for suitably chosen constants. Here $Z(n)$ is the normal average in [Crossroads](papers/crossroads-v1/crossroads.pdf). Theorem B gives the corresponding upper order in logarithmic average for pairs of opposite rays.
+
+Theorems C and D allow fresh choices at every distance. The controlling quantity averages the transverse volume at the distance where fluctuations reach the allowed cost, weighted by inverse powers of fluctuations at the large distance. In dimension three the least extra cost eventually lies between $n^{1/257}$ and $n^{1/6-\delta}$ almost surely. Under a common fluctuation power $\chi$ uniform in direction in dimensions at least three, its exponent is $2\chi^2/(1+\chi)$. The proof uses the upper curvature estimate of [Currents](papers/currents-v1/currents.pdf) and does not assume a quadratic lower bound. The checks concern exponents, the count of nearly minimal cells, and the dyadic counting arguments.
+
 ## An upper bound on the gap above the tangent plane
 
 [Currents v1](papers/currents-v1/currents.pdf) proposes the following improvement of [Skein](papers/skein-v1/skein.pdf) under the same useful-law hypotheses in every dimension $d\ge 3$. Normalize a direction by $\mu(e)=1$ and write $F(v)=\mu(e+v)-1$ for $v$ in the kernel of $\nabla\mu(e)$. For every $\epsilon>0$ the proposed bound is

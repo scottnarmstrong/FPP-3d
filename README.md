@@ -60,6 +60,8 @@ Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1
 
 [Crossroads, Theorems A and B](papers/crossroads-v1/crossroads.pdf#page=2) give a matching estimate in terms of fluctuations. On the cubic lattice let $Z(n)$ be the mean reciprocal variance of the projected passage time over **supporting normals**. The probability of a geodesic through zero with both endpoints outside radius $n$ is comparable to $Z(n)$, between $n^{-2/3+c}$ and $n^{-80000/879999+o(1)}$ for some $c>0$ by [Skein, Theorem D](papers/skein-v1/skein.pdf#page=34). The typical distance to such a geodesic is comparable to $Z(n)^{-1/2}$. Its growth between arbitrary large distances has lower power strictly above $1/22$ and upper power strictly below $1/3$, without a curvature assumption.
 
+[Detours, Theorems A and B](papers/detours-v1/detours.pdf#page=2) strengthen absence of bigeodesics. Almost surely **every two-sided path** pays at least a fixed fraction of the fluctuation scale on a positive fraction of the dyadic radii. Here we compare the path between its two first exits with the fastest route between those exits. If endpoints can be chosen anew at every radius, [Theorem C](papers/detours-v1/detours.pdf#page=3) places the least extra cost of a walk through a given site between $n^{1/257}$ and $n^{1/6-\delta}$ eventually in three dimensions. A common fluctuation exponent $\chi$ uniform in direction would give the exponent $2\chi^2/(1+\chi)$ for this cost.
+
 [Compass, Theorem A](papers/compass-v1/compass.pdf#page=2) proposes that **any two rays in a prescribed deterministic direction meet infinitely often**, with coalescence for atomless finite edge times. Almost surely there are also directions with disjoint rays. In dimension three they are dense and have Hausdorff dimension at least one and strictly less than two. [Theorems B and C](papers/compass-v1/compass.pdf#page=2) give exact stabilization of passage-time differences in a cone and identify the order of the variance of projected Busemann increments. [Theorem E](papers/compass-v1/compass.pdf#page=18) gives an asymptotic slope for every limiting profile simultaneously.
 
 [Crowns, Theorem A](papers/crowns-v1/crowns.pdf#page=2) proposes one deterministic upper bound on the number of disjoint rays in a direction, valid **simultaneously for all directions** with arbitrary starting sites. In three dimensions every open patch contains a direction with at least three rays with disjoint tails from a given start. [Islands, Theorems A and B](papers/islands-v1/islands.pdf#page=2) give directions in every patch with at least three different Busemann functions obtained by following rays, including for continuous laws. In every patch the directions with at least two such functions have Hausdorff dimension at least one, in both radial and outward normal coordinates.
@@ -94,6 +96,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Detours v1](papers/detours-v1/detours.pdf) measures the excess cost of a path through a point, distinguishing one walk observed on all scales from a fresh choice of endpoints at each distance.
 - [Currents v1](papers/currents-v1/currents.pdf) proposes $C^{1,\alpha}$ for every $\alpha<1$ in all lattice dimensions at least three. In a directed limit, a comparison of almost minimizing paths gives a lower bound on transverse wandering in every coordinate. See the [finite checks](checks/currents.py).
 - [Islands v1](papers/islands-v1/islands.pdf) finds directions with several distinct Busemann functions even for continuous edge times. Along the rays the functions separate at the fluctuation scale up to subpower factors.
 - [Skein v1](papers/skein-v1/skein.pdf) compares variance with the growth of each transverse width in dimensions at least three. In dimension three it gives a strict upper power below $1/3$ at the contact direction of almost every normal and for the distance to a long geodesic.
@@ -166,6 +169,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Detours v1](papers/detours-v1/detours.pdf) | [TeX](papers/detours-v1/detours.tex) · [OTS](papers/detours-v1/detours.pdf.ots) · [Report](papers/detours-v1/report.json) | 2026-12-16 05:06:22 | Pending |
 | [Currents v1](papers/currents-v1/currents.pdf) | [TeX](papers/currents-v1/currents.tex) · [OTS](papers/currents-v1/currents.pdf.ots) · [Report](papers/currents-v1/report.json) | 2026-12-16 04:21:51 | Pending |
 | [Islands v1](papers/islands-v1/islands.pdf) | [TeX](papers/islands-v1/islands.tex) · [OTS](papers/islands-v1/islands.pdf.ots) · [Report](papers/islands-v1/report.json) | 2026-12-16 02:53:57 | 980359 |
 | [Skein v1](papers/skein-v1/skein.pdf) | [TeX](papers/skein-v1/skein.tex) · [OTS](papers/skein-v1/skein.pdf.ots) · [Report](papers/skein-v1/report.json) | 2026-12-16 02:03:46 | 980354 |
@@ -239,6 +243,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+e1d265bdc257490de3ea0bea196cc2a82fd65e268cca8e104d1aa609ba0146bd  papers/detours-v1/detours.pdf
 5c57ea5415f32fb0c5e85120e80edcdb93feec1484e9874ba70caa29de3c5689  papers/currents-v1/currents.pdf
 7e13fda726d8d98f8961df2c27f85aab4ca53b0ab6c4909257a0f22356b7a1fb  papers/islands-v1/islands.pdf
 5530d44928b332fd0c57c671391c2371b1aa48ace50d4a05236d8f12c6f36c51  papers/skein-v1/skein.pdf
