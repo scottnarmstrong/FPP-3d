@@ -1,0 +1,935 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Angular correlations and stationary heights in first-passage percolation}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Angular correlations and stationary heights in first-passage percolation}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+
+\newcommand{\ce}[1]{\lfloor #1\rceil}
+\allowdisplaybreaks[1]
+
+\setcounter{tocdepth}{1}
+
+\newcommand{\B}{\mathbb B}
+\newcommand{\W}{\mathcal W}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Fp}{\mathcal F}
+\newcommand{\Ind}{\mathbf 1}
+\newcommand{\Cal}{\mathcal C}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\dist}{\mathrm{dist}}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\mean}{\mathop{\mathrm{av}}}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\J}{\mathcal J}
+\newcommand{\K}{\mathcal K}
+\newcommand{\U}{\mathcal U}
+\newcommand{\X}{\mathsf X}
+\newcommand{\Log}{\mathcal L}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\Mh}{\mathsf M}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\vs}{\varsigma}
+\newcommand{\ch}{\mathbf{c}}
+\newcommand{\sphere}{\mathbb S}
+\newcommand{\tub}{\mathcal T}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Angular correlations and stationary heights\\[3pt]
+   in first-passage percolation\par}
+\end{center}
+\begin{abstract}
+Measure passage times from one site to a distant copy of the limit shape. In dimension at least three, we give an argument that their centered average, taken uniformly over the outward normals, converges without a change of scale. The limit has positive finite variance and the convergence holds in every finite moment. As the starting site varies the limits form a stationary random height. Its differences are averages of centered Busemann increments. We characterize the positive angular measures for which the increments remain tight. For these measures a stationary height exists in every finite moment. The criterion uses a two-sided estimate on the covariance of passage times in different directions. In the normal coordinates we also obtain a limit in a Sobolev space of order strictly greater than $-1$. We use the proposed estimates of companion manuscripts on fluctuations, transverse wandering and coalescence.
+\end{abstract}
+\tableofcontents
+
+\section{Averaging over the limit shape}
+
+Put independent times of law $\nu$ on the unoriented edges of the nearest-neighbor lattice $\Z^d$, $d\ge2$. Let $a=\inf\supp\nu$. Throughout we assume
+\begin{equation}\label{law}
+ \nu([0,\infty))>p_c,\qquad
+ \nu(\{a\})<\begin{cases}
+           p_c & a=0,\\
+           \vec p_c & a>0 ,
+         \end{cases}
+\end{equation}
+where the thresholds are for bond and oriented bond percolation. The second hypothesis is usefulness. Write $T(x,y)$ for the infimum of path times. Fix a sufficiently large $B$ and denote by $x^*$ the nearest site to $x$ on the infinite cluster of edges with time at most $B$, in lattice distance with lexicographic ties. We use the same tie convention for nearest lattice rounding $[\,\cdot\,]$. Write
+\[
+  T^*(x,y)=T(x^*,y^*),\qquad
+  \mu(v)=\lim_{n\to\infty} n^{-1}\E T^*(0,[nv]).
+\]
+For the time constant see Cerf and Th\'eret~\cite{CT}. Let $\Sigma=\{e:\mu(e)=1\}$. By~\cite[Theorem A]{Lo} this is a strictly convex $C^1$ surface. Write $g_e=\nabla\mu(e)$, $\omega(e)=g_e/|g_e|$ for the outward normal, and $e(\omega)$ for the inverse map.
+\par The measure $\vs$ on $\Sigma$ is the image of normalized surface measure on $\sphere^m$, $m=d-1$, under $\omega\mapsto e(\omega)$.
+
+\subsection{One stationary height}
+
+For a random variable $Z$ write $Z^\circ=Z-\E Z$. For a starting site $x$ and $N>0$ put
+\begin{equation}\label{times}
+  F_N^e(x)= T^*(x,x+[Ne])^\circ,\qquad
+  A_e(N)=\sqrt{\Var T^*(0,[Ne])}.
+\end{equation}
+The size $A_e(N)$ of a single fluctuation grows at least as a positive power, uniformly over $e$~\cite{Lo}. The average over normals behaves quite differently.
+
+\begin{main}\label{normal}
+Let $d\ge3$. There are a centered stationary field $U(x)$ and $c>0$ such that $0<\E U(0)^2<\infty$ and for every $1\le p<\infty$,
+\begin{equation}\label{normalrate}
+      \left\|\int_\Sigma F_N^e(x)\dd\vs(e)-U(x)\right\|_{L^p}
+                  \le C_p N^{-c} \qquad(N\ge2).
+\end{equation}
+The field is a function of the edge times. Almost surely, for every fixed $K<\infty$, the error is at most $N^{-c/2}$ at all sites $|x|\le N^K$ for all sufficiently large real $N$. Moreover
+\begin{equation}\label{station}
+    U(x)-U(y)=\int_\Sigma
+          \big(\BB_e^*(x,y)-g_e(y-x)\big)\dd\vs(e),
+\end{equation}
+where
+\[
+   \BB_e^*(x,y)=\lim_{j\to\infty}
+                \big(T^*(x,[je])-T^*(y,[je])\big).
+\]
+\end{main}
+
+The linear term integrates to zero by symmetry. It will be useful when the angular measure is concentrated on a small patch. The limit defining $\BB_e^*$ exists almost surely for each prescribed $e$ by~\cite[Theorem B]{Co}. Use integer $j$ and set the limit to zero on failure for a jointly measurable version. This convention suffices for any deterministic finite measure on directions by Fubini.
+
+\begin{figure}[!tb]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.86cm,>=Latex,font=\small]
+\draw[level] (0,0) ellipse(3.05 and 2.45);
+\fill[shell] (0,0) -- (16:3.05 and 2.45) arc(16:61:3.05 and 2.45)--cycle;
+\foreach \ang in {0,16,31,46,61,83,106,135,171,210,244,273,308,343}{
+  \pgfmathsetmacro{\phiang}{atan2(3.05*sin(\ang),2.45*cos(\ang))}
+  \draw[level!55] (0,0)--(\ang:3.05 and 2.45);
+  \draw[->,outward] (\ang:3.05 and 2.45)--++(\phiang:.61);
+}
+\fill (0,0)circle(1.7pt)node[below right]{$x$};
+\draw[very thick,inward] (16:3.05 and 2.45) arc(16:61:3.05 and 2.45);
+\node at (0,-3.62){directions of travel};
+\begin{scope}[xshift=7.1cm]
+\draw[level](0,0)circle(2.45);
+\foreach \ang in {0,16,31,46,61,83,106,135,171,210,244,273,308,343}{
+  \pgfmathsetmacro{\phiang}{atan2(3.05*sin(\ang),2.45*cos(\ang))}
+  \draw[->,outward] (0,0)--(\phiang:2.45);
+}
+\draw[very thick,inward](19.66:2.45)arc(19.66:66.01:2.45);
+\node at (0,-3.62){supporting normals};
+\end{scope}
+\end{tikzpicture}
+\caption{A section through the two parameter spaces. The mass of a patch on the left is measured by the area of its image on the right. This choice allows for curvature that varies greatly with direction.}
+\end{figure}
+
+\subsection{Two directions}
+
+For $v\in\ker g_e$ set $F_e(v)=\mu(e+v)-1$. Use the transverse bodies
+\begin{align}
+  s_e(r)&=A_e(r)/r,\qquad
+  S_e(r)=\{v\in\ker g_e:F_e(v)+F_e(-v)\le s_e(r)\},\nonumber\\
+  \W_e(r)&=r S_e(r),\qquad w_e(r)=\mathrm{vol}_m(\W_e(r)).\label{width}
+\end{align}
+A geodesic in direction $e$ over distance $r$ wanders by about $\W_e(r)$~\cite[Theorem B]{Lo}. Thus we use the following set of directions at distance $r$,
+\begin{equation}\label{cone}
+ \D_e(r,D)=\{f\in\Sigma:g_e(f)>0,\ f/g_e(f)-e\in D S_e(r)\},
+             \qquad \D_e(r)=\D_e(r,1).
+\end{equation}
+Fix a sufficiently large dyadic $r_0$. Unless specified otherwise, a sum or maximum over $r$ runs over $r_0,2r_0,\ldots$ Write
+\begin{equation}\label{split}
+ \rr(e,f)=\sup\big(\{r_0\}\cup\{r:f\in\D_e(r)\}\big).
+\end{equation}
+This is infinite precisely on the diagonal. Interchanging $e,f$ changes the value by at most a fixed factor.
+
+\begin{main}\label{cov}
+In dimension $d\ge2$ let $N,M\ge r_0$ and $k=\min(N,M,\rr(e,f))$. With the same starting point for the two times,
+\begin{equation}\label{two}
+ c A_e(k)^2-C\le
+ \Cov(F_N^e(0),F_M^f(0))\le C A_e(k)^2 .
+\end{equation}
+For $e\ne f$, putting $l=\rr(e,f)$, the covariance has a finite limit $K(e,f)$ as $\min(N,M)\to\infty$. For $N,M\ge l$ the error is at most
+\begin{equation}\label{tworate}
+                      C A_e(l)^2 (l/\min(N,M))^c .
+\end{equation}
+\end{main}
+
+In particular the bounds in~\eqref{two} match up to factors once $k$ is large. The additive error allows for changes of the nearest cluster sites. For equal directions the covariance is comparable to the variance of the shorter trip, even if the longer trip extends arbitrarily far beyond it.
+
+The scale~\eqref{split} comes from the branching picture in Gangopadhyay~\cite[\S1.2, Figure 2]{Ga}. That paper gives a conditional upper bound for long-range correlations in dimension two under hypotheses on curvature, fluctuations and concentration~\cite[Theorem 1.4 and \S7]{Ga}. We use the separation of the two regions of travel in the covariance estimate, here by revealing successive shells about the common start. For the reverse inequality we use the variation of the Busemann increments and exact stabilization for a cone of destinations.
+
+
+\subsection{Which averages converge?}
+
+Let $\lambda$ be a finite positive Borel measure on $\Sigma$ and define
+\begin{align}
+  Z_N^\lambda(x)&=\int_\Sigma F_N^e(x)\dd\lambda(e),\qquad
+  \BB^\lambda(x,y)=\int_\Sigma\BB_e^*(x,y)^\circ\dd\lambda(e),\nonumber\\
+  J_r(\lambda)&=\int_\Sigma A_e(r)^2\lambda(\D_e(r))\dd\lambda(e),
+       \qquad
+  \J_N(\lambda)=\lambda(\Sigma)^2+\sum_{r\le N}J_r(\lambda).\label{energy}
+\end{align}
+Allow $N=\infty$ in the energy. A stationary height for $\BB^\lambda$ means a random variable $U_\lambda(0)$ of the edge times whose translates satisfy
+\begin{equation}\label{coboundary}
+                 \BB^\lambda(x,y)=U_\lambda(x)-U_\lambda(y).
+\end{equation}
+This is the coboundary property. A centered square-integrable height, when it exists, is unique by ergodicity.
+
+\begin{main}\label{crit}
+In dimension $d\ge2$, for every $2\le p<\infty$,
+\begin{equation}\label{upper}
+ c\J_N(\lambda)\le\Var Z_N^\lambda(0)\le
+      \|Z_N^\lambda(0)\|_{L^p}^2\le C_p\J_N(\lambda),\qquad N\ge r_0 .
+\end{equation}
+The following are equivalent.
+\begin{enumerate}
+\item $\J_\infty(\lambda)<\infty$.
+\item $Z_N^\lambda(0)$ converges in $L^2$ as $N\to\infty$.
+\item $\BB^\lambda$ has a square-integrable stationary height.
+\item The family $\{\BB^\lambda(0,y):y\in\Z^d\}$ is tight.
+\item The family $\{Z_N^\lambda(0):N\ge r_0\}$ is tight.
+\end{enumerate}
+In this case the limit is the centered height. For some $c>0$ independent of $p$,
+\begin{equation}\label{rate}
+ \|Z_N^\lambda(0)-U_\lambda(0)\|_{L^p}^2
+   \le C_p\left(N^{-c}\lambda(\Sigma)^2+
+         \sum_r \min(1,(r/N)^c) J_r(\lambda)\right).
+\end{equation}
+The same bound holds for the squared $L^p$ error in approximating $U_\lambda(0)$ by its conditional expectation on the edges with midpoints within distance $N$ of zero.
+\end{main}
+
+The upper estimates and convergence when $\J_\infty(|\lambda|)<\infty$ extend to signed measures using total variation on the right. Sections~\ref{caps} and~\ref{distribution} apply the criterion to small patches and to the angular field as a distribution. For example, in dimension at least three, a measure on the normals of finite Riesz energy of order $2-\delta$, for some fixed $\delta>0$, suffices to obtain a height. Section~\ref{raw} treats other projections and the original times with a moment assumption.
+
+\paragraph{Context and inputs.}
+For Busemann functions in planar first-passage percolation see Hoffman~\cite{H} and Damron and Hanson~\cite{DH}. For their role as stationary cocycles see also Georgiou, Rassoul-Agha and Sepp\"al\"ainen~\cite{GRS} in directed models. The distinction here is that directional Busemann \emph{differences} are already stationary, whereas a single direction cannot have a square-integrable stationary \emph{height} by~\cite[Theorem C]{Co}. Averaging can give such a height.
+
+Our arguments rely on companion manuscripts, principally~\cite{By,Lo,Me,Co,Ra} for the first two estimates~\eqref{two} and~\eqref{upper}. The use of normal area in Theorem~\ref{normal} is related to~\cite[\S2]{X}. A strict saving in the comparison between variance and transverse widths~\cite[Theorem A]{Sk} is crucial when there are two transverse dimensions. The argument for angular correlations does not use a resampling decorrelation theorem.
+
+\section{Revealing edges near the start}\label{ball}
+
+We record uniform estimates for one field at a time. Constants can depend on the law, threshold and dimension. A negligible error at $L\ge2$ has probability at most $C_P L^{-P}$ for every prescribed fixed $P$. Constants in logarithmic bounds, denoted by $\Log(L)=C\log(2+L)^C$, can vary with $P$.
+
+\subsection{Comparing sections}
+
+By~\cite[Theorem A]{Lo} and~\cite[\S2]{Co} there are constants $\sigma,\eta>0$, $\beta<1$, such that for $n\ge r\ge r_0$,
+\begin{align}
+ c(n/r)^\sigma\le A_e(n)/A_e(r)&\le C(n/r)^\beta,\label{scale}\\
+ c(n/r)^\eta\W_e(r)\subset\W_e(n)
+                     &\subset C(n/r)^{1-\eta}\W_e(r).\label{nest}
+\end{align}
+Indeed $F_e(hv)/F_e(v)$ lies between $ch^{q_0}$ and $Ch^{p_0}$ for small $v\ne0$, $0<h\le1$ and some $1<p_0\le q_0<\infty$. The values at $v$ and $-v$ are comparable. Apply this to~\eqref{width}. In particular $S_e(n)\subset C(r/n)^\eta S_e(r)$. We may take the inradius of $\W_e(r)$ to be at least $cr^\eta$ and the outer radius at most $Cr^{1-\eta}$.
+
+Here and below we use the comparisons of~\cite[Lemma 6.1]{Ra} and~\cite[\S2]{X}. If two fixed enlargements of $\D_e(r)$ and $\D_f(r)$ intersect, then $A_e(r)\asymp A_f(r)$ and the two centered section bodies are comparable in common slope coordinates. In addition $f\in\D_e(r,C)$ and $e\in\D_f(r,C)$. To describe the coordinates, take a signed coordinate maximal at $e$ and write $e=(1,v)/\mu(1,v)$. The patch in slope space lies between
+\[
+ v+c L_v^{-1} S_e(r),\qquad v+C L_v^{-1} S_e(r),
+               \quad L_v b=(0,b)-g_e(0,b)e .
+\]
+This follows by dividing the vector $(1,v+b)$ by $g_e(1,v+b)$. The linear map $L_v$ and its inverse between the indicated spaces have bounded norms. The same description holds for fixed enlargements, in a slightly larger chart. The estimates for comparable shapes follow by evaluating the gaps above the two tangent planes in these coordinates, using the power comparison and the angular estimate~\cite[(3.7)]{Me} for the fluctuations.
+
+It follows that the two orders of the pair in~\eqref{split} give comparable lengths. Indeed $e\in\D_f(r,C)$ implies $e\in\D_f(cr)$ by~\eqref{nest} for sufficiently small fixed $c$, rounding down to a dyadic number when $cr\ge r_0$. For $r\le C\rr(e,f)$ we have
+\begin{equation}\label{compare}
+                       A_e(r)\asymp A_f(r).
+\end{equation}
+If $\rr(e,f)=r_0$ the bounded scales use the uniform bounds in~\cite{Lo}. In particular for $N\ge r_0$ the following comparison holds pointwise,
+\begin{equation}\label{kernel}
+  1+\sum_{r\le N}A_e(r)^2\Ind_{\{f\in\D_e(r)\}}
+                \asymp A_e(\min(N,\rr(e,f)))^2 .
+\end{equation}
+Use~\eqref{scale} to sum the upper bound. For the lower bound use a single scale a small fixed fraction of the minimum, by~\eqref{nest}, or the initial constant. This also proves comparability of the energies when a fixed positive dilation replaces the patches in~\eqref{energy}.
+
+At each scale we can partition $\Sigma$ into finitely many Borel cells $C_i$, with representatives $e_i$, so that
+\begin{equation}\label{cell}
+       C_i\subset\D_{e_i}(r,C),\qquad
+       C_i\subset\D_e(r,C')\quad(e\in C_i).
+\end{equation}
+For each fixed $D$ the intersection graph of the patches $\D_{e_i}(r,D)$ has bounded degree. Indeed start with a maximal disjoint family of $\D_{e_i}(r)$. The preceding comparisons give the covering by enlargements and bound the number of disjoint patches touching a prescribed enlargement after dilation, by volume. Assign the overlaps of the covering in a fixed order. The constants for any bounded initial range can be enlarged separately.
+
+\subsection{Projections}
+
+For a set of edges $D$ write $\Pj_D$ for conditional expectation given them. Let $B_R$ contain the edges with midpoints of Euclidean norm at most $R$, and write $\Pj_R=\Pj_{B_R}$. A resampling in $D$ replaces the data there by independent data of the same law, keeping all other times fixed. Use $\Delta_D Z=Z(X)-Z(X^D)$ for the resulting difference, with $X$ the original environment. Thus
+\begin{equation}\label{difference}
+  \Pj_D Z^\circ=\E[\Delta_D Z\mid X|_D],\qquad
+  \|Z-\Pj_{D^c} Z\|_p\le \|\Delta_D Z\|_p
+\end{equation}
+for $p\ge1$. We write $\|\cdot\|_p$ for the $L^p$ norm. For $D\subset D'$ also $\|\Delta_D Z\|_p\le2\|\Delta_{D'} Z\|_p$, by subtracting $\Pj_{(D')^c} Z$ before the change.
+
+We give details about moment bounds since the size of the trip can be arbitrarily large compared with the revealed ball. We use $F_N^e$ without argument at the origin.
+
+
+\begin{lemma}\label{edges}
+For a single edge $b$, let $d_b$ be its distance from the nearer of the two unprojected endpoints. Except on a set of exteriors of probability at most $C\exp(-c d_b^c)$, the projections are independent of the value assigned to $b$, up to null sets. For all $1\le p<\infty$,
+\begin{equation}\label{flip}
+                       \|\Delta_{\{b\}} F_N^e\|_p\le C_p .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the cluster bounds of~\cite[Lemma 2.1]{By}. A threshold projection can be determined to the stated accuracy by testing sites within distance $d_b/8$ of the endpoint for threshold connections to distance $d_b/4$. Membership depends on $b$ only through its threshold state. Condition separately on each state of positive probability. This proves the first assertion.
+
+We include the local comparison for~\eqref{flip} as in~\cite[\S7.1]{Ec}. For a large $u$, about each endpoint choose an auxiliary site at distance at most $10u$ from it and at least $5u$ from $b$. With failure probability at most $C\exp(-c u^c)$ we can find near this site, within distance $2u$, a site in the threshold clusters of both fields. Indeed take a portion reaching distance $u$ on a threshold path from a nearby threshold site in the first field. This portion avoids $b$ and meets the threshold cluster in the second field by the access estimate of~\cite{By}. The two projections near that endpoint are connected to the common site in the respective threshold clusters by at most $Cu$ steps, by the projection and chemical distance bounds, with the same accuracy.
+
+It remains to compare the times between the two common sites. In case of an increase the old minimizing path uses $b$. Its two finite arms going distance $u$ from $b$ have sites connected by a threshold path of length at most $Cu$ avoiding $b$, except with the stated error. For this test on the other edges condition $b$ to be above threshold if possible. The access and connection bounds then give the path avoiding $b$, uniformly for all such finite arms. This conditioning costs a constant. If all times are bounded by $B$, the increase for the common sites is at most $B$. Exchanging the fields handles decreases. Thus the absolute change has a stretched exponential tail uniformly, proving~\eqref{flip}.
+\end{proof}
+
+We recall a consequence of the localization estimates that will also be used for angular separation. In the frame of $e$ let
+\[
+  \pi_e x=x-g_e(x)e,\qquad
+  P_{e,r}(x)=|\pi_e x|_{\W_e(r)},\qquad
+  \Q_e(r)=\{x:|g_e(x)|\le r,\ P_{e,r}(x)\le1\}.
+\]
+The norm on the transverse space is the gauge of the indicated body. Depth is $g_e(x)$. Take $r_0\le r\le C N$ and a fixed $C_1$. With negligible exception at $2\le L\le r^{C_1}$, every geodesic of the projected trip at its visits to the ordinary annulus $c_1r\le |x|\le C_2r$ has
+\begin{equation}\label{tube}
+                 g_e(x)\ge c_2 r,\qquad P_{e,r}(x)\le\Log(L).
+\end{equation}
+The same position bound holds for all visits with depth between $c_1 r$ and $C_2 r$. We allow fixed changes in the positive constants for the two assertions. For the depth bound use~\cite[Lemma 2.2]{Co}, the uniform angular estimate for prefixes. It also bounds the number of steps up to these visits by $Cr$ except with negligible probability at $r$.
+
+For the position estimate use the descent on strips from~\cite[\S3]{Co}, as in~\cite[\S2.4]{Tr}. We specify how the uniformity in $N$ works. One can cut off trips after a fixed large power of $r$ steps, with negligible error at $r$, by~\cite[\S2.3]{Co}. The new direction can be kept within $r^{-3}$ of the original one for a trip requiring a cut. Trim to threshold sites and use the capped estimates on that polynomial ball. The strip coefficients for chord errors at distance $j$ geometric levels from the desired size $r$ can be bounded by $\Log(L)8^{\zeta j}$ with negligible exception at $L$, by summing their stretched exponential tails. With $\zeta$ small the descent gives the position bound at a fixed larger depth. Use the actual destination if the trip is shorter. The compact motion estimate of~\cite[Lemma 3.1]{Me} on this chord gives the full assertion. Moving endpoints by logarithmic distances is negligible in the frame at $r$. This argument uses uniform estimates on the possible chords and therefore works simultaneously for the paths. The cited sections of~\cite{Tr,Ec} are used only for the local estimates stated here, whose inputs are the geometric and cluster estimates.
+
+\begin{lemma}\label{block}
+For all $1\le p<\infty$, $R,N\ge r_0$ and $D\subset B_R$,
+\begin{equation}\label{cost}
+               \|\Delta_D F_N^e\|_p
+                 \le C_p A_e(\min(N,R)).
+\end{equation}
+If $R\ge C N$ with a sufficiently large fixed $C$, then
+\begin{equation}\label{tail}
+          \|F_N^e-\Pj_R F_N^e\|_p\le C_{p,P}R^{-P}
+                                   \qquad(P<\infty).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Theorem B of~\cite{Lo} gives $\|F_N^e\|_p\le C_p A_e(N)$. This suffices in~\eqref{cost} when $N\le C R$. For~\eqref{tail}, resampling the exterior leaves both projections and all relevant minima unchanged with negligible error at $R$. Indeed the projections are determined by local threshold tests, and in both ordinary fields the paths stay in the ball by the length bound of~\cite[\S2]{Co}. Apply H\"older's inequality and~\eqref{difference}.
+
+Let $N$ exceed a large constant times $R$. Change the whole ball $B_R$. The terminal projection is unchanged except with negligible probability at $R$. At depth $C_3R$ on the old path take a site of the threshold cluster common to the old and new fields, allowing logarithmic steps on either side. Use $C_3$ sufficiently large. To verify the choice, within logarithmic distance on the path there is a threshold site by~\cite[Lemma 2.1]{By}, with negligible exception at $R$ on the working ball. From this site a threshold path to a sufficiently large logarithmic distance avoids $B_R$. The site belongs also to the new threshold cluster by the access estimate in that field. The old suffix from this site never uses the changed edges with negligible exception at $R$, by the angular estimate for all sufficiently long prefixes of the trip. In detail the norm of the displacement after $j$ steps is at least $c j$ for all $j\ge R$, so one can take $C_3$ large and cover the whole suffix.
+
+Use~\eqref{tube} with $2\le L\le R$, in both fields and with the roles of the fields interchangeable. Except with negligible probability at $L$ the common site $y$ has $P_{e,R}(y)\le\Log(L)$. In each field the cost to that site from the corresponding start projection differs from $g_e(y)$ by at most $A_e(R)\Log(L)$. This holds simultaneously for the indicated threshold sites by the compact chord bound~\cite[Lemma 3.1]{Co}. Indeed in the notation of that lemma the deterministic excess above depth is at most $A_e(R)\Log(L)$ by the radial power bounds. One can use the cap on the polynomial ball, since the endpoints belong to the threshold cluster. Rerouting to the common site therefore costs at most $A_e(R)\Log(L)$ in absolute increase. Exchange fields for the other sign.
+
+To integrate these estimates take successive dyadic $L$ up to $R$. At the last exception use the crude $L^{2p}$ bound $C_p R^d$ obtained by changing the edges one at a time in~\eqref{flip}. This proves~\eqref{cost} for the whole ball, hence for its subsets by~\eqref{difference}.
+\end{proof}
+
+
+\section{How much of a distant time can be predicted?}\label{prediction}
+
+We compare two trips by changing all the data in a ball near the start. Far ahead use a third field, which agrees with both of them off that ball. The third field lets us obtain an exponent independent of the moment order.
+
+\begin{lemma}\label{stabilize}
+Suppose $N_1,N_2\ge n\ge R\ge r_0$, $e_1=e$ and $e_2\in\D_e(n,D_0)$ for fixed $D_0\ge1$. There is $c>0$ such that
+\begin{align}
+  \PP\big(\Delta_{B_R} F_{N_1}^{e_1}\ne
+                         \Delta_{B_R} F_{N_2}^{e_2}\big)
+                      &\le C (R/n)^c,\label{equality}\\
+   \|\Pj_R(F_{N_1}^{e_1}-F_{N_2}^{e_2})\|_p
+                      &\le C_p A_e(R)(R/n)^c,\quad 1\le p<\infty .
+                                                    \label{prate}
+\end{align}
+The same replacement is used in the two changes. The constants can depend on $D_0$.
+\end{lemma}
+
+\begin{proof}
+Put $L=n/R$. By Lemma~\ref{block} it suffices to take $L$ large. Use
+\[
+             q=R L^{1/3},\qquad v=R L^{2/3}.
+\]
+Denote the original field and the field with $B_R$ replaced by $X^1,X^2$. Make a third field $X^3$ with the same exterior and an independent filling in $B_R$. It is independent of the data of both other fields \emph{in} $B_R$. Write $z_i=[N_i e_i]$, $i=1,2$.
+
+We list the geometry needed up to negligible exceptions at $L$.
+\begin{enumerate}
+\item The projections of $z_1,z_2$ agree in all three fields. Write them as $z_i^*$. Their depths are at least $n/2$ and their slopes $\pi_e z_i^*/g_e(z_i^*)$ belong to $D_1 S_e(n)$ for fixed $D_1$. Indeed the threshold tests can be made locally at distance of order $N_i$, and the projection distances are logarithmic in $N_i$. This fits the slope bound even for $N_i\gg n$, since $S_e(n)$ has inradius at least $c n^{\eta-1}$.
+\item On a minimizing path from the start projection to either $z_i^*$ in each of $X^1,X^2$ we can take a point $y$ at depth $q$ up to a logarithmic error in $q$, with $y\in\Q_e(v)$ and $y$ on the threshold cluster of all three fields. Use~\eqref{tube} at size $q$ in the respective frames. At that size the two position bodies in common coordinates are comparable, and the difference of central slopes belongs to a fixed multiple of the slope body there. Thus the relevant part of each path lies in $\Log(L)\Q_e(q)\subset\Q_e(v)$ by~\eqref{nest}. For the choice of site use the threshold access argument of Lemma~\ref{block}. In taking the crossing one can use the whole portion between fixed fractions and multiples of $q$ in the path's own frame. Its depth in the $e$ frame crosses $q$ there by the position estimate.
+\item From any of these sites $y$ to either $z_i^*$ the times in all three fields agree. In fact all these paths avoid $B_R$. For the verification, allow every start within ordinary distance $Cq$ at depth at least $q/2$, using the position estimate of item 2 and the outer radius bound at $q$. The direction toward either destination makes a strictly positive angle away from the backward half-space, uniformly. By~\cite[Lemma 2.2]{Co}, for all prefixes of at least $c_1 q$ steps the displacement has positive depth, except with negligible probability at $q$. A union bound over the polynomial list of starts is allowed. Shorter prefixes cannot reach $B_R$ if $c_1$ is sufficiently small. Since the endpoints are identical, avoidance in the three fields gives equality.
+\end{enumerate}
+The scale $q$ dominates a power of $L$, so errors negligible at $q$ have the required accuracy.
+
+In the third field apply~\cite[Theorem D]{Co} with starting size $v$, destination size $n/2$ and a fixed multiplier containing the preceding cones. Except on an event $G^c$ of probability at most $C L^{-c_1}$, the difference
+\[
+                   T_3(y,z_1^*)-T_3(y,z_2^*)
+\]
+is the same for all the indicated starts. Here $G$ is the simultaneous conclusion in the third field, with no reference to the other two. Thus $G$ is independent of the two interiors.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.09cm,y=.79cm,font=\small]
+\draw[fill=shell,draw=level](0,0)ellipse(1.05 and 1.37);
+\draw[level,dashed](3,-2.14)--(3,2.14);
+\draw[level,dashed](-1.3,-1.92)rectangle(5.3,1.92);
+\draw[outward,very thick](0,.04)..controls(1.4,-.23)and(1.35,1.75)..(3,1.31)
+ ..controls(5.17,.73)and(5.18,-.78)..(6.7,.1)
+ ..controls(8.13,.91)and(8.79,1.91)..(10.6,1.72);
+\draw[inward,very thick](0,-.08)..controls(.7,-.7)and(1.86,-1.47)..(3,-1.03)
+ ..controls(5.2,-.18)and(5.45,-.54)..(6.7,.1)
+ ..controls(8,-.4)and(8.79,-1.92)..(10.6,-1.61);
+\foreach \x/\y in {0/0,3/1.31,3/-1.03,6.7/.1,10.6/1.72,10.6/-1.61}
+ \fill(\x,\y)circle(1.65pt);
+\node at (0,.8){$B_R$};
+\node at (3,-2.52){depth $q$};
+\node at (4.42,1.53){$\Q_e(v)$};
+\node[above]at(6.7,.21){$u$};
+\node[right]at(10.6,1.72){$z_1^*$};
+\node[right]at(10.6,-1.61){$z_2^*$};
+\end{tikzpicture}
+\caption{Only the data in the small ball differ. From the sites near depth $q$ onward, the third field gives the same costs as the first two. In that field all the relevant costs can be realized through one site $u$ by the cone estimate.}
+\end{figure}
+
+In field $j=1,2$ let $y_1,y_2$ be the sites on the trips to the respective destinations. The difference of the two raw times from the projected start lies between the differences from $y_1$ and $y_2$, by the triangle inequality and equality on the two paths. Both bounds equal the difference in the third field. The latter is independent of the choice of $y$ and therefore of $j$. This proves equality of the changes on $G$ outside the listed exceptions.
+
+Let $V$ be the difference of the two changes. It satisfies $\|V\|_{2p}\le C_p A_e(R)$ by Lemma~\ref{block} and~\eqref{compare}. For the exceptional event $G^c$, conditional Cauchy--Schwarz gives
+\[
+ \|\E[V\Ind_{G^c}\mid X^1|_{B_R}]\|_p
+                      \le \PP(G^c)^{1/2}\|V\|_{2p}
+\]
+for $p\ge2$ by independence of $G$ from the conditioning data. For all other exceptions apply ordinary H\"older and use their arbitrary accuracy. Equation~\eqref{difference} proves~\eqref{prate}. This also proves the estimate for smaller $p$.
+\end{proof}
+
+
+\subsection{The local limit}
+
+For any finite set of edges $D$ define
+\begin{equation}\label{V}
+           V_e(x;D)=\lim_{N\to\infty}\Pj_D F_N^e(x).
+\end{equation}
+This limit is in every finite $L^p$ by Lemma~\ref{stabilize}, taking a large ball about $x$ containing $D$ and conditioning again. The variables are consistent on nested sets of edges and covariant under translations. They are measurable in $e$, for example by taking the limit in $L^p$ along integer $N$. Put $V_{e,R}=V_e(0;B_R)$. Taking the limit in~\eqref{prate} gives
+\begin{equation}\label{vrate}
+  \|\Pj_R F_M^f-V_{e,R}\|_p\le C_p A_e(R)(R/n)^c
+   \quad(M\ge n\ge R,\ f\in\D_e(n,D_0)).
+\end{equation}
+
+\begin{lemma}\label{local}
+For all $x,y$ and finite $D$,
+\begin{equation}\label{VB}
+       V_e(x;D)-V_e(y;D)=\Pj_D\big(\BB_e^*(x,y)^\circ\big).
+\end{equation}
+For all $R$ sufficiently large,
+\begin{equation}\label{vn}
+       c A_e(R)\le\|V_{e,R}\|_2\le\|V_{e,R}\|_p
+                                     \le C_p A_e(R)\qquad(2\le p<\infty).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use a common destination $[Ne]$ for the two trips. For fixed $x$, the direction of $[Ne]-x$ is in $\D_e(N/2,C)$ eventually, by the inradius estimate and fixed $x$. This displacement is the exact endpoint of a trip in that direction at its $\mu$-length. Thus~\eqref{vrate} applies after translation and conditioning on $D$. The difference of the two uncentered times converges to $\BB_e^*(x,y)$ almost surely by~\cite[Theorem B]{Co} and is bounded in absolute value by $T^*(x,y)$, with all moments. This gives~\eqref{VB}. The upper bound in~\eqref{vn} follows from~\eqref{cost} and~\eqref{difference}.
+
+For the lower bound choose $y=[\epsilon R e]$ and $Z=\BB_e^*(0,y)^\circ$. By~\cite[Theorem C]{Co},
+\[
+                 c A_e(\epsilon R)\le\|Z\|_2\le\|Z\|_4
+                                      \le C A_e(\epsilon R).
+\]
+We show that resampling the exterior of $B_{R/2}$ leaves $Z$ unchanged with probability close to one. In each field use $z=[b R e]$ with a small fixed $b>0$. Both projected times to $z$ agree between the fields with negligible error at $R$, by choosing $b$ small in~\eqref{tail} and its path argument, with $\epsilon<b$. In each, their difference equals the Busemann increment except with probability at most $C(\epsilon/b)^c$ plus a negligible error at $R$. This is~\cite[Theorem D]{Co} with starting size $C_1\epsilon R$ and destination parameter $b R/2$, taking a sequence of further destinations in the same cone. The projections are in the required ranges except for negligible errors by~\eqref{nest}.
+
+By the fourth moment bound and~\eqref{difference}, choosing $\epsilon$ sufficiently small gives $\|\Pj_{R/2} Z\|_2\ge c A_e(\epsilon R)$. Apply~\eqref{VB}. Both terms on the left of that identity have norm at most $\|V_{e,R}\|_2$ by conditioning, since $B_{R/2}$ lies in the balls of radius $R$ about both starts. Finally $A_e(\epsilon R)\ge c_\epsilon A_e(R)$. This proves the lemma.
+\end{proof}
+
+\subsection{Paying for a change of projection}
+
+We will use positive correlation up to a bounded additive error. The following form also works when we reveal only part of the exterior.
+
+\begin{lemma}\label{mon}
+For any sets of edges $D\subset D'$ and two times $F=F_N^e$, $G=F_M^f$,
+\begin{equation}\label{almost}
+        \E[\Pj_{D'} F\,\Pj_{D'}G]\ge
+                         \E[\Pj_D F\,\Pj_D G]-C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Reveal the edges of $D'\setminus D$ one at a time. When $b$ is revealed, the increase in the scalar product is the expected product of the two martingale differences. It equals
+\[
+  \frac12\E\Big[(F(X^u)-F(X^{u'}))(G(Y^u)-G(Y^{u'}))\Big].
+\]
+Here the fields share the data revealed before $b$, their other entries apart from $b$ are completed independently, and $u,u'$ are independent samples on $b$ used in both fields. This is the two-copy formula for a conditional covariance. With both pairs of projections fixed under the change, each time is monotone, so the product is nonnegative. By Lemma~\ref{edges} and the fourth moment bound there, the expected negative part is at most
+\[
+    C\exp(-c\,\dist(b,\{0,[Ne],[Mf]\})^c).
+\]
+These errors sum to a constant. For an infinite list take limits in $L^2$.
+\end{proof}
+
+\begin{proposition}\label{lower}
+For $R,N,M$ sufficiently large put $k=\min(R,N,M,\rr(e,f))$. Then
+\begin{equation}\label{predlower}
+        \E[\Pj_R F_N^e\,\Pj_R F_M^f]\ge c A_e(k)^2-C .
+\end{equation}
+The same holds for $R=\infty$ with $\Pj_\infty$ the identity.
+\end{proposition}
+\begin{proof}
+We may assume $k$ large by Lemma~\ref{mon} with $D$ empty. We have $f\in\D_e(k,C)$ by~\eqref{nest}. Reveal first $B_{\epsilon k}$, where $\epsilon$ is small and fixed. Both projections on these data are within $C\epsilon^c A_e(\epsilon k)$ in $L^2$ of $V_{e,\epsilon k}$ by~\eqref{vrate}. Choose $\epsilon$ using~\eqref{vn}. The scalar product is then at least $c A_e(\epsilon k)^2\ge c' A_e(k)^2$. Apply~\eqref{almost} to reveal the remaining edges.
+\end{proof}
+
+We will also need a fixed positive lower bound for the variance of a positive mixture, independent of the size of the constant in~\eqref{predlower}.
+
+\begin{lemma}\label{small}
+For some fixed $R_0$, every finite positive measure $\lambda$ and $R,N\ge R_0$,
+\[
+                 \|\Pj_R Z_N^\lambda(0)\|_2\ge c\lambda(\Sigma).
+\]
+\end{lemma}
+\begin{proof}
+Consider two local patterns of positive probability. If there are two distinct finite support points, choose disjoint bounded intervals of positive mass with a positive gap, both below $B$. In the first pattern put all edges incident to zero in the lower interval and in the second put them in the higher interval. Couple the exteriors identically. Threshold connectivity is the same, so the time cannot decrease. With fixed positive probability zero belongs to the threshold cluster. Then all its neighbors do as well, so the projection of a distant site cannot equal zero. Every path from zero uses an incident edge and the time increases by at least the fixed gap.
+
+If there is just one finite value, it is $a>0$ and the other value is infinity by~\eqref{law}. Use a unit square with vertices $0,u,v,y$ in cyclic order. Open the chain $0,u,v,y$ and close all other incident edges of $0,u,v$ except for the side $0,y$. Use this side open in the first pattern and closed in the second. Threshold connectivity is unchanged and the time cannot decrease. With fixed positive probability $y$ connects to the whole boundary of a fixed cube about zero containing the square in its interior, and to infinity outside. Indeed the connections can be prescribed by finitely many open edges avoiding $0,u,v$, then one uses supercriticality off this finite cube. Equivalently, almost surely some boundary vertex has a connection to infinity without using the interior, and opening all boundary edges connects these possibilities. On this event the projection of any sufficiently distant site is outside the chain, by comparison to a boundary site. Every trip from zero costs $2a$ more in the second pattern.
+
+The two conditional means of $Z_N^\lambda(0)$ therefore differ by at least $c\lambda(\Sigma)$. Both patterns are measurable in a fixed ball. Cauchy--Schwarz gives the bound.
+\end{proof}
+
+
+\section{Separating the directions}\label{shells}
+
+Write $D_r=\Pj_r-\Pj_{r/2}$ at dyadic $r>r_0$, and $D_{r_0}=\Pj_{r_0}$ on centered variables. Let
+\[
+             d_r^e(N)=D_r F_N^e,\qquad
+             d_r^e(\infty)=\lim_{N\to\infty}d_r^e(N).
+\]
+The limit is defined shell by shell by~\eqref{V}. We have
+\begin{align}
+  \|d_r^e(N)\|_p&\le C_p A_e(r),\label{one}\\
+  \|d_r^e(N)-d_r^e(\infty)\|_p
+             &\le C_p A_e(r)\min(1,(r/N)^c).\label{oneerr}
+\end{align}
+Use Lemma~\ref{block} and~\eqref{vrate}. Furthermore for $r\ge C N$, $N<\infty$, the bound in~\eqref{one} can be replaced by $C_{p,P}r^{-P}$ by~\eqref{tail}.
+
+\subsection{Localizing the information in a shell}
+
+For dyadic $r_0\le t\le r$ define the tube $\tub_{e,r,t}$ in $B_r\setminus B_{r/2}$ to consist of edges with midpoint $z$ satisfying
+\[
+                         z/\mu(z)\in \D_e(t).
+\]
+At $t=r_0$ use the whole shell, and for $r=t=r_0$ use $B_{r_0}$. This last convention avoids any need for localization at bounded scales. Write
+\[
+ d_{r,t}^e(N)=\E[d_r^e(N)\mid
+           X|_{B_{r/2}},X|_{\tub_{e,r,t}}],
+\]
+with only the second set of data for $r=r_0$.
+
+\begin{lemma}\label{tuber}
+For every $1\le p<\infty$, $P<\infty$, uniformly in $N$ including infinity,
+\begin{equation}\label{loss}
+        \|d_r^e(N)-d_{r,t}^e(N)\|_p
+                       \le C_{p,P} A_e(r)(t/r)^P .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use a finite $N$ first. We may assume $L=r/t$ large by~\eqref{one}, and $r\le C N$ by~\eqref{tail}. Change the shell edges off the tube. In both fields all visits of optimizing paths in the shell have slopes in $\D_e(t)$ except with negligible probability at $L$. Indeed~\eqref{tube} puts the slopes in $\Log(L) S_e(r)$ in transverse coordinates. By~\eqref{nest} this is inside $\tfrac12 S_e(t)$ for large $L$. The slack in the inclusion absorbs a bounded shift of the position, since $r S_e(r)$ has inradius growing by a power.
+
+Both projections are unchanged with the same accuracy. This is immediate from the local tests near zero and, if $N$ is large compared to $r$, near the destination as well. If $N\asymp r$, the projection tests at the destination can be taken in a logarithmic ball at $r$ with negligible error at $r$. Its intersection with the shell is inside the tube by the inradius estimate. Thus except with negligible probability at $L$ the change has zero effect. Apply~\eqref{cost} with exponent $2p$ and H\"older. Conditioning the difference on $B_r$ gives precisely the difference in~\eqref{loss}, since the changed coordinates have been integrated out. Pass to the limit for $N=\infty$.
+\end{proof}
+
+\subsection{Proof of the angular covariance estimate}
+
+Let $l=\rr(e,f)$. For any $P<\infty$,
+\begin{equation}\label{pair}
+ |\E[d_r^e(N)d_r^f(M)]|
+            \le C_P A_e(r) A_f(r)\min(1,(l/r)^P).
+\end{equation}
+For $r$ at most a fixed multiple of $l$ use Cauchy--Schwarz. For $r$ larger take $t$ a sufficiently large fixed dyadic multiple of $l$. The tubes in Lemma~\ref{tuber} are disjoint by Section~\ref{ball}, since intersection would imply $\rr(e,f)\ge ct$. Conditional on the data in $B_{r/2}$, the localized variables are independent and centered. Apply~\eqref{loss} and~\eqref{one}. This proves~\eqref{pair}.
+
+\begin{proof}[Proof of Theorem~\ref{cov}]
+The covariance is the sum of the shell scalar products by orthogonality. For $r\le k$ they sum in absolute value to at most $C A_e(k)^2$ by~\eqref{compare} and~\eqref{scale}. Terms with $r>C\min(N,M)$ are summably small by~\eqref{tail}. If $k=l$ the terms above $l$ sum to at most $C A_e(l)^2$ by~\eqref{pair}, with $P>2\beta$, using~\eqref{compare} at $l$. In the other case the remaining terms are at comparable lengths and satisfy the same upper bound with $k$ in place of $l$. Together with Proposition~\ref{lower} this proves~\eqref{two}.
+
+If $l$ is finite, define $K(e,f)$ by the sum of the shell products with both parameters infinite. With $n=\min(N,M)\ge l$ use~\eqref{oneerr} and~\eqref{one} on the terms with $r\le l$. For $r>l$ use the smaller of the error bound from~\eqref{oneerr} and twice the bound in~\eqref{pair}. Bounding this minimum by the geometric mean gives a summable series with bound $C A_e(l)^2(l/n)^{c/2}$ by taking $P$ sufficiently large. This proves~\eqref{tworate} with an adjusted exponent.
+\end{proof}
+
+\section{A moment estimate for the average}\label{moments}
+
+An estimate of the covariance alone would give the second moment. To bound all the moments we use conditional independence across groups of directions. In a shell at radius $r$ we first restrict the data to tubes of angular size at $r$, then enlarge the tubes by successive changes $t\mapsto t/2$. This gives a sum whose terms cost less than any power of $t/r$ as the tubes grow.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.93cm,>=Latex,font=\small]
+\foreach \x/\ang/\lab in {0/6/r,6.8/11/{r/2}}{
+\begin{scope}[xshift=\x cm]
+\fill[shell](0,0) circle(1.34);
+\draw[level](0,0)circle(1.34);
+\draw[level](0,0)circle(2.68);
+\foreach \a/\col in {35/outward,145/inward,245/outward,288/inward}{
+\pgfmathsetmacro{\b}{\a-\ang}
+\pgfmathsetmacro{\c}{\a+\ang}
+\filldraw[draw=\col,fill=\col!17](\b:1.34)--(\b:2.68)arc(\b:\c:2.68)--(\c:1.34)arc(\c:\b:1.34);
+\draw[->,\col](0,0)--(\a:2.68);
+}
+\node at (0,-3.14){$t=\lab$};
+\end{scope}}
+\end{tikzpicture}
+\caption{Reveal the inner ball first. Within the new shell we can use different amounts of data for each direction. Nonintersecting regions give independent variables conditionally on the entire inner ball.}
+\end{figure}
+
+For a finite measure $\lambda$ put
+\[
+      J'_r(\lambda)=J_r(\lambda)+\Ind_{\{r=r_0\}}\lambda(\Sigma)^2 .
+\]
+We use the following elementary martingale bound for centered, real martingale differences $Y_i$ and $2\le p<\infty$,
+\begin{equation}\label{mart}
+           \left\|\sum_i Y_i\right\|_p^2
+                         \le (p-1)\sum_i\|Y_i\|_p^2 .
+\end{equation}
+Indeed, for $X$ the preceding sum and $Y$ the next difference, $u\mapsto \|X+uY\|_p^2$ has derivative zero at zero. Its second derivative is at most $2(p-1)\|Y\|_p^2$ by differentiation, dropping a nonpositive term and applying H\"older. One may add a positive constant inside the $2/p$ power and pass to zero. Integrate and iterate. In particular~\eqref{mart} applies to a conditionally independent centered list, by starting with the conditioning data.
+
+\begin{lemma}\label{mshell}
+Let $b_r^e$ be one of
+\[
+        d_r^e(N),\quad d_r^e(\infty),\quad d_r^e(N)-d_r^e(\infty).
+\]
+In the first two cases put $\tau_r=1$ and in the last put $\tau_r=\min(1,(r/N)^c)$ with $c$ from~\eqref{oneerr}. For every $Q<\infty$ positive and $2\le p<\infty$,
+\begin{equation}\label{ms}
+    \left\|\int b_r^e\dd\lambda(e)\right\|_p^2
+               \le C_{p,Q}\tau_r \sum_{u\le r}(u/r)^Q J'_u(\lambda).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the conditional expectations $b_{r,t}^e$ with the data of Lemma~\ref{tuber}. For $t=r$ take $Y_t^e=b_{r,r}^e$, and for successively smaller dyadic $t$ take $Y_t^e=b_{r,t}^e-b_{r,2t}^e$. Their sum is $b_r^e$. By~\eqref{one}, \eqref{oneerr} and~\eqref{loss}, for every fixed $P$,
+\begin{equation}\label{piece}
+                 \|Y_t^e\|_p\le C_{p,P}\tau_r^{1/2}
+                                     (t/r)^P A_e(r).
+\end{equation}
+Here we take the geometric mean of the bound with $\tau_r$ and a tube bound with exponent $2P$. Each variable is centered given the data in $B_{r/2}$, or centered unconditionally at the first scale. Its data in the new shell lie in the two tubes associated to $t,2t$, or just the first one for $t=r$.
+
+For $t>r_0$ use the partition at $t$ of~\eqref{cell}. Within a cell the union of the two kinds of tube lies within a patch $\D_{e_i}(t,D)$ in direction, with $D$ fixed by~\eqref{nest} and comparability. Color the cells with a bounded number of colors so those patches are disjoint within each color, by the degree bound. Integrate over each cell first, then apply~\eqref{mart} to one color at a time given the inner ball. The conditioning here is on a finite set of edge variables. The integrals are measurable since there are only finitely many possible subsets of the shell, with Borel tests on $e$.
+
+By~\eqref{scale} and~\eqref{compare} the square of the resulting norm is bounded by
+\[
+ C_{p,P}\tau_r (t/r)^{2P-2\beta}
+                      \sum_i A_{e_i}(t)^2\lambda(C_i)^2 .
+\]
+For $u$ a sufficiently small fixed dyadic fraction of $t$, each cell lies in $\D_e(u)$ for every one of its members $e$. Thus the sum is at most $C J'_u(\lambda)$. When that fraction would be less than $r_0$, take $u=r_0$ and use the mass term. This also covers $t=r_0$, treating all directions as a single cell, and all bounded scales. Sum the norms over $t$ by Cauchy--Schwarz with a geometric weight, using $P$ sufficiently large given $Q$. This gives~\eqref{ms}.
+\end{proof}
+
+
+\subsection{Taking limits}
+
+\begin{proof}[First implications in Theorem~\ref{crit}]
+Apply~\eqref{mart} to the shell differences integrated against $\lambda$. For $Z_N^\lambda$ use Lemma~\ref{mshell} up to radius $C N$ and~\eqref{tail} beyond that. Summing first over $r\ge u$ gives the upper bound in~\eqref{upper}, since $\J_{C N}\le C'\J_N$ by~\eqref{kernel}. The lower bound follows by integrating~\eqref{two} and using~\eqref{kernel}. This gives $c\J_N-C\lambda(\Sigma)^2$. Take a small positive multiple of this inequality and a complementary multiple of Lemma~\ref{small} squared to absorb the subtraction, taking $r_0$ sufficiently large.
+
+Suppose $\J_\infty(\lambda)<\infty$. The formula
+\begin{equation}\label{construct}
+                U_\lambda(0)=\sum_r\int d_r^e(\infty)\dd\lambda(e)
+\end{equation}
+defines a centered variable in every finite $L^p$ by~\eqref{ms} and~\eqref{mart}, applied also on tails of the sum. Let $U_\lambda(x)$ be its translates. Apply the same estimates to $d_r^e(N)-d_r^e(\infty)$. For $Q>c$,
+\[
+      \sum_{r\ge u}\min(1,(r/N)^c)(u/r)^Q
+                         \le C\min(1,(u/N)^c).
+\]
+This proves~\eqref{rate}, whose right side tends to zero by summability. The same proof with only $r>N$ gives the bound on the error of conditioning $U_\lambda(0)$ on a ball. For intervening radii use twice the bound for the preceding dyadic one by contraction. These upper estimates work for signed measures as stated, using $|\lambda|$ in~\eqref{piece} and the cell estimates. Conversely convergence in $L^2$ implies bounded variance, hence finite energy by~\eqref{upper}.
+
+For any finite $D$ we have
+\begin{equation}\label{condition}
+             \Pj_D U_\lambda(x)=\int V_e(x;D)\dd\lambda(e)
+\end{equation}
+by~\eqref{construct} and consistency of the projections. Indeed condition first on a ball about $x$ containing $D$. Equation~\eqref{VB} gives~\eqref{coboundary} after exhausting the edges.
+
+A square-integrable stationary height makes the increments tight, by the triangle inequality and stationarity. Tightness of the passage-time averages is equivalent to boundedness of their variances here, by~\eqref{upper} at $p=4$ and the second moment inequality applied to their squares. It remains to deduce finite energy just from tightness of the increments.
+\end{proof}
+
+\subsection{Tightness of the increments}
+
+We need a bound on the change caused by replacing a whole ball. This includes effects depending jointly on the ball and remote edges. It need not agree with the change in the conditional expectation.
+
+\begin{lemma}\label{fullchange}
+For dyadic $R\ge r_0$ and $2\le p<\infty$ the following limit exists in $L^p$ on the space with a fresh filling of $B_R$,
+\begin{equation}\label{W}
+           W_R^\lambda=\lim_{N\to\infty}\Delta_{B_R} Z_N^\lambda(0).
+\end{equation}
+It satisfies
+\begin{equation}\label{WN}
+         c\J_R(\lambda)\le\|W_R^\lambda\|_2^2
+             \le\|W_R^\lambda\|_p^2\le C_p\J_R(\lambda).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed $R$, Lemmas~\ref{block} and~\ref{stabilize} give the Cauchy criterion in $L^p$ for each direction by~\eqref{equality} and H\"older, uniformly in direction. Integrate to get~\eqref{W}. Conditioning~\eqref{W} on the original data in $B_R$ gives $\int V_{e,R}\dd\lambda(e)$ by~\eqref{difference}. The lower bound follows from Proposition~\ref{lower} and Lemma~\ref{small} by taking $N=M\to\infty$ and absorbing the mass term as before.
+
+For the upper bound we prove the estimate uniformly for $N\ge R$. The change of $\Pj_R Z_N^\lambda(0)$ costs at most $C_p\J_R^{1/2}$ in $L^p$ by~\eqref{ms} and~\eqref{mart} up to $R$. For each shell $r>R$ we have for some $c_p>0$
+\begin{equation}\label{changehigh}
+         \|\Delta_{B_R} d_r^e(N)\|_p
+                  \le C_p A_e(R)(R/r)^{c_p}.
+\end{equation}
+In fact the left side is at most twice $\|\Delta_{B_R} F_N^e\|_p$ by conditioning on each of $B_r,B_{r/2}$ with the fresh data in $B_R$ adjoined. This suffices at bounded ratios. For $r/R$ large the shell for the trip of length $n=\sqrt{Rr}$ has norm negligible at $r$ by~\eqref{tail}, as does the shell for any shorter trip. If $N\ge n$, subtract the shell at length $n$ and use the same conditional comparison with $\Delta_{B_R}(F_N^e-F_n^e)$. By~\eqref{equality} this vanishes except with probability at most $C(R/r)^{c/2}$. Apply~\eqref{cost} with $2p$ and H\"older to get~\eqref{changehigh}.
+
+Now localize $\Delta_{B_R} d_r^e(N)$ in its shell as in Lemma~\ref{mshell}, starting at $t=R$ instead of $r$. Condition on both interiors in $B_R$ and all the remaining data in $B_{r/2}$. The localized variables in the new shell are still conditionally centered. For the first term use~\eqref{changehigh}. For the differences going from $2t$ to $t\le R/2$ use twice the error estimate~\eqref{loss} for each tube, since only data in the inner ball were changed. For every $P$ this gives
+\[
+  C_{p,P} A_e(r)(t/r)^{P+\beta+c_p}
+       \le C'_{p,P} A_e(R)(R/r)^{c_p}(t/R)^P .
+\]
+Thus the proof of~\eqref{ms}, with cell sizes starting at $R$ and the common factor $(R/r)^{c_p}$, gives
+\[
+ \left\|\int\Delta_{B_R} d_r^e(N)\dd\lambda(e)\right\|_p
+                   \le C_p(R/r)^{c_p}\J_R(\lambda)^{1/2}.
+\]
+The right sides sum geometrically over $r>R$. This proves~\eqref{WN}.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{crit}]
+For fixed $R$,
+\begin{equation}\label{vanish}
+     \Delta_{B_R}\BB^\lambda(0,y)\longrightarrow W_R^\lambda
+                              \quad\text{in } L^2,\qquad |y|\to\infty .
+\end{equation}
+Use a common destination $[Ne]$ and let $N\to\infty$ first. The differences converge in $L^2$ in each field by stabilization and domination by $T^*(0,y)$ in that field. The changes from the first start give~\eqref{W}. For the other start, the projection errors upon changing $B_R$ are negligible as both endpoints recede, by Lemma~\ref{edges} on a fixed list. A strict change of time with fixed projections requires a geodesic visiting $B_R$ in one of the fields. The probability of this tends to zero by~\cite[Theorem A]{Me}. In fact the events of a geodesic through a fixed site with both ends outside a growing ball decrease to a null event by compactness of paths and absence of doubly infinite geodesics. The fourth moment of the change is bounded in terms of $R$ by~\eqref{flip}. These bounds are uniform in direction, proving~\eqref{vanish}.
+
+If $\{\BB^\lambda(0,y)\}_y$ is tight, its changes under all the resamplings are tight uniformly in $y,R$, since the two marginal laws agree. Their limits $W_R^\lambda$ must be tight uniformly in $R$. But by~\eqref{WN} at $p=4$,
+\[
+                 \PP(|W_R^\lambda|\ge c\sqrt{\J_R(\lambda)})\ge c'
+\]
+with positive constants independent of $R$, by Cauchy--Schwarz. This proves $\J_\infty(\lambda)<\infty$. In particular allowing a stationary height without any integrability assumption cannot enlarge the class of positive measures in the theorem.
+\end{proof}
+
+\section{Integrating in the normal coordinates}\label{caps}
+
+Assume $d\ge3$. The image of $\D_e(r)$ on the sphere of normals has area comparable to $A_e(r)^m/w_e(r)$, and its diameter times $A_e(r)$ decreases at least as a power of $r$. We give the estimates and their consequences.
+
+\subsection{The gain in two transverse dimensions}
+
+For a symmetric body $S$ in a Euclidean space use $S^\circ$ here to denote its polar. The meaning will be clear from the argument. By~\cite[\S2]{X}, uniformly for each fixed $D>0$,
+\begin{align}
+  \vs(\D_e(r,D))&\asymp_D A_e(r)^m/w_e(r),\label{dual}\\
+  \diam\omega(\D_e(r,D))&\le C_D A_e(r)/\mathrm{inrad}(\W_e(r)).
+                                                         \label{dualdiam}
+\end{align}
+In fact the image in gradient coordinates of the slope chart in Section~\ref{ball} is comparable to a translate of $s_e(r)(L_v^{-1}S_e(r))^\circ$. For the upper inclusion test the support at any point of the section on translations of the section, using the bound on the gap above the support at the center. For the lower one, minimize the gap above that support minus a small linear form on the section. The minimum is interior by the radial bounds. Passing from the gradients of the slope chart to unit normals is bi-Lipschitz there. Indeed the missing component of the supporting form is a Lipschitz function of the other components by comparing the supports at the two points. Radial projection on the boundary of the dual unit ball is bi-Lipschitz by norm comparison. The polar volume is comparable to the reciprocal volume by a basis of maximal determinant. These arguments also give an inner ball in the normal image of radius $c_D A_e(r)/\mathrm{outrad}(\W_e(r))$ about $\omega(e)$.
+
+The input specific to $m\ge2$ is~\cite[Theorem A]{Sk}, which gives some $\delta>0$ with
+\begin{equation}\label{skein}
+ \W_e(u)\subset C (u/r)^\delta
+                   (A_e(u)/A_e(r))^2 \W_e(r)
+                                      \qquad(r\ge u\ge r_0).
+\end{equation}
+It gives two useful savings. First, by~\eqref{dualdiam} and~\eqref{skein} with $u=r_0$,
+\begin{equation}\label{diam}
+           A_e(r)\diam\omega(\D_e(r,D))\le C_D r^{-\delta}.
+\end{equation}
+Second, for $r\ge u$ the area comparison gives
+\begin{equation}\label{saving}
+ \frac{A_e(r)^2\vs(\D_e(r,D))}
+      {A_e(u)^2\vs(\D_e(u))}
+ \le C_D (u/r)^{m\delta}
+          (A_e(u)/A_e(r))^{m-2}\le C'_D (u/r)^{m\delta}.
+\end{equation}
+This is the step using two transverse dimensions. When $m=2$, the powers of the fluctuation sizes cancel exactly.
+
+\begin{proof}[Proof of Theorem~\ref{normal}]
+By~\eqref{saving} we have $J_r(\vs)\le Cr^{-m\delta}$. Theorem~\ref{crit} gives~\eqref{normalrate} and~\eqref{station}, using the mean of the Busemann increment from~\cite[Theorem C]{Co}. The rate is a positive power, with the same exponent for all $p$ since the exponent in~\eqref{rate} is independent of $p$. The lower bound in~\eqref{upper} gives positive variance. These arguments also give the rate for a finite measure with bounded density relative to $\vs$, with constants allowed to depend on the bound.
+
+For completeness, the almost sure conclusion for real $N$ requires control between integers. On $[j,j+1]$ each rounded displacement has at most $C$ jumps, with a bounded factor to allow tie points. Count them with their $\vs$ masses, giving a deterministic measure on that interval of total mass at most $C$. Partition it into at most $C j^{D}$ open intervals with mass at most $j^{-D}$ in each and a comparable number of singletons, by cutting at successive quantiles and retaining endpoints separately. Take one deterministic representative in every piece. Here $D$ is a fixed sufficiently large number.
+
+For all $|x|\le(j+1)^K$ the projected passage times to all possible endpoints in the interval are bounded by $j^2$ eventually almost surely, by the moment bounds of~\cite{Lo}, a polynomial union bound and Borel--Cantelli. Their means are bounded by $Cj$. Within each open interval only directions of mass at most $j^{-D}$ can change the rounded site, so the centered average varies by at most $C j^{2-D}$ there. At the representatives use~\eqref{normalrate} and Markov's inequality with $p$ large after $D,K$. The probability that the error ever exceeds $\tfrac12(j+1)^{-c/2}$ at these sites and representatives is summable in $j$. This proves the almost sure bound, taking $D>3+c$. One may intersect over integer $K$.
+\end{proof}
+
+\subsection{Small patches and a test at a single direction}
+
+For $u\ge r_0$ dyadic and a prescribed $e$, let $\lambda_u$ be $\vs$ restricted to $\D_e(u)$ and normalized to have mass one. These are averages on successively smaller patches about $e$.
+
+\begin{main}\label{patches}
+For every $e$,
+\begin{equation}\label{patch}
+   \|U_{\lambda_u}(0)\|_2\asymp A_e(u),\qquad
+   \|Z_N^{\lambda_u}(0)-U_{\lambda_u}(0)\|_p
+             \le C_p A_e(u)(u/N)^c\qquad(N\ge u,\ 2\le p<\infty).
+\end{equation}
+For a mixture $\lambda=\sum_u p_u\lambda_u$, $p_u\ge0$, $\sum p_u=1$,
+\begin{equation}\label{mixture}
+          \J_\infty(\lambda)\asymp
+                   \sum_r A_e(r)^2\left(\sum_{u\ge r}p_u\right)^2 .
+\end{equation}
+The constants in the comparisons are uniform in the center and the weights.
+\end{main}
+\begin{proof}
+For $f$ in the patch at $u$ use~\eqref{compare} for smaller scales and~\eqref{saving} for larger ones. This gives
+\[
+  J_r(\lambda_u)\le C A_e(u)^2
+   \begin{cases}
+     (r/u)^{2\sigma} & r\le u,\\
+     (u/r)^{m\delta} & r\ge u .
+   \end{cases}
+\]
+Indeed $\vs(\D_f(u))\asymp\vs(\D_e(u))$ by comparability of both the widths and the costs. For $r$ a small fixed fraction of $u$ every pair of directions in the patch contributes, by the nesting estimate. This gives a matching lower bound for the sum, using the mass term for bounded $u$. Apply~\eqref{upper} and~\eqref{rate}, reducing $c$ as necessary, to get~\eqref{patch}.
+
+To see~\eqref{mixture}, fix $u\le v$. The integral of the kernel~\eqref{kernel} for $N=\infty$ against $\lambda_u$ and $\lambda_v$ is comparable to $A_e(u)^2$. For the lower bound both patches lie in a fixed enlargement at $u$, so again use a small fixed fraction of $u$. For the upper bound we can in fact fix an arbitrary direction $f$ in the other variable. By symmetry up to constants of~\eqref{kernel} it suffices to bound
+\[
+                   1+\sum_r A_f(r)^2\lambda_u(\D_f(r)).
+\]
+For $r\le u$ with nonempty intersection use comparability at $r$ and sum by~\eqref{scale}. For $r>u$ with nonempty intersection we have comparability at $u$, including the two patch areas. Use $\lambda_u(\D_f(r))\le\vs(\D_f(r))/\vs(\D_e(u))$ and sum by~\eqref{saving}. This gives the stated upper bound. Finally $A_e(\min(u,v))^2\asymp\sum_{r\le\min(u,v)} A_e(r)^2$. Integrate against the two weights and interchange sums.
+\end{proof}
+
+In particular the infimum of $\gamma>0$ for which weights proportional to $u^{-\gamma}$ give a square-integrable height is the upper fluctuation exponent
+\[
+                  \chi_+(e)=\limsup_{r\to\infty}
+                              \frac{\log A_e(r)}{\log r}.
+\]
+This test uses the sections~\eqref{width}. Here is a version that uses ordinary distance on the sphere of normals instead.
+
+\begin{corollary}\label{cusp}
+Suppose at the one direction $e$,
+\begin{equation}\label{quad}
+               F_e(v)\asymp |v|^2
+                           \quad(v\in\ker g_e,\ |v|\ll1).
+\end{equation}
+For $0<\alpha<m$ let $\lambda$ be the image on $\Sigma$ of the measure
+$|\theta-\omega(e)|^{\alpha-m}\dd\theta$ in unit normal coordinates, where $\dd\theta$ denotes normalized surface measure. The height exists in $L^2$ precisely when
+\begin{equation}\label{series}
+             \sum_r A_e(r)^2(A_e(r)/r)^\alpha<\infty .
+\end{equation}
+The infimum of such $\alpha$ is $2\chi_+(e)/(1-\chi_+(e))$.
+\end{corollary}
+\begin{proof}
+Write $b_r=\sqrt{A_e(r)/r}$. Under~\eqref{quad} the normal image of $\D_e(r)$ contains and is contained in spherical balls about $\omega(e)$ of radii $c b_r,C b_r$, by the polar calculation. The density of the sum $\sum_r b_r^\alpha\lambda_r$ is comparable to $|\theta-\omega(e)|^{\alpha-m}$ near the center. Indeed at distance $b$ sum the terms $b_r^{\alpha-m}$ with $b_r\ge C' b$ for a lower bound and $b_r\ge c' b$ for an upper bound. By~\eqref{scale}, $b_r$ decreases between two powers of the length ratio, with bounded changes on doubling. The sums are therefore comparable to $b^{\alpha-m}$ for small $b$. Away from the center one can add $\vs$ to the sum to get comparability everywhere. The addition has finite energy and bounded cross term by~\eqref{saving}. The tails of the weights are comparable to $b_r^\alpha$. Now use~\eqref{mixture} and Theorem~\ref{crit}.
+
+The threshold follows by taking logarithms in the summands of~\eqref{series} and using dyadic $r$ for the limsup by~\eqref{scale}. It is less than $m$ by~\eqref{skein} and~\eqref{quad}, which give $\chi_+(e)<1/3$.
+\end{proof}
+
+Oliveira's prediction $7/29$ for the growth exponent of KPZ in two spatial dimensions~\cite{O} would give $7/11$ for this threshold if the same exponent holds here. The criterion leaves its value open.
+
+
+\section{The limit as an angular distribution}\label{distribution}
+
+Keep $d\ge3$. First note a sufficient condition for applying Theorem~\ref{crit}. There is $\delta_1>0$ with
+\begin{equation}\label{riesz}
+       1+\sum_r A_e(r)^2\Ind_{\{f\in\D_e(r)\}}
+                \le C|\omega(e)-\omega(f)|^{-2+\delta_1}.
+\end{equation}
+For $l=\rr(e,f)>r_0$ finite use~\eqref{kernel} and~\eqref{diam} at $l$, getting the upper bound $C|\omega(e)-\omega(f)|^{-2}l^{-2\delta}$. The inner normal ball estimate at $2l$ gives $|\omega(e)-\omega(f)|\ge c/l$ since $f\notin\D_e(2l)$ and $\W_e(2l)$ has outer radius at most $Cl$. This proves~\eqref{riesz}, adjusting for $l=r_0$ and allowing both sides infinite on the diagonal. Thus a measure $\lambda$ has a square-integrable height whenever the integral of $|\omega(e)-\omega(f)|^{-2+\delta_1}$ against $\lambda\otimes\lambda$ is finite. This includes bounded densities on smooth compact two-dimensional patches in higher dimensions.
+
+For a fixed starting site retain the full field
+\[
+                    \X_N(x,\theta)=F_N^{e(\theta)}(x),
+                                 \qquad\theta\in\sphere^m .
+\]
+Use the usual $L^2$ Sobolev spaces on the sphere. For $0<s<m/2$ put
+\[
+     I_r(s)=\int_\Sigma A_e(r)^2
+                  \int_{\D_e(r)} |\omega(e)-\omega(f)|^{2s-m}
+                                       \dd\vs(f)\dd\vs(e).
+\]
+
+\begin{main}\label{distth}
+For $0<s<m/2$, the following are equivalent.
+\begin{enumerate}
+\item $\sum_r I_r(s)<\infty$.
+\item $\sup_{N\ge r_0}\E\|\X_N(0,\cdot)\|_{H^{-s}}^2<\infty$.
+\item $\X_N(0,\cdot)$ converges in $L^2$ with values in $H^{-s}(\sphere^m)$.
+\end{enumerate}
+In this case convergence holds in every finite moment. At some $s<1$ there is convergence at a power rate, also almost surely. The limit $\X(x,\cdot)$ evaluated on a smooth test $\phi$ equals $U_\lambda(x)$ for $\dd\lambda(e)=\phi(\omega(e))\dd\vs(e)$.
+
+If~\eqref{quad} holds uniformly about every direction and $A_e(r)=r^{\chi+o(1)}$ uniformly in direction, the infimum of such $s$ is $2\chi/(1-\chi)$.
+\end{main}
+
+\begin{proof}
+We first describe an equivalent squared norm, using positive averages so the estimates for measures apply. Take a smooth nonnegative partition of unity $\psi_i$ on finitely many bi-Lipschitz charts with coordinates $z_i(\theta)\in\R^m$, with each support compactly contained in its chart. Use the local density of $f\psi_i\dd\theta$ in its coordinates. With $G_b(z)$ the centered Gaussian density with covariance $b^2$ times the identity, the squared norm for $f$ is comparable to
+\begin{equation}\label{sob}
+    \sum_i\int_0^1 b^{2s-1}\int_{\R^m}
+      \left|\int_{\sphere^m}
+              G_b(z-z_i(\theta))\psi_i(\theta) f(\theta)\dd\theta\right|^2
+                                    \dd z\dd b .
+\end{equation}
+Indeed on each chart Plancherel gives the multiplier
+$\int_0^1 b^{2s-1}\exp(-b^2|\xi|^2)\dd b\asymp(1+|\xi|^2)^{-s}$. This verifies the equivalence with the local definition using densities. The formula holds first for functions and then by completion.
+
+Take $\lambda_{i,b,z}$ on $\Sigma$ with the density in the inner integral, omitting $f$, in the normal coordinates. The integrated product of two densities is
+\[
+  H_s(\theta,\phi)=\sum_i\psi_i(\theta)\psi_i(\phi)
+       \int_0^1 b^{2s-1}G_{\sqrt2 b}(z_i(\theta)-z_i(\phi))\dd b .
+\]
+By substitution it is at most $C|\theta-\phi|^{2s-m}$ and at least $c|\theta-\phi|^{2s-m}$ for sufficiently close pairs. For the latter use a chart where both cutoff values are bounded below. Thus integrating $\J_N(\lambda_{i,b,z})$ against the outer measures in~\eqref{sob} gives a quantity comparable to $1+\sum_{r\le N} I_r(s)$. The mass terms integrate to a positive finite constant and absorb any fixed initial scales.
+
+Apply Theorem~\ref{crit} inside~\eqref{sob} to get the equivalence of the first two assertions. For convergence at finite energy use~\eqref{rate} twice to compare $\X_N$ and $\X_M$, $M\ge N$. By Minkowski's inequality in $L^{p/2}$ we obtain for $p\ge2$
+\begin{equation}\label{drate}
+ \left(\E\|\X_N(0,\cdot)-\X_M(0,\cdot)\|_{H^{-s}}^p\right)^{2/p}
+       \le C_{s,p}\left(N^{-c}+\sum_r\min(1,(r/N)^c) I_r(s)\right).
+\end{equation}
+This proves the Cauchy assertion, and convergence implies boundedness since bounded $N$ use only finitely many endpoints. Evaluation on smooth tests gives the stated heights by the signed version of Theorem~\ref{crit}.
+
+For $s<1$ sufficiently close to one, $I_r(s)\le C r^{-c_1}$ with $c_1>0$. In fact by~\eqref{diam} the inner integral is at most
+$C(r^{-\delta}/A_e(r))^{2s}$, hence it suffices to take $2\beta(1-s)<2\delta s$. This gives a rate independent of the moment order in~\eqref{drate}. For almost sure convergence use the same representatives as in the proof of Theorem~\ref{normal}. Within the open pieces the ordinary $L^2(\sphere^m)$ variation is at most $C j^{2-D/2}$, bounding also the $H^{-s}$ variation. The same summation proves the assertion.
+
+Finally under the uniform quadratic hypothesis the normal images are between concentric spherical balls of radii comparable to $\sqrt{A_e(r)/r}$. Hence
+\[
+                    I_r(s)\asymp\int_\Sigma A_e(r)^{2+s}r^{-s}\dd\vs(e).
+\]
+With the common exponent, the power is $(2+s)\chi-s$. This gives the threshold as claimed, leaving equality to the series criterion.
+\end{proof}
+
+This convergence concerns averages on the whole sphere of normals or on fixed patches. It allows substantial variation of the field at the shrinking angular scales of individual geodesics. Convergence of those rescaled fields is a separate question.
+
+\section{Other endpoint projections}\label{raw}
+
+Let $\widehat x$ be the nearest site of the infinite cluster of all finite edges, with the same tie convention, and put $\widehat T(x,y)=T(\widehat x,\widehat y)$. This is the ordinary time when $\nu$ is supported on the finite half-line. Assume
+\begin{equation}\label{endpoint}
+                         T(\widehat 0,0^*)\in L^2.
+\end{equation}
+By~\cite[\S2.2]{By} sufficient conditions are $\E\min(X_1,\ldots,X_{2d})^2<\infty$ for independent finite times, or a conditional second moment on the finite times when $\nu$ charges infinity.
+
+\begin{proposition}\label{other}
+For a finite positive $\lambda$, the centered average using $\widehat T$ converges in $L^2$ if and only if $\J_\infty(\lambda)<\infty$. Its limit is the stationary height with the corresponding projections in the Busemann increments. For the angular field in Theorem~\ref{distth} the same three conditions are equivalent with $\widehat T$ in the second and third.
+\end{proposition}
+\begin{proof}
+By the triangle inequality~\eqref{endpoint} bounds the $L^2$ difference of single centered times by a constant uniformly. Thus boundedness in either of the two second moment tests is unchanged. For sufficiency define
+\[
+      L_e(x)=\lim_{j\to\infty}
+                \big(T(\widehat x,[je]^*)-T(x^*,[je]^*)\big)
+\]
+by~\cite[Theorem B]{Co}. Fix $x=0$ by translation. Put $z=[Ne]$. For each prescribed $e$,
+\begin{equation}\label{splitend}
+  \widehat T(0,z)-T^*(0,z)= L_e(0)+L_{-e}(z)+o_{L^2}(1)
+                                      \qquad (N\to\infty).
+\end{equation}
+Indeed insert $T(0^*,\widehat z)$. For the starting correction use stabilization with the destination $\widehat z$ and domination by~\eqref{endpoint}. For the ending correction translate by $-z$ and use the same argument for the sequence $-z$ with direction $-e$. The projection errors are sublinear almost surely along the sequences by the threshold bounds. Both errors converge in $L^2$ and have uniformly bounded $L^2$ norms.
+
+The centered starting corrections give a fixed field. The average of the centered ending corrections tends to zero in $L^2$ for every finite atomless measure $\lambda$. Indeed for distinct directions their locations separate, and the covariance of the two translated variables tends to zero by finite-coordinate approximation in the product field. Integrate over pairs using the uniform bound. Finite energy implies absence of atoms by~\eqref{scale}. The limiting height is therefore
+\[
+                U_\lambda(x)+\int L_e(x)^\circ\dd\lambda(e).
+\]
+Its differences have the claimed form by additivity of Busemann increments. For the distributional statement integrate the same pair comparison against $H_s$ in~\eqref{sob}, which is integrable. This proves convergence in the required mean square norm.
+\end{proof}
+
+\begingroup
+\small
+\begin{thebibliography}{MMM}
+\setlength{\itemsep}{2pt}
+\bibitem{Ga} U.~Gangopadhyay, \emph{Fluctuations of transverse increments in two-dimensional first passage percolation}, \href{https://arxiv.org/abs/2011.14686}{arXiv:2011.14686}.
+\bibitem{GRS} N.~Georgiou, F.~Rassoul-Agha and T.~Sepp\"al\"ainen, \emph{Variational formulas and cocycle solutions for directed polymer and percolation models}, \href{https://arxiv.org/abs/1311.3016}{arXiv:1311.3016}.
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+\bibitem{CT} R.~Cerf and M.~Th\'eret, \emph{Weak shape theorem in first passage percolation with infinite passage times}, \href{https://arxiv.org/abs/1404.4539}{arXiv:1404.4539}.
+\bibitem{By} \emph{Passage through a percolation cluster}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/81725ab5a86f63fa81a0aead99e951b1d1cb4d8b/papers/bypass-v1/bypass.pdf}{Companion manuscript, version~1}.
+\bibitem{Co} \emph{Geodesic rays and Busemann functions in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/dd3af2ab063d45182b5fb525c4413c1efb193201/papers/compass-v1/compass.pdf}{Companion manuscript, version~1}.
+\bibitem{Lo} \emph{Growth of fluctuations between arbitrary distances in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/875a0aea36e776523476d1998986d77df3f5dbfc/papers/locks-v1/locks.pdf}{Companion manuscript, version~1}.
+\bibitem{Me} \emph{Geodesics through a site in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/169d7d546973d68fa1e54bc9b4a12d846129bc8f/papers/meridians-v1/meridians.pdf}{Companion manuscript, version~1}.
+\bibitem{Ra} \emph{Midpoints and geodesic trees on the lattice}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f77c74a3446a26c4f7b1d3d1827509b1bc81aaba/papers/rails-v1/rails.pdf}{Companion manuscript, version~1}.
+\bibitem{X} \emph{The distance to a long geodesic}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/7442b41341f48e7eaba51838bebf2bd5b7ebc12b/papers/crossroads-v1/crossroads.pdf}{Companion manuscript, version~1}.
+\bibitem{Sk} \emph{Variance and transverse widths in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/71f54e4c5d4e11ddcfc412550a0c4a22e12a0324/papers/skein-v1/skein.pdf}{Companion manuscript, version~1}.
+\bibitem{DH} M.~Damron and J.~Hanson, \emph{Busemann functions and infinite geodesics in two-dimensional first-passage percolation}, \href{https://arxiv.org/abs/1209.3036}{arXiv:1209.3036}.
+\bibitem{H} C.~Hoffman, \emph{Geodesics in first passage percolation}, \href{https://arxiv.org/abs/math/0508114}{arXiv:math/0508114}.
+\bibitem{Tr} \emph{Noise sensitivity in lattice first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/8ca184cc116d14824462cb72ba1e7ef8dc8dd895/papers/tremors-v1/tremors.pdf}{Companion manuscript, version~1}.
+\bibitem{Ec} \emph{Overlap and passage-time covariance in noisy first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/5047287d2dd64d2b021a92b2d9e87f9699f6c47b/papers/echoes-v1/echoes.pdf}{Companion manuscript, version~1}.
+\end{thebibliography}
+\endgroup
+\end{document}

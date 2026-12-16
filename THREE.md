@@ -2,6 +2,14 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Chorus v1
+
+[Angular correlations and stationary heights in first-passage percolation](papers/chorus-v1/chorus.pdf#page=2) uses the estimates of Locks, Compass, Rails, Meridians and Skein. On the lattice with the useful-law assumptions and endpoint projections of Locks, each centered time has a size growing by a power. In dimension at least three, averaging over **outward normals** gives a proposed limit of positive finite variance without rescaling. As the start varies this limit is a stationary height. The convergence holds in every finite moment with a power rate, and almost surely. With the endpoint moment condition in Section 8, mean square convergence extends to the original times.
+
+[Theorems B and C](papers/chorus-v1/chorus.pdf#page=3) describe which averages work. The covariance of trips from the same start is comparable up to bounded additive errors to the variance at the distance where their directions separate by a wandering width, cut off at the shorter trip length. Integrating gives an energy. For a finite positive measure on directions, finite energy is equivalent both to convergence in mean square and to tightness of the centered averaged Busemann increments over all displacements.
+
+[Theorem D and Corollary 6.1](papers/chorus-v1/chorus.pdf#page=17) recover the upper fluctuation exponent from the singularity of an averaging density. At a quadratic direction the critical parameter is $2\chi_+/(1-\chi_+)$, which would be $7/11$ at $7/29$. [Theorem E](papers/chorus-v1/chorus.pdf#page=19) gives convergence of the angular field in a negative Sobolev space. This leaves convergence on shrinking angular patches open. [Finite checks](checks/chorus.py) cover conditional expectations, mixtures and exponent arithmetic.
+
 ## Echoes v1
 
 [Overlap and passage-time covariance in noisy first-passage percolation](papers/echoes-v1/echoes.pdf#page=2) uses Tremors and the lower bound on transverse wandering in Currents. Assume the useful law and supercritical finite edges on the lattice in dimension at least three. Keep each time independently with probability $\exp(-t)$ and replace it by an independent sample otherwise. Project the endpoints in each environment.

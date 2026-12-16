@@ -69,6 +69,8 @@ Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1
 
 [Compass, Theorem A](papers/compass-v1/compass.pdf#page=2) proposes that **any two rays in a prescribed deterministic direction meet infinitely often**, with coalescence for atomless finite edge times. Almost surely there are also directions with disjoint rays. In dimension three they are dense and have Hausdorff dimension at least one and strictly less than two. [Theorems B and C](papers/compass-v1/compass.pdf#page=2) give exact stabilization of passage-time differences in a cone and identify the order of the variance of projected Busemann increments. [Theorem E](papers/compass-v1/compass.pdf#page=18) gives an asymptotic slope for every limiting profile simultaneously.
 
+[Chorus, Theorems A–C](papers/chorus-v1/chorus.pdf#page=2) give an unscaled limit in dimension at least three. Average the centered times to a distant copy of the limit shape **uniformly over outward normals**. The proposed limit is a stationary random height of positive finite variance whose differences are averages of centered Busemann increments. [Theorem E](papers/chorus-v1/chorus.pdf#page=19) also gives convergence in a negative Sobolev space of the angular variable. Neither result identifies the KPZ limit on shrinking patches.
+
 [Crowns, Theorem A](papers/crowns-v1/crowns.pdf#page=2) proposes one deterministic upper bound on the number of disjoint rays in a direction, valid **simultaneously for all directions** with arbitrary starting sites. In three dimensions every open patch contains a direction with at least three rays with disjoint tails from a given start. [Islands, Theorems A and B](papers/islands-v1/islands.pdf#page=2) give directions in every patch with at least three different Busemann functions obtained by following rays, including for continuous laws. In every patch the directions with at least two such functions have Hausdorff dimension at least one, in both radial and outward normal coordinates.
 
 [Rails, Theorems A and B](papers/rails-v1/rails.pdf#page=2) give the probability that a geodesic with **prescribed endpoints** on opposite sides visits zero. Up to constants, it is the reciprocal of the transverse volume at the wandering scale. The same estimate holds for a ray of prescribed direction and for the height tail of the subtree feeding zero. These statements use a consistent selection at ties. [Theorem C](papers/rails-v1/rails.pdf#page=3) counts the different prefixes of rays from one site.
@@ -105,6 +107,7 @@ The [comparison with related results in fpp-agents](AGENT-PAPERS.md) connects th
 
 ## Reading guide
 
+- [Chorus v1](papers/chorus-v1/chorus.pdf#page=2) gives an unscaled limit for the centered passage time averaged uniformly over the normals of the limit shape. Its increments are angular averages of Busemann differences.
 - [Echoes v1](papers/echoes-v1/echoes.pdf#page=2) estimates the number of shared edges of geodesics before and after independent resampling. For rays in a prescribed direction the mean is finite. At a quadratic direction in three dimensions the probability of a meeting beyond depth $r$ is $r^{o(1)}/A_e(r)$.
 - [Tremors v1](papers/tremors-v1/tremors.pdf#page=2) studies independent resampling of edges in dimension at least three. Below the variance divided by distance the selected routes agree on almost all their edges. Above it the correlation of the passage times tends to zero.
 - [Tapers v1](papers/tapers-v1/tapers.pdf) removes all moment conditions from Arbors and allows closed edges. The useful law must have a supercritical proportion of finite times, with a nonzero density component in some finite sum.
@@ -187,6 +190,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Chorus v1](papers/chorus-v1/chorus.pdf) | [TeX](papers/chorus-v1/chorus.tex) · [OTS](papers/chorus-v1/chorus.pdf.ots) · [Report](papers/chorus-v1/report.json) | 2026-12-16 11:40:14 | Pending |
 | [Echoes v1](papers/echoes-v1/echoes.pdf) | [TeX](papers/echoes-v1/echoes.tex) · [OTS](papers/echoes-v1/echoes.pdf.ots) · [Report](papers/echoes-v1/report.json) | 2026-12-16 11:19:48 | Pending |
 | [Tremors v1](papers/tremors-v1/tremors.pdf) | [TeX](papers/tremors-v1/tremors.tex) · [OTS](papers/tremors-v1/tremors.pdf.ots) · [Report](papers/tremors-v1/report.json) | 2026-12-16 10:56:33 | Pending |
 | [Tapers v1](papers/tapers-v1/tapers.pdf) | [TeX](papers/tapers-v1/tapers.tex) · [OTS](papers/tapers-v1/tapers.pdf.ots) · [Report](papers/tapers-v1/report.json) | 2026-12-16 10:19:22 | Pending |
@@ -270,6 +274,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+1deb322cc3a4991d7cfc1b563872c843bbc8b20efd85c44d019c60f561a401ab  papers/chorus-v1/chorus.pdf
 a3fafb0db75ffcf2e3069906c08c5c10b470f44d2a7b73b96f497a90956c5be6  papers/echoes-v1/echoes.pdf
 22148c00734604886d964096a4089f5ed69d43549dbad37d2e26254c1b8fa101  papers/tremors-v1/tremors.pdf
 547f2c73ce47012eeb76ab0ced9da182b163ccd2a8fc7c9f92d295ce99d6aeed  papers/tapers-v1/tapers.pdf
