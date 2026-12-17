@@ -2,6 +2,20 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Arcs v1
+
+[Fluctuations on one circle in first-passage percolation](papers/arcs-v1/arcs.pdf) estimates angular moments of increments between destinations on a circle of radius $N$. The model is the smooth isotropic Gaussian metric in three dimensions.
+
+* [Theorem A](papers/arcs-v1/arcs.pdf#page=2) gives the order of every absolute moment, including the maximum on one circle. To find the angular norm of order $p$ on arcs of length $R$, take $k$ to be the minimum of $p,R,\log N$. Multiply $k$ by the fluctuation scale at the distance whose transverse width is $R/k$. For bounded $R/k$ use a constant. This works almost surely at all large real radii and all arc lengths between a large constant and $4\sqrt N$.
+* [Proposition 5.1 and Corollary 5.2](papers/arcs-v1/arcs.pdf#page=15) connect both growth indices with the distribution of an increment divided by its root mean square. The [numerical predictions](KPZ.md#testing-a-prediction-on-a-single-circle) remain unproved.
+* [Theorem B](papers/arcs-v1/arcs.pdf#page=4) compares the movement of a junction of three growing regions with increments from three independent circles. [Theorem C](papers/arcs-v1/arcs.pdf#page=18) uses the stabilization result in [Rays](papers/rays-v1/rays.pdf) to recover a standardized probability law by averaging over one circle.
+
+[Finite checks](checks/arcs.py) cover the variance identity on 18,036 cyclic samples with prescribed offsets, the covariance of 75 independent three-source examples and the conversion of powers. The probability estimates are manuscript arguments.
+
+## Triangles v1
+
+[Three disjoint geodesics in isotropic first-passage percolation](papers/triangles-v1/triangles.pdf) uses three starting points on a sphere. [Theorem A](papers/triangles-v1/triangles.pdf#page=3) finds three deterministic points on an inner sphere for which the cost of the best assignment can be separated from that of the next one. This is a question about nine passage times. Theorem B treats three trips to the center and gives a lower bound for disjointness of all near minimizers outside twice the inner radius. Both arguments are in the original metric. For a related formal proof in subsequential directed limits see [the signed area identity](lean/docs/Area.md).
+
 ## Dominoes v1
 
 [Changing the edge law in first-passage percolation](papers/dominoes-v1/dominoes.pdf#page=2) is a standalone manuscript in all lattice dimensions at least two.

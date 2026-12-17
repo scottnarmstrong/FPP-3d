@@ -76,3 +76,12 @@ In the smooth isotropic Gaussian model take $b(n)=2\mathbb E T_n-\mathbb E T_{2n
 * To obtain $7/29$ from a limiting doubling ratio $R$ one must establish $R^{29}=128$, or equivalently $R=1.182122307\ldots$. The [conditional proof](checks/lean/UseOrbit.lean) shows exactly where convergence and that identity enter. The prediction is from [Oliveira](https://arxiv.org/abs/2212.03847).
 
 The [existing subsequential results](lean/docs/Directed.md) leave all three objectives open.
+
+## Testing a prediction on a single circle
+
+[Arcs](papers/arcs-v1/arcs.pdf) gives a test in the original isotropic medium in three dimensions. In a fixed plane write $X(\theta)$ for the increase in arrival time between two points at distance $N$ from the origin, the first at angle $\theta$ and the second an arc length $R$ ahead. Average over a uniform angle in one sample.
+
+* Take $R=(\log N)^2$. The [ratio of the maximum absolute increment to the root mean square](papers/arcs-v1/arcs.pdf#page=3) has exponent $(1-\chi)/(1+\chi)$ as a power of $\log N$ exactly when the ordinary exponent exists. The value giving $7/29$ is $11/18$. A lower limit at least $3/5$ for the log ratio divided by $\log\log N$ would suffice for the upper bound $1/4$ on the ordinary upper limit.
+* Take $N=R^2$ instead. For each fixed $z$ take the lower and upper limits as $R$ grows of the fraction of angles at which $|X|$ exceeds $z$ times the root mean square. Denote the two fractions by $P_*(z)$ and $P^*(z)$. The [two limits](papers/arcs-v1/arcs.pdf#page=16) of $\log\log(1/P)/\log z$ as $z$ grows exist. They equal $(1+\kappa)/(1-\kappa)$ for the upper and lower growth indices respectively. Hence proving equality of these two tail exponents would give existence. Getting $18/11$ for both would identify $7/29$.
+
+The order of limits matters. At a fixed radius all increments have a deterministic bound from the cost of travel along the short arc. These tests are manuscript proofs. The numerical estimates they call for remain open.

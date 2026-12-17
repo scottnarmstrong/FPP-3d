@@ -1,0 +1,880 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Fluctuations on one circle in first-passage percolation}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Fluctuations on one circle in first-passage percolation}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Var}{Var}
+
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\setcounter{tocdepth}{1}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\wh}{\widehat}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\Corr}{Corr}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Fluctuations on one circle in\\[3pt]
+   first-passage percolation\par}
+\end{center}
+
+\begin{abstract}
+Measure arrival times from the origin to points of a circle of radius~$N$ in a smooth isotropic random metric on~$\R^3$. For increments along short arcs we estimate every absolute moment up to constant factors, both in the probability space and by averaging on a single circle. The angular averages follow the moments up to order $\log N$ and then have the size of the maximum. For arcs of length $(\log N)^2$, the ratio of the maximum to the root mean square has a logarithmic exponent if and only if the passage times have a fluctuation exponent~$\chi$. Its value is $(1-\chi)/(1+\chi)$. We give a second test with three readings on an arc and recover the same test from the motion of the junction of three growing regions. The existence of~$\chi$ remains open.
+
+\end{abstract}
+\tableofcontents
+
+\section{Three readings on a circle}\label{intro}
+
+Take three equally spaced observations of a function on a short arc of a circle. Subtract the middle reading from each of the others. If the two differences have positive covariance, the increment over the whole arc is smaller in quadratic mean than it would be for uncorrelated differences. We ask how large this effect is for the passage time from the center.
+
+\subsection{The metric and its scales}
+
+Write $T(x,y)$ for the minimum of the integral of a positive density with respect to Euclidean arclength along rectifiable curves from~$x$ to~$y$. On~$\R^3$ take density $\sigma(f*\mathcal W)$, with $\mathcal W$ white noise and $f$ a smooth nonnegative radial function of positive integral supported in the unit ball. The function $\sigma$ is bounded above and below by positive constants, twice continuously differentiable with bounded derivatives, and $\sigma'$ has one strict sign. Normalize by the time constant and write
+\begin{equation}\label{units}
+                  a(n)=\svar{T(0,ne)},\qquad W_n=\sqrt{na(n)}
+\end{equation}
+for a unit vector~$e$. All distances are real. To a sufficiently large arc length $R$ associate any large~$n$ such that
+\begin{equation}\label{inv}
+                               W_n=R\,.
+\end{equation}
+The width $W$ is continuous at large distances and tends to infinity. The comparison between scales recalled in Section~\ref{local} makes different choices of~$n$ comparable. We do not assume monotonicity.
+
+In a fixed plane let $u(\theta)=(\cos\theta,\sin\theta)$ and set
+\begin{equation*}
+ F_N(\theta)=T(0,N u(\theta)),\qquad
+ X^\pm_{N,R}(\theta)=F_N(\theta\pm R/N)-F_N(\theta)\,.
+\end{equation*}
+The two mean squares we compare are
+\begin{equation}\label{V}
+    V_N(R)=\E X^+_{N,R}(0)^2,\qquad
+    \wh V_N(R)=\int_0^{2\pi} X^+_{N,R}(\theta)^2\,\frac{\dd\theta}{2\pi}\,.
+\end{equation}
+The first uses the whole probability space. The second uses a single circle in one realization.
+
+Fix an inverse choice $n(r)$ in~\eqref{inv} and put $b(r)=a(n(r))$. Below the fixed initial range extend $b$ by a positive constant. Use the usual $L^p$ norms, with the conventions
+\begin{equation*}
+ D_p=\|X^+_{N,R}(0)\|_{L^p(\PP)},\qquad
+ \wh D_p=\|X^+_{N,R}\|_{L^p(\dd\theta/(2\pi))}\,.
+\end{equation*}
+Thus $D_2^2=V_N(R)$, $\wh D_2^2=\wh V_N(R)$, and $\wh D_\infty$ is the largest absolute increment on any arc of length~$R$ on the circle. The comparison constants below are positive and deterministic, and may depend on the model. We use $c,C$ for such constants whose values may change.
+
+\begin{main}[One circle]\label{A}
+Take
+\begin{equation}\label{range}
+          R_0\le R\le 4\sqrt N,\qquad 1\le p\le\infty
+\end{equation}
+with a sufficiently large constant~$R_0$. Then for all large~$N$,
+\begin{equation}\label{mom}
+                 D_p\asymp k\,b(R/k),\qquad k=\min(p,R)\,.
+\end{equation}
+Almost surely, for all sufficiently large $N$ and all $R,p$ in~\eqref{range},
+\begin{equation}\label{sample}
+                 \wh D_p\asymp k\,b(R/k),\qquad k=\min(p,R,\log N)\,.
+\end{equation}
+The constants are uniform in $N,R,p$. In particular
+\begin{equation}\label{size}
+                        V_N(R)\asymp\wh V_N(R)\asymp a(n)^2
+                              \qquad(W_n=R)
+\end{equation}
+almost surely for all large $N$ and the whole range of arc lengths.
+\end{main}
+
+The argument for~\eqref{mom} estimates the chance of an unusually large increment. To get~\eqref{sample} we have to see such increments on many arcs of the same circle. A change of noise near an endpoint can advance its arrival while leaving the arrival at the next point unchanged. We arrange independent chances of this at well separated points. At order a small multiple of~$\log N$, there are still enough arcs for the lower bound. On the other hand a union bound on a fine mesh controls the largest increment at the cost of a large multiple of~$\log N$.
+
+\subsection{The largest increment}
+
+Take $R=(\log N)^2$ and set
+\begin{equation}\label{maxstat}
+         H_N=\frac{\log(\wh D_\infty/\wh D_2)}{\log\log N}\,.
+\end{equation}
+Set $H_N=0$ if $\wh D_2=0$. We ask whether $H_N$ has a limit. This question involves no unknown choice of units.
+
+\begin{corollary}\label{maxequiv}
+Almost surely $H_N$ has a limit if and only if $\log a(n)/\log n$ has a limit. In that case the limits $\lambda,\chi$ respectively satisfy
+\begin{equation}\label{rough}
+                      \lambda=\frac{1-\chi}{1+\chi}\,.
+\end{equation}
+Moreover, a lower limit of $H_N$ of at least $3/5$ suffices for $\limsup_{n\to\infty}\log a(n)/\log n\le1/4$.
+\end{corollary}
+
+\begin{proof}
+Put $r=\log N$ and $l(r)=\log b(r)/\log r$. By~\eqref{sample} and~\eqref{size}, almost surely
+\begin{equation}\label{rec}
+                   H_N=1+l(r)-2l(r^2)+o(1)\,.
+\end{equation}
+The function $l$ is bounded at infinity by~\eqref{powers} below. Rearrange for $2l(r^2)$ and take upper and lower limits, using that $r^2$ runs over all large values. This yields
+\begin{equation*}
+         1-\limsup H_N\le\liminf l(r)
+                \le\limsup l(r)\le1-\liminf H_N\,.
+\end{equation*}
+If $l$ converges then~\eqref{rec} gives convergence in the other direction. By~\eqref{inv}, $l(W_n)$ differs by $o(1)$ from $2\log a(n)/(\log n+\log a(n))$ since inverse choices are comparable. This proves all assertions.
+\end{proof}
+
+For the value $\chi=7/29$ suggested by Oliveira~\cite{O}, the largest increment would exceed the root mean square by a factor $(\log N)^{11/18+o(1)}$. We do not know whether this is the case.
+
+\subsection{Which correlation would determine the exponent?}
+
+Define
+\begin{equation}\label{rho}
+ \rho_N(R)=\frac{\E[X^+_{N,R}(0)X^-_{N,R}(0)]}{V_N(R)}\,.
+\end{equation}
+For $\wh\rho_N(R)$ replace expectations by averages around the circle. The means of both differences are zero in either calculation. Rotation by~$R/N$ shows, also with hats on both sides, that
+\begin{equation}\label{id}
+                2-2\rho_N(R)=V_N(2R)/V_N(R)\,.
+\end{equation}
+In fact $X^+-X^-$ is the increment over the doubled arc.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,>=Latex,every node/.style={font=\small}]
+\begin{scope}[xshift=0cm]
+\coordinate (o) at (0,0);
+\draw[level,thin] (-2.4,1.8) arc[start angle=143.13,end angle=36.87,radius=3];
+\draw[level] (o)--(0,3) (o)--(-1.5,2.598) (o)--(1.5,2.598);
+\draw[outward,very thick,->] (0,3) arc[start angle=90,end angle=119,radius=3];
+\draw[inward,very thick,->] (0,3) arc[start angle=90,end angle=61,radius=3];
+\foreach \p in {(0,0),(0,3),(-1.5,2.598),(1.5,2.598)}{\fill \p circle (1.6pt);}
+\node[below] at (0,0) {$0$};
+\node[right] at (0,1.18) {$N$};
+\node[above] at (-.83,2.96) {$R$};
+\node[above] at (.83,2.96) {$R$};
+\end{scope}
+\begin{scope}[xshift=4.2cm]
+\draw[level,->] (-.25,0)--(5.85,0) node[below] {arc length};
+\draw[level] (0,2.27)--(.25,2.34)--(.72,1.97)--(1.05,2.05)--(1.49,1.32)--(1.68,1.46)--(2.15,1.24)--(2.51,.91)--(2.75,.98)--(3.12,.84)--(3.41,1.13)--(3.64,1.01)--(4.12,1.55)--(4.36,1.4)--(4.93,2.48)--(5.5,2.71);
+\draw[level,dashed] (0,.98)--(5.5,.98);
+\draw[outward,thick,->] (0,.98)--(0,2.27) node[midway,left] {$X^+$};
+\draw[inward,thick,->] (5.5,.98)--(5.5,2.71) node[midway,right] {$X^-$};
+\foreach \x/\y in {0/2.27,2.75/.98,5.5/2.71}{\fill (\x,\y) circle(1.6pt);}
+\draw[<->] (0,.35)--node[midway,fill=white,inner sep=2pt] {$2R$} (5.5,.35);
+\node at (2.76,3.04) {arrival time};
+\end{scope}
+\end{tikzpicture}
+\caption{The increments both start at the middle point. In the example at right both are positive. Their difference gives the increment between the outer points. The graph is schematic, with the positive angular direction running to the left.}
+\label{fig:arc}
+\end{figure}
+
+For $N=4^k$ put $j_0=\lceil\log_2 R_0\rceil$ and
+\begin{equation}\label{average}
+       M_k=\frac{1}{k-j_0}
+         \sum_{j=j_0}^{k-1} \log_2\big(2-2\rho_N(2^j)\big)\,.
+\end{equation}
+Use $\wh M_k$ for the version with hats. If a denominator or a logarithm fails to be defined at an early stage, use zero for that average.
+
+\begin{corollary}\label{averages}
+The following are equivalent.
+\begin{enumerate}
+\item $\log a(n)/\log n$ has a limit $\chi$ as $n\to\infty$.
+\item $M_k$ has a limit.
+\item $\wh M_k$ has a limit almost surely.
+\end{enumerate}
+When they exist both limits of averages equal $4\chi/(1+\chi)$. In particular the value corresponding to $\chi=7/29$ is $7/9$.
+\end{corollary}
+
+\begin{proof}
+The sum telescopes by~\eqref{id}. The logarithm of the initial mean square is $O(1)$ by Theorem~\ref{A}. For $n_k$ with $W_{n_k}=2^k$ we obtain, almost surely,
+\begin{equation}\label{tel}
+          \wh M_k=M_k+o(1)=\frac{2\log_2 a(n_k)}{k}+o(1)\,.
+\end{equation}
+Since $2k=\log_2 n_k+\log_2 a(n_k)$, this gives the formula at these distances. Every sufficiently large~$n$ has $W_n$ within a factor two of some~$2^k$. Then both $n/n_k$ and $a(n)/a(n_k)$ are bounded above and below by positive constants by~\eqref{powers}. This proves the equivalence.
+\end{proof}
+
+By concavity of the logarithm it would suffice for $\limsup\log a(n)/\log n\le1/4$ to prove that the lower limit of the arithmetic averages of $\rho_N(2^j)$ in~\eqref{average} is at least $1-2^{-1/5}$. If the individual correlations have a common limit throughout the range of summation, the limit giving $\chi=7/29$ is $1-2^{-2/9}$. We have no proof of either correlation estimate.
+
+\subsection{The meeting of three growing regions}
+
+There is a way to observe the same correlation by following a junction in the original metric. Fix a unit vector~$e$ and three distinct unit vectors $u_0,u_1,u_2$ in $e^\perp$. Place three sources at $-N u_i$. Start all three at time zero. We use
+\begin{equation}\label{window}
+                         R^2\le N\le R^{25/12}\,.
+\end{equation}
+At axial position $Rt$, $|t|\le2$, take the set
+\begin{equation}\label{roots}
+ \cC(t)=\{y\in e^\perp: |y|\le R,\quad
+          T(-Nu_i,Rte+y)\ \text{is the same for all }i\}\,.
+\end{equation}
+We call such a point a junction, referring only to equality of arrival times. There is no assumption about the topology of the three regions.
+
+Choose $Y(t)\in\cC(t)$ measurably when possible, using zero if the set is empty. The first point in lexicographic order in fixed coordinates is one choice. Define the invertible map
+\begin{equation*}
+          A y=\big((u_1-u_0)\cdot y,(u_2-u_0)\cdot y\big)
+\end{equation*}
+and for any fixed nonzero $v\in\R^2$ put $J(t)=v\cdot A(Y(t)-Y(0))$.
+
+\begin{main}[Motion of the junction]\label{J}
+Outside an event of probability at most $C_P R^{-P}$ for any fixed $P$, all the sets~\eqref{roots} are nonempty and have diameter at most $C_P R^{-c} a(n)$, where $n$ is given by~\eqref{inv}. For every choice as above,
+\begin{align}
+      \E J(1)^2&=\big(v_1^2+v_2^2+(v_1+v_2)^2\big)V_N(R)
+                         +O(R^{-c}a(n)^2)\,,\label{rms}\\
+      \Corr(J(1),J(-1))&=\rho_N(R)+O(R^{-c})\,.\label{opp}
+\end{align}
+The constants may depend on the three directions and on~$v$.
+\end{main}
+
+For example, take $N=R^2$ and let $d(R)=(\E J(1)^2)^{1/2}$. Then
+\begin{equation}\label{wandering}
+    \lim_{n\to\infty}\frac{\log a(n)}{\log n}=\chi
+    \quad\Longleftrightarrow\quad
+    \lim_{R\to\infty}\frac{\log d(R)}{\log R}=\frac{2\chi}{1+\chi}\,.
+\end{equation}
+Indeed $d(W_n)\asymp a(n)$ and every large~$R$ occurs. The predicted value of the second exponent is $7/18$.
+
+\begin{corollary}\label{one}
+If the correlation in~\eqref{opp} converges to $b$ uniformly over~\eqref{window}, then the fluctuation exponent exists and equals
+\begin{equation}\label{value}
+                      \frac{\log_2(2-2b)}{4-\log_2(2-2b)}\,.
+\end{equation}
+A lower limit at least $1-2^{-1/5}$, uniform in this window, suffices for an upper growth index at most $1/4$.
+\end{corollary}
+
+We prove the corollary in Section~\ref{junction}. The upper growth index is the infimum of $b'$ for which $a(t)/a(s)\le C_{b'}(t/s)^{b'}$ for all $t\ge s\gg1$.
+
+\paragraph{Related work and inputs.}
+Gangopadhyay~\cite[Theorems~1.1 and~1.2]{Ga} proves fluctuation bounds for transverse increments in planar lattice first-passage percolation under fluctuation and shape hypotheses. The scale in that work is the cost fluctuation at the inverse transverse scale, up to subpower corrections. For numerical work on roughness in two-dimensional random metrics see Santalla, Rodriguez-Laguna, LaGatta and Cuerno~\cite{Sa}. For concentration and scaling relations in isotropic first-passage percolation see Basu, Sidoravicius and Sly~\cite{BSS} and Armstrong and Bou-Rabee~\cite{AB}. We use the growth and compactness results described in~\cite{Pu} and formalized in~\cite{Lean}. The estimates near one endpoint develop the comparisons of~\cite[\S2]{Pa} and~\cite[\S3]{Tr}. We include the arguments needed for the uniform and local probability statements here. Work on competition interfaces in the directed landscape includes Rahman and Vir\'ag~\cite{RV}. Our junction is defined by three point sources in an undirected metric.
+
+For the lower bound in~\eqref{sample} we need tests near the circle that work irrespective of the incoming paths, subject to a coarse bound on the entire trip. Sections~\ref{local}--\ref{sampling} give these tests. Section~\ref{laws} relates high moments to the growth indices. The proof of Theorem~\ref{J} compares the three incoming profiles with independent copies. Section~\ref{limit} gives sharper conclusions using the stabilization of stationary profiles in~\cite{Ra}. This last input is a manuscript result. It is unnecessary for Theorems~\ref{A} and~\ref{J} and their corollaries above.
+
+\section{Estimates near the end of a long trip}\label{local}
+
+\subsection{Comparison of scales}
+
+Here are the original metric estimates we use from~\cite{Lean}. For $t\ge s\gg1$,
+\begin{equation}\label{powers}
+ c(t/s)^{1/22}\le a(t)/a(s)\le C(t/s)^{1/3},
+         \qquad \ps{T(0,te)-t}\le C a(t)\,,
+\end{equation}
+where $\ps X$ is the least $b\ge0$ with $\E\exp(|X|/b)\le2$, using zero for an identically zero variable. In auxiliary estimates at bounded distances $1\le t<t_0$ we set $a(t)=1$ and still use $W_t^2=t a(t)$. The bounds then apply down to one with changed constants, since the density is bounded above and below. In particular
+\begin{equation}\label{width}
+ c(t/s)^{23/44}\le W_t/W_s\le C(t/s)^{2/3},\qquad
+                   c R^{3/2}\le n\le C R^{44/23}\,.
+\end{equation}
+These imply, for $R\ge r\ge1$,
+\begin{equation}\label{bratio}
+          c(R/r)^{2/23}\le b(R)/b(r)\le C(R/r)^{1/2}\,.
+\end{equation}
+Indeed when the ratio is large, write its square as the product of the ratio of inverse distances and the ratio of the two values of~$a$, and use~\eqref{powers} on that product. For bounded ratios use~\eqref{width}. In particular $k b(R/k)$ changes by at most constant factors when $k$ changes by a bounded factor.
+
+Under~\eqref{range} we have $n\le C N^{22/23}$. Fix
+\begin{equation}\label{L}
+                    L=N^{47/48},\qquad m=1+\log N\,.
+\end{equation}
+The strict inequalities $22/23<47/48<1$ allow us to localize estimates well inside the last part of the trip. The particular exponents in~\eqref{range},~\eqref{window} and~\eqref{L} are convenient for the comparisons below.
+
+We work in a ball of radius $C_* N$ about the origin. Constants in fixed enlargements of this ball can be as large as needed. A minimizing curve exists by compactness, since the density is continuous and bounded between deterministic positive constants. These bounds also show that every subarc of a minimizing curve has Euclidean arclength between its chord length and a constant times that length.
+
+\subsection{Estimates for a row of short trips}
+
+First, for two boxes with centers at distance~$t\ge1$, diameters at most~$t/64$ and transverse radii at most $C W_t$ relative to the line of centers,
+\begin{equation}\label{boxes}
+              \ps{\sup_{p,p'}\big|T(p,p')-|p-p'|\big|}\le C' a(t)\,.
+\end{equation}
+Here and in the proof below we use the argument of~\cite[Lemma~2.1]{Br}, based on the comparison in successive slabs in~\cite{AB}. We include details for the dependence on the number of short trips.
+
+For~\eqref{boxes} take $t$ large and enclose the boxes in rectangular boxes along the axis, of axial length at most~$t/32$. Connect an axial point $t/8$ before a box center to all points of that box. Bisect the box successively in all coordinates, using the subbox centers shifted back by $2^{-j}t/8$ on level~$j$. The root is the given axial point. A step to the next level has longitudinal displacement comparable to $2^{-j}t$ and transverse displacement at most $C2^{-j}W_t$. Its length exceeds its projection by at most $C2^{-j}a(t)$. The largest absolute deviation of cost from length on any of the at most $8^{j+1}$ steps has exponential norm at most
+\begin{equation*}
+                      C(1+j)2^{-j/22}a(t)
+\end{equation*}
+by~\eqref{powers}. Stop at bounded length and use the density bound to finish. Summing along the chains bounds every connecting cost above by its projection plus a common error of exponential norm $C a(t)$. This also works from the other side. Now shorten the center chord by $t/8$ at both ends and add two such connections for the upper bound. Extend it by the same amounts and subtract two connections for the lower bound. The projections telescope and the chords between the boxes differ in length from their projections by at most $C a(t)$. This proves~\eqref{boxes}.
+
+\begin{lemma}\label{row}
+For $t\ge1$, a positive integer $k$ and $0\le d\le C_0 k t$,
+\begin{equation}\label{rowbound}
+        \PP\big\{|T(0,de)-d|> C(k+z)a(t)\big\}\le C\exp(-cz)
+                                   \qquad(z\ge1)\,.
+\end{equation}
+Constants may depend on $C_0$.
+\end{lemma}
+
+\begin{proof}
+For $d\le 2t$ this follows from~\eqref{powers} or the density bounds. Otherwise divide the chord into $l=\lfloor d/t\rfloor$ parts of length $t'=d/l$. If $t$ is bounded the deterministic bound suffices. For large $t$, use square cells of side~$W_t$ on the planes through the subdivision points perpendicular to the chord. Index the cells by $\Z^2$ with the central cell first.
+
+For two cells one step apart with index difference~$j$, the infimum $Y$ of the passage cost between them satisfies, when $|j|W_t\le C_1 t$,
+\begin{equation*}
+        Y\ge t'+a(t)(c |j|^2-C)-U,\qquad \ps U\le C a(t)\,.
+\end{equation*}
+Use the Euclidean distance between the squares and~\eqref{boxes} along the line of their centers. For $|j|W_t>C_1t$, taking $C_1$ sufficiently large, replace $Y$ by the deterministic lower bound $t'+c|j|W_t$. In the first case the variable uses only white noise at longitudinal distance at most $C_2 t$ from the first plane by the density bounds. Thus on any fixed list of cells the bounds are independent within each residue class of steps modulo a fixed integer~$b_0$. By H\"older's inequality and a small fixed $\theta>0$,
+\begin{equation*}
+ \E\exp\left(\theta\sum_{i=1}^l(t'-Y_i)/a(t)\right)
+       \le\prod_{i=1}^l\left(\E\exp\big(b_0\theta(t'-Y_i)/a(t)\big)\right)^{1/b_0}
+       \le\prod_{i=1}^l C\exp(-c|j_i|)\,.
+\end{equation*}
+Here $j_i$ are the successive differences. Cut a minimizing curve at successive first hits of the intermediate planes. Sum the exponential estimate over all lists starting at the central cell. The sum is at most $C^l$, giving the lower tail by exponential Markov. For the upper tail concatenate the point costs along the original subdivision and apply the same independence by residue classes with~\eqref{powers}. Since $l\le C_0 k$, this proves~\eqref{rowbound}.
+\end{proof}
+
+\subsection{Uniform estimates and their local versions}
+
+\begin{lemma}\label{coarse}
+For each fixed $P>0$, on an event $\cG$ of probability at least $1-C_P N^{-P}$ the following hold for every integer $1\le k\le C_* N$.
+\begin{enumerate}
+\item For every pair $x,y$ in the ball at distance $s\ge k$,
+\begin{equation}\label{uniform}
+                 |T(x,y)-s|\le C_P(k+m)a(s/k)\,.
+\end{equation}
+\item For every minimizing curve between points of the ball, the direction~$v$ of the chord of any subarc of arclength $s\ge k$ and the direction~$g$ of the whole trip satisfy
+\begin{equation}\label{direction}
+                         |v-g|\le C_P\sqrt{(k+m)a(s/k)/s}\,.
+\end{equation}
+Both chords are oriented in the order of travel. Every such curve stays within distance $C_P\sqrt m\,W_N$ of its chord segment.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Apply~\eqref{rowbound} with $t=s/k$ on a unit lattice in a fixed enlargement of the ball, and take a union bound also over~$k$. The density bound extends the result to all pairs, using~\eqref{powers} for nearby distances. Lengths less than $2k$ can be treated directly.
+
+Extend the subarc to twice its length or the whole curve, whichever comes first. The sum of the lengths of the old chord and the at most two added chords exceeds the new chord length by at most $C_P(k+m)a(s/k)$. Indeed the corresponding costs add exactly. Apply~\eqref{uniform} to each chord of length at least $k$ using~\eqref{powers}, and use the density bound for the rest. If $v'$ is the direction of the new chord, the old one alone loses at least $cs(1-v\cdot v')$ upon projection on~$v'$. Sum the resulting bounds on $|v-v'|$ over successive doublings, using~\eqref{powers}. For the tube bound apply the same comparison with $k=1$ to the two chords through any point of the curve. If its distance from the segment is~$b$, their lengths sum to at least the direct length plus $c b^2/N$ by Euclidean geometry.
+\end{proof}
+
+In particular a minimizing curve cannot go more than $m^4$ beyond the plane through its destination perpendicular to its full chord, for $N$ large enough. A return from there would give a final piece of arclength at least $m^4$ with nonpositive projection in the direction of the trip, contradicting~\eqref{direction} with $k=1$.
+
+For $N/2\le |x|\le 2N$ use $g=-x/|x|$ as inward direction. The estimate for the end near~$x$ will have $k+U$ in place of $k+m$. For estimating probabilities on many arcs we must know which part of the noise is used by~$U$.
+
+\begin{lemma}\label{end}
+Fix a large constant $A_0$. Let $s=k t\le C_0 N^{22/23}$, where $k$ is a positive integer and $t\ge1$. There is a variable $U=U(x,s,k)\ge1$ with $\PP(U>z)\le C\exp(-cz)$ such that the following hold.
+\begin{enumerate}
+\item For $p,p'\in B(x,A_0 s)$ with transverse distances from the axis through~$x$ at most $D W_t$, $D\ge1$,
+\begin{equation}\label{short}
+ \big|T(p,p')-|p-p'|\big|\le C a(t)(k+U+\log D)\,.
+\end{equation}
+\item On any minimizing curve from $x$ to the origin, the chord of the first $s$ units of arclength has direction~$v$ satisfying
+\begin{equation}\label{direct}
+                            |v-g|\le C\sqrt{(k+U) a(t)/s}\,.
+\end{equation}
+\end{enumerate}
+There is also a version $U_{\rm loc}$ determined by the white noise in $B(x,C L)$ with the same tail bound, giving the conclusions on $\cG$. Constants are uniform for every fixed $C_0$ once $N$ is sufficiently large depending on $C_0$. They may depend on $A_0,P$.
+\end{lemma}
+
+\begin{proof}
+First consider~\eqref{short} at one scale. For dyadic $D$ cover the range of positions by cells of transverse side $\eps W_t$ and axial length $\eps t/(1+D)$ with small fixed~$\eps$. There are at most $C(k D)^C$ cells. For centers at distance at least $t/2$ the sine of the angle their line makes with the axis is at most $C D W_t/t$. Thus each cell has transverse radius at most $C W_t$ relative to that line. Shorten and extend the center chord by $t/16$ at each end. Use~\eqref{rowbound} for these two chords and~\eqref{boxes} for the connections from their endpoints to the cells. The length errors in replacing each chord by its projection are $O(a(t))$. This gives the bound $C a(t)(k+z)$ for the maximum error on this pair of cells with failure probability at most $C\exp(-cz)$.
+
+For distances below~$t$ use dyadic ranges $l\le |p-p'|<2l$ for $1\le l\le t$. Use cells of transverse side $\eps W_l$ and axial length $\eps l/(1+D W_t/W_l)$. There are at most $C(k D t/l)^C$ cells by~\eqref{width}. As before they have transverse radius at most $C W_l$ relative to the line of relevant centers. By~\eqref{boxes} the maximum error on each pair has exponential norm $C a(l)$. Below unit distance use the density bound. Sum the probability bounds with tail parameters a sufficiently large multiple of
+\begin{equation*}
+                       z+\log(2kD)+\log(t/l)\,,
+\end{equation*}
+taking $l=t$ in the first estimate. The power bound~\eqref{powers} absorbs the last logarithm. This proves~\eqref{short} with $z$ in place of $U$ up to an event of probability $C\exp(-cz)$, simultaneously for $D\ge1$ by rounding up.
+
+Put $s_j=2^j s$, $t_j=s_j/k$. First take $J$ with $|x|/4<s_J\le |x|/2$. Let $U$ be the first positive integer such that~\eqref{short} holds at every scale~$s_j$, $0\le j\le J$, with $t_j$ in place of~$t$ and $U+j$ in place of~$U$. These tests are measurable by continuity, or by using dyadic $D$ and compact sets. The preceding bounds give the stated tail. For $U_{\rm loc}$ stop instead at $L/2<s_J\le L$. All the tests then use only noise in $B(x,C L)$, since paths between the specified points can be restricted to a fixed enlargement by the density bounds and the convolution has range one.
+
+Write $v_j$ for the chord direction from $x$ at arclength~$s_j$ and set $d_j=|v_j-g|\sqrt{s_j/a(t_j)}$. Denote either variable by~$U$. Compare chords at the three arclengths $0,s_j,s_{j+1}$, using~\eqref{short} at scale~$s_j$ and projecting as in Lemma~\ref{coarse}. The transverse positions are bounded by $C\sqrt k(1+d_j+d_{j+1})W_{t_j}$. Hence
+\begin{equation}\label{telescope}
+      |v_j-v_{j+1}|\le
+           C\sqrt{\frac{a(t_j)}{s_j}}\sqrt{k+U+j+\log(2+d_j+d_{j+1})}\,.
+\end{equation}
+For the unrestricted version include a last comparison from $s_J$ to the full length, which is at most $C s_J$. Take $A_0$ larger than this fixed factor and $v_{J+1}=g$, $d_{J+1}=0$. In the local version,~\eqref{direction} gives on~$\cG$
+\begin{equation*}
+                d_J\le C_P\sqrt{k+m}\le C\sqrt{k+J}
+\end{equation*}
+since $L/s$ grows at least as a fixed positive power of~$N$.
+
+To sum~\eqref{telescope} put $M=\max_{j\le J}d_j/\sqrt{k+U+j}$. The second square root is at most $C\sqrt{k+U+j}\sqrt{1+\log(2+M)}$. By~\eqref{powers} the first square root decreases by at least a factor $c 2^{l/3}$ over $l$ levels. Telescoping from each~$j$ to the end gives $M\le C\sqrt{1+\log(2+M)}$. This proves~\eqref{direct}.
+\end{proof}
+
+\subsection{The upper moment estimate}
+
+Let $x,y$ be the two points in~\eqref{V} at arc distance~$R$. Their chord has length between $R/2$ and~$R$ and its projection onto either radial direction has absolute value at most $R^2/N\le16$. For an integer $k$ with $R/k$ sufficiently large put
+\begin{equation*}
+                   t=n(R/k),\qquad s=k t,\qquad R=k W_t\,.
+\end{equation*}
+Here $s\le C n(R)$ by~\eqref{width} and $R/s=W_t/t$ is small. We have
+\begin{equation}\label{increment}
+ |T(0,x)-T(0,y)|\le C a(t)\big(k+U(x,s,k)+U(y,s,k)\big)\,,
+\end{equation}
+also with $U_{\rm loc}$ on~$\cG$. Indeed take the point at arclength~$s$ from~$x$ on a minimizing curve to the origin. Connect it instead to~$y$. Its chord to~$x$ has length at least $cs$ and the change in length is bounded above by
+\begin{equation*}
+                 C\big(1+R\sqrt{(k+U(x,s,k))a(t)/s}+R^2/s\big)
+\end{equation*}
+by~\eqref{direct} and Taylor's formula. This is at most $C(k+U(x,s,k))a(t)$. The same bound applies to the cost errors on both chords by~\eqref{short}, using $D=C(k+U(x,s,k))$. Interchange~$x,y$ to get~\eqref{increment}. Taking the $k$th moment proves the upper bound of~\eqref{mom} in this range. For larger orders use the deterministic bound $CR$. Rounding real orders up is harmless by~\eqref{bratio}.
+
+\section{Changing just one arrival}\label{forcing}
+
+\subsection{A uniformly cheap connection}
+
+We need a short trip which saves a large fixed multiple of its own fluctuation scale. We include the argument to specify the compactness input. Compare~\cite[\S4]{Br}.
+
+\begin{lemma}\label{cheap}
+For every fixed $K>0$ there is $p_K>0$ such that
+\begin{equation}\label{low}
+                      \PP\{T(0,se)\le s-K a(s)\}\ge p_K
+\end{equation}
+for all sufficiently large~$s$. We may also require the existence of such a path within distance $D_K W_s$ of the chord segment, for some constant $D_K$, decreasing $p_K$ if needed.
+\end{lemma}
+
+\begin{proof}
+Use coordinates along~$e$ and transverse to it. Recall from~\cite{Pu,Lean} that from any sequence $s\to\infty$ we can extract a limit in law, locally uniformly for $u<v$ and $z,z'\in\R^2$, of
+\begin{equation}\label{D}
+ D^s_{u,v}(z,z')=
+    \frac{T((su,W_s z),(sv,W_s z'))-s(v-u)}{a(s)}\,.
+\end{equation}
+Write $D$ for this limit and $Z_t=D_{0,t}(0,0)$. We have $\Var Z_1=1$ and $\E |Z_t|\le C t^{1/3}$ for $t\ge1$. Costs on successive unit intervals are independent and identically distributed as fields. The field
+\begin{equation*}
+                    D_{0,1}(z,z')-|z-z'|^2/2
+\end{equation*}
+is invariant in law under separate translations of its arguments. Costs compose by minimizing over intermediate positions.
+
+Suppose $Z_1$ were nonnegative almost surely. By the invariance and continuity the correction in the last display would be nonnegative everywhere, on every integer unit interval. Since $\Var Z_1=1$, there are $\delta,b,p>0$ such that with probability at least~$p$ this correction is at least~$b$ throughout the product of two disks of radius~$4\delta$ about the origin. This probability bound holds for every fixed common center by translation.
+
+Compose $k$ layers from zero to zero. If $Z_k\le\eta k$, some list of positions $z_0=0,z_1,\ldots,z_k=0$ has
+\begin{equation*}
+           \sum_{i=1}^k|z_i-z_{i-1}|^2\le2\eta k,\qquad
+           \sum_{i=1}^k|z_i-z_{i-1}|\le\sqrt{2\eta}\,k\,.
+\end{equation*}
+Record a position on $\delta\Z^2$, initially zero, and retain it until the path is farther than $2\delta$ from it at an integer time. Then update to a nearest grid point. Each update uses up at least $\delta$ in path length since the preceding update. The sum of the grid displacements in lattice units is at most $C_\delta\sqrt{\eta}\,k$. Such records number at most $\exp(\eps(\eta) k)$ with $\eps(\eta)\to0$ as $\eta\downarrow0$, for large~$k$. Indeed distribute at most $C_\delta\sqrt{\eta}\,k$ unit coordinate steps among $k$ slots and choose one of four orientations per step.
+
+For each fixed record, on every slot without an update both endpoints are within $2\delta$ of its fixed center. The events of a uniform charge~$b$ on these slots are independent with probability at least~$p$ each. Except with probability $\exp(-ck)$, at least $p k/4$ slots carry the charge for all small fixed~$\eta$. Summing over the records shows that $\PP(Z_k\le\eta k)\to0$ if $\eta$ is small enough. This contradicts the moment bound on~$Z_k$.
+
+Consequently there is a uniform $\delta_0>0$ with $\PP(T(0,se)<s-\delta_0 a(s))\ge\delta_0$ for large~$s$. Otherwise a sequence with both thresholds tending to zero would have a limit with $Z_1\ge0$. For fixed $k$, the $k$ equal axial pieces of a trip in~\eqref{D} have independent costs in the limit. Each piece has a probability at least $\delta_0$ of saving at least $c\delta_0 k^{-1/3}$ in the displayed units by~\eqref{powers} and the closed-set inequality. Choose $k$ so that the sum of these savings exceeds~$K$. Every limit then has $\PP(Z_1<-K)\ge\delta_0^k$. The open-set inequality gives~\eqref{low}.
+
+For the restriction to a tube, the probability of any minimizing curve leaving the tube of radius $D W_s$ is at most $C\exp(-cD^2)$ for large $D$. To see this, apply~\eqref{short} at scale~$s$ with a ball containing the whole curve. Its one-scale proof needs no larger distance~$N$. At a point whose distance to the segment is $D'W_s$ the two chords have total excess at least $c(D')^2a(s)$. By~\eqref{short} this forces $(D')^2\le C(U+\log D')$ for $D'\ge1$. Choose~$D_K$ sufficiently large.
+\end{proof}
+
+\subsection{A cylinder beside the circle}
+
+We will apply the following lemma to a single arc and then to a large collection of arcs. We distinguish the local tests from the conclusion in the entire metric. The distinction matters for very rare increments, whose probabilities may be smaller than the probability of failure of~$\cG$.
+
+\begin{lemma}\label{localtests}
+Fix $P$ in Lemma~\ref{coarse}. There are constants $A,D,h,t_0,C$ with the following properties. For the pair $x,y$ of Section~\ref{local}, use the axis $g=-x/N$ and set
+\begin{equation}\label{s}
+       t=n(R/(Ak)),\qquad s=k t,\qquad
+       b=x+(s+h)g,\qquad b'=x+(s-h)g
+\end{equation}
+for a positive integer $k$ with $R/(Ak)$ sufficiently large that $t\ge t_0$. Replace the white noise by independent noise in
+\begin{equation}\label{cylinder}
+       Q=\{x+ug+z:-s\le u\le s,\ z\perp g,\ |z|\le D W_t\}\,.
+\end{equation}
+Writing $T'$ for the new metric, with probability at least $\exp(-C k)$,
+\begin{equation}\label{loss}
+        T'(0,x)\le T(0,x)-k a(t),\qquad T'(0,y)=T(0,y)\,.
+\end{equation}
+
+There is also a test of the two noises on $B(x,C L)$ alone which passes with probability at least $\exp(-C k)$ and implies~\eqref{loss} if $\cG$ holds in both metrics. For this test other changes may be made outside $B(x,C L)$, provided minimizing curves to $b$ in the first metric and to $y$ in both avoid the two-unit enlargements of those other changes and both global bounds still hold.
+\end{lemma}
+
+\begin{proof}
+A path avoiding the closed two-unit enlargement $Q^+$ of~$Q$ has unchanged cost. The two extra units allow for the convolution. We have $R=A k W_t$ and $s\le C n(R)$ by~\eqref{width}. In what follows take $t_0$ sufficiently large after choosing all fixed constants, so that $R/s=A W_t/t$ is as small as needed.
+
+\paragraph{The incoming trip.}
+Fix a large constant $A_1$ such that at arclength $A_1s$ from an endpoint the chord has length at least $10s$. Enlarge it also so that any point at distance at most $3s$ from an endpoint on a minimizing path occurs within the first $A_1s/2$ units from that endpoint. Choose $A_0$ in Lemma~\ref{end} large enough for these comparisons.
+
+Impose $U(x,A_1s,k)\le K_0 k$ in the original metric with failure probability at most $1/8$. Use the unrestricted variables for the first assertion, and throughout the proof use $U_{\rm loc}$ instead for the local test, invoking~$\cG$ only in deriving conclusions from that test. On a minimizing curve from~$x$ to the origin take the point $z$ at arclength $A_1s$. By~\eqref{direct} its transverse position relative to~$x$ is at most $C_{K_0} k W_t$ and its depth exceeds $5s$. Compare $T(z,b)$ and $T(z,x)$ using~\eqref{short}. The Euclidean lengths differ by $-(s+h)+O_{K_0}(k a(t))$, since $(k W_t)^2/s=k a(t)$. Thus for a fixed~$K$,
+\begin{equation}\label{old}
+               T(0,b)+s+h-T(0,x)\le K k a(t)\,.
+\end{equation}
+
+We also need the incoming trip to~$b$ to avoid~$Q^+$. Here $h$ can be taken large and fixed. We spell out the local test. At the point~$b$, whose inward radial direction is still~$g$, impose
+\begin{equation*}
+          U_{\rm loc}(b,2l,1)\le C_1\log l
+\end{equation*}
+for all dyadic $h/4\le l\le N^{1/2}$. The total failure probability is at most $1/8$ for large $C_1,h$. On~$\cG$ the first $2l$ units of any minimizing curve from~$b$ to zero have chord direction within $o(1)$ of~$g$ as $l$ grows by~\eqref{direct}. The initial portion of any arclength between $l$ and $2l$ has the same property. Indeed project the two chords of this subdivision onto the whole chord as in Lemma~\ref{coarse}, using~\eqref{short} at scale $2l$ with $D=C l$ and error $O(a(2l)\log l)=o(l)$. At all lengths above $N^{1/2}$ use~\eqref{direction}. A visit to~$Q^+$ would require arclength at least $h-2$ and negative projection on~$g$ from~$b$, which is impossible. In the unrestricted proof include the original $\cG$ in this incoming test. Its failure probability is $o(1)$, so all incoming tests together have probability at least $1/2$. They are imposed before sampling the fresh noise.
+
+\paragraph{The new connection.}
+In the fresh noise alone require a path from~$b'$ to~$x$ of cost at most
+\begin{equation}\label{new}
+                         s-h-(K+2)k a(t)
+\end{equation}
+inside~$Q$ at distance greater than one from its complement. This has probability at least $\exp(-C_2 k)$ with fixed $C_2$ if $D$ is large. To verify it, divide $[b',x]$ into $k$ equal parts and trim $g_t=(1+\log t)^5$ from both ends of each. Each remaining length is comparable to~$t$. By Lemma~\ref{cheap} and~\eqref{powers}, independently in each slab there is probability at least $p_0>0$ of a trip across the trimmed part saving $(K+3)a(t)$, within transverse distance $D W_t/2$ of the axis and still at longitudinal distance at least $g_t/2$ from the slab ends. Indeed first compute the probability in an entire fresh field and apply the overshoot bound following Lemma~\ref{coarse} at scale~$t$ to a minimizing curve. This costs $o(1)$ in probability. The resulting restricted existence test uses only white noise in the slab inside~$Q$, hence the independence. Such a test is measurable by compactness of bounded-length curves in the closed restricted tube. Connect up with straight segments of total length $2k g_t$. Since $g_t=o(a(t))$, this proves the assertion.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.08cm,y=1cm,>=Latex,every node/.style={font=\small}]
+\fill[shell] (6.2,-.77) rectangle (10.4,.77);
+\draw[level] (6.2,-.77) rectangle (10.4,.77);
+\draw[level,densely dashed] (5.64,-1.15)--(5.64,1.18);
+\draw[level] (8.1739,-1.4413) arc[start angle=-10,end angle=23,radius=8.3];
+\draw[outward,thick] (0,0)..controls (2.1,-.28) and (4.48,.5).. (5.64,0);
+\draw[outward,thick,dashed] (5.64,0)--(6.76,0);
+\draw[inward,very thick] (6.76,0)..controls (7.02,.52) and (7.8,-.4)..(8.3,0);
+\draw[outward,thick] (0,0)..controls (3.3,1.55) and (4.85,1.94)..(8.02,2.14);
+\foreach \x/\y/\s/\pos in {0/0/0/below,5.64/0/b/below left,6.76/0/b'/below right,8.3/0/x/below right,8.02/2.14/y/above right}{\fill (\x,\y) circle(1.7pt) node[\pos] {$\s$};}
+\node[above,level] at (9.45,.82) {$Q$};
+\draw[<->] (5.64,-1.08)--node[fill=white,inner sep=1pt] {$2h$} (6.76,-1.08);
+\end{tikzpicture}
+\caption{A change near one destination, in a section through the two radial lines. The path to~$b$ stops short of the cylinder. The dashed segment reaches a cheap path in the new medium. The other arrival at~$y$ is unchanged. The drawing enlarges the distance $2h$ for visibility.}
+\label{fig:change}
+\end{figure}
+
+Join the old trip to~$b$ to this new path by the straight segment of length~$2h$. By increasing $t_0$ we can make its cost at most $k a(t)$. Comparison with~\eqref{old} proves the first assertion of~\eqref{loss}.
+
+\paragraph{The other arrival.}
+Impose $U(y,A_1s,k)\le K_1 k$ in both metrics with failure probability at most $\exp(-C_2 k)/4$ in total, taking $K_1$ large. These bounds need no independence from the tests already imposed. Now take $A$ sufficiently large depending on $D,K_1$. A point $w\in Q^+$ on a minimizing curve from $y$ to the origin would be within distance $3s$ of~$y$. It would occur before the point $z$ at arclength $A_1s$. The transverse distance of~$w$ from the radial line through~$y$ is at least $R/2$, since $(N-s)\sin(R/N)=R(1+o(1))$ and $D W_t\le (D/A)R$. By~\eqref{direct}, the point~$z$ is within $C_{K_1} k W_t$ of that line. Hence
+\begin{equation*}
+               |y-w|+|w-z|-|y-z|\ge c R^2/s=c A^2 k a(t)\,.
+\end{equation*}
+By~\eqref{short} applied about~$y$, optimality bounds the same quantity above by $C a(t)(K_1 k+\log(2+A k))$. This contradicts the choice of~$A$. Therefore all minimizing paths to~$y$ in the two metrics avoid~$Q^+$ and can be compared unchanged.
+
+The probability left is at least $(1/2-1/4)\exp(-C_2 k)$. In the unrestricted proof we have never subtracted a global error probability from this rare event. In the local version all tests are determined within $B(x,C L)$, and the proof uses the remaining noise only as stated.
+\end{proof}
+
+\section{Many arcs in one realization}\label{sampling}
+
+For one pair of observations, the two differences before and after the change in Lemma~\ref{localtests} have the same law. On success at least one has absolute value at least $k a(t)/2$. Since $a(t)=b(R/(Ak))\asymp b(R/k)$, we get for $1\le k\le c_* R$,
+\begin{equation}\label{lower}
+          \PP\{|X^+_{N,R}(0)|\ge c k b(R/k)\}\ge \exp(-C k)
+\end{equation}
+for a fixed small $c_*>0$. Take $k$th roots to prove the lower bound in~\eqref{mom} in this range. For larger orders, use monotonicity of the norms, the bound at $\lfloor c_*R\rfloor$ and~\eqref{bratio}. Thus~\eqref{mom} holds up to and including $p=\infty$.
+
+\subsection{Independent changes on a grid}
+
+First fix $N,R$ and take $M=\lfloor N^{1/100}\rfloor$ equally spaced angles with any deterministic common rotation. Use one pair $x_j,y_j$ for each angle, starting at that angle and advancing by~$R/N$. The starting points are at mutual distances at least $c N^{99/100}$. All the balls $B(x_j,C L)$ used for the tests are disjoint, since $47/48<99/100$.
+
+Fix $P=30$ for the global bounds. Let $k$ be a positive integer with
+\begin{equation}\label{orders}
+                  k\le k_*=\lfloor c_* \min(R,\log N)\rfloor\,.
+\end{equation}
+Decrease $c_*$ so that the probability bound $p_k=\exp(-C k)$ for the local test of Lemma~\ref{localtests} satisfies $p_k\ge N^{-1/200}$. Increase $R_0$ so $k_*\ge1$ for large~$N$. Form three white noises.
+\begin{enumerate}
+\item Keep the original noise.
+\item Independently replace the noise in every cylinder $Q_j$ from~\eqref{cylinder}.
+\item On each $Q_j$ choose between the two noises by an independent fair coin, independent of both fields. Keep the common noise elsewhere.
+\end{enumerate}
+Each gives the original metric in distribution. Let $\Delta_j^0,\Delta_j^1,\Delta_j^*$ be the three arrival differences at the $j$th pair, in this order.
+
+The local tests in the first two fields are independent across~$j$. Except with probability $C\exp(-cM p_k)$ at least $p_k M/2$ of them pass. On $\cG$ for both fields,
+\begin{equation}\label{distinct}
+                    |\Delta_j^1-\Delta_j^0|\ge k a(t)
+\end{equation}
+at every passing index. Indeed the paths in the last assertion of Lemma~\ref{localtests} avoid the other changes. The distance from any of their radial segments to a different cylinder is at least $c N^{99/100}$, by the angular spacing and $s\le C N^{22/23}$. Lemma~\ref{coarse} puts all the paths in tubes of radius $C_P\sqrt m\,W_N=o(N^{99/100})$.
+
+Conditional on these two fields the coin at each passing index has probability at least $1/2$ of choosing a difference of absolute value at least $k a(t)/2$. Except with conditional probability $C\exp(-c M p_k)$ at least $p_k M/8$ choices do so. Finally impose $\cG$ for the third field. The selected differences then coincide with $\Delta_j^*$, by the same tube argument applied to paths to both destinations in the selected and third fields. We used the coins before imposing this last event. Since the third field has the original law, this proves
+\begin{equation}\label{grid}
+        \left(\frac1M\sum_{j=1}^M |\Delta_j^0|^k\right)^{1/k}
+                  \ge c k b(R/k)
+\end{equation}
+except with probability at most $C N^{-30}$. Indeed $(p_k/8)^{1/k}$ is bounded below.
+
+For the reverse bound apply~\eqref{increment} with the local variables and $t=n(R/k)$, $s=k t$. The sums $U_j=U_{\rm loc}(x_j,s,k)+U_{\rm loc}(y_j,s,k)$ are independent over~$j$. For small enough fixed $\theta>0$ the average of $\exp(\theta U_j)$ is bounded by a fixed constant except with probability at most $C N^{-30}$. To see this take a fixed integer $l>3000$ and choose $\theta$ so that $\exp(\theta U_j)$ has bounded $2l$th moment. The centered average has $2l$th moment at most $C_l M^{-l}$ by expansion, discarding terms with a singleton index. Now use $u^k\le (k/\theta)^k\exp(\theta u)$ for $u\ge0$. This proves the matching upper bound in~\eqref{grid}.
+
+\subsection{The whole circle and the maximum}
+
+Use $\lceil N^3\rceil$ equally spaced rotations over one mesh interval of the grid. Their union has consecutive arc distances at most $C N^{-2}$. The density bound makes the arrival time Lipschitz in arc length with deterministic constant. Approximating in any angular $L^p$ norm by this grid therefore costs at most $C N^{-2}$. Apply both bounds in~\eqref{grid} to all rotations and all integers in~\eqref{orders}. The total exceptional probability is at most $C N^{-26}$.
+
+For larger orders use the lower bound at~$k_*$. If $R\le\log N$, use the deterministic upper bound $C R$. If $R>\log N$, apply~\eqref{increment} on the full grid at $k=k_*$ and bound all the $U_j$ there by $C\log N$ using their exponential tails. This costs at most $C N^{-26}$ in probability for large $C$ and proves
+\begin{equation*}
+          \wh D_\infty\le C(\log N)b(R/\log N)\,.
+\end{equation*}
+By~\eqref{bratio} and monotonicity we have proved~\eqref{sample} simultaneously in all orders.
+
+Finally, for the fixed-parameter proof we can start at $R_0/2$ and go up to $8\sqrt N$ by changing constants. Round $N,R$ to integers in these enlarged ranges. With the angle held fixed, the displacement of either destination in rounding is bounded by a constant since $R\le C\sqrt N$. Thus every norm changes by $O(1)$. The right sides of~\eqref{sample} are comparable under this rounding by~\eqref{bratio}, and bounded below by $c b(R)$, which tends to infinity. Increase $R_0$ to absorb the additive error. Summing the probability bounds for the integer pairs proves the assertion simultaneously at all large real radii. This finishes the proof of Theorem~\ref{A}.\qed
+
+\section{What can be read from a limiting distribution?}\label{laws}
+
+Let $\nu_{N,R}$ be the law of $X^+_{N,R}(0)/\sqrt{V_N(R)}$. For a given field let $\wh\nu_{N,R}$ be the law over a uniform angle of $X^+_{N,R}(\theta)/\sqrt{\wh V_N(R)}$. Use a point mass at zero if the divisor vanishes. For any law~$\nu$ put
+\begin{equation*}
+                  M_\nu(p)=\left(\int |z|^p\,\dd\nu(z)\right)^{1/p}\,.
+\end{equation*}
+Let $\kappa_+$ be the upper growth index defined after Corollary~\ref{one} and $\kappa_-$ the supremum of powers in reverse inequalities with a positive constant. Put $\lambda(h)=(1-h)/(1+h)$.
+
+\begin{proposition}\label{momindex}
+Use the family $\nu_{R^2,R}$, or almost surely the family $\wh\nu_{R^2,R}$, and let $\mathcal Y$ be its set of weak limits as $R\to\infty$. Then
+\begin{align}
+  \min_{\nu\in\mathcal Y}
+      \liminf_{p\to\infty}\frac{\log M_\nu(p)}{\log p}
+                 &=\lambda(\kappa_+)\,,\label{max}\\
+  \max_{\nu\in\mathcal Y}
+      \limsup_{p\to\infty}\frac{\log M_\nu(p)}{\log p}
+                 &=\lambda(\kappa_-)\,.\label{min}
+\end{align}
+Thus convergence in law of either family is sufficient for existence of the exponent. More generally, if all limiting laws have the same moment growth exponent~$\lambda$, then $\chi=(1-\lambda)/(1+\lambda)$. Both growth indices equal $7/29$ if and only if $M_\nu(p)=p^{11/18+o(1)}$ for every limiting law.
+\end{proposition}
+
+\begin{proof}
+Both families are tight by normalization. Every fixed moment is bounded uniformly at large~$R$ by Theorem~\ref{A} and~\eqref{bratio}. Thus moments converge along weakly convergent subsequences. For every $p\ge1$ and all sufficiently large $R$ depending on~$p$, both families satisfy
+\begin{equation}\label{normlaw}
+               M_\nu(p)\asymp p\,\frac{b(R/p)}{b(R)}
+\end{equation}
+with constants independent of~$p$. For the empirical laws use the single event of Theorem~\ref{A}.
+
+For any $0<h_-<\kappa_-\le\kappa_+<h_+<1$ we may replace $1/22,1/3$ by $h_-,h_+$ in the ratio part of~\eqref{powers}. This gives, as in~\eqref{bratio}, bounds on the right side of~\eqref{normlaw} between $c p^{\lambda(h_+)}$ and $C p^{\lambda(h_-)}$. Pass to any subsequential law and then send $p\to\infty$ and the powers to the two indices.
+
+For attainment one could use the selection of scaling limits in~\cite{Lean}. Here a direct choice of radii gives a little more. Write $\alpha_\pm=2\kappa_\pm/(1+\kappa_\pm)$. These are the upper and lower growth indices of~$b$. The corresponding inequalities in one direction were used in the preceding paragraph. Conversely suppose $b(R)/b(r)\le C(R/r)^d$ for $R\ge r\gg1$ with $0<d<2$. Put $R=W_t$ and $r=W_s$ for $t\ge s$. If $R<r$ then $t/s$ is bounded. Otherwise we get
+\begin{equation*}
+             \frac{a(t)}{a(s)}
+                \le C'\left(\frac{t a(t)}{s a(s)}\right)^{d/2}
+                \quad\Longrightarrow\quad
+             \frac{a(t)}{a(s)}\le C''(t/s)^{d/(2-d)}\,.
+\end{equation*}
+The reverse inequalities give the lower index in the same way.
+
+Put $g_j(x)=\log b(\exp x)-(\alpha_+-1/j)x$. For each large integer $j$ there are $j\le u_j<v_j$ with $g_j(v_j)-g_j(u_j)>j$. Otherwise $\alpha_+-1/j$ would be an upper growth bound. Take $s_j$ in this interval within $1/j$ in value of the supremum. By~\eqref{bratio}, $s_j-u_j\to\infty$. With $R_j=\exp(s_j)$ this gives, for every fixed $p\ge1$ and all large~$j$,
+\begin{equation*}
+         \frac{b(R_j/p)}{b(R_j)}\le \exp(1/j)\,p^{-\alpha_++1/j}\,.
+\end{equation*}
+Take a weak limit $\nu_+$ along a subsequence of these radii. By~\eqref{normlaw}, $M_{\nu_+}(p)\le C p^{\lambda(\kappa_+)}$ for every $p\ge1$. With $\alpha_-+1/j$ in place of $\alpha_+-1/j$ and decreases of more than $j$, take near minima in place of near maxima. This gives $\nu_-$ with $M_{\nu_-}(p)\ge c p^{\lambda(\kappa_-)}$ for every $p\ge1$. The preceding bounds for arbitrary limiting laws imply that both selected laws have moment exponents, proving attainment. Under uniqueness these laws coincide, forcing the indices to agree and even giving $M_\nu(p)\asymp p^{\lambda(\chi)}$. This proves all assertions.
+\end{proof}
+
+This test is related to the growth test with logarithmic moment generating functions in~\cite[Theorem~D]{Pa}. Here the unknown scale in the observation is divided out. The proof uses the finite-distance estimate~\eqref{normlaw}, so it does not require identification of a stationary profile.
+
+There is an equivalent test with no reference to limiting distributions. Let $P_R(z)$ be the mass outside $[-z,z]$ of either standardized distribution at $N=R^2$. For the empirical distribution all assertions below hold almost surely. Set
+\begin{equation*}
+          P_*(z)=\liminf_{R\to\infty} P_R(z),\qquad
+          P^*(z)=\limsup_{R\to\infty} P_R(z)\,.
+\end{equation*}
+
+\begin{corollary}\label{tails}
+Both of the following limits exist.
+\begin{equation}\label{texp}
+ \lim_{z\to\infty}\frac{\log\log(1/P_*(z))}{\log z}
+      =\frac{1+\kappa_+}{1-\kappa_+},\qquad
+ \lim_{z\to\infty}\frac{\log\log(1/P^*(z))}{\log z}
+      =\frac{1+\kappa_-}{1-\kappa_-}\,.
+\end{equation}
+Equality of the two limits implies existence of~$\chi$. Their common value would be $18/11$ for equal indices $7/29$.
+\end{corollary}
+
+\begin{proof}
+Write $M_R(p)$ for the absolute moment norm in question. By~\eqref{normlaw} and~\eqref{bratio}, $M_R(2p)\le C M_R(p)$ for all sufficiently large $R$ depending on~$p$, with $C$ independent of~$p$. Hence
+\begin{equation}\label{pzt}
+          P_R(M_R(p)/2)\ge\exp(-C'p),\qquad
+          P_R(3M_R(p))\le\exp(-p)
+\end{equation}
+by Cauchy--Schwarz on the part above the first threshold and Markov's inequality at the second. Let $m_*(p),m^*(p)$ be the lower and upper limits of $M_R(p)$ as $R\to\infty$. The uniform estimates and the two sequences of radii in the proof of Proposition~\ref{momindex} give
+\begin{equation*}
+           m_*(p)=p^{\lambda(\kappa_+)+o(1)},\qquad
+           m^*(p)=p^{\lambda(\kappa_-)+o(1)}\,.
+\end{equation*}
+For either pair $P,m$ with matching stars we have $P(m(p)/3)\ge\exp(-C'p)$ and $P(4m(p))\le\exp(-p)$. Indeed for the lower limits use the first inequality of~\eqref{pzt} eventually and the second along a sequence tending to the lower limit. For the upper limits reverse these roles. If $m(p)=p^{\lambda+o(1)}$, use $p=z^{1/(\lambda-\eta)}$ in the first estimate and $p=z^{1/(\lambda+\eta)}$ in the second, for $0<\eta<\lambda$. Letting $\eta$ decrease to zero gives~\eqref{texp}.
+\end{proof}
+
+For example, to obtain $\kappa_+\le1/4$ it suffices to find arbitrarily large $z$ with $P_*(z)\ge\exp(-z^{5/3+o(1)})$. Such an estimate would have to hold after taking the lower limit over all radii. The estimates above do not give that power.
+
+\section{The motion of a junction}\label{junction}
+
+We prove Theorem~\ref{J}. The ordinary fluctuation on a whole trip of length~$N$ may be much larger than $a(n)$. We will subtract the initial position of the junction. This removes the three errors accumulated before the last part of the trips.
+
+\begin{figure}[b]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=1cm,>=Latex,every node/.style={font=\small}]
+\begin{scope}
+\coordinate (o) at (0,0);
+\draw[level] (0,0) circle(1.75);
+\foreach \angle/\k/\pos in {90/0/above,210/1/below left,330/2/below right}{
+  \coordinate (x\k) at (\angle:1.75);
+  \draw[level,dashed] (o)--(x\k);
+  \fill[outward] (x\k) circle (1.9pt) node[\pos] {$-Nu_{\k}$};
+  \draw[outward,thick] (x\k).. controls ($.52*(x\k)+(.16,.18)$) and ($.28*(x\k)+(.19,-.12)$) .. (.24,.09);
+}
+\fill[inward] (.24,.09) circle(2.2pt);
+\node[inward,right] at (.3,.2) {$Y(0)$};
+\fill (o) circle(1.3pt) node[below,yshift=-1pt] {$0$};
+\end{scope}
+\begin{scope}[xshift=6.9cm]
+\draw[level,->] (-2.72,0)--(2.85,0) node[below] {$e$};
+\foreach \x/\k in {-2/{-R},0/0,2/R}{
+\draw[densely dashed,level] (\x,-1.34)--(\x,1.58);
+\node[below] at (\x,-1.38) {$\k$};}
+\draw[inward,thick] (-2.36,.74)--(-2,.91)--(-1.6,.64)--(-1.42,.84)--(-.89,.38)--(-.61,.39)--(-.2,.3)--(0,.42)--(.42,.85)--(.81,.8)--(1.2,1.12)--(1.64,.89)--(2,1.06)--(2.32,1.03);
+\draw[outward,dashed] (-2,.42)--(2,.42);
+\draw[outward,->,thick] (-2,.42)--(-2,.9);
+\draw[outward,->,thick] (2,.42)--(2,1.05);
+\foreach \x/\y in {-2/.91,0/.42,2/1.06}{\fill[inward] (\x,\y) circle(1.8pt);}
+\node[left] at (-2,-.68) {$J(-1)$};
+\node[right] at (2,-.68) {$J(1)$};
+\node at (0,1.82) {one transverse coordinate};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, the three sources viewed along the axis. The point~$Y(0)$ has equal passage times from the sources. Right, the measurements in Theorem~\ref{J}, shown schematically. We compare the displacements from the middle plane, allowing more than one junction on each plane.}
+\label{fig:triple}
+\end{figure}
+
+\subsection{Locating all equal arrivals}
+
+Write $S_i=-Nu_i$ and $z_t=Rte$. For $|y|\le R$ in the transverse plane and $|t|\le2$, on~$\cG$,
+\begin{equation}\label{globalapprox}
+              T(S_i,z_t+y)=N+u_i\cdot y+O(m a(N)+R^2/N)\,.
+\end{equation}
+This follows by~\eqref{uniform} and expansion of the distance. The error is $o(R^{7/10})$ since $a(N)\le C R^{25/36}$ in~\eqref{window}. Subtracting the equation with $i=0$ from the other two gives a map $Ay+E(t,y)$. Thus $y\mapsto -A^{-1}E(t,y)$ is a continuous self-map of the closed disk of radius~$R$ for each~$t$. By Brouwer's theorem every section contains a solution, and every solution lies in $|y|\le R^{7/10}$. The compact solution set even has a connected component meeting all sections by Browder's theorem~\cite{So}.
+
+Here and below the choices on a section are measurable. For a fixed disk, emptiness is tested by the minimum norm of the vector of two time differences. On its zero set minimize the first coordinate and then the second. Each constrained minimum is measurable by adding to the objective $k$ times the sum of absolute constraint errors on the full disk and taking $k\to\infty$. This proves the assertion also for the random fields with $t$ as a parameter. The estimates on all solutions will follow from the measurable event~$\cG$ and continuity, without a joint choice of paths.
+
+Put $l=R^{17/12}$. The relations we need are
+\begin{equation}\label{scales}
+       \sqrt m\,W_N=o(l),\qquad R^{7/5}=o(l),\qquad
+                        m a(l)\le C R^{-c} a(n)\,.
+\end{equation}
+Indeed $W_N\le C R^{25/18}$ and $n\ge c R^{3/2}$. The last bound follows from the lower power in~\eqref{powers}. For $|y|\le R^{7/10}$ we improve~\eqref{globalapprox} to
+\begin{equation}\label{localapprox}
+    T(S_i,z_t+y)-T(S_i,z_t)=u_i\cdot y+O(m a(l))\,.
+\end{equation}
+Take a point on a minimizing path to~$z_t$ at arclength~$l$ before arrival. The last chord has length at least $cl$ and direction within $C(\sqrt{m a(l)/l}+R/N)$ of $u_i$ by~\eqref{direction}. Connect instead to $z_t+y$. The difference of lengths is $u_i\cdot y$ up to an error bounded by
+\begin{equation*}
+      C|y|(\sqrt{m a(l)/l}+R/N)+C |y|^2/l\le C' m a(l)\,.
+\end{equation*}
+Apply~\eqref{uniform} to both short chords and start from the other path for the reverse inequality. This proves~\eqref{localapprox}. In particular all junctions in the section are within $C m a(l)$ of the same point determined by the three arrival times at~$z_t$.
+
+\subsection{Independent incoming profiles}
+
+For each $i$, consider a tube of radius $\epsilon l$ about $[S_i,0]$, with the open ball of radius $2l$ about zero removed. Choose $\epsilon>0$ small enough for these three deterministic sets to be disjoint. Make three full copies of the white noise. In copy~$i$ use the original noise on the corresponding set and independent fresh noise elsewhere. The three resulting metrics $T_i$ are independent. Require~$\cG$ for all of them and for the original metric.
+
+For all $|t|\le2$ we have
+\begin{equation}\label{couple}
+                      |T_i(S_i,z_t)-T(S_i,z_t)|\le C m a(l)\,.
+\end{equation}
+In either metric take a minimizing path up to its first visit to the sphere of radius~$3l$. By Lemma~\ref{coarse} and~\eqref{scales}, this part of the path lies in the prescribed tube at distance greater than one from the region where we changed the noise. Its cost agrees in both metrics. For the remaining trip use the same starting point on the sphere and compare the two minimum costs by~\eqref{uniform} at distance comparable to~$l$. Doing this in both directions gives~\eqref{couple}.
+
+In the plane spanned by $e,u_i$ take the circle centered at $S_i$ of radius~$N$. Starting at zero, move through signed arc length~$Rt$ with positive initial tangent~$e$. The point reached is at distance $O(R^2/N)=O(1)$ from~$z_t$. Write $X_i(t)$ for the increase of arrival time to this point in $T_i$ from its value at zero. These are three independent processes, each with the law of $F_N(Rt/N)-F_N(0)$. Equations~\eqref{localapprox} and~\eqref{couple} now give
+\begin{equation}\label{linear}
+       A(Y(t)-Y(0))
+       =\begin{pmatrix}X_0(t)-X_1(t)\\ X_0(t)-X_2(t)\end{pmatrix}
+                    +O(R^{-c}a(n))
+\end{equation}
+on the common event, for all choices simultaneously. This proves the diameter and existence assertions of Theorem~\ref{J}. For each $t$ the error in~\eqref{linear} also has $L^p$ norm at most $C_p R^{-c}a(n)$ for every fixed $p<\infty$, since it is bounded deterministically by $C R$ and $P$ can be taken arbitrarily large.
+
+Apply~$v$ to~\eqref{linear}. The coefficients are $v_1+v_2,-v_1,-v_2$. Each $X_i(1)$ and $X_i(-1)$ has mean zero and variance $V_N(R)$, and their covariance is $\rho_N(R)V_N(R)$. Theorem~\ref{A} and Cauchy--Schwarz give~\eqref{rms} and~\eqref{opp}, proving Theorem~\ref{J}.\qed
+
+\begin{proof}[Proof of Corollary~\ref{one}]
+The ratio $V_N(2R)/V_N(R)$ is bounded above and away from zero by Theorem~\ref{A} and~\eqref{width}. Thus convergence in the corollary gives convergence of its base-two logarithm to $j=\log_2(2-2b)$, uniformly in~\eqref{window}. Fix a positive integer~$k$. Given a large $r$, take $N=(2^k r)^2$ for all $k$ doublings from $r$ to $2^k r$. For large enough~$r$ depending on~$k$, the window~\eqref{window} applies at each doubling. Hence for any $\eta>0$ the product lies between $2^{k(j-\eta)}$ and $2^{k(j+\eta)}$.
+
+Choose $n(r)$ as in~\eqref{inv} and put $f(r)=a(n(r))$. By~\eqref{size} the ratio $f(2^k r)/f(r)$ lies between $c2^{k(j-\eta)/2}$ and $C2^{k(j+\eta)/2}$ with constants independent of~$k$. Fix $k$ large enough to absorb these constants by increasing~$\eta$. Iteration, using bounded ratios on $[1,2^k]$ from~\eqref{width} and~\eqref{powers}, gives $\log f(r)/\log r\to j/2$. Apply~\eqref{wandering} to get~\eqref{value}.
+
+Under the one-sided assumption the same proof gives for each $d>2/5$ a bound $f(R)/f(r)\le C_d(R/r)^d$ for all $R\ge r\gg1$. Substitute $R=W_t$ and $r=W_s$ for $t\ge s$, using comparability of all inverse choices. When $W_t<W_s$ the ratio $t/s$ is bounded. Otherwise the resulting inequality gives $a(t)/a(s)\le C'_d(t/s)^{d/(2-d)}$ for $d<2$. Let $d\downarrow2/5$.
+\end{proof}
+
+\section{The distribution observed on one circle}\label{limit}
+
+So far the proof has used the growth and compactness inputs of~\cite{Lean}. With one additional result on stationary profiles the ratio of the two variances in Theorem~\ref{A} tends to one. In particular it suffices to study the correlation with $N=R^2$, even for the conclusion about existence of an exponent.
+
+Write $d_2(\mu,\nu)=\inf(\E|X-Y|^2)^{1/2}$, where the infimum is over couplings of the two laws. In this section restrict~\eqref{range} to $\log N\le R\le4\sqrt N$ so that~$R$ tends to infinity.
+
+\begin{main}[Angular distribution]\label{profile}
+With the cone stabilization stated below, almost surely,
+\begin{equation}\label{recover}
+       \sup_{\log N\le R\le4\sqrt N}
+       \left(\left|\frac{\wh V_N(R)}{V_N(R)}-1\right|
+                     +d_2(\wh\nu_{N,R},\nu_{N,R})\right)
+                                \longrightarrow0\qquad (N\to\infty)\,.
+\end{equation}
+Convergence of $\rho_{R^2}(R)$, almost sure convergence of $\wh\rho_{R^2}(R)$, or convergence of the junction correlation in~\eqref{opp} for $N=R^2$, each suffices for existence of the fluctuation exponent. Its value is given by~\eqref{value}.
+\end{main}
+
+For a subsequential limit $D$ of~\eqref{D} write $q(t)=\svar{D_{0,t}(0,0)}$. Along the same subsequence $a(tn)/a(n)\to q(t)$ for each $t>0$. The powers of~\eqref{powers} apply to $q$ at all positive scales. We use stabilization in a cone, from~\cite[Theorem~A]{Ra}. There is a continuous profile $H_D$ with stationary increments and $H_D(0)=0$ such that, almost surely, on each compact set of~$u\in\R^2$,
+\begin{equation}\label{stable}
+               D_{-M,0}(z,u)-D_{-M,0}(z,0)=H_D(u)
+\end{equation}
+for all sufficiently large $M$ with $|z|/M$ sufficiently small. The bounds on $M$ and on the ratio may be random. In particular for any fixed $K$ we can take all $|z|\le K\sqrt{M q(M)}$ eventually. The law of $H_D$ is isotropic.
+
+\subsection{An observation determined by local noise}
+
+Let $e'$ be a unit vector in the transverse plane. For fixed $N,R$ abbreviate $X^+_{N,R}(\theta)/a(n)$ by $Z(\theta)$. Let $\phi$ be continuous with $|\phi(v)|\le C(1+v^2)$. Along any sequence in the restricted range with $N\to\infty$ on which $D^n$ converges in law to~$D$, we have
+\begin{equation}\label{onepoint}
+                \E\phi(Z(0))\longrightarrow \E\phi(H_D(e'))\,.
+\end{equation}
+We also claim that for integer $N,R$ in the restricted range, almost surely,
+\begin{equation}\label{emp}
+ \sup_R\left|\int_0^{2\pi}\phi(Z(\theta))\frac{\dd\theta}{2\pi}
+                              -\E\phi(Z(0))\right|\longrightarrow0\,.
+\end{equation}
+We give one proof of the two statements. The argument for~\eqref{onepoint} is the late observation argument of~\cite{Pa}. For~\eqref{emp} the events used in the approximation have to be local as well.
+
+Fix $M\ge1$ and put $r=Mn$. Use the coordinates at $x=N u(\theta)$ with longitudinal axis pointing out from the source and $e'$ pointing along the arc toward $y=N u(\theta+R/N)$. Replace $y$ for a moment by $\widetilde y=x+R e'$, which changes its cost by $O(1)$. On the plane at depth $r$ from $x$ toward the source, restrict attention to the disk of radius $K W_r$ centered on this axis. Define $Z_-,Z_+$ to be the minimum and maximum on that disk of
+\begin{equation}\label{bracket}
+           \big(T(z,\widetilde y)-T(z,x)\big)/a(n)\,.
+\end{equation}
+For fixed $M,K$ and sufficiently large~$N$ these are determined by noise in $B(x,C L)$.
+
+Here is the bound on the positions at the plane. On~$\cG$ and
+\begin{equation}\label{hit}
+              U_{\rm loc}(x,A_1r,1)+U_{\rm loc}(y,A_1r,1)\le K_0
+\end{equation}
+there are hits of the disk on minimizing paths to both $x,y$, for $K$ depending on $K_0$ independently of~$M$. To see this take the first $A_1r$ units of each path, measured backwards. By~\eqref{direct} the other end of the piece lies at depth at least $5r$ and within $C_{K_0}W_r$ of its own radial line. The two radial lines are within $C R\le C' W_r$ of one another in this region. A hit of the plane on the piece at transverse distance $D W_r$ from the axis, for $D$ sufficiently large, costs at least $c D^2 a(r)$ in excess chord length. This is inconsistent with~\eqref{short}, which allows at most $C a(r)(K_0+\log(2+D))$. Thus, by testing one path against the other at their respective hits,
+\begin{equation}\label{sandwich}
+                       Z_- - C/a(n)\le Z(\theta)\le Z_+ + C/a(n)\,.
+\end{equation}
+
+For fixed $M,K$, by translation, rotation and compact convergence in~\eqref{D}, the pair $Z_-,Z_+$ converges in law along the given subsequence to the extrema of the left side of~\eqref{stable} with $u=e'$ on $|z|\le K\sqrt{M q(M)}$. In fact $W_{Mn}/W_n\to\sqrt{M q(M)}$. First choose $K_0$ large to make failure of~\eqref{hit} unlikely, and then choose $M$ large. By~\eqref{stable} the limiting extrema then both equal $H_D(e')$ with probability as close to one as desired. This proves weak convergence in~\eqref{onepoint}. The moment bounds of Theorem~\ref{A} give the stated convergence of expectations.
+
+For clarity we describe how to make the probability that $Z_+-Z_-$ exceeds a fixed tolerance small uniformly, for the empirical statement. The limiting laws form a compact family by tightness and subsequence extraction. For fixed $M,K$, the probability in a limiting law that the width is at least the tolerance is upper semicontinuous in that law. Indeed the variances at time $M$ converge by uniform integrability and the maximum and minimum are continuous for local uniform convergence with converging radii. By~\eqref{stable} every limiting law admits an $M$ with failure probability below any prescribed $\eta>0$. A finite list of choices of $M$ therefore suffices for the family. For all sufficiently large $N$ and all $R$ in the restricted range one of the choices gives failure probability below $2\eta$ for~\eqref{bracket}, by extraction and the closed-set inequality. Use a deterministic such choice for each pair of scales.
+
+We use the following elementary averaging fact. For quantities $B(\theta)$ determined by white noise in $B(x,C L)$ and bounded in $L^p$ uniformly in the parameters for every fixed $p<\infty$, their angular averages differ from their expectations by $o(1)$ almost surely, uniformly over the integer pairs under consideration. Here we use measurable quantities with the same expectation at every angle. Indeed on a rotated grid of $M_0=\lfloor N^{1/100}\rfloor$ points the centered average has moment of order $2l$ bounded by $C_l M_0^{-l}$ by independence. Average this inequality over rotations, using Jensen's inequality for the continuous average, and sum the probability bounds with $l$ sufficiently large.
+
+Apply this fact first to $\phi(Z_-)$ after clipping its argument to $[-B_1,B_1]$ for fixed $B_1$. Let $U_*=U_{\rm loc}(x,n,1)+U_{\rm loc}(y,n,1)$, so that on~$\cG$ $|Z|\le C U_*$ by~\eqref{increment}. The difference from the desired observation is small by uniform continuity of~$\phi$ on this compact interval and~\eqref{sandwich}, except on three local tests,
+\begin{equation*}
+      C U_*>B_1,\qquad
+      \text{failure of }\eqref{hit},\qquad Z_+-Z_-\ge\text{tolerance}\,.
+\end{equation*}
+On their union the absolute error is at most $C(1+B_1^2+U_*^2)$. Its product with the indicator of the union is bounded in every $L^p$ and is determined by the local noise. Its mean can be made arbitrarily small. Choose $B_1$ first using the exponential tail, then the tolerance by continuity, then $K_0$ and the finite list for $M$. The averaging fact applies to this error bound too. The global failure event has summable probability, with negligible contribution to expectations by the deterministic bound on $X^+$. Intersect over a countable sequence of decreasing errors. This proves~\eqref{emp}.
+
+\begin{proof}[Proof of Theorem~\ref{profile}]
+Apply~\eqref{emp} to $v^2$ and a countable class of bounded continuous functions determining weak convergence on~$\R$. On every subsequence of integer pairs we can pass to a further subsequence where $D^n$ converges. By~\eqref{onepoint} the angular and probability distributions in units of $a(n)$ converge weakly to the same law, with convergence of second moments. This gives convergence in $d_2$, for example by coupling the quantiles at a common uniform variable and using uniform integrability of the squares. The second moments are bounded away from zero by~\eqref{size}, so the conclusion persists upon dividing by their respective square roots. The subsequence argument proves uniformity. To pass to all real pairs round $N$ down and round $R$ to a nearest integer in the restricted range for the new radius. This costs a bounded displacement as at the end of Section~\ref{sampling}. The two raw increments change by $O(1)$ in the common coupling, in which the angle and medium are kept fixed. Both divisors tend to infinity uniformly and each changes by $O(1)$ in rounding. This proves~\eqref{recover}.
+
+For two radii $N,N'$ with a common $R$ in the restricted range for each, as $R\to\infty$ we have
+\begin{equation}\label{remote}
+                         V_N(R)/V_{N'}(R)\longrightarrow1\,.
+\end{equation}
+Use the same $n$ and pass to a further subsequence in~\eqref{onepoint}. Both quantities divided by $a(n)^2$ have the same strictly positive limit there. In particular a limit of $\rho_{R^2}(R)$ gives the same limit for $\rho_N(R)$ uniformly over~\eqref{window}, using~\eqref{id} and~\eqref{remote} at both $R$ and $2R$. Use~\eqref{recover} for the hatted test,~\eqref{opp} for the junction test and Corollary~\ref{one} for the conclusion.
+
+Thus by~\eqref{recover} the two families in Proposition~\ref{momindex} also have the same set of weak limits almost surely.
+\end{proof}
+
+The tests use different information. Formula~\eqref{tel} needs only comparisons between positive constants. The last theorem uses stabilization to compare different distances to the source with relative error tending to zero. It still leaves open whether the observed correlation or the standardized law has a limit.
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124v1}{arXiv:2610.42124v1} (2026).
+
+\bibitem{BSS} R.~Basu, V.~Sidoravicius and A.~Sly, \emph{Rotationally invariant first passage percolation: Concentration and scaling relations}, \href{https://arxiv.org/abs/2312.14143v1}{arXiv:2312.14143v1} (2023).
+
+\bibitem{Ga} U.~Gangopadhyay, \emph{Fluctuations of transverse increments in two-dimensional first passage percolation}, \href{https://arxiv.org/abs/2011.14686}{arXiv:2011.14686}.
+
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+
+\bibitem{RV} M.~Rahman and B.~Vir\'ag, \emph{Infinite geodesics, competition interfaces and the second class particle in the scaling limit}, \href{https://arxiv.org/abs/2112.06849}{arXiv:2112.06849}.
+
+\bibitem{Sa} S.~N.~Santalla, J.~Rodriguez-Laguna, T.~LaGatta and R.~Cuerno, \emph{Random geometry and the Kardar--Parisi--Zhang universality class}, \href{https://arxiv.org/abs/1407.0209}{arXiv:1407.0209}.
+
+\bibitem{So} E.~Solan and O.~N.~Solan, \emph{Browder's theorem with general parameter space}, \href{https://arxiv.org/abs/2104.14612}{arXiv:2104.14612}.
+
+\bibitem{Br} \emph{Fluctuations below the one-third power in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/d034314b40d30ccb56c122858fc36a61735f71c5/papers/braids-v1/braids.pdf}{Companion manuscript, version~1}.
+
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+
+\bibitem{Ra} \emph{Stationary profiles and directions in two transverse dimensions}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/ef9522f87d388999730040fd5ab39b5c5dcadcf6/papers/rays-v1/rays.pdf}{Companion manuscript, version~1}.
+
+\bibitem{Pa} \emph{From stationary heights to the directed metric}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/ac774772a3d31e6d48682f8ead160b790df944a2/papers/palm-v1/palm.pdf}{Companion manuscript, version~1}.
+
+\bibitem{Tr} \emph{Three disjoint geodesics in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/5bdeddb71b35dfe5eee639a80e46ed8444e41b75/papers/triangles-v1/triangles.pdf}{Companion manuscript, version~1}.
+
+\bibitem{Lean} \emph{Formal proofs for three-dimensional first-passage percolation}. Lean source at \texttt{94e248a}. See \href{https://github.com/scottnarmstrong/FPP-3d/blob/94e248a0d58e4e985486acdd6ee32dcb6a825886/lean/docs/Growth.md}{growth},
+\href{https://github.com/scottnarmstrong/FPP-3d/blob/94e248a0d58e4e985486acdd6ee32dcb6a825886/lean/FPP3/Scaling/CommonLimits.lean}{compactness},
+\href{https://github.com/scottnarmstrong/FPP-3d/blob/94e248a0d58e4e985486acdd6ee32dcb6a825886/lean/FPP3/Indices/SelectedLaws.lean}{selection of scales},
+\href{https://github.com/scottnarmstrong/FPP-3d/blob/94e248a0d58e4e985486acdd6ee32dcb6a825886/lean/docs/Directed.md}{minimizing paths}.
+\end{thebibliography}
+\end{document}
