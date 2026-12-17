@@ -25,6 +25,8 @@ The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\ma
 
 **Open questions.** Does $\log a(n)/\log n$ converge? Is the limit $7/29$? [Bearings, Theorem A](papers/bearings-v1/bearings.pdf) reduces that prediction to a logarithmic average of $7/22$ for a ratio measured along unusually fast trips. [Ramp, Theorem C](papers/ramp-v1/ramp.pdf#page=27) gives another test using the two components of displacement along a ray in a directed limit. The predicted average in that test is $11/18$. Both averages remain unknown.
 
+[Stars](papers/stars-v1/stars.pdf) gives a signed volume identity for competing growths. Its application to directed limits uses [Midpoints](papers/midpoints-v1/midpoints.pdf) and [Rays](papers/rays-v1/rays.pdf). There are three geodesics disjoint until arrival at a common point at **every time**, and four such geodesics in **every open set of space and time**. The [small box estimates](papers/stars-v1/stars.pdf#page=15) give new tests for the upper growth index. The stronger estimates required for $1/4$ remain open.
+
 [Arcs](papers/arcs-v1/arcs.pdf) studies short arcs on one large circle. At radius $N$, take arcs of length $(\log N)^2$. Divide the largest absolute change in arrival time by the root mean square change. Almost surely this ratio has the form $(\log N)^{\lambda+o(1)}$ if and only if the fluctuation exponent exists. Then $\lambda=(1-\chi)/(1+\chi)$. The [two tail exponents](papers/arcs-v1/arcs.pdf#page=16) of standardized increments at $N=R^2$ would both be $18/11$ for equal growth indices $7/29$. These are manuscript results. The convergence needed to identify $\chi$ remains open.
 
 [Triangles](papers/triangles-v1/triangles.pdf) gives a finite-distance test in the original metric. For three sources on a sphere it finds three deterministic targets on a smaller sphere. The cost of the best alternative matching gives [a test using nine passage times](papers/triangles-v1/triangles.pdf#page=3). For a single common destination, [Theorem B](papers/triangles-v1/triangles.pdf#page=3) gives a lower bound on the probability that all nearly optimal curves from different sources stay apart outside twice the inner radius. These finite-distance results are manuscript proofs.
@@ -70,7 +72,9 @@ Use the regularized time for $a(n)$ or assume the [moment condition on page 2](p
 
 ## Shape and geodesics on the lattice
 
-Under the same useful-law hypotheses, [Meridians, Theorem A](papers/meridians-v1/meridians.pdf#page=1) proposes that almost surely there is **no doubly infinite geodesic** in any dimension $d\ge 2$. On the cubic lattice the probability that any geodesic passes through the origin with both ends at distance at least $n$ is at most $n^{-80000/879999+o(1)}$. This includes graph distance for $p_c<p<\vec p_c$. A geodesic is simple and all its finite segments minimize passage time with finite cost.
+[Stars, Theorem B](papers/stars-v1/stars.pdf#page=3) gives four vertex-disjoint infinite geodesics from four sites of a prescribed unit cube with positive probability. The hypotheses here are finite nonnegative independent identically distributed edge times, probability of zero below the bond percolation threshold, and a finite third moment for the minimum of six independent edge times. Each of four competing sources can win along its whole ray with suitable starting times. If the support contains a half-line, simultaneous starts work with positive probability. This manuscript result is independent of the continuum theory.
+
+Under the useful-law hypotheses above, [Meridians, Theorem A](papers/meridians-v1/meridians.pdf#page=1) proposes that almost surely there is **no doubly infinite geodesic** in any dimension $d\ge 2$. On the cubic lattice the probability that any geodesic passes through the origin with both ends at distance at least $n$ is at most $n^{-80000/879999+o(1)}$. This includes graph distance for $p_c<p<\vec p_c$. A geodesic is simple and all its finite segments minimize passage time with finite cost.
 
 [Theorem B](papers/meridians-v1/meridians.pdf#page=2) gives upper and lower bounds for one cone of directions. [Theorem C](papers/meridians-v1/meridians.pdf#page=2) accounts for ties by bounding the number of sites in the union of minimizing paths with the same endpoints. The proof uses the power modulus of convexity in [Breadth](papers/breadth-v1/breadth.pdf) and the shape and fluctuation comparisons in [Locks](papers/locks-v1/locks.pdf). Whether the boundary has uniformly positive and bounded curvature in three dimensions remains open here.
 
@@ -197,6 +201,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Stars v1](papers/stars-v1/stars.pdf) | [TeX](papers/stars-v1/stars.tex) · [OTS](papers/stars-v1/stars.pdf.ots) · [Report](papers/stars-v1/report.json) | 2026-12-17 01:21:19 | Pending |
 | [Arcs v1](papers/arcs-v1/arcs.pdf) | [TeX](papers/arcs-v1/arcs.tex) · [OTS](papers/arcs-v1/arcs.pdf.ots) · [Report](papers/arcs-v1/report.json) | 2026-12-17 00:59:19 | Pending |
 | [Triangles v1](papers/triangles-v1/triangles.pdf) | [TeX](papers/triangles-v1/triangles.tex) · [OTS](papers/triangles-v1/triangles.pdf.ots) · [Report](papers/triangles-v1/report.json) | 2026-12-16 23:57:05 | 980482 |
 | [Dominoes v1](papers/dominoes-v1/dominoes.pdf) | [TeX](papers/dominoes-v1/dominoes.tex) · [OTS](papers/dominoes-v1/dominoes.pdf.ots) · [Report](papers/dominoes-v1/report.json) | 2026-12-16 12:57:12 | 980415, 980420, 980421 |
@@ -285,6 +290,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+e80d711d5899195fa9f751efec511e49e68c49028e4dbb36ff4cca6e03706eff  papers/stars-v1/stars.pdf
 408b9f4a20dc511539f1fb71e90038edbb4e6c9d409efd49bf16d86a80fc8d37  papers/arcs-v1/arcs.pdf
 8b4d6dcf4b1cdf00de26e46d44ad4ecef1bd2d0c09e8c9cf7af2b879c04dc60e  papers/triangles-v1/triangles.pdf
 1331cc92152ea1a3328b98e67c118cfc4a98071b6a87abdd23c79cb0e442e2ea  papers/dominoes-v1/dominoes.pdf

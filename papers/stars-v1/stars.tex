@@ -1,0 +1,756 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{outward}{RGB}{23,73,125}
+\definecolor{inward}{RGB}{165,65,21}
+\definecolor{level}{RGB}{100,106,115}
+\definecolor{shell}{RGB}{223,235,239}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,
+ pdftitle={Disjoint geodesics and the volume of a set of prices}}
+\usepackage{bookmark}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Disjoint geodesics and the volume of a set of prices}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\svar}[1]{\sqrt{\Var #1}}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\setcounter{tocdepth}{1}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\vtx}{\mathbf e}
+\newcommand{\pdim}{\mathfrak d}
+\newcommand{\tstar}{\mathcal T}
+\newcommand{\rstar}{\mathcal R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Disjoint geodesics and the volume\\[4pt]
+  of a set of prices\par}
+\end{center}
+
+\begin{abstract}
+Give each of several competing growths a starting time. We integrate over the starting times for which specified sites all have different winners. An oriented sum of the resulting volumes has an exact mean given by a determinant. In lattice first-passage percolation in dimension $d$ this gives, with positive probability, $d+1$ vertex-disjoint infinite geodesics starting in a single unit cube. In directed limits of a three-dimensional isotropic metric we find points reached by three geodesics disjoint until arrival, at every time, and points reached by four such geodesics in every open set of space and time. We construct stationary random measures carried by such points and compute their intensities. The lattice results use the usual shape theorem. The results on directed limits use additional manuscript inputs on geodesics and stationary solutions.
+\end{abstract}
+\tableofcontents
+
+\section{Competition at nearby sites}\label{intro}
+
+Suppose there are three choices at each of three sites. A price for a choice applies at all three sites. Can we set the prices so that each site strictly prefers a different choice? If we can, the winning assignment is unique. Compare the winners with any other bijective assignment. Sum the strict inequalities at the sites where the choice changes. The prices cancel. In a passage problem the three choices might be three sources. Then a winning assignment forces disjoint geodesics, since two paths that meet could exchange destinations at no cost.
+
+Our first result computes a signed average of the area of the set of prices that work, with one of the prices set to zero. The sign records the order of the winners. The formula applies in any dimension.
+
+\subsection{The signed volume}
+
+Use $m+1$ choices, numbered from zero. At a site with scores $u\in\R^m$ the winning choice at prices $b\in\R^m$ is
+\begin{equation*}
+          i(u,b)=\operatorname*{arg\,max}_{0\le i\le m}(u_i-b_i),\qquad u_0=b_0=0\,.
+\end{equation*}
+Here subscripts on a single vector denote coordinates. Set $\vtx_0=0$ and let $\vtx_1,\ldots,\vtx_m$ be the coordinate vectors in~$\R^m$. Write $c(u,b)=\vtx_{i(u,b)}$. Ties at finitely many sites concern a null set of prices. For a list of score vectors $u^0,\ldots,u^m$ define
+\begin{equation}\label{J}
+ J(u^0,\ldots,u^m)=
+    \int_{\R^m}\det\big(c(u^1,b)-c(u^0,b),\ldots,c(u^m,b)-c(u^0,b)\big)\,\dd b\,.
+\end{equation}
+The integrand is zero unless every choice wins, in which case it is the sign of the permutation of choices. The sign is constant when nonzero, by uniqueness of the assignment. Thus $|J|$ is the ordinary Lebesgue volume of the successful prices.
+
+For a map $F$ on $\Z^m$ take the paths from zero to $(1,\ldots,1)$ which use each positive coordinate step once. For a permutation $\pi$ put
+\begin{equation*}
+        z^\pi_0=0,\qquad z^\pi_j=\sum_{l=1}^j\vtx_{\pi(l)}\,,\qquad
+        J_\pi(F)=J\big(F(z^\pi_0),\ldots,F(z^\pi_m)\big)\,.
+\end{equation*}
+
+\begin{main}[Mean signed volume]\label{signed}
+Let $F:\Z^m\to\R^m$ have stationary increments, with each increment in $L^m$. Suppose that for each $x\in\Z^m$,
+\begin{equation}\label{slope}
+               \frac{F(nx)-F(0)}{n}\longrightarrow Lx
+                                      \qquad\text{in }L^m
+\end{equation}
+for a matrix~$L$. Then
+\begin{equation}\label{detformula}
+            \sum_{\pi}\sgn(\pi)\,\E J_\pi(F)=\E\det L\,.
+\end{equation}
+The matrix may be random.
+\end{main}
+
+Stationarity here means invariance in law of the whole family of differences under common translation. The theorem needs no independence. We prove it in Section~\ref{volume} by summing a cancellation identity over permutations.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,>=Latex,every node/.style={font=\small}]
+\begin{scope}
+\fill[shell] (0,0)--(2.4,0)--(2.4,2.4)--cycle;
+\draw[level] (0,0) rectangle (2.4,2.4);
+\draw[level,dashed] (0,0)--(2.4,2.4);
+\draw[outward,very thick,->] (.07,0)--(2.32,0);
+\draw[outward,very thick,->] (2.4,.07)--(2.4,2.32);
+\draw[inward,very thick,->] (0,.07)--(0,2.32);
+\draw[inward,very thick,->] (.07,2.4)--(2.32,2.4);
+\foreach \x/\y in {0/0,0/2.4,2.4/0,2.4/2.4}{\fill (\x,\y) circle(1.7pt);}
+\node[below] at (0,0) {$0$};
+\node[below] at (2.4,0) {$\vtx_1$};
+\node[above] at (0,2.4) {$\vtx_2$};
+\node[above] at (2.4,2.4) {$\vtx_1+\vtx_2$};
+\node[outward] at (1.66,.77) {$+$};
+\node[inward] at (.74,1.66) {$-$};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\fill[shell] (0,0)--(2.4,0)--(2.4,2.4)--cycle;
+\draw[level,->] (-.15,0)--(3.04,0) node[below] {$b_1$};
+\draw[level,->] (0,-.15)--(0,3.04) node[left] {$b_2$};
+\draw[level] (0,2.4)--(2.4,2.4)--(2.4,0);
+\draw[level,dashed] (0,0)--(2.4,2.4);
+\node[left] at (0,2.4) {$1$};
+\node[below] at (2.4,0) {$1$};
+\node[outward] at (1.65,.69) {$(0,1,2)$};
+\node[inward] at (.75,1.69) {$(0,2,1)$};
+\end{scope}
+\end{tikzpicture}
+\caption{At left, the two paths around a square and the signs of their step orders. At right, the successful prices for the identity field $F(x)=x$, labeled by the winning choices in path order. The shaded triangle belongs to the lower path. Its signed area is $1/2$. The upper path gives $-1/2$. Their difference is one.}
+\label{fig:prices}
+\end{figure}
+
+\subsection{Four rays from a unit cube}
+
+On the nearest-neighbor lattice $\Z^d$, $d\ge2$, take independent identically distributed finite nonnegative edge times~$\tau$. Write $p_c$ for the bond percolation threshold. Assume
+\begin{equation}\label{shapehyp}
+      \PP(\tau=0)<p_c,\qquad \E\min(\tau_1,\ldots,\tau_{2d})^d<\infty
+\end{equation}
+for independent copies~$\tau_i$. Write $T$ for passage time, $\mu$ for the time constant norm and
+\begin{equation*}
+        K=\{g\in\R^d:g\cdot x\le\mu(x)\ \text{for all }x\in\R^d\}\,.
+\end{equation*}
+A ray is an infinite simple path all of whose finite portions minimize passage time. It lies asymptotically in the sector of~$g$ if every limit point of $x/\mu(x)$ along its vertices belongs to $\{y:\mu(y)=g\cdot y=1\}$.
+
+\begin{main}[Lattice rays]\label{lattice}
+Take any affinely independent extreme points $g_0,\ldots,g_d$ of $K$. There is an order of the coordinate steps for which the $d+1$ successive vertices of the path in the unit cube, including both ends, have the following property with positive probability. They start vertex-disjoint rays, one in each of the prescribed sectors. There exist starting times at the vertices such that along every ray its own source wins strictly at every vertex.
+
+If $\tau\le M$ almost surely, choose the successive differences of starting times independently and uniformly on $[-M,M]$, independently of the metric. The probability of this event with these times is at least
+\begin{equation}\label{chance}
+             \frac{|\det(g_1-g_0,\ldots,g_d-g_0)|}{d!\,(2M)^d}\,.
+\end{equation}
+If the support of $\tau$ contains a half-line, the conclusion holds with positive probability with all starting times zero.
+\end{main}
+
+The sector assigned to a vertex may depend on the sample. Strict winning means that $a_j+T(z_j,x)$ is strictly least among all sources at every vertex $x$ of the ray from $z_j$, for starting times~$a_j$. We may add a common constant to make all starting times nonnegative. No smoothness or strict convexity of the shape is assumed. The contact sets of different sectors can intersect.
+
+In particular, for $d=3$ we may prescribe the four sites
+\begin{equation*}
+               0,\qquad (1,0,0),\qquad (1,1,0),\qquad (1,1,1)
+\end{equation*}
+if we let the sectors rotate with the step order. In the bounded case we can obtain probability at least $\mu(\vtx_1)^3/(24 M^3)$ for these four sites. Indeed $K$ contains $\pm\mu(\vtx_1)\vtx_j$ by symmetry and convexity of~$\mu$. Use the vectors $-\mu(\vtx_1)\vtx_1$ and $\mu(\vtx_1)\vtx_j$ for $1\le j\le d$. Maximizing the absolute determinant successively in each vertex over $K$ gives extreme points with determinant of absolute value at least $2\mu(\vtx_1)^d$. Apply a coordinate permutation to the result of Theorem~\ref{lattice}.
+
+\subsection{Stars in two transverse dimensions}
+
+The other application is to the directed random costs $D_{s,t}(x,y)$, $s<t$ and $x,y\in\R^2$, which arise on rescaling a smooth isotropic first-passage metric in three dimensions. We specify the model and inputs in Section~\ref{fields}. A backward $k$-star is a point to which $k$ geodesics arrive at the same time, pairwise disjoint except at that point. All $k$ paths must start at some strictly earlier common time. We also consider stars made of rays extending to the infinite past.
+
+\begin{main}[Finite stars]\label{finite}
+Almost surely the following statements hold simultaneously.
+\begin{enumerate}
+\item From any three noncollinear sites at one time, at every later time there is a backward three-star reached from the prescribed sites. On any compact interval of later times one can find a compact connected set of such points meeting every time section of the interval.
+\item In every nonempty open subset of space and time there is a backward four-star. The backward three-stars are dense in space at every time.
+\end{enumerate}
+\end{main}
+
+The same holds in the opposite direction of time. For prescribed directions we give stationary measures on stars with infinite rays. The intensity is a determinant, as in Theorem~\ref{signed}. It leads to lower bounds on the chance of finding stars in a small box. These bounds depend on the fluctuation scale. An upper estimate on the same probabilities would give a way to bound the fluctuation exponent. Section~\ref{tests} gives the powers required.
+
+\paragraph{Related work.}
+The prices in~\eqref{J} are the variables of the assignment problem dual to the sites. For related geometry see Develin and Sturmfels~\cite{DS} on tropical convexity. We use ordinary volume with a sign. In first-passage percolation the connection between coexistence and infinite geodesics goes back to work including Hoffman~\cite{H}. See also Gou\'er\'e~\cite{G} for territories in competition models and Ahlberg~\cite{Ah} for the relation between the two existence questions. Our point-to-half-space construction follows Damron and Hanson~\cite{DH} and Brito, Damron and Hanson~\cite{BDH}. The extra ingredient in Theorem~\ref{lattice} is the volume identity on one unit cube.
+
+For minimizing paths meeting at shocks in two-dimensional Burgers turbulence see Bec, Iturriaga and Khanin~\cite{BIK}. For geodesic stars in the directed landscape see Dauvergne~\cite[Theorem~1.5]{Dau} and Dauvergne and Pankratz~\cite[Lemma~2.13]{DP}. In that model there is just one transverse coordinate, there are no four-stars, and a prescribed time has almost surely no three-star. Two spatial coordinates here allow us to solve for two prescribed cost differences at a fixed time. Allowing the time to vary adds a third coordinate.
+
+\section{Adding the signed volumes}\label{volume}
+
+\subsection{The cost of a change of winner}
+
+Adding a common vector to all scores translates the price region. Thus $J$ is unchanged. Scaling all scores by $r>0$ scales $J$ by $r^m$. At a successful price let $i,j$ win at the two sites with scores $u,v$, respectively. Then, adjoining the zero coordinate as before,
+\begin{equation}\label{strip}
+                  v_i-v_j<b_i-b_j<u_i-u_j\,.
+\end{equation}
+Choose any tree on the sites. For a fixed assignment the price differences on its edges are coordinates with Jacobian of absolute value one. Indeed the assignment is a permutation, and one can solve for prices along the tree starting from choice zero. Since there is at most one successful assignment,
+\begin{equation}\label{tree}
+          |J(u^0,\ldots,u^m)|
+                 \le 2^m\prod_{\{i,j\}\text{ in tree}}\norm{u^i-u^j}_\infty\,.
+\end{equation}
+The successful region stays in a bounded set when all scores stay bounded, by~\eqref{strip}. Thus $J$ is continuous by dominated convergence away from ties.
+
+The determinant in~\eqref{J} is an alternating function of the $m+1$ arguments. On $m+2$ arguments its alternating sum over deletions vanishes. For example, append a first coordinate one to each color vector. The determinant of the resulting columns gives the same signed value. The sum over deletions is then a determinant with two equal rows of ones. Integration gives
+\begin{equation}\label{closed}
+     \sum_{j=0}^{m+1}(-1)^j J(u^0,\ldots,\widehat u^j,\ldots,u^{m+1})=0\,.
+\end{equation}
+
+There is a useful symmetry. For a square score matrix $A=(A_{ji})_{0\le j,i\le m}$, let $J(A)$ use the rows as score vectors after subtracting their respective entries in column zero. Then
+\begin{equation}\label{transpose}
+                                  J(A)=J(A^\mathsf T)\,.
+\end{equation}
+Indeed, for successful prices set $a_j=\max_i(A_{ji}-b_i)$. The inequalities $A_{ji}\le a_j+b_i$ are strict except at the matched pairs. Thus $a$, recentered at $a_0$, is successful for the transpose with the inverse assignment. The construction is reversible, and the two signs agree. Since the assignment is fixed, the change of relative prices consists of a permutation, negation, addition of fixed scores and recentering. Its linear part has an integer matrix with integer inverse, so the determinant has absolute value one. This proves~\eqref{transpose}.
+
+\subsection{The cancellation over step orders}
+
+We recall the elementary part of the shuffle product calculation for an abelian group, cf.~\cite[Section~6.5.11]{We}. Write the group additively. Suppose $B$ is a real function of $m+1$ group elements, invariant under common translation and satisfying~\eqref{closed} in place of~$J$. Set
+\begin{align*}
+          [v_1|\cdots|v_m]&=B(0,v_1,v_1+v_2,\ldots,v_1+\cdots+v_m)\,,\\
+          C_B(v_1,\ldots,v_m)&=\sum_\pi\sgn(\pi)
+                        [v_{\pi(1)}|\cdots|v_{\pi(m)}]\,.
+\end{align*}
+
+\begin{lemma}\label{shuffle}
+The function $C_B$ is alternating and additive in each argument.
+\end{lemma}
+
+\begin{proof}
+Alternation follows from the definition. For additivity take the list $a,b,v_2,\ldots,v_m$ and permute the steps with $a$ before~$b$, treating all steps as labeled. For each order take~\eqref{closed} on the partial sums, starting with zero, and add with the signs of the permutations.
+
+Deleting an interior vertex merges two successive steps. These terms cancel by swapping the two steps, except when they are $a,b$. The latter terms give $-C_B(a+b,v_2,\ldots,v_m)$. In fact if the pair starts at position $i$ counting from one, moving the pair there rather than moving the single merged step there contributes $(-1)^{i-1}$, and the deletion contributes $(-1)^i$.
+
+Deleting the first or last vertex removes the first or last step, by translation invariance. A step $v_i$ removed at one end cancels the term with that step moved to the other end. This move costs $(-1)^m$ and the deletion signs differ by $(-1)^{m+1}$. Removing an initial $a$ leaves $C_B(b,v_2,\ldots,v_m)$, and removing a final $b$ leaves $C_B(a,v_2,\ldots,v_m)$ since the sign for moving $b$ to the end is $(-1)^{m-1}$. The sum vanishes, proving additivity.
+\end{proof}
+
+For the group $\R^m$ take $B=J$. By continuity $C_J$ is multilinear. To evaluate it on the coordinate vectors, start the scores at zero and add one coordinate at each step. For all choices to win, choice zero must win first, as it cannot return once it loses. At each subsequent step the new coordinate must win, since all other scores are unchanged. Thus the price region for step order $\pi$ is exactly
+\begin{equation*}
+                        1>b_{\pi(1)}>\cdots>b_{\pi(m)}>0\,.
+\end{equation*}
+Its volume is $1/m!$ and its sign is $\sgn(\pi)$. Consequently
+\begin{equation}\label{linearJ}
+                         C_J(v_1,\ldots,v_m)=\det(v_1,\ldots,v_m)\,.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{signed}]
+On $\Z^m$ take $B(x_0,\ldots,x_m)=\E J(F(x_0),\ldots,F(x_m))$. This is finite by~\eqref{tree} and H\"older's inequality, translation invariant by stationary increments, and satisfies~\eqref{closed}. Lemma~\ref{shuffle} gives
+\begin{equation*}
+        C_B(\vtx_1,\ldots,\vtx_m)
+              =n^{-m}C_B(n\vtx_1,\ldots,n\vtx_m)\,.
+\end{equation*}
+On the right use homogeneity to divide the scores by~$n$, after subtracting $F(0)$. These scores converge in $L^m$ at the finitely many vertices by~\eqref{slope}. Products of the $m$ edge norms in~\eqref{tree} converge in $L^1$ by H\"older's inequality. We may therefore take limits in the expectations by continuity and uniform integrability. This gives $\E C_J(L\vtx_1,\ldots,L\vtx_m)$, as desired by~\eqref{linearJ}.
+\end{proof}
+
+\section{Infinite paths from neighboring lattice sites}\label{latticeproof}
+
+\subsection{Simultaneous directions}
+
+We recall the construction needed to apply Theorem~\ref{signed}. The point of taking extreme points is to identify the slopes even on an extension of the original probability space which need not be ergodic.
+
+\begin{lemma}\label{joint}
+Under~\eqref{shapehyp}, for any finite list of extreme points $g_i$ of~$K$ there is an extension supporting functions $H_i$ on $\Z^d$, zero at the origin, with jointly stationary increments together with the edge times. Almost surely
+\begin{equation}\label{lip}
+              H_i(y)-H_i(x)\le T(x,y)
+\end{equation}
+for all $x,y$. From each site there is a ray in the sector of $g_i$ with equality along every forward segment in~\eqref{lip}. Moreover for each $x\in\Z^d$,
+\begin{equation}\label{limitH}
+                 H_i(nx)/n\longrightarrow g_i\cdot x
+                           \qquad\text{almost surely and in }L^d\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First, neighboring passage times are in $L^d$. Between zero and $\vtx_1$ take the direct edge, the length-three detours via each $\pm\vtx_j$ for $j>1$, and one more path through the successive corners
+\begin{equation*}
+     0,\ -\vtx_1,\ -\vtx_1+2\vtx_2,\ 2\vtx_1+2\vtx_2,\ 2\vtx_1,\ \vtx_1\,.
+\end{equation*}
+Using straight coordinate segments gives $2d$ edge-disjoint paths. The probability that every path costs more than $r$ is bounded by $C_d\PP(\tau>r/9)^{2d}$ by independence and a union bound within each path. This proves the claim by~\eqref{shapehyp}.
+
+For each $g=g_i$ let $A(s)=\{z:g\cdot z\ge s\}$, and consider
+\begin{equation}\label{half}
+                  H^s(x)=T(0,A(s))-T(x,A(s))\,.
+\end{equation}
+By the shape theorem of Cox and Durrett, see~\cite[Theorem~2.16]{ADH}, metric balls are almost surely finite and
+\begin{equation}\label{shape}
+                       T(0,z)=\mu(z)+o(|z|)
+                       \qquad (|z|\to\infty)
+\end{equation}
+uniformly in the vertices. Thus minimizing paths to the half-space exist and can be taken simple. Write $a(s)=\E T(0,A(s))$. Then $a(s)/s\to1$ as $s\to\infty$. Indeed the lower bound follows from~\eqref{shape} and $g\cdot z\le\mu(z)$. For the upper bound take lattice points within a bounded distance of $s y$ in $A(s)$ with $\mu(y)=g\cdot y=1$. Such a $y$ exists since $g$ is on the boundary of $K$. Linking the lattice points to zero along $O(s)$ coordinate steps gives uniform integrability after division by $s$ by the neighboring passage time bound.
+
+Choose the levels independently and uniformly on $[0,N]$, independently of the weights. Take a joint weak limit along a subsequence of the weights and all the functions in~\eqref{half} as $N\to\infty$, in the countable product topology. Tightness follows from $|H^s(x)|\le T(0,x)$. Translating the origin by $z$ and recentering changes the interval of levels for $g$ by $-g\cdot z$. This changes the joint law by $o(1)$ in total variation, proving stationarity. Inequality~\eqref{lip} passes to the limit by testing against each finite path. Also,
+\begin{equation}\label{mean}
+           \E H_i(x)=\lim_{N\to\infty}\frac1N\int_0^N
+               \big(a(s)-a(s-g_i\cdot x)\big)\,\dd s
+                       =g_i\cdot x\,.
+\end{equation}
+Here $a$ is for $g_i$. We used uniform integrability and canceled the common interval in the integrals.
+
+For each site and length $k$, the existence of a simple path of $k$ steps starting there with equality of the increment and the edge time at each step is a closed condition on the data. In~\eqref{half} it holds whenever the level is sufficiently high, by following a minimizer. Thus it holds in the limit almost surely, simultaneously for every site, length and label. By finite branching we can take an infinite such path. It minimizes on every segment by~\eqref{lip}.
+
+For fixed $x$, the ergodic theorem on the extension gives a limit $h_i(x)$ in~\eqref{limitH}, at first random, almost surely and in $L^d$. This limit is invariant under every fixed lattice translation. Indeed the difference caused by translation by $z$ is bounded before division by $n$ by $T(0,z)+T(nx,nx+z)$, which tends to zero after division in $L^d$. Thus $h_i$ is additive. In the increment from $nx$ to $nx+ny$ divided by $n$, replace the limit for $y$ shifted by $nx$ by $h_i(y)$ itself, with $L^d$ error tending to zero by stationarity. By~\eqref{lip} and~\eqref{shape} this random linear functional belongs to $K$. It has mean $g_i$ by~\eqref{mean}, so extremality forces it to equal $g_i$ almost surely.
+
+Finally the convergence has the uniform form
+\begin{equation}\label{ils}
+          H_i(x)=g_i\cdot x+o(|x|)\qquad (|x|\to\infty)
+\end{equation}
+almost surely. Fix $\delta\in(0,1)$ and call $z$ good if $T(z,y)\le C|y-z|+K_0$ for every $y$, with fixed $C>\max_{|v|=1}\mu(v)$. By~\eqref{shape} the probability of being bad can be made smaller than $c_d\delta^d$ by taking $K_0$ large. By the spatial ergodic theorem for the original weights, for all large~$n$ every ball of radius $\delta n$ centered in $[-n,n]^d$ contains a good vertex. Indeed a single exception would give too many bad vertices in $[-2n,2n]^d$ for small enough $c_d$.
+
+Take a finite $\delta$-net of the unit ball by rational points. At lattice multiples of the corresponding integer vectors within bounded distance of the dilated net,~\eqref{limitH} gives errors $o(n)$. To reach an arbitrary site in the ball of radius $n$ from the nearest such multiple, pass through a good vertex within $\delta n$ of the site. By~\eqref{lip} the change in height is bounded by $C'\delta n+2K_0$ for large~$n$. Taking $\delta\downarrow0$ through a sequence proves~\eqref{ils}. On any of the paths of equality,~\eqref{shape} and~\eqref{ils} now give the required sector.
+\end{proof}
+\subsection{From prices to starting times}
+
+\begin{proof}[Proof of Theorem~\ref{lattice}]
+Apply Theorem~\ref{signed} with $m=d$ to
+\begin{equation*}
+                F=(H_i-H_0)_{i=1}^d\,.
+\end{equation*}
+The rows of $L$ are $g_i-g_0$. For some step order we therefore have
+\begin{equation}\label{mass}
+                        \E|J_\pi(F)|\ge|\det L|/d!\,.
+\end{equation}
+Write $z_0,\ldots,z_d$ for its sites, and consider successful prices~$b$. Define
+\begin{equation}\label{envelope}
+                   G(x)=\max_{0\le i\le d}\{H_i(x)-b_i\},
+                      \qquad a_j=G(z_j)\,.
+\end{equation}
+The subtraction of $H_0$ in $F$ has no effect on the winners. If $i$ wins at $z_j$, follow a ray of equality for $H_i$ from that site. Along it choice $i$ still wins strictly, by~\eqref{lip}, and
+\begin{equation*}
+                 a_j+T(z_j,x)=H_i(x)-b_i
+                    \le H_i(z_l)-b_i+T(z_l,x)<a_l+T(z_l,x)
+\end{equation*}
+for every $l\ne j$. Thus the rays are disjoint. The strict inequalities even have a common positive margin, using the finitely many strict comparisons at the starting sites.
+
+The starting times in~\eqref{envelope} are the prices for the transpose in~\eqref{transpose}, using scores $H_i(z_j)$. Only their differences matter. The map
+\begin{equation}\label{change}
+        b\longmapsto(a_1-a_0,\ldots,a_d-a_{d-1})
+\end{equation}
+on the successful region is affine with determinant of absolute value one. Indeed the assignment is fixed there and the linear part takes successive signed differences along the permuted list of choices, with $b_0=0$. Hence the set of successful starting differences has volume at least $|J_\pi(F)|$. This proves the positive probability assertion by~\eqref{mass}. If $\tau\le M$,~\eqref{lip} gives $|G(z_j)-G(z_{j-1})|\le M$. Average over $[-M,M]^d$ to get~\eqref{chance}. All these events can be read in completed probability spaces, by projection from the Borel conditions on weights, starting times and infinite paths. The conclusions involve only the original weights and any independently sampled starting times.
+
+Suppose now that the support contains $[B,\infty)$. In a sample with successful starting times choose a common shift so that $a_j>B+1$ for every $j$. Take $\eta\in(0,1)$ smaller than one quarter of the common margin. Increase the time of each edge incident to a source by the sum of the $a_j$ over its source endpoints, with the following allowances.
+\begin{itemize}
+\item On the chosen first edge of each ray subtract an amount in $(\eta/2,\eta)$ from this increase.
+\item On every other affected edge add an amount in $(0,\eta)$.
+\end{itemize}
+These rays are simple and avoid all other sources. Each uses just its own first edge among the changed edges. Every nontrivial competing path from the same source pays at least the increase on that edge, so every prefix still minimizes, even if there were ties. A competitor from another source $z_l$ pays an increase of at least $a_l-\eta$. Hence all strict wins persist with starting times zero, including those at the sources.
+
+The allowed new edge times contain an open interval in the support for each affected edge. The set of exterior configurations with at least one successful original realization has positive measure by projection. For each such exterior the event just constructed has positive conditional probability by independence. This proves the last assertion.
+\end{proof}
+\section{Geodesics in a directed limit}\label{fields}
+
+\subsection{The inputs}
+
+Here and in the remaining sections we work with a single subsequential limit. In $\R^3$ integrate $\sigma(f*\mathcal W)$ against arclength, with $\mathcal W$ white noise, $f$ smooth, nonnegative, radial, supported in the unit ball with positive integral. The response $\sigma$ is bounded above and below by positive constants, twice continuously differentiable with bounded derivatives, and $\sigma'$ has one strict sign. Normalize the resulting passage metric $T$ to have time constant one. Use the first coordinate as time. Write
+\begin{equation*}
+          a(n)=\svar{T((0,0),(n,0))},\qquad W_n=\sqrt{na(n)}\,.
+\end{equation*}
+Let $D$ be any subsequential limit in distribution, locally uniformly for $s<t$ and $x,y\in\R^2$, of
+\begin{equation}\label{limit}
+          \frac{T((ns,W_n x),(nt,W_n y))-n(t-s)}{a(n)}\,.
+\end{equation}
+Set
+\begin{equation*}
+          q(t)=\svar{D_{0,t}(0,0)},\qquad w(t)=\sqrt{t q(t)}\qquad(t>0)\,.
+\end{equation*}
+
+We specify the inputs so that the dependence on the directed limit theory is clear. The growth and compactness results in~\cite{Pu,Lean} give $q(1)=1$ and
+\begin{equation}\label{powers}
+               c(t/s)^{1/22}\le q(t)/q(s)\le C(t/s)^{1/3}
+                                \qquad(0<s\le t)\,.
+\end{equation}
+The function $q$ is continuous. Changing time, space and cost units to $l,w(l),q(l)$ for any $l>0$ gives another limit of the same model. Costs compose by minimizing over the position at any intermediate time. A geodesic realizes equality at every cut on every subinterval. One exists between every pair with increasing times. The corrections
+\begin{equation*}
+                S_{s,t}(x,y)=D_{s,t}(x,y)-\frac{|x-y|^2}{2(t-s)}
+\end{equation*}
+are invariant in law under time translation, reversal of time with exchange of endpoints, and shifts of the spatial coordinates by an affine function of time. In particular at fixed $s,t$ we may translate the two arguments separately.
+
+We use the following results of the companion manuscript~\cite{Mi}. The statements hold in all the units above.
+\begin{enumerate}
+\item On a bounded time interval,
+\begin{equation}\label{growth}
+ |S_{s,t}(x,y)|\le U q(t-s)
+       \big(1+|\log(t-s)|+\log(2+|x|+|y|)\big)^C
+\end{equation}
+for a random variable $U$ with $\PP(U>z)\le C\exp(-c z^c)$, by~\cite[Section~2.1]{Mi}.
+\item For bounded endpoint sets on two fixed time planes, only finitely many distinct restrictions of the geodesics occur on the middle third of the interval, almost surely. This is~\cite[Proposition~3.2]{Mi}, using rescaling, translation and a finite covering.
+\end{enumerate}
+For the statements about rays we will also use~\cite{Ra}. These geodesic and ray inputs are manuscript results. The lattice argument above is independent of them.
+
+\subsection{A countable set met by every geodesic}
+
+There is almost surely a countable set $\cS$ in space and time with the following property. Every nontrivial open subarc of every geodesic contains a point of~$\cS$. Indeed take every interval of positive length with rational endpoints and every integer bound on both endpoint positions. For each such choice include all the midpoint positions, with their times. Each list is almost surely finite by the second input above. We work on the event on which all these assertions hold, including for the reversed field.
+
+Use $p=(t,y)$ for a point and write $D(p,p')$ for its cost to a later point $p'$. Take two continuous functions $C_1,C_2$ on the region $\{t>s\}$ for some $s\in[-\infty,\infty)$, with
+\begin{equation}\label{dom}
+                C_i(p')\le C_i(p)+D(p,p')
+\end{equation}
+whenever $p,p'$ in that region have increasing times. We call a geodesic calibrated by $C_i$ if there is equality along all its subarcs. The case $C_i(t,y)=D_{s,t}(x_i,y)$ gives precisely the equality we need on geodesics from $(s,x_i)$.
+
+\begin{lemma}\label{countable}
+Fix $C_1,C_2$ satisfying~\eqref{dom}. Suppose
+\begin{equation}\label{exception}
+          b\notin\{C_1(p)-C_2(p):p\in\cS
+                               \text{ in the common region}\}\,.
+\end{equation}
+Take any two terminal points on the level $C_1-C_2=b$, possibly equal. A path calibrated by $C_1$ to the first point and one calibrated by $C_2$ to the second cannot meet in the region strictly before both terminal times.
+\end{lemma}
+
+\begin{proof}
+Suppose they meet at $p$. Along the first path the difference $C_1-C_2$ is nondecreasing by~\eqref{dom}, and along the second it is nonincreasing. The value at $p$ must therefore be $b$, and it stays $b$ along both remaining pieces. One interior point of either piece belongs to $\cS$, contrary to~\eqref{exception}.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm,>=Latex,every node/.style={font=\small}]
+\begin{scope}
+\fill[shell] (3,-1.34) rectangle (4.22,1.44);
+\draw[level,dashed] (3.61,-1.34)--(3.61,1.44);
+\draw[level,->] (-.15,-1.42)--(5.8,-1.42) node[below] {time};
+\draw[outward,thick] (0,.99)..controls (.64,1.2) and (1.01,-.14)..(1.95,0)
+ ..controls (2.68,.17) and (3,.89)..(3.61,.91)
+ ..controls (4.13,.97) and (4.66,.47)..(5.25,.78);
+\draw[inward,thick] (0,-.8)..controls (.6,-1.2) and (1.31,.2)..(1.95,0)
+ ..controls (2.58,-.06) and (2.93,-1.1)..(3.61,-.87)
+ ..controls (4.35,-.67) and (4.63,-1.06)..(5.25,-.84);
+\fill (1.95,0) circle (1.7pt) node[above] {$p$};
+\fill (3.61,.91) circle (1.8pt) node[above right] {$r\in\cS$};
+\fill (5.25,.78) circle (1.6pt) node[right] {$b$};
+\fill (5.25,-.84) circle (1.6pt) node[right] {$b$};
+\node[left,outward] at (0,.99) {$C_1$};
+\node[left,inward] at (0,-.8) {$C_2$};
+\end{scope}
+\begin{scope}[xshift=8.7cm,scale=.91]
+\clip (-1.71,-1.85) rectangle (2.55,2.09);
+\draw[level,->] (-1.64,0)--(2.01,0) node[right] {$b_1$};
+\draw[level,->] (0,-1.75)--(0,1.68) node[above] {$b_2$};
+\foreach \x in {-.92,.57,1.45}{\draw[inward] (\x,-1.55)--(\x,1.52);}
+\foreach \y in {-1.18,.74,1.37}{\draw[outward] (-1.55,\y)--(1.86,\y);}
+\foreach \d in {-1.65,-.13,1.18}{\draw[level,dashed] (-1.54,{-1.54+\d})--(1.82,{1.82+\d});}
+\fill (1.06,.36) circle(2.1pt) node[left] {$b$};
+\end{scope}
+\end{tikzpicture}
+\caption{At left, a hypothetical meeting before two terminals on one level. The difference is forced to equal $b$ at a midpoint $r$ in a rational time interval, shown shaded. At right, some of the excluded lines for three sources. There are only countably many lines, though their union may be dense.}
+\label{fig:levels}
+\end{figure}
+
+For $m+1$ functions $C_0,\ldots,C_m$ define the map of cost differences
+\begin{equation}\label{psi}
+               \Psi(p)=\big(C_0(p)-C_i(p)\big)_{i=1}^m\,.
+\end{equation}
+There is a countable union of affine hyperplanes in $\R^m$ outside which every level $b$ satisfies the conclusion of Lemma~\ref{countable} for every pair. Indeed exclude the values of $b_i-b_j$ attained by $C_j-C_i$ on $\cS$, taking $b_0=0$. We call the remaining levels good. This is a pathwise statement. The countable set $\cS$ is common to all choices of the functions, while the excluded levels can depend on them.
+
+\section{Three and four finite geodesics}\label{finitesec}
+
+\subsection{A connected set through all times}
+
+Measure time from the common start of the paths. Let $C_i(t,y)=D_{0,t}(x_i,y)$ for distinct $x_i\in\R^2$, $0\le i\le m$. Write $A$ for the matrix with rows $x_i-x_0$ and $v_i=(|x_0|^2-|x_i|^2)/2$. Then
+\begin{equation}\label{parab}
+                  t\Psi(t,y)=A y+v+t E(t,y)
+\end{equation}
+where $E$ has components $S_{0,t}(x_0,y)-S_{0,t}(x_i,y)$. By~\eqref{growth}, on $0\le t\le T$ the last term extends continuously by zero to $t=0$ and grows sublinearly in $|y|$ uniformly in time. This holds simultaneously for any finite list of sites and any common starting time, by working on a countable exhaustion of bounded time intervals.
+
+Take $m=2$ and $A$ invertible. For any $b\in\R^2$ the equation $\Psi(t,y)=b$ at positive times is the fixed point equation
+\begin{equation*}
+                y=A^{-1}\big(tb-v-t E(t,y)\big)\,.
+\end{equation*}
+For $0\le t\le T$ the right side maps a common sufficiently large closed disk into itself. Browder's fixed point theorem~\cite{So} gives a compact connected set of solutions meeting all the time sections. At zero its only point is the circumcenter $-A^{-1}v$. When starting the parameter interval at a positive time we apply the same theorem on that interval. Take $b$ good. By Lemma~\ref{countable}, at each solution with positive time all choices of geodesics from the three sources form a three-star.
+
+For density, fix a ball with center $y_*$ and a time of arrival. Take three fixed sites with circumcenter $y_*$ and common starting times tending up to the arrival time. For each small duration choose a good $b$ with $|b|\le1$. In~\eqref{parab} the fixed point map tends uniformly to $y_*$ on the ball, so eventually there is a solution inside it.
+
+\subsection{An extra equation}
+
+For $m=3$ assume the four lifted sites $(x_i,|x_i|^2)$ are affinely independent. Equivalently, the four sites are neither collinear nor on a common circle. The matrix $(A\ v)$ is now invertible. Take an open disk $U$ of possible destinations. Use the variables
+\begin{equation*}
+                z=\frac{T y}{t},\qquad r=\frac{T}{t}\,,
+                        \qquad y\in U,\quad T<t<2T\,.
+\end{equation*}
+The domain $\{1/2<r<1,\ z/r\in U\}$ is independent of $T$. On any closed ball in this domain,
+\begin{equation}\label{lift}
+             T\Psi(T/r,z/r)= A z+v r+T E(T/r,z/r)\,.
+\end{equation}
+The perturbation tends uniformly to zero as $T\downarrow0$. Thus the image contains an open set for all small $T$. Indeed the inverse linear map applied to a desired value minus the perturbation maps the ball to itself if the inverse image of the desired value under the linear part is in the concentric ball of half the radius. Apply Brouwer's theorem. After dividing by $T$, choose a good value in the resulting open set. Every preimage is a four-star reached from the prescribed sites. Taking the common starting time inside any given time interval proves Theorem~\ref{finite}. For reversed time use the same argument on the probability-one event for the reversed field.\qed
+\subsection{Local size of the sets of stars}
+
+Use the notation $\tstar_k$ for all backward $k$-stars. Suppose in this limit that
+\begin{equation}\label{exp}
+           q(h)=h^{\kappa+o(1)}\quad(h\downarrow0),\qquad
+           \xi=(1+\kappa)/2,\qquad \alpha=\kappa/\xi\,.
+\end{equation}
+By the selection result in~\cite{Pu,Lean} there are such limits for both extremal growth indices of~$a$. Use the metric
+\begin{equation*}
+          \pdim\big((t,y),(t',y')\big)=|y-y'|+|t-t'|^\xi\,.
+\end{equation*}
+
+\begin{corollary}\label{dimensions}
+Almost surely in every open cylinder $I\times U$ and at every time $t\in I$,
+\begin{align*}
+ \dimH\{y\in U:(t,y)\in\tstar_3\}&\ge 2\alpha\,,\\
+ \dimH^{\pdim}\big(\tstar_3\cap(I\times U)\big)&\ge 2\alpha+1/\xi\,,\\
+ \dimH^{\pdim}\big(\tstar_4\cap(I\times U)\big)&\ge 3\alpha\,.
+\end{align*}
+The Euclidean dimension of the last set is at least $3\kappa$.
+\end{corollary}
+
+\begin{proof}
+Away from the starting time, $C_i(t,y)=D_{s,t}(x_i,y)$ is locally H\"older of all orders below $\alpha$ in $\pdim$. Here are details of the endpoint estimate. Work with endpoints in a compact set and duration bounded below. By~\eqref{growth}, cutting once on a geodesic bounds its position, since the quadratic excess dominates the logarithmic error in that position. On a piece of length $l\le1$ compare the velocity of its chord to that on a piece of twice the length containing it. The sum of the kinetic costs after subdivision exceeds the whole kinetic cost by at least $l/2$ times the squared difference of the two velocities. The costs $D$ add exactly, so the excess is at most
+\begin{equation*}
+                            C_D q(l)(1+|\log l|)^C
+\end{equation*}
+by~\eqref{growth} and~\eqref{powers}, also for shorter added pieces. Here $C_D$ is finite on our event. Sum the velocity bounds over successive doublings up to a length bounded below. By~\eqref{powers}, motion over time $h$ is at most $C_D w(h)(1+|\log h|)^C$.
+
+For $|t'-t|\le h$, $|y-y'|\le w(h)$ cut at $\min(t,t')-h$ on a geodesic to one point and connect to the other. The last two costs are bounded in absolute value by $C_D q(h)(1+|\log h|)^C$. Reverse the test. This gives the asserted H\"older bounds by~\eqref{exp}. More explicitly, for any small $\epsilon>0$ we have $w(h)\ge h^{\xi+\epsilon}$ for small $h$. A $\pdim$-ball of radius $\rho$ is covered by the comparison with $h=\rho^{1/(\xi+\epsilon)}$.
+
+At any fixed time the construction for density gives a whole disk of good levels up to a null set, all reached in the prescribed disk~$U$. Its image dimension is two. The H\"older bound for $\Psi$ proves the first inequality. Likewise~\eqref{lift} gives image dimension three for four-stars. Apply the same bound, and then use $\pdim\le C|\cdot|^\xi$ on bounded sets for the Euclidean assertion.
+
+For the three-star bound in space and time, take a smaller interval and a disk and use the same three starting sites, with circumcenter at its center, on the whole smaller interval. Choose the starting time close enough and the interval short enough that all good $b$ with $|b|\le1$ are reached inside this disk in each section, as in~\eqref{parab}. On a still smaller closed interval of positive length the H\"older constant is uniform. A $\pdim$-ball of radius $\rho$ therefore accounts for at most $C_D\rho^{2\gamma}$ of area in the plane of levels at any one time, for each $\gamma<\alpha$, and meets a time interval of length at most $2\rho^{1/\xi}$. Sum over a cover and integrate in time to get the bound. This argument uses only the lengths of the time projections of the covering balls.
+\end{proof}
+
+\section{Stars of infinite geodesics}\label{infinite}
+
+\subsection{An inverse of the map of cost differences}
+
+We first give a deterministic observation and its probabilistic consequence. Use the usual lexicographic order on $\R^m$ with axes fixed in advance.
+
+\begin{lemma}\label{measure}
+Let $\Psi:\R^m\to\R^m$ be random and continuous with stationary increments. Suppose $\Psi(0)=0$ and for a fixed invertible matrix~$L$,
+\begin{equation}\label{err}
+      \frac1R\sup_{|z|\le R}|\Psi(z)-Lz|\longrightarrow0
+                             \qquad\text{almost surely and in }L^m\,.
+\end{equation}
+Almost surely $\Psi$ is onto and proper. Let $Y(b)$ be the lexicographically first point of the fiber $\Psi^{-1}(b)$. The random measure
+\begin{equation}\label{selection}
+                   \mu(B)=\int_{\R^m}\one_{\{Y(b)\in B\}}\,\dd b
+\end{equation}
+is stationary with $\E\mu(B)=|\det L|\,|B|$ for Borel sets $B$. For compact $Q$,
+\begin{equation}\label{osc}
+                      \mu(Q)\le |\Psi(Q)|\le C_m(\osc_Q\Psi)^m\,,
+\end{equation}
+where the oscillation is the diameter of the image.
+\end{lemma}
+
+\begin{proof}
+The almost sure estimate gives $|\Psi(z)|\ge c|z|$ at infinity, hence properness. For any $b$, on a sufficiently large ball the map $z\mapsto L^{-1}(b-(\Psi(z)-Lz))$ takes that ball into itself. Its fixed point gives surjectivity. The fibers are nonempty compact sets. For joint measurability, minimize each coordinate in turn on the fiber in a closed ball of integer radius, when nonempty. Emptiness is tested by a minimum of the distance to $b$. Each constrained minimum is the increasing limit of the unconstrained minima with the sum of the absolute constraint errors multiplied by $k\to\infty$ and added to the objective. All these unconstrained minima are measurable by continuity in the point being tested. The selections stabilize as the radius grows. Assign a fixed default on failure of existence of the limit.
+
+The inequalities~\eqref{osc} are immediate and give local finiteness. Translating the domain and recentering $\Psi$ translates the prices and preserves lexicographic order in each translated fiber. This gives stationarity and the mean measure is a constant multiple of Lebesgue measure by~\eqref{osc} and~\eqref{err}.
+
+Take $Q_R=[-R,R]^m$. For each $0<\delta<1$ we have almost surely for all large~$R$
+\begin{equation*}
+              L Q_{(1-\delta)R}\subseteq\{b:Y(b)\in Q_R\}
+                                             \subseteq L Q_{(1+\delta)R}\,.
+\end{equation*}
+Indeed $\norm{L^{-1}\Psi(z)-z}_\infty=o(\norm z_\infty)$ outside growing cubes, and its maximum inside $Q_R$ is $o(R)$. For the first inclusion all preimages must be inside the cube. Thus $\mu(Q_R)/|Q_R|\to|\det L|$. By~\eqref{osc} and the $L^m$ convergence in~\eqref{err} the ratios are uniformly integrable as $R\to\infty$. This identifies the constant.
+\end{proof}
+
+\subsection{Incoming and outgoing directions}
+
+A backward ray ending at $(t,y)$ is a geodesic defined from the infinite past through this point. Its direction is $\lim_{T\to\infty}-X(-T)/T$. Use reversed time for forward rays and their directions. In particular a forward ray with our label $v$ has spatial velocity $-v$ at infinity.
+
+For a prescribed finite list of directions use the results of~\cite[Theorems~A and~B]{Ra}. Almost surely every point admits a backward ray of each direction $v$ in the list. There are continuous functions $H^v$, zero at $(0,0)$, with jointly stationary increments. They satisfy~\eqref{dom}, and all backward rays in direction $v$ are calibrated by $H^v$. Indeed for $p=(t,y)$, $p'=(t',y')$,
+\begin{equation}\label{buse}
+    H^v(p)-H^v(p')=D_{-T,t}(z,y)-D_{-T,t'}(z,y')
+\end{equation}
+for sufficiently large $T$ and sufficiently small $|z/T+v|$, simultaneously on compact sets. Use a remote point on any such ray in~\eqref{buse}. Use $\bar H^v$ for the functions obtained in reversed time, written in the original coordinates.
+
+For incoming directions $v_0,\ldots,v_r$ form the $r$ differences $H^{v_0}-H^{v_i}$, $1\le i\le r$. Optionally append $s$ outgoing differences $\bar H^{u_0}-\bar H^{u_j}$, $1\le j\le s$. When a group has no differences, we place no requirement on rays in that group. The resulting map is denoted by $\Psi$. Take either of the following domains.
+\begin{itemize}
+\item On a prescribed time plane put $r+s=m=2$. Recenter at the spatial origin on this plane. The rows of $L$ are $v_0-v_i$ followed by $u_0-u_j$.
+\item On all space and time put $r+s=m=3$. In the order of variables $(y_1,y_2,t)$ the rows of $L$ are
+\begin{equation}\label{rows}
+    \left(v_0-v_i,\frac{|v_i|^2-|v_0|^2}{2}\right),\qquad
+    \left(u_0-u_j,\frac{|u_0|^2-|u_j|^2}{2}\right)
+\end{equation}
+respectively.
+\end{itemize}
+In both cases assume $\det L\ne0$. Let $\rstar$ be the set of points having rays in the prescribed directions, disjoint except at the point. Incoming and outgoing rays have disjoint open time domains, so there is no condition on concatenating them.
+
+\begin{main}[Stationary measures on stars]\label{rays}
+The measure~\eqref{selection} for this $\Psi$ is stationary, is carried by $\rstar$, and has intensity $|\det L|$. Almost surely this measure is singular with respect to Lebesgue measure. In particular three prescribed noncollinear directions give backward three-stars on a fixed time plane. Four directions with affinely independent lifts $(v_i,|v_i|^2)$ give backward four-stars in space and time. Linearly independent spatial contrasts give two incoming and two outgoing rays on a fixed plane. When the three rows in~\eqref{rows} are independent one can have three incoming and two outgoing rays at a common point.
+\end{main}
+
+\begin{proof}
+We check~\eqref{err}. By~\cite[Lemma~2.2 and Section~5]{Ra} the field $H^0$ on a bounded set has supremum norm with moments of every order. The same bound in units $l,w(l),q(l)$ is uniform in $l$. Moreover
+\begin{equation}\label{tilt}
+    H^v(t,y)\ \stackrel{\rm law}{=}\ H^0(t,y-tv)+v\cdot y-t|v|^2/2
+\end{equation}
+as fields. The corresponding bounds hold for the reversed field. Joint stationarity of increments, including the two groups together, follows from~\eqref{buse} and its reversed version by translating all the remote points.
+
+For $R\ge1$ take $l=R^{44/23}$. By~\eqref{powers}, $w(l)\ge cR$ and $q(l)\le C R^{44/69}$. In the new units the points in~\eqref{tilt} for $|t|+|y|\le C R$ therefore lie in a bounded set. The $L^p$ norm of the supremum of the deviation from the linear part is at most $C_p R^{44/69}$ for every finite $p\ge1$. For a fixed time plane first use stationarity of increments. This gives~\eqref{err}, almost surely by summing the probability estimates on dyadic radii.
+
+Apply Lemma~\ref{measure}. For each group exclude the countably many hyperplanes of Lemma~\ref{countable}, also allowing the translation from recentering. For all remaining prices, at every preimage any rays of the specified directions form the required star. Thus the measure is carried by these stars. More explicitly, the inverse image under $\Psi$ of the good price set is a Borel subset of $\rstar$ of full $\mu$ measure on each such sample.
+
+For singularity it suffices to show that almost every point has a neighborhood on which $\Psi$ is constant. Consider first a fixed point. In units of $h,w(h),q(h)$ at this point the incoming velocities are $h v_i/w(h)$, which tend to zero. Apply the common point estimate of~\cite[Proposition~3.1]{Ra} in these units with $R=h^{-1/2}$. In the notation of that estimate the cone permits slopes up to $c_0 w(hR)/(R w(h))$. All the displayed velocities are strictly inside this bound for small~$h$, since $w(hR)/(hR)\to\infty$. Except with probability $C R^{-c}$ all trips from a fixed small box in these units to sufficiently remote points in the cone pass through a common point. We place the time interval of the box within the depth range $[0,1/4]$ by translating the origin. Consequently~\eqref{buse} gives identical increments of all incoming profiles on this box, by cancellation of the part beyond the common point. Apply the same argument to the reversed group. Thus at a fixed point $\Psi$ is locally constant almost surely. By continuity this event is jointly measurable, using oscillations on rational boxes. Fubini gives the assertion at Lebesgue almost every point. The open set of local constancy has only countably many image values and hence zero $\mu$ measure by~\eqref{selection}.
+\end{proof}
+
+\section{Small boxes and the fluctuation exponent}\label{tests}
+
+We give three tests. The first uses a star somewhere in a box. The second uses rays to prescribed vertices of the box and does not ask them to meet. The third uses finite paths with both ends prescribed.
+
+\subsection{One common point}
+
+Use the directions of Theorem~\ref{rays} and let $0<h<1/2$. For $m=2$ let $Q_h$ be the square $[0,w(h)]^2$ in the given time plane. For $m=3$ also use the time interval $[0,h]$. Put
+\begin{equation}\label{p}
+                    p_h=\PP\{\rstar\cap Q_h\ne\varnothing\}\,.
+\end{equation}
+We keep the directions fixed. Ray existence with the stated properties is a measurable projection in the completed probability space. One can use continuous paths on successive bounded intervals with the topology of local uniform convergence. The geodesic equations are tested at rational time differences from the terminal point. Test disjointness by positive minima of distances on compact intervals strictly before the common end, and the directional limit by countably many tolerances on rational times.
+
+\begin{proposition}\label{small}
+For fixed admissible directions there are $c,C>0$ such that
+\begin{equation}\label{starlower}
+         \frac{c}{(1+|\log h|)^C}
+                 \left(\frac{h}{q(h)}\right)^{m-1}
+                           \le p_h\le C h^c\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The upper bound follows from the same common point estimate as for singularity. Cover $Q_h$ by a bounded number of small boxes in the units of $h$. On success all rays in the incoming group from such a box share a point strictly before their terminal times. This precludes the event in that box if the group has at least two rays. For a purely outgoing star use reversed time.
+
+For the other direction, by Theorem~\ref{rays},
+\begin{equation}\label{size}
+                    \E\mu(Q_h)=|\det L|\,w(h)^2 h^{m-2}\,.
+\end{equation}
+On the other hand $\mu(Q_h)\le C(\osc_{Q_h}\Psi)^m$. By~\eqref{tilt} and the uniform compact bounds of~\cite[Lemma~2.2]{Ra} in units of $h$, the oscillation is bounded by $q(h)U_h$ where
+\begin{equation}\label{U}
+                     \PP(U_h>z)\le C\exp(-c z^c)
+\end{equation}
+uniformly in $h$. Indeed the transformed slopes $hv_i/w(h)$ and $hu_j/w(h)$ stay bounded. The linear terms vary by at most $C(w(h)+h)\le C'q(h)$ in the original coordinates. By~\eqref{U} the contribution of $U_h>(1+|\log h|)^C$ to the mean in~\eqref{size} can be made smaller than half the mean for all small $h$. This uses the powers~\eqref{powers}. Whenever the remaining contribution is positive there is a star in $Q_h$. Divide~\eqref{size} by $q(h)^m$ and the logarithmic factor and use $w(h)^2=h q(h)$. For $h$ bounded away from zero the same argument works by increasing the cutoff by a fixed factor.
+\end{proof}
+
+\subsection{Prescribed terminals}
+
+Suppose all rays are incoming. Take three directions for $m=2$ and four for $m=3$, with the same independence of the rows as before. Let $B_h$ be the diagonal matrix with entries $w(h),w(h)$ and, if $m=3$, a third entry $h$. Use the paths of Section~\ref{intro} on the vertices of the box, with ordered sites $B_h z^\pi_j$. The following identity applies to the actual functions of the field at these vertices,
+\begin{equation}\label{site}
+         \sum_\pi\sgn(\pi)\,\E J_\pi(\Psi\circ B_h)
+                          =\det L\,w(h)^2 h^{m-2}\,.
+\end{equation}
+This follows from Theorem~\ref{signed} and~\eqref{err}.
+
+When $J_\pi$ is nonzero, assign the winning directions at successful prices to the sites on the corresponding path. In terms of the costs, a site assigned direction $v_i$ strictly minimizes $H^{v_i}+b_i$ among the shifted profiles at that site. Along a backward ray with that label, the strict inequalities persist into the past by~\eqref{dom} and calibration. The rays to the different sites are therefore disjoint throughout their common times, for every choice of rays with these labels. By~\eqref{tree} and~\eqref{U}, the lower bound in~\eqref{starlower} holds also for the probability that some step order and permutation of the prescribed directions give such disjoint rays. Indeed, bound the absolute values on the left of~\eqref{site} by $C(\osc_{Q_h}\Psi)^m$ and truncate as before.
+
+\subsection{Three paths with two small endpoint sets}
+
+Take a unit duration. Put $x_0=0$, $x_1=d\vtx_1$, $x_2=d\vtx_2$ with $0<d\le1$. At time one take three vertices $y_j=w(h)z^\pi_j$ of a square as in Figure~\ref{fig:prices}. Define
+\begin{equation*}
+      F(y)=\big(D_{0,1}(x_0,y)-D_{0,1}(x_i,y)\big)_{i=1,2}\,.
+\end{equation*}
+The exact formula in this case is
+\begin{equation}\label{endpoint}
+          \sum_{\pi}\sgn(\pi)\,\E J_\pi(F(w(h)\,\cdot))
+                                    = d^2 w(h)^2\,.
+\end{equation}
+Indeed, by the separate translations of the corrected sheet, $F$ has stationary increments. Its linear part is $d$ times the identity, and~\eqref{growth} gives~\eqref{slope} on the rescaled lattice. As in the preceding argument, on a successful assignment all geodesics for different assigned pairs are disjoint, including their endpoints.
+
+Reflection in the diagonal exchanges the step orders and also exchanges $x_1,x_2$. Interchanging these two choices negates~\eqref{J}, by permuting the two price coordinates. Consequently each triangle contributes half the right side of~\eqref{endpoint} after multiplying by its sign.
+
+There is a quantitative conclusion for paths whose costs are slightly above the minimum. The cost of a path is the supremum of sums of successive $D$ costs over finite partitions. The following estimate is for either one of the two triangles, chosen in advance. Put
+\begin{equation*}
+                    p=d^2 h/q(h),\qquad \ell=1+|\log h|\,.
+\end{equation*}
+
+\begin{proposition}\label{margin}
+Let $w(h)\le d\le1$. With probability at least $c p/\ell^C$ there is an assignment for which the cost of every other assignment exceeds its cost by at least $c p q(h)/\ell^C$. On this event all paths for distinct assigned pairs of cost at most their respective optimum plus $c p q(h)/(3\ell^C)$ are disjoint.
+\end{proposition}
+
+\begin{proof}
+Write $J$ for the signed volume on the chosen triangle. Let $B$ be the maximum difference in any coordinate of $F$ among its three sites. Write $\Gamma$ for the difference between the two least total assignment costs, counting ties. We have
+\begin{equation}\label{thin}
+                         |J|\le C B\min(B,\Gamma)\,.
+\end{equation}
+The quadratic bound is~\eqref{tree}. At every successful price the winners give the least cost assignment. Compare it to the second assignment at a fixed site where they differ. The price difference between the two choices is within $\Gamma$ of the difference of the two scores, since the total loss $\Gamma$ is a sum of nonnegative losses at the changed sites. Using this price difference as one coordinate and a second difference completing a tree as the other gives~\eqref{thin} by~\eqref{strip}.
+
+By the endpoint comparison in the proof of Corollary~\ref{dimensions},
+\begin{equation*}
+                          B\le q(h)\ell^C V,\qquad
+                           \PP(V>z)\le C\exp(-c z^c)
+\end{equation*}
+uniformly in $h,d$. Indeed that comparison uses only~\eqref{growth} and~\eqref{powers} before invoking~\eqref{exp}. The bound on position depends at most polynomially on $U$ in~\eqref{growth}, by absorbing logarithms into the quadratic excess. All subsequent estimates have the same polynomial dependence. The sites are within $\sqrt2 w(h)$ of each other, which changes only constants.
+
+We have $\E|J|\ge d^2w(h)^2/2=p q(h)^2/2$ and $p\ge h^2$. By~\eqref{thin}, discarding $V>C_1\ell^{C_1}$ costs at most $p q(h)^2/8$ in the mean, for large $C_1$. On the remaining set, discarding $\Gamma<c p q(h)/\ell^C$ costs at most another $p q(h)^2/8$ for large $C$ and small $c$, by the linear bound in~\eqref{thin}. Now use the quadratic bound for the probability assertion, increasing $C$ if needed. If two of the indicated paths met, exchanging tails would give a different assignment with excess cost less than $\Gamma$. Indeed one may insert the meeting time in the partitions defining both path costs. This completes the proof.
+\end{proof}
+
+No results about rays enter Proposition~\ref{margin}. In the original metric at finite distances, a related test with nine passage times and two spheres appears in~\cite{Tr}.
+
+\subsection{Which upper bounds would suffice?}
+
+Take the law selected for the upper growth index $\kappa_+$ so that~\eqref{exp} holds with $\kappa=\kappa_+$. This is the infimum of $\beta$ for which $a(N)/a(n)\le C_\beta(N/n)^\beta$ at all sufficiently large $N\ge n$. In the table $j$ denotes the power in a proposed upper estimate $q(h)^{j+o(1)}$ on the indicated probability along a sequence $h\downarrow0$.
+
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Event & Necessary inequality & $j$ for $1/4$ & $j$ for $7/29$\\
+\hline
+Three incoming rays, one point & $j\kappa\le1-\kappa$ & $3$ & $22/7$\\
+Four incoming rays, one point & $j\kappa\le2(1-\kappa)$ & $6$ & $44/7$\\
+Three paths, $d=w(h)$ & $j\kappa\le2$ & $8$ & $58/7$\\
+\hline
+\end{tabular}
+\end{center}
+
+The first two lines use~\eqref{p} and~\eqref{starlower}. One may also use the disjoint assignments at prescribed terminals from~\eqref{site}. The last line uses Proposition~\ref{margin}. For example, an upper bound $q(h)^{8+o(1)}$ when both triangles have size $w(h)$ would imply $8\kappa_+\le2$. Thus the last two columns give sufficient powers for upper bounds on the growth index, without assuming that an ordinary fluctuation exponent exists.
+
+For comparison, Hammond~\cite{Ha} estimates probabilities of disjoint polymers in Brownian last-passage percolation with one transverse coordinate. In our setting we do not have an upper estimate of any of the sizes in the last two columns. The deterministic signs in~\eqref{detformula} leave open how often different orders of paths contribute with opposite signs. The value $7/29$ in the table comes from the prediction of Oliveira~\cite{O}.
+
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{Ah} D.~Ahlberg, \emph{Existence and coexistence in first-passage percolation}, \href{https://arxiv.org/abs/2001.04142}{arXiv:2001.04142}.
+
+\bibitem{ADH} A.~Auffinger, M.~Damron and J.~Hanson, \emph{50 years of first passage percolation}, \href{https://arxiv.org/abs/1511.03262}{arXiv:1511.03262}.
+
+\bibitem{BIK} J.~Bec, R.~Iturriaga and K.~Khanin, \emph{Topological shocks in Burgers turbulence}, \href{https://arxiv.org/abs/nlin/0112050}{arXiv:nlin/0112050}.
+
+\bibitem{BDH} G.~Brito, M.~Damron and J.~Hanson, \emph{Absence of backward infinite paths for first-passage percolation in arbitrary dimension}, \href{https://arxiv.org/abs/2003.03367}{arXiv:2003.03367}.
+
+\bibitem{DH} M.~Damron and J.~Hanson, \emph{Busemann functions and infinite geodesics in two-dimensional first-passage percolation}, \href{https://arxiv.org/abs/1209.3036}{arXiv:1209.3036}.
+
+\bibitem{Dau} D.~Dauvergne, \emph{The 27 geodesic networks in the directed landscape}, \href{https://arxiv.org/abs/2302.07802}{arXiv:2302.07802}.
+
+\bibitem{DP} D.~Dauvergne and O.~S.~Pankratz, \emph{Geodesic networks and the disjointness gap in the directed landscape}, \href{https://arxiv.org/abs/2602.09859}{arXiv:2602.09859}.
+
+\bibitem{DS} M.~Develin and B.~Sturmfels, \emph{Tropical convexity}, \href{https://arxiv.org/abs/math/0308254}{arXiv:math/0308254}.
+
+\bibitem{G} J.-B.~Gou\'er\'e, \emph{Shape of territories in some competing growth models}, \href{https://arxiv.org/abs/math/0607226}{arXiv:math/0607226}.
+
+\bibitem{Ha} A.~Hammond, \emph{Exponents governing the rarity of disjoint polymers in Brownian last passage percolation}, \href{https://arxiv.org/abs/1709.04110}{arXiv:1709.04110}.
+
+\bibitem{H} C.~Hoffman, \emph{Geodesics in first passage percolation}, \href{https://arxiv.org/abs/math/0508114}{arXiv:math/0508114}.
+
+\bibitem{O} T.~J.~Oliveira, \emph{Kardar--Parisi--Zhang universality class in $(d+1)$-dimensions}, \href{https://arxiv.org/abs/2212.03847}{arXiv:2212.03847}.
+
+\bibitem{So} E.~Solan and O.~N.~Solan, \emph{Browder's theorem with general parameter space}, \href{https://arxiv.org/abs/2104.14612}{arXiv:2104.14612}.
+
+\bibitem{We} C.~A.~Weibel, \emph{An Introduction to Homological Algebra}, Cambridge University Press, 1994, \href{https://math.mit.edu/~hrm/palestine/weibel/06-group_homology_and_cohomology.pdf\#page=22}{Chapter~6}.
+
+\bibitem{Mi} \emph{Geodesic midpoints in directed limits of first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/c0710d483dc9549418ae42d5779513ec1088750e/papers/midpoints-v1/midpoints.pdf}{Companion manuscript, version~1}.
+
+\bibitem{Pu} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/f3888959729087508017cb08c92d8dc247c6c2bf/papers/pulses-v1/pulses.pdf}{Companion manuscript, version~1}.
+
+\bibitem{Ra} \emph{Stationary profiles and directions in two transverse dimensions}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/ef9522f87d388999730040fd5ab39b5c5dcadcf6/papers/rays-v1/rays.pdf}{Companion manuscript, version~1}.
+
+\bibitem{Tr} \emph{Three disjoint geodesics in isotropic first-passage percolation}. \href{https://github.com/scottnarmstrong/FPP-3d/blob/5bdeddb71b35dfe5eee639a80e46ed8444e41b75/papers/triangles-v1/triangles.pdf}{Companion manuscript, version~1}.
+
+\bibitem{Lean} \emph{Formal proofs for three-dimensional first-passage percolation}. Lean source at \texttt{94e248a}. See \href{https://github.com/scottnarmstrong/FPP-3d/blob/94e248a0d58e4e985486acdd6ee32dcb6a825886/lean/docs/Growth.md}{growth},
+\href{https://github.com/scottnarmstrong/FPP-3d/blob/94e248a0d58e4e985486acdd6ee32dcb6a825886/lean/FPP3/Scaling/CommonLimits.lean}{compactness},
+\href{https://github.com/scottnarmstrong/FPP-3d/blob/94e248a0d58e4e985486acdd6ee32dcb6a825886/lean/FPP3/Indices/SelectedLaws.lean}{selection of scales},
+\href{https://github.com/scottnarmstrong/FPP-3d/blob/94e248a0d58e4e985486acdd6ee32dcb6a825886/lean/docs/Directed.md}{minimizing paths}.
+\end{thebibliography}
+\end{document}

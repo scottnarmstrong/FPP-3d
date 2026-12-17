@@ -2,6 +2,17 @@
 
 The dimension here counts all spatial coordinates in the original undirected passage model. The exponent near $0.24$ often discussed in connection with this problem concerns the standard deviation. For comparison, [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638) give a numerical estimate from a growth model with two spatial coordinates and one time coordinate. An identification of exponents between the models would require a universality result.
 
+## Stars v1
+
+[Disjoint geodesics and the volume of a set of prices](papers/stars-v1/stars.pdf) treats the lattice and directed limits separately.
+
+* [Theorem A](papers/stars-v1/stars.pdf#page=2) computes the mean signed volume of prices that give different winners at neighboring sites. It uses stationary increments and convergence to linear slopes.
+* [Theorem B](papers/stars-v1/stars.pdf#page=3) gives $d+1$ vertex-disjoint infinite geodesics starting on a path of $d$ coordinate steps in one unit cube, with positive probability. It uses the lattice shape theorem. It allows ties and needs no curvature condition. The comparison of all sources uses relative starting times. The proof removes them for laws whose support contains a half-line.
+* [Theorems C and D](papers/stars-v1/stars.pdf#page=3) concern backward geodesics disjoint up to one common terminal point in a directed limit. The proofs use the local finiteness of middle restrictions in [Midpoints](papers/midpoints-v1/midpoints.pdf) and, for infinite rays, the stationary profiles of [Rays](papers/rays-v1/rays.pdf).
+* [Section 7](papers/stars-v1/stars.pdf#page=14) gives lower bounds on the probabilities of three and four disjoint geodesics and identifies the upper bounds that would force an upper growth index of $1/4$ or $7/29$. Those upper bounds remain conjectural.
+
+[Exact tests](checks/stars.py) check the formula on 66 periodic and affine cases in dimensions one to three. They check transposition, signs, cancellation and volume estimates on 100 further score matrices.
+
 ## Arcs v1
 
 [Fluctuations on one circle in first-passage percolation](papers/arcs-v1/arcs.pdf) estimates angular moments of increments between destinations on a circle of radius $N$. The model is the smooth isotropic Gaussian metric in three dimensions.
