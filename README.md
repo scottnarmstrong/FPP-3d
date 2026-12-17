@@ -195,7 +195,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
-| [Triangles v1](papers/triangles-v1/triangles.pdf) | [TeX](papers/triangles-v1/triangles.tex) · [OTS](papers/triangles-v1/triangles.pdf.ots) · [Report](papers/triangles-v1/report.json) | 2026-12-16 23:57:05 | Pending |
+| [Triangles v1](papers/triangles-v1/triangles.pdf) | [TeX](papers/triangles-v1/triangles.tex) · [OTS](papers/triangles-v1/triangles.pdf.ots) · [Report](papers/triangles-v1/report.json) | 2026-12-16 23:57:05 | 980482 |
 | [Dominoes v1](papers/dominoes-v1/dominoes.pdf) | [TeX](papers/dominoes-v1/dominoes.tex) · [OTS](papers/dominoes-v1/dominoes.pdf.ots) · [Report](papers/dominoes-v1/report.json) | 2026-12-16 12:57:12 | 980415, 980420, 980421 |
 | [Passengers v1](papers/passengers-v1/passengers.pdf) | [TeX](papers/passengers-v1/passengers.tex) · [OTS](papers/passengers-v1/passengers.pdf.ots) · [Report](papers/passengers-v1/report.json) | 2026-12-16 12:22:54 | 980410 |
 | [Chorus v1](papers/chorus-v1/chorus.pdf) | [TeX](papers/chorus-v1/chorus.tex) · [OTS](papers/chorus-v1/chorus.pdf.ots) · [Report](papers/chorus-v1/report.json) | 2026-12-16 11:40:14 | 980407 |
