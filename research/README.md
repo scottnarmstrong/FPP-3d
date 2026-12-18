@@ -83,7 +83,7 @@ Twelve parallel Neon investigations in four squads attacking Gap A (positivity /
 
 | # | Squad | Track | Report | Status |
 |---|---|---|---|---|
-| 33 | I (Gap A) | Relative Entropy, $\chi^2$ & Two-Block Mutual Information Closure | `round5-2d-master-b-palm/33-relative-entropy-mutual-info-closure.md` | Running |
+| 33 | I (Gap A) | Relative Entropy, $\chi^2$ & Two-Block Mutual Information Closure | [`round5-2d-master-b-palm/33-relative-entropy-mutual-info-closure.md`](round5-2d-master-b-palm/33-relative-entropy-mutual-info-closure.md) | Complete |
 | 34 | I (Gap A) | FKG, Monotone Coupling & Bochner Positivity Closure | `round5-2d-master-b-palm/34-fkg-positivity-bochner-closure.md` | Running |
 | 35 | I (Gap A) | Exponential-Tilt CGF & `palm.tex`/`hills.tex` Parity Separation | `round5-2d-master-b-palm/35-cgf-palm-tilt-master-b.md` | Running |
 | 36 | II (Gap B) | $\Delta_{\min}^{\mathrm{ti}}(\mu_*)$ via $\mathcal{M}_T$ Contraction & `rays.tex` Coalescence | `round5-2d-master-b-palm/36-tilt-invariant-dimension-floor.md` | Running |
