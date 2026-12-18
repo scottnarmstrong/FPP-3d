@@ -90,7 +90,7 @@ Twelve parallel Neon investigations in four squads attacking Gap A (positivity /
 | 37 | II (Gap B) | Direct Covariance Bound on $\delta u_T(0), W_T(0)$ & `(B3-tail)` Miracle | `round5-2d-master-b-palm/37-direct-covariance-b3-miracle.md` | Running |
 | 38 | II (Gap B) | 2+1D Periodic Torus Empirical Lab ($\Delta_{\min}^{\mathrm{ti}}$ & 3-Pt Skewness) | `round5-2d-master-b-palm/38-2d-tilt-dim-and-skewness-lab.md` | Running |
 | 39 | III (NP/Multi) | Non-Perturbative 2+1D `NP-MASTER + palm.tex` Thm C Closure | [`round5-2d-master-b-palm/39-nonperturbative-2d-master-b-palm.md`](round5-2d-master-b-palm/39-nonperturbative-2d-master-b-palm.md) | Complete |
-| 40 | III (NP/Multi) | 2+1D Multi-Point `MASTER-B_m`, Hadamard Zeros & Angular Tensor Kill | `round5-2d-master-b-palm/40-2d-multipoint-hadamard-skewness.md` | Running |
+| 40 | III (NP/Multi) | 2+1D Multi-Point `MASTER-B_m`, Hadamard Zeros & Angular Tensor Kill | [`round5-2d-master-b-palm/40-2d-multipoint-hadamard-skewness.md`](round5-2d-master-b-palm/40-2d-multipoint-hadamard-skewness.md) | Complete |
 | 41 | III (NP/Multi) | 1+1D $M = \infty$ Infinite-Chaos KPZ–BBGKY Closure (Analyticity & Bridge) | `round5-2d-master-b-palm/41-1d-infinite-chaos-bbgky-closure.md` | Running |
 | 42 | IV (Bridge) | Linearizing `palm.tex` Thm C, $c_q$ Gauge Kill & Track 18 ICT Bridge | [`round5-2d-master-b-palm/42-palm-linearization-and-ict-bridge.md`](round5-2d-master-b-palm/42-palm-linearization-and-ict-bridge.md) | Complete |
 | 43 | IV (Bridge) | Closing 1+1D Layer 1 $\to$ Layer 2 via Scalar Min-Plus (A1) + Shear (A4) | [`round5-2d-master-b-palm/43-1d-layer1-to-layer2-bridge.md`](round5-2d-master-b-palm/43-1d-layer1-to-layer2-bridge.md) | Complete |
@@ -102,6 +102,6 @@ Three parallel Neon investigations directly attacking $\mathbb{E}[\min(b_1 b_2, 
 
 | # | Track | Report | Status |
 |---|---|---|---|
-| 45 | Dyadic Shell Factorization, BK–Reimer & `braids.tex` Surgery Upgrade | `round5b-chi-below-quarter/45-triangles-eq311-dyadic-bk.md` | Running |
+| 45 | Dyadic Shell Factorization, BK–Reimer & `braids.tex` Surgery Upgrade | [`round5b-chi-below-quarter/45-triangles-eq311-dyadic-bk.md`](round5b-chi-below-quarter/45-triangles-eq311-dyadic-bk.md) | Complete |
 | 46 | Exact $2 \times 2$ Cross-Difference Matrix, Co-Area & Tilt/Noise-Stability | [`round5b-chi-below-quarter/46-triangles-eq311-matrix-coarea.md`](round5b-chi-below-quarter/46-triangles-eq311-matrix-coarea.md) | Complete |
 | 47 | 1+1D/Riesz Filters, Hierarchical $T_4$ Blueprint & Single-Transposition Lab | `round5b-chi-below-quarter/47-triangles-eq311-filters-and-lab.md` | Running |
