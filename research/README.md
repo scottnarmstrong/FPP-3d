@@ -72,5 +72,5 @@ Four parallel deep attacks closing the exact open gaps of Track 19 (Stationary-E
 |---|---|---|---|
 | 29 | Stationary-Evolution Injectivity ($\delta\mu \equiv 0 \implies \delta D \equiv 0$, 1+1D & 2+1D) | [`round4-track19-attack/29-stationary-evolution-injectivity.md`](round4-track19-attack/29-stationary-evolution-injectivity.md) | Complete |
 | 30 | MASTER-B Non-Gaussian/Nonlinear Upgrade & 2+1D Lift | `round4-track19-attack/30-master-b-nonlinear-and-2d-lift.md` | Running |
-| 31 | Lemma GSV & Unconditional $b_h^{1/2}$ Rigidity / $\chi > 1/5$ Cell Lift | `round4-track19-attack/31-lemma-gsv-and-cell-lift.md` | Running |
-| 32 | Track 19 Adversarial Counterexample Hunter & Stationary-Profile Lab | `round4-track19-attack/32-track19-adversarial-lab.md` | Running |
+| 31 | Lemma GSV & Unconditional $b_h^{1/2}$ Rigidity / $\chi > 1/5$ Cell Lift | [`round4-track19-attack/31-lemma-gsv-and-cell-lift.md`](round4-track19-attack/31-lemma-gsv-and-cell-lift.md) | Complete |
+| 32 | Track 19 Adversarial Counterexample Hunter & Stationary-Profile Lab | [`round4-track19-attack/32-track19-adversarial-lab.md`](round4-track19-attack/32-track19-adversarial-lab.md) | Complete |
