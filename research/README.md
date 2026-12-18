@@ -63,3 +63,14 @@ Nine parallel investigations: one each on Ideas 1–3 and six orthogonal angles 
 | 25 | Idea 4 (4/6) | Nussbaum Quasi-Compactness & Essential Spectrum on $\mathcal{B}_w^{\mathrm{trop}}$ | [`round3-kappa-equality/25-idea4-nussbaum-quasi-compactness.md`](round3-kappa-equality/25-idea4-nussbaum-quasi-compactness.md) | Complete |
 | 26 | Idea 4 (5/6) | Migdal–Kadanoff & Hierarchical-to-Euclidean Interpolation | [`round3-kappa-equality/26-idea4-migdal-kadanoff-interpolation.md`](round3-kappa-equality/26-idea4-migdal-kadanoff-interpolation.md) | Complete |
 | 27 | Idea 4 (6/6) | Spatial Bulk-Dipped Exp & Dominant Eigenvalue Lab | [`round3-kappa-equality/27-idea4-spatial-dipped-exp-lab.md`](round3-kappa-equality/27-idea4-spatial-dipped-exp-lab.md) | Complete |
+
+## Round 4: Attacking Track 19 — Stationary-Profile Rigidity & $b_h^{1/2}$ Cell Lift (`round4-track19-attack/`)
+
+Four parallel deep attacks closing the exact open gaps of Track 19 (Stationary-Evolution Injectivity, non-Gaussian/nonlinear & 2+1D MASTER-B lift, Lemma GSV & unconditional $b_h^{1/2}$ cell lift, and adversarial counterexample/empirical testing).
+
+| # | Track | Report | Status |
+|---|---|---|---|
+| 29 | Stationary-Evolution Injectivity ($\delta\mu \equiv 0 \implies \delta D \equiv 0$, 1+1D & 2+1D) | `round4-track19-attack/29-stationary-evolution-injectivity.md` | Running |
+| 30 | MASTER-B Non-Gaussian/Nonlinear Upgrade & 2+1D Lift | `round4-track19-attack/30-master-b-nonlinear-and-2d-lift.md` | Running |
+| 31 | Lemma GSV & Unconditional $b_h^{1/2}$ Rigidity / $\chi > 1/5$ Cell Lift | `round4-track19-attack/31-lemma-gsv-and-cell-lift.md` | Running |
+| 32 | Track 19 Adversarial Counterexample Hunter & Stationary-Profile Lab | `round4-track19-attack/32-track19-adversarial-lab.md` | Running |
