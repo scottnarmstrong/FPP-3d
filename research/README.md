@@ -35,7 +35,7 @@ Eight parallel follow-up investigations pursuing the four sharpest leads from Ro
 | 12 | Lead 2 | Spatial Weighted-$L^1$ Contraction Lab | `leads-2-5/12-spatial-weighted-l1-lift.md` | Running |
 | 13 | Lead 3 | Pure-Black-Noise Homoclinic Hunter | `leads-2-5/13-black-noise-homoclinic-hunter.md` | Running |
 | 14 | Lead 3 | Pure-Black-Noise UV Rigidity Prover | `leads-2-5/14-black-noise-uv-rigidity.md` | Running |
-| 15 | Lead 4 | Two-Slab Survival Coboundaries ($p_{\mathrm{surv}}, p_{\mathrm{mid}}$) | `leads-2-5/15-two-slab-survival-coboundaries.md` | Running |
+| 15 | Lead 4 | Two-Slab Survival Coboundaries ($p_{\mathrm{surv}}, p_{\mathrm{mid}}$) | [`leads-2-5/15-two-slab-survival-coboundaries.md`](leads-2-5/15-two-slab-survival-coboundaries.md) | Complete |
 | 16 | Lead 4 | 1-Point MGF & Flux Coboundary Optimizer ($\mathcal{I}_\Phi, \Lambda$) | `leads-2-5/16-mgf-and-flux-coboundaries.md` | Running |
 | 17 | Lead 5 | Measurable Monotonicity on $\mathcal{L}_{\mathrm{exp}}$ & Peak/Valley Rigidity | `leads-2-5/17-measurable-monotonicity-lexp.md` | Running |
 | 18 | Lead 5 | ICT Lean Blueprint & Local Isolation Collapse | [`leads-2-5/18-ict-lean-blueprint-and-isolation.md`](leads-2-5/18-ict-lean-blueprint-and-isolation.md) | Complete |
