@@ -173,7 +173,7 @@ int main(int argc, char** argv) {
     std::printf("# 2+1D Exact-Parabolic Gaussian Directed Polymer (Area.md test)\n");
     std::printf("# N=%d, samples=%d, c_quad=%.4f, L=%d (grid %dx%d), threads=%d, mem/thread=%.1f MB\n",
                 N, samples, c_quad, L, S, S, nthreads,
-                (double)N * S2 * 2.0 / (1024.0 * 1024.0));
+                (double)N * S2 * 4.0 / (1024.0 * 1024.0));
 
     std::vector<int> hs;
     for (int h = 2; h <= N / 2; h *= 2) {
@@ -222,8 +222,8 @@ int main(int argc, char** argv) {
         std::vector<int> argx(S2, 0), argy_col(S, 0);
         std::vector<int> vbuf(S + 2);
         std::vector<double> zbuf(S + 3);
-        std::vector<int8_t> step_dx((size_t)N * S2, 0);
-        std::vector<int8_t> step_dy((size_t)N * S2, 0);
+        std::vector<int16_t> step_dx((size_t)N * S2, 0);
+        std::vector<int16_t> step_dy((size_t)N * S2, 0);
 
         #pragma omp for schedule(dynamic, 4)
         for (int s = 0; s < samples; ++s) {
@@ -240,8 +240,8 @@ int main(int argc, char** argv) {
                                 argx.data() + y * S, 1,
                                 S, inv2c, c_quad, vbuf.data(), zbuf.data());
                 }
-                int8_t* dx_row = step_dx.data() + (size_t)t * S2;
-                int8_t* dy_row = step_dy.data() + (size_t)t * S2;
+                int16_t* dx_row = step_dx.data() + (size_t)t * S2;
+                int16_t* dy_row = step_dy.data() + (size_t)t * S2;
                 for (int x = 0; x < S; ++x) {
                     min_conv_1d(dp_tmp.data() + x, S,
                                 dp_nxt.data() + x, S,
@@ -252,9 +252,9 @@ int main(int argc, char** argv) {
                         int nx = argx[ny * S + x];
                         int dx = nx - x;
                         int dy = ny - y;
-                        if (dx < -127 || dx > 127 || dy < -127 || dy > 127) l_chits++;
-                        dx_row[y * S + x] = (int8_t)dx;
-                        dy_row[y * S + x] = (int8_t)dy;
+                        if (dx < -32767 || dx > 32767 || dy < -32767 || dy > 32767) l_chits++;
+                        dx_row[y * S + x] = (int16_t)dx;
+                        dy_row[y * S + x] = (int16_t)dy;
                     }
                 }
                 int ci = h_to_cal[rem];
@@ -342,8 +342,8 @@ int main(int argc, char** argv) {
                                 sProj[hi_rev] = proj;
                             }
                         }
-                        const int8_t* dx_row = step_dx.data() + (size_t)t * S2;
-                        const int8_t* dy_row = step_dy.data() + (size_t)t * S2;
+                        const int16_t* dx_row = step_dx.data() + (size_t)t * S2;
+                        const int16_t* dy_row = step_dy.data() + (size_t)t * S2;
                         for (int k = 0; k < 4; ++k) {
                             if (px[k] <= 2 || px[k] >= S - 3 || py[k] <= 2 || py[k] >= S - 3) l_bhits++;
                             int idx = py[k] * S + px[k];
