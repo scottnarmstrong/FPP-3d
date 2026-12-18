@@ -92,7 +92,7 @@ Twelve parallel Neon investigations in four squads attacking Gap A (positivity /
 | 39 | III (NP/Multi) | Non-Perturbative 2+1D `NP-MASTER + palm.tex` Thm C Closure | [`round5-2d-master-b-palm/39-nonperturbative-2d-master-b-palm.md`](round5-2d-master-b-palm/39-nonperturbative-2d-master-b-palm.md) | Complete |
 | 40 | III (NP/Multi) | 2+1D Multi-Point `MASTER-B_m`, Hadamard Zeros & Angular Tensor Kill | `round5-2d-master-b-palm/40-2d-multipoint-hadamard-skewness.md` | Running |
 | 41 | III (NP/Multi) | 1+1D $M = \infty$ Infinite-Chaos KPZ–BBGKY Closure (Analyticity & Bridge) | `round5-2d-master-b-palm/41-1d-infinite-chaos-bbgky-closure.md` | Running |
-| 42 | IV (Bridge) | Linearizing `palm.tex` Thm C, $c_q$ Gauge Kill & Track 18 ICT Bridge | `round5-2d-master-b-palm/42-palm-linearization-and-ict-bridge.md` | Running |
+| 42 | IV (Bridge) | Linearizing `palm.tex` Thm C, $c_q$ Gauge Kill & Track 18 ICT Bridge | [`round5-2d-master-b-palm/42-palm-linearization-and-ict-bridge.md`](round5-2d-master-b-palm/42-palm-linearization-and-ict-bridge.md) | Complete |
 | 43 | IV (Bridge) | Closing 1+1D Layer 1 $\to$ Layer 2 via Scalar Min-Plus (A1) + Shear (A4) | `round5-2d-master-b-palm/43-1d-layer1-to-layer2-bridge.md` | Running |
 | 44 | IV (Red Team) | Round 5 Adversarial Counterexample Hunter & `palm.tex` Hypothesis Audit | `round5-2d-master-b-palm/44-round5-adversarial-red-team.md` | Running |
 
