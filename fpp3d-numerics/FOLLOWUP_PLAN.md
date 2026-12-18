@@ -48,7 +48,7 @@ Work on branch `fpp3d-numerics-results` (or a new branch off it), keeping the ex
 Create `parabolic_triangles_v2.cpp` (preserving `parabolic_triangles.cpp` for reproducibility) with three clean upgrades:
 
 #### Upgrade A — Exact Self-Calibration (Fixes Bug #1, Zero Extra DP Cost)
-During the forward DP pass `for (int t = 1; t <= N; ++t)` (same `bool add_w = (t < N)` convention, $t-1$ noise layers), accumulate `sum_T[t]` and `sum_T2[t]` for `dp[0][sy[0]*S + sx[0]]` at every step $t \in \{1, \dots, N\}$ (a single scalar read per step!). After the OpenMP loop:
+During the forward DP pass `for (int t = 1; t <= N; ++t)` (same `bool add_w = (t < N)` convention, $t-1$ noise layers), accumulate `sum_T[t]` and `sum_T2[t]` for `dp[0][sy[0]*S + sx[0]]` at every step $t \in \{1, \dots, N\}$ **before** adding `w_layer[t]` (critical: recording *after* `if (add_w) dp += w_layer[t]` adds an un-minimized $N(0,1)$ noise term to $t < N$ while omitting it at $t = N$, inflating $a_{\mathrm{cal}}(t) \to \sqrt{a_{\mathrm{true}}(t)^2 + 1}$ for $t < N$; recording before adding `w_layer[t]` ensures exact $t-1$ noise layers uniformly for all $t \in \{1, \dots, N\}$!). After the OpenMP loop:
 - Compute exact self-calibrated $a_{\mathrm{cal}}(t) := \sqrt{\mathrm{Var}(T_t)}$ for all $t = 2, \dots, N$ (with $a(N) = a_{\mathrm{cal}}(N)$), and the transverse width curve matching `parabolic_area.cpp`:
   $$W_{\mathrm{ref}}(t) := 0.750 \sqrt{t \, a_{\mathrm{cal}}(t)}$$
   *(recall from Track 28 that $W_{\mathrm{mid}}(t)/\sqrt{t\,a(t)} = 0.750 \pm 0.004$ is flat to $0.5\%$ across $t \in [32, 512]$ in this exact model)*.
