@@ -132,14 +132,14 @@ Twelve parallel `Gemini Neon (XHigh)` investigations across four squads building
 | # | Squad | Track | Report | Status |
 |---|---|---|---|---|
 | 54 | I (`Lemma 2D-SSR`) | $2+1\mathrm{D}$ Twin-Peak Gauge Lift & De-Amplituded `4*A1b+4*A2` Prover | `round7-ssr-nhim-and-discreteness/54-2d-twin-peak-and-deamplituded-ssr.md` | Running |
-| 55 | I (`NP-SSR`) | Log-Free & Non-Perturbative `NP-SSR` Prover (Beating `palm.tex` $\log^*$) | `round7-ssr-nhim-and-discreteness/55-log-free-nonperturbative-np-ssr.md` | Running |
-| 56 | I (Gap B) | Gap B Final Geometric Lemma $\mathcal{J}_F$ Prover | `round7-ssr-nhim-and-discreteness/56-gap-b-geometric-lemma-jf.md` | Running |
+| 55 | I (`NP-SSR`) | Log-Free & Non-Perturbative `NP-SSR` Prover (Beating `palm.tex` $\log^*$) | [`round7-ssr-nhim-and-discreteness/55-log-free-nonperturbative-np-ssr.md`](round7-ssr-nhim-and-discreteness/55-log-free-nonperturbative-np-ssr.md) | Complete |
+| 56 | I (Gap B) | Gap B Final Geometric Lemma $\mathcal{J}_F$ Prover | [`round7-ssr-nhim-and-discreteness/56-gap-b-geometric-lemma-jf.md`](round7-ssr-nhim-and-discreteness/56-gap-b-geometric-lemma-jf.md) | Complete |
 | 57 | II (NHIM) | Codimension-1 NHIM Fixed-$\kappa$ Transverse $\gamma = 0$ Mode Prover | [`round7-ssr-nhim-and-discreteness/57-codim1-nhim-fixed-kappa-zero-mode.md`](round7-ssr-nhim-and-discreteness/57-codim1-nhim-fixed-kappa-zero-mode.md) | Complete |
 | 58 | II (NHIM) | Profile-Space `(PALM-FREE-DRIFT)` Contraction & Cone-Telescoping Prover | [`round7-ssr-nhim-and-discreteness/58-palm-free-drift-profile-contraction.md`](round7-ssr-nhim-and-discreteness/58-palm-free-drift-profile-contraction.md) | Complete |
 | 59 | II (`palm.tex`) | `palm.tex` Theorem C Quantitative Stability Modulus Upgrade Prover | [`round7-ssr-nhim-and-discreteness/59-palm-thm-c-stability-modulus-upgrade.md`](round7-ssr-nhim-and-discreteness/59-palm-thm-c-stability-modulus-upgrade.md) | Complete |
 | 60 | III (Discreteness) | $1+1\mathrm{D}$ Non-Integrable Independent-Increments & Height-Flip Portal Prover | [`round7-ssr-nhim-and-discreteness/60-1d-nonintegrable-independent-increments.md`](round7-ssr-nhim-and-discreteness/60-1d-nonintegrable-independent-increments.md) | Complete |
 | 61 | III (Discreteness) | Four-Pillar $2+1\mathrm{D}$ Discreteness & Overdetermined Scaling Identities Prover | [`round7-ssr-nhim-and-discreteness/61-four-pillar-2d-discreteness-identities.md`](round7-ssr-nhim-and-discreteness/61-four-pillar-2d-discreteness-identities.md) | Complete |
 | 62 | III (Bootstrap) | Min-Plus Bootstrap `(A3)`-Sensitive SDP Analyst | `round7-ssr-nhim-and-discreteness/62-min-plus-bootstrap-a3-sdp.md` | Running |
-| 63 | IV (CAP-A) | Architecture A Scale-Monotone Upper-Envelope CAP Analyst | `round7-ssr-nhim-and-discreteness/63-architecture-a-upper-envelope-cap.md` | Running |
+| 63 | IV (CAP-A) | Architecture A Scale-Monotone Upper-Envelope CAP Analyst | [`round7-ssr-nhim-and-discreteness/63-architecture-a-upper-envelope-cap.md`](round7-ssr-nhim-and-discreteness/63-architecture-a-upper-envelope-cap.md) | Complete |
 | 64 | IV (Red Team) | Round 7 Ruthless Red-Team Adversary (Auditing Tracks 48–52 & Squads I–III) | `round7-ssr-nhim-and-discreteness/64-round7-ruthless-red-team.md` | Running |
 | 65 | IV (2D Lab) | $2+1\mathrm{D}$ De-Amplituded `4*A1b+4*A2`, Twin-Peak Split & $\gamma_{\mathrm{ir}}$ Lab | [`round7-ssr-nhim-and-discreteness/65-2d-deamplituded-ssr-and-gamma-ir-lab.md`](round7-ssr-nhim-and-discreteness/65-2d-deamplituded-ssr-and-gamma-ir-lab.md) | Complete |
