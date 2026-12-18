@@ -55,7 +55,7 @@ Nine parallel investigations: one each on Ideas 1–3 and six orthogonal angles 
 | 19 | Idea 1 | 1+1D Non-Integrable Local Bulk Stability & UV Rigidity | `round3-kappa-equality/19-idea1-1d-bulk-stability.md` | Running |
 | 20 | Idea 2 | Pre-Limit Gaussian RG, Virial Identities & Slepian/Polchinski Flow | [`round3-kappa-equality/20-idea2-prelimit-gaussian-rg.md`](round3-kappa-equality/20-idea2-prelimit-gaussian-rg.md) | Complete |
 | 21 | Idea 3 | Dual Peak/Valley Exclusion & Fixed-Point Discreteness | [`round3-kappa-equality/21-idea3-peak-valley-exclusion.md`](round3-kappa-equality/21-idea3-peak-valley-exclusion.md) | Complete |
-| 22 | Idea 4 (1/6) | Finite-Width $M$-Port Min-Plus RG Contraction Lab | `round3-kappa-equality/22-idea4-finite-width-strip-contraction.md` | Running |
+| 22 | Idea 4 (1/6) | Finite-Width $M$-Port Min-Plus RG Contraction Lab | [`round3-kappa-equality/22-idea4-finite-width-strip-contraction.md`](round3-kappa-equality/22-idea4-finite-width-strip-contraction.md) | Complete |
 | 23 | Idea 4 (2/6) | Coalesced-Tree Finite-Rank Bottleneck Truncation | [`round3-kappa-equality/23-idea4-coalesced-tree-truncation.md`](round3-kappa-equality/23-idea4-coalesced-tree-truncation.md) | Complete |
 | 24 | Idea 4 (3/6) | Multiscale Spatial Block-Coupling & Bulk-Dipped Upper-Orthant Operator | [`round3-kappa-equality/24-idea4-multiscale-block-coupling.md`](round3-kappa-equality/24-idea4-multiscale-block-coupling.md) | Complete |
 | 25 | Idea 4 (4/6) | Nussbaum Quasi-Compactness & Essential Spectrum on $\mathcal{B}_w^{\mathrm{trop}}$ | [`round3-kappa-equality/25-idea4-nussbaum-quasi-compactness.md`](round3-kappa-equality/25-idea4-nussbaum-quasi-compactness.md) | Complete |
