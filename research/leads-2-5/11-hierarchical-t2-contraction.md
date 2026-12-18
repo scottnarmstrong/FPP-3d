@@ -2,7 +2,7 @@
 
 **Target:** Lead 2 — Rigorous local and global contraction analysis of the hierarchical diamond-lattice zero-temperature RG operator $T_b$ ($L = \min_{i=1}^b (X_i + Y_i)$, rescaled to zero mean and either unit variance [S-norm] or fixed saving $G(Q) = g_*$ [G-norm]) in left-tail-weighted CDF-$L^1$ metrics $d_w(Q_1, Q_2) = \int_{\mathbb{R}} |F_{Q_1}(x) - F_{Q_2}(x)|\,w(x)\,dx$.
 
-All scripts ran strictly single-core (`OMP/OPENBLAS/MKL=1`, `nice -n 19`, $<10$s/run) in `/home/scott/.gemini/antigravity-cli/brain/dcf9daad-9541-4a38-808c-3472003b6671/scratch/`.
+All scripts ran strictly single-core (`OMP/OPENBLAS/MKL=1`, `nice -n 19`, $<10$s/run) in `(subagent scratch archive)`.
 
 ---
 
@@ -199,4 +199,4 @@ $$\frac{\Delta\mu}{\sigma_2} = -\int_{\mathbb{R}} \Delta_{\mathrm{bare}}(x)\, dx
 
 1. **First rigorous contraction mechanism for a zero-temperature min-plus RG fixed point:** Even with non-normal inward tail transport, $\chi_* < 1/2$, and complex eigenvalues of $DT_b|_{Q_*}$, a **local Banach contraction in a dipped, left-tail-weighted CDF-$L^1(w)$ norm** is completely rigorous (and explicitly certifiable to $\le 0.8719$ at $b=2$) — and pairs directly with Track 03's **ICT Local Weakened Theorem 1.2**!
 2. **Sharp warning against chasing global $d_w$ contraction:** Even on pure black noise (the 1D hierarchical diamond lattice, zero spatial coupling!), global contraction in ANY left-tail-weighted $d_w$ is **impossible** once $r(Q) < 1$ (or $\sigma_L(Q) < (2b)^{1/(p+1)}$). Any continuum 2+1D lift must therefore target **local contraction on a basin around a candidate fixed point $K$** (where $r(Q) \approx 2^\chi > 1$ is bounded away from $1$), using **polynomial** lower-tail weights past $p_c(d,\chi) = \frac{d}{2} + \frac{1+d/2}{\chi}$ (rather than exponential weights, to avoid quadratic double-reward blowup) together with **G-normalization** (whose scale functional $\psi_G - 2$ is $L^\infty$-bounded!).
-3. **Scripts saved for reproducibility:** `rg_core.py`, `track11_linear_audit.py`, `track11_opt_weights2.py`, `track11_weights_and_large_b.py`, `track11_global_attacks.py`, `track11_clean_certificate.py`, `track11_rigorous_proof_engine.py`, `track11_final_verify.py`, `track11_b4_and_basin.py`, `track11_b4_cert.py` in `/home/scott/.gemini/antigravity-cli/brain/dcf9daad-9541-4a38-808c-3472003b6671/scratch/`.
+3. **Scripts saved for reproducibility:** `rg_core.py`, `track11_linear_audit.py`, `track11_opt_weights2.py`, `track11_weights_and_large_b.py`, `track11_global_attacks.py`, `track11_clean_certificate.py`, `track11_rigorous_proof_engine.py`, `track11_final_verify.py`, `track11_b4_and_basin.py`, `track11_b4_cert.py` in `(subagent scratch archive)`.

@@ -16,7 +16,7 @@ Specifically:
 
 ### 1.1 Experimental Setup, Fixed-Point Reference $Q_*$, and Statistical Controls
 
-All scripts ran strictly single-core (`OMP/OPENBLAS/MKL=1`, `nice -n 19`) in `/home/scott/.gemini/antigravity-cli/brain/32adc116-8f93-4b1f-a514-53b6c0d9b77f/scratch/`:
+All scripts ran strictly single-core (`OMP/OPENBLAS/MKL=1`, `nice -n 19`) in `(subagent scratch archive)`:
 - `build_qstar_ref.py`, `metrics_lib.py`, `run_b1_battery_a.py`, `run_b1_battery_b1.py`, `run_b1_battery_b2.py`, `test_dwhite_surgical.py`, `test_zero_range_surgical.py`, `test_dwhite_savg.py`.
 
 **Continuum Directed Landscape reference $Q_*$ (`qstar_ref.npz`):** Built from $N = 12{,}000$ zero-wraparound continuum polymers ($c = 0.16, M = 256, R = 12, t = 64$, `wrap = 0.00000`). Verified against exact Tracy–Widom GUE ($-\mathrm{TW}_2$) and GOE ($-\mathrm{TW}_1$) invariants and $t=32 \to 64$ stability:
