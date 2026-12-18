@@ -103,5 +103,5 @@ Three parallel Neon investigations directly attacking $\mathbb{E}[\min(b_1 b_2, 
 | # | Track | Report | Status |
 |---|---|---|---|
 | 45 | Dyadic Shell Factorization, BK–Reimer & `braids.tex` Surgery Upgrade | `round5b-chi-below-quarter/45-triangles-eq311-dyadic-bk.md` | Running |
-| 46 | Exact $2 \times 2$ Cross-Difference Matrix, Co-Area & Tilt/Noise-Stability | `round5b-chi-below-quarter/46-triangles-eq311-matrix-coarea.md` | Running |
+| 46 | Exact $2 \times 2$ Cross-Difference Matrix, Co-Area & Tilt/Noise-Stability | [`round5b-chi-below-quarter/46-triangles-eq311-matrix-coarea.md`](round5b-chi-below-quarter/46-triangles-eq311-matrix-coarea.md) | Complete |
 | 47 | 1+1D/Riesz Filters, Hierarchical $T_4$ Blueprint & Single-Transposition Lab | `round5b-chi-below-quarter/47-triangles-eq311-filters-and-lab.md` | Running |
