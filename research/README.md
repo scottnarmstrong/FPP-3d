@@ -15,7 +15,7 @@ Ten parallel investigations into whether a monotone Lyapunov functional $F$ exis
 | 01 | Geometric & Tropical RG | [`lyapunov/01-geometric-tropical-rg.md`](lyapunov/01-geometric-tropical-rg.md) | Complete |
 | 02 | Entropy, Thermodynamics & Optimal Transport | [`lyapunov/02-entropy-optimal-transport.md`](lyapunov/02-entropy-optimal-transport.md) | Complete |
 | 03 | Ergodic Optimization & Dynamical Systems | [`lyapunov/03-ergodic-optimization-dynamical-systems.md`](lyapunov/03-ergodic-optimization-dynamical-systems.md) | Complete |
-| 04 | Tropical Algebra & Max-Plus | `lyapunov/04-tropical-algebra-max-plus.md` | Running |
+| 04 | Tropical Algebra & Max-Plus | [`lyapunov/04-tropical-algebra-max-plus.md`](lyapunov/04-tropical-algebra-max-plus.md) | Complete |
 | 05 | Reflection Positivity & Hilbert Semigroup | `lyapunov/05-reflection-positivity-hilbert.md` | Running |
 | 06 | Non-Equilibrium FDT & FRG | [`lyapunov/06-nonequilibrium-fdt-frg.md`](lyapunov/06-nonequilibrium-fdt-frg.md) | Complete |
 | 07 | Stochastic Order & FKG/BK | [`lyapunov/07-stochastic-order-fkg-bk.md`](lyapunov/07-stochastic-order-fkg-bk.md) | Complete |
