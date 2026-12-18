@@ -49,8 +49,8 @@ For $N = 1/h$ time slabs $\mathcal{F}_i = \sigma(D_{(i-1)h, ih})$, let $W_1(h) :
 ## 2. Refuted Candidates (Explicit Counterexamples & Numerical Verification)
 
 Scripts written and run (`< 2s` each):
-- `/home/scott/.gemini/antigravity-cli/brain/61d8a9ad-89ba-4e0d-b202-8db7f2cd62eb/scratch/test_ps.py` (exact FFT Perlsman–Schwartz for $b=2,4$ across 10 initial laws: Gaussian, Uniform, $\pm$Exp, Laplace, Bimodal, $\pm$Gamma(0.5), $\pm$Weibull(3))
-- `/home/scott/.gemini/antigravity-cli/brain/61d8a9ad-89ba-4e0d-b202-8db7f2cd62eb/scratch/test_spatial_and_scalar.py` (scalar min-convolution + 1+1D spatial sheet $K(x,y)$ & midpoint $Z_*$)
+- `(subagent scratch archive)` (exact FFT Perlsman–Schwartz for $b=2,4$ across 10 initial laws: Gaussian, Uniform, $\pm$Exp, Laplace, Bimodal, $\pm$Gamma(0.5), $\pm$Weibull(3))
+- `(subagent scratch archive)` (scalar min-convolution + 1+1D spatial sheet $K(x,y)$ & midpoint $Z_*$)
 
 ### (i) Refuted on Scalar Min-Convolution ($X \mapsto \min(X_1, X_2)$ rescaled)
 All $X \ge 0$ with $f(0+) > 0$ converge to $\mathrm{Exp}(1)$ ($\mathrm{CV}^2 = 1$, $\mathrm{Gini} = 0.5$, $B/m_1 = 1.5$, $m_{\min}/m_1 = 0.5$), yet:

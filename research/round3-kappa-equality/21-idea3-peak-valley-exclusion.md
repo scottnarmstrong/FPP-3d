@@ -1,6 +1,6 @@
 # Track 21 Report (Round 3 — Idea 3): Dual Peak/Valley Turning Exclusion & Discreteness of Fixed-Point Exponents Inside $\mathcal{R}_{\mathrm{black}}$
 
-*(Verification scripts saved in `/home/scott/.gemini/antigravity-cli/brain/181e8139-8821-40d7-b14f-c467eef8b2db/scratch/`; zero files in `FPP-3d/` modified.)*
+*(Verification scripts saved in `(subagent scratch archive)`; zero files in `FPP-3d/` modified.)*
 
 ---
 

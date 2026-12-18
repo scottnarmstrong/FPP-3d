@@ -1,6 +1,6 @@
 # Track 24 Report (Round 3 — Idea 4, Angle 3 of 6): Multiscale Spatial Block-Coupling, Pin/Bottleneck Regeneration & Bulk-Dipped Functional Upper-Orthant Contraction in $D_\eta^{\mathrm{trop}}$
 
-*(Saved copy & scratch scripts in `/home/scott/.gemini/antigravity-cli/brain/47184a98-5902-4479-9407-c136bbaef0a0/scratch/`; zero files in `FPP-3d/` modified. All Python experiments ran strictly single-core with `OMP/OPENBLAS/MKL=1`, `nice -n 19`, $< 2\mathrm{s}$/run.)*
+*(Saved copy & scratch scripts in `(subagent scratch archive)`; zero files in `FPP-3d/` modified. All Python experiments ran strictly single-core with `OMP/OPENBLAS/MKL=1`, `nice -n 19`, $< 2\mathrm{s}$/run.)*
 
 ---
 
@@ -244,4 +244,4 @@ After the dual exponential norm (1.2) reduces the problem to the **compact energ
 - One **cannot** bound the bulk copula block $K_{22}$ by entrywise modulus / triangle inequality (rank-2 $\Pi_G$ subtracts zero on copula modes, and bulk coalescence amplifies $D_{\mathrm{eff}}$ by $r_*^2 2^{d_\perp\xi} > 2$);
 - One **cannot** bypass distributional convolution cancellation via pathwise product couplings (blocked unconditionally by Theorem 2 even in 1D $T_2$).
 
-**Scratch files for reproducibility:** `/home/scott/.gemini/antigravity-cli/brain/47184a98-5902-4479-9407-c136bbaef0a0/scratch/`: `test1_kantorovich_vs_cdf.py`, `test1b_multistep_prod_coupling.py`, `test1c_tripole_kant.py`, `test2_spatial_zr_and_coal.py`, `test2b_spatial_kernel.py`, `test2c_unbiased_spatial_kernel.py`, `test3_bulk_dip_on_spatial_1d.py`, `test4_full_line_marginal_block.py`.
+**Scratch files for reproducibility:** `(subagent scratch archive)`: `test1_kantorovich_vs_cdf.py`, `test1b_multistep_prod_coupling.py`, `test1c_tripole_kant.py`, `test2_spatial_zr_and_coal.py`, `test2b_spatial_kernel.py`, `test2c_unbiased_spatial_kernel.py`, `test3_bulk_dip_on_spatial_1d.py`, `test4_full_line_marginal_block.py`.

@@ -1,6 +1,6 @@
 # Track 23 Report (Round 3 — Idea 4, Angle 2 of 6): Coalesced-Tree / Finite-Rank Bottleneck Truncation $\mathcal{T}_N$ of Continuum Min-Plus Doubling $T$
 
-*(Verification script: `/home/scott/.gemini/antigravity-cli/brain/5dd86de7-775c-4896-98f6-f27cf0059653/scratch/audit_truncation.py`, strictly single-core, 13.15s; zero files in `FPP-3d/` modified.)*
+*(Verification script: `(subagent scratch archive)`, strictly single-core, 13.15s; zero files in `FPP-3d/` modified.)*
 
 ---
 

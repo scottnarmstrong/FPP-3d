@@ -74,7 +74,7 @@ Key specializations (all verified analytically at small $t$ and numerically to $
 
 Note a useful exact finite-$\Delta t$ feature: on *any* fixed spatial grid $x_j = j\Delta x$ with $N$ steps of size $\Delta t$, varying $\sigma$ does not rescale space, so $D^{(\sigma, \Delta t)}_{0,N}(0,0) \stackrel{d}{=} \sigma^{2/3} D^{(1, \Delta t\,\sigma^{2/3})}_{0,N}(0,0)$ holds **with zero spatial discretization error**, giving an exact finite-$\Delta t$ virial identity for $\partial_{\log \Delta t}|_N$ that converges to $\partial_{\log t}$ as $\Delta t \to 0$ (provided velocity resolution $\Delta x / \Delta t \lesssim 0.3$ avoids lattice pinning).
 
-All scripts ran strictly single-core (`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 19`, each `< 6.1s`) in `/home/scott/.gemini/antigravity-cli/brain/8cea3156-82b4-4e6e-b79a-1a41bfd55894/scratch/`:
+All scripts ran strictly single-core (`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 19`, each `< 6.1s`) in `(subagent scratch archive)`:
 
 1. **Exact Finite-$\Delta t$ Cumulants $k = 1,2,3,4$ + $\Delta_t(x)$ + $\delta m(t)$** (`verify_all_track20.py`, $t = 4.0$, $N = 16$, $\Delta t = 0.25$, $\Delta x = 0.10$, CRN $\varepsilon = 10^{-4}$, $n = 2500$):
    - Point-to-point ($D_{0,t}(0,0)$):

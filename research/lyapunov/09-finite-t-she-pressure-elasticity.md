@@ -30,7 +30,7 @@ Any smooth scalar functional $F$ monotone on a neighborhood of an interior fixed
 
 ## 2. Refuted Candidates (Analytic + Numerical Counterexamples)
 
-Verified via exact FFT hierarchical diamond lattice ($b=2,4$, zero-ringing wide grid) and Monte Carlo 1+1D discrete LPP (scripts in `/home/scott/.gemini/antigravity-cli/brain/555254df-3fd7-4c38-a05f-b5a3483eb5d6/scratch/screen_hierarchical.py`, `screen_part2.py`, `screen_deep.py`, `screen_residuals.py`; all run in `< 1s`).
+Verified via exact FFT hierarchical diamond lattice ($b=2,4$, zero-ringing wide grid) and Monte Carlo 1+1D discrete LPP (scripts in `(subagent scratch archive)`, `screen_part2.py`, `screen_deep.py`, `screen_residuals.py`; all run in `< 1s`).
 
 1. **1-step CGF elasticities $E_{\widehat{\Lambda}_Q}(\lambda), \mathcal{R}_{\mathrm{el}}_{\widehat{\Lambda}_Q}(\lambda)$ and dual $E_{I_Q}(x)$ (sup, inf, osc):**
    - Uncentered $\Lambda_Q(\lambda)$ has a pole in $E_{\Lambda_Q}$ at the unique zero $\lambda_* > 0$ ($\Lambda_Q'(0) = -m_Q(1) < 0$).

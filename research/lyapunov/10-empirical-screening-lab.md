@@ -1,6 +1,6 @@
 # Empirical Screening & Counterexample-Hunter Lab — Final Report
 
-All scripts ran strictly single-core (`OMP/OPENBLAS/MKL=1`, `nice -n 19`, low RAM) in `/home/scott/.gemini/antigravity-cli/brain/173dd237-a139-4317-ba5a-ac7aafcafbdf/scratch/lyapunov_lab/`.
+All scripts ran strictly single-core (`OMP/OPENBLAS/MKL=1`, `nice -n 19`, low RAM) in `(subagent scratch archive)`.
 
 ## Executive Headline
 

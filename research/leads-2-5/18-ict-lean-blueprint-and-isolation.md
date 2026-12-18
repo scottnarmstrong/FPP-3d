@@ -1,6 +1,6 @@
 # Track 18 (Lead 5): Lean 4 Formalization Blueprint for ICT & Peak/Valley Theorems + The Uniform-$\psi_1$ Weak-vs-Weighted Topology Bridge & Local Isolation Collapse
 
-*(Saved copy: `/home/scott/.gemini/antigravity-cli/brain/218cc823-b33b-44d2-9bc5-aecdb8b5651b/scratch/track18-lean-ict-local-isolation.md`; zero files in `FPP-3d/` modified.)*
+*(Saved copy: `(subagent scratch archive)`; zero files in `FPP-3d/` modified.)*
 
 ## Executive Summary of Key Technical Discoveries
 
