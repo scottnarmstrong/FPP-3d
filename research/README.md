@@ -109,3 +109,16 @@ Three parallel Neon investigations directly attacking $\mathbb{E}[\min(b_1 b_2, 
 | 45 | Dyadic Shell Factorization, BK–Reimer & `braids.tex` Surgery Upgrade | [`round5b-chi-below-quarter/45-triangles-eq311-dyadic-bk.md`](round5b-chi-below-quarter/45-triangles-eq311-dyadic-bk.md) | Complete |
 | 46 | Exact $2 \times 2$ Cross-Difference Matrix, Co-Area & Tilt/Noise-Stability | [`round5b-chi-below-quarter/46-triangles-eq311-matrix-coarea.md`](round5b-chi-below-quarter/46-triangles-eq311-matrix-coarea.md) | Complete |
 | 47 | 1+1D/Riesz Filters, Hierarchical $T_4$ Blueprint & Single-Transposition Lab | [`round5b-chi-below-quarter/47-triangles-eq311-filters-and-lab.md`](round5b-chi-below-quarter/47-triangles-eq311-filters-and-lab.md) | Complete |
+
+## Round 6: 6-Agent Assault on 2+1D Single-Slab Resampling, `Lemma SSR` & $\gamma = 0$ Discreteness (`round6-ssr-and-discreteness/`)
+
+Six parallel Neon-XHigh investigations (two on each of the three sharpest post-Round-5 targets): lifting Track 41's `(GOLDEN-TELESCOPE)` + Single-Slab Resampling to $2+1\mathrm{D}$, attacking `Lemma SSR` ($1+1\mathrm{D}$ Brownian-Gibbs & purely non-integrable), and attacking Hidden Gap 3 ($\gamma = 0$ continuum discreteness $\{P_\kappa\}$ vs. NHIM / asymptotic-phase / pre-limit global constraints).
+
+| # | Target | Track | Report | Status |
+|---|---|---|---|---|
+| 48 | Target 1 (1/2) | $2+1\mathrm{D}$ `(GOLDEN-TELESCOPE)` & Single-Slab Resampling Closure | `round6-ssr-and-discreteness/48-2d-golden-telescope-resampling.md` | Running |
+| 49 | Target 1 (2/2) | Non-Perturbative Lindeberg Single-Slab & $2+1\mathrm{D}$ `Lemma 2D-SSR` Empirical Lab | `round6-ssr-and-discreteness/49-2d-nonperturbative-ssr-and-lab.md` | Running |
+| 50 | Target 2 (1/2) | $1+1\mathrm{D}$ `Lemma SSR` via Brownian Gibbs & Exact Reflection Cancellation | `round6-ssr-and-discreteness/50-1d-lemma-ssr-brownian-gibbs.md` | Running |
+| 51 | Target 2 (2/2) | Non-Integrable `Lemma SSR` via Legendre Convexity, Adjoint & Geodesic Overlap | `round6-ssr-and-discreteness/51-nonintegrable-ssr-and-adjoint.md` | Running |
+| 52 | Target 3 (1/2) | Two-Fixed-Point Coupling, NHIM Asymptotic Phase & $\gamma = 0$ Discreteness | `round6-ssr-and-discreteness/52-two-fixed-point-coupling-discreteness.md` | Running |
+| 53 | Target 3 (2/2) | Global Pre-Limit RG, Continuum-Obstruction & Slow-Drift Red-Team | `round6-ssr-and-discreteness/53-prelimit-rg-and-continuum-obstructions.md` | Running |
