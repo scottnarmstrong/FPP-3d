@@ -194,4 +194,25 @@ where $b_\pi = \min(1, (g_\pi)_+/a(r))$ are the clipped transposition/3-cycle ma
 4. **Add Track 15's conditional 3rd-path survival $p_3/p_2$** (already computable from the existing `area` CSVs: $p_3/p_2 \sim h^{0.45} \approx q^{1.86}$) and $p_{\mathrm{surv}}$ only if pursuing the `Area.md` unsigned geodesic proof.
 
 ---
-*Forensic scripts & full tabular outputs archived in the Track 28 analysis log (`forensic_audit.py`, `forensic_deep2.py`, `forensic_deep3.py`, `forensic_deep4.py`, `check_stars_mechanism.py`).*
+
+## 6. Follow-Up v2 Addendum (`fpp3d-numerics-results`, Commit `3817493`)
+
+All follow-up runs specified in [`../fpp3d-numerics/FOLLOWUP_PLAN.md`](../fpp3d-numerics/FOLLOWUP_PLAN.md) (`parabolic_triangles_v2.cpp` with exact self-calibration before `w_layer`, `analyze_v2.py`, wide $N = 128, 256, 512$, `d_src = 11`, coupled narrow $N = 128, 256$, and 3000-sample `area_N1024_s3000.csv`) completed on the M5 Max and were pushed to branch `fpp3d-numerics-results` at commit `3817493`. Combined with Round 5B's three analytical attacks ([`round5b-chi-below-quarter/00-SYNTHESIS.md`](round5b-chi-below-quarter/00-SYNTHESIS.md)), they cleanly close the empirical chapter on $\chi < 1/4$:
+
+1. **Wide ($\theta = 0$) Eq. (3.11) Clears $j_{\mathrm{vol}} > 3$ at $N = 512$ and Saturates Theorem A:**
+   - On $\rho \in [0.10, 0.70]$, $j_{\mathrm{vol}}$ rises monotonically across $N$: `2.47 ± 0.19` ($N=128$) $\to$ `2.83 ± 0.14` ($N=256$; `3.00 ± 0.06` at `d_src = 11`) $\to$ **`3.06 ± 0.03`** ($N=512$, local doubling slopes `3.03, 3.10, 3.05`), even though the small-$r_{\mathrm{eff}}$ UV transient ($\alpha_{\mathrm{true}} = 0.424$ vs continuum $0.389$) biases $j_{\mathrm{vol}}$ slightly low.
+   - $j_{\mathrm{prob}}$ stays flat at `2.21–2.32`, confirming Round 5B's verdict that pure disjointness never reaches $3$ and conditional gap collapse provides the lift.
+   - Calibration-free $\mathbb{E}[Q_{\mathrm{unclip}}]/(a(N)^2 \rho^2)$ is **dead flat at `0.285 ± 0.01`** across a full decade of $\rho \in [0.24, 1.92]$ at $N = 512$ (`ry = 4..32`); the apparent $s_{\mathrm{vu}} = 2.21 > 2$ in `SUMMARY_v2.md` comes purely from a small-lattice dip at `ry = 1..3` (`r_eff = 6..34`: `0.201 -> 0.234 -> 0.280`) before locking onto the exact Theorem A plateau.
+
+2. **Coupled Narrow ($\theta = 1$, `d_src = ry`) Also Saturates Theorem A ($j_{\max} = 2/\chi \approx 8.286$):**
+   - Calibration-free $\mathbb{E}[Q_{\mathrm{unclip}}^{\mathrm{narrow}}]/(a(N)^2 \rho^4)$ is **dead flat at `0.066 ± 0.004`** across both $N = 128$ (`0.0648 -> 0.0691 -> 0.0663 -> 0.0683 -> 0.0722`) and $N = 256$ (`0.0655 -> 0.0675 -> 0.0597 -> 0.0639 -> 0.0664`), confirming $\mathbb{E}[Q_{\mathrm{vol}}^{\mathrm{narrow}}] \asymp (r/N)^2 = q^{2/\chi}$ (the same $3.4\%$ relative margin above $8$ as wide has above $3$).
+   - The raw $j_{\mathrm{vol}} = 6.8\text{--}7.6$ reported in `SUMMARY_v2.md` is purely the small-$r_{\mathrm{eff}}$ calibration denominator: the calibration-free slope vs $\rho$ is `3.2–3.5` (matching continuum $2/\xi = 3.222$), depressed when divided by UV-inflated $\alpha_{\mathrm{loc}} = 0.42\text{--}0.45$ (`3.22/0.435 ≈ 7.4` vs continuum `3.22/0.389 = 8.28`).
+
+3. **`Area.md` at $N = 1024$ (3000 samples) Re-Opens Weak 3-Path Braiding ($\gamma_{\mathrm{braid}} \approx 0.075$):**
+   - While signed area $\mathbb{E}[A_h]/((h/N)^2 A_0)$ remains flat at `1.00`, the unsigned/signed braiding ratio $\mathbb{E}[|A_h|]/\mathbb{E}[A_h] = (1 + A_-/A_+)/(1 - A_-/A_+)$ collapses cleanly across $N = 256, 512, 1024$ at $r_0/W(N) \approx 0.90$ and climbs monotonically every doubling from `1.081` ($h/N = 1/2$, $p_{\mathrm{neg}}/p_3 = 0.100$) to `1.490` ($h/N = 1/64$, $p_{\mathrm{neg}}/p_3 = 0.240$, $A_-/A_+ = 0.197$), giving $\gamma_{\mathrm{braid}} \approx 0.07\text{--}0.08$ (with only $h = 8$ pausing at `1.469` inside statistical error).
+   - Under the exact identity $\chi + \beta_3 + \gamma_{\mathrm{braid}} = 1$, this explains why `Area.md`'s 3-path survival exponent at $N = 1024$ drops to $\beta_3/\chi \approx 2.69\text{--}2.89 < 3$: `Area.md` splits $1 - \chi$ between 3-path non-coalescence ($\beta_3$) and 3-path orientation braiding ($\gamma_{\mathrm{braid}}$), whereas positive-orientation `triangles.tex` wide Eq. (3.11) saturates the full $1 - \chi$ ($j_{\mathrm{vol}} \to 3.143$).
+
+4. **Status of the $\chi < 1/4$ Campaign:** Both the empirical testing and the soft analytical avenue (`triangles.tex` / `Area.md` / `stars.tex`) are **functionally closed** (see [`round5b-chi-below-quarter/00-SYNTHESIS.md`](round5b-chi-below-quarter/00-SYNTHESIS.md)). No further `parabolic_triangles` or `parabolic_area` runs are needed; any future proof of $\chi < 1/4$ requires either an analytic upper-comparison to a correlated finite-port RG cascade (with CAP certification of $r_* < 2^{1/4}$) or a min-plus bootstrap SDP quantitatively encoding transverse short-range spatial independence `(A3)`.
+
+---
+*Forensic scripts & full tabular outputs archived in the Track 28 analysis log (`forensic_audit.py`, `forensic_deep2.py`, `forensic_deep3.py`, `forensic_deep4.py`, `check_stars_mechanism.py`), supplemented by the `3817493` v2 forensic readout.*
