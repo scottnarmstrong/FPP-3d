@@ -117,7 +117,7 @@ Six parallel Neon-XHigh investigations (two on each of the three sharpest post-R
 | # | Target | Track | Report | Status |
 |---|---|---|---|---|
 | 48 | Target 1 (1/2) | $2+1\mathrm{D}$ `(GOLDEN-TELESCOPE)` & Single-Slab Resampling Closure | [`round6-ssr-and-discreteness/48-2d-golden-telescope-resampling.md`](round6-ssr-and-discreteness/48-2d-golden-telescope-resampling.md) | Complete |
-| 49 | Target 1 (2/2) | Non-Perturbative Lindeberg Single-Slab & $2+1\mathrm{D}$ `Lemma 2D-SSR` Empirical Lab | `round6-ssr-and-discreteness/49-2d-nonperturbative-ssr-and-lab.md` | Running |
+| 49 | Target 1 (2/2) | Non-Perturbative Lindeberg Single-Slab & $2+1\mathrm{D}$ `Lemma 2D-SSR` Empirical Lab | [`round6-ssr-and-discreteness/49-2d-nonperturbative-ssr-and-lab.md`](round6-ssr-and-discreteness/49-2d-nonperturbative-ssr-and-lab.md) | Complete |
 | 50 | Target 2 (1/2) | $1+1\mathrm{D}$ `Lemma SSR` via Brownian Gibbs & Exact Reflection Cancellation | `round6-ssr-and-discreteness/50-1d-lemma-ssr-brownian-gibbs.md` | Running |
 | 51 | Target 2 (2/2) | Non-Integrable `Lemma SSR` via Legendre Convexity, Adjoint & Geodesic Overlap | `round6-ssr-and-discreteness/51-nonintegrable-ssr-and-adjoint.md` | Running |
 | 52 | Target 3 (1/2) | Two-Fixed-Point Coupling, NHIM Asymptotic Phase & $\gamma = 0$ Discreteness | [`round6-ssr-and-discreteness/52-two-fixed-point-coupling-discreteness.md`](round6-ssr-and-discreteness/52-two-fixed-point-coupling-discreteness.md) | Complete |
