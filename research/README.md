@@ -81,6 +81,8 @@ Four parallel deep attacks closing the exact open gaps of Track 19 (Stationary-E
 
 Twelve parallel Neon investigations in four squads attacking Gap A (positivity / relative entropy / FKG / CGF–Palm / multipoint Hadamard / $M = \infty$ BBGKY), Gap B ($\Delta_{\min}^{\mathrm{ti}}(\mu_*)$ & direct `(B3-tail)` bounds + 2D lab), non-perturbative `NP-MASTER + palm.tex` closure, and structural/adversarial bridges.
 
+- **Master Synthesis:** [`round5-2d-master-b-palm/00-SYNTHESIS.md`](round5-2d-master-b-palm/00-SYNTHESIS.md)
+
 | # | Squad | Track | Report | Status |
 |---|---|---|---|---|
 | 33 | I (Gap A) | Relative Entropy, $\chi^2$ & Two-Block Mutual Information Closure | [`round5-2d-master-b-palm/33-relative-entropy-mutual-info-closure.md`](round5-2d-master-b-palm/33-relative-entropy-mutual-info-closure.md) | Complete |
@@ -91,7 +93,7 @@ Twelve parallel Neon investigations in four squads attacking Gap A (positivity /
 | 38 | II (Gap B) | 2+1D Periodic Torus Empirical Lab ($\Delta_{\min}^{\mathrm{ti}}$ & 3-Pt Skewness) | [`round5-2d-master-b-palm/38-2d-tilt-dim-and-skewness-lab.md`](round5-2d-master-b-palm/38-2d-tilt-dim-and-skewness-lab.md) | Complete |
 | 39 | III (NP/Multi) | Non-Perturbative 2+1D `NP-MASTER + palm.tex` Thm C Closure | [`round5-2d-master-b-palm/39-nonperturbative-2d-master-b-palm.md`](round5-2d-master-b-palm/39-nonperturbative-2d-master-b-palm.md) | Complete |
 | 40 | III (NP/Multi) | 2+1D Multi-Point `MASTER-B_m`, Hadamard Zeros & Angular Tensor Kill | [`round5-2d-master-b-palm/40-2d-multipoint-hadamard-skewness.md`](round5-2d-master-b-palm/40-2d-multipoint-hadamard-skewness.md) | Complete |
-| 41 | III (NP/Multi) | 1+1D $M = \infty$ Infinite-Chaos KPZ–BBGKY Closure (Analyticity & Bridge) | `round5-2d-master-b-palm/41-1d-infinite-chaos-bbgky-closure.md` | Running |
+| 41 | III (NP/Multi) | 1+1D $M = \infty$ Infinite-Chaos KPZ–BBGKY Closure (Analyticity & Bridge) | [`round5-2d-master-b-palm/41-1d-infinite-chaos-bbgky-closure.md`](round5-2d-master-b-palm/41-1d-infinite-chaos-bbgky-closure.md) | Complete |
 | 42 | IV (Bridge) | Linearizing `palm.tex` Thm C, $c_q$ Gauge Kill & Track 18 ICT Bridge | [`round5-2d-master-b-palm/42-palm-linearization-and-ict-bridge.md`](round5-2d-master-b-palm/42-palm-linearization-and-ict-bridge.md) | Complete |
 | 43 | IV (Bridge) | Closing 1+1D Layer 1 $\to$ Layer 2 via Scalar Min-Plus (A1) + Shear (A4) | [`round5-2d-master-b-palm/43-1d-layer1-to-layer2-bridge.md`](round5-2d-master-b-palm/43-1d-layer1-to-layer2-bridge.md) | Complete |
 | 44 | IV (Red Team) | Round 5 Adversarial Counterexample Hunter & `palm.tex` Hypothesis Audit | [`round5-2d-master-b-palm/44-round5-adversarial-red-team.md`](round5-2d-master-b-palm/44-round5-adversarial-red-team.md) | Complete |
