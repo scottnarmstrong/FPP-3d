@@ -1,12 +1,12 @@
 # Research Memos
 
-Working notes and subagent research reports investigating 3D FPP scaling exponents, min-plus doubling Lyapunov functionals, and related RG methods.
+Working notes and subagent research reports investigating 3D FPP scaling exponents, min-plus doubling Lyapunov functionals, local contraction, pure-black-noise rigidity, and exact coboundaries.
 
 ## Ising CFT Simplification Audit
 
 - [`ising-cft-2612-02399v2-simplification.md`](ising-cft-2612-02399v2-simplification.md) — Dependency-graph audit, referee hotspot check, and simplification analysis of `hexagon:2612.02399v2` (*Construction of the three-dimensional Ising conformal field theory*).
 
-## Min-Plus Doubling Lyapunov-Functional Campaign (`lyapunov/`)
+## Round 1: Min-Plus Doubling Lyapunov-Functional Campaign (`lyapunov/`)
 
 Ten parallel investigations into whether a monotone Lyapunov functional $F$ exists for the min-plus doubling operator $T$ on the compact space $\mathcal{R}$ of reachable unit-normalized directed cost sheets (see [`../lean/docs/Orbit.md`](../lean/docs/Orbit.md)), and what sharp obstructions or weakened alternatives survive.
 
@@ -27,7 +27,9 @@ Ten parallel investigations into whether a monotone Lyapunov functional $F$ exis
 
 ## Round 2: Attacking Leads 2–5 (`leads-2-5/`)
 
-Eight parallel follow-up investigations pursuing the four sharpest leads from Round 1: weighted lower-tail $L^1$ contraction ($d_{p,s}$), pure-black-noise homoclinic rigidity, new exact coboundaries ($p_{\mathrm{surv}}, p_{\mathrm{mid}}, \mathcal{I}_\Phi, \Lambda$), and ICT / measurable-monotonicity / local-isolation reductions.
+Eight parallel follow-up investigations pursuing the four sharpest analytical leads from Round 1: weighted lower-tail $L^1$ contraction ($d_{p,s}$ and exponential $d_\eta$), pure-black-noise homoclinic rigidity, new exact coboundaries ($p_{\mathrm{surv}}, p_{\mathrm{mid}}, \mathcal{I}_\Phi, \Lambda, \Psi_{\mathrm{inc}}$), and ICT / measurable-monotonicity / local-isolation reductions.
+
+- **Master Synthesis:** [`leads-2-5/00-SYNTHESIS.md`](leads-2-5/00-SYNTHESIS.md)
 
 | # | Lead | Track | Report | Status |
 |---|---|---|---|---|
@@ -36,6 +38,6 @@ Eight parallel follow-up investigations pursuing the four sharpest leads from Ro
 | 13 | Lead 3 | Pure-Black-Noise Homoclinic Hunter | [`leads-2-5/13-black-noise-homoclinic-hunter.md`](leads-2-5/13-black-noise-homoclinic-hunter.md) | Complete |
 | 14 | Lead 3 | Pure-Black-Noise UV Rigidity Prover | [`leads-2-5/14-black-noise-uv-rigidity.md`](leads-2-5/14-black-noise-uv-rigidity.md) | Complete |
 | 15 | Lead 4 | Two-Slab Survival Coboundaries ($p_{\mathrm{surv}}, p_{\mathrm{mid}}$) | [`leads-2-5/15-two-slab-survival-coboundaries.md`](leads-2-5/15-two-slab-survival-coboundaries.md) | Complete |
-| 16 | Lead 4 | 1-Point MGF & Flux Coboundary Optimizer ($\mathcal{I}_\Phi, \Lambda$) | [`leads-2-5/16-mgf-and-flux-coboundaries.md`](leads-2-5/16-mgf-and-flux-coboundaries.md) | Complete |
-| 17 | Lead 5 | Measurable Monotonicity on $\mathcal{L}_{\mathrm{exp}}$ & Peak/Valley Rigidity | `leads-2-5/17-measurable-monotonicity-lexp.md` | Running |
+| 16 | Lead 4 | 1-Point MGF & Flux Coboundary Optimizer ($\mathcal{I}_\Phi, \Lambda, \Psi_{\mathrm{inc}}$) | [`leads-2-5/16-mgf-and-flux-coboundaries.md`](leads-2-5/16-mgf-and-flux-coboundaries.md) | Complete |
+| 17 | Lead 5 | Measurable Monotonicity on $\mathcal{L}_{\mathrm{exp}}$ & Peak/Valley Rigidity | [`leads-2-5/17-measurable-monotonicity-lexp.md`](leads-2-5/17-measurable-monotonicity-lexp.md) | Complete |
 | 18 | Lead 5 | ICT Lean Blueprint & Local Isolation Collapse | [`leads-2-5/18-ict-lean-blueprint-and-isolation.md`](leads-2-5/18-ict-lean-blueprint-and-isolation.md) | Complete |
