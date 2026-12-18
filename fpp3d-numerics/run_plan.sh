@@ -5,6 +5,7 @@
 #   1     : Stage 1 sanity & scaling sweep   (~2-4 min)
 #   2     : Stage 2 deep asymptotic runs     (~15-30 min, up to ~5.5 GB RAM)
 #   3     : Stage 3 analyze whatever CSVs exist in out/
+#   v2    : FOLLOWUP_PLAN.md Stages A+B (parabolic_triangles_v2)
 #   all   : build, 1, 2, 3
 # Each run's stdout goes to out/<name>.log as well as the terminal.
 set -euo pipefail
@@ -19,7 +20,7 @@ build() {
   # -nostdinc++ -isystem ...: works around a stale, partial
   # /Library/Developer/CommandLineTools/usr/include/c++/v1 on this machine that
   # shadows the SDK's libc++ headers ("'algorithm' file not found").
-  for p in parabolic_area parabolic_stars parabolic_triangles; do
+  for p in parabolic_area parabolic_stars parabolic_triangles parabolic_triangles_v2; do
     echo "building $p"
     clang++ -O3 -std=c++17 -nostdinc++ -isystem "$SDK/usr/include/c++/v1" \
       -Xpreprocessor -fopenmp -I"$OMP/include" "$p.cpp" -L"$OMP/lib" -lomp -o "$p"
@@ -48,6 +49,16 @@ stage2() {
   run tri_N256_wide  ./parabolic_triangles 256 2500 0.25 0 779 out/tri_N256_wide.csv
 }
 
+# FOLLOWUP_PLAN.md Stage A (wide) + Stage B (coupled narrow)
+stagev2() {
+  run tri2_N128_wide     ./parabolic_triangles_v2 128 5000 0.25 0 801 out/tri2_N128_wide.csv
+  run tri2_N256_wide     ./parabolic_triangles_v2 256 4000 0.25 0 802 out/tri2_N256_wide.csv
+  run tri2_N256_wide_d11 ./parabolic_triangles_v2 256 3000 0.25 11 803 out/tri2_N256_wide_d11.csv
+  run tri2_N512_wide     ./parabolic_triangles_v2 512 2500 0.25 0 804 out/tri2_N512_wide.csv
+  run tri2_N128_narrow   ./parabolic_triangles_v2 128 10000 0.25 -1 811 out/tri2_N128_narrow.csv
+  run tri2_N256_narrow   ./parabolic_triangles_v2 256 6000 0.25 -1 812 out/tri2_N256_narrow.csv
+}
+
 stage3() {
   shopt -s nullglob
   local area=(out/area_N*.csv) stars=(out/stars_S*.csv) tri=(out/tri_N*.csv)
@@ -64,6 +75,7 @@ case "${1:-}" in
   1) stage1 ;;
   2) stage2 ;;
   3) stage3 ;;
+  v2) stagev2 ;;
   all) build; stage1; stage2; stage3 ;;
-  *) sed -n '2,10p' "$0"; exit 1 ;;
+  *) sed -n '2,11p' "$0"; exit 1 ;;
 esac

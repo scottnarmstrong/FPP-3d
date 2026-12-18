@@ -1,0 +1,35 @@
+# 2+1D Parabolic Gaussian Triangles v2 (9-passage-time, Eq. (3.11), self-calibrated)
+# N=256, samples=6000, c_quad=0.2500, mode=narrow (d_src=ry, 7 groups, 21 DP grids), w_est=21.8, L=120 (grid 241x241), threads=16
+# Self-calibration (t conv steps, t-1 noise layers; W_ref = 0.750 sqrt(t a_cal)):
+#       t     a_cal     W_ref     E[T]/t
+#       2    0.6155    0.8322   -0.46972
+#       4    0.9183    1.4374   -0.84688
+#       8    1.2191    2.3423   -1.11518
+#      16    1.5330    3.7144   -1.29911
+#      32    1.8323    5.7429   -1.41528
+#      64    2.2690    9.0378   -1.49194
+#     128    2.6634   13.8479   -1.53903
+#     256    3.2082   21.4936   -1.56836
+# a(N)=3.20817, W_ref(N)=21.4936
+
+  ry    rho   r_eff  a_true   q_true   P(G>0)   E[clip]    E[vol]  E[vol/2]  E[vol*2]    EG+/aN    Evu/aN2    SE(Evu)   P_odd  P_even
+   2  0.186   18.12  1.5701  0.48940  0.00950  0.000390  0.000203  0.000661  0.000051  0.000191  4.869e-05  2.076e-05  0.0178  0.1948
+   3  0.279   33.96  1.8844  0.58738  0.01900  0.001737  0.001104  0.002555  0.000288  0.001020  3.975e-04  1.101e-04  0.0305  0.2148
+   4  0.372   53.68  2.1196  0.66069  0.03483  0.003979  0.002718  0.005873  0.000741  0.002639  1.295e-03  2.446e-04  0.0425  0.2280
+   6  0.558  101.13  2.5313  0.78902  0.07433  0.010999  0.007479  0.017128  0.002081  0.008734  5.183e-03  5.791e-04  0.0680  0.2178
+   8  0.744  161.18  2.8236  0.88012  0.13850  0.029577  0.020464  0.046210  0.005882  0.026399  1.833e-02  1.314e-03  0.0895  0.1948
+  12  1.117  256.00  3.2082  1.00000  0.31733  0.098339  0.078523  0.151747  0.024634  0.100691  9.939e-02  3.849e-03  0.1090  0.1400  [rho>1: r_eff capped at N]
+  16  1.489  256.00  3.2082  1.00000  0.52083  0.230911  0.206559  0.332343  0.078463  0.248764  3.262e-01  8.493e-03  0.1085  0.0717  [rho>1: r_eff capped at N]
+
+=== LOCAL DOUBLING SLOPES (ry -> 2*ry) ===
+Note: j_X = dlog(E[X])/dlog(q_true); s_G = dlog(E[G+]/aN)/dlog(rho); s_vu = dlog(E[vol_unclip]/aN^2)/dlog(rho).
+      Ceilings: wide j_max = (1-chi)/chi ~ 3.143, narrow 2/chi ~ 8.286. Unclipped wide: 4 alpha ~ 1.556 (j=3), ceiling 2.
+ry= 2-> 4 (rho 0.186->0.372): alpha_true=0.4329 j_clip=7.737 j_vol=8.641 j_vol_half=7.278 j_vol_dbl=8.932 j_prob=4.330 s_G=3.788 s_vu=4.733
+ry= 3-> 6 (rho 0.279->0.558): alpha_true=0.4258 j_clip=6.254 j_vol=6.483 j_vol_half=6.447 j_vol_dbl=6.702 j_prob=4.622 s_G=3.098 s_vu=3.705
+ry= 4-> 8 (rho 0.372->0.744): alpha_true=0.4137 j_clip=6.995 j_vol=7.039 j_vol_half=7.193 j_vol_dbl=7.221 j_prob=4.813 s_G=3.322 s_vu=3.824
+ry= 6->12 (rho 0.558->1.117): alpha_true=0.3419 j_clip=9.244 j_vol=9.922 j_vol_half=9.206 j_vol_dbl=10.428 j_prob=6.125 s_G=3.527 s_vu=4.261  [capped]
+ry= 8->16 (rho 0.744->1.489): alpha_true=0.1842 j_clip=16.093 j_vol=18.104 j_vol_half=15.450 j_vol_dbl=20.288 j_prob=10.372 s_G=3.236 s_vu=4.153  [capped]
+
+real	54m35.814s
+user	856m45.790s
+sys	1m46.094s
