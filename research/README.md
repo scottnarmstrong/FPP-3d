@@ -85,10 +85,10 @@ Twelve parallel Neon investigations in four squads attacking Gap A (positivity /
 |---|---|---|---|---|
 | 33 | I (Gap A) | Relative Entropy, $\chi^2$ & Two-Block Mutual Information Closure | [`round5-2d-master-b-palm/33-relative-entropy-mutual-info-closure.md`](round5-2d-master-b-palm/33-relative-entropy-mutual-info-closure.md) | Complete |
 | 34 | I (Gap A) | FKG, Monotone Coupling & Bochner Positivity Closure | [`round5-2d-master-b-palm/34-fkg-positivity-bochner-closure.md`](round5-2d-master-b-palm/34-fkg-positivity-bochner-closure.md) | Complete |
-| 35 | I (Gap A) | Exponential-Tilt CGF & `palm.tex`/`hills.tex` Parity Separation | `round5-2d-master-b-palm/35-cgf-palm-tilt-master-b.md` | Running |
+| 35 | I (Gap A) | Exponential-Tilt CGF & `palm.tex`/`hills.tex` Parity Separation | [`round5-2d-master-b-palm/35-cgf-palm-tilt-master-b.md`](round5-2d-master-b-palm/35-cgf-palm-tilt-master-b.md) | Complete |
 | 36 | II (Gap B) | $\Delta_{\min}^{\mathrm{ti}}(\mu_*)$ via $\mathcal{M}_T$ Contraction & `rays.tex` Coalescence | `round5-2d-master-b-palm/36-tilt-invariant-dimension-floor.md` | Running |
 | 37 | II (Gap B) | Direct Covariance Bound on $\delta u_T(0), W_T(0)$ & `(B3-tail)` Miracle | [`round5-2d-master-b-palm/37-direct-covariance-b3-miracle.md`](round5-2d-master-b-palm/37-direct-covariance-b3-miracle.md) | Complete |
-| 38 | II (Gap B) | 2+1D Periodic Torus Empirical Lab ($\Delta_{\min}^{\mathrm{ti}}$ & 3-Pt Skewness) | `round5-2d-master-b-palm/38-2d-tilt-dim-and-skewness-lab.md` | Running |
+| 38 | II (Gap B) | 2+1D Periodic Torus Empirical Lab ($\Delta_{\min}^{\mathrm{ti}}$ & 3-Pt Skewness) | [`round5-2d-master-b-palm/38-2d-tilt-dim-and-skewness-lab.md`](round5-2d-master-b-palm/38-2d-tilt-dim-and-skewness-lab.md) | Complete |
 | 39 | III (NP/Multi) | Non-Perturbative 2+1D `NP-MASTER + palm.tex` Thm C Closure | [`round5-2d-master-b-palm/39-nonperturbative-2d-master-b-palm.md`](round5-2d-master-b-palm/39-nonperturbative-2d-master-b-palm.md) | Complete |
 | 40 | III (NP/Multi) | 2+1D Multi-Point `MASTER-B_m`, Hadamard Zeros & Angular Tensor Kill | [`round5-2d-master-b-palm/40-2d-multipoint-hadamard-skewness.md`](round5-2d-master-b-palm/40-2d-multipoint-hadamard-skewness.md) | Complete |
 | 41 | III (NP/Multi) | 1+1D $M = \infty$ Infinite-Chaos KPZ–BBGKY Closure (Analyticity & Bridge) | `round5-2d-master-b-palm/41-1d-infinite-chaos-bbgky-closure.md` | Running |
