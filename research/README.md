@@ -60,4 +60,4 @@ Nine parallel investigations: one each on Ideas 1–3 and six orthogonal angles 
 | 24 | Idea 4 (3/6) | Multiscale Spatial Block-Coupling & Bulk-Dipped Upper-Orthant Operator | [`round3-kappa-equality/24-idea4-multiscale-block-coupling.md`](round3-kappa-equality/24-idea4-multiscale-block-coupling.md) | Complete |
 | 25 | Idea 4 (4/6) | Nussbaum Quasi-Compactness & Essential Spectrum on $\mathcal{B}_w^{\mathrm{trop}}$ | [`round3-kappa-equality/25-idea4-nussbaum-quasi-compactness.md`](round3-kappa-equality/25-idea4-nussbaum-quasi-compactness.md) | Complete |
 | 26 | Idea 4 (5/6) | Migdal–Kadanoff & Hierarchical-to-Euclidean Interpolation | [`round3-kappa-equality/26-idea4-migdal-kadanoff-interpolation.md`](round3-kappa-equality/26-idea4-migdal-kadanoff-interpolation.md) | Complete |
-| 27 | Idea 4 (6/6) | Spatial Bulk-Dipped Exp & Dominant Eigenvalue Lab | `round3-kappa-equality/27-idea4-spatial-dipped-exp-lab.md` | Running |
+| 27 | Idea 4 (6/6) | Spatial Bulk-Dipped Exp & Dominant Eigenvalue Lab | [`round3-kappa-equality/27-idea4-spatial-dipped-exp-lab.md`](round3-kappa-equality/27-idea4-spatial-dipped-exp-lab.md) | Complete |
