@@ -76,3 +76,22 @@ Four parallel deep attacks closing the exact open gaps of Track 19 (Stationary-E
 | 30 | MASTER-B Non-Gaussian/Nonlinear Upgrade & 2+1D Lift | [`round4-track19-attack/30-master-b-nonlinear-and-2d-lift.md`](round4-track19-attack/30-master-b-nonlinear-and-2d-lift.md) | Complete |
 | 31 | Lemma GSV & Unconditional $b_h^{1/2}$ Rigidity / $\chi > 1/5$ Cell Lift | [`round4-track19-attack/31-lemma-gsv-and-cell-lift.md`](round4-track19-attack/31-lemma-gsv-and-cell-lift.md) | Complete |
 | 32 | Track 19 Adversarial Counterexample Hunter & Stationary-Profile Lab | [`round4-track19-attack/32-track19-adversarial-lab.md`](round4-track19-attack/32-track19-adversarial-lab.md) | Complete |
+
+## Round 5: 12-Agent Assault on 2+1D `MASTER-B + palm.tex` Lemmas (`round5-2d-master-b-palm/`)
+
+Twelve parallel Neon investigations in four squads attacking Gap A (positivity / relative entropy / FKG / CGF–Palm / multipoint Hadamard / $M = \infty$ BBGKY), Gap B ($\Delta_{\min}^{\mathrm{ti}}(\mu_*)$ & direct `(B3-tail)` bounds + 2D lab), non-perturbative `NP-MASTER + palm.tex` closure, and structural/adversarial bridges.
+
+| # | Squad | Track | Report | Status |
+|---|---|---|---|---|
+| 33 | I (Gap A) | Relative Entropy, $\chi^2$ & Two-Block Mutual Information Closure | `round5-2d-master-b-palm/33-relative-entropy-mutual-info-closure.md` | Running |
+| 34 | I (Gap A) | FKG, Monotone Coupling & Bochner Positivity Closure | `round5-2d-master-b-palm/34-fkg-positivity-bochner-closure.md` | Running |
+| 35 | I (Gap A) | Exponential-Tilt CGF & `palm.tex`/`hills.tex` Parity Separation | `round5-2d-master-b-palm/35-cgf-palm-tilt-master-b.md` | Running |
+| 36 | II (Gap B) | $\Delta_{\min}^{\mathrm{ti}}(\mu_*)$ via $\mathcal{M}_T$ Contraction & `rays.tex` Coalescence | `round5-2d-master-b-palm/36-tilt-invariant-dimension-floor.md` | Running |
+| 37 | II (Gap B) | Direct Covariance Bound on $\delta u_T(0), W_T(0)$ & `(B3-tail)` Miracle | `round5-2d-master-b-palm/37-direct-covariance-b3-miracle.md` | Running |
+| 38 | II (Gap B) | 2+1D Periodic Torus Empirical Lab ($\Delta_{\min}^{\mathrm{ti}}$ & 3-Pt Skewness) | `round5-2d-master-b-palm/38-2d-tilt-dim-and-skewness-lab.md` | Running |
+| 39 | III (NP/Multi) | Non-Perturbative 2+1D `NP-MASTER + palm.tex` Thm C Closure | `round5-2d-master-b-palm/39-nonperturbative-2d-master-b-palm.md` | Running |
+| 40 | III (NP/Multi) | 2+1D Multi-Point `MASTER-B_m`, Hadamard Zeros & Angular Tensor Kill | `round5-2d-master-b-palm/40-2d-multipoint-hadamard-skewness.md` | Running |
+| 41 | III (NP/Multi) | 1+1D $M = \infty$ Infinite-Chaos KPZ–BBGKY Closure (Analyticity & Bridge) | `round5-2d-master-b-palm/41-1d-infinite-chaos-bbgky-closure.md` | Running |
+| 42 | IV (Bridge) | Linearizing `palm.tex` Thm C, $c_q$ Gauge Kill & Track 18 ICT Bridge | `round5-2d-master-b-palm/42-palm-linearization-and-ict-bridge.md` | Running |
+| 43 | IV (Bridge) | Closing 1+1D Layer 1 $\to$ Layer 2 via Scalar Min-Plus (A1) + Shear (A4) | `round5-2d-master-b-palm/43-1d-layer1-to-layer2-bridge.md` | Running |
+| 44 | IV (Red Team) | Round 5 Adversarial Counterexample Hunter & `palm.tex` Hypothesis Audit | `round5-2d-master-b-palm/44-round5-adversarial-red-team.md` | Running |
