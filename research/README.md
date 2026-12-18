@@ -68,9 +68,11 @@ Nine parallel investigations: one each on Ideas 1–3 and six orthogonal angles 
 
 Four parallel deep attacks closing the exact open gaps of Track 19 (Stationary-Evolution Injectivity, non-Gaussian/nonlinear & 2+1D MASTER-B lift, Lemma GSV & unconditional $b_h^{1/2}$ cell lift, and adversarial counterexample/empirical testing).
 
+- **Master Synthesis:** [`round4-track19-attack/00-SYNTHESIS.md`](round4-track19-attack/00-SYNTHESIS.md)
+
 | # | Track | Report | Status |
 |---|---|---|---|
 | 29 | Stationary-Evolution Injectivity ($\delta\mu \equiv 0 \implies \delta D \equiv 0$, 1+1D & 2+1D) | [`round4-track19-attack/29-stationary-evolution-injectivity.md`](round4-track19-attack/29-stationary-evolution-injectivity.md) | Complete |
-| 30 | MASTER-B Non-Gaussian/Nonlinear Upgrade & 2+1D Lift | `round4-track19-attack/30-master-b-nonlinear-and-2d-lift.md` | Running |
+| 30 | MASTER-B Non-Gaussian/Nonlinear Upgrade & 2+1D Lift | [`round4-track19-attack/30-master-b-nonlinear-and-2d-lift.md`](round4-track19-attack/30-master-b-nonlinear-and-2d-lift.md) | Complete |
 | 31 | Lemma GSV & Unconditional $b_h^{1/2}$ Rigidity / $\chi > 1/5$ Cell Lift | [`round4-track19-attack/31-lemma-gsv-and-cell-lift.md`](round4-track19-attack/31-lemma-gsv-and-cell-lift.md) | Complete |
 | 32 | Track 19 Adversarial Counterexample Hunter & Stationary-Profile Lab | [`round4-track19-attack/32-track19-adversarial-lab.md`](round4-track19-attack/32-track19-adversarial-lab.md) | Complete |
