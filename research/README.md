@@ -135,7 +135,7 @@ Twelve parallel `Gemini Neon (XHigh)` investigations across four squads building
 | 55 | I (`NP-SSR`) | Log-Free & Non-Perturbative `NP-SSR` Prover (Beating `palm.tex` $\log^*$) | `round7-ssr-nhim-and-discreteness/55-log-free-nonperturbative-np-ssr.md` | Running |
 | 56 | I (Gap B) | Gap B Final Geometric Lemma $\mathcal{J}_F$ Prover | `round7-ssr-nhim-and-discreteness/56-gap-b-geometric-lemma-jf.md` | Running |
 | 57 | II (NHIM) | Codimension-1 NHIM Fixed-$\kappa$ Transverse $\gamma = 0$ Mode Prover | `round7-ssr-nhim-and-discreteness/57-codim1-nhim-fixed-kappa-zero-mode.md` | Running |
-| 58 | II (NHIM) | Profile-Space `(PALM-FREE-DRIFT)` Contraction & Cone-Telescoping Prover | `round7-ssr-nhim-and-discreteness/58-palm-free-drift-profile-contraction.md` | Running |
+| 58 | II (NHIM) | Profile-Space `(PALM-FREE-DRIFT)` Contraction & Cone-Telescoping Prover | [`round7-ssr-nhim-and-discreteness/58-palm-free-drift-profile-contraction.md`](round7-ssr-nhim-and-discreteness/58-palm-free-drift-profile-contraction.md) | Complete |
 | 59 | II (`palm.tex`) | `palm.tex` Theorem C Quantitative Stability Modulus Upgrade Prover | `round7-ssr-nhim-and-discreteness/59-palm-thm-c-stability-modulus-upgrade.md` | Running |
 | 60 | III (Discreteness) | $1+1\mathrm{D}$ Non-Integrable Independent-Increments & Height-Flip Portal Prover | `round7-ssr-nhim-and-discreteness/60-1d-nonintegrable-independent-increments.md` | Running |
 | 61 | III (Discreteness) | Four-Pillar $2+1\mathrm{D}$ Discreteness & Overdetermined Scaling Identities Prover | `round7-ssr-nhim-and-discreteness/61-four-pillar-2d-discreteness-identities.md` | Running |
