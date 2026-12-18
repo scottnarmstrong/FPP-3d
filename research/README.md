@@ -121,4 +121,4 @@ Six parallel Neon-XHigh investigations (two on each of the three sharpest post-R
 | 50 | Target 2 (1/2) | $1+1\mathrm{D}$ `Lemma SSR` via Brownian Gibbs & Exact Reflection Cancellation | `round6-ssr-and-discreteness/50-1d-lemma-ssr-brownian-gibbs.md` | Running |
 | 51 | Target 2 (2/2) | Non-Integrable `Lemma SSR` via Legendre Convexity, Adjoint & Geodesic Overlap | `round6-ssr-and-discreteness/51-nonintegrable-ssr-and-adjoint.md` | Running |
 | 52 | Target 3 (1/2) | Two-Fixed-Point Coupling, NHIM Asymptotic Phase & $\gamma = 0$ Discreteness | [`round6-ssr-and-discreteness/52-two-fixed-point-coupling-discreteness.md`](round6-ssr-and-discreteness/52-two-fixed-point-coupling-discreteness.md) | Complete |
-| 53 | Target 3 (2/2) | Global Pre-Limit RG, Continuum-Obstruction & Slow-Drift Red-Team | `round6-ssr-and-discreteness/53-prelimit-rg-and-continuum-obstructions.md` | Running |
+| 53 | Target 3 (2/2) | Global Pre-Limit RG, Continuum-Obstruction & Slow-Drift Red-Team | [`round6-ssr-and-discreteness/53-prelimit-rg-and-continuum-obstructions.md`](round6-ssr-and-discreteness/53-prelimit-rg-and-continuum-obstructions.md) | Complete |
