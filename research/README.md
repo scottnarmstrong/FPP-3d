@@ -24,3 +24,18 @@ Ten parallel investigations into whether a monotone Lyapunov functional $F$ exis
 | 08 | Coalescence & Geodesic Tree | [`lyapunov/08-coalescence-geodesic-tree.md`](lyapunov/08-coalescence-geodesic-tree.md) | Complete |
 | 09 | Finite-$T$ SHE & Pressure Elasticity | [`lyapunov/09-finite-t-she-pressure-elasticity.md`](lyapunov/09-finite-t-she-pressure-elasticity.md) | Complete |
 | 10 | Min-Plus RG Empirical Screening Lab | [`lyapunov/10-empirical-screening-lab.md`](lyapunov/10-empirical-screening-lab.md) | Complete |
+
+## Round 2: Attacking Leads 2–5 (`leads-2-5/`)
+
+Eight parallel follow-up investigations pursuing the four sharpest leads from Round 1: weighted lower-tail $L^1$ contraction ($d_{p,s}$), pure-black-noise homoclinic rigidity, new exact coboundaries ($p_{\mathrm{surv}}, p_{\mathrm{mid}}, \mathcal{I}_\Phi, \Lambda$), and ICT / measurable-monotonicity / local-isolation reductions.
+
+| # | Lead | Track | Report | Status |
+|---|---|---|---|---|
+| 11 | Lead 2 | Hierarchical $T_2$ Rigorous Contraction | `leads-2-5/11-hierarchical-t2-contraction.md` | Running |
+| 12 | Lead 2 | Spatial Weighted-$L^1$ Contraction Lab | `leads-2-5/12-spatial-weighted-l1-lift.md` | Running |
+| 13 | Lead 3 | Pure-Black-Noise Homoclinic Hunter | `leads-2-5/13-black-noise-homoclinic-hunter.md` | Running |
+| 14 | Lead 3 | Pure-Black-Noise UV Rigidity Prover | `leads-2-5/14-black-noise-uv-rigidity.md` | Running |
+| 15 | Lead 4 | Two-Slab Survival Coboundaries ($p_{\mathrm{surv}}, p_{\mathrm{mid}}$) | `leads-2-5/15-two-slab-survival-coboundaries.md` | Running |
+| 16 | Lead 4 | 1-Point MGF & Flux Coboundary Optimizer ($\mathcal{I}_\Phi, \Lambda$) | `leads-2-5/16-mgf-and-flux-coboundaries.md` | Running |
+| 17 | Lead 5 | Measurable Monotonicity on $\mathcal{L}_{\mathrm{exp}}$ & Peak/Valley Rigidity | `leads-2-5/17-measurable-monotonicity-lexp.md` | Running |
+| 18 | Lead 5 | ICT Lean Blueprint & Local Isolation Collapse | [`leads-2-5/18-ict-lean-blueprint-and-isolation.md`](leads-2-5/18-ict-lean-blueprint-and-isolation.md) | Complete |
