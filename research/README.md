@@ -84,7 +84,7 @@ Twelve parallel Neon investigations in four squads attacking Gap A (positivity /
 | # | Squad | Track | Report | Status |
 |---|---|---|---|---|
 | 33 | I (Gap A) | Relative Entropy, $\chi^2$ & Two-Block Mutual Information Closure | [`round5-2d-master-b-palm/33-relative-entropy-mutual-info-closure.md`](round5-2d-master-b-palm/33-relative-entropy-mutual-info-closure.md) | Complete |
-| 34 | I (Gap A) | FKG, Monotone Coupling & Bochner Positivity Closure | `round5-2d-master-b-palm/34-fkg-positivity-bochner-closure.md` | Running |
+| 34 | I (Gap A) | FKG, Monotone Coupling & Bochner Positivity Closure | [`round5-2d-master-b-palm/34-fkg-positivity-bochner-closure.md`](round5-2d-master-b-palm/34-fkg-positivity-bochner-closure.md) | Complete |
 | 35 | I (Gap A) | Exponential-Tilt CGF & `palm.tex`/`hills.tex` Parity Separation | `round5-2d-master-b-palm/35-cgf-palm-tilt-master-b.md` | Running |
 | 36 | II (Gap B) | $\Delta_{\min}^{\mathrm{ti}}(\mu_*)$ via $\mathcal{M}_T$ Contraction & `rays.tex` Coalescence | `round5-2d-master-b-palm/36-tilt-invariant-dimension-floor.md` | Running |
 | 37 | II (Gap B) | Direct Covariance Bound on $\delta u_T(0), W_T(0)$ & `(B3-tail)` Miracle | `round5-2d-master-b-palm/37-direct-covariance-b3-miracle.md` | Running |
