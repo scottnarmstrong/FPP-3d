@@ -95,3 +95,13 @@ Twelve parallel Neon investigations in four squads attacking Gap A (positivity /
 | 42 | IV (Bridge) | Linearizing `palm.tex` Thm C, $c_q$ Gauge Kill & Track 18 ICT Bridge | `round5-2d-master-b-palm/42-palm-linearization-and-ict-bridge.md` | Running |
 | 43 | IV (Bridge) | Closing 1+1D Layer 1 $\to$ Layer 2 via Scalar Min-Plus (A1) + Shear (A4) | `round5-2d-master-b-palm/43-1d-layer1-to-layer2-bridge.md` | Running |
 | 44 | IV (Red Team) | Round 5 Adversarial Counterexample Hunter & `palm.tex` Hypothesis Audit | `round5-2d-master-b-palm/44-round5-adversarial-red-team.md` | Running |
+
+## Round 5B: Attacking `triangles.tex` Wide Eq. (3.11) for $\chi < 1/4$ (`round5b-chi-below-quarter/`)
+
+Three parallel Neon investigations directly attacking $\mathbb{E}[\min(b_1 b_2, b_4^2, b_5^2)] \le s^{o(1)}(a(r)/a(n))^{3+\varepsilon}$ (which closes $\kappa < 1/4$ via `triangles.tex` Corollary 1.1).
+
+| # | Track | Report | Status |
+|---|---|---|---|
+| 45 | Dyadic Shell Factorization, BK–Reimer & `braids.tex` Surgery Upgrade | `round5b-chi-below-quarter/45-triangles-eq311-dyadic-bk.md` | Running |
+| 46 | Exact $2 \times 2$ Cross-Difference Matrix, Co-Area & Tilt/Noise-Stability | `round5b-chi-below-quarter/46-triangles-eq311-matrix-coarea.md` | Running |
+| 47 | 1+1D/Riesz Filters, Hierarchical $T_4$ Blueprint & Single-Transposition Lab | `round5b-chi-below-quarter/47-triangles-eq311-filters-and-lab.md` | Running |
