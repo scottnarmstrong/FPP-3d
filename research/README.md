@@ -10,6 +10,8 @@ Working notes and subagent research reports investigating 3D FPP scaling exponen
 
 Ten parallel investigations into whether a monotone Lyapunov functional $F$ exists for the min-plus doubling operator $T$ on the compact space $\mathcal{R}$ of reachable unit-normalized directed cost sheets (see [`../lean/docs/Orbit.md`](../lean/docs/Orbit.md)), and what sharp obstructions or weakened alternatives survive.
 
+- **Master Synthesis:** [`lyapunov/00-SYNTHESIS.md`](lyapunov/00-SYNTHESIS.md)
+
 | # | Track | Report | Status |
 |---|---|---|---|
 | 01 | Geometric & Tropical RG | [`lyapunov/01-geometric-tropical-rg.md`](lyapunov/01-geometric-tropical-rg.md) | Complete |
@@ -21,6 +23,4 @@ Ten parallel investigations into whether a monotone Lyapunov functional $F$ exis
 | 07 | Stochastic Order & FKG/BK | [`lyapunov/07-stochastic-order-fkg-bk.md`](lyapunov/07-stochastic-order-fkg-bk.md) | Complete |
 | 08 | Coalescence & Geodesic Tree | [`lyapunov/08-coalescence-geodesic-tree.md`](lyapunov/08-coalescence-geodesic-tree.md) | Complete |
 | 09 | Finite-$T$ SHE & Pressure Elasticity | [`lyapunov/09-finite-t-she-pressure-elasticity.md`](lyapunov/09-finite-t-she-pressure-elasticity.md) | Complete |
-| 10 | Min-Plus RG Empirical Screening Lab | `lyapunov/10-empirical-screening-lab.md` | Running |
-
-*(A master synthesis `lyapunov/00-SYNTHESIS.md` will be added once all 10 tracks finish.)*
+| 10 | Min-Plus RG Empirical Screening Lab | [`lyapunov/10-empirical-screening-lab.md`](lyapunov/10-empirical-screening-lab.md) | Complete |
