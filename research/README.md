@@ -129,9 +129,11 @@ Six parallel Neon-XHigh investigations (two on each of the three sharpest post-R
 
 Twelve parallel `Gemini Neon (XHigh)` investigations across four squads building directly on Round 6's breakthroughs (Track 50's complete $1+1\mathrm{D}$ $M=\infty$ proof of `Lemma SSR` via dimension-independent Universal Twin-Peak Gauge, Track 48's first unconditional $2+1\mathrm{D}$ $M=\infty$ kill, Track 51's martingale closure + de-amplituding, and Tracks 52–53's NHIM / 4-pillar Barrier Theorem).
 
+- **Master Synthesis:** [`round7-ssr-nhim-and-discreteness/00-SYNTHESIS.md`](round7-ssr-nhim-and-discreteness/00-SYNTHESIS.md)
+
 | # | Squad | Track | Report | Status |
 |---|---|---|---|---|
-| 54 | I (`Lemma 2D-SSR`) | $2+1\mathrm{D}$ Twin-Peak Gauge Lift & De-Amplituded `4*A1b+4*A2` Prover | `round7-ssr-nhim-and-discreteness/54-2d-twin-peak-and-deamplituded-ssr.md` | Running |
+| 54 | I (`Lemma 2D-SSR`) | $2+1\mathrm{D}$ Twin-Peak Gauge Lift & De-Amplituded `4*A1b+4*A2` Prover | [`round7-ssr-nhim-and-discreteness/54-2d-twin-peak-and-deamplituded-ssr.md`](round7-ssr-nhim-and-discreteness/54-2d-twin-peak-and-deamplituded-ssr.md) | Complete |
 | 55 | I (`NP-SSR`) | Log-Free & Non-Perturbative `NP-SSR` Prover (Beating `palm.tex` $\log^*$) | [`round7-ssr-nhim-and-discreteness/55-log-free-nonperturbative-np-ssr.md`](round7-ssr-nhim-and-discreteness/55-log-free-nonperturbative-np-ssr.md) | Complete |
 | 56 | I (Gap B) | Gap B Final Geometric Lemma $\mathcal{J}_F$ Prover | [`round7-ssr-nhim-and-discreteness/56-gap-b-geometric-lemma-jf.md`](round7-ssr-nhim-and-discreteness/56-gap-b-geometric-lemma-jf.md) | Complete |
 | 57 | II (NHIM) | Codimension-1 NHIM Fixed-$\kappa$ Transverse $\gamma = 0$ Mode Prover | [`round7-ssr-nhim-and-discreteness/57-codim1-nhim-fixed-kappa-zero-mode.md`](round7-ssr-nhim-and-discreteness/57-codim1-nhim-fixed-kappa-zero-mode.md) | Complete |
