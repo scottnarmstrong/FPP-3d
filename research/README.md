@@ -114,11 +114,13 @@ Three parallel Neon investigations directly attacking $\mathbb{E}[\min(b_1 b_2, 
 
 Six parallel Neon-XHigh investigations (two on each of the three sharpest post-Round-5 targets): lifting Track 41's `(GOLDEN-TELESCOPE)` + Single-Slab Resampling to $2+1\mathrm{D}$, attacking `Lemma SSR` ($1+1\mathrm{D}$ Brownian-Gibbs & purely non-integrable), and attacking Hidden Gap 3 ($\gamma = 0$ continuum discreteness $\{P_\kappa\}$ vs. NHIM / asymptotic-phase / pre-limit global constraints).
 
+- **Master Synthesis:** [`round6-ssr-and-discreteness/00-SYNTHESIS.md`](round6-ssr-and-discreteness/00-SYNTHESIS.md)
+
 | # | Target | Track | Report | Status |
 |---|---|---|---|---|
 | 48 | Target 1 (1/2) | $2+1\mathrm{D}$ `(GOLDEN-TELESCOPE)` & Single-Slab Resampling Closure | [`round6-ssr-and-discreteness/48-2d-golden-telescope-resampling.md`](round6-ssr-and-discreteness/48-2d-golden-telescope-resampling.md) | Complete |
 | 49 | Target 1 (2/2) | Non-Perturbative Lindeberg Single-Slab & $2+1\mathrm{D}$ `Lemma 2D-SSR` Empirical Lab | [`round6-ssr-and-discreteness/49-2d-nonperturbative-ssr-and-lab.md`](round6-ssr-and-discreteness/49-2d-nonperturbative-ssr-and-lab.md) | Complete |
-| 50 | Target 2 (1/2) | $1+1\mathrm{D}$ `Lemma SSR` via Brownian Gibbs & Exact Reflection Cancellation | `round6-ssr-and-discreteness/50-1d-lemma-ssr-brownian-gibbs.md` | Running |
+| 50 | Target 2 (1/2) | $1+1\mathrm{D}$ `Lemma SSR` via Brownian Gibbs & Exact Reflection Cancellation | [`round6-ssr-and-discreteness/50-1d-lemma-ssr-brownian-gibbs.md`](round6-ssr-and-discreteness/50-1d-lemma-ssr-brownian-gibbs.md) | Complete |
 | 51 | Target 2 (2/2) | Non-Integrable `Lemma SSR` via Legendre Convexity, Adjoint & Geodesic Overlap | [`round6-ssr-and-discreteness/51-nonintegrable-ssr-and-adjoint.md`](round6-ssr-and-discreteness/51-nonintegrable-ssr-and-adjoint.md) | Complete |
 | 52 | Target 3 (1/2) | Two-Fixed-Point Coupling, NHIM Asymptotic Phase & $\gamma = 0$ Discreteness | [`round6-ssr-and-discreteness/52-two-fixed-point-coupling-discreteness.md`](round6-ssr-and-discreteness/52-two-fixed-point-coupling-discreteness.md) | Complete |
 | 53 | Target 3 (2/2) | Global Pre-Limit RG, Continuum-Obstruction & Slow-Drift Red-Team | [`round6-ssr-and-discreteness/53-prelimit-rg-and-continuum-obstructions.md`](round6-ssr-and-discreteness/53-prelimit-rg-and-continuum-obstructions.md) | Complete |
