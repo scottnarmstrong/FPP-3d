@@ -20,7 +20,7 @@ Ten parallel investigations into whether a monotone Lyapunov functional $F$ exis
 | 06 | Non-Equilibrium FDT & FRG | [`lyapunov/06-nonequilibrium-fdt-frg.md`](lyapunov/06-nonequilibrium-fdt-frg.md) | Complete |
 | 07 | Stochastic Order & FKG/BK | [`lyapunov/07-stochastic-order-fkg-bk.md`](lyapunov/07-stochastic-order-fkg-bk.md) | Complete |
 | 08 | Coalescence & Geodesic Tree | [`lyapunov/08-coalescence-geodesic-tree.md`](lyapunov/08-coalescence-geodesic-tree.md) | Complete |
-| 09 | Finite-$T$ SHE & Pressure Elasticity | `lyapunov/09-finite-t-she-pressure-elasticity.md` | Running |
+| 09 | Finite-$T$ SHE & Pressure Elasticity | [`lyapunov/09-finite-t-she-pressure-elasticity.md`](lyapunov/09-finite-t-she-pressure-elasticity.md) | Complete |
 | 10 | Min-Plus RG Empirical Screening Lab | `lyapunov/10-empirical-screening-lab.md` | Running |
 
 *(A master synthesis `lyapunov/00-SYNTHESIS.md` will be added once all 10 tracks finish.)*
