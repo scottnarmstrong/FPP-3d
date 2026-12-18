@@ -2,6 +2,8 @@
 
 Self-contained OpenMP C++17 + Python numerical test suite designed to run on an 18-core / 64 GB MacBook Pro.
 
+> **Follow-up v2 run plan (after Stage 1–3 forensic audit):** See [`FOLLOWUP_PLAN.md`](FOLLOWUP_PLAN.md) (and full audit in [`../research/chi-below-quarter-numerics-analysis.md`](../research/chi-below-quarter-numerics-analysis.md)).
+
 ## Why this model?
 
 All three programs simulate the **exact shear-invariant 2+1D parabolic Gaussian directed polymer** (directed 3D FPP):
