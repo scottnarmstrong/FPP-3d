@@ -2,6 +2,10 @@
 
 Working notes and subagent research reports investigating 3D FPP scaling exponents, min-plus doubling Lyapunov functionals, local contraction, pure-black-noise rigidity, and exact coboundaries.
 
+## Standalone Zero-Integrability 2D FPP Universality Proof (LaTeX & Lean 4 Ready)
+
+- [`2d-fpp-zero-integrability-universality-proof.md`](2d-fpp-zero-integrability-universality-proof.md) (Track 161, `Opus-xhigh`) — Complete 1,535-line standalone proof of zero-integrability four-parameter universality (`Undirected 2D FPP under (U) = Directed NN 2D LPP = \mathcal{P}_{\mathrm{univ}}` in $C_{\mathrm{loc}}(\mathbb{R}^4_\uparrow)$), with all 112 unique equation tags, all 6 Red-Team Track 149 fixes integrated, 12 source corrections, a 48-page LaTeX compile check, and a compiled 39-module Lean 4 formalization blueprint.
+
 ## Ising CFT Simplification Audit
 
 - [`ising-cft-2612-02399v2-simplification.md`](ising-cft-2612-02399v2-simplification.md) — Dependency-graph audit, referee hotspot check, and simplification analysis of `hexagon:2612.02399v2` (*Construction of the three-dimensional Ising conformal field theory*).
