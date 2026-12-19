@@ -232,7 +232,7 @@ Sixteen parallel `Gemini Neon (XHigh)` investigations across four squads: Squad 
 
 | # | Squad | Track | Report | Status |
 |---|---|---|---|---|
-| 110 | Squad A (1/6) | $1+1\mathrm{D}$ Non-Integrable `DETILT-TV >= 1` First-Principles Prover | `round12-detilt-tv-1d-rigidity-3d-purge-and-kappa-discreteness/110-1d-nonintegrable-detilt-tv.md` | Running |
+| 110 | Squad A (1/6) | $1+1\mathrm{D}$ Non-Integrable `DETILT-TV >= 1` First-Principles Prover | [`round12-detilt-tv-1d-rigidity-3d-purge-and-kappa-discreteness/110-1d-nonintegrable-detilt-tv.md`](round12-detilt-tv-1d-rigidity-3d-purge-and-kappa-discreteness/110-1d-nonintegrable-detilt-tv.md) | Complete |
 | 111 | Squad A (2/6) | Low-Dimensional Malliavin / BEL Score & Projected Fisher-Info Prover | [`round12-detilt-tv-1d-rigidity-3d-purge-and-kappa-discreteness/111-lowdim-bel-score-detilt-tv.md`](round12-detilt-tv-1d-rigidity-3d-purge-and-kappa-discreteness/111-lowdim-bel-score-detilt-tv.md) | Complete |
 | 112 | Squad A (3/6) | 2-Branch Odd-Excess $\mathcal{R}^{(2)}(\delta)$ & `C5` $1/q$-Smoothed 3-Branch Prover | `round12-detilt-tv-1d-rigidity-3d-purge-and-kappa-discreteness/112-2br-odd-excess-and-3br-c5.md` | Running |
 | 113 | Squad A (4/6) | Quotient Semigroup $\overline{\mathcal{M}}_S$ Spectral Gap & Ward–Fourier Hyperuniformity Prover | [`round12-detilt-tv-1d-rigidity-3d-purge-and-kappa-discreteness/113-quotient-semigroup-ward-fourier.md`](round12-detilt-tv-1d-rigidity-3d-purge-and-kappa-discreteness/113-quotient-semigroup-ward-fourier.md) | Complete |
