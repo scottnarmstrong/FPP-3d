@@ -63,3 +63,19 @@ While $\kappa_- = \kappa_+$ in 3D FPP remains open, Round 16 produced **monograp
 | **189** | Squad IV (`Neon`) | Direct Bounds ($\kappa_+ < 1/4$, $\kappa_- > 1/5$) via Virial & 3-Rays | Exact `5 = 2 + 3` basin factorization to `triangles.tex` (3.11) (`Thm 2.1`), $C^\infty$-TV finite-dim profiles (`Thm 3.4`), & $33.3\%$-margin velocity-anisotropy test (`Thm 3.3`). | [`189-direct-bounds-kappa-below-quarter-virial.md`](189-direct-bounds-kappa-below-quarter-virial.md) |
 | **190** | Squad V (`Neon`) | Five-Prediction Red-Team-Hardened Single-Core Lab | Confirms Static-CLT, 14D Rank-1 `(SD-0)`, 14D Hilbert deflation (`0.010–0.048 << 0.189`), log-free $1/(1+a)$ over $30\times$, & $>30\sigma$ positive 2+1D skewness $C_3$. | [`190-round16-five-prediction-lab.md`](190-round16-five-prediction-lab.md) |
 | **191** | Squad V (`Neon`) | Wild-Card Outside-the-Box 3D $\kappa_- = \kappa_+$ Architect | Proves Black-Noise Separation (`Thm 1.1`), Space-Time Shear-Momentum Measure (`Thms 3.1–3.2`), Lipschitz–Brenier/Fekete (`Thms 2.2, 5.1`), finite-$T$ Kármán–Howarth–KPZ flux (`Thms 2.3–2.4`), & connected $T^3$ Conley no-go (`Thm 4.1`). | [`191-wildcard-new-mechanisms-for-3d-kappa.md`](191-wildcard-new-mechanisms-for-3d-kappa.md) |
+
+---
+
+## Forensic Red-Team Audit Addendum (Round 17 `Tracks 207–208`)
+
+Both Round 16 Free-Rein Astra monographs and all 14 Neon tracks were subsequently audited line-by-line in Round 17 ([`Track 207`](../round17-best-shot-3d-and-final-redteam/207-round16-redteam-astras-176-177.md), [`Track 208`](../round17-best-shot-3d-and-final-redteam/208-round16-redteam-neons-178-191.md)):
+
+- **Astras `176` & `177` (`Track 207`):** **63-for-63 CLEAN SWEEP** (`60 PASS`, `3 PASS-WITH-MINOR-FIXES`, `0 SPLIT`, `0 GAP-FOUND`; `11/11` companion citations exact).
+- **Neons `178–191` (`Track 208`):** `4 PASS` (`178, 179, 184, 188`), `5 PASS-WITH-MINOR-FIXES` (`180, 182, 183, 187, 189`), `5 SPLIT` (`181, 185, 186, 190, 191`), `0 GAP-FOUND`.
+  - **Certified 100% solid:** `186 Part B` (`Half 2A` permanently killed), `181 Thm 3` (Concave-Laplacian Lemma), `185 Thms A.1–A.2 & B.2`, `187 Thms 3.3 & 4.1–4.2`.
+  - **Real catches & Round 17 repairs:**
+    - `185 Thm B.1(3)` ($G_N \notin L_0^2(\mathcal{B}_N)$) — **permanently bypassed & cured by `Track 202 Thm A.2`**.
+    - `186 Thm A2` (fiber-preserving coupling forces $C^{(m)} \equiv 0$) — **repaired by `Track 203` + `Track 210` split-coupling fix**.
+    - `181 Thm 1` (conclusion TRUE, confirmed $>23\text{–}49\sigma$ by `Track 206 Exp 3`; 3 repairable proof gaps spelled out in `Track 208`; `181 Thm 2(1)` eq. `(2.2)` remains open without a second-moment bound).
+    - `190 Exp 3A & 5A` (14D CCA overfitting & finite-$s$ discrete parabolic bias) — **superseded by analytical `Track 205 Thm 2.1` and clean `Track 206`**.
+    - `191 Thm 2.3(2)` eq. `(2.7)` (algebraic tail), `Thm 3.2(1)` eq. `(3.7)`, and `Thm 5.1(2)` (1-sided Fekete gives $\underline{\kappa} = \overline{\kappa} = \kappa_+$, not $\kappa_- = \kappa_+$) — **cured by `Tracks 197, 204, 205, 208`**.
