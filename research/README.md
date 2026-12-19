@@ -157,7 +157,7 @@ Ten parallel `Gemini Neon (XHigh)` investigations searching for a non-integrable
 | 68 | Route 1 (3/4) | $1+1\mathrm{D}$ One-Sided Gaussian-LPP $\to$ Directed-Landscape Lindeberg Prover | `round8-1d-two-law-contraction/68-1d-gauss-lpp-to-landscape-lindeberg.md` | Running |
 | 69 | Route 1 (4/4) | $1+1\mathrm{D}$ Route-1 Lindeberg Empirical Lab & Red-Team | `round8-1d-two-law-contraction/69-1d-lindeberg-rank1-lab-and-redteam.md` | Running |
 | 70 | Route 2 (1/4) | Tilted-Palm Metric Contraction Prover | [`round8-1d-two-law-contraction/70-tilted-palm-metric-contraction.md`](round8-1d-two-law-contraction/70-tilted-palm-metric-contraction.md) | Complete |
-| 71 | Route 2 (2/4) | Dimension-Free Weighted-$L^1$ & Choquet Survival Functional Contraction Prover | `round8-1d-two-law-contraction/71-dimension-free-weighted-l1-lift.md` | Running |
+| 71 | Route 2 (2/4) | Dimension-Free Weighted-$L^1$ & Choquet Survival Functional Contraction Prover | [`round8-1d-two-law-contraction/71-dimension-free-weighted-l1-lift.md`](round8-1d-two-law-contraction/71-dimension-free-weighted-l1-lift.md) | Complete |
 | 72 | Route 2 (3/4) | Finite-Temperature SHE/Polymer to Zero-Temperature Tropical Contraction Prover | [`round8-1d-two-law-contraction/72-finite-temp-to-tropical-contraction.md`](round8-1d-two-law-contraction/72-finite-temp-to-tropical-contraction.md) | Complete |
 | 73 | Route 2 (4/4) | $1+1\mathrm{D}$ Route-2 Tilted-Palm & Weighted-$L^1$ Contraction Lab & Red-Team | `round8-1d-two-law-contraction/73-1d-tilted-palm-weighted-l1-lab.md` | Running |
 | 74 | Route 3 (1/2) | Cut-and-Recouple Corridor & Optimal-Transport Contraction Prover | `round8-1d-two-law-contraction/74-cut-and-recouple-corridor-coupling.md` | Running |
