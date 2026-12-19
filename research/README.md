@@ -153,7 +153,7 @@ Ten parallel `Gemini Neon (XHigh)` investigations searching for a non-integrable
 | # | Route | Track | Report | Status |
 |---|---|---|---|---|
 | 66 | Route 1 (1/4) | $1+1\mathrm{D}$ Rank-1/Rank-2 Single-Slab Exact Mechanism Prover | `round8-1d-two-law-contraction/66-1d-rank1-lindeberg-mechanism.md` | Running |
-| 67 | Route 1 (2/4) | $1+1\mathrm{D}$ Hybrid-Background Lindeberg Stability & Local Contraction Prover | `round8-1d-two-law-contraction/67-1d-hybrid-lindeberg-stability.md` | Running |
+| 67 | Route 1 (2/4) | $1+1\mathrm{D}$ Hybrid-Background Lindeberg Stability & Local Contraction Prover | [`round8-1d-two-law-contraction/67-1d-hybrid-lindeberg-stability.md`](round8-1d-two-law-contraction/67-1d-hybrid-lindeberg-stability.md) | Complete |
 | 68 | Route 1 (3/4) | $1+1\mathrm{D}$ One-Sided Gaussian-LPP $\to$ Directed-Landscape Lindeberg Prover | [`round8-1d-two-law-contraction/68-1d-gauss-lpp-to-landscape-lindeberg.md`](round8-1d-two-law-contraction/68-1d-gauss-lpp-to-landscape-lindeberg.md) | Complete |
 | 69 | Route 1 (4/4) | $1+1\mathrm{D}$ Route-1 Lindeberg Empirical Lab & Red-Team | [`round8-1d-two-law-contraction/69-1d-lindeberg-rank1-lab-and-redteam.md`](round8-1d-two-law-contraction/69-1d-lindeberg-rank1-lab-and-redteam.md) | Complete |
 | 70 | Route 2 (1/4) | Tilted-Palm Metric Contraction Prover | [`round8-1d-two-law-contraction/70-tilted-palm-metric-contraction.md`](round8-1d-two-law-contraction/70-tilted-palm-metric-contraction.md) | Complete |
