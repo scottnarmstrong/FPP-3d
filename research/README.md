@@ -164,3 +164,20 @@ Ten parallel `Gemini Neon (XHigh)` investigations searching for a formula-free t
 | 73 | Route 2 (4/4) | $1+1\mathrm{D}$ Route-2 Tilted-Palm & Weighted-$L^1$ Contraction Lab & Red-Team | [`round8-1d-two-law-contraction/73-1d-tilted-palm-weighted-l1-lab.md`](round8-1d-two-law-contraction/73-1d-tilted-palm-weighted-l1-lab.md) | Complete |
 | 74 | Route 3 (1/2) | Cut-and-Recouple Corridor & Optimal-Transport Contraction Prover | [`round8-1d-two-law-contraction/74-cut-and-recouple-corridor-coupling.md`](round8-1d-two-law-contraction/74-cut-and-recouple-corridor-coupling.md) | Complete |
 | 75 | Route 3 (2/2) | Tropical Reflection-Coupling, Coalescence-Assisted Coupling & Route-3 Red-Team | [`round8-1d-two-law-contraction/75-tropical-reflection-coupling-and-redteam.md`](round8-1d-two-law-contraction/75-tropical-reflection-coupling-and-redteam.md) | Complete |
+
+## Round 9: 10-Agent Assault on Route 1 (`Rank <= 6 -> Rank 1` & 2D Lift), Route 2 Increment-Fan Wall, and 2D-FPP-to-3D Forensic Mining (`round9-route1-rank1-fan-and-2d-lift/`)
+
+Ten parallel `Gemini Neon (XHigh)` investigations across three squads: six on Option 1 (cracking Route 1's `Rank <= 6 -> Rank 1` mechanism, universal variational IBP, `Lemma 2D-SSR` Gaps 2A/2B, $2+1\mathrm{D}$ finite-rank lab, rough hybrid arrival wall, and Block-Lindeberg `EXACT-C1-RG` matrix collapse), two on Option 2 (testing shared-endpoint increment cancellation on Track 71's Fan+Coalescence wall), and two on Option 3 (forensic mining of December 2026 2D FPP/LPP universality proofs in `FPP-fluctuations` and `KPZ-universality` for non-planar engines lifting to 3D).
+
+| # | Squad | Track | Report | Status |
+|---|---|---|---|---|
+| 76 | Option 1 (1/6) | $1+1\mathrm{D}$ `Rank <= 6 -> Rank 1` Collapse & Exact $\mathcal{K}_1, \dots, \mathcal{K}_6$ Prover | `round9-route1-rank1-fan-and-2d-lift/76-1d-rank6-to-rank1-collapse.md` | Running |
+| 77 | Option 1 (2/6) | Universal Variational & Integration-by-Parts Rank-1 Prover ($d_\perp \in \{1, 2\}$) | `round9-route1-rank1-fan-and-2d-lift/77-universal-variational-rank1-ibp.md` | Running |
+| 78 | Option 1 (3/6) | $2+1\mathrm{D}$ `Lemma 2D-SSR` Closure Prover (Track 54 Engine 2 Gaps 2A & 2B) | `round9-route1-rank1-fan-and-2d-lift/78-2d-lemma-ssr-gaps-2a-2b.md` | Running |
+| 79 | Option 1 (4/6) | $2+1\mathrm{D}$ Finite-Rank $O(h^1)$ Expansion & Empirical Rank-1 Mechanism Lab | `round9-route1-rank1-fan-and-2d-lift/79-2d-finite-rank-and-mechanism-lab.md` | Running |
+| 80 | Option 1 (5/6) | Hybrid Rough Arrival-Wall Prover (Track 68 Atom 1 & Multi-Point Airy-Sheet Repulsion) | `round9-route1-rank1-fan-and-2d-lift/80-hybrid-rough-arrival-wall-atom1.md` | Running |
+| 81 | Option 1 (6/6) | Block-Lindeberg `EXACT-C1-RG` Spectral Matrix Collapse & `Super-SSR` Prover | `round9-route1-rank1-fan-and-2d-lift/81-block-lindeberg-c1-rg-collapse.md` | Running |
+| 82 | Option 2 (1/2) | Shared-Endpoint Increment Cancellation & Fan-Sector Contraction Prover | `round9-route1-rank1-fan-and-2d-lift/82-shared-endpoint-increment-fan-contraction.md` | Running |
+| 83 | Option 2 (2/2) | $1+1\mathrm{D}$ & $2+1\mathrm{D}$ Increment-Fan & Coalescence-Annihilation Empirical Lab & Red-Team | `round9-route1-rank1-fan-and-2d-lift/83-increment-fan-coalescence-lab.md` | Running |
+| 84 | Option 3 (1/2) | Forensic 3D-Lift Audit of `FPP-fluctuations` (`planar.tex`, `growth.tex`, `landscape.tex`) | `round9-route1-rank1-fan-and-2d-lift/84-2d-fpp-fluctuations-3d-lift-audit.md` | Running |
+| 85 | Option 3 (2/2) | Forensic 3D-Lift Audit of `KPZ-universality` (`lpp-general.tex`, `fpp`) & Continuation-Count Engine | `round9-route1-rank1-fan-and-2d-lift/85-kpz-universality-3d-lift-audit.md` | Running |
