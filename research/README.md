@@ -145,3 +145,20 @@ Twelve parallel `Gemini Neon (XHigh)` investigations across four squads building
 | 63 | IV (CAP-A) | Architecture A Scale-Monotone Upper-Envelope CAP Analyst | [`round7-ssr-nhim-and-discreteness/63-architecture-a-upper-envelope-cap.md`](round7-ssr-nhim-and-discreteness/63-architecture-a-upper-envelope-cap.md) | Complete |
 | 64 | IV (Red Team) | Round 7 Ruthless Red-Team Adversary (Auditing Tracks 48–52 & Squads I–III) | [`round7-ssr-nhim-and-discreteness/64-round7-ruthless-red-team.md`](round7-ssr-nhim-and-discreteness/64-round7-ruthless-red-team.md) | Complete |
 | 65 | IV (2D Lab) | $2+1\mathrm{D}$ De-Amplituded `4*A1b+4*A2`, Twin-Peak Split & $\gamma_{\mathrm{ir}}$ Lab | [`round7-ssr-nhim-and-discreteness/65-2d-deamplituded-ssr-and-gamma-ir-lab.md`](round7-ssr-nhim-and-discreteness/65-2d-deamplituded-ssr-and-gamma-ir-lab.md) | Complete |
+
+## Round 8: 10-Agent Non-Integrable $1+1\mathrm{D}$ Assault on Genuine Two-Law Contraction of $T(D) = S_2(D \odot D)$ (`round8-1d-two-law-contraction/`)
+
+Ten parallel `Gemini Neon (XHigh)` investigations searching for a non-integrable two-law contraction proof of min-plus doubling $T(D) = S_2(D \odot D)$ in $1+1\mathrm{D}$ (built to lift to $2+1\mathrm{D}$): four on Route 1 (Rank-1 Single-Slab Lindeberg Universality), four on Route 2 (Dimension-Free Tilted-Palm / Weighted Lower-Tail $L^1$ / Choquet / Finite-$\beta$ Contraction), and two on Route 3 (Cut-and-Recouple Corridor & Tropical Reflection Coupling).
+
+| # | Route | Track | Report | Status |
+|---|---|---|---|---|
+| 66 | Route 1 (1/4) | $1+1\mathrm{D}$ Rank-1/Rank-2 Single-Slab Exact Mechanism Prover | `round8-1d-two-law-contraction/66-1d-rank1-lindeberg-mechanism.md` | Running |
+| 67 | Route 1 (2/4) | $1+1\mathrm{D}$ Hybrid-Background Lindeberg Stability & Local Contraction Prover | `round8-1d-two-law-contraction/67-1d-hybrid-lindeberg-stability.md` | Running |
+| 68 | Route 1 (3/4) | $1+1\mathrm{D}$ One-Sided Gaussian-LPP $\to$ Directed-Landscape Lindeberg Prover | `round8-1d-two-law-contraction/68-1d-gauss-lpp-to-landscape-lindeberg.md` | Running |
+| 69 | Route 1 (4/4) | $1+1\mathrm{D}$ Route-1 Lindeberg Empirical Lab & Red-Team | `round8-1d-two-law-contraction/69-1d-lindeberg-rank1-lab-and-redteam.md` | Running |
+| 70 | Route 2 (1/4) | Tilted-Palm Metric Contraction Prover | `round8-1d-two-law-contraction/70-tilted-palm-metric-contraction.md` | Running |
+| 71 | Route 2 (2/4) | Dimension-Free Weighted-$L^1$ & Choquet Survival Functional Contraction Prover | `round8-1d-two-law-contraction/71-dimension-free-weighted-l1-lift.md` | Running |
+| 72 | Route 2 (3/4) | Finite-Temperature SHE/Polymer to Zero-Temperature Tropical Contraction Prover | `round8-1d-two-law-contraction/72-finite-temp-to-tropical-contraction.md` | Running |
+| 73 | Route 2 (4/4) | $1+1\mathrm{D}$ Route-2 Tilted-Palm & Weighted-$L^1$ Contraction Lab & Red-Team | `round8-1d-two-law-contraction/73-1d-tilted-palm-weighted-l1-lab.md` | Running |
+| 74 | Route 3 (1/2) | Cut-and-Recouple Corridor & Optimal-Transport Contraction Prover | `round8-1d-two-law-contraction/74-cut-and-recouple-corridor-coupling.md` | Running |
+| 75 | Route 3 (2/2) | Tropical Reflection-Coupling, Coalescence-Assisted Coupling & Route-3 Red-Team | `round8-1d-two-law-contraction/75-tropical-reflection-coupling-and-redteam.md` | Running |
