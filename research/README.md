@@ -191,7 +191,7 @@ Ten parallel `Gemini Neon (XHigh)` investigations attacking the four sharpest po
 | # | Squad | Track | Report | Status |
 |---|---|---|---|---|
 | 86 | Idea 1 (1/3) | $2+1\mathrm{D}$ Exterior-Pairing Compactness & Angular-Harmonic Screening Prover | `round10-2d-compactness-ssr-nonlinear-r2-and-1d-analytic/86-2d-exterior-compactness-and-screening.md` | Running |
-| 87 | Idea 1 (2/3) | Infinite-Dimensional Quasi-Compact `EXACT-C1-RG` Master Sandwich Prover | `round10-2d-compactness-ssr-nonlinear-r2-and-1d-analytic/87-quasi-compact-c1-rg-sandwich.md` | Running |
+| 87 | Idea 1 (2/3) | Infinite-Dimensional Quasi-Compact `EXACT-C1-RG` Master Sandwich Prover | [`round10-2d-compactness-ssr-nonlinear-r2-and-1d-analytic/87-quasi-compact-c1-rg-sandwich.md`](round10-2d-compactness-ssr-nonlinear-r2-and-1d-analytic/87-quasi-compact-c1-rg-sandwich.md) | Complete |
 | 88 | Idea 1 (3/3) | $2+1\mathrm{D}$ Exterior-Pairing SVD & Microscopic $M = 1 \to 2$ Doubling Empirical Lab | `round10-2d-compactness-ssr-nonlinear-r2-and-1d-analytic/88-2d-exterior-svd-and-doubling-lab.md` | Running |
 | 89 | Idea 2 (1/2) | Unconditional $\Delta_{\mathrm{ti}} \ge 2 - 2\alpha_{\mathrm{sp}}$ & `Lemma 2D-SSR` Closure Prover | `round10-2d-compactness-ssr-nonlinear-r2-and-1d-analytic/89-2d-delta-ti-closure-prover.md` | Running |
 | 90 | Idea 2 (2/2) | $2+1\mathrm{D}$ $\Delta_{\mathrm{ti}}$ & Mesoscopic Single-Well Decoupling Lab & Counterexample Hunter | `round10-2d-compactness-ssr-nonlinear-r2-and-1d-analytic/90-2d-delta-ti-lab-and-redteam.md` | Running |
