@@ -169,9 +169,11 @@ Ten parallel `Gemini Neon (XHigh)` investigations searching for a formula-free t
 
 Ten parallel `Gemini Neon (XHigh)` investigations across three squads: six on Option 1 (cracking Route 1's `Rank <= 6 -> Rank 1` mechanism, universal variational IBP, `Lemma 2D-SSR` Gaps 2A/2B, $2+1\mathrm{D}$ finite-rank lab, rough hybrid arrival wall, and Block-Lindeberg `EXACT-C1-RG` matrix collapse), two on Option 2 (testing shared-endpoint increment cancellation on Track 71's Fan+Coalescence wall), and two on Option 3 (forensic mining of December 2026 2D FPP/LPP universality proofs in `FPP-fluctuations` and `KPZ-universality` for non-planar engines lifting to 3D).
 
+- **Master Synthesis:** [`round9-route1-rank1-fan-and-2d-lift/00-SYNTHESIS.md`](round9-route1-rank1-fan-and-2d-lift/00-SYNTHESIS.md)
+
 | # | Squad | Track | Report | Status |
 |---|---|---|---|---|
-| 76 | Option 1 (1/6) | $1+1\mathrm{D}$ `Rank <= 6 -> Rank 1` Collapse & Exact $\mathcal{K}_1, \dots, \mathcal{K}_6$ Prover | `round9-route1-rank1-fan-and-2d-lift/76-1d-rank6-to-rank1-collapse.md` | Running |
+| 76 | Option 1 (1/6) | $1+1\mathrm{D}$ `Rank <= 6 -> Rank 1` Collapse & Exact $\mathcal{K}_1, \dots, \mathcal{K}_6$ Prover | [`round9-route1-rank1-fan-and-2d-lift/76-1d-rank6-to-rank1-collapse.md`](round9-route1-rank1-fan-and-2d-lift/76-1d-rank6-to-rank1-collapse.md) | Complete |
 | 77 | Option 1 (2/6) | Universal Variational & Integration-by-Parts Rank-1 Prover ($d_\perp \in \{1, 2\}$) | [`round9-route1-rank1-fan-and-2d-lift/77-universal-variational-rank1-ibp.md`](round9-route1-rank1-fan-and-2d-lift/77-universal-variational-rank1-ibp.md) | Complete |
 | 78 | Option 1 (3/6) | $2+1\mathrm{D}$ `Lemma 2D-SSR` Closure Prover (Track 54 Engine 2 Gaps 2A & 2B) | [`round9-route1-rank1-fan-and-2d-lift/78-2d-lemma-ssr-gaps-2a-2b.md`](round9-route1-rank1-fan-and-2d-lift/78-2d-lemma-ssr-gaps-2a-2b.md) | Complete |
 | 79 | Option 1 (4/6) | $2+1\mathrm{D}$ Finite-Rank $O(h^1)$ Expansion & Empirical Rank-1 Mechanism Lab | [`round9-route1-rank1-fan-and-2d-lift/79-2d-finite-rank-and-mechanism-lab.md`](round9-route1-rank1-fan-and-2d-lift/79-2d-finite-rank-and-mechanism-lab.md) | Complete |
