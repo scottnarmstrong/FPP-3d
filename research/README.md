@@ -148,11 +148,13 @@ Twelve parallel `Gemini Neon (XHigh)` investigations across four squads building
 
 ## Round 8: 10-Agent Non-Integrable $1+1\mathrm{D}$ Assault on Genuine Two-Law Contraction of $T(D) = S_2(D \odot D)$ (`round8-1d-two-law-contraction/`)
 
-Ten parallel `Gemini Neon (XHigh)` investigations searching for a non-integrable two-law contraction proof of min-plus doubling $T(D) = S_2(D \odot D)$ in $1+1\mathrm{D}$ (built to lift to $2+1\mathrm{D}$): four on Route 1 (Rank-1 Single-Slab Lindeberg Universality), four on Route 2 (Dimension-Free Tilted-Palm / Weighted Lower-Tail $L^1$ / Choquet / Finite-$\beta$ Contraction), and two on Route 3 (Cut-and-Recouple Corridor & Tropical Reflection Coupling).
+Ten parallel `Gemini Neon (XHigh)` investigations searching for a formula-free two-law contraction proof of min-plus doubling $T(D) = S_2(D \odot D)$ in $1+1\mathrm{D}$ (built to lift to $2+1\mathrm{D}$): four on Route 1 (Rank-1 Single-Slab Lindeberg Universality), four on Route 2 (Dimension-Free Tilted-Palm / Weighted Lower-Tail $L^1$ / Choquet / Finite-$\beta$ Contraction), and two on Route 3 (Cut-and-Recouple Corridor & Tropical Reflection Coupling).
+
+- **Master Synthesis:** [`round8-1d-two-law-contraction/00-SYNTHESIS.md`](round8-1d-two-law-contraction/00-SYNTHESIS.md)
 
 | # | Route | Track | Report | Status |
 |---|---|---|---|---|
-| 66 | Route 1 (1/4) | $1+1\mathrm{D}$ Rank-1/Rank-2 Single-Slab Exact Mechanism Prover | `round8-1d-two-law-contraction/66-1d-rank1-lindeberg-mechanism.md` | Running |
+| 66 | Route 1 (1/4) | $1+1\mathrm{D}$ Rank-1/Rank-2 Single-Slab Exact Mechanism Prover | [`round8-1d-two-law-contraction/66-1d-rank1-lindeberg-mechanism.md`](round8-1d-two-law-contraction/66-1d-rank1-lindeberg-mechanism.md) | Complete |
 | 67 | Route 1 (2/4) | $1+1\mathrm{D}$ Hybrid-Background Lindeberg Stability & Local Contraction Prover | [`round8-1d-two-law-contraction/67-1d-hybrid-lindeberg-stability.md`](round8-1d-two-law-contraction/67-1d-hybrid-lindeberg-stability.md) | Complete |
 | 68 | Route 1 (3/4) | $1+1\mathrm{D}$ One-Sided Gaussian-LPP $\to$ Directed-Landscape Lindeberg Prover | [`round8-1d-two-law-contraction/68-1d-gauss-lpp-to-landscape-lindeberg.md`](round8-1d-two-law-contraction/68-1d-gauss-lpp-to-landscape-lindeberg.md) | Complete |
 | 69 | Route 1 (4/4) | $1+1\mathrm{D}$ Route-1 Lindeberg Empirical Lab & Red-Team | [`round8-1d-two-law-contraction/69-1d-lindeberg-rank1-lab-and-redteam.md`](round8-1d-two-law-contraction/69-1d-lindeberg-rank1-lab-and-redteam.md) | Complete |
