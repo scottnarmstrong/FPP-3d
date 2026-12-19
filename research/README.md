@@ -209,7 +209,7 @@ Fourteen parallel `Gemini Neon (XHigh)` investigations across five squads: Squad
 
 | # | Squad | Track | Report | Status |
 |---|---|---|---|---|
-| 96 | Squad A (1/3) | $2+1\mathrm{D}$ Shear-Aligned De-Tilted Coalescence Prover ($\Delta_{\mathrm{ti}} \ge 11/9$) | `round11-1d-proof-closure-3d-detilted-and-nonpert-r2/96-shear-aligned-detilted-coupling.md` | Running |
+| 96 | Squad A (1/3) | $2+1\mathrm{D}$ Shear-Aligned De-Tilted Coalescence Prover ($\Delta_{\mathrm{ti}} \ge 11/9$) | [`round11-1d-proof-closure-3d-detilted-and-nonpert-r2/96-shear-aligned-detilted-coupling.md`](round11-1d-proof-closure-3d-detilted-and-nonpert-r2/96-shear-aligned-detilted-coupling.md) | Complete |
 | 97 | Squad A (2/3) | Moving-Shock Odd-Excess & Nonlinear Higher-Order Lift Prover ($w_F(t) \lesssim t^{-(3-2\kappa)}$) | `round11-1d-proof-closure-3d-detilted-and-nonpert-r2/97-moving-shock-odd-excess.md` | Running |
 | 98 | Squad A (3/3) | Live $2+1\mathrm{D}$ Shear-Aligned Coupling & De-Tilted Local-View Lab | `round11-1d-proof-closure-3d-detilted-and-nonpert-r2/98-2d-shear-aligned-coupling-lab.md` | Running |
 | 99 | Squad B (1/3) | $2+1\mathrm{D}$ Quantitative Exterior Screening & Hennion Quasi-Compactness Prover | [`round11-1d-proof-closure-3d-detilted-and-nonpert-r2/99-2d-quantitative-screening-quasi-compact.md`](round11-1d-proof-closure-3d-detilted-and-nonpert-r2/99-2d-quantitative-screening-quasi-compact.md) | Complete |
