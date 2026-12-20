@@ -78,3 +78,4 @@ Do NOT cite these specific retracted sub-claims without applying the documented 
 - `Track 200 Prop 3.2(3)` (`C1b**`) & `Thm 4.1(1)` — fix exponent range to $q \in (20/11, 2)$ and $\varepsilon < c_1 t^{-\xi\Delta}$.
 - `Track 202 Thm B.1(3)` — apply `Track 210`'s 2-line $E = \{W_\infty^{(1,V_D)} > K_\lambda\}$ split and `Track 208`'s $L^1$ norm repair.
 - `Track 193 §14.1` citation typo — `Track 156 §§1.2–1.4` should read `§§1.1–1.4` (`Track 209 Note 193-3`), and reflect `Note 193-2` ($x \mapsto -x$ reflection needed for semisimplicity in `Thm 12`).
+- `Track 196 Thm 3.1(5)` eq. `(3.9)` quantifier-swap typo (caught by `FPP-3d-a` & verified by Round 19 `Track 241`): replace `there exists a nonzero u such that for all s in [0,1]` by `for all s in [0,1] there exists u_s != 0` (matching the proof of `196` and `177` without altering any downstream claim).
