@@ -201,6 +201,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Diamond v1](papers/diamond-v1/diamond.pdf) | [TeX](papers/diamond-v1/diamond.tex) · [OTS](papers/diamond-v1/diamond.pdf.ots) · [Report](papers/diamond-v1/report.json) | 2026-12-20 19:59:40 | Pending |
 | [Stars v1](papers/stars-v1/stars.pdf) | [TeX](papers/stars-v1/stars.tex) · [OTS](papers/stars-v1/stars.pdf.ots) · [Report](papers/stars-v1/report.json) | 2026-12-17 01:21:19 | Pending |
 | [Arcs v1](papers/arcs-v1/arcs.pdf) | [TeX](papers/arcs-v1/arcs.tex) · [OTS](papers/arcs-v1/arcs.pdf.ots) · [Report](papers/arcs-v1/report.json) | 2026-12-17 00:59:19 | Pending |
 | [Triangles v1](papers/triangles-v1/triangles.pdf) | [TeX](papers/triangles-v1/triangles.tex) · [OTS](papers/triangles-v1/triangles.pdf.ots) · [Report](papers/triangles-v1/report.json) | 2026-12-16 23:57:05 | 980482 |
@@ -290,6 +291,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+879a1dc7eb16447b54d60399a1709b128bc4524d6a30eb83344bef7e8cf6d322  papers/diamond-v1/diamond.pdf
 e80d711d5899195fa9f751efec511e49e68c49028e4dbb36ff4cca6e03706eff  papers/stars-v1/stars.pdf
 408b9f4a20dc511539f1fb71e90038edbb4e6c9d409efd49bf16d86a80fc8d37  papers/arcs-v1/arcs.pdf
 8b4d6dcf4b1cdf00de26e46d44ad4ecef1bd2d0c09e8c9cf7af2b879c04dc60e  papers/triangles-v1/triangles.pdf
