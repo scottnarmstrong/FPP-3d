@@ -4,6 +4,8 @@
 **Date:** 2026-12-19
 **Status:** **16 / 16 Complete** — all 16 reports and this synthesis verified, sanitized, indexed in [`../README.md`](../README.md), and pushed to `main`.
 
+> **Round 20 Erratum Addendum (`Track 247` `L3` Re-Check):** Completing Opus `Track 242`'s `L3` cumulant audit triggered by `ties.tex` Prop 1, Round 20 [`Track 247`](../round20-all-fronts-3astra-3fable-18neon/247-track233-ties-fusion-and-l3-recheck.md) ruled **`Track 121` eq. `(2.7)`** (`FW-CUMULANT-COLLAPSE` characteristic-function cumulant bound) **`GAP-FOUND`** (refuted by `ties.tex` Prop 1's counterexample).
+
 ---
 
 ## Executive Overview (Where Both the Non-Integrable $1+1\mathrm{D}$ Proof and the $2+1\mathrm{D}$ Program Stand After Round 12)

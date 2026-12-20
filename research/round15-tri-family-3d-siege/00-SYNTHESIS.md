@@ -4,6 +4,8 @@
 **Date:** 2026-12-19
 **Status:** **14 / 14 Complete** — all 14 reports and this synthesis verified, sanitized (`0` forbidden tokens), indexed in [`../README.md`](../README.md), and pushed to `main`.
 
+> **Round 19–20 Errata Addendum (`ties.tex` / `Track 242` / `Track 247`):** `ties.tex` Prop 1 (audited by Opus `Track 242`) refuted `Track 170 Thm 4 (4.6)` and `(4.4)`, withdrawing `Track 175 §7.2` ("Gap G2 closed unconditionally"). Completing Opus's `L3` cumulant re-check, Round 20 [`Track 247`](../round20-all-fronts-3astra-3fable-18neon/247-track233-ties-fusion-and-l3-recheck.md) ruled: `Track 170 (4.5)` **`GAP-FOUND`** (refuted by `ties.tex` Prop 1); `Track 170 Thm 3` **`PASS-WITH-MINOR-FIXES`**; `Track 170 Thm 5` & `Track 171 Input 2 (Prop. 2.3 Part 3)` **`SPLIT`** (with verbatim repairs in `Track 247 §5`).
+
 ---
 
 ## Executive Overview — Red-Team-Verified Breakthroughs & Exact Status
