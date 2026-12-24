@@ -2,6 +2,17 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Sharp agreement in a single observation
+
+[Agreement in one observation on an arbitrarily long trip](ordinary.pdf) ([source](ordinary.tex)) gives the leading logarithm of agreement conditional on one observed field $F$. For a point trip of duration $T$, draw two hidden fields independently given $F$ at noise level $b$, favoring a fast trip in each. Let $R(F)$ be the conditional probability of exact agreement at a uniform time. At tilt one put $L_b=4\pi/Q_D(2b)$. For any fixed $\eta,\epsilon>0$, some $\xi>0$ works uniformly for large $b$ and $\log T\ge(1+\eta)L_b$ in
+
+$$
+ \mathbb P\big\{R(F)\notin[e^{-(1+\epsilon)L_b},e^{-(1-\epsilon)L_b}]\big\}
+ \le e^{-\xi L_b}.
+$$
+
+The proof estimates what an observer can detect from signals of many paths in one set of Gaussian coordinates. Short displacements use resampling and long displacements use a covariance determinant. Section 8 reuses the same ordinary observation at $b=e^n$ and $T=\lceil \exp(b^3)\rceil$. Almost surely, $\log\log(1/R(F))/n$ tends to $3\kappa_\pm/(1-2\kappa_\pm)$ under the respective stationary extremal laws. The question is whether these two rates agree.
+
 ## Mean agreement for arbitrarily long trips
 
 [Localizing a path from outside an interval](longmean.pdf) ([source](longmean.tex)) fixes one noise level $b$ and uses an ordinary observation of the whole trip. Given that observation, sample two hidden fields independently with a fast trip favored in each by tilt one. Let $R$ be the probability of exact agreement at a uniform time, including the average over the observed field. For $L_b=4\pi/Q_D(2b)$ and each fixed $\eta>0$ the result is
@@ -42,7 +53,7 @@ Section 2 controls the effect of the observed middle even with arbitrary compact
 
 [Agreement after observing the whole trip](through.pdf) ([source](through.tex)) treats a prescribed destination and one ordinary field. At noise level $b$, draw two paths independently given the observation of the full field, biasing toward fast trips. Write $B$ for their conditional mean duration of exact agreement and $\tau=Q_D(2b)\log T/(4\pi)$ at tilt one.
 
-Theorem 1 gives $\mathbb P(bB\le u\tau)\le C u+C/(\log T)^2$ for all large $b,T$ and $0<u\le1$. The proof bounds the conditional variance of path increments by a change of moving frame. It then uses the tests in [Predicting arrivals](reveal.pdf) at each dyadic distance from the starting point. When $\tau\to1$ this determines the leading logarithm of $B/T$. Far above the threshold, the sharp size conditional on the observed field remains open.
+Theorem 1 gives $\mathbb P(bB\le u\tau)\le C u+C/(\log T)^2$ for all large $b,T$ and $0<u\le1$. The proof bounds the conditional variance of path increments by a change of moving frame. It then uses the tests in [Predicting arrivals](reveal.pdf) at each dyadic distance from the starting point. When $\tau\to1$ this determines the leading logarithm of $B/T$. Above the threshold, the [single observation estimate](ordinary.pdf) now determines the leading logarithm of $B/T$.
 
 Section 5 gives an experiment using only matches at uniformly sampled times. Fix $b=e^n$. For increasing grid values of $s$ take $T=\lceil \exp(b^s)\rceil$ and count matches in $\lceil b T\rceil$ independent trials given the field. The first $s$ at which the count reaches $e^{\sqrt n}$ converges almost surely to $3\kappa_\pm/(1-2\kappa_\pm)$ under the corresponding extremal law. This supplies one test of equality, with very large sample sizes.
 
