@@ -37,8 +37,8 @@
 \newcommand{\charge}{\mathcal L}
 \newcommand{\cost}{\mathcal N}
 \newcommand{\res}{\mathcal E}
-\newcommand{\thresh}{15/256}
-\newcommand{\ellstar}{49/5}
+\newcommand{\thresh}{1/17}
+\newcommand{\ellstar}{39/4}
 \DeclareMathOperator{\Var}{Var}
 \allowdisplaybreaks[1]
 \begin{document}
@@ -1056,20 +1056,26 @@ comparison one until the result of comparison two is known.
 Write $x_i$, $0\le i\le n_1$, for the successive input
 levels of comparison one, starting at zero. Let $y_j$,
 $0\le j\le n_2$, be the levels of comparison two in the
-same order. Choose fractions $p_{ij}$ for $1\le i\le n_1$ with
+same order. For each pair of endpoints $(x_k,y_j)$
+choose a length $s_{kj}\in[0,k]$, nondecreasing in each
+index separately, with $s_{k0}=s_{0j}=0$. This length
+counts the pieces of the first comparison to use, with
+a possible fraction of the last piece. Put
 \[
-  0=p_{i0}\le p_{i1}\le\cdots\le p_{i,n_2}=1,\qquad
-  p_{1j}\ge p_{2j}\ge\cdots\ge p_{n_1,j}.
+  p_{ki,j}=\min\{1,(s_{kj}+1-i)_+\}
+                    \qquad(1\le i\le n_1).
 \]
-Put $\psi_i(y_j)=p_{ij}$, interpolate linearly and continue
-constantly. For $1\le j\le n_2$ let $U_j^E(x)$ in the
-next display denote the linear interpolant with ordinates
+Interpolate $p_i(x_k,y_j)=p_{ki,j}$ bilinearly, continuing
+constantly beyond the last point in each coordinate.
+These functions take values in $[0,1]$ and are nondecreasing
+in each variable. With the ordinates in~\eqref{priorfirst}
+put
 \[
- U_j^E(x_k)=U_0^E+\sum_{i=1}^{k}p_{ij}(U_i^E-U_{i-1}^E)
-                  \qquad(0\le k\le n_1),
+ U_j^E(x_k)=U_0^E+\sum_{i=1}^{n_1}p_{ki,j}(U_i^E-U_{i-1}^E)
+                  \qquad(0\le k\le n_1).
 \]
-again continued constantly. Here the numbers on the right
-are those of~\eqref{priorfirst}. Use in place of the first
+Interpolate linearly in $x$ and continue constantly.
+Use in place of the first
 input inequality of Section~\ref{priorweights} the condition
 \begin{equation}\label{early}
    U_j^E(x)+M_1(x)+\Phi_2^E(x,y_j)\ge J(y_j)
@@ -1085,7 +1091,7 @@ Deduct $(Q_1(x_l),L_1(x_l)/\lambda)$ in place of
 In both choices in~\eqref{back} for comparison two replace
 the constant $a$ of piece $j$ by
 \begin{equation}\label{addsignal}
-    a+\sum_{i=1}^l(p_{ij}-p_{i,j-1})
+    a+\sum_{i=1}^{n_1}(p_{li,j}-p_{li,j-1})
                           \frac{\omega_{1i}\alpha_{1i}}{\lambda}.
 \end{equation}
 Keep the original prices in the input tests and all
@@ -1099,62 +1105,63 @@ Use $w,x$ of Section~\ref{priorweights} and
     y=W_2(f)/t_2,\qquad z_j=W_j(g)/t_j\quad(j=1,2)
 \]
 with $t_2$ common to the two choices as in Section~\ref{thirdsignal}.
-In the first transfer on piece $i$, integrate also over
-$s$ uniform on $[0,1]$. Require $s\le\psi_i(y)$ in the
-input and $s\le\psi_i(z_2)$ in the output, in addition
-to the first level tests. This is allowed by~\eqref{transport}
-applied to the \emph{full} $f,g$. All the changed positions
-are strictly before those meeting either $I_1$ or $I_2$.
-There is no matching in this application. The input multiplier
-can consequently depend on both densities. No class on
-$I_1$ has changed.
+In the first transfer on piece $i$, use a single test
+with a uniform variable $u$ on $[0,1]$ in place of the
+original level test. Require
+\[
+             u\le p_i(x,y)\quad\text{on input},\qquad
+             u\le p_i(z_1,z_2)\quad\text{on output}.
+\]
+For each $u$ an eligible input satisfying its test has all
+the indicated outputs satisfying theirs. Indeed apply
+\eqref{transport} to the \emph{full} $f,g$. All the changed
+positions are strictly before those meeting either $I_1$
+or $I_2$, so both later densities can only increase in this
+comparison, with common normalizations on the two sides.
+There is no matching in this application.
 
-Write $p_i(x)$ for the fraction of the first piece of
-index $i$ below $x$. Applying the cost bound of
-Section~\ref{priorweights} and integrating the new indicator
-replaces $p_i(x)$ by $p_i(x)\psi_i(y)$ in both the
-input term and the integral with the squared multiplier.
-Indeed one uses the same conditional Cauchy--Schwarz,
-then Cauchy--Schwarz also in $s$, and the square of the
-indicator equals itself. This leaves $A_1$ unchanged.
+Use the multiplier $b_i(w)$ of Section~\ref{priorweights}
+on the tested input. Apply the estimate at the price of piece
+$i$, multiply by $\omega_{1i}c_{1i}$, integrate in $u$ and
+sum over $i$. Use conditional Cauchy--Schwarz as there, and
+Cauchy--Schwarz also in $u$. Both the indicator and its
+square integrate to $p_i(x,y)$ on the input side.
+This leaves $A_1$ and the class assignment on $I_1$ unchanged.
 After adding $w/2$, the integrand on the input side is
 \[
- \frac w2+\sum_i p_i(x)\psi_i(y)
+ \frac w2+\sum_i p_i(x,y)
           \max_{0\le d\le1}\{l_{1i}d-wr_{1i}d^2/2\}.
 \]
-At $y=y_j$ and $x=x_k$ with $k>0$ this is a convex
-combination of the expressions in~\eqref{priorfirst} for
-prefixes zero through $k$, with respective weights
-\[
-  1-p_{1j},\quad p_{1j}-p_{2j},\quad\ldots,\quad
-      p_{k-1,j}-p_{kj},\quad p_{kj}.
-\]
-Indeed the total weight of prefixes containing $i$ is
-$p_{ij}$ for $i\le k$. Use only the empty prefix if $k=0$.
+At $y=y_j$ and $x=x_k$ let $m=\lfloor s_{kj}\rfloor$.
+The first $m$ pieces enter fully and the next, if any,
+with fraction $s_{kj}-m$. Thus the expression is the
+linear interpolation of the prefix expressions
+in~\eqref{priorfirst} at $s_{kj}$ with unit spacing.
 Taking the same combination of the lower bounds gives
 $U_j^E(x_k)$, including the term $U_0^E$. Interpolation in
 $x$ at fixed $w,y_j$ now gives $U_j^E(x)$. Adding
 $M_1(x)$ and $\Phi_2^E(x,y_j)$ gives at least $J(y_j)$ by
 \eqref{early}. At $y_0$ it suffices to use nonnegativity.
 At fixed $w,x$, the input expression with the factors
-$\psi_i(y)$, the second comparison term and $J$ are affine
+$p_i(x,y)$, the second comparison term and $J$ are affine
 on each second piece and constant beyond the last.
 
 The output to be included with $g$ in place of
 $S_1(z_1)-L_1(z_1)$ is now
 \[
-                  \sum_i p_i(z_1)\omega_{1i}\alpha_{1i}\psi_i(z_2).
+                  \sum_i p_i(z_1,z_2)\omega_{1i}\alpha_{1i}.
 \]
 Here the first input and output grids agree. In the first
 deduction retain only $Q_1,L_1/\lambda$, since these still
 give the same path estimate in Section~\ref{adapt}. At
-$z_1=x_l$ the new output is precisely the extra term produced
-in the second deduction by~\eqref{addsignal}, after multiplying
-by $\lambda$. This changes only the constant part of
+$z_1=x_l$ the increments in~\eqref{addsignal} are nonnegative.
+Their cumulative sum through $y_j$, multiplied by $\lambda$,
+gives the new output at $z_2=y_j$. Interpolation in $z_2$
+gives it everywhere. This changes only the constant part of
 $\Delta S_2/\lambda$ in~\eqref{mov}. In particular the
 second path estimate uses the original quadratic term.
 For intermediate $z_1$ mix the endpoint decisions in
-the original proportions. The multiplier $p_i(z_1)$ has
+the original proportions. The multiplier $p_i(z_1,z_2)$ has
 this same interpolation and $z_2$ is common to both choices.
 Thus averaging gives exactly the required additional
 output. The decision used for the second deduction depends
@@ -1241,10 +1248,10 @@ This completes both inductions.
 
 \section{The finite calculation}\label{table}
 
-The files \texttt{coefficients.txt} and \texttt{check.py} accompany this note. Run \texttt{python3 check.py} in their directory. The table has 349 rows, one per price. We describe exactly what the integer checks imply.
+The files \texttt{coefficients.txt} and \texttt{check.py} accompany this note. Run \texttt{python3 check.py} in their directory. The table has 346 rows, one per price. We describe exactly what the integer checks imply.
 
 \paragraph{Reading a row.}
-All entries are integers in units of~$10^{-14}$ except for the unscaled row type, the integers for the squared norms, the intermediate values for flags three, four and six, the $28\cdot23$ fractions for flag six, and a final flag in~$\{0,1,2,3,4,6\}$. The first three entries are~$\lambda,\rho(\lambda)$ and the type. The number~$s$ of comparisons equals the type for types one through three. Types four and five use three comparisons as in Sections~\ref{adapt} and~\ref{plans}, respectively. Type six uses two as in Section~\ref{twoprices}. The next ten are
+All entries are integers in units of~$10^{-14}$ except for the unscaled row type, the integers for the squared norms, the intermediate values for flags three, four and seven, the $28\cdot24$ prefix lengths for flag seven, and a final flag in~$\{0,1,2,3,4,7\}$. The first three entries are~$\lambda,\rho(\lambda)$ and the type. The number~$s$ of comparisons equals the type for types one through three. Types four and five use three comparisons as in Sections~\ref{adapt} and~\ref{plans}, respectively. Type six uses two as in Section~\ref{twoprices}. The next ten are
 \begin{equation*}
  \gamma,\theta,\tau_0,\xi,\zeta,\delta,D_2,D_3,p_0,\beta_0\,.
 \end{equation*}
@@ -1308,7 +1315,7 @@ The check verifies that every segment meets its demand. Taking~$L_0$ to be the m
 Use~$(1+\lfloor\sqrt{L_0 J}\rfloor)/R_0$ as an upper bound.
 
 \paragraph{Joint choice on two intervals.}
-There are 6 rows with flag one, none with flag two, 43 with flag three, 77 with flag four and 87 with flag six. Flag six is read as flag four after removing the fractions described below and making the indicated change for type six. For flag four first remove the extra data described below and use the specified replacement flag in this description. Use Section~\ref{paired} on the first two comparisons when~$s\ge2$ or Section~\ref{lastsingle} for a single comparison. In these lists take~$T=10^{17}$ and~$r_i=n_i/T$. Thus the same coefficient formula using the raw integers~$n_i$ takes~$L_0=T$. For verifying~\eqref{pairedtest} or~\eqref{singletest} use the lower masses~$m_i=\lfloor T\omega_i c_i\rfloor>0$ in integer units, reserving the original masses for the upper bounds on coefficients. Read each list in order of increasing level.
+There are 6 rows with flag one, none with flag two, 42 with flag three, 77 with flag four and 85 with flag seven. Flag seven is read as flag four after removing the prefix lengths described below and making the indicated change for type six. For flag four first remove the extra data described below and use the specified replacement flag in this description. Use Section~\ref{paired} on the first two comparisons when~$s\ge2$ or Section~\ref{lastsingle} for a single comparison. In these lists take~$T=10^{17}$ and~$r_i=n_i/T$. Thus the same coefficient formula using the raw integers~$n_i$ takes~$L_0=T$. For verifying~\eqref{pairedtest} or~\eqref{singletest} use the lower masses~$m_i=\lfloor T\omega_i c_i\rfloor>0$ in integer units, reserving the original masses for the upper bounds on coefficients. Read each list in order of increasing level.
 
 For flags two and three read additional integers after the level weights, before the final size lists if present and before the final flag. These are the 28 lengths~$h_i'$ of Section~\ref{free} and the first four~$\epsilon_i$, each list in increasing level order in units of~$10^{-14}$. The remaining~$\epsilon_i$ equal one, so only five lines occur in~$M_1$. Use~\eqref{loss} with~$G'_i=\omega_i/h_i'$ for the first comparison. For~$s=1$ the two further integers after these lists give~$m,r'$ in units of~$10^{-14},10^{-17}$, respectively. All rows with flag one have~$s\ge2$.
 
@@ -1334,12 +1341,12 @@ For~\eqref{singletest} take a second list of one piece of mass one, with~$m_1=Tm
 \]
 
 \paragraph{A common intermediate function.}
-After replacing flag four as specified below, flag three applies to 104 rows of type five and all 87 of type six. Use Section~\ref{thirdsignal}. After the lengths and the four values of~$\epsilon_i$, read~$m,r'$ for type six only in units of~$10^{-14},10^{-17}$, respectively. Then for both types read 23 increasing integers between zero and~$T$ exclusively. These are the intermediate values of~$T J$ at the knots of comparison two in increasing order of level. Append the endpoints zero and~$T$ at the beginning and end. Use~$r_i=n_i/T$ for \emph{all} lists on these rows. There is no separate test of~\eqref{leveltest} for comparison three.
+After replacing flag four as specified below, flag three applies to 103 rows of type five and all 85 of type six. Use Section~\ref{thirdsignal}. After the lengths and the four values of~$\epsilon_i$, read~$m,r'$ for type six only in units of~$10^{-14},10^{-17}$, respectively. Then for both types read 23 increasing integers between zero and~$T$ exclusively. These are the intermediate values of~$T J$ at the knots of comparison two in increasing order of level. Append the endpoints zero and~$T$ at the beginning and end. Use~$r_i=n_i/T$ for \emph{all} lists on these rows. There is no separate test of~\eqref{leveltest} for comparison three.
 
 Run the preceding prefix test with the values of~$J$ as targets in place of~$G_2$ to obtain~\eqref{through}. Run it again with~$J$ in place of~$U+M_1$. Its lengths are~$2\omega_{2i}/x_i^2$ for the later grid in~\eqref{grid}, followed by the constant interval. For type five use the prefixes of comparison three with target~$G_3$ to obtain~\eqref{throughthree}. For type six use the single piece with~$m_1=Tm$, $n_1=Tr'$ and target one to obtain~\eqref{throughtwo}. In each test the empty prefix follows from nonnegativity. Interpolation gives the inequalities on the whole quadrant.
 
 \paragraph{Weights chosen by the first density.}
-Flag four uses Section~\ref{priorweights} on 16 rows of type one, 61 of type five and, through flag six, 87 of type six. Except for the extra data below, read these rows as if the flag were two for type one and three otherwise. Use four successive intervals with endpoints~$0,2/100,7/100,17/100,\infty$. The data for the second estimate already read are for the first interval. After all other lists and immediately before the final flag, read three further sets of these data in order. Each set consists of the pair~$m_E,r'_E$ for type one, or the 24 entries~$c_{2i}^E$ followed by the 24 entries~$n_{2i}^E$ for types five and six, in the same units and order as before.
+Flag four uses Section~\ref{priorweights} on 16 rows of type one, 61 of type five and, through flag seven, 85 of type six. Except for the extra data below, read these rows as if the flag were two for type one and three otherwise. Use four successive intervals with endpoints~$0,2/100,7/100,17/100,\infty$. The data for the second estimate already read are for the first interval. After all other lists and immediately before the final flag, read three further sets of these data in order. Each set consists of the pair~$m_E,r'_E$ for type one, or the 24 entries~$c_{2i}^E$ followed by the 24 entries~$n_{2i}^E$ for types five and six, in the same units and order as before.
 
 The preceding lower bound for each~$U_m$ is valid in~\eqref{priorfirst} for all~$w\ge0$. Indeed use the weights constructed there in the maxima, since their normalized sum of squares is at most one. To improve the bound in a class, replace each~$l_{1i}$ by its lower bound~$m_i/T$ in~\eqref{priorfirst}. Call the expression inside the infimum~$b(w)$ after this replacement. It is convex as a sum of maxima of affine functions. At a positive finite endpoint~$p/100$, write~$A=\sum m_i$ and~$B=\sum n_i$ over indices in the prefix satisfying~$100m_i\ge p n_i$. Put~$V=\sum m_i^2/n_i$ over the remaining indices. Then
 \[
@@ -1419,15 +1426,21 @@ Use Section~\ref{twoprices}. Form the 29 pairs as for type five, with~$\theta=1$
   \left(\frac{m^2\rho(\gamma'/m)^2}{\chi D_2r'}\right)^{r/2}.
 \]
 
-\paragraph{Flag six.}
+\paragraph{Flag seven.}
 For these rows of type six use Proposition~\ref{laterdensity}.
-Immediately before the flag read $28\cdot23$ integers
-$Qp_{ij}$ with $Q=10^5$, first in increasing $i$ and
-within each $i$ in increasing $j=1,\ldots,23$.
-Adjoin columns zero and $Q$ and check both monotonicities.
-Use the four class lists as before, now testing~\eqref{early}
-for each second prefix $j>0$. Use the exact combinations
-of the rounded first ordinates in units of $1/T$.
+Immediately before the flag read $28\cdot24$ integers
+$Qs_{kj}$ with $Q=10^5$, first in increasing $k$ and
+within each $k$ in increasing $j=1,\ldots,24$.
+Adjoin the zero row and column, check both monotonicities
+and require $0\le Qs_{kj}\le Qk$. Use the four class
+lists as before, now testing~\eqref{early} for each
+second prefix $j>0$. For $Qs_{kj}=Qm+t$ with $0\le t<Q$,
+use the combined integer ordinate
+\[
+               Q U_m+t(U_{m+1}-U_m)
+\]
+in units of $1/(QT)$, with $U_i$ the class lower ordinates
+in units of $1/T$. Omit the second term for $t=0$.
 In detail, put $G=10^{14}$. On an interval
 $[x/G,(x+h)/G]$ with endpoint ordinates $B/(QT)$ and
 $(B+\delta)/(QT)$, add to each required line of $2T M_1(s)$
@@ -1446,10 +1459,13 @@ with the extra constants in~\eqref{addsignal} in both
 applications of~\eqref{dual}. The remaining tests and all
 input prices stay unchanged. Piece $j$ has index $24-j$
 in the reversed second list, starting at zero.
-Passing from one first endpoint to the next can change
-several constants. Reuse the earlier steps only until
-the first changed entry in stored order, then recompute
-all the remaining steps.
+Compute the additional payments by interpolating the
+prefix sums of $\omega_{1i}\alpha_{1i}/\lambda$ at $s_{kj}$
+with unit spacing, then differencing in $j$. When increasing
+$k$, update these nonnegative payments by their signed
+differences from the preceding list. Reuse earlier steps
+only until the first changed entry in stored order, then
+recompute all the remaining steps.
 
 \paragraph{Integer bounds.}
 The check verifies the stated signs, the order of the~$T_j$, the price constraints including those of the first row, and~\eqref{test} with~$b=3/4$,~$\ell=\ellstar$. It uses rational arithmetic except when taking powers. With~$R_0=10^{16}$, for a nonnegative rational~$z$ and positive integers~$a,b'$ it finds an integer~$x$ and checks by powers that
@@ -1459,7 +1475,7 @@ The check verifies the stated signs, the order of the~$T_j$, the price constrain
 Thus~$x/R_0$ and~$(x+1)/R_0$ bound~$z^{a/b'}$ from below and above. For each middle term the check takes the~$r/2$ power of the squared coefficient. It rounds costs upward and the right side of the strict inequality in~\eqref{test} downward. In~\eqref{combine2} and~\eqref{combine}, including the modifications~\eqref{planscale} and~\eqref{terminalchoice}, all intermediate sums and powers are nondecreasing in the nonnegative coefficients, so rounding each upward preserves the upper bound.
 
 \begin{proof}[Proof of Theorem~\ref{finite}]
-There are 42 rows with one comparison, 87 with two and 220 with three. Of the latter, 113 use the two choices of Section~\ref{plans}. The check gives~$\sum_i c_i^r\le(1-2\cdot10^{-6})(U_*\rho(\lambda))^r$ on every row. By continuity and finiteness the strict inequalities persist at some smaller~$\ell$. Apply Proposition~\ref{closing} at the first price with~$C=\Omega$ and~$f=\one_U$. The upper bound in~\eqref{cs} gives~\eqref{goal}.
+There are 42 rows with one comparison, 85 with two and 219 with three. Of the latter, 112 use the two choices of Section~\ref{plans}. The check gives~$\sum_i c_i^r\le(1-2\cdot10^{-6})(U_*\rho(\lambda))^r$ on every row. By continuity and finiteness the strict inequalities persist at some smaller~$\ell$. Apply Proposition~\ref{closing} at the first price with~$C=\Omega$ and~$f=\one_U$. The upper bound in~\eqref{cs} gives~\eqref{goal}.
 \end{proof}
 
 \section{Passage times}\label{application}
@@ -1492,7 +1508,7 @@ For clarity, the records in the count at a cut are the marker slot, its spatial 
 Take~$h=\lceil C_2 A(T)\rceil$ in~\eqref{goal}. The saving on the optimum and the exponential tail of~$Z_T$ make the first term at most half the mass of~$U$ for a sufficiently large fixed~$C_2$. Squaring and using~\eqref{data} gives
 \begin{equation*}
  T^b\le C(\log(2+T))^C A(T)^{\ell+3}\,,\qquad
- \beta=\frac{b}{\ell+3}>\frac{3/4}{\ellstar+3}=\frac{15}{256}\,.
+ \beta=\frac{b}{\ell+3}>\frac{3/4}{\ellstar+3}=\frac{1}{17}\,.
 \end{equation*}
 In particular~$A(T)\ge T^\beta/K'_T$ with~$K'_T$ a fixed power of the logarithm times a constant. For every fixed sufficiently large~$T$ we obtain
 \begin{equation}\label{record}

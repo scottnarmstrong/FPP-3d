@@ -9,11 +9,11 @@ from pathlib import Path
 from math import isqrt
 
 G = 10**14   # denominator of stored prices and coefficients
-Q = 10**5    # denominator of the retained fractions
+Q = 10**5    # denominator of the prefix lengths
 P = 24       # number of comparison slopes
 R = 10**16   # denominator used in rounding costs
 B = F(3, 4)
-ELL = F(49,5)
+ELL = F(39,4)
 R_POWER = 2 / (2 + B)
 KNOTS = [F(1), F(5,6), F(2,3), F(1,2), F(0)]
 
@@ -182,7 +182,9 @@ def joint_test(entries,allocation,xi,u,i,profile=None,last=None,via=None,cut=Non
             test=[]
             base=Q*U[0]
             for k,(x,y) in enumerate(zip(knots,knots[1:])):
-                delta=gates[k][j]*(U[k+1]-U[k])
+                m,t=divmod(gates[k][j],Q)
+                value=Q*U[m]+(t*(U[m+1]-U[m]) if t else 0)
+                delta=value-base
                 h=y-x
                 # Twice the interpolated lower bound, with denominator Q*h.
                 d=2*(base*h-delta*x)
@@ -378,11 +380,11 @@ def main():
         if k+1==len(data):
             return cost_units[k]
         return cost_units[k]-(cost_units[k]-cost_units[k+1])*(z-price_units[k])//(price_units[k+1]-price_units[k])
-    check(len(data) == 349, 'table length')
+    check(len(data) == 346, 'table length')
     check(prices[0] > 1 and min(costs) > 0, 'sign')
     check(all(a < b for a,b in zip(prices, prices[1:])), 'price order')
     check(all(a>=b for a,b in zip(costs,costs[1:])), 'cost order')
-    check(B / (ELL + 3) == F(15,256), 'exponent')
+    check(B / (ELL + 3) == F(1,17), 'exponent')
     counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
     worst = F(0)
 
@@ -397,7 +399,7 @@ def main():
 
     for i,row in enumerate(data):
         joint = row.pop()
-        check(joint in (0,1,2,3,4,6) and (i>0 or joint==0),"joint flag")
+        check(joint in (0,1,2,3,4,7) and (i>0 or joint==0),"joint flag")
         lam, rho, m = prices[i], costs[i], row[2]
         check(m in (1,2,3,4,5,6) and (i != 0 or m == 1), ('type', i))
         counts[m] += 1
@@ -429,15 +431,16 @@ def main():
         profile = last = None
 
         gates=None
-        deferred = joint == 6
+        deferred = joint == 7
         if deferred:
-            check(bounce, ('fractional comparison',i))
-            entries0=row[-28*23:]
-            row=row[:-28*23]
-            check(len(entries0)==28*23, ('gate length',i))
-            gates=[([0]+entries0[23*j:23*j+23]+[Q]) for j in range(28)]
-            check(all(v==sorted(v) for v in gates), ('second order',i))
-            check(all(all(x>=y for x,y in zip(u,v)) for u,v in
+            check(bounce, ('prefix matrix',i))
+            entries0=row[-28*24:]
+            row=row[:-28*24]
+            check(len(entries0)==28*24, ('matrix length',i))
+            gates=tuple([0]+entries0[24*j:24*j+24] for j in range(28))
+            check(all(v==sorted(v) and v[-1]<=Q*(k+1)
+                      for k,v in enumerate(gates)), ('second order',i))
+            check(all(all(x<=y for x,y in zip(u,v)) for u,v in
                       zip(gates,gates[1:])), ('first order',i))
             joint=4
         classes=None
@@ -680,10 +683,22 @@ def main():
                 coeff.append(lam*w/(c*y))
             shifts=None
             if gates is not None:
+                # Signed increments maintain the actual nonnegative payments.
+                amounts=[F(0)]
+                for t in signal[:28]:
+                    amounts.append(amounts[-1]+t)
                 shifts=[]
-                for u0,vals in zip(signal[:28],gates):
-                    shifts.append([(23-k,u0*F(b-a,Q)) for k,(a,b) in
-                        enumerate(zip(vals,vals[1:])) if b>a])
+                old=[F(0)]*24
+                for vals in gates:
+                    cumulative=[]
+                    for q in vals:
+                        idx,t=divmod(q,Q)
+                        cumulative.append(amounts[idx]+(signal[idx]*F(t,Q) if t else 0))
+                    new=[b-a for a,b in zip(cumulative,cumulative[1:])]
+                    check(min(new)>=0, ('matrix payments',i))
+                    update=[(23-k,b-a) for k,(a,b) in enumerate(zip(old,new)) if a!=b]
+                    shifts.append(update or [(23,F(0))])
+                    old=new
             continuation(anchors,shares,signal[28:],coeff,seq,i,chi,scale,bonus,shifts)
         else:
             # For these rows the stored p0 is the common terminal mass.

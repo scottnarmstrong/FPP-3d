@@ -2,6 +2,25 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## A finite list of trips of one duration
+
+[Comparing two laws at one duration](sensitivity.pdf) ([source](sensitivity.tex)) uses trips lasting one unit of time. A test offers finitely many starting and ending sites with charges and a fixed alternative to making the trip. Write $V(P)$ for the expected minimum in law $A$ minus that in law $B$. Fix the cost unit in each law by setting its pressure at tilt one equal to one. Theorem 1 gives a fixed scale factor $T>1$ and a **finite** list of rational tests $\mathcal P$. Put
+
+$$
+L(A,B)=\min\left(\max_{P\in\mathcal P} V(P)_+,\,\max_{P\in\mathcal P}(-V(P))_+\right).
+$$
+
+If all tests favor one law, $L=0$ and the distance between the laws decreases by a fixed factor on rescaling by $T$. Writing $A_j,B_j$ for the extremal laws after rescaling by $T^j$, the proof gives
+
+$$
+\kappa_+-\kappa_-\le C\liminf_{n\to\infty}
+\frac1n\sum_{j=0}^{n-1} L(A_j,B_j).
+$$
+
+If the indices differ, both signs must occur with size comparable to the distance on a positive fraction of scales. The fraction has a lower bound independent of the size of the difference of indices. Section 7 also gives a normalization using finite price tests alone. The argument proves existence of a list by compactness. Finding one explicitly and controlling the average remain open.
+
+The proof uses the [distance on expected minima](secants.pdf). The pressure comparison integrates a change of one layer against [incoming profiles](tilted.pdf) from opposite laws and uses [support of the profiles](harmonic.pdf) to get strict inequalities.
+
 ## A test at one site
 
 [The winning region between two distant observations](disks.pdf) ([source](disks.tex)) considers the same competition of incoming profiles as the [curvature test](#a-curvature-test-for-comparing-two-laws) below. Condition on the same profile winning at the origin at times zero and $N$. At an intermediate fraction of that time, in units of $\sqrt N$, its winning region converges in finite observations to a possibly empty disk. Independent Brownian bridges determine the center and the signed radius.
