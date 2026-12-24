@@ -2,6 +2,18 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Changing the law during the trip
+
+[The price of changing the law on a long trip](switchcost.pdf) ([source](switchcost.tex)) compares two directed laws directly. Choose units so each has pressure one at tilt one. A traveler starts at zero and ends anywhere after $n$ unit steps. Before each step choose which law to use, seeing all earlier steps. Pay the minimum travel cost $Z_n$ after the fields have been sampled. Require the initial and final law to be the first law. For $m_n\to\infty$ with $m_n/n\to0$, allowing at most $m_n$ changes gives
+
+$$
+ \log\sup\mathbb E e^{-Z_n} = n+\gamma m_n+o(m_n).
+$$
+
+The same $\gamma$ works with any fixed minimum length of stay. It is the least charge per change that prevents any gain in pressure. Theorem 1 computes it as half the range of the log ratio of two [predictions](harmonic.pdf) on finite starting price lists. A change at a favorable ratio produces a gain, and under the weighted dynamics each law eventually visits both ends of this range.
+
+**Different small-time indices force $\gamma>0$.** Equality of the predictions would give a common random price function on a plane. Its spatial Hölder exponent recovers the index by [the terminal site bound](terminalsites.pdf). In particular an upper bound $n+o(\sqrt n)$ with at most $\lfloor\sqrt n\rfloor$ changes on a positive proportion of extremal pairs would prove existence. Such a bound remains open.
+
 ## Uniform recovery from one field
 
 [Uniform agreement over lists of long trips](strongtail.pdf) ([source](strongtail.tex)) sharpens the probability estimate below to $\exp(-\exp(cL_b))$. The argument uses a determinant bound on the conditional covariance of many path displacements. Only a few directions can have very large variance. Recording those directions once suffices to test a whole family of paths.

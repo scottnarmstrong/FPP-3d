@@ -13,7 +13,7 @@ Private research archive. The [Lean project](lean/README.md) proves a comparison
 | [Latest manuscripts](#manuscript-bounds) | $\frac{19}{320}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-350000000}$ | Conditional on the cited estimates, under review |
 | [Lean theorem](lean/Frozen/FluctuationGrowth.lean) | $\frac{50}{1099}<\kappa_-\le\kappa_+<\frac{1}{3}$ | Formal proof with unspecified strict improvements |
 
-Updated 2026-12-24 17:07 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
+Updated 2026-12-24 17:27 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
 
 Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The lower and upper indices $\kappa_-,\kappa_+$ are the supremum of the powers $b$ and the infimum of the powers $d$ for which
 
@@ -62,6 +62,8 @@ $$
 $$
 
 uniformly over integer durations $T$ with $b^3\le\log T\le b^{10}$. The trip can be chosen from this list after seeing the field. Showing that the rates agree would prove existence. See the [existence guide](research/gaussian-bounds/existence.md) for the assumptions, the [single-trip estimate](research/gaussian-bounds/ordinary.pdf), the [two-destination test](research/gaussian-bounds/destination.pdf) and the [conditional path limit](research/gaussian-bounds/given.pdf).
+
+[Changing laws during the trip](research/gaussian-bounds/switchcost.pdf) compares the two laws directly. Normalize both pressures to one. Before each unit step choose a law using the past. If the indices differ, allowing $\lfloor\sqrt n\rfloor$ changes increases the optimal log moment of the negative cost by $\gamma\sqrt n+o(\sqrt n)$ for some $\gamma>0$. The proof computes $\gamma$ from finite lists of starting prices. Proving that this increase is $o(\sqrt n)$ on a set of pairs of positive probability would settle existence.
 
 [A finite list of trips](research/gaussian-bounds/sensitivity.pdf) of duration one would detect unequal indices under the directed limit assumptions. After normalizing the cost unit, some tests would have to favor each law at a positive fraction of scales. The proof gives existence of such a list by compactness. Finding it explicitly and controlling the frequency remain open.
 
