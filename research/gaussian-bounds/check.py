@@ -1,0 +1,642 @@
+"""Verify the finite inequalities for the pathwise count using integers.
+
+Run with Python 3.9 or later and the standard library. The table and the
+argument in the accompanying note are the complete inputs.
+"""
+from bisect import bisect_right
+from fractions import Fraction as F
+from pathlib import Path
+from math import isqrt
+
+G = 10**14   # denominator of stored prices and coefficients
+P = 24       # number of comparison slopes
+R = 10**16   # denominator used in rounding costs
+B = F(3, 4)
+ELL = F(1041,100)
+R_POWER = 2 / (2 + B)
+KNOTS = [F(1), F(5,6), F(2,3), F(1,2), F(0)]
+
+
+def check(test, note):
+    if not test:
+        raise ValueError(note)
+
+
+def floor_power(z, p):
+    """floor(R z**p) by integer root, with the result checked by powers."""
+    a, b = p.numerator, p.denominator
+    check(z >= 0 and a > 0 and b > 0, 'bad base or exponent')
+    n = R**b * z.numerator**a // z.denominator**a
+    if n == 0:
+        return 0
+    x = 1 << ((n.bit_length() + b - 1) // b)
+    while True:
+        y = ((b - 1) * x + n // x**(b - 1)) // b
+        if y >= x:
+            break
+        x = y
+    check(x**b <= n < (x + 1)**b, 'integer root')
+    return x
+
+
+ETA = F(97,100)
+PART = F(2,5)
+SHARES = [ETA*PART, ETA*(1-PART), 1-ETA]
+
+
+def lower_prefix(masses, norms):
+    """Cover masses at the first levels with squared norm at most one."""
+    out = [0]
+    for end in range(1,len(masses)+1):
+        cap = 10**17
+        total = 0
+        order = sorted(range(end),key=lambda j:F(norms[j],masses[j]))
+        available = sum(masses[j]**2//norms[j] for j in order)
+        for j in order:
+            m, n = masses[j], norms[j]
+            if cap*m*m <= available*n*n:
+                total += isqrt(cap*available)
+                break
+            cap -= n
+            check(cap >= 0,'negative remaining squared norm')
+            total += m
+            available -= m*m//n
+        out.append(total)
+    return out
+
+
+def nonnegative(a,b,c,lo,hi):
+    """a+b*x+c/x on [lo,hi], using pairs of integers for endpoints.
+    hi=None stands for infinity. Assumes c>=0.
+    """
+    if lo[0]*lo[0]*b >= lo[1]*lo[1]*c and b >= 0:
+        u,v = lo
+        if not u:
+            return a >= 0
+        return a*u*v+b*u*u+c*v*v >= 0
+    if hi is None:
+        if b <= 0:
+            return b == 0 and a >= 0
+    elif hi[0]*hi[0]*b <= hi[1]*hi[1]*c:
+        u,v = hi
+        return a*u*v+b*u*u+c*v*v >= 0
+    return a >= 0 or a*a <= 4*b*c
+
+
+def joint_test(entries,allocation,xi,u,i,profile=None,last=None):
+    """Verify all interval and second-prefix conditions in Section 7 of the accompanying note."""
+    T = 10**17
+    def first(x):
+        return x.numerator,x.denominator
+    def later(x,y):
+        return y is not None and (x is None or x[0]*y[1]>y[0]*x[1])
+    def terms(pos,count):
+        weights = [w for w,_ in entries[pos:pos+count][::-1]]
+        m = [(T*w*c)//G for w,c in zip(weights,allocation[2*pos:2*pos+count][::-1])]
+        n = allocation[2*pos+count:2*pos+2*count][::-1]
+        check(min(m)>0 and min(n)>0,'joint masses')
+        return weights,m,n
+    w1,m1,r1 = terms(0,28)
+    if last:
+        w2,m2,r2 = [F(1)],[T*last[0]//G],[last[1]]
+        check(min(m2)>0 and min(r2)>0,'terminal masses')
+    else:
+        w2,m2,r2 = terms(28,24)
+    U = lower_prefix(m1,r1)
+    # Twice the intercept and twice the slope, scaled by T.
+    pieces=[]
+    def include(left,right,a,b):
+        x,y = first(2*a)
+        v,w = first(2*b)
+        pieces.append((first(left),None if right is None else first(right),x*w,v*y,y*w))
+    z=F(0)
+    if profile is not None:
+        lengths,lines=profile
+        for k,h in enumerate(lengths):
+            slope = (U[k+1]-U[k])/h
+            include(z,z+h,U[k]-slope*z,slope+T*lines[0][1])
+            z+=h
+        for a,b in lines:
+            check(a>=0 and b>=0 and a+b*z>=lines[0][1]*z, 'initial profile')
+            include(z,None,U[-1]+T*a,T*b)
+    else:
+        grid = [1]*4+[xi+(1-xi)*F(j,P)**2 for j in range(P,0,-1)]
+        for k,(wt,d) in enumerate(zip(w1,grid)):
+            h = 2*wt/(d*d-xi*xi)
+            slope = (U[k+1]-U[k])/h
+            include(z,z+h,U[k]-slope*z,slope+T*xi*xi/2)
+            z+=h
+        check(z <= 1/xi, 'last signal')
+        for s in KNOTS:
+            d=2*xi*s/(1+u+(1-u)*s*s)
+            include(z,None,U[-1]+T*(xi-d),T*d*d/2)
+    need = 0
+    for end in range(1,len(w2)+1):
+        need += -((-T*w2[end-1])//1)
+        order = sorted(range(end),key=lambda j:F(m2[j],r2[j]))
+        # On a segment, twice the covered mass is 2*H-Rs*x+J/x
+        # up to rounding J down.
+        H = sum(m2[:end])
+        Rs = sum(r2[:end])
+        J = 0
+        L = (0,1)
+        for j in order+[None]:
+            Rgt = None if j is None else (m2[j],r2[j])
+            for x,y,a,b,c in pieces:
+                left = x if later(x,L) else L
+                right = Rgt if later(y,Rgt) else y
+                if later(left,right):
+                    continue
+                check(nonnegative(a+2*c*(H-need),b-c*Rs,c*J,left,right),
+                      ('joint level',i,end,j,x,y))
+            if j is not None:
+                H -= m2[j]
+                Rs -= r2[j]
+                J += m2[j]**2//r2[j]
+                L = Rgt
+
+
+def lower_convex(g,y):
+    """Floor the lower convex envelope of the linear grid interpolation."""
+    h=[]
+    for j in range(len(g)):
+        while len(h)>=2:
+            l,r=h[-2],h[-1]
+            if (y[r]-y[l])*(g[j]-g[r]) < (y[j]-y[r])*(g[r]-g[l]):
+                break
+            h.pop()
+        h.append(j)
+    for l,r in zip(h,h[1:]):
+        p,q=y[r]-y[l],g[r]-g[l]
+        for j in range(l+1,r):
+            y[j]=y[l]+p*(g[j]-g[l])//q
+    return y
+
+
+def continuation(anchors,shares,net,coeff,pd,tag):
+    """Sufficient dual test for adaptive second and third comparisons.
+
+    Prices d and supports v are divided by the row price lambda.
+    The beta grid and stored support values use a common denominator R.
+    """
+    check(len(net)==len(coeff)==48 and min(net)>0 and min(coeff)>0,'late list')
+    check(len(pd)==29, 'first list')
+    start = anchors[0][0]
+    end = anchors[-1][0]
+    check(0<start<end and all(start<=p<=end for p,d in pd),'pair domain')
+    hull=[]
+    for p,d in anchors:
+        if hull:
+            check(p>hull[-1][0] and d>hull[-1][1],'support order')
+        while len(hull)>=2:
+            x,y=hull[-2]
+            u,v=hull[-1]
+            if (v-y)*(p-u)<(d-v)*(u-x):
+                break
+            hull.pop()
+        hull.append((p,d))
+    crossings=[(d-y)/(p-x) for (x,y),(p,d) in zip(hull,hull[1:])]
+    check(0<min(crossings) and max(crossings)<6,('slope range',tag))
+    cuts=set((R*s)//1 for s in crossings)
+    cuts.update(R*j//32 for j in range(193))
+    cuts.add(R//128)
+    g=sorted(cuts)
+    ref=[]
+    j=0
+    for b in g:
+        while j<len(crossings) and R*crossings[j]<=b:
+            j+=1
+        p,d=hull[j]
+        ref.append((b*p-R*d)//1)
+    # Lower tangent to beta**2 at (k+1/2)/32, or zero.
+    psi=[]
+    for b in g:
+        k=2*(32*b//R)+1
+        psi.append(max(0,128*k*b-k*k*R))
+    # psi=4096*R*tangent. The value at beta=6 agrees with the left piece.
+    v=[0]*len(g)
+    for t in (2,1,0):
+        v=[x+int(shares[t]*y//1) for x,y in zip(v,ref)]
+        if t==0:
+            break
+        base=v
+        slope=end*sum(shares[t:])
+        rise=[(slope*(r-l))//1 for l,r in zip(g,g[1:])]
+        for j in range((t-1)*24,t*24):
+            c=coeff[j]/4096
+            a,b=c.numerator,c.denominator
+            z=net[j]*R
+            check(z.denominator==1,'price unit')
+            h=z.numerator
+            check(a*psi[-1]>=b*h,('last tangent',tag,j))
+            v=lower_convex(g,[min(y,x+(a*w)//b-h)
+                              for x,y,w in zip(v,base,psi)])
+            # In exact arithmetic clip all slopes exceeding the right ray.
+            # Flooring each increment and the hull ordinates gives a lower bound.
+            for k,delta in enumerate(rise):
+                if v[k+1]>v[k]+delta:
+                    v[k+1]=v[k]+delta
+    for j,(p,d) in enumerate(pd):
+        m=-((-R*p)//1)
+        n=(R*d-end)//1
+        check(all(n*R >= b*m-R*v0 for b,v0 in zip(g,v)),
+              ('continuation',tag,j,max(b*m-R*v0-n*R for b,v0 in zip(g,v))))
+
+
+def main():
+    directory = Path(__file__).parent
+    data = [list(map(int, row.split())) for row in (
+        directory / 'coefficients.txt').read_text(encoding='ascii').splitlines()]
+    prices = [F(row[0], G) for row in data]
+    costs = [F(row[1], G) for row in data]
+    price_units=[row[0] for row in data]
+    cost_units=[row[1] for row in data]
+
+    def price_hi(z):
+        k=bisect_right(price_units,z)-1
+        check(k>=0,'upper interpolation below grid')
+        if k+1==len(data):
+            return cost_units[k]
+        return cost_units[k]-(cost_units[k]-cost_units[k+1])*(z-price_units[k])//(price_units[k+1]-price_units[k])
+    check(len(data) == 361, 'table length')
+    check(prices[0] > 1 and min(costs) > 0, 'sign')
+    check(all(a < b for a,b in zip(prices, prices[1:])), 'price order')
+    check(all(a>=b for a,b in zip(costs,costs[1:])), 'cost order')
+    check(B / (ELL + 3) == F(25,447), 'exponent')
+    counts = {1: 0, 2: 0, 3: 0, 4: 0}
+    worst = F(0)
+
+    def upper(z, r=ELL/2):
+        return F(floor_power(z,r)+1,R)
+
+    def ceil_pow(z):
+        return floor_power(z,R_POWER)+1
+
+    def ceiling(z):
+        return F(-((-R*z)//1),R)
+
+    for i,row in enumerate(data):
+        joint = row.pop()
+        check(joint in (0,1,2) and (i>0 or joint==0),"joint flag")
+        lam, rho, m = prices[i], costs[i], row[2]
+        check(m in (1,2,3,4) and (i != 0 or m == 1), ('type', i))
+        counts[m] += 1
+        dynamic=m==4
+        if dynamic:
+            m=3
+        shares=SHARES
+
+        def value(z):
+            k = bisect_right(prices, z) - 1
+            check(k >= 0, ('interpolation below grid', i, z))
+            if k+1 == len(data):
+                return costs[k]
+            t = (z - prices[k]) / (prices[k+1] - prices[k])
+            check(0 <= t < 1, 'interpolation')
+            return (1-t)*costs[k] + t*costs[k+1]
+
+        n1 = P + len(KNOTS)-1
+        n = n1 + (m-1)*P
+        stop = 13+2*n-m if m <= 2 else 13+n+80+156
+        if dynamic:
+            stop=13+28+3+76
+        profile = last = None
+        if m==3:
+            ratios=[F(k,G) for k in row[-56:-28]]
+            tau_list=[F(k,G) for k in row[-28:]]
+            check(min(ratios)>0 and 0<min(tau_list)<=max(tau_list)<1,'channels')
+            row=row[:-56]
+        if joint == 2:
+            if m == 1:
+                last=row[-2:]
+                row=row[:-2]
+            lengths=[F(x,G) for x in row[-32:-4]]
+            slopes=[F(x,G) for x in row[-4:]]+[F(1)]
+            check(len(lengths)==28 and min(lengths)>0, ('signal lengths',i))
+            check(len(slopes)==5 and min(slopes)>0 and max(slopes)<=1, ('signal slopes',i))
+            row=row[:-32]
+        check(len(row) == stop+2*n, ('length', i))
+        allocation = row[stop:]
+        row = row[:stop]
+        gam, theta, tau, xi, u, shift = [F(k,G) for k in row[3:9]]
+        D2, D3, p0, b0 = [F(k,G) for k in row[9:13]]
+        check((p0 == b0 == 0) or (i>0 and p0 > 0 and (b0 > 0 if m <= 2 else b0 == 0)), ('offset',i))
+        mult = [F(k,G) for k in row[13:13+n]]
+        listed = [F(k,G) for k in row[13+n:]]
+        if dynamic:
+            mult=mult[:28]+[F(1)]*48
+            shares=[F(k,G) for k in row[41:44]]
+            check(min(shares)>0 and sum(shares)==1, 'continuation shares')
+            signal=[F(k,G) for k in row[44:]]
+            check(len(signal)==76 and min(signal)>0, 'signal signs')
+        check(min(mult)>0, ('multipliers',i))
+        check(0 < xi < 1 and 0 < u < 1, ('parameters',i))
+        check((m == 3 and theta >= prices[0] and 0 < tau < 1)
+              or (m <= 2 and theta == 1 and tau == 0), i)
+        D = (1-u*u)/(xi*xi)
+        sigma = (1-u)/(1+u)
+        r0 = xi/(1+u)
+        early = wa = F(0)
+        entries = []
+        prev_d, prev_e = xi, u
+        for j,(t,s) in enumerate(zip(KNOTS,KNOTS[1:])):
+            check(0 <= s < t <= 1, 'order')
+            d = 2*r0*s/(1+sigma*s*s)
+            e = (1-sigma*s*s)/(1+sigma*s*s)
+            check(0 <= d < prev_d and 0 < prev_e < e <= 1, ('lines',i,j))
+            check(e*e == 1-D*d*d, ('slope',i,j))
+            stop = (prev_d*e - d*prev_e)/(e-prev_e)-xi
+            check(stop>early, ('breakpoint',i,j))
+            w = (stop-early)/mult[n1-1-j]
+            entries.append((w,(1-xi*xi)/(prev_e*prev_e)))
+            wa += w
+            early = stop
+            prev_d, prev_e = d, e
+        check(prev_d == 0 and prev_e == 1, 'last slope')
+        grid = [xi+(1-xi)*F(j,P)**2 for j in range(P+1)]
+        pairs = []
+        for j in range(1,P+1):
+            x = grid[j]
+            y = x*x-xi*xi
+            wt = y*(1/(grid[j-1]+x) - (1/(grid[j+1]+x) if j<P else 0))
+            if j == P:
+                wt -= wa
+            check(y > 0 and wt > 0, ('knot',i,j))
+            pairs.append((wt,y))
+        wr = sum(w for w,_ in pairs)
+        check(wr + wa == 1-xi, ('mass',i))
+        # Read the intervals backwards, accumulating each possible suffix.
+        entries = pairs + entries[::-1]
+        check(len(entries)==n1, ('length',i))
+        if joint==2:
+            # P(z) = sqrt(D/2) (Q(z)+a)/e on the piece.
+            qsum=F(0)
+            a=F(0)
+            lines=[]
+            for j in range(28):
+                bnd=27-j
+                wt,_=entries[bnd]
+                e=slopes[min(j,4)]
+                entries[bnd]=(wt,2*wt/(lengths[j]*e*e))
+                if j<=4:
+                    lines.append((a,(1-e*e)/(2*D)))
+                qsum+=mult[bnd]*wt
+                if j<4:
+                    a=slopes[j+1]*(qsum+a)/e-qsum
+            check(lines[0][0]==0 and lines[-1][1]==0,'profile endpoints')
+            profile=lengths,lines
+        tau_upper = upper(tau) if m == 3 else F(0)
+        if m==3:
+            if profile:
+                lengths,lines=profile
+            else:
+                xgrid = [1]*4+[xi+(1-xi)*F(j,P)**2 for j in range(P,0,-1)]
+                lengths=[2*w/(x*x-xi*xi) for (w,_),x in zip(entries[::-1],xgrid)]
+            z=x=F(0)
+            zeta=[]
+            tests=[]
+            newscale=[]
+            for j in range(28):
+                bnd=27-j
+                wt,y=entries[bnd]
+                x+=lengths[j]
+                end=x/ratios[j]
+                check(end>z,'nonpositive interval')
+                entries[bnd]=(wt,y*lengths[j]/(end-z))
+                z=end
+                zeta.append(min(ratios[j-1],ratios[j]) if j else ratios[0])
+                tests.append(((G*theta*zeta[-1])//1, floor_power(tau_list[j],ELL/2)+1))
+                newscale.append(upper(1-tau_list[j]))
+            zeta=zeta[::-1]
+            newscale=newscale[::-1]
+
+        def residual(p, d):
+            check(p > 0 and d > 0, ('right pair',i))
+            cost = p*value(d/p)
+            if m == 3:
+                a = 1+shift*p
+                b = (1-shift)*p
+                check(a > 0 and b > 0 and a+b == 1+p, ('split',i))
+                # Use integer upper bounds at the alternative matching prices.
+                ah=-((-G*a)//1)
+                bound=max(tp*price_hi(th*G//ah) for th,tp in tests)
+                alternative=F(ah*bound,G*G*R)
+                cost=max(cost,max(a*tau_upper*value(theta/a),alternative)+b*value(d/b))
+            return ceiling(cost)
+
+        if m >= 2:
+            if m == 3:
+                check(D2 > 0 and D3 > 0 and 0 < shift < 1 and p0 > 0, ('later entries', i))
+            else:
+                check(D2 > 0 and D3 >= prices[0] and shift == 0 and gam > 0, ('second comparison', i))
+            grid2 = [F(j,P)**2 for j in range(P+1)]
+            pieces = []
+            for j in range(1,P+1):
+                x = grid2[j]
+                w = x*x*(1/(x+grid2[j-1]) - (1/(x+grid2[j+1]) if j<P else 0))
+                check(w > 0, ('later slope',i,j))
+                pieces.append((w,x*x))
+            check(sum(w for w,_ in pieces) == 1, ('later mass',i))
+            entries.extend(pieces)
+            if m == 3:
+                entries.extend(pieces)
+        else:
+            check(D2 == D3 == shift == 0, ('one comparison',i))
+        check(len(entries)==n, ('piece count',i))
+
+        masses = [w*q for (w,_),q in zip(entries,mult)]
+        if m <= 2:
+            U = 1+p0+sum(masses[:n1])
+            p, d = p0, p0*b0
+            actual = []
+            right = residual(p,d) if p else F(0)
+            for k,dp in enumerate(masses[:n1]):
+                end = U*lam-gam if k+1 == n1 else (p+dp)*listed[k]
+                beta = (end-d)/dp
+                check(beta > 0, ('slope',i,k))
+                actual.append(beta)
+                p += dp
+                d = end
+                right = max(right,residual(p,d))
+            check(1+p == U and gam+d == U*lam, ('budget',i))
+            if m == 2:
+                # The first budget ends at U1*lam-gam. The final price occupies D3.
+                p2 = sum(masses[n1:])
+                U += p2
+                p = e = F(0)
+                right2 = F(0)
+                for k,dp in enumerate(masses[n1:]):
+                    end = p2*lam+gam-D3 if k+1 == P else (p+dp)*listed[n1-1+k]
+                    beta = (end-e)/dp
+                    check(beta > 0, ('second slope',i,k))
+                    actual.append(beta)
+                    p += dp
+                    e = end
+                    right2 = max(right2, residual(p,e))
+                check(p == p2 and D3+d+e == U*lam, ('second budget',i))
+        elif dynamic:
+            U=1+p0
+            S=U*lam-gam
+            low=S-F(1,10**6)*lam
+            K=p0*value(S/p0)
+            anchors=[]
+            right=F(0)
+            for x,y in zip(prices,costs):
+                if p0*x>=low:
+                    break
+                p=K/y
+                d=p*x
+                anchors.append((p,d/lam))
+                right=max(right,residual(p,d))
+            anchors.append((p0,low/lam))
+            right=max(right,residual(p0,low))
+            raw=[F(0)]*n
+            p,d=p0,S/lam
+            seq=[(p,d)]
+            for j in range(28):
+                h=27-j
+                w,y=entries[h]
+                raw[h]=signal[j]*lam/(theta*w)
+                p-=masses[h]
+                d-=signal[j]+theta*w*D*mult[h]**2*y/(4*lam)
+                seq.append((p,d))
+            coeff=[]
+            for j in range(28,76):
+                w,y=entries[j]
+                raw[j]=signal[j]*lam/w
+                c=D2 if j<52 else D3
+                coeff.append(lam*w/(c*y))
+            continuation(anchors,shares,signal[28:],coeff,seq,i)
+        else:
+            # For these rows the stored p0 is the common terminal mass.
+            U = 1+p0
+            S = U*lam-gam
+            f1 = listed[:28]+[F(0)]*48
+            f2 = listed[28:80]+[F(0)]*24
+            f3 = [1-a-b for a,b in zip(f1,f2)]
+            check(min(f1+f2+f3) >= 0, ('allocation',i))
+            actual = [F(0)]*n
+            start = 80
+            right = F(0)
+            for t, (eta,weights,count) in enumerate(zip(SHARES,[f1,f2,f3],[28,52,76])):
+                increments = []
+                for k,price in enumerate(listed[start:start+count]):
+                    check(price > 0, ('auxiliary price',i,t,k))
+                    actual[k] += weights[k]*price
+                    if weights[k]:
+                        increments.append((price,weights[k]*masses[k]/eta))
+                start += count
+                p = p0-sum(dp for _,dp in increments)
+                d = S-sum(beta*dp for beta,dp in increments)
+                check(p>0 and d>0, ('offset',i,t))
+                right = max(right,residual(p,d))
+                for beta,dp in sorted(increments):
+                    p += dp
+                    d += beta*dp
+                    right = max(right,residual(p,d))
+                check(1+p == U and gam+d == U*lam, ('budget',i,t))
+            check(start == len(listed), ('length',i))
+        coefficients = [F(0)]*m
+        if dynamic:
+            actual=[]
+        else:
+            raw = []
+        for k,((w,y),q,beta) in enumerate(zip(entries,mult,actual)):
+            group = 0 if k < n1 else 1+(k-n1)//P
+            Dj = [D,D2,D3][group]
+            tj = theta if group == 0 else F(1)
+            alpha = q*beta/tj - Dj*q*q*y/4
+            check(0 < tj*alpha < q*beta, ('prices',i,k))
+            if i == 0:
+                check(gam == beta == lam and alpha > lam, 'starting price')
+            raw.append(alpha)
+
+        if joint:
+            check(m>=2 or last,"joint length")
+            joint_test(entries,allocation,xi,u,i,profile,last)
+        start_index = 0
+        for stage in range(m):
+            count = n1 if stage == 0 else P
+            pos = 2*start_index
+            caps = [F(x,G) for x in allocation[pos:pos+count]]
+            norm = allocation[pos+count:pos+2*count]
+            check(min(caps) > 0 and min(norm)>0, ('level weights', i, stage))
+            # Entries are in descending level order. The eligible set at
+            # each corner runs from that corner through the last entry.
+            # Use a lower bound on each cap's mass and an upper bound on
+            # the requested mass. The common mass unit is 1/R.
+            weight = [w for w,_ in entries[start_index:start_index+count]]
+            capmass = [(R*w*c)//1 for w,c in zip(weight,caps)]
+            demand = [-((-R*w)//1) for w in weight]
+            check(min(capmass)>0, ('cap resolution',i))
+            reserve = [(a*a)//d for a,d in zip(capmass,norm)]
+            target = worst_norm = 0
+            if joint and stage<2:
+                worst_norm = 10**17
+            for start in ([] if joint and stage<2 else range(count-1,-1,-1)):
+                target += demand[start]
+                need = target
+                free = sum(reserve[start:])
+                expense = 0
+                order = sorted(range(start,count),
+                               key=lambda j:F(norm[j],capmass[j]))
+                for k in order:
+                    if need <= 0:
+                        break
+                    if need*capmass[k] <= norm[k]*free:
+                        expense += (need*need+free-1)//free
+                        need = 0
+                        break
+                    expense += norm[k]
+                    need -= capmass[k]
+                    free -= reserve[k]
+                check(need <= 0, ('level mass',i,start))
+                worst_norm = max(worst_norm,expense)
+            upper2 = 0
+            for k in range(count):
+                z = raw[start_index+k]/caps[k]
+                if i == 0:
+                    check(z>lam, ('initial price',k))
+                if m==3 and stage==0:
+                    amount=newscale[k]*value(z/zeta[k])
+                else:
+                    amount=value(z)
+                p = -((-R*weight[k]*caps[k]*amount)//1)
+                upper2 += (p*p+norm[k]-1)//norm[k]
+            coefficients[stage] = F(isqrt(worst_norm*upper2)+1,R)
+            start_index += count
+        check(start_index == n, ('number of levels', i))
+        s = F(1)
+        total = ceil_pow(s*coefficients[0])
+        if m == 1:
+            if last:
+                c = F(last[0],G)
+                nr = F(last[1],10**17)
+                total += floor_power((c*value(gam/c))**2/(D*nr), R_POWER/2)+1
+            else:
+                total += floor_power(value(gam)**2/D, R_POWER/2) + 1
+            total += ceil_pow(right)
+        elif m == 2:
+            end = floor_power(value(D3)**2/D2, R_POWER/2) + 1
+            block = right + upper(F(end+ceil_pow(right2),R),1/R_POWER)
+            total += floor_power(coefficients[1]**2/D, R_POWER/2) + 1
+            total += ceil_pow(block)
+        else:
+            _, A2, A3 = coefficients
+            k1,k2,k3 = [u*right for u in shares]
+            end = floor_power(value(gam)**2/D3, R_POWER/2) + 1
+            tail = k2 + upper(F(end+ceil_pow(k3),R),1/R_POWER)
+            mid = floor_power(A3**2/D2, R_POWER/2) + 1
+            block = k1 + upper(F(mid+ceil_pow(tail),R),1/R_POWER)
+            total += floor_power(A2**2/D, R_POWER/2) + 1
+            total += ceil_pow(block)
+        bound = floor_power(U*rho, R_POWER)
+        check(total*10**6 <= 999998*bound, ('coefficient inequality',i,total,bound))
+        worst = max(worst, F(total,bound))
+    print(len(data), 'rows checked, by type', counts)
+    print('Minimum relative slack at least', ((1-worst)*10**9)//1, 'parts per billion')
+    print('Lower threshold',B/(ELL+3))
+
+
+if __name__ == '__main__':
+    main()

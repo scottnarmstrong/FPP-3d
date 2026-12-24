@@ -1,0 +1,823 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor,enumitem,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=Fit,
+ pdftitle={Predicted traffic in a spatial ball}}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Predicted traffic in a spatial ball}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\usepackage{booktabs}
+\allowdisplaybreaks[1]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Predicted traffic in a spatial ball\par}
+  \vspace{5pt}
+  {\small Research note \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cRr}{\mathcal R}
+\newcommand{\Haus}{\dim_{\mathrm H}}
+\newcommand{\Pack}{\dim_{\mathrm P}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\mi}{\mathfrak m}
+\begin{abstract}
+Given the whole past, predict the mass of geodesics
+in a ball at the current time. Integrate the starting
+sites over the plane and use any finite distribution
+of velocities in a prescribed range. We prove sharp
+two-sided estimates for the second moment integrated
+over an interior time interval. The constants stay
+bounded as the ball shrinks. For uniform velocities
+this gives a logarithm at the one-quarter threshold
+and a series criterion at arbitrary laws. The proofs
+are conditional on the directed inputs listed below.
+\end{abstract}
+
+\section{Results}
+
+Use the directed fields, assumptions and results of
+{\emph{Separation}},
+including
+{\emph{Interior}},
+{\emph{Ends}} and
+\href{../../../centered.pdf}{\emph{Centered}}.
+Use also positive association of the costs as in
+\emph{Braids}, and the fast trip estimate of
+\emph{Midpoints}.
+Write $D$ for a field or its law and $\cF_t$ for its
+past through $t$. Put
+\[
+ q_s^2=\Var D_{0,s}(0,0),\quad W_s=\sqrt{s q_s},\quad
+ r_s=W_s/s,\quad b_s=s/q_s^2,\qquad q_1=1 .
+\]
+In particular
+\begin{equation}\label{powers}
+ c(s/u)^\sigma\le q_s/q_u\le C(s/u)^\rho
+             \quad (s\ge u>0),\qquad 0<\sigma\le\rho<1/3 .
+\end{equation}
+For $v\in\R^2$ put $l(v)=\min(1,\tau(v))$, where
+$r_{\tau(v)}=|v|$ for $v\ne0$ and $\tau(0)=\infty$.
+Use any measurable choices.
+All constants are uniform over these laws and choices.
+
+Write $X^{x,v}$ for the geodesic on $[0,1]$ from $x$
+to $x+v$, and
+$Z^{x,v}=D_{0,1}(x,x+v)-|v|^2/2$ for the correction.
+Let $\mu$ be a probability on velocities.
+Define a stationary random measure $\eta_t$ by
+\[
+ \eta_t(B)=\int\int
+             \PP\{X^{x,v}(t)\in B\mid\cF_t\}\dd x\,\mu(\dd v).
+\]
+Here and below one may use conditional sampling of the
+future for all positions and parameters. The mean is
+Lebesgue measure by translation. Put
+\[
+             M_h(t)=\frac{\eta_t(B(0,W_h))}{\pi W_h^2}.
+\]
+\begin{main}\label{main}
+There is a fixed $0<a<1/4$ such that for every fixed
+$A<\infty$ and all sufficiently small $h>0$,
+\begin{equation}\label{estimate}
+  \int_a^{1-a} \E M_h(t)^2\,\dd t
+    \asymp_A q_h^{-3}\iint q_{l(v-w)}^3\,\mu(\dd v)\mu(\dd w)
+\end{equation}
+whenever the support of $\mu$ has diameter at most
+$A r_h$. The upper bound holds for every fixed compact
+interior interval with a constant depending on it.
+\end{main}
+There is no loss of a power or logarithm. The earlier
+estimates with losses are in {\emph{Traffic}}.
+The new argument uses a contraction estimate for
+the kinetic counts of two prices together with the
+distance between their nearly minimizing chords.
+
+For example, for uniform probability on $B(0,r_h)$,
+\begin{equation}\label{disk}
+ \int_a^{1-a} \E M_h(t)^2\,\dd t
+       \asymp \frac{h}{q_h^4}
+              \left(1+\sum_{h\le u=2^{-j}\le1}\frac{q_u^4}{u}\right).
+\end{equation}
+Indeed average the right side of \eqref{estimate}
+over velocity differences. The density is at most
+$C/r_h^2$ and at least $c/r_h^2$ up to radius $r_h$.
+Integrating the radial function up to $2r_h$ gives
+a comparable bound to using $r_h$ by \eqref{powers}.
+The dyadic annuli calculation of \emph{Separation},
+Section 5, applies. In particular at exact scaling
+$q_h=h^k$ the three answers up to constants are
+\[
+  \begin{cases}
+     1 & k<1/4,\\
+     \log(1/h) & k=1/4,\\
+     h^{1-4k} & k>1/4 .
+  \end{cases}
+\]
+
+Equivalently, on a trip of duration $T$ in any of
+the laws, with velocities of support diameter at most
+$A$ and paths from $x$ to $x+Tv$, take a ball of
+radius one. Denote the predicted mass divided by $\pi$
+at time $u$ by $M^{(T)}(u)$. Then
+\begin{equation}\label{large}
+ \frac1T\int_{aT}^{(1-a)T}\E M^{(T)}(u)^2\,\dd u
+   \asymp_A \iint q_{\min(T,\tau(v-w))}^3\,\mu(\dd v)\mu(\dd w)
+                     \qquad(T\to\infty)
+\end{equation}
+by changing to $T$ units with $h=1/T$. At an exactly
+scaling law this is an energy of order $6k/(1-k)$ on
+the velocity plane, cut off at distance $r_T$.
+The estimates do not decide whether the left side
+stays bounded for a disk of velocities in the original
+model.
+
+\section{Integrated covariance in a time interval}
+
+For $0\le u\le1$ let
+\[
+  K_u(v)=\int_{\R^2}
+   \Cov\big(\E[Z^{0,0}\mid\cF_u],\E[Z^{y,v}\mid\cF_u]\big)\dd y ,
+       \qquad C(v)=K_1(v).
+\]
+Changing to chord coordinates at an intermediate time
+in this integral has Jacobian one. By \emph{Separation},
+\begin{equation}\label{comparable}
+  C(v)\le C q_{l(v)}^3,\qquad
+  C(v)\ge c q_{l(v)}^3\quad
+           (|v|\le c_0\text{ or }|v|\ge V_0)
+\end{equation}
+for some $0<c_0<V_0<\infty$. The assertion near zero
+uses mean-square continuity and unit variance, as in
+Section 5 there.
+
+For two trips and a time window $[t-s,t+s]\subset[0,1]$,
+use a common field before this window and independent
+fields afterwards. Given these exteriors, each problem
+reduces to a priced minimum in the window. Write $D_s(t,v)$
+for the expected conditional covariance of the two minima
+using the \emph{same} ordinary filling, integrated over
+$y$ with the two prescribed trips as in $K_u(v)$.
+Thus
+\begin{equation}\label{D}
+          D_s(t,v)=K_{t+s}(v)-K_{t-s}(v)\ge0 .
+\end{equation}
+This follows by conditioning also in the second term,
+which uses independent fillings. The difference is
+nonnegative even before the $y$ integration by
+association on the window, using approximation by finite
+minima. The integrals are finite by confinement and
+independence on separated tubes, or by positivity of
+the paired overlap formula below. In particular $K_u$
+increases from zero to $C$.
+
+We record the uniformity of the interior lower bound.
+For some $a\in(0,1/4)$ and all $s\le a/2$ one has
+\begin{equation}\label{inter}
+ \int_a^{1-a} D_s(t,v)\,\dd t
+       \le 2s C(v),\qquad
+ \int_a^{1-a} D_s(t,v)\,\dd t
+       \ge c s q_{l(v)}^3\quad
+               (|v|\le c_0\text{ or }|v|\ge V_0)
+\end{equation}
+on adjusting $c_0,V_0$. The upper bound follows from
+\eqref{D}. For the lower it suffices to bound
+$K_{1-2a}-K_{2a}$ from below. At zero velocity this
+difference tends uniformly to $C(0)$ as $a\downarrow0$.
+Indeed at any fixed $a>0$ the two values are continuous
+in the law and velocities by using the common past
+and independent exteriors of the two trips, composition
+and convergence on compact site windows. For displacement
+integration, beyond a large ball at bounded velocities
+use confinement and the faster than polynomial decay
+from the same tube argument as in \emph{Separation}.
+At each fixed law the two limits at $a=0$ follow by
+mean-square continuity of the predictions at both
+endpoints, since the time spectrum has no hits at
+prescribed times. Now use monotonicity and compactness.
+Choose $a$ sufficiently small and use continuity once
+more for small velocities.
+
+At $|v|\to\infty$ we have, for each fixed $0<u<1$,
+\begin{equation}\label{velocity}
+            K_u(v)=u C(v)+o(q_{\tau(v)}^3)
+\end{equation}
+uniformly. Here are details using \emph{Separation}.
+Set $T=1/\tau(v)$ and change to $\tau(v)$ units. Thus
+the relative velocity becomes a unit vector $e$ and
+the normalized covariance $K_u(v)/q_{\tau(v)}^3$ is
+the displacement integral divided by $T$ for these
+trips with shared time set $[0,uT]$.
+By the overlap formula on the shared set, this is the
+integral over semigroup parameter $p>0$ of
+\[
+           \frac1T\int_0^{uT} m(t;p,e)\,\dd t
+\]
+using just that set for the coupling and independent
+fields otherwise. Here $m$ is the integral of meeting
+probability of \emph{Separation}, Section 2.
+Use the formula there on a shared interval, as in its
+Section 7, or the partial overlap identity of
+\emph{Ends}. For each $p$ the display differs from
+$u A_{\widetilde D}(p,e)$ by $o(1)$, where $\widetilde D$
+is the law in the new units. In fact for $t$ bounded
+away from the ends and the cut by any fixed fraction
+of $T$, one can remove dependence outside $[t-B,t+B]$
+in both experiments at cost $O(B^{-c})$ for each
+$B\ge1$ and large $T$, by Section 3 there. For full
+coupling use the bulk limit of Section 4 there.
+On the remaining fraction use the uniform bound on
+$m$ in Section 3 and then shrink the fraction.
+For $p\ge1$ the averages have the additional bound
+$C W_{h(p)}^2$ in these units when $T$ is large, where
+$p h(p)=q_{h(p)}^2$ in $\widetilde D$. This is the
+noise estimate of Section 4 there, after rescaling,
+valid with restricted coupling as used in Section 7.
+By \eqref{powers} this is integrable uniformly in
+$p$, since $h(p)\le C/p$ and $W_{h(p)}^2\le C p^{-1-\sigma}$.
+Integration proves \eqref{velocity}. This completes
+\eqref{inter}.
+
+Define the energy
+\[
+           \cE=\iint q_{l(v-w)}^3\,\mu(\dd v)\mu(\dd w) .
+\]
+Throughout the proof constants may depend on $A$ as
+well as the fixed choice of $a$. By \eqref{comparable}
+and \eqref{inter},
+\begin{equation}\label{energy}
+ \int_a^{1-a}\!\iint D_s(t,v-w)\,\mu(\dd v)\mu(\dd w)\dd t
+                   \asymp s \cE,\qquad
+                  \cE\ge c_A q_h^3 .
+\end{equation}
+For the latter bound use $l(v-w)\ge c_A h$
+on the indicated support. For the lower comparison
+in the first assertion, the mass of pairs with
+$|v-w|\le V_0$ is bounded by a fixed multiple of
+that with $|v-w|\le c_0$. Partition into squares
+of diameter $c_0$ and use $2xy\le x^2+y^2$ on the
+boundedly many neighboring squares per square. The
+weights on $|v-w|\le V_0$ have upper and lower bounds.
+The upper comparison holds with $2s\cE$ times a
+constant even when integrating across all $s<t<1-s$.
+
+\section{Counts and distances at a gap}
+
+At $t$ in $I=[a,1-a]$ take two prescribed trips of
+velocities $v_1,v_2$, with arbitrary starts.
+For $s\le a/2$ retain a common past up to $t-s$ and
+independent futures from $t+s$. The layers before
+and after are independent. We consider the two
+resulting pairs of prices on the gap. This collection
+of prices for varying $s$ may be realized with common
+past up to $t$ and independent futures from $t$. All
+updates from a larger to a smaller gap use fresh
+layers with these conventions.
+
+Use units $s,W_s,q_s$ and time $[-1,1]$ in the gap.
+For each pair let the kinetic score of endpoints
+$(x,y)$ be the sum of their two prices and
+$|x-y|^2/4$, less the minimum of this sum. Denote the
+two scores by $j_i(x,y)\ge0$. Use the midpoint
+$m(x,y)=(x+y)/2$ and the velocity deviation
+$u_i(x,y)=(y-x)/2-v_i/r_s$.
+All endpoints for both trips are read in the
+\emph{same} spatial coordinates.
+Let
+\[
+  N_s=1+\sum_{i=1}^2\sum_{d=1,2,4,\dots} d^{-b}
+                   n_i(d),\qquad L_s=(1+\log N_s)^{c_1},
+\]
+where $n_i(d)$ is the covering number of $j_i\le d$
+by balls of radius $\sqrt d$ in the four-dimensional
+space of endpoints. This is equivalent to the count
+of \emph{Centered}, up to constants and a possible
+bounded change of levels from rescaling duration two
+to one. Choose $b$ sufficiently large that $N_s$ has
+bounded moments through order $100$, and the count
+drift lemma there gives, for $0<\delta\le1/2$,
+\begin{equation}\label{drift}
+  \E_s N_{\delta s}^m
+     \le C(1+\delta^{100}N_s^m)\qquad(1\le m\le 16,\ m\text{ integral}).
+\end{equation}
+Here $\E_s$ conditions on the exterior of the gap
+and the bounded moments follow by starting from
+the two original point offers.
+
+Take $c_1$ sufficiently large, fixed in what follows.
+Define
+\begin{align*}
+ A_s &=1+\sup_{i,x,y}\frac{|u_i(x,y)|}{\sqrt{L_s+j_i(x,y)}},\\
+ H_s &=1+\inf_{(x_i,y_i)}
+       \big(j_1(x_1,y_1)+j_2(x_2,y_2)+
+                  |m(x_1,y_1)-m(x_2,y_2)|^2\big),\qquad
+ D_s^*=1+H_s/L_s .
+\end{align*}
+The infimum uses only finite offers and similarly
+for the supremum. All estimates below are uniform
+in the parameters of the prescribed trips, including
+their locations.
+
+\paragraph{Exterior estimates.}
+For a pair of endpoints of score $j$ in the gap at
+$\delta s$, complete its kinetic chord using minimizing
+arms of the exposed layers and read the resulting
+endpoints and path in the gap at $s$. Simultaneously
+for all such pairs the old score and the square of
+the maximal deviation from the old chord are bounded
+by
+\begin{equation}\label{old}
+                       Y L_s+C(q_{\delta s}/q_s)j .
+\end{equation}
+Here and below $Y\ge1$ can change at successive uses
+and has all fixed moments conditionally bounded by
+constants uniform also in $\delta$. This follows
+from the estimate (overall) of \emph{Centered},
+Section 3. There a first parent level and the
+maximal deviation are bounded using the kinetic
+excess at a cut. One takes the correction bounds in
+a separate chord frame for every covering ball, with
+a logarithmic cost for their number absorbed by the
+level and $\log N_s$. Take $c_1$ at least the fixed
+power of the latter needed in this estimate. In
+particular, writing primes for the quantities at
+$\delta s$,
+\begin{equation}\label{midback}
+      H_s\le Y L_s + C \lambda H',\qquad
+      \lambda=q_{\delta s}/q_s\le C\delta^\sigma .
+\end{equation}
+Indeed the new chord midpoint in old coordinates is
+the midpoint on the completed path, and the factor
+on squared distances is $(W_{\delta s}/W_s)^2=\delta\lambda$.
+
+We also have
+\begin{equation}\label{velocityback}
+ A'\le Y (1+L_s/L')^{1/2}
+        (1+\theta A_s),\qquad \theta=r_s/r_{\delta s}
+                       \le C\delta^{(1-\rho)/2}.
+\end{equation}
+For detail, insert a nested list of intermediate gaps
+with successive ratios between $1/4$ and $1/2$, allowing
+a final comparable step. For each intermediate
+half-length $w$ apply \eqref{old} from $w$ down to
+the final gap. Read all completed chords on the same
+path, which is possible by optimality of the arms.
+Each resulting bound is of the form
+$Y_w(L_s+j)$, with $\E_s Y_w^p\le C_p$ for each
+finite $p$. Indeed by the count bound at $w$ the
+ratio $(1+\log N_w)/(1+\log N_s)$ has all bounded
+moments given the exterior at $s$. This needs only
+the first count moment by Markov's inequality and
+also holds at intermediate ratios close to one by
+the uniform drift lemma. The remaining random
+coefficients are bounded in moments given the
+exterior at $w$. Thus the difference of consecutive
+velocities in parent units is bounded by
+$C\sqrt{Y_w(L_s+j)}$, using the maximal deviation.
+In the final units these differences have the
+summable factors $r_w/r_{\delta s}$. The term
+from the first velocity is bounded by
+$Y\theta A_s\sqrt{L_s+j}$ using \eqref{old}. Divide
+by $\sqrt{L'+j}$ and use the moment triangle
+inequality to obtain \eqref{velocityback}.
+
+In particular $\E A_s^p\le C_p$ for all finite $p$.
+Indeed start with the whole trip and its prescribed
+chord, allowing the intermediate centers to move
+as in \emph{Separation}, Section 3. The velocity
+argument is unchanged since the count and deviation
+estimates apply to arbitrary placements and the
+consecutive length ratios are bounded below.
+
+\paragraph{A weighted estimate.}
+Choose an integer $n>2b+10+10/\sigma$, then an
+integer $p>2n+10/(1-\rho)$, and put
+\[
+             V_s=N_s^2 A_s^p (D_s^*)^{-n}.
+\]
+There are fixed $\delta\in(0,1/2)$ and $K<\infty$
+such that, with
+$G_s=\{N_s+A_s+D_s^*\le K\}$,
+\begin{equation}\label{weighted}
+              \E_s V_{\delta s}
+                        \le \delta^3 V_s+C\ind_{G_s}.
+\end{equation}
+To verify this let $x=N'/N_s$.
+By \eqref{midback},
+\[
+  D_s^*/(D')^*\le C\lambda L'/L_s
+            +Y\ind_{\{D_s^*\le Y\}}
+\]
+with enlarged $Y$. Indeed unless the random
+constant term alone covers half of $D_s^*$,
+the other term covers it up to a factor two.
+Both ratios $L'/L_s,L_s/L'$ are bounded by a fixed
+power of $1+|\log x|$. Thus \eqref{velocityback}
+gives
+\[
+ \frac{V'}{V_s}\le
+     Y(x+x^4)(A_s^{-p}+\theta^p)
+       \left(\lambda^n+\ind_{\{D_s^*\le Y\}}\right).
+\]
+Here fixed logarithmic powers are absorbed in the
+two powers of $x$, and $Y$ still has all fixed
+conditional moments. Consequently
+\begin{equation}\label{ratio}
+ \E_s[V'/V_s]\le
+ C (N_s^{-1}+\delta^{50})(A_s^{-p}+\theta^p)
+                            \big(\lambda^n+1/D_s^*\big).
+\end{equation}
+Use Cauchy--Schwarz, \eqref{drift} at orders two
+and eight, and $\ind_{\{D_s^*\le Y\}}\le Y/D_s^*$.
+The constants are independent of $\delta$.
+First choose $\delta$ small and then $K$ large.
+On $G_s^c$ one of the three factors gives the
+required gain. On $G_s$ the right side and $V_s$
+are bounded. This proves \eqref{weighted}.
+
+\paragraph{Integration over the relative start.}
+Write
+\[
+ [B_s](t)=\iint\!\int_{\R^2} \E B_s\,
+                     \dd y\,\mu(\dd v_1)\mu(\dd v_2)
+\]
+for a nonnegative function of these exteriors, taking
+the first start at zero and the second at $y$. Include
+any further randomness in the expectation when specified.
+For fixed $h$ put $s_j=h\delta^{-j}$ and let $m$ be
+the largest integer with $s_m\le a/2$.
+Iterating \eqref{weighted} gives
+\begin{equation}\label{iteration}
+       [V_h](t)\le C\sum_{j=1}^m \delta^{3(j-1)}
+                  [\ind_{G_{s_j}}](t)+C_a h^3 .
+\end{equation}
+For the last term we used $[\smash{V_{s_m}}](t)\le C_a$
+since $a\delta/2<s_m\le a/2$. Here is a verification
+that allows the common past, so the two prices need
+not translate independently. Complete any final
+kinetic chord to the original point trip. At this
+fixed range of gap sizes, \eqref{old} from the
+whole trip shows that its midpoint differs from
+the nominal position at $t$ by at most
+$Y\sqrt{1+j_i}$ in physical units. Thus
+\[
+   1+|y+t(v_2-v_1)|^2\le Y H_{s_m}.
+\]
+The coefficient has every fixed moment uniformly at
+each $y$, and so do the logarithms of counts and
+the two velocity bounds. This gives
+$\E V_{s_m}\le C_a(1+|y+t(v_2-v_1)|^2)^{-n}$ by
+Hölder's inequality and the count moments. The same
+argument with constants depending on $s$ gives
+finiteness at any fixed $s>0$.
+
+\section{Two measurements controlled by the count}
+
+Use the bracket also for two actual trips in fields
+shared through $t$ and independent thereafter. This
+gives
+\[
+ J_s(t,C_*)=
+  [\ind_{\{|X_1(t)-X_2(t)|\le C_* W_s\}}](t).
+\]
+Here $X_i$ denotes the two paths. Given the past the
+completions are independent. In terms of the stationary
+measure $\eta_t$,
+\begin{equation}\label{ballupper}
+ \pi W_h^2\,\E M_h(t)^2\le J_h(t,2),\qquad
+ J_s(t,C_*)\le C(C_*) W_s^2\,\E M_h(t)^2\quad(s\ge h).
+\end{equation}
+For the first inequality expand the square, write
+$y$ for the relative start and translate both starts
+back by the first. Integrating out the latter gives
+the intersection area of two radius $W_h$ disks about
+the two positions, divided by $(\pi W_h^2)^2$.
+For the second, put
+$M_h(t,z)=\eta_t(B(z,W_h))/(\pi W_h^2)$ and integrate
+$\E[M_h(t,0) M_h(t,z)]$ over
+$|z|\le C_* W_s+2W_h$. The same calculation gives at
+least $J_s(t,C_*)$, and Cauchy--Schwarz gives the bound.
+
+At the smallest scale we have
+\begin{equation}\label{upper}
+ J_h(t,2)\le C[V_h](t),\qquad
+ \iint D_h(t,v_2-v_1)\,\mu(\dd v_1)\mu(\dd v_2)
+                         \le C q_h^2 [V_h](t).
+\end{equation}
+Only the second inequality uses the diameter bound.
+To see this work in gap units at $h$ and condition
+on the exterior. In either problem with its ordinary
+filling the winning kinetic level, squared deviation
+of the path from its chord and absolute difference of
+the cost from its kinetic minimum are bounded by
+$Y L_h$. This is the single-field estimate used in
+\eqref{old}, or \emph{Interior}, Section 2, part 1,
+increasing $c_1$ if necessary.
+In the first inequality a visit as specified requires
+$D_h^*\le Y$. Use the $n$-th moment and integrate.
+
+For the conditional covariance in the second inequality
+the gap is all shared. In these units
+$|v_1-v_2|/r_h\le A$. For a deterministic $B\ge1$
+in each trip consider only chords of kinetic score
+at most $B L_h$ and paths in tubes of radii
+$\sqrt{B L_h}$ about them. Clip each minimum less
+its kinetic benchmark to $[-B L_h,B L_h]$, with
+the upper value in case of infeasibility.
+The error from the original centered-at-benchmark
+variable in conditional second norm is at most
+$C_P L_h B^{-P}$ for every fixed $P$, by the
+preceding bounds. If
+\[
+                        D_h^* > C_A B A_h^2 ,
+\]
+the two families of tubes have positive separation,
+on increasing the constant. Indeed at the middle
+the two center points have distance at least
+$\sqrt{H_h-1-2B L_h}$, and the relative velocity
+is at most $A+2 A_h\sqrt{(1+B)L_h}$. Thus the two
+restricted variables are independent by locality.
+One can subdivide time to apply independence for
+fixed separated closed regions since these sublevels
+are compact. Their actions read on the tubes suffice
+to perform both constrained minimizations.
+Use $B=D_h^*/(2 C_A A_h^2)$ if at least one, or
+the direct moment bound otherwise. By Cauchy--Schwarz
+the conditional covariance in gap units is at most
+\[
+          C L_h^2 (A_h^2/D_h^*)^n \le C V_h .
+\]
+This proves \eqref{upper} after returning to physical
+units, displacing one start and integrating.
+
+\section{From bounded counts back to visits}
+
+For the good exterior at \emph{any} gap $s$, we claim
+that a constant $C_*$ can be chosen so that
+\begin{equation}\label{visits}
+             [\ind_{G_s}](t)\le C J_s(t,C_*) .
+\end{equation}
+This holds at arbitrarily large relative velocities.
+Given the exterior and $G_s$, choose one chord in
+each problem so that their scores and midpoint
+separation are bounded by a constant depending on $K$,
+in the gap units. Fill the gap using the common past
+through the middle, independent futures after it.
+In each field work in the frame of its \emph{own}
+chosen chord and on the time slot $[1/4,1/2]$
+after the middle impose the following event. There
+is a crossing from zero to zero in this frame of
+cost below $-H$, confined inside a ball of radius
+$R$. The two events use independent fields. We will
+take $H$ large depending on $K$, and then $R$ large
+depending on $H$. Their joint probability is uniformly
+bounded below by a positive constant, by the fast
+crossing and confinement bounds.
+
+Here are details on the effects of conditioning on
+these events. Insert each crossing into the chosen
+chord, using ordinary connections on the two
+complementary time intervals. In the chord frame
+these two corrections are bounded above by a fixed
+constant with joint probability at least $9/10$ for
+both trips, also conditionally since they use the
+other times. We can therefore obtain a cost at most
+$-H/2$ relative to the minimum kinetic score, taking
+$H$ large. In either trip the unconditional probability
+of any such cost is less than $1/20$ by the count
+bound with $N_s\le K$ and the ordinary correction
+estimate. For a path avoiding the ball of radius
+$R+1$ during its slot this same upper bound holds
+conditionally. Its constrained test uses only action
+data at positive separation from the imposed event,
+together with the other layers, and the two imposed
+events are on independent futures.
+Hence with a uniformly positive conditional probability
+both winners visit their prescribed enlarged balls during
+the slot. Each winning path in its chosen frame has
+bounded movement on the gap outside an arbitrarily
+small ordinary probability, with a large fixed bound.
+Indeed the kinetic scores and deviations have bounded
+moments and $A_s\le K$ controls the change of velocity
+from the chosen chord. Use an error smaller than
+one tenth the uniform lower bound on the joint
+probability of the imposed events. Thus, with uniformly
+positive probability given the exterior, the winning
+positions at time zero are within a fixed distance
+of the two chosen midpoints. This proves \eqref{visits}.
+
+Combine \eqref{visits} with \eqref{ballupper} and
+\eqref{iteration}. By \eqref{powers},
+\[
+  [V_h](t)\le C\sum_{j=1}^m
+       \delta^{3(j-1)} W_{s_j}^2\,\E M_h(t)^2+C_a h^3
+        \le C W_h^2\,\E M_h(t)^2 .
+\]
+Indeed $W_{s_j}^2/W_h^2\le C\delta^{-j(1+\rho)}$
+and $\E M_h(t)^2\ge1$. By \eqref{energy} and the second
+inequality of \eqref{upper},
+\[
+       h\cE\le C q_h^2 W_h^2\int_I \E M_h(t)^2\,\dd t .
+\]
+This gives the lower bound of Theorem~\ref{main}.
+
+\section{Testing a common layer}
+
+We prove the complementary bound for $h\le s\le a/2$,
+\begin{equation}\label{common}
+       \int_I [\ind_{G_s}](t)\dd t
+                        \le C (s/h) b_s \cE.
+\end{equation}
+We will use velocity groups of diameter at most
+$2r_s$. The factor $s/h$ pays for all of them.
+This grouping is used only to estimate $\ind_{G_s}$.
+In particular the iteration of the count estimate
+does not require a fixed bound on scaled velocities.
+
+For one prescribed trip $(x,v)$ let $G(x,v,z)$ be
+an event of its past and future outside the gap of
+radius $s$. Require that its count and velocity bound
+are bounded by a large fixed constant $K_1$ and
+there is a chord of kinetic score at most $K_1$
+with physical midpoint in $B(z,K_1 W_s)$.
+For the individual velocity bound $A_s$ here use
+the individual count in $L_s$. To avoid any change
+from the joint count one can equivalently require
+a bound $K_1\sqrt{1+j}$ on the velocity deviation
+at each score $j$.
+By construction, on $G_s$ the two individual events
+hold for every $z$ in a common disk of radius $W_s$
+when $K_1$ is sufficiently large. Write
+\[
+  H_{x,v}(z)=\PP\{G(x,v,z)\mid\cF_{t-s}\}.
+\]
+It follows from independence of the separate futures
+after the gap that
+\begin{equation}\label{overlap}
+   \PP(G_s)\le \frac{1}{\pi W_s^2}\int
+          \E[H_{x_1,v_1}(z) H_{x_2,v_2}(z)]\,\dd z
+\end{equation}
+for any starts $x_1,x_2$.
+
+Partition the velocity support into sets $E_j$ from
+a square grid of side $r_s$, with respective centers
+$u_j$. The number of sets is at most
+$C(1+(r_h/r_s)^2)\le C s/h$ by \eqref{powers}.
+Fix $j$. For any $z$ take the common frame on the
+gap of physical velocity $u_j$ through $z$ at $t$.
+In this frame, in gap units, impose an event $B_z$
+that \emph{every} correction at a pair of endpoints
+in a fixed large ball is at most $-H$. The ball is
+large enough to include the endpoints of the chord
+in $G(x,v,z)$ whenever $v\in E_j$.
+Its probability $p$ has a uniform positive lower bound
+for any fixed $H$, as in Section 2 of
+{\emph{The covariance integrated over
+translations and velocities}}. Use the same cheap
+central crossing for all the pairs, with bounded
+connections on the two outer pieces of the gap
+and the prescribed saving increased to pay for them.
+The centered variable $b_z=p-\ind_{B_z}$ satisfies
+\begin{equation}\label{integrable}
+              \int |\E[b_z b_w]|\,\dd w\le C W_s^2 .
+\end{equation}
+Indeed when the separation in gap units is large,
+confine each test to a ball of one fourth that
+separation in its frame. The tests then use independent
+data and the probability of alteration is smaller than
+any inverse power by the simultaneous motion bound.
+
+Let $F_{x,v}(u)=\E[Z^{x,v}\mid\cF_u]$ and use
+$\Delta F_{x,v}=F_{x,v}(t+s)-F_{x,v}(t-s)$.
+We claim that
+\begin{equation}\label{fast}
+ \E[\Delta F_{x,v} b_z\mid \cF_{t-s}]
+                 \ge c q_s H_{x,v}(z)\qquad (v\in E_j).
+\end{equation}
+First average the correction against $b_z$ given
+the whole time exterior of the gap. This covariance
+is nonnegative for every price pair by positive
+association of costs, since $b_z$ is increasing.
+Approximate the priced minimum by finite minima and
+use a countable dense list for the event, with
+non-strict inequality. On $G(x,v,z)$ the minimum
+relative to the least kinetic score is at most
+$K_1-H$ in gap units on $B_z$. Its unconditional
+mean in the gap is at least $-C_{K_1}$ by the count
+and correction bounds. Thus choosing $H>K_1+C_{K_1}+1$
+gives a lower bound $p$ on the covariance in gap units.
+Average the future to obtain \eqref{fast}, using that
+$b_z$ is measurable at $t+s$ and independent of the
+past at $t-s$.
+
+Take $Q_L=[-L,L]^2$ and let $F_j(u)$ be the integral
+of $F_{x,v}(u)$ over $x\in Q_L$, $v\in E_j$ with
+measure $\dd x\,\mu(\dd v)$. Use $H_j(z)$ for the
+same integral of $H_{x,v}(z)$. It follows that
+\begin{equation}\label{group}
+   \int \E H_j(z)^2\dd z
+           \le C W_s^2 q_s^{-2}\E(\Delta F_j)^2 .
+\end{equation}
+Indeed, conditionally on the past, testing any
+square integrable variable $U$ against $b_z$ gives
+a squared $L^2(\dd z)$ norm at most
+$C W_s^2 \E[U^2\mid\cF_{t-s}]$. Test first against
+a countable dense list of compactly supported simple
+functions and use \eqref{integrable} for the norm of
+the corresponding linear combination of $b_z$.
+Use $U=\Delta F_j$ and \eqref{fast}.
+By increasing martingale variance,
+\[
+          \int_I \E(\Delta F_j)^2\dd t
+                                  \le 2s\Var F_j(1).
+\]
+Further
+\[
+  \sum_j\Var F_j(1)\le C |Q_L|\cE .
+\]
+This follows by nonnegativity of the individual
+covariances, extending the relative start integral
+to the whole plane, common shear and
+\eqref{comparable}.
+
+Integrate \eqref{overlap} over both starts in $Q_L$
+and the two velocities, then over $I$. On the right
+use
+$(\sum_j H_j)^2\le C(s/h)\sum_j H_j^2$
+and the preceding bounds. This gives
+$C |Q_L|(s/h)b_s\cE$.
+Divide by $|Q_L|$ and let $L\to\infty$.
+By translation invariance the left side uses the
+relative start $y$ with weight
+$|Q_L\cap(Q_L+y)|/|Q_L|$, increasing to one.
+This proves \eqref{common}.
+
+By \eqref{iteration}, \eqref{common} and
+$b_{s_j}\le C b_h\delta^{-j}$ we obtain
+\[
+  \int_I [V_h](t)\,\dd t
+       \le C b_h\cE\sum_{j=1}^\infty
+                              \delta^{3(j-1)}\delta^{-2j}
+                         +C_a h^3
+       \le C b_h\cE .
+\]
+Here $b_h\cE\ge c_A W_h^2$ by \eqref{energy}.
+Use \eqref{ballupper} and \eqref{upper} to conclude
+\[
+                \int_I \E M_h(t)^2\,\dd t
+                         \le C q_h^{-3}\cE .
+\]
+The entire upper bound argument works with any
+smaller positive $a$ as well. This completes the proof
+of Theorem~\ref{main}.
+
+\end{document}

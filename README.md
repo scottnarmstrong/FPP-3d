@@ -4,8 +4,34 @@ Private research archive. The [Lean project](lean/README.md) proves a comparison
 
 ## Current fluctuation bounds
 
-<!-- When a manuscript improves a bound, update this section and its theorem links. Keep the Lean status separate. -->
-**Smooth isotropic Gaussian model in three dimensions.** Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The [Lean theorem](lean/Frozen/FluctuationGrowth.lean) gives universal constants $c,\varepsilon>0$ such that in every model, for all sufficiently large real $N\ge n$,
+**Equality of the indices remains open.** These bounds concern the standard deviation of passage time in the smooth isotropic Gaussian model in three dimensions.
+
+| Result | Current interval | Verification |
+| --- | --- | --- |
+| [Latest manuscripts](#manuscript-bounds) | $\frac{25}{447}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-10^{17}}$ | Conditional on the cited estimates, under review |
+| [Lean theorem](lean/Frozen/FluctuationGrowth.lean) | $\frac{50}{1099}<\kappa_-\le\kappa_+<\frac{1}{3}$ | Formal proof with unspecified strict improvements |
+
+Updated 2026-12-24 08:42 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
+
+Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The lower and upper indices $\kappa_-,\kappa_+$ are the supremum of the powers $b$ and the infimum of the powers $d$ for which
+
+$$
+c(N/n)^b\le a(N)/a(n)\le C(N/n)^d
+\qquad (N\ge n\gg1).
+$$
+
+Equality would imply convergence of $\log a(n)/\log n$ to their common value.
+
+### Manuscript bounds
+
+* [Lower bound, Theorem A](research/gaussian-bounds/repeated.pdf#page=1) ([source](research/gaussian-bounds/repeated.tex)). The proof chooses later comparison weights using the densities already observed. The convex recursion in Section 5.3 checks which choices work at every intervening level. The threshold $25/447$ is about $0.05592841$. The [integer verifier](research/gaussian-bounds/check.py) checks all 361 rows of the [coefficient table](research/gaussian-bounds/coefficients.txt). Run `python3 research/gaussian-bounds/check.py` at the repository root.
+* [Upper bound, Theorem 1](research/gaussian-bounds/tiling.pdf#page=1) ([source](research/gaussian-bounds/tiling.tex)). Summing over squares along a route gives a stronger lower tail estimate for an axial cost. The proof uses [Gaussian quantiles](research/gaussian-bounds/notes/push/lower/equality/quantiles.pdf), [replacement after a failed test](research/gaussian-bounds/reset.pdf) and the [weighted count](research/gaussian-bounds/weight.pdf). The [numerical check](research/gaussian-bounds/parameters.py) evaluates the margins at the shortest horizon. Without the Gaussian quantile input, [the counting proof](research/gaussian-bounds/refill.pdf) gives a saving of $2^{-10^{96}}$ in [the rotation argument](research/gaussian-bounds/second.pdf). The estimate applies to ratios between arbitrary large distances. It uses the two manuscripts on the upper bound in [the survey](AGENT-PAPERS.md). The [earlier argument](research/gaussian-bounds/upper.pdf#page=1) ([source](research/gaussian-bounds/upper.tex)) gives a smaller saving of $2^{-2^{2^{500}}}$ using the local companion manuscripts.
+
+These proofs are under review. The integer check covers the numerical inequalities in the lower bound. Both arguments rely on results in the cited manuscripts.
+
+### Lean theorem
+
+The [Lean theorem](lean/Frozen/FluctuationGrowth.lean) gives universal constants $c,\varepsilon>0$ such that in every model, for all sufficiently large real $N\ge n$,
 
 $$
 c(N/n)^{50/1099+\varepsilon}
@@ -24,6 +50,16 @@ Here $50/1099$ is about $0.045496$ and exceeds $1/22$ by $1/24178$. The further 
 The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\mathcal W$ is white noise, $f$ is a smooth nonnegative radial kernel supported in the unit ball with positive integral, and $\sigma$ is bounded, uniformly positive and $C^2$ with bounded first and second derivatives. Its first derivative has one strict sign. See [page 1 of Relays](papers/relays-v1/relays.pdf#page=1) for the precise hypotheses.
 
 **Open questions.** Does $\log a(n)/\log n$ converge? Is the limit $7/29$? [Bearings, Theorem A](papers/bearings-v1/bearings.pdf) reduces that prediction to a logarithmic average of $7/22$ for a ratio measured along unusually fast trips. [Ramp, Theorem C](papers/ramp-v1/ramp.pdf#page=27) gives another test using the two components of displacement along a ray in a directed limit. The predicted average in that test is $11/18$. Both averages remain unknown.
+
+### Does the exponent exist?
+
+**The comparison of the two extremal laws remains open.** Under the directed limit assumptions, sample the lower and upper extremal laws stationarily under changes of scale as in [Section 5 of the common minimum argument](research/gaussian-bounds/pinning.pdf). Each of the following would prove $\kappa_-=\kappa_+$.
+
+* For independent cost profiles $f,g$ on $[-1,1]^2$, show that $\lambda\mapsto\min_x(f(x)+\lambda g(x))$ has a positive chance of [infinitely many corners](research/gaussian-bounds/switches.pdf) on $[1,2]$.
+* Keep $f$ fixed and draw $g$ twice. Show that the two minima of $f+g$ almost surely [occur at different points](research/gaussian-bounds/oneface.pdf).
+* Allow each trip an excess cost of $\epsilon$. Show that the [area of translations](research/gaussian-bounds/alignments.pdf) aligning their destinations at some common time in $[1,2]$ has exponent one. Its almost sure exponent is $\alpha_-/\alpha_+$ with $\alpha_\pm=2\kappa_\pm/(1+\kappa_\pm)$.
+
+All three conclusions hold for two independent copies of one law. See the [guide to existence](research/gaussian-bounds/existence.md) for the proofs and further tests.
 
 [Stars](papers/stars-v1/stars.pdf) gives a signed volume identity for competing growths. Its application to directed limits uses [Midpoints](papers/midpoints-v1/midpoints.pdf) and [Rays](papers/rays-v1/rays.pdf). There are three geodesics disjoint until arrival at a common point at **every time**, and four such geodesics in **every open set of space and time**. The [small box estimates](papers/stars-v1/stars.pdf#page=15) give new tests for the upper growth index. The stronger estimates required for $1/4$ remain open.
 

@@ -1,0 +1,877 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\shorttitle}{Counting after a change of tolerance}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{RGB}{24,60,104}
+\usepackage[colorlinks,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\itshape\shorttitle}
+\fancyhead[R]{\small Research notes \quad\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\diff}{\,\mathrm d}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Ent}{Ent}
+\newcommand{\tight}{O_{\mathbb P}}
+\newcommand{\smallp}{o_{\mathbb P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\clog}{\log(2+n)}
+\newcommand{\defect}{\mathcal D}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\TV}{\mathrm{TV}}
+\begin{document}
+\begin{center}
+  {\Large Counting after a change of tolerance\par}
+\end{center}
+
+
+\begin{abstract}
+We improve the explicit upper bound on the growth of the standard deviation of distance in the three-dimensional smooth Gaussian metric. In a count of pairs of encounters we pay for a failed local test by counting encounters in a fresh filling with larger tolerance. This avoids summing the failure probability over every possible site in the full horizon. We give constants because this argument will be applied at fixed ratios of scales. The resulting improvement below one third remains very small.
+\end{abstract}
+
+\section{Statement}
+
+Use the model and inputs of
+\href{second.pdf}{\emph{A second scale in the rotation argument}} and
+\href{tighter.pdf}{\emph{Selecting scales for the rotation argument}},
+called \emph{Second} and \emph{Selecting}. In particular M and Q
+refer to the two manuscripts at revision \texttt{71af6db} specified
+in \emph{Second}. This paper is conditional on the estimates in
+those works and their sources. We use M, Sections 3--12,
+Q, Sections 1--5, and the same transfer from \emph{Pulses}, version 1,
+as in \emph{Second}.
+
+Let $a(n)$ be the standard deviation of distance from zero to $ne$
+in a fixed unit direction in the metric of density $\sigma(f*\mathcal W)$
+on $\R^3$. Here $\mathcal W$ is Gaussian white noise, $f$ is a smooth
+nonnegative radial kernel supported in the unit ball with positive
+integral, and $\sigma$ is positive, bounded and bounded away from zero,
+with two bounded continuous derivatives and first derivative of one
+strict sign.
+
+\begin{theorem}\label{main}
+Subject to the stated inputs, the upper index satisfies
+\[
+  \kappa_+=\inf\{b:\ \exists C<\infty,\
+               a(N)\le C (N/n)^b a(n)\ \ (N\ge n\gg1)\}
+                 <\frac13-2^{-10^{96}} .
+\]
+\end{theorem}
+
+In units of M (3.4) use $D_t=D_{0,t}$ for the cost,
+$S_t(x,y)=D_t(x,y)-|x-y|^2/(2t)$ for its correction, $A(t)$
+for the cost envelope called $a(t)$ there, and $w(t)=\sqrt{t A(t)}$.
+Thus $A(1)=1$ and
+\begin{equation}\label{grow}
+ (t/s)^{.30}\le A(t)/A(s)\le10^8(t/s)^{.55},
+       \quad t\ge s,\qquad A(2s)/A(s)\le 2^{12}.
+\end{equation}
+All time arguments of $A$ will be rational. A good $s$ means
+$\|D_s(0,0)\|_{\psi_1}\ge .99 A(s)$, with the exponential moment
+of the absolute value at most two at the norm parameter.
+
+Our change to the proof of \emph{Selecting} concerns the encounter
+count of M, Section 6, quantified in Q, Section 4. We shall prove
+the following form.
+
+\begin{proposition}\label{maincount}
+Let $K$ be a positive integer with $Z=\log K\ge10^{95}$, and suppose
+\begin{equation}\label{ass}
+             A(t)\ge K^{-10^{-25}}t^{.31},\qquad 1\le t\le K .
+\end{equation}
+For each of M (A), (B), (C), under the endpoint hypotheses there,
+at price and spatial tolerances at most $K^{10^{-25}}$, the second
+moment of the number of sites is at most $K^{10^{-12}}$.
+\end{proposition}
+
+The preceding threshold for $Z$ in Q was $10^{128}$. We only
+have to treat $10^{95}\le Z\le10^{128}$. Two elementary changes
+give larger probabilities in the local forcing argument. We make
+them first. In Sections~\ref{local}--\ref{count} we give the
+recursive estimate proving Proposition~\ref{maincount}.
+
+
+\section{A larger negative deviation}
+
+\begin{lemma}\label{negative}
+At each good $s$ some $s'\in[s/2,s]$ satisfies
+\[
+       \PP(D_{s'}(0,0)\le-c_- A(s))\ge p_-,
+         \qquad c_-=2\cdot10^{-14},\quad p_-=10^{-700}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use $s$ as unit. In the proof of Q, Lemma Q2, for the two extensions
+of the inner interval use
+\[
+     d=.0015,\quad b=1-2d,\quad h=.0045,\quad
+      \alpha=10^{-60},\qquad \lambda=100/99 .
+\]
+Suppose the claimed estimate fails at both $1$ and $b+2\alpha$.
+As there, $\E e^{\lambda D_1(0,0)}\ge 1.99$, since the negative
+contribution lost in passing from the absolute value is at most
+\[
+   e^{\lambda c_-}-e^{-\lambda c_-}
+                 +e^{32\lambda/1.1}p_-^{1-\lambda/1.1}<.01 .
+\]
+Take $Y$ the minimum cost at duration $b$ with both endpoints
+in the closed ball of radius $2h$ about zero. The first extension
+by duration $d$ at both ends gives
+\[
+ \E e^{\lambda Y}\ge 1.99
+     \exp\big(-\lambda(4h^2/d+2d^{.3}\log 2)\big)>1.544.
+\]
+Also $\E e^{1.517 Y}\le16$ by four axial steps, since
+$1.517(b/4)^{.3}<1$. Thus
+\[
+   \PP(Y\ge .001)\ge
+       \big((1.544-e^{.001\lambda})16^{-\lambda/1.517}
+                     \big)^{1/(1-\lambda/1.517)}>.0006 .
+\]
+On each pair of squares of side $\alpha$, the second extension
+of Q gives $\PP(\inf S_b<-2c_-)\le2p_-$. Indeed after putting
+both centers at zero the small kinetic price is below $.1c_-$,
+and the two independent connectors of length $\alpha$ have total
+positive parts of conditional expectation at most
+$2(\alpha+\alpha^{.3}\log 2)<c_-/4$.
+
+Use $n=10^{60}$ steps of duration $b$, in the ball of radius
+$1000n\, w(b)$, and group them in $m=n/k_0$ blocks of $k_0=8000$
+steps. All step corrections in the ball are at least $-2c_-$
+with failure probability below $1/4$, since $w(b)\le1$ and
+$2\cdot10^5 n (10^{63}/\alpha)^4 p_-<1/4$.
+For any $z\in h\Z^2$ let $I(z)$ indicate that at least one step
+in a given block costs at least $.001$ on the two balls of radius
+$2h$ about $z$. For fixed $z$ the probability of $I(z)=0$ is
+at most $e^{-4.8}$, and different blocks use independent fields.
+
+Round the list of positions at the block boundaries to $h\Z^2$.
+For any block from rounded $z$ to rounded $z+h d'$ the cost on
+the correction event is at least
+\[
+   \frac{(5h/4)^2}{2 k_0}
+           \max\{I(z),\,g(d')\} -2k_0 c_-,
+                  \qquad g(d')=\frac{16}{25}(|d'|-\sqrt2)_+^2 .
+\]
+Indeed displacement gives the second term in the maximum.
+If the sum of step lengths in space is at least $5h/4$, then
+the first term follows by Cauchy--Schwarz. Otherwise the entire
+list stays within $2h$ of $z$ since $5/4+1/\sqrt2<2$.
+On $I(z)=1$ use the price of the prescribed step.
+
+The probability that some rounded list from zero has sum of
+these maxima at most $m/4$ is at most
+\[
+ \left(e^{6/4}\sum_{d'\in\Z^2}
+       \big(e^{-6\max(1,g(d'))}+e^{-4.8-6g(d')}\big)\right)^m <1/4.
+\]
+For the last inequality the sum of the first exponentials is
+below $.06$ and $\sum e^{-6g(d')}<11$, by counting through
+$|d'|_\infty=3$ and bounding the rest by
+$\sum_{j\ge4}8j e^{-(96/25)(j-\sqrt2)^2}<10^{-8}$.
+This argument uses the marginal probabilities of the indicators
+before imposing the correction event.
+
+Consequently with probability at least $1/2$ the restricted
+minimum from zero to zero is at least
+\[
+     n\left(\frac{(5h/4)^2}{8k_0^2}-2c_-\right)>2\cdot10^{-14} n.
+\]
+It is $A(b)X_n$ with $X_n$ as in Q, Lemma Q2 in units of $b$.
+This contradicts the norm bound $10^4\sqrt n\log^{3/2}(2n)$
+there since $A(b)\le1$.
+\end{proof}
+
+
+\section{A localized change of prices}
+
+We use the change in Q, Section 3.2, with a different probability
+estimate. In moving coordinates about a fixed line, take a good
+$s\ge1$ and put
+\[
+  2\cdot10^{75}\le k\le e^{300},\quad k\in\Z,\qquad
+  l=\lfloor ks\rfloor,\quad H=kA(l/k),\quad R=\sqrt{lH}.
+\]
+Write $I_a$ for the closed disk of radius $aR$ at either end of
+the interval. Let $B,B'$ be the two costs including the tilt,
+before and after replacement inside the cylinder of radius
+$10\omega R$ of M, Section 4, with
+\[
+ \omega=10^{-10},\qquad v_1=1.5\cdot10^{-14},\quad
+ v_0=3\cdot10^{-15},\quad \zeta=1.2\cdot10^{-17}.
+\]
+
+\begin{lemma}\label{cross}
+There is a deterministic $v\in[v_0,10^4]$ with the following
+property. Except on a set of original interval data of probability
+at most $\exp(-10^{-54}k)$, with conditional probability at least
+$\exp(-5000k)$ all three conclusions hold.
+\begin{enumerate}
+\item Some pair in $I_\omega$ costs at most $-vH$ under $B'$.
+\item If $B'(x,y)<B(x,y)$, then for $x,y\in I_{\exp(k^2)}$
+we have $\max(|x|,|y|)\le k^3R+|y-x|$. For $x,y\in I_{k^6}$
+we have
+\begin{equation}\label{focus}
+  \frac{\max(|x|,|y|)^2}{R^2}
+       \le 1000\big(\omega^2+(B'(x,y)/H+v)_+\big).
+\end{equation}
+\item For $x_j,y_j\in I_{k^6}$ with $B'(x_j,y_j)<-(v-\zeta)H$
+for $j=1,2$,
+\[
+ B'(x_1,y_2)+B'(x_2,y_1)\le B'(x_1,y_1)+B'(x_2,y_2).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $p(t)=\PP(\min_{I_\omega^2}B\le-tH)$ and
+$I(t)=-k^{-1}\log p(t)$. The changes to the estimates for
+these quantities are
+\[
+            I(v_1)\le4000,\qquad I(v_0)\ge10^{-45}.
+\]
+Indeed use $\lfloor l/s'\rfloor$ independent axial steps of
+Lemma~\ref{negative} along the moving line. This number lies
+between $k-1$ and $2k$. A final piece, if necessary, costs at
+most $2A(s)$ with probability at least $1/2$. This gives the
+first inequality since $H\le k A(s)$. For the second, cover
+$I_\omega^2$ by at most $16k^4$ pairs of squares of side $R/k$.
+Use Q, Lemma Q2, for $k$ steps of length $l/k$ at $x=v_0 k$
+in step units. We have
+\[
+ x\ge10^5\sqrt k\log^{3/2}(2k),\qquad
+ \min\left(\frac{x^2}{10^8 k\log^2(2k)},\frac{x}{10^5\log(2k)}\right)
+                    \ge 9\cdot10^{-43}k
+\]
+since $\log(2k)<301$. This suffices even after multiplying the
+probability by the covering number.
+
+Some upper endpoint $v_*$ of the $500$ intervals of length
+$2\zeta$ partitioning $[v_0,v_1]$ has
+$I(v_*-2\zeta)\ge 2 I(v_*)/3$, by iteration. For
+$\theta=10^{-31}$ take $v$ maximizing $p(t)e^{\theta k t}$
+for $t\ge v_*$. This function is upper semicontinuous and
+smaller than $e^{-5000k}$ beyond $10^4$ by the large deviation
+estimate at $t\ge1000$ in Q, Lemma Q3. Hence
+\begin{equation}\label{choice}
+ I(v)\le4100,\qquad I(v-2\zeta)\ge.6I(v),\qquad
+ p(v+x)\le p(v)e^{-\theta kx}\quad(x\ge0).
+\end{equation}
+In fact, for the middle inequality compare with $v-2\zeta$
+if $v-2\zeta\ge v_*$ and with $v_*$ otherwise, using
+$2\theta\zeta<.01\cdot10^{-45}$.
+
+We detail how these parameters enter the shear and interchange
+estimates of Q. On any two disks of radius $k^6R$ the
+probability of a cost at most $-tH$ is bounded by $k^{30}p(t)$.
+The covering by disks of radius $\omega R/10$ needs at most
+$(100 k^6/\omega)^4$ pairs. Translate pairs of center distance
+at most $\omega R/2$ together. For larger distances $D$ the
+shear to put the centers at zero lowers prices by at least
+$D(D/2-\omega R/5)/l$.
+
+For a pair in $I_{k^6}$ write $r=B/H+v$. In Q's tests one
+uses four signed coordinate directions on the whole interval
+to detect a displacement $2^q\omega R$ and on the two halves
+of each dyadic subinterval at depth $j$ to detect a midpoint
+deviation $2^q 2^{-j/4}\omega R$. The probability, for the
+original law, that these tests fail is bounded by
+\[
+  8k^{30}p(v)\sum_{j,q\ge0}2^j
+        \exp\big(-10^{-52}k\,4^q 2^{j/2}\big)
+       \le p(v)\exp(-4\cdot10^{-53}k).
+\]
+Here the coefficient in the exponent is $\theta\omega^2/10$
+by \eqref{choice}, and $4^q2^{j/2}\ge1+(j+q)/4$. The deterministic
+conclusions of those tests depend only on $r$ and $\omega$.
+In units of $R$ the displacement is at most
+$\omega+7\sqrt{r_+}$ and the sum of the maximal deviations on
+successive refinements at most $7\omega+14\sqrt{r_+}$.
+This allows copying a cheap pair from the independent filling.
+In the resulting field an improvement requires meeting the
+closed cylinder, yielding the bound $18\omega+21\sqrt{r_+}$
+for either radius, now with $r=B'/H+v$. This implies
+\eqref{focus} by Cauchy--Schwarz.
+
+For the larger disk Q, Lemma Q3, with parameter $k^2$ costs
+at most $\exp(4k^2-40000k^3)$ in probability. Its displacement
+error $10^{15}k^2R$ plus $10\omega R$ is at most $k^3R$.
+For conclusion 3 the probability of a violation is at most
+\[
+     k^{60} p(v-2\zeta)^2
+           \le k^{60} p(v)\exp(-.2\cdot10^{-45}k)
+\]
+by M, Lemma 4.3, and \eqref{choice}. Thus, under the coupling,
+the tests on the resulting field fail with probability at most
+$p(v)\exp(-2\cdot10^{-54}k)$. Markov's inequality bounds the
+exception for their conditional failure probability to exceed
+$p(v)/4$. In the independent filling the cheap pair and shear
+tests have probability at least $3p(v)/4$, conditionally as
+well. Subtraction gives the result.
+\end{proof}
+
+
+\section{Tests at a specified site}\label{local}
+
+For Proposition~\ref{maincount} assume \eqref{ass} and
+$10^{95}\le Z\le10^{128}$. Define
+\begin{equation}\label{lengths}
+ \begin{split}
+ d&\in\{2\cdot10^{-17},2\cdot10^{-14},2\cdot10^{-11},
+             2\cdot10^{-8},2\cdot10^{-5},2\cdot10^{-2}\},\\
+ k&=\lceil .001 d Z\rceil,\qquad h=b_0=K^{.002d},
+                 \qquad r=\lfloor K^{1.3d}\rfloor .
+ \end{split}
+\end{equation}
+The number $r$ will bound the distance in time from a site to
+any data used to test for a suitable scale. We have
+\begin{equation}\label{power}
+ 2\cdot10^{75}\le k\le Z\le5\cdot10^{19} k\le k^{1.27},
+      \qquad Z^{10^{60}}\le K^{10^{-30}}.
+\end{equation}
+For the last estimate use monotonicity of $Z/\log Z$.
+
+Use the event $\cG$ in Q, Section 4, with $J=300$. In particular
+for all integer cuts $u<v$ the corrections satisfy
+\begin{equation}\label{global}
+  |S_{u,v}(x,y)|\le 10^{10} A(v-u) Z
+           \left(1+\frac{|x|+|y|}{K^4}\right).
+\end{equation}
+The same shell estimate there gives $\PP(\cG^c)\le K^{-300}$.
+Any route within $E\le K$ of its optimum stays inside the ball
+of radius $K^3$ at the cuts, with displacement over $t$ bounded by
+\begin{equation}\label{motion}
+         10^{21}\sqrt{t(A(t)Z+E)}+10^{13}tK^{-1/10}.
+\end{equation}
+These statements use \eqref{grow} and \eqref{global} and have no
+dependence on the lower threshold $10^{128}$ of Q, Section 4.
+
+Take the complete dyadic intervals in $[K^{.01d},K^d]$.
+From the first left endpoint to the last right endpoint the
+increase of $\log(A(t)t^{-.30})$ is at least
+\[
+ (.0075d-10^{-25})Z-\log(10^{25})\ge .006d Z
+\]
+by \eqref{ass} at the upper end and \eqref{grow} at the lower end.
+Each increment is at most $12\log 2$. At least $dZ/1400$ intervals
+therefore supply a good rational $s$ by M, Section 6.1. Choose
+one in each, defining $l,H,R$ as for Lemma~\ref{cross}.
+Then by \eqref{grow} and \eqref{power}
+\begin{equation}\label{range}
+   K^{.0029d}\le H,R,l\le K^{1.01d},\qquad
+           h\le k^{-1000}\min(H,R).
+\end{equation}
+
+Set
+\begin{equation}\label{const}
+  P=10^4,\qquad \Lambda=10^6,\qquad
+  \tau=3\cdot10^{-18},\qquad \delta=.02\tau,\qquad \gamma=.2\tau.
+\end{equation}
+For $K^{3d}\le i\le K-K^{3d}$ an integer and $z\in\Z^2$ of norm
+at most $2K^3$ consider M's tests (a),(b) at $(i,z)$. In detail,
+use the times
+\[
+ t_\pm=i\pm\Lambda l,\qquad i,\qquad
+             u=i+Pl,\qquad v'=u+l .
+\]
+Test (a) is the bound $\delta H$ on absolute corrections between
+each pair of distinct times for endpoints within $k^8R$ of $z$.
+Test (b) asks that the conditional probability of
+Lemma~\ref{cross} be available on $[u,v']$ for every line
+\[
+           z+(t-i)b_*,\qquad b_*=\frac{R}{kl}j,\qquad
+                 j\in\Z^2,\quad |j|\le k^4 .
+\]
+
+\begin{lemma}\label{local-test}
+There is an event $\cB_{i,z}$ determined by data in $[i-r,i+r]$
+such that
+\[
+       \PP(\cB_{i,z})\le K^{-1.5\cdot10^8 d}.
+\]
+On $\cG\setminus\cB_{i,z}$ at least one of the chosen scales
+passes both tests.
+\end{lemma}
+
+
+\begin{proof}
+Use the two truncated intervals of M, Lemma 6.2. These are
+$[t_-,i-m_l]$ and $[i+m_l,t_+]$ with $m_l=\lfloor l/k^{100}\rfloor$.
+They are in $[i-r,i+r]$ by \eqref{range}. Test (b) as stated
+and test (a) on each side separately with $i$ replaced by
+the inner endpoint on that side. For the latter test increase
+the radius to $k^{12}R$ and reduce the error bound to $\delta H/4$.
+Every tested duration $t$ is in $[l/2,2\Lambda l]$. With
+$N=\lceil t/(l/k)\rceil$,
+\[
+ k/2\le N\le3\cdot10^6 k,\qquad A(t/N)\le A(l/k),\qquad
+ w(t/N)\ge 10^{-3} R/k
+\]
+by doubling. For Q, Lemma Q2, take $x=\delta k/4$. Then
+\[
+ x\ge10^5\sqrt{N}\log^{3/2}(2N),\qquad
+ \min\left(\frac{x^2}{10^8 N\log^2(2N)},\frac{x}{10^5\log(2N)}\right)
+                    \ge 7\cdot10^{13}\log k.
+\]
+Indeed $\log(2N)\le 2\log k$ and the first term divided by
+$\log k$ is bounded below by
+$\delta^2 k/(16\cdot10^8\cdot3\cdot10^6\cdot4\log^3 k)$.
+Use $k\ge2\cdot10^{75}$ and monotonicity. There are at most
+$k^{60}$ pairs of squares of side $w(t/N)$, counting all times,
+and $100 k^8$ lines for (b). By Lemma~\ref{cross} and the
+last display the probability of failure at one scale is at
+most $k^{-6\cdot10^{13}}$.
+
+On $\cG$ the truncated tests suffice. Indeed cut any interval
+meeting the omitted portion at its interior boundaries with
+that portion. Use the chord for an upper bound and a minimizing
+list for a lower bound. If $X$ is the largest distance to $z$
+at the added cuts on this list, the kinetic excess gives
+\[
+ \frac{(X-k^8R)_+^2}{4\Lambda l}
+       \le 10^{12} A(2\Lambda l)Z(1+X/K^4)
+       \le 10^{25}k^{.82}H(1+X/K^4)
+\]
+by \eqref{global}, \eqref{grow} and \eqref{power}. Thus
+$X\le k^{12}R$. On the omitted piece of length at most
+$2l/k^{100}$ the correction is bounded by
+$10^{11}k^{-99/10} A(l/k)Z<\delta H/4$. The other two pieces
+are covered by the truncated test. This gives (a).
+
+Retain the smallest $l$, discard every following $l$ within
+a factor $4\Lambda k^{100}$ of it and iterate. Each selection
+consumes at most $200\log k$ dyadic intervals, including rounding,
+so at least $d Z/(4\cdot10^5\log k)$ scales remain. Their truncated
+intervals have disjoint interiors. Take $\cB_{i,z}$ to be failure
+on every retained scale. Independence gives the claimed power.
+In particular $\cG$ does not enter the definition of this event.
+\end{proof}
+
+
+\subsection{What a successful change preserves}
+
+We need M, Lemma 6.3, under the choices \eqref{const}. We verify
+its numerical estimates here. At an interior site satisfying the
+hypotheses of that lemma, fix a witness and a route of excess
+at most $h$ realizing both optimal prices through it. For (A)
+use the witnessing lag. Write $U$ for the common minimum,
+$G$ for the arrival price and $V$ for the remaining price as
+in M. Use $x_-,x_+$ for the points of the route at $t_-,t_+$.
+
+For $t\le2\Lambda l$ and $E\le 2\tau H+h$, \eqref{motion} is at
+most $10^{34} k^{.41} R< k R$ by
+$A(2\Lambda l)Z/H\le10^{13} k^{.82}$ and \eqref{range}.
+Choose $b_*$ in the tested list within $2R/(kl)$ of
+$(x_+-x_-)/(2\Lambda l)$. In the coordinates
+$X=x-z-(t-i)b_*$ the two points have norms at most
+\[
+  \left(\sqrt{\Lambda(h/H+3\delta)}+b_0/R+2\Lambda/k\right)R
+                  \le2\sqrt{\Lambda\delta}\,R.
+\]
+Use test (a) to bound the excess of the two kinetic prices
+through the witness by $h+3\delta H$.
+
+Transform $G,V$ by subtracting and adding
+$b_*\cdot(x-z)-(t-i)|b_*|^2/2$, respectively. Call their
+transformed values at the witness $r_*,q_*$, so
+$U\le r_*+q_*\le U+h$. In M (6.10) each individual difference
+between a transformed price and its reference value is at most
+\begin{equation}\label{err}
+   H\left(7\delta+\frac{1.1}{\Lambda}(|X|/R)^2\right),
+                       \qquad |X|\le k^6 R.
+\end{equation}
+Indeed, for the upper bounds connect to the corresponding
+outer point at time $t_-$ or $t_+$. At $u,v'$ this takes time
+at least $(\Lambda-P-1)l$. The kinetic cost in units of $H$
+is at most
+\[
+ \frac{.506}{\Lambda}\big(|X|/R+2\sqrt{\Lambda\delta}\big)^2
+                  \le \frac{1.02}{\Lambda}(|X|/R)^2+4.1\delta .
+\]
+The two correction errors cost at most $2\delta$. All points
+are within $k^8R$ of $z$ in the original coordinates. The
+lower bounds follow using $G+V\ge U$, allowing a further $h$.
+The same upper bound applies to the arrival price at any other
+witness at $i$, as needed in M (6.11). In particular \eqref{err}
+is at most $\gamma H$ for $|X|\le D_1 R$, $D_1=60\sqrt\tau$.
+
+On success in Lemma~\ref{cross}, with $\cG$ also in the new
+field, the new minimum obeys
+$U'\le U+h-vH+2\gamma H$. A route within $2\tau H$ of $U'$
+has a strictly improved crossing. Its endpoints $X,Y$ are in
+$I_{\exp(k^2)}$ since $\exp(k^2)>10 K^4$ and the motion bound
+applies to the individual problem. Also $|Y-X|\le2k^3R$,
+including the change of coordinates, so both endpoints are in
+$I_{k^6}$. The arrival price at $u$ and remaining price at $v'$
+were unchanged. Applying \eqref{err} to each and using
+\eqref{focus}, with $x=B'(X,Y)/H+v$, gives
+\[
+ x\le h/H+2\gamma+2\tau+14\delta+
+                         \frac{2200}{\Lambda}(\omega^2+x_+).
+\]
+Thus $x<3\tau<\zeta$ and both radii are at most $D_1R$.
+All such crossings obey conclusion 3 of Lemma~\ref{cross}.
+
+For each old witness retain the old prefix and then join
+an optimal new crossing. Since $b_0\le\omega R$ the excess
+in units of $H$ is at most
+\[
+       h/H+2\gamma+\delta+\frac{(D_1+\omega)^2}{2P}<\tau.
+\]
+For (B) retain the prefix of each original route through $i$,
+using up to $h$ above its minimum arrival price there, as
+allowed in this estimate. This preserves \eqref{strict} below.
+This proves the required preservation at price tolerance $\tau H$
+with the same spatial tolerance. In (A), each group then has
+minimum with the original lag at most $U'+\tau H$. Thus the
+two routes of any later encounter at price tolerance $\tau H$
+for any lag have prices within $2\tau H$ of $U'$ with the
+original lag. At a cut at or after $v'$ we can interchange
+the two exits with no increase of the sum, contradicting the
+strict preferences. In (B) the same interchange takes place
+inside the pieces from the reference cut and contradicts strict
+failure of interchange there. Finally some individual problem
+realizes $U'$ and every optimal route for it has position at $i$
+within $(D_1+Pk^3+k)R\le k^6R$ of $z$ by \eqref{motion}.
+This verifies all three conclusions of M, Lemma 6.3.
+
+
+\section{Counting after failure}\label{count}
+
+\begin{proof}[Proof of Proposition~\ref{maincount}]
+Q, Section 4, covers $Z\ge10^{128}$, so we use the range of
+Section~\ref{local}. For clarity we recall the counts. Endpoints
+and their prices are fixed as in M, Section 6. Use labels
+$z\in\Z^2$ of norm at most $2K^3$. For (A) the two groups have
+the same final prices. At a cut $1\le j\le K$ count $(j,z)$ if
+some additional price on the second group gives two routes
+within $h$ of the common optimum. At $j$ their positions are
+within $b_0$ of $z$ and the two corresponding groups are each
+strictly preferred in arrival price at their respective positions.
+For (B) there is one group and a fixed reference cut $r_0$.
+Count $(j,z)$ for $j>r_0$ if two routes within $h$ of the optimum
+have positions $x_1,x_2$ at $j$ within $b_0$ of $z$ and positions
+$p_1,p_2$ at $r_0$ with
+\begin{equation}\label{strict}
+ D_{r_0,j}(p_1,x_2)+D_{r_0,j}(p_2,x_1)
+       >D_{r_0,j}(p_1,x_1)+D_{r_0,j}(p_2,x_2).
+\end{equation}
+For (C) count the labels at one specified cut, possibly an endpoint,
+within $b_0$ of the position on some route of excess at most $h$.
+
+Write $N_d$ for any such count at \eqref{lengths}, and take
+$M_q(d)=1+\sup\E N_d^q$ over the three types and allowed data
+at this same horizon. Set $M_0(d)=1$. For $d<.02$ put
+$d'=1000d$. We prove for $q=1,2$ that
+\begin{equation}\label{rec}
+ M_q(d)\le K^{32d}(1+ M_{q-1}(d'))+K^{-10^8 d} M_q(d').
+\end{equation}
+At $d=.02$ and $q=1$ the same assertion will hold with
+$M_0=1$ and the last term replaced by $K^{-50}$.
+
+\paragraph{Choice of entry and retesting.}
+For (A),(B) first count ordered $q$-tuples of interior sites,
+with repetitions, designating a latest entry $(i,z)$. In (C)
+designate the first entry $(j,z_0)$ and take the nearest
+interior cut $i$ to $j$. For $i=j$ use $z=z_0$. Otherwise take
+as $z$ a nearest lattice point to the position of a witnessing
+route at $i$, refining the route without changing its cost.
+On $\cG$ we have $|z-z_0|\le K^{4d}$ by \eqref{motion}, and
+$(i,z)$ qualifies for (C) there. Sum over admissible auxiliary
+labels as needed. The moment on the boundary in (A),(B) will be
+estimated separately by (C).
+
+Two procedures below replace data on an interval of length
+at most $2r$. On $\cG$ in both fields the difference of the
+two direct prices between endpoints of norm at most $K^3$
+is bounded by $3\cdot10^{10} A(2r) Z$ by \eqref{global}.
+Refine an old near route to include the two ends of the interval
+and replace the intervening piece by a new minimizer. We may
+retain any one specified additional position inside the interval
+by splitting the replacement there. Its cost increases by at most
+$6\cdot10^{10}A(2r)Z$. Retesting the two optima in each other
+bounds the change of a minimum in absolute value, including
+each individual minimum, hence every lagged minimum as well.
+All these uses of \eqref{global} are valid by the radius bound.
+Thus the retested routes have excess at most
+\begin{equation}\label{retest}
+        h+10^{11}A(2r)Z\le K^{2d}
+\end{equation}
+by \eqref{grow} and \eqref{power}. This is the tolerance at $d'$.
+
+\paragraph{Passing at some scale.}
+On $\cG\setminus\cB_{i,z}$ change the future interval $[u,v']$
+as in Section~\ref{local}. For the successful choice of scale
+and line the conclusions there hold, or $\cG$ fails in the
+resulting field, with conditional probability at least
+$e^{-5000k}$. All entries other than the designated one survive
+with both tolerances $K^{2d}$ by \eqref{retest}. Their strict
+comparisons in (A),(B) precede the change. In (C) retain the
+position at $j$ in each retest.
+
+At a fixed scale and line index, in one resulting field passing
+$\cG$, the latest original time in (A),(B) precedes or equals
+the last qualifying time at price tolerance $\tau H$ and spatial
+tolerance $b_0$, and the difference is at most $(P+1)l$.
+This uses all lags at once in (A). At such a time, fix an optimizer
+of each individual problem. One of these determines a disk of
+radius $k^6R$ containing $z$. There are at most
+\[
+  100(P+1)l(1+k^6R)^2\le K^{8d}
+\]
+possibilities for $(i,z)$. In (C) the times are fixed, and the same
+disk estimate and $|z-z_0|\le K^{4d}$ give at most $K^{16d}$
+possibilities for the two labels.
+
+To justify counting on one field, first fix a tuple, the
+designation, an auxiliary label if used and the choices of scale
+and line index. Under this fixed operation the new field has
+the original law. Test there the necessary conditions just
+listed, allowing also failure of $\cG$. If the tuple qualifies
+with a passing choice, the sum of the conditional expectations
+of these indicators over choices is at least $e^{-5000k}$.
+After integration and summation over tuples we can therefore
+count the indicators on one field, at cost $e^{5000k}\le K^{5.1d}$.
+There are at most $10^3Z k^8$ scale and line choices.
+Apart from global failures, the contribution is bounded by
+\begin{equation}\label{pass}
+          K^{22d}(1+M_{q-1}(d')).
+\end{equation}
+For $q=1$ there is no other entry to retest.
+
+
+\paragraph{Failure on all scales.}
+This case uses the full block $[t,i+r]$ with $t=i-r$.
+Replace it by an independent sample, keeping the data before
+and after it. Use composition to define prices over multiple
+blocks. For fixed $i,z$ the resulting field has the original
+law and is independent of $\cB_{i,z}$, by Lemma~\ref{local-test}.
+We shall recover a tuple of the same size, with a larger
+tolerance, in this field.
+
+Assume $\cG$ in both fields. In (C) keep the original tuple at
+$j$ by \eqref{retest}, discarding the auxiliary label.
+In (A),(B) keep each spatial label and replace each time $j$ in
+the tuple by $\min(j,t)$. This moves the designated entry from
+$i$ to $t$. If $j>t$, its old witnesses have positions at $t$
+within $K^{2d}$ of that same label. Indeed by \eqref{motion}
+and \eqref{grow} their displacement on a time interval of
+length at most $r$ is at most $K^{1.1d}$, and $b_0=K^{.002d}$.
+For (A) use routes with minimizing arrivals at $j$, refining
+their prefixes to include $t$. Strict preference for a source
+propagates to each earlier point on such a prefix. A competing
+prefix tying or beating it could be continued to $j$ at the same
+additional cost. The arrivals through $t$ in the new field
+are unchanged. Keep both prefixes through $t$, and use
+\eqref{retest} with the old lag for that entry.
+
+In (B) suppose first that $r_0<t$. When $j>t$ use minimizing
+pieces from $r_0$ to $j$, with positions $y_1,y_2$ at $t$.
+If \eqref{strict} failed for $y_1,y_2$ at $t$, interchanging
+these two positions and following the corresponding continuations
+to $x_2,x_1$ would violate \eqref{strict} at $j$. Thus the strict
+comparison also survives in the new field at $t$. For $j\le t$
+the original strict conditions in either problem are unchanged.
+If instead $r_0\ge t$, all entries have $j>t$. Retain one route
+per entry and count the resulting tuple in (C) at $t$. In this
+case $r_0<i\le r_0+r$, so there are at most $r$ choices of $i$
+for this use of (C).
+
+For precision, fix the old tuple and any auxiliary label before
+this independent replacement. The output times, labels and
+type just specified are deterministic. Hence the probability
+of the old tuple with this failure, excluding global exceptions,
+is bounded by
+\[
+  \PP(\cB_{i,z})\,\PP(\text{specified output tuple qualifies at }d').
+\]
+Here we used independence only after dropping every other
+condition on the old field. In (A),(B) with the original type
+retained, the designated output time determines $i$ and every
+other output time has at most $r+1$ possible original times.
+When using (C) instead of (B), sum first at each of the at most
+$r$ choices of $i$, again allowing $r+1$ choices per entry.
+In (C) itself at most $K^{10d}$ auxiliary labels were possible.
+Thus the contribution to any of these moments is bounded by
+\begin{equation}\label{fail}
+           K^{12d-1.5\cdot10^8 d} M_q(d').
+\end{equation}
+For $d=.02$, $q=1$, simply sum the failure probability in
+Lemma~\ref{local-test} over at most $(100K^7)^2$ possible
+entries and auxiliary sites, obtaining a bound $K^{-100}$.
+
+\paragraph{Completion of the recursion.}
+There are at most $100K^7$ possible sites. The global failures
+in both procedures contribute less than $K^{-200}$ even after
+summing over tuples, choices of auxiliary sites and the scale
+and line lists, and multiplying by $e^{5000k}\le K$. There are
+at most $4K^{3d}$ boundary cuts. At each the number of entries
+in (A) or (B) is bounded by the count in (C) for a single
+individual problem. Bound the $q$th power of their sum by
+$(4K^{3d})^{q-1}$ times the sum of their $q$th powers. Splitting
+off the interior costs at most another factor $2^{q-1}$.
+Combining \eqref{pass} and \eqref{fail} now proves \eqref{rec}
+and the terminal assertion.
+
+First descend in $d$ for $q=1$ to get $M_1(d)\le K^{40d}$,
+since $40d'=40000d$. Next use $M_2(.02)\le K^{15}$ by the
+number of sites and descend to get
+\[
+                       M_2(d)\le K^{42000d}.
+\]
+Indeed $32d+40d'<42000d$ and $42000d'<10^8d$.
+At $d=2\cdot10^{-17}$ the resulting exponent is
+$8.4\cdot10^{-13}$ and $.002d>10^{-25}$. This proves the
+proposition.
+\end{proof}
+
+
+\section{Returning to the rotation argument}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Set
+\[
+ m=3\cdot10^{95},\qquad B=2^m,\qquad
+          \chi=\frac13-2B^{-10/3},\qquad \epsilon=10^{-12}.
+\]
+Suppose the theorem fails. Since $B^{-10/3}=2^{-10^{96}}$,
+we have $\chi<\kappa_+$. Use the record law in \emph{Second},
+Section 2, at this $\chi$. We verify the use of \emph{Selecting}
+with this $B$ and Proposition~\ref{maincount}.
+
+\paragraph{Finite ratios.}
+The lemma in Section 2 of \emph{Selecting} holds for
+$L=\log K\ge10^{95}$ with the same conclusion
+$A(K)\le K^{.333334}$. In its proof, use Proposition~\ref{maincount}
+for (A) in the integration of the scalar differences. Both
+tolerances are at most $L^{10}$, smaller than $K^{10^{-25}}$.
+The integrated bound before the exceptional term is now
+$8L^{12}K^\epsilon$. All local tests there fit since
+$10^{22}<\sqrt{L}/100$ and the coefficient in the global
+estimate is unchanged. The exceptional term remains below
+$K^{-50}$, and the truncation in the lag integral costs less
+than $K^{-40}$. Thus the bound on the scalar difference
+is $K^{10^{-11}}$, giving
+\[
+     10^{-731}A(K)^2\le 2L^{20}+10^{40}w(K)K^{10^{-11}} .
+\]
+This suffices since $w(K)^2=K A(K)$ and
+$10^{800}L^{20}\le K^{10^{-10}}$. In Section 3 of
+\emph{Selecting} the integer $K'$ for indices $b-i\ge m$
+has logarithm at least $(m-3)\log 2\ge10^{95}$. The comparison
+up to an end index therefore holds without any change in
+its numerical conclusion.
+
+\paragraph{Parent estimates.}
+In Q, Section 5, use the new $B$ and $\epsilon$, retaining the
+other choices including $\mathcal P=10^{60}$ and $\nu=10^{-25}$.
+Use $4\epsilon$ for the parameter of M, Section 11, as in Q.
+This exceeds the preliminary sufficient restriction
+$c_0\lambda_0/1000$ in M, Section 11. We replace that restriction
+by the direct count estimates and the final sum below.
+The selection of disjoint enlarged intervals in \emph{Selecting},
+Section 4, ensures that every ratio $M$ requiring the estimates
+of Q, Section 5, satisfies $M\ge B$. In particular
+\[
+ \log M>2\cdot10^{95},\qquad
+ (\log M)^{\mathcal P}\le M^{10^{-30}},\qquad
+ \mathcal P^{1000}\le M^{10^{-43}} .
+\]
+We give the threshold checks. In Q, Section 5.1, the dyadic
+multiplicity of triples, here denoted by $m_1$, satisfies
+\[
+  m_1\le 2\mathcal P^{100000}(\log M)^2\le M^{10^{-40}} .
+\]
+Thus $10^5\mathcal P^{100000}m_1^{3/2}\le M^{e_0/2}/2$
+where $e_0=10^{-5}$. All diameter estimates there hold including
+the comparison of lengths $W=8m_1 L_1\le M^{.009}$ for the
+scale $L_1$ called $L$ in that proof. The horizon $T_0/W$ of
+the count used for the diameter has logarithm at least
+$.9\log M$. Both $(\log M)^3$ and $10^9(8m_1)^{.24}$ are
+below $(T_0/W)^\nu$, and
+$1+2(5M)^\epsilon\le M^{e_0}$. This covers the polynomial
+losses in the diameter calculation. The shell estimates for
+regularity use $\mathcal P$ and the unchanged powers of time
+and radius in \emph{Selecting}, Section 4.
+
+In Q, Section 5.2, the smaller horizon $K_U$ obeys
+$K_U\ge32J_0\ge\sqrt M$. Hence Proposition~\ref{maincount}
+applies at this horizon as well, and
+\[
+ (2K_U+3)K_U^\epsilon(2/J_0)^2\le M^{-3e_0}.
+\]
+For the count in units of the child scale the second moment
+is at most $4(5M)^\epsilon\le M^{2\epsilon}$. The costs in
+conditional expectation are therefore bounded by
+$24 M^{\epsilon-e_0}\le M^{-\lambda_0}$ for a failure and
+$24 M^\epsilon\le M^{2\epsilon}$ when testing only for
+contact, where $\lambda_0=e_0/4$. The deterministic estimates
+there only need $\mathcal P^{1000}\le M^{10^{-43}}$ with
+the old $\gamma=10^{-40}$ and $\Delta=10^{-9}$ of Q, Section 5.
+
+For the outer horizon $2^n$ we can take $n$ arbitrarily large
+with $m$ fixed. The disjoint intervals selected as in
+\emph{Selecting} have total length $D\ge 4\cdot10^{-6} n$
+if there are at least $2\cdot10^{-5}n$ regular failures.
+The logarithm to base two of the cost before grid and endpoint
+counts is at most
+\[
+    -\lambda_0 D+2\epsilon n+4\Delta D+4m
+                        \le -7\cdot10^{-12}n+4m .
+\]
+Here the term $4m$ still occurs only once, for the uppermost
+stretch. The grid and endpoint cost is at most $2^{10^{-18}n}$
+since $(5\log_2\mathcal P+2\log_2(e m))/m<10^{-19}$.
+Thus the same geometric conclusions hold, with the same
+failure probability bound $2^{-10^{-21}n}$.
+
+\paragraph{Paired scales.}
+Section 5 of \emph{Selecting} uses only the comparison up to
+an end index, the increment bound $12$ and the proportion
+estimates just verified. In particular at least $10^{-5}n$
+indices at each tag have a second passing index in the
+specified range. Section 6 there uses the same powers of $B$,
+since the width and price estimates of that section hold
+with the same exponents. The connector length $B^{-1.68}$
+is rational and $10^4m$ is an admissible spacing. The averaging
+exponent is at least $B^{-3.1}$ for angle $B^{-1.5}$.
+With $\sigma_0=B^{-3.2}$ the final contradiction follows from
+\[
+                (1-3\chi)/2-\sigma_0
+                       =3 B^{-10/3}-B^{-3.2}<0
+\]
+as in \emph{Selecting}.
+\end{proof}
+\end{document}

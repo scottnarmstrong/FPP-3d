@@ -1,0 +1,529 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\shorttitle}{A martingale on the set of cheapest destinations}
+\input{style}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\TV}{\mathrm{TV}}
+\begin{document}
+\begin{center}
+  {\Large A martingale on the set of cheapest destinations\par}
+\end{center}
+
+
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Et}{\widehat{\E}}
+\newcommand{\Pt}{\widehat{\PP}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{abstract}
+Fix the arrival time and let the departure time recede.
+We construct a continuous measure-valued martingale on the
+arrival plane, starting from area and carried at every positive
+duration by locally finitely many sites. The mean number of
+sites per unit area whose mass ever reaches $a$ is exactly $1/a$
+for every directed law. After a site has reached $a$, conditional
+on the entire field seen so far, the chance it ever reaches $b>a$
+is $a/b$. The fluctuation scale enters in the time to reach
+these levels. We identify the mean quadratic variation of log
+mass under sampling by mass, with a bounded error, and prove a
+central limit theorem. The results are conditional on the
+directed-limit inputs below.
+\end{abstract}
+
+\section{Mass on the arrival plane}
+
+Use \href{viewpoint.pdf}{\emph{The view from the cheapest destination}},
+hereafter \emph{Viewpoint}, with its assumptions.
+The law $D$ of the directed field $F$ belongs to the compact
+family there. Write $q_t$ for the standard deviation of an
+axial trip and
+\begin{equation}\label{units}
+   W_t=\sqrt{t q_t},\qquad v_t=W_t^2,\qquad
+   c(s/t)^\rho\le q_s/q_t\le C(s/t)^\sigma,\qquad
+       0<s\le t,\qquad 0<\sigma\le\rho<1/3 .
+\end{equation}
+All estimates are uniform over changes to $t,W_t,q_t$ units.
+The law of a stationary centered price from \emph{Viewpoint}
+is denoted by $\cQ_D$. Fix arrival at time zero. We expose
+the field in $[-t,0]$, with filtration $\cF_t$, starting
+with no information at $t=0$.
+
+For $f$ distributed as $\cQ_D$ independently of the field
+and $z\in\R^2$, put
+\[
+           Y_t(z,f)=\arg\min_y\inf_x
+                         \{f(x-z)+F_{-t,0}(x,y)\}.
+\]
+It is unique for almost every input. At $t=0$ use
+$Y_0(z,f)=z$. On Borel sets $U$ define
+\begin{equation}\label{mass}
+         \cM_t(U)=\int_{\R^2}\int
+          \ind_{\{Y_t(z,f)\in U\}}\dd\cQ_D(f)\dd z .
+\end{equation}
+Only the layer $[-t,0]$ remains random. This differs from
+counting starting points with a prescribed terminal price
+as in \href{notes/push/heights/extinction.md}{\emph{Erasing a compact
+change}}, Section 2. Integrating out the stationary initial
+price gives the exact martingale property.
+
+\begin{theorem}\label{measure}
+The locally finite measures $\cM_t$ have a vaguely continuous
+martingale version starting at Lebesgue measure. At positive
+times they are purely atomic with locally finite sets of
+atoms decreasing with time. For bounded Borel $U$,
+$\E\cM_t(U)=|U|$, where $|U|$ is area, and
+\begin{align}
+  \E \#(\supp\cM_t\cap U)&\asymp |U|/v_t,\label{number}\\
+  \E\sum_{x\in U} m_t(x)^p&\asymp_p |U| v_t^{p-1},
+                          \qquad 1\le p<\infty . \label{power}
+\end{align}
+Here $m_t(x)=\cM_t(\{x\})$. Every bounded set loses all
+its mass in finite time almost surely.
+\end{theorem}
+
+For a site with positive mass at some time let
+$\tau_a(x)=\inf\{t>0:m_t(x)\ge a\}$, with $\inf\varnothing=\infty$.
+For other points set $\tau_a=\infty$.
+
+\begin{theorem}\label{hit}
+For every $a>0$,
+\begin{equation}\label{exact}
+               \E\#\{x\in U:\tau_a(x)<\infty\}=|U|/a .
+\end{equation}
+For $b>a$, the conditional chance of reaching $b$ after
+hitting $a$ is $a/b$. This holds for a site selected from
+those present at a positive observation time before its
+first hit, using the filtration up to that hit.
+For $|U|>0$ sample a hitting time by
+\[
+        \PP_a(\tau\in J)=\frac{a}{|U|}\E\#\{x\in U:
+                             \tau_a(x)\in J\cap(0,\infty)\}.
+\]
+This law is independent of $U$. For any $p\ge1$ it satisfies
+\begin{equation}\label{tails}
+     \PP_a(\tau\le t)\le C_p (v_t/a)^p,\qquad
+     \PP_a(\tau>t)\le C a/v_t .
+\end{equation}
+In particular the median time to reach $a$ is comparable
+with any $t$ satisfying $t q_t=a$.
+\end{theorem}
+
+
+\section{The transport and its moments}
+
+It is useful to retain the whole new price in \eqref{mass},
+recentered by subtracting its minimum and translating the
+minimizer to zero. This procedure gives a random map of
+pairs $(z,f)$ to pairs $(Y_t,f')$. It respects composition
+over consecutive time intervals, for almost every input.
+Indeed adding the omitted constant to an incoming price adds
+that constant everywhere later. Use translation invariance
+for each fixed $z$ before integration. Thus for nonnegative Borel $H$ we have
+\begin{align*}
+ \E\int\int H(Y_t(z,f),f')\dd z\dd\cQ_D(f)
+ &=\int\int\E H(z+Y_t(0,f),f'_0)\dd z\dd\cQ_D(f)\\
+ &=\int\int H(z,g)\dd z\dd\cQ_D(g),
+\end{align*}
+where $f'_0$ is the new centered price from an input at zero.
+The last equality uses stationarity of $\cQ_D$.
+Thus exposing a further independent interval \emph{before}
+the observed one gives the same measure on the incoming
+pairs in conditional expectation. This proves
+\[
+           \E[\cM_t(U)\mid\cF_s]=\cM_s(U),\qquad 0\le s\le t .
+\]
+The same calculation ensures that exceptional sets for
+composition and uniqueness are null in the iterated
+integration.
+
+At each fixed $t>0$, almost surely $\cM_t$ is carried by
+the locally finite set $\Lambda_t$ of free destinations
+from rational starting points, using duration $t$. Indeed,
+by the density lemma of \emph{Viewpoint} and its proof,
+all unique free destinations from arbitrary points lie
+there simultaneously, and the expected count in $U$
+is at most $C |U|/v_t$. A winning end in \eqref{mass}
+is a unique free destination for any one of its winning
+starts whenever it is unique in the priced problem.
+
+We next show
+\begin{equation}\label{ball}
+               \|\cM_t(B(0,L W_t))\|_p\le C_{L,p} v_t .
+\end{equation}
+Use unit duration and a fixed disk $B=B(0,L)$.
+The original coordinates at other durations follow by
+covariance of $\cQ_D$. Fix $f$ for the moment.
+At a winner $y\in B$, compare the trial from its start
+$x$ with the trial from $z$ to itself. For every $x$ and
+$y\in B$ the kinetic bound in the frame of the disk gives
+\[
+ F_{-1,0}(x,y)\ge c|x|^2-U_0
+\]
+with a stretched exponential tail for $U_0$.
+Consequently
+\[
+         f(x-z)+c|x|^2\le U_0+F_{-1,0}(z,z).
+\]
+The right hand side has a uniform upper tail of the same
+kind at every $z$. If its positive part is at most $j$,
+the possible $z$ form a subset of
+\[
+       B(0,C\sqrt j)-\{u:f(u)\le j\},
+\]
+of area at most $C M_1(f)j^{b+1}$ for dyadic $j\ge1$.
+For the first such $j$, the probability bound for each
+$z$ is at most $C\exp(-c j^{c})$, enlarging $C$ at $j=1$.
+Integrate the $L^p$ norm of the indicator over the indicated
+set and sum over levels. This costs $C_p M_1(f)$ by
+Minkowski. Integrating over $\cQ_D$ proves \eqref{ball}.
+In particular the possibly large distance of a competing
+cheap offer of $f$ from its origin costs no factor.
+
+At unit duration in a unit square the upper bound
+in \eqref{power} follows from \eqref{ball}. The lower
+bound follows by H\"older's inequality from the mean mass
+one and bounded expected number of sites. At $p=2$
+Cauchy--Schwarz conversely gives a positive lower bound
+for the mean number of atoms. The expectations define
+translation invariant measures, so change of units proves
+\eqref{number} and \eqref{power} on every bounded Borel set.
+We will also use
+\begin{equation}\label{area}
+    \E\cM_t(U)^p\le C_{L,p}|U|v_t^{p-1}
+                           \qquad(\diam U\le L W_t).
+\end{equation}
+At unit duration translate $U$ into $B(0,L)$ and average
+over additional translations $w$ in the unit disk.
+Use $\cM_1(U+w)^{p-1}\le\cM_1(B(0,L+1))^{p-1}$ and
+$\int_{|w|\le1}\cM_1(U+w)\dd w\le |U|\cM_1(B(0,L+1))$,
+then apply \eqref{ball}.
+
+
+\section{Continuous mass paths}
+
+We give details about versions since the hitting law uses
+absence of jumps. As in
+\href{innovations.pdf}{\emph{Innovations}}, all square
+integrable predictions in the field filtration have continuous
+versions. To recall the argument, take a bounded Lipschitz
+function of finitely many point costs in a fixed time interval.
+At an exposure time splitting one of its trips, use the
+observed part and a common independent field on the missing
+side to compute the conditional expectation. For each of
+the finitely many trips the cost in this computation varies
+continuously with the cut. In the interior this follows by
+continuity and confinement of the joining site to a compact
+set locally in time. At either end a vanishing duration
+forces the join to the prescribed endpoint by kinetic cost,
+with correction tending uniformly to zero on compact sets by
+the short duration bound. For trips not yet begun or already
+completed use the entire independent or observed field,
+respectively. Bounded convergence now gives continuity of
+the prediction. Approximate a general square integrable
+function by these cylinders and use the martingale maximal
+inequality. In particular the predictions along a sequence
+decreasing to $s$ converge in $L^2$ to the prediction at
+$s$. Reverse martingale convergence identifies the prediction
+given $\cF_{s+}$ with the same limit, including at zero.
+We use the completed right continuous filtration.
+
+Apply this argument to the terminal integrals of a countable
+dense family of continuous compactly supported tests, including
+cutoffs equal to one on increasing balls, on all integer
+time horizons. The moments \eqref{ball} justify the
+application. The versions agree on overlaps by continuity.
+At rational times they define the original measures. Uniform
+bounds on the cutoff integrals on each finite time interval
+then give the vaguely continuous positive measure version,
+agreeing with \eqref{mass} almost surely at each fixed time.
+For rational $s>0$ the future measures are supported on
+the atom set at $s$. Indeed by conditional expectation each
+rational open disk of zero mass at $s$ has zero mass at
+all later rational times, and hence at all later times by
+testing continuous functions in the disk.
+
+On bounded sets we can enumerate the finitely many atoms at
+$s$ measurably and follow their masses, which are continuous
+nonnegative martingales from time $s$. For instance use
+measurable disjoint neighborhoods isolating the atoms,
+with continuous cutoffs chosen from a countable list.
+For each fixed cutoff the martingale identity holds at all
+deterministic times. Selection at $s$ is justified by
+conditioning, using bounded cutoffs on a fixed enlarged
+disk. Each mass stays at zero after reaching zero.
+Exhausting $s$ by rational times proves nesting for
+all positive times. Extinction on every bounded set follows
+from \eqref{number}, since $v_t\to\infty$.
+On a bounded set the largest atom tends to zero as
+$t\downarrow0$, by vague convergence to area. Otherwise
+a subsequence of the positions converges and gives an atom
+in that limit. This proves Theorem~\ref{measure}. For a
+fixed bounded Borel $U$, $\cM_t(U)$ also has continuous
+paths including at zero almost surely. Use its continuous
+prediction version at zero and the finite enumeration
+at every positive time to identify the versions.
+
+\begin{proof}[Proof of Theorem~\ref{hit}]
+At time $s>0$, follow a selected atom of mass $m_s(x)$.
+The conditional probability that its mass is ever at least
+$a$ at a time $t\ge s$ equals $\min(1,m_s(x)/a)$.
+Use bounded stopping up to reaching $a$ and eventual
+extinction. The same proof applies from a stopping time,
+giving the conditional assertion from $a$ to $b$.
+For times before which the site might be unobserved one
+can enumerate at a positive rational time and take a
+countable union. The mass path of each site is continuous
+down to zero with value zero there, and vanishes eventually.
+Every site present at any positive time belongs to one of
+the countably many enumerations.
+
+Sum the conditional probabilities over the atoms in $U$
+at time $s$. The difference of their expected sum from
+$|U|/a$ is at most
+\[
+           a^{-2}\E\sum_{x\in U}m_s(x)^2\le C|U|v_s/a^2 .
+\]
+Let $s\downarrow0$ and use monotone convergence of the
+numbers ever reaching the threshold after $s$. This proves
+\eqref{exact}. Translation invariance gives independence
+of the sampling region. Sites with finite first hitting
+time greater than $t$ must still be present at $t$, proving
+the second bound in \eqref{tails}. For the first bound,
+sum the conditional maximal inequalities of order $p+1$
+on $[s,t]$ over sites alive at $s$. The expected number
+reaching $a$ in this interval is bounded by
+\[
+                 C_p a^{-p-1}\E\sum_{x\in U}m_t(x)^{p+1}
+                   \le C_p |U| a^{-p-1} v_t^p .
+\]
+Let $s\downarrow0$ again. The median bounds follow using
+\eqref{units}.
+\end{proof}
+
+
+\section{Quadratic variation at a sampled site}
+
+Sample a site in any bounded Borel $U$ of positive area
+by its mass. For a test $H(x)$ depending also on the
+field up to time $t$ put
+\[
+          \Et H=|U|^{-1}\E\int_U H(x)\dd\cM_t(x).
+\]
+The martingale property makes these probabilities consistent
+on all earlier fields with the selected site retained.
+We may work on each finite horizon with these probabilities,
+or use the projective law on the field restrictions and the
+site. For the latter use uncompleted field coordinates at
+integer horizons before extending. All statements on each
+finite horizon use the filtration generated by the site and
+observed field with the usual augmentation under the new law. Under this law the
+selected site has positive mass at all positive times, by
+nesting and consistency. Put $m_t=m_t(x)$ at this site.
+By \eqref{power} and \eqref{number},
+\begin{equation}\label{log}
+    \Et(m_t/v_t)^p\le C_p\quad (p\ge1),\qquad
+    \Et(v_t/m_t)\le C .
+\end{equation}
+
+Write $A_{s,t}=[\log m]_{s,t}$ for the increment of quadratic
+variation between $s$ and $t$, and $L=\log(v_t/v_s)$.
+
+\begin{theorem}\label{bracket}
+For $0<s<t$ one has
+\begin{equation}\label{br}
+        \Et A_{s,t}=2L+O(1).
+\end{equation}
+As $t/s\to\infty$,
+\begin{equation}\label{clt}
+  \frac{A_{s,t}-2L}{\sqrt{8L}}\ \Longrightarrow\ N(0,1).
+\end{equation}
+The convergence holds uniformly over the laws. At either
+of the two extremal laws selected in \emph{Pulses}, (1.3),
+one has almost surely
+\begin{equation}\label{read}
+      \lim_{t\to\infty}\frac{A_{1,t}}{2\log t}
+          =\lim_{s\downarrow0}\frac{A_{s,1}}{2|\log s|}
+          =1+\kappa_\pm .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For fixed $s>0$ the change of law after $s$, given the
+site and observations through $s$, uses the density $m_t/m_s$.
+This follows directly by summing over the finite list of
+atoms in $U$ at $s$. Thus
+\begin{equation}\label{decomp}
+          \log(m_t/m_s)=N_t+\tfrac12 A_{s,t}
+\end{equation}
+with $N_s=0$ a continuous local martingale of bracket
+$A_{s,t}$ under the new probability. Indeed apply It\^o's
+formula stopped between positive finite bounds. Under the
+original law the drift of $\log m$ is $-\dd[\log m]/2$.
+Weighting by $m$ adds $\dd[\log m]$ by the product rule.
+The stopping bounds exhaust the new paths on compact
+positive time intervals. We can make the choices simultaneously
+for rational starting times and integer horizons, identifying
+the increments on overlaps by uniqueness of the bracket.
+
+Here is a justification of integrability before taking
+expectations. Under the new probability $\sup_{s\le u\le t}
+m_u$ has finite mean by the original maximal inequality
+applied to the total mass in $U$ and the density
+$\cM_t(U)/|U|$ on the unmarked field. Hence
+$\Et\sup_{s\le u\le t}(\log(m_u/m_s))_+<\infty$
+by \eqref{log}. Stop \eqref{decomp} when the bracket
+reaches an integer. The mean stopped bracket is bounded
+by twice this expectation. Letting the integer increase
+shows integrability and square integrability of $N_t$ by
+the stopped isometry. This proves \eqref{br} and
+\[
+     \Et\left| A_{s,t}-2L\right|^2\le C(1+|L|),
+\]
+using \eqref{log} at both times and
+$\Et N_t^2=\Et A_{s,t}$. In particular $A_{s,t}/(2L)$
+tends to one in probability uniformly as $t/s\to\infty$.
+By the continuous martingale time change,
+$N_t/\sqrt{2L}$ tends to a standard normal. To see the
+uniformity, after Brownian scaling compare the time
+$A_{s,t}/(2L)$ with one using the Brownian modulus on
+$[0,2]$, with no independence required. Use
+\eqref{decomp} once more to get \eqref{clt}.
+
+For \eqref{read} use the second moment bound along the
+sequences $t=\exp(j^2)$ and $s=\exp(-j^2)$. The errors
+divided by $j^2$ tend to zero almost surely. By \eqref{units}
+the variation of $\log v$ between consecutive times in
+either sequence is $O(j)$. Monotonicity of the bracket
+extends the conclusion to all times. Finally use
+$\log v_t=\log t+\log q_t$ and the exponent limits at the
+chosen laws.
+\end{proof}
+
+
+\begin{corollary}\label{functional}
+Write $\ell(u)=\log(v_u/v_s)$, $\ell_+=\max(\ell,0)$ and
+$B$ for the Brownian motion of the time change from $s$.
+Uniformly as $t/s\to\infty$,
+\[
+  \sup_{s\le u\le t}\big|A_{s,u}-2\ell(u)+2B_{2\ell_+(u)}\big|
+           =O_{\Pt}\big(L^{1/4}\sqrt{\log(2+L)}\big).
+\]
+In particular, at the first times when $\ell$ takes values
+$bL$, $0\le b\le1$, the centered bracket divided by $\sqrt{8L}$
+is uniformly within $o_{\Pt}(1)$ of a standard Brownian path
+in $b$.
+\end{corollary}
+
+\begin{proof}
+Under sampling, $m$ is a submartingale and $1/m$ a
+supermartingale on compact intervals away from zero.
+Use the density $m_u/m_r$ from $r$ to $u>r$ and Jensen's
+inequality for the first assertion. For the second, cancellation
+leaves the indicator of survival. By maximal inequalities,
+\eqref{log} and \eqref{units},
+\[
+    \Pt\left(\sup_{r\le u\le 2r}|\log(m_u/v_u)|>a\right)
+                    \le C e^{-a}.
+\]
+It takes $O(1+L)$ such intervals to cover $[s,t]$. Thus the
+uniform error in replacing $\log(m_u/m_s)$ by $\ell(u)$ is
+$O_{\Pt}(\log(2+L))$. In \eqref{decomp} use
+$N_u=B_{A_{s,u}}$, tightness of $A_{s,t}/L$ and the Brownian
+maximal inequality. Since $\ell\ge-C$, this gives
+$\sup_{s\le u\le t}|A_{s,u}-2\ell_+(u)|=O_{\Pt}(\sqrt L)$.
+On $[0,CL]$ the Brownian modulus over distances at most
+$C'\sqrt L$ is $O_{\Pt}(L^{1/4}\sqrt{\log(2+L)})$, by covering
+with intervals of twice that length and using the Gaussian
+maximal bound. Substitution proves the estimate. The path in
+the final assertion is $-B_{2bL}/\sqrt{2L}$.
+\end{proof}
+
+
+\section{Using the mass itself to compare scales}
+
+The choice of sampling in Theorem~\ref{bracket} gives a
+simultaneous meaning to all the laws $\PP_a$ in
+Theorem~\ref{hit}.
+
+\begin{proposition}\label{time}
+Under $\Pt$, the first time $\tau_a$ of the selected site
+has law $\PP_a$. For any $0<a<b$ the variable
+$A_{\tau_a,\tau_b}$ has the law of the first passage time
+to $\log(b/a)$ of a standard Brownian motion with drift
+$1/2$. It is independent of the past through $\tau_a$
+including the site. In particular these variables for
+successive doublings of the mass are independent with the
+same law for all $D$.
+
+Let $t_a$ be any deterministic choice with $v_{t_a}=a$.
+For every $p<\infty$,
+\begin{equation}\label{waiting}
+   \left\|\log\frac{\tau_b}{\tau_a}
+                    -\log\frac{t_b}{t_a}\right\|_{L^p(\Pt)}
+                                  \le C_p\qquad (p\ge1).
+\end{equation}
+At the two extremal laws, almost surely,
+\[
+            \lim_{n\to\infty}\frac{\log\tau_{2^n}}{n\log 2}
+                        =\frac{1}{1+\kappa_\pm}.
+\]
+\end{proposition}
+
+\begin{proof}
+A sampled site is present at every positive rational
+time, and its mass is continuous and vanishes at zero
+on every fixed finite horizon, by absolute continuity
+of the unmarked marginal. Fix $0<u<t$. In the sampling
+formula for the event $u<\tau_a\le t$, enumerate the
+sites in $U$ alive at $u$ under the original probability.
+Retain only those with no hit by $u$. For each of these
+use optional stopping on its martingale of mass to replace
+the weight at $t$ on the event of a hit by $t$ by its
+value $a$ at the hit. It follows that
+\[
+       \Pt(u<\tau_a\le t)=
+           \frac{a}{|U|}\E\#\{x\in U:u<\tau_a(x)\le t\}.
+\]
+Let $u\downarrow0$ and use \eqref{exact}. In particular
+all positive levels are reached almost surely, by continuity
+and a countable exhaustion. The time change in \eqref{decomp}
+can be started afresh at $\tau_a$. Indeed on the event
+$\{\tau_a\ge1/n\}$, known by that time, restart the
+decomposition from $1/n$ at $\tau_a$, then exhaust in $n$. The bracket must grow
+without bound since the mass reaches arbitrarily high levels.
+In this clock the Brownian motion starts independently of
+the information at $\tau_a$. Continuity gives the asserted
+first passage law, including if the clock has constant pieces.
+
+The estimates \eqref{tails} and \eqref{units} give an
+exponential upper tail for $|\log(\tau_a/t_a)|$, uniformly
+in $a$. This proves \eqref{waiting}. Summation of these
+tail bounds and the growth of $t_a$ at the selected laws
+give the final assertion.
+\end{proof}
+
+Thus with mass as the parameter the intensity of the sites
+and the law of the accumulated quadratic variation between
+levels are independent of the directed law. For the physical
+duration the unresolved comparison is whether
+\[
+    \Et_{D_-}\log(\tau_{2^n}/\tau_1)
+       -\Et_{D_+}\log(\tau_{2^n}/\tau_1)=o(n)
+\]
+for the extremal laws. The universal first passage law
+alone does not give this comparison.
+
+\end{document}

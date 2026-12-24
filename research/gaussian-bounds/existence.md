@@ -1,0 +1,100 @@
+# Tests for equality of the fluctuation indices
+
+The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
+
+## The limiting forecast for a smoother price
+
+[A Gaussian limit for forecasts with smoother prices](white.pdf) ([source](white.tex)) describes one of the two orders in the unequal-index case. Hold the upper-law price $f$ fixed and reveal the last $h$ units of the lower law $D$. Write $\zeta_f$ for the conditional density of the winning location. The change $U_h(f)$ in the predicted minimum satisfies
+
+$$
+\frac{U_h(f)}{\sqrt{h q_D(h)^3}\,d(D_h)}
+  \ \Longrightarrow\ N\!\left(0,\int_{\mathbb R^2}\zeta_f^2\right).
+$$
+
+The variance also converges. Here $d$ is a positive continuous function of the rescaled law defined using the [stationary minimum](viewpoint.pdf). Several different prices using the same final layer give a common spatial white noise integrated against their respective densities. The proof applies to any price with the specified growth bound and a strictly smoother spatial exponent than the arrival cost, including a zero price.
+
+## Variance at a meeting of the two laws
+
+[Forecast variance and the chance of a close pair](forecast.pdf) ([source](forecast.tex)) works on the plane. Reveal the first price from law $D$, then the last $h$ units of a second trip of law $E$. Let $V_{D,E}(h)$ be the mean square change of the predicted minimum. It is comparable to the point variance $q_E(h)^2$ times the chance of two independent completions ending within $\sqrt{h q_E(h)}$ of each other.
+
+For $D=E$ the variance is of order $h$. If the stationary lower and upper laws $D,E$ have different indices, the two orders give
+
+$$
+V_{D,E}(h)=h^{2\kappa_++o(1)},\qquad V_{E,D}(h)=h^{1+3\kappa_-+o(1)}.
+$$
+
+The first variance per unit time would diverge and the second would vanish. Either a finite lower limit of the first rate or a positive upper limit of the second would prove equality. We do not have these estimates for different laws.
+
+## Forecasting the minimum
+
+[Atoms from short predictions](diagonal.pdf) ([source](diagonal.tex)) uses the same fixed square as the meeting site experiment below. At the stationary extremal laws, reveal the first price $f$ and predict $Z=\min(f+g)$. Let $U_h$ be the change in this forecast when one also sees just the last $h$ units of the second field. Let $v_h$ be the standard deviation of the analogous prediction of $g(0)$ from these last units. Almost surely,
+
+$$
+\lim_{N\to\infty}\frac1N\sum_{n=n_0}^N \frac{U_{2^{-n}}^2}{v_{2^{-n}}^2}
+=\Pr(Y=Y'\mid f),
+$$
+
+where $Y,Y'$ are the winners with independent second fields. All expectations hold the two laws fixed. The same observations along a suitable subsequence determine every positive atomic mass of the conditional law of $Y$. The proof uses the common point estimate for long trips near a prescribed endpoint.
+
+**Equality of the indices is equivalent to agreement of the limits for the two orders of revelation.** The limit with the upper law revealed first is zero. Vanishing in the other order remains open.
+
+## A disk of rays
+
+[How long a disk of rays follows a fast path](persistence.pdf) ([source](persistence.tex)) weights a trip of duration $N$ by the exponential of its saving at tilt $\lambda$, with a free endpoint. At the [critical speed](branch.pdf) $u=\sqrt{2p'(\lambda)}$ the probability that almost every ray of speed at most $u$ follows this trip through time $N-H$ is
+
+$$
+(H/N)^{\beta_D(\lambda)+o(1)}
+$$
+
+even for $H$ a sufficiently large power of $\log N$. Here $p$ is the fast pressure. The exponent is determined by the first Dirichlet eigenvalue on a spherical cap. Theorem 4 gives a formula for the [variance of an ordinary prediction](directions.pdf) in terms of these exponents over all tilts, and recovers both growth indices from the extreme averages in (5.2).
+
+Under exact scaling with exponent $k$, the prediction averaged over a circle has bounded variance precisely when $\beta_D(1)<1$, equivalently $k<1/5$. Proving $\beta_D(1)>1$ throughout the compact family would give $\kappa_->1/5$. We have no such inequality or proof of equality of the two averages.
+
+## Repeating a starting point
+
+[Repeating the start of a fast trip](competition.pdf) ([source](competition.tex)) takes two independent fields of a single law in a square of area $e^T$. Optimize over all endpoints. Travel in the first field for time $T$, cross a deterministic interval of duration $e^{T/2}$ at quadratic cost, then travel in the second for time $T/2$. Redraw only the second field. Let $P_2$ be the probability that the two optimal starting points are within $e^{T/4}$ of one another.
+
+Under the [free endpoint estimate](notes/push/modes/flat.md) and its inputs, the statistic $B_D=(\pi/6)\lim_{T\to\infty}T P_2^2$ exists for each law. **The smallest and largest averages of $B_D$ over distributions invariant under all changes of time scale are exactly $\kappa_-$ and $\kappa_+$.** It remains open whether they coincide. At an exactly scaling law of exponent $k$, replacing the final duration by $bT$ gives a positive limit $1-(2b)^k$ for $b<1/2$ and exponential decay for $b>1/2$. At $b=1/2$ the leading term comes from a rare first trip.
+
+## Two independent profiles
+
+[The cost of joining two fast trips](fastjoin.pdf) ([source](fastjoin.tex)) uses five Laplace transforms. Take the stationary extremal laws $D,E$ and independent profiles $f,g$ on the whole plane. At parameter $\lambda$, let $A_D,B_D$ be the transforms of $f(0),\min f$, and similarly for $E$. Use $Z_{DE}$ for the transform of $\min(f+g)$. All expectations condition on the two laws. Define
+
+$$
+J(\lambda)=\frac{2Z_{DE}}{\max(B_D A_E,B_E A_D)}-1.
+$$
+
+Almost surely $J$ is positive for large $\lambda$ and
+
+$$
+\lim_{\lambda\to\infty}\frac{-\log J(\lambda)}{\log\lambda}
+=2(\alpha_+/\alpha_--1),\qquad \alpha_\pm=2\kappa_\pm/(1+\kappa_\pm).
+$$
+
+**Equality is equivalent to $J(2^n)$ failing to tend to zero.** For two copies of any one law, $J$ stays uniformly positive. The corresponding lower bound along a subsequence for the extremal pair is open.
+
+[Changing the relative weight](switches.pdf) ([source](switches.tex)) gives a test on the fixed square $K=[-1,1]^2$. Take independent passage cost profiles $f,g$ from the lower and upper extremal laws sampled as in [Section 5](pinning.pdf). If $\kappa_-=\kappa_+$, the curve $\lambda\mapsto\min_{x\in K}(f(x)+\lambda g(x))$ is strictly concave with dense corners. If $\kappa_-<\kappa_+$, it has finitely many linear pieces on $[1,2]$. It would suffice to prove a positive chance of infinitely many corners there. The dense case is proved for two independent copies with the same law.
+
+[Predicting the meeting site](oneface.pdf) ([source](oneface.tex)) gives a repeat experiment at the same pair of stationary extremal laws. Keep $f$ fixed and draw $g$ twice independently. Equality of the indices is equivalent to zero probability of exactly the same minimizer of $f+g$ on both draws. With different indices, the conditional distribution of the site given $f$ is purely atomic and the one given $g$ is absolutely continuous. With equal indices, both are singular and have no atoms.
+
+[Recombining trips](recombine.pdf) ([source](recombine.tex)) shows that the conditional mutual information between the two profiles given their meeting site is finite if the indices differ and infinite if they agree. At finite resolution it is comparable, up to factors and an additive constant, to the expected number of jumps larger than that resolution when the weight runs from 1 to 2.
+
+[A summability criterion for a common minimum](pinning.pdf) ([source](pinning.tex)) compares two independent passage cost profiles $f,g$ on a single plane. Draw the lower and upper extremal laws, respectively, from distributions invariant under a change of spatial scale as in Section 5. Let $Y$ minimize $f$. **Equality of the indices is equivalent to $Y$ failing to be a local minimum of $f+g$ with positive probability.** The proof gives a test at every scale. The positive probability remains to be proved.
+
+## Translations and sets of destinations
+
+[Translations aligning nearly cheapest destinations](alignments.pdf) ([source](alignments.tex)) gives a planar test. In two independent fields at the stationary extremal laws, let $A_\epsilon$ consist of the translations bringing two destinations into contact at some common time in $[1,2]$, with each trip within $\epsilon$ of its own least cost. Almost surely the area has exponent $\alpha_-/\alpha_+$ as $\epsilon\downarrow0$, where $\alpha_\pm=2\kappa_\pm/(1+\kappa_\pm)$. For two copies of the same law, the area is comparable with $\epsilon$. It would suffice to prove exponent one for the extremal pair.
+
+[Times with several cheapest destinations](cheapest.pdf) ([source](cheapest.tex)) gives a geometric test for existence under the directed-limit assumptions. Start from one point and allow any destination. At the two extremal laws, the times with exactly four cheapest destinations have Hausdorff dimensions $1-3\kappa_-$ and $1-3\kappa_+$ in every open time interval. Showing that the dimensions agree would settle existence. This comparison remains open.
+
+[Stationary prices](viewpoint.pdf) give the set of cheapest destinations visited on a time interval dimension $2/(1+\kappa_\pm)$ at the two extremal laws. A [martingale of destination weights](destinationmass.pdf) gives a common counting law. Per unit area, the mean number of sites that ever reach weight $a$ is $1/a$. Their median time to do so is $a^{1/(1+\kappa_\pm)+o(1)}$ as $a\to\infty$. The comparison of these times between laws remains open.
+
+[Which sites can be made cheapest?](terminalsites.pdf) counts possible winners under all terminal prices with Lipschitz constant at most $L$. In a unit square at either extremal law the count is almost surely $L^{2(1+\kappa_\pm)/(1-\kappa_\pm)+o(1)}$. This includes all starting points for a fixed duration. [Hidden directions](angularmass.pdf) treats a random linear price.
+
+## Velocities
+
+[Arrival velocities](circulation.pdf) ([source](circulation.tex)) uses one number per dyadic scale in a directed limit. Take geodesics from a single root to a unit segment of destinations. Average the component of velocity along the segment over the final $h$ units of each trip and over the destinations. Under the manuscript inputs, including the [Gaussian representation](notes/push/modes/bundle.md), its standard deviation is comparable with $(q_h^3/h)^{1/4}$, where $q_h$ is the standard deviation of an axial passage time of duration $h$. At each extremal law the sequence of these averages almost surely determines the corresponding index. Proving overlap of the two sequence laws would give equality.
+
+## A test for a stronger upper bound
+
+[A common route after repeating one half of a trip](halfway.pdf) ([source](halfway.tex)) proves a sharp inequality for repeating a convex event invariant under interchange in a pair of Gaussian inputs. For trips under one directed law, condition two meeting sites to land in the same square of side $4W_h$ when one half is reused. Couple this to the experiment reusing the opposite half by driving both changes of measure with the same Brownian noise. If $q_h=h^{\kappa+o(1)}$, the probability of a route through the square within $q_h$ of optimal in both coupled trips is at most $h^{(7\kappa-2)/6+o(1)}$. A lower bound of $h^{o(1)}$ along a sequence would give $\kappa\le 2/7$. **That lower bound remains open.** See Section 3 for the auxiliary field and the order of the limits.

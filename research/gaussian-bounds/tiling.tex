@@ -1,0 +1,613 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\shorttitle}{A lower tail estimate by summing over squares}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in,top=1in,bottom=.96in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{RGB}{24,60,104}
+\usepackage[colorlinks,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\itshape\shorttitle}
+\fancyhead[R]{\small Research notes \quad\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\diff}{\,\mathrm d}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Ent}{Ent}
+\newcommand{\tight}{O_{\mathbb P}}
+\newcommand{\smallp}{o_{\mathbb P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\clog}{\log(2+n)}
+\newcommand{\defect}{\mathcal D}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\TV}{\mathrm{TV}}
+\begin{document}
+\begin{center}
+  {\Large A lower tail estimate by summing over squares\par}
+\end{center}
+
+
+\begin{abstract}
+We improve the explicit upper bound on the fluctuation index in the smooth Gaussian model in dimension three. At a scale where the axial cost is comparable to its envelope, we bound the slope of a long chord of its Gaussian quantile. Otherwise the expected exponential weight of a step, summed over its possible destinations, would be too small to support long routes of sublinear cost. We use this estimate for the price of an unusually cheap crossing and separate the counts at a fixed cut from those over a terminal interval.
+\end{abstract}
+
+\section{Statement and inputs}
+
+Use the smooth Gaussian length model in dimension three
+of \href{twocharges.pdf}{\emph{Separate crossing prices
+for two moments}} (Moments), Section~1. In particular
+the metric density is $\sigma(f*\mathcal W)$ for Gaussian
+white noise $\mathcal W$, a smooth nonnegative radial
+kernel $f$ supported in the unit ball with positive
+integral, and $\sigma$ positive, bounded and bounded
+away from zero with two bounded continuous derivatives
+and derivative of one strict sign. Let $a(n)$ be the
+standard deviation of the distance from zero to $ne$
+for a unit vector $e$.
+
+\begin{theorem}\label{main}
+Under the inputs below,
+\[
+  \kappa_+=\inf\{b:\ \exists C<\infty,\
+               a(N)\le C (N/n)^b a(n)\ \ (N\ge n\gg1)\}
+                 <\frac13-2^{-10^{17}} .
+\]
+\end{theorem}
+
+We use M and Q at revision \texttt{71af6db} specified in
+\href{second.pdf}{\emph{A second scale in the rotation argument}},
+\emph{Pulses}, version~1, and
+\href{notes/push/lower/equality/quantiles.pdf}{\emph{Gaussian
+quantiles and convexity of the pressure}}, Theorem~A.
+The calculations use
+\href{quantileprice.pdf}{\emph{Choosing the price of a rare
+crossing}} (Price) and
+\href{weight.pdf}{\emph{Weighting the failed scales by growth}}
+(Weight). We use the one-sided construction of
+\href{outgoing.pdf}{\emph{Following the outgoing part of a witness}} (Outgoing).
+For the resampling and the displacement estimates we follow
+\href{reset.pdf}{\emph{Keeping the labels after a failed test}}.
+The theorem is conditional on the cited inputs.
+
+In the notation of Moments, $A$ is the envelope of M (3.4),
+$A(1)=1$ and $w(t)=\sqrt{t A(t)}$. Thus
+\begin{equation}\label{growth}
+  (t/s)^{.30}\le A(t)/A(s)\le10^8(t/s)^{.55},
+       \quad t\ge s,\qquad A(2s)/A(s)\le 2^{12}.
+\end{equation}
+Use natural logarithms except where indicated, and put
+$\nu=1.8\cdot10^{-10}$.
+
+\begin{proposition}\label{count}
+Let $K$ be a positive integer with $Z=\log K\ge10^{16}$
+and suppose
+\begin{equation}\label{ass}
+             A(t)\ge K^{-\nu}t^{.31},\qquad 1\le t\le K .
+\end{equation}
+In each of M (A), (B), (C), under the given endpoint
+hypotheses and with both tolerances at most $K^\nu$,
+the number $N$ of sites satisfies
+\[
+       \E N\le K^{8.9\cdot10^{-7}},\qquad
+       \E N^2\le K^{1.7\cdot10^{-5}} .
+\]
+\end{proposition}
+
+\section{Two choices of crossing price}
+
+Set~$k=\lceil Z\rceil$. Write~$J=\eta Z$ and choose
+\begin{equation}\label{two}
+   (\eta,b)=(7.15\cdot10^{-7},1350)
+       \quad\text{or}\quad (1.5\cdot10^{-5},28000).
+\end{equation}
+For a good rational~$s\ge1000$ in Price let~$l=\lceil s\rceil$,~$U=w(s)$ and~$A_s=A(s)$. As in Outgoing use the centered square~$C$ of side~$U/100$ and let~$p(t)$ be the probability that in a given moving frame the minimum cost between~$C,C$ across duration~$l$ is at most~$-tA_s$.
+
+\begin{lemma}\label{chord}
+If $s$ is good, $X=D_s(0,0)/A_s$ and $V\ge1000$, then
+\[
+           Q_X(-V)\le Q_X(0)-.1V ,
+     \qquad Q_X(g)=\inf\{r:\PP(X\le r)\ge\Phi(g)\}
+\]
+where $\Phi$ is the standard normal distribution function.
+\end{lemma}
+
+\begin{proof}
+Use units $s,U,A_s$ and write $Q=Q_X$, $m_0=Q(0)$. We have
+$0\le \E X\le m_0\le\log 3$ by concavity, nonnegative mean and
+$\E e^{|X|}\le2$. Suppose the assertion fails. Then
+\[
+   Q(g)\ge m_0+.1g\quad(-V\le g\le0),\qquad
+   Q(g)\le m_0+.1g\quad(g\ge0).
+\]
+We first show $m_0>.63$. Let $G$ be standard normal, $\theta=100/99$.
+By goodness $\E e^{\theta|X|}\ge 2$. This moment is continuous near
+$\theta$ since $\E e^{-1.1X}\le e^{32}$ by Q, Lemma Q1, and
+$\E e^{1.5X}\le16$ by four axial steps. If $m_0\le.63$, then
+$|Q(g)|\le .63$ on $[-6,0]$. On $[-V,-6]$ use
+$|Q(g)|\le\max(.63,.1|g|)$ and add the integral of
+$e^{.1\theta |G|}$ there. On $G<-V$ bound the contribution by
+$e^{.63\theta}\Phi(-V)+e^{32\theta/1.1}\Phi(-V)^{1-\theta/1.1}$ by
+H\"older. The two extra bounds together cost less than $.001$. Hence
+\[
+ \E e^{\theta |Q(G)|}
+   \le e^{.63\theta}\big(\tfrac12+\Phi(.1\theta)e^{.005\theta^2}\big)
+                         +.001 < 1.98,
+\]
+a contradiction. The same chord, now on $[-V,0]$, gives
+\begin{equation}\label{clip}
+ \E e^{-55\max(X,-50)}
+      \le 2 e^{-55\cdot .63+.005\cdot55^2}+e^{2750-V^2/2}
+      \le 3 e^{-55\cdot .63+.005\cdot55^2}.
+\end{equation}
+For $G\ge0$ use just $Q(G)\ge m_0$.
+
+Let $\epsilon=3\cdot10^{-5}$, $b_*=1-2\epsilon$ and $r=.001$.
+Let $Y$ be the minimum cost over two centered squares of side $r$
+at duration $b_*$. Extend from and to zero by two independent slabs of
+length $\epsilon$ using the minimizing points. Conditional on the
+middle slab the sum $Z_*$ of the positive parts of the two prices has
+mean bounded by
+\[
+        r^2/(2\epsilon)+2(\log 2)\epsilon^{.30}<.078.
+\]
+Write $\widetilde Y=\max(Y,-25)$. By composition
+$\max(X,-50)\le\widetilde Y+Z_*$ in this coupling. Therefore
+by conditional Jensen and \eqref{clip},
+\begin{equation}\label{one}
+       \E e^{-55\widetilde Y}\le
+                    3e^{55(.078-.63)+.005\cdot55^2}.
+\end{equation}
+Tile the plane by squares with centers in $r\Z^2$. For centers
+$p,q$, first translate and shear to center both squares at zero,
+obtaining a copy $Y_{p,q}$ of $Y$. The original minimum on this pair is at least
+\[
+ Y_{p,q}+\frac{|p-q|^2}{2b_*}-\frac{\sqrt2\,r|p-q|}{b_*}
+                  \ \ge\ Y_{p,q}+.45|p-q|^2-.00002 .
+\]
+This construction requires no independence within a step.
+
+Take $n=10^{20}$ successive independent steps of duration $b_*$.
+Restrict positions at the cuts to the ball of radius
+$1000n\, w(b_*)$ in these units. By \eqref{one}, with probability
+at least $.99$ every relevant $Y_{p,q}$ agrees with its clipped value,
+since $n(5000n/r)^4 e^{-55\cdot25}<.01$ and $w(b_*)\le1$.
+If on this event the restricted minimum from zero to zero is at most
+$.023n$, some list of centers starting at zero has
+\[
+       \sum_{\mathrm{steps}}\big(\widetilde Y_{p,q}+.45|p-q|^2\big)
+                                                \le .02302n.
+\]
+Sum the exponential bound from \eqref{one} over all lists with any
+last center. The probability is at most
+\[
+ \left[\left(2+\frac{\sqrt{2\pi/(.9\cdot55)}}{r}\right)^2
+            3e^{55(.023+.080-.63)+.005\cdot55^2}\right]^n<.4^n.
+\]
+Here one may bound the positive half of the one-dimensional
+Gaussian sum by its integral. Thus the expected absolute value of
+the restricted minimum exceeds $.98\cdot.023n$. In units of $b_*$
+the upper bound on the exponential norm of the restricted minimum
+$X_n$ in Q, Section~2, gives at most $10^4\sqrt n\log^{3/2}(2n)<.02n$
+in the present cost units as well, since $A(b_*)\le1$. This contradiction proves the lemma.
+\end{proof}
+
+\paragraph{Median.}
+Use units~$s,U,A_s$. The negative of a minimum on compact squares has convex Gaussian quantile, so its median is bounded above by its mean. Extend the minimizing trip at each end with independent intervals of duration~$\epsilon$ to join two axial points. Conditional on the original endpoints, the expected cost of an extension to or from a point at distance~$r$ is at most
+\[
+           r^2/(2\epsilon)+(\log2)\epsilon^{.30}\qquad(0<\epsilon\le1).
+\]
+Indeed use the point exponential norm in the definition of~$A$. The axial mean at the extended duration is nonnegative. By composition, twice the displayed bound, maximized over allowed radii, bounds the mean saving. With~$\epsilon=10^{-3}$ it gives a median below one for the saving on~$C$. With~$\epsilon=10^{-8}$ it gives a median below~$.01$ on centered squares of side at most~$10^{-6}$.
+
+\paragraph{Price.}
+Put~$\lambda=.075J/\log k$. Choose~$M$ with
+\begin{align}
+  .134\sqrt J\le M\le 10^4J,\qquad
+     e^{-.996J}\le p(M)&\le e^{-.94J},&
+                     p(.75M)&\le e^{-.51J},\label{choice}\\
+   p(M(1+x))&\le p(M)(1+x)^{-\lambda}
+                                          \quad(x\ge0).\nonumber
+\end{align}
+In fact the price~$M_0$ at the Gaussian argument~$\sqrt{1.88J}$ in Outgoing is at least~$.135\sqrt J-\log3-2\ge .134\sqrt J>11300$ by Lemma~\ref{chord} at~$V=1.35\sqrt J$, extending on the axis over the remaining duration at cost at most two with probability at least half, as in Price, Section~2. Here~$\Phi(-1.35\sqrt J)/2>\Phi(-\sqrt{1.88J})$. The new median bound gives~$.74 M_0+.26<.75 M_0$ and~$.74^2\cdot.94>.51$, proving the second tail bound for every~$M\ge M_0$. Maximize~$p(t)(t/M_0)^\lambda$ on~$t\ge M_0$ as there. The estimate~$2e^{-t/2100}$ of Moments still applies, with~$10^4J/M_0\le k^{.72}$ and~$.941+.075\cdot.72<.996$. This proves~\eqref{choice}. Use
+\[
+ H=MA_s,\quad R=\sqrt{lH},\quad
+     10^{-4}\sqrt k\le M\le .15k,\quad R\le \sqrt k U .
+\]
+
+\paragraph{Shorter connections.}
+For a fixed duration~$t$ and all pairs of endpoints in a disk of radius~$k^{12}R$, write~$S_t$ for the correction. With the indicated ranges, each test below fails with probability at most~$k^{-b}$.
+\begin{equation}\label{dev}
+ \begin{aligned}
+           S_t&\le .0111H &&(l/2\le t\le8l),\\
+           S_t&\ge-.0122H &&(l/2\le t\le15l).
+ \end{aligned}
+\end{equation}
+Use the proof of Price, Section~3. Its one-step estimate on the negative minimum~$Y$ on centered squares of side at most~$10^{-6}$ now gives
+\[
+    -1.4\le Q_Y(0)\le .01,\qquad Q_Y(\sqrt{1.82J})\le M+5 .
+\]
+The lower median bound follows from the point upper tail and the last bound uses~$p(M)\le e^{-.94J}$. Consequently for~$g\le\sqrt{1.82J}$ the upper estimates for the maximal negative correction on the small squares and for the correction at a single point are, respectively,
+\[
+   .04+\frac{M+10}{\sqrt{1.82J}}|g|,\qquad
+   1.4+\frac{M+10}{\sqrt{1.82J}}|g|.
+\]
+For the former recenter by shear and add the small direct kinetic price. These are bounds under the normal quantile construction, with separate normals for separate steps.
+
+For the lower bound on~$S_t$ take~$n=\lceil t/(.99s)\rceil\le16$.
+As in Price confine first to radius $k^{20}$ in units of $U$ at
+probability cost $e^{-k^{3/2}}$. In this ball all $n$ step
+corrections in absolute value are at most $k$ except with probability
+below $e^{-\sqrt k}$ by Q, Lemma Q1 on squares of side $.1$ and a
+union bound. A minimizing list has kinetic excess above the chord at
+most $2nk$ by comparison with the chord. Consequently each
+intermediate position is within $k$ of the chord, by the kinetic
+excess at that cut. Use squares of side $10^{-6}$ for every position.
+There are at most $k^{56}$ endpoint pairs since both radii are below
+$k^{13}$. At any intermediate time the chord is known to within
+$10^{-5}$ from these two squares, leaving at most $k^4$ choices.
+Thus at most $k^{120}$ lists suffice.
+
+For the upper bound~$n\le9$. Use the construction in Price with
+mesh $k^{-45}$ and connectors of duration $k^{-35}$, hence fewer
+than $k^{240}$ choices of the two discretized endpoints for the interior chords.
+Reserve~$1$ for both connectors and the kinetic error in these units.
+The kinetic change is at most
+$1000(k^{26-35}+k^{13-45}+k^{-90+35})<.1$,
+and each connector correction is below~$.4$ except with probability at most~$e^{-k^9}$
+by the norm bound $2000 k^{-10.5}$ of Q, Lemma Q1 and summation over the mesh.
+
+For the sign sum on the two lists set
+\[
+  a_-=\frac{.0122M-16\cdot.04}{M+10},\qquad
+  a_+=\frac{.0111M-9\cdot1.4-1}{M+10}.
+\]
+In each case~\eqref{two} one has
+\[
+ \frac{.91 a_-^2 J}{16\log k}>b+200,\qquad
+ \frac{.91 a_+^2 J}{9\log k}>b+300
+\]
+by substitution at~$Z=10^{16}$ using~\eqref{choice} and then monotonicity. Thus the Gaussian sign sum in Price, including its~$2^n$ factor and the~$n e^{-.91J}$ term, proves~\eqref{dev}.
+
+\section{Movement on a crossing}
+
+Use the replacement of Outgoing, Section~2, with
+\[
+             \omega=.0051,\qquad \zeta=.245,\qquad g=.0045 .
+\]
+Thus~$I_a$ is the disk of radius~$aR$ at either end in moving coordinates, and the cylinder has radius~$10\omega R$. Use~$B,B'$ for the prices before and after the change. Except on original interval data of probability at most~$k^{-b}$ we have with conditional probability at least~$e^{-J}$ all the conclusions below.
+\begin{enumerate}
+\item Some pair of points in~$I_\omega$ has new price at most~$-H$.
+\item On improvement in~$I_{\exp(k^2)}$, we have~$\max(|X|,|Y|)\le k^3 R+|Y-X|$. On improvement in~$I_{k^6}$ put
+\[
+        x=1+B'(X,Y)/H,\qquad a=|X|/R,\quad a'=|Y|/R .
+\]
+Then
+\begin{equation}\label{both}
+      (a-.051)_++(a'-.051)_+\le
+                     .001+1.452\sqrt{(x+g)_+}.
+\end{equation}
+\item In~$I_{k^6}$, two pairs with new prices below~$-.755H$ can exchange exits without increasing the sum of their prices, as in M, Lemma~4.3.
+\end{enumerate}
+
+\begin{proof}
+The disk estimate of Moments uses at most~$k^{40}p(t)$ for the probability of a crossing below~$-t A_s$ between a fixed pair of disks of radius~$k^6R$. Use~$.755,.75$ in M, Lemma~4.3. The interchange failure probability is at most~$k^{80}e^{-1.02J}$. For the preliminary displacement test of Price, Section~4, use
+\[
+  w(l)/R=\sqrt{A(l)/(M A_s)}\le\sqrt{4096/11300}<1,\qquad
+                   R/w(l)\le\sqrt k .
+\]
+Thus~$10^{15}k^2 w(l)+.051R<k^3R$, and for~$I_{\exp(k^2)}$ the aperture~$e^{2k^2}$ there still suffices. Failure costs at most~$e^{-39000 k^2}$.
+
+In an unchanged field take an optimal list on a finite dyadic refinement with endpoints in~$I_{k^6}$. Write~$x=1+B(X,Y)/H$. Test the grid of~$2^{30}$ pieces. At each cut, let~$D R$ be the sum of the distances from the two endpoints to the position at the cut. For each
+\[
+             d=.0001\cdot1.01^q,\qquad q\ge0
+\]
+with integral~$q$, require
+\[
+                D\ge d\quad\Longrightarrow\quad
+                                  x>.49d^2-g.
+\]
+Use a shear of speed~$dR/l$ on both segments, choosing the two directions separately among~$1000$ directions as in Price. The linear saving on the list is at least~$.999dD H$ and the total quadratic cost is~$d^2 H/2$ because the durations add to~$l$. A violation gives a price below~$-(1+g+.009d^2)H$ on the shifted disks. The piecewise shear preserves the law and the test concerns all refinements by composition.
+
+For all dyadic depths~$j\ge30$ take the subsequent midpoint tests of Price with thresholds
+\[
+               d=10^{-5} 2^q 2^{-(j-30)/4}
+\]
+in units of~$R$. At displacement at least~$d$ require~$x>2^j d^2/4$. The shears give the same additional decrease~$2^j d^2/4$ on violation. Thus by~\eqref{choice} the sum of the two error probabilities is at most
+\begin{align*}
+ k^{40}p(M)\bigg[&
+     10^{16}\sum_{q\ge0}
+       \big(1+g+.009\cdot10^{-8}\cdot1.01^{2q}\big)^{-\lambda}\\
+ &+4\sum_{j\ge30,\,q\ge0}2^j
+        \big(1+.25\cdot10^{-10}\cdot 2^{30}4^q
+                                   2^{(j-30)/2}\big)^{-\lambda}
+             \bigg]\le p(M) k^{-1.2 b}.
+\end{align*}
+Indeed~$\lambda\log(1+g)>1.30 b\log k$ in both cases. In the first sum use the first term bound for~$q<1000$ and sum geometrically thereafter. At~$q=1000$ the extra quantity~$.009\cdot10^{-8}\cdot1.01^{2q}$ exceeds~$.03$. For the second sum the first added quantity exceeds~$.026$ and geometric comparison as in Price suffices.
+
+On the first grid~$D\le .0001+1.01\sqrt{(x+g)_+/.49}$. The same bound holds on its linear interpolation by convexity. The accumulated subsequent deviations from that interpolation are bounded by
+\[
+   \sum_{j\ge30}
+       \left(10^{-5}2^{-(j-30)/4}+4\cdot 2^{-j/2}\sqrt{x_+}\right)
+              \le .000063+.00042\sqrt{x_+}.
+\]
+Each deviation counts twice in the sum of distances. Thus that sum in units of~$R$ is at most the right hand side of~\eqref{both} for any position on the list.
+
+The square~$C$ lies in~$I_{.00013}$ by~$M>11300$. For a crossing between its points costing at most~$-H$ the distance to the origin at any cut in units of~$R$ is at most
+\[
+          .00013+\tfrac12(.001+1.452\sqrt{.0045})<.051 .
+\]
+Hence the independent cheap crossing copies inside the cylinder with probability at least~$3p(M)/4$. In the resulting field an improvement requires meeting the closed cylinder, by copying outside it in reverse. This gives~\eqref{both} and the preliminary bound as in Price. The combined exceptions on the resulting field are below~$p(M)k^{-1.1b}$. Apply conditional Markov at~$p(M)/4$ as there, using~$p(M)/2\ge e^{-J}$.
+\end{proof}
+
+\section{Witnesses with the same labels}\label{witness}
+
+Use the event~$\cG$ of Price, Section~5, with probability of failure at most~$K^{-300}$. It gives the correction bound in that section on all integer cuts, and the bound
+\begin{equation}\label{motion}
+        10^{21}\sqrt{t(A(t) Z +E)}+10^{13}tK^{-1/10}
+\end{equation}
+on motion over time~$t$ for routes of excess~$E\le K$. They stay within radius~$K^3$. For the counts of M use spatial tolerance~$b_0=K^\nu$ throughout. We allow a varying price tolerance~$h$. Suppose at a test that
+\begin{equation}\label{small}
+       h\le k^{-3}H,\qquad b_0\le k^{-7}R,\qquad
+                   k^{20}\le l,\quad 32l\le K^{.26}.
+\end{equation}
+At site~$(i,z)$ use only times from~$i$ onwards, with
+\[
+      u=i+7l,\qquad v=i+8l,\qquad t_+=i+15l\le K .
+\]
+Test an upper bound~$\delta_+ H$ on the correction from~$i$ to~$u,v$ and from~$u,v$ to~$t_+$, and a lower bound~$-\delta_-H$ from~$i$ to~$t_+$, where
+\[
+                 \delta_+=.0112,\qquad \delta_-=.0123.
+\]
+Use endpoints within~$k^8R$ of~$z$. Test also the availability of the change in Section~3 on~$[u,v]$ for all lines
+\[
+          z+(t-i)\frac R{kl}j,\qquad j\in\Z^2,\quad |j|\le k^4 .
+\]
+
+\begin{lemma}\label{retain}
+For a qualifying site of type (A), (B) or (C), under~\eqref{small}, the local tests and~$\cG$, there is a tested line for which success in Section~3 and~$\cG$ on the resulting field imply the conclusions of M, Lemma~6.3, with~$\tau=.0675$. In particular the site still qualifies at tolerance~$\tau H$ with unchanged spatial tolerance, no site of the same kind at that price tolerance is possible at or after~$v$ in (A) or (B), and every optimum of a group attaining the minimum passes within~$k^6 R$ of~$z$ at~$i$.
+For (C) we may also test in the reverse direction if~$i\ge15l$.
+\end{lemma}
+
+\begin{proof}
+Use the construction of Outgoing, Section~3. Thus take a witness~$x_0$ with the largest arrival price at~$i$, using the given lag in (A). Minimize the arrival and remaining pieces there, using the resulting route only to choose the line to its position~$x_+$ at~$t_+$. Retain the original prefixes separately. They cost at most~$h$ above their respective arrival minima, including for (B) by testing a better prefix against the optimum.
+
+The motion bound~\eqref{motion} is below~$4k^2 R$ over durations at most~$32l$ at excess at most~$2\tau H+h$. In fact~$A(32l)Z/H\le7\cdot 10^{12} k^{.5}$ by~\eqref{growth}. The first term is at most~$3\cdot10^{28} k^{.25}R$. For the second use~$l/R\le 2l^{.35}$ and~$.26\cdot.35<.1$. As in Outgoing choose the tested velocity within~$2R/(kl)$ of~$(x_+-x_0)/(15l)$. In the moving coordinates of this line the endpoints of the chosen route at~$i,t_+$ are within~$10^{-8}R$ of zero. Write~$r_*,q_*$ for its transformed arrival and remaining prices at~$i$, and~$U_*,U_*'$ for the old and new minima. We have~$U_*\le r_*+q_*\le U_*+h$, and all the transformed witness arrivals are at most~$r_*+10^{-8}H$ by~\eqref{small}.
+
+At~$t=u,v$ put~$p=(t-i)/l$. For a moving position~$X$ with~$a=|X|/R\le k^6$, connections from~$x_0$ and to~$x_+$ give
+\begin{align*}
+ \bar G_t(X)&\le r_*+H\left(.01121+\frac{(a+10^{-8})^2}{2p}\right),\\
+ \bar V_t(X)&\le q_*+H\left(.02351+\frac{(a+10^{-8})^2}{2(15-p)}\right).
+\end{align*}
+Only the second bound needs the lower correction test, to bound the remaining price at~$x_+$ by~$q_*+\delta_-H$. All positions lie in the test disk before the change of frame.
+
+Using the cheap crossing we have~$U_*'\le U_*-H+.0349H$. On a new route of excess~$cH$,~$0\le c\le2\tau$, the crossing therefore strictly improves. As in Outgoing, the preliminary test and~\eqref{motion} put both endpoints in~$I_{k^6}$. The arrival at~$u$ and remaining price at~$v$ have not changed. Lower bound them by subtracting the preceding upper estimates for the opposite prices from~$U_*$. The denominators are both~$16$. By~\eqref{both}, the sum of the squares of the two radii with~$10^{-8}$ added to each is bounded by~$D(x)^2+.052^2$ in these units, where
+\[
+             D(x)=.053+1.452\sqrt{(x+.0045)_+}.
+\]
+Indeed assign the full excess over the two common allowances to one radius. Consequently
+\begin{equation}\label{rad}
+       x\le .0699+c+\frac{D(x)^2+.052^2}{16}.
+\end{equation}
+At~$x=.245$ the right side is below~$.244$ even for~$c=2\tau$. At~$x=.086$ it is below~$.0853$ for~$c=0$. Its derivative is below~$.16$ for~$x\ge.086$. Thus all these crossings permit interchange, and on an optimal route we have~$x<.086$.
+
+Keep each original prefix to~$i$ and connect to the crossing entrance of a new optimum. The connection and lower bound on the new arrival give excess in units of~$H$ at most
+\[
+            .0351+D(.086)^2(1/14+1/16)<.0675 .
+\]
+This covers both price errors~$h/H$ and the small tilt and position errors as in Outgoing. The strict preferences in (A) or the strict obstruction in (B) are preserved. In (A), returning to the original lag would place two witnesses of a later contact within~$2\tau H$ of~$U_*'$ because the two group minima are within~$\tau H$ of that minimum. Interchange contradicts the two strict preferences. In (B) interchange between the reference and the later cut contradicts the strict obstruction after minimizing those two pieces. The location bound follows by~\eqref{motion} from the new optimal entrance, as in Outgoing.
+
+For (C) there is one witness. The argument includes~$i=0$ since only the prescribed arrival at the actual witness is used there. Reversal uses the same law on the interval by symmetry of passage times in the original metric and reflection of the axial coordinate, passed to the joint limit at the finitely many cuts. The motion and correction bounds are unchanged on reversing the route. Even when the original final endpoint is free, the reversed argument uses the arrival at the witness, the remaining minimum and interior prices, all attained by the original coercivity. No extra condition on a reversed initial price is needed.
+\end{proof}
+
+\section{Counting by increases above the lower power}
+
+\subsection{Choice of lengths}
+
+For~$0\le i\le22$ set
+\begin{equation}\label{steps}
+    d_i=.26\cdot 2^{i-22},\qquad
+    E(t)=\log(A(t)t^{-.30}),\qquad
+    r_i=\min\{2^n:n\ge0,\ E(2^n)\ge (.00995d_i-\nu) Z\}.
+\end{equation}
+Use~$r_{-1}=1$. We have~$d_0>6.19\cdot10^{-8}$ and~$r_i\le K^{d_i}$. Indeed at the last dyadic before~$K^{d_i}$ the lower bound~\eqref{ass} gives
+\[
+           E(t)\ge(.01 d_i-\nu)Z-.01\log 2\ge (.00995d_i-\nu) Z ,
+\]
+since~$.00005d_0 Z>30000$. The overshoot at~$r_i$ is at most~$12\log2$ by~\eqref{growth}. This choice controls the increase on each step independently of how long the preceding steps took.
+
+Keep~$b_0=K^\nu$ at every step. Take
+\[
+                h_0=K^\nu,\qquad h_{i+1}=k^3 A(r_i).
+\]
+Use complete dyadic intervals in
+\[
+       [\, k^{20}\max(r_{i-1},K^{3.34\nu}),\ r_i/64\,].
+\]
+At a real endpoint we use the extension of~$E$ by taking the supremum of its values at positive rational arguments up to that endpoint. The total increase of~$E$ on these intervals is at least~$.00456d_i Z$. To see this,~$E(K^{3.34\nu})\le.835\nu Z+\log(10^8)$ is below the target at~$i=0$. Raising the left endpoint by a factor at most~$2k^{20}$ and decreasing the right endpoint by at most~$128$ cost at most~$2\log(10^8)+.25\log(256 k^{20})$ in total, by~\eqref{growth}. Together with the overshoot this is below~$.00001 d_i Z$. At~$i=0$ use~$.00995d_0-1.835\nu>.00460d_0$, and afterwards the consecutive targets differ by~$.004975d_i Z$.
+
+In every dyadic interval of positive increase choose a good rational~$s$ as in M, Section~6.1. All trials satisfy~\eqref{small} with~$h=h_i$. Indeed~$A_s\ge k^6 A(r_{i-1})$, and~$A_s\ge k^6 K^{1.002\nu}$,~$R\ge s^{.65}$. Also~$32 l\le r_i$ and~$h_i+2\tau H\le K$.
+
+\subsection{A failed test}
+
+At a fixed site with time~$j\le K-r_i$ use the truncated test on
+\[
+                    [j+m_l,j+15l],\qquad m_l=\lfloor l/k^6\rfloor .
+\]
+Keep the crossing test and all the lines, and in the correction tests replace the cut~$j$ by~$j+m_l$. Use radius~$k^{12}R$ and the separate errors of~\eqref{dev}. The failure probability is at most~$k^{-b+20}$ by~\eqref{dev} and Section~3. The tests only use the data on this interval. On~$\cG$ they give the required tests on the full interval. In fact as in Outgoing, the distance~$X$ at the inserted cut on the minimizing list satisfies
+\[
+ \frac{(X-k^8R)_+^2}{160l}
+         \le 10^{28}k^{.5}H(1+X/K^4),
+\]
+so it is below~$k^{12}R$. For an upper estimate use the chord. In both cases the omitted correction is at most
+\[
+           10^{11}(3/k^6)^{.30} A_s Z
+              \le 1.4\cdot10^{15} k^{-1.3}H < .0001H.
+\]
+These estimates use~$|z|\le2K^3$. For the reverse test of (C) reflect the interval.
+
+After each retained length discard lengths up to~$64 k^6$ times it. The truncated intervals are disjoint, and the total increase charged to each group is bounded by
+\[
+             \log(10^8)+.25\log(512 k^6)<2.1\log k .
+\]
+This follows as in Price from the ratio of the two outer dyadic endpoints of the group. Thus at every fixed label the probability of failure of all retained tests is at most
+\begin{equation}\label{pfail}
+    \exp\left(-\frac{(b-20)\cdot .00456}{2.1}d_i Z\right)
+         \le K^{-c d_i},\qquad
+       c=2.8\ \text{or}\ 60,
+\end{equation}
+respectively in~\eqref{two}.
+
+The important point is what we replace on this event. For (A) or (B) take a latest site in an ordered tuple of sites. Suppose first its time~$j$ satisfies~$j\le K-r_i$. Replace only~$[j,j+r_i]$ by an independent filling. Every original site is at or before~$j$. On~$\cG$ in the two fields, every site in the tuple survives at exactly its original time and label with tolerance~$h_{i+1}$. In fact all prefixes are unchanged. Retest each old route with the same positions at the ends of the replaced interval and compare the old and new optima in both directions. As in M, Section~6.3, the extra excess is at most~$10^{11} A(r_i) Z$, using the common kinetic price, the global correction bound and the radius bound on near routes. This argument works for each group and the original lag in (A). The strict obstructions from the reference cut in (B) use only the unchanged prefixes. The retest fits since
+\[
+               h_i+10^{11}A(r_i)Z\le h_{i+1},
+\]
+using~\eqref{growth} and the separation between consecutive lengths. For (C) at a prescribed~$j$ use this same interval if it fits and~$[j-r_i,j]$ otherwise, preserving each position at~$j$. We always have~$2r_i\le K$.
+
+For a fixed tuple, failures at the designated site use only the discarded field and are independent of the entire resulting field. Hence one can sum the probabilities of the retested tuples with the factor in~\eqref{pfail}. There is no summation over new labels, over possible earlier cuts, or over an auxiliary site.
+
+
+\subsection{The recursion}
+
+Write~$M_q(i)$ for one plus the supremum of the moments of order~$q$ at step~$i$ over the three types of counts with price tolerance~$h_i$ and spatial tolerance~$b_0$. Let~$M_0(i)=1$. Denote by~$C_q(i)$ the analogous quantity for (C) alone. For~$q=1$ use steps~$0$ through~$22$, and for~$q=2$ use steps~$0$ through~$21$. Take the first choice in~\eqref{two} for~$q=1$ except at its last step. Use the second choice in all other cases, including that last step.
+
+For~$d=d_i$ the bounds at a step are
+\begin{align}
+ C_q(i)&\le K^{1.6d+\eta} M_{q-1}(i+1)
+               +K^{-c d}C_q(i+1)+K^{-100}+1,\label{cutrec}\\
+ M_q(i)&\le K^{(q+1.65)d+\eta} M_{q-1}(i+1)
+                   +K^{.04d}\big(K^{-c d} M_q(i+1)+K^{qd} C_q(i)\big).                \label{rec}
+\end{align}
+To verify these, in (C) designate the first entry. In (A),(B) first count sites at times at most~$K-r_i$ and designate a latest entry, breaking ties by the tuple order. The failed tests have just been treated. On a passing test choose the line in Lemma~\ref{retain}. As in M, Section~6.3, sum over all deterministic choices of scale and line index, for each fixed tuple. One choice has conditional success probability at least~$e^{-J}$. For each choice the changed field has the original law, so after paying~$e^J$ we count compatible tuples on a single field. Every other entry survives at tolerance~$h_{i+1}$ because the change is after its time, or in (C) on the same side of all prescribed positions. The same price retest as above works across just the crossing.
+
+At a fixed cut for (C) the possible designated sites are within~$k^6 R$ of an optimum in the resulting field. For (A),(B) fix an optimal route for each individual problem in the resulting field. A group attaining the lagged minimum has this route as one of its optimizers, so the location conclusion in the proof of Lemma~\ref{retain} applies to it. Moreover the last qualifying time at price tolerance~$\tau H$ lies between the designated time and~$v$. This uses the count over all lags for (A). For each fixed scale and line index there are therefore at most
+\[
+             100(1+k^6 R)^2
+    \quad\text{or}\quad 1000l(1+k^6 R)^2
+\]
+designated choices respectively. Since~$R^2=l M A_s\le10^8 k K^{1.55d}$, these costs, including the scale and line factors at most~$10^3 Z k^8$, are at most~$K^{1.6d}$ or~$K^{2.6d}$. A factor two for the designated position in the tuple fits these estimates as well. The original and new global exceptions cost less than~$K^{-100}$ even if summed over all tuples, lines and scales with the price factor. This proves~\eqref{cutrec} and the corresponding interior estimate with exponent~$2.6d$.
+
+For a later cut in (A) or (B) each site is also a site of type (C) at that cut, in group one for (A). Hence the boundary moment is at most~$r_i^q C_q(i)$ by convexity. Combine with the interior moment, using~$(u+v)^q\le2^{q-1}(u^q+v^q)$. This gives~\eqref{rec}, absorbing all constants since~$d Z>6\cdot10^8$.
+
+\begin{proof}[Proof of Proposition~\ref{count}]
+We have $M_1(23)\le K^3$ and $M_2(22)\le K^6$.
+In fact both terminal price tolerances are below $K^{.15}$.
+On $\cG$ every site must lie within $K^{.92}$ of one of
+the prescribed starting points in the free case or of zero in
+the compact case. Use \eqref{motion} from the start with
+$A(K)\le10^8 K^{.55}$, adding the spatial tolerance and in the
+compact case the initial radius $K^{1/30}w(K)$. Each witness in (A)
+is near optimal for its individual group as well.
+There are at most $K+1$ possible cuts. On $\cG^c$ use the deterministic
+bound $K^8$ for the count.
+
+Applying~\eqref{cutrec} and~\eqref{rec} backwards gives
+\[
+ \begin{aligned}
+ C_1(i)&\le K^{1.62 d_i+7.15\cdot10^{-7}},&
+ M_1(i)&\le K^{2.7 d_i+7.15\cdot10^{-7}}
+                                               &&(i\le22),\\
+ C_2(i)&\le K^{7.1 d_i+1.572\cdot10^{-5}},&
+ M_2(i)&\le K^{9.2 d_i+1.572\cdot10^{-5}}
+                                               &&(i\le21).
+ \end{aligned}
+\]
+Indeed at~$i=22$ the larger~$\eta$ fits within~$.01d_{22}$ of
+the smaller one. In both terminal steps~$(.04-60)d_i+6<0$.
+Earlier, with~$d_{i+1}=2d_i$, the failure coefficients for the
+first moment are $-2.8+3.24<1.62$ and $.04-2.8+5.4<2.7$.
+For the second moment the failure coefficients are negative.
+The success coefficients use $1.6+5.4<7.1$ and
+$3.65+5.4<9.2$. The terms from the boundary use $1.04+1.62<2.7$
+and $2.04+7.1<9.2$. The bounds at~$i=0$ imply the proposition.
+\end{proof}
+
+\section{Using the count in the rotation argument}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take
+\[
+          m=3\cdot10^{16},\qquad B=2^m,\qquad
+                    \chi=\frac13-2 B^{-10/3}.
+\]
+Failure of the theorem gives~$\kappa_+>\chi$. We verify the substitutions in Outgoing, Section~5.
+
+\paragraph{Finite comparison.}
+Keep~$A(K)\le K^{.333334}$ as the conclusion of the finite comparison there. The first moment exponent is unchanged. For~$L=\log K\ge10^{16}$ we have
+\[
+  1+10^{22}\sqrt L+4\cdot10^{10} L<L^2,\qquad
+  10^{21}\sqrt{L+4L^2}+10^{13} K^{-1/10}< L^{5/2},
+\]
+as well as~$L^{10}\le K^\nu$ and~$10^{800}L^{20}\le K^{10^{-10}}$. Thus the column and kinetic estimates there apply. The integer ratios of the end index lemma have logarithm at least~$(m-3)\log 2\ge10^{16}$.
+
+\paragraph{Parent estimates.}
+All ratios~$M$ needing the parent estimates satisfy~$M\ge B$ by
+\href{tighter.pdf}{\emph{Selecting scales for the rotation argument}} (Selecting), Section~4. Hence~$\log M\ge3\cdot10^{16}\log 2>2.079\cdot10^{16}$. For~$\mathcal P=10^{60}$ and~$m_1$ the least dyadic at least~$\mathcal P^{100000}(\log M)^2$,
+\[
+   \mathcal P^{1000}\le M^{10^{-11}},\qquad
+   m_1\le 2\mathcal P^{100000}(\log M)^2
+                  \le M^{6.7\cdot10^{-10}} .
+\]
+Use these bounds directly in Q, Section~5.1 as in Moments. The first dyadic time at which~$A$ reaches~$M^{.00026}$ leads to the same~$L\le M^{.008}$ in the choice of a band. We have
+\[
+     W=8m_1 L\le M^{.009},\qquad
+     10^5\mathcal P^{100000}m_1^{3/2} M^{-.00012}
+                       \le\tfrac12 M^{-.000119}.
+\]
+The remaining copying and prescribed triple errors are smaller as in Outgoing. The motion bound~$10^{25}w(W)\log M<M^{.008}$ still holds. At~$\log(T_0/W)\ge .9\log M$ the rounding and tolerances meet
+\[
+      (\log M)^3+10^9(8m_1)^{.24}\le (T_0/W)^\nu ,
+\]
+since~$.24\cdot6.7\cdot10^{-10}<.9\nu$. This gives the same band probability~$M^{-.000119}$ and eligible cell expectation bound~$M^{.000001}$.
+
+For Q, Section~5.2 keep~$\gamma=10^{-40}$,~$\xi=10^{-43}$ and~$\Delta=10^{-9}$. Use~$\mathcal P^{20}M^{2\gamma/\Delta}\le M^{10^{-12}}$, and after squaring and multiplication by~$\mathcal P^{50}$ use~$M^{10^{-11}}$ for the motion and correction coefficients, including the fresh field. As in Outgoing the three errors total at most~$M^{2\cdot10^{-11}}(1+X)^\xi$ in parent units, so~$X\le M$ by the kinetic comparison. The errors in child units are below~$M^{3\cdot10^{-11}}<M^{\nu/3}$ as required for retesting. On the smaller horizon~$32J_0\le K_U\le160J_0$ we have~$\log K_U\ge\frac12\log M>10^{16}$ and
+\[
+      (2K_U+3)K_U^{1.7\cdot10^{-5}} (2/J_0)^2\le M^{-.1}.
+\]
+The three tests of Moments therefore still give a conditional probability of the parent exception at most~$M^{-.000115}$.
+
+\paragraph{Summation.}
+In child units the sum of the two counts has second moment at most~$4(5M)^{1.7\cdot10^{-5}}$. The conditional expected numbers after rounding satisfy
+\[
+      48(5M)^{.0000085} M^{-.000115/2}\le M^{-.000041},
+           \qquad
+      48(5M)^{8.9\cdot10^{-7}}\le M^{9\cdot10^{-7}}
+\]
+for failure and for a contact alone respectively. These are precisely the powers used in Outgoing. In particular at selected length~$D\ge .025 n$ the exponent sum is at most~$-10^{-7}n+4m$, and the exponent per level for grid and interval choices is at most
+\[
+             \frac{5\log_2\mathcal P+2\log_2(e m)}m<10^{-13}.
+\]
+Thus Weight still gives~$D<.025n$ off its exception and at least~$10^{-5}n$ pairs by the same weight estimates. For the final comparisons of Selecting, Section~6, the powers of~$\mathcal P$ there are absorbed as before since~$\mathcal P^{1000}\le B^{10^{-11}}$. This gives averaging exponent at least~$B^{-3.1}$ with spacing~$10^4m$. Taking~$\sigma_0=B^{-3.2}$ gives the contradiction of Outgoing since
+\[
+         (1-3\chi)/2-\sigma_0=3 B^{-10/3}-B^{-3.2}<0,
+                       \qquad B^{-10/3}=2^{-10^{17}} .
+\]
+\end{proof}
+\end{document}

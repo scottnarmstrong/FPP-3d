@@ -1,0 +1,367 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\shorttitle}{Selecting scales for the rotation argument}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{RGB}{24,60,104}
+\usepackage[colorlinks,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\itshape\shorttitle}
+\fancyhead[R]{\small Research notes \quad\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\diff}{\,\mathrm d}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Ent}{Ent}
+\newcommand{\tight}{O_{\mathbb P}}
+\newcommand{\smallp}{o_{\mathbb P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tc}{T^{\mathrm c}}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\clog}{\log(2+n)}
+\newcommand{\defect}{\mathcal D}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\TV}{\mathrm{TV}}
+\begin{document}
+\begin{center}
+  {\Large Selecting scales for the rotation argument\par}
+\end{center}
+
+\begin{abstract}
+We improve the explicit upper bound on the growth index of the standard deviation in three-dimensional first-passage percolation. Two selections of intervals are useful. In counting the failures of geometric comparisons we keep space beyond each selected interval. In finding a second successful comparison we control the changes of a running minimum on short intervals by telescoping over longer ones. For this we use a preliminary estimate on long finite horizons obtained without rotations. The improvement below one third remains numerically very small.
+\end{abstract}
+
+\section{Statement}
+
+Use the setting and inputs of \href{second.pdf}{\emph{A second scale in the rotation argument}}, called \emph{Second}. In particular we use \emph{Pulses}, version 1, and the same two manuscripts M and Q at revision \texttt{71af6db} specified there. We give all changes to the estimates used from those manuscripts. The conclusions are conditional on these inputs.
+
+For the length metric $\tau$ with density $\sigma(f*\mathcal W)$, with the hypotheses of \emph{Second} on the smooth compactly supported radial kernel, Gaussian white noise and monotone response, let $a(n)$ be the standard deviation of $\tau(0,ne)$ in any fixed unit direction. Recall
+\[
+  \kappa_+=\inf\{b:\ \exists C<\infty,\
+               a(N)\le C (N/n)^b a(n)\ \ (N\ge n\gg1)\}.
+\]
+\begin{theorem}\label{main}
+Subject to the stated inputs,
+\[
+                 \kappa_+<\frac13-2^{-10^{129}}.
+\]
+\end{theorem}
+
+Set
+\[
+ m=3\cdot10^{128},\qquad B=2^m,\qquad
+                  \chi=\frac13-2 B^{-10/3}.
+\]
+Throughout the proof suppose the assertion fails. Then $\chi<\kappa_+$. Use Section 2 of \emph{Second} at this $\chi$. This gives a directed law in kinetic units, with
+\[
+  q(t)=\|D_{0,t}(0,0)\|_{\psi_1},\qquad q(1)=1,\qquad
+                       q(t)\le t^\chi\quad(0<t\le1)
+\]
+and the limit properties, copying and disjoint occurrence bounds needed for M, Sections 3--12. Recall the norm uses $\E\exp(|Z|/d)\le2$. Put
+\[
+ A_*(t)=t^{.30}\sup_{0<r\le t}\frac{q(r)}{r^{.30}},
+                  \qquad w_*^2(t)=t A_*(t)
+\]
+on rational arguments. Use any rational time unit $u$, cost unit $A_*(u)$ and space unit $w_*(u)$. In these units write $A,w$ for the envelope and width, and $q$ again for the point norm. We use M, Section 3, and Q, Sections 1--2, including
+\begin{equation}\label{growth}
+ (v/u)^{.30}\le A(v)/A(u)\le10^8(v/u)^{.55},\qquad
+                         A(2u)/A(u)\le 2^{12}\quad(v\ge u).
+\end{equation}
+In particular $A(1)=w(1)=1$ in each such choice of units.
+
+\section{An estimate before the rotation}
+
+We need an upper bound with a specified threshold in a restricted situation. We give the numerical details because an unspecified constant in this step would affect the final saving.
+
+\begin{lemma}\label{pre}
+Let $K$ be an integer with $L=\log K\ge10^{128}$ in some choice of these units. Suppose
+\begin{equation}\label{ass}
+ A(t)\ge K^{-10^{-25}}t^{.31}\quad(1\le t\le K),
+ \qquad
+ \PP\big(D_{0,K}(0,0)\le-10^{-15} A(K)\big)\ge 10^{-700}.
+\end{equation}
+Then $A(K)\le K^{.333334}$.
+\end{lemma}
+
+\begin{proof}
+Let $F_K(x)=\min_y D_{0,K}(x,y)$, and
+\[
+          f(b)=\E(F_K(0)-F_K(b e))^2
+\]
+for $e=(1,0)$ in transverse coordinates. First,
+\begin{equation}\label{far}
+        f(b)\ge 10^{-731}A(K)^2
+                  \qquad (10^{40}\le b/w(K)\le 2\cdot10^{40}).
+\end{equation}
+Indeed use units at $K$. The expected flat cost is nonnegative by the iteration in M, Section 3, in any units. Thus its variance is at least $10^{-730}$ by \eqref{ass}. We give ample margins for the independence estimate of M, Section 4.2. For the upper tail use $q(1)\le1$ in these units. For the lower tail on a start at zero, Q, Lemma Q1 gives
+\[
+  \PP\big(\inf_{y\in j+[-1/2,1/2]^2}D_{0,1}(0,y)\le l\big)
+                \le\exp(15+l-|j|^2/4)\qquad(j\in\Z^2)
+\]
+by subtracting the kinetic term. Thus the fourth moment of the absolute flat cost is at most $10^{10}$, by summation and integration. The probability of a minimizing endpoint further than $10^{30}$ from the start is below $10^{-6000}$, using the same sum there at $l=10^6$ and the point upper tail. Put disjoint cylinders of radii $10^{39}$ around the horizontal chords of both starts, filled by independent copies. By Q, Lemma Q3 with $k=1$, $D_*=10^{30}$ and motion parameter $10^4$, the probability of dyadic deviations above $10^{19}$ for the indicated endpoints is at most $10^{120}e^{-4\cdot10^8}$. Test both copies and the common field. Copying in both directions gives agreement of the costs with the two independent ones off probability $10^{-5000}$. Cauchy--Schwarz gives \eqref{far} upon restoring units.
+
+\paragraph{Scalar differences.}
+We claim that for $10 L^4\le b\le 3\cdot10^{40} w(K)$,
+\begin{equation}\label{inc}
+             |f(b+2)-f(b-2)|\le K^{10^{-13}}.
+\end{equation}
+This is the scalar comparison within M, Section 7, with the finite count of Q, Section 4. No angular average or conditional marks are needed. We include the argument to track the horizon. Use starts $o_1=0,o_2=b e$, signs $s_1=1,s_2=-1$ and put a lag $\lambda$ on the second price. Let $G_i(x)$ be the smaller arrival price at $x$ at cut $i$ and call a group eligible there if it attains this minimum, including a tie. Write $V_i$ for the remaining flat cost and $U$ for the full minimum with the lag included. For $\sigma=\pm1$ put
+\[
+      Z_i^\sigma=\min_{x,r\text{ eligible}}
+                     \{G_i(x)+V_i(x+\sigma s_r e)\}.
+\]
+At $i=0$ take just the two respective starts and groups. Then $Z_K^\sigma=U$. For each $i<K$ change the layer $[i,i+1]$ in $Z_i^\sigma$ by the column coupling in M, Section 4.1, sending the column centered at $z\in\Z^2$, $|z|\le 2K^3$, by $\sigma s_r e$ according to its eligible group, using the first in a tie. At $i=0$ use the respective signs within $L^3$ of the two starts and zero elsewhere. Use zero outside the cutoff. The choice precedes that layer so the changed field has the original law. Denote the new minimum by $\widehat Z_i^\sigma$, and let
+\[
+         J_i=(\widehat Z_i^+-Z_{i+1}^+)-
+                         (\widehat Z_i^--Z_{i+1}^-).
+\]
+Its expectation telescopes in $i$ for each fixed lag. The integration below needs only the old and selected fields, since we never express $J_i$ through a local function of the slacks.
+
+
+At each fixed lag require the global estimate M (6.7) with coefficient $10^{10} L$ and the motion bound in the proof of Q, Section 4, for the old and all selected fields. This fails with probability at most $(2K+1)K^{-300}$. Also require in each single layer being compared, for radii at most $2K^3$, dyadic deviations at most $10^{15} L$ from the chord. By Q, Lemma Q3 this has failure at most $2K(2K^3)^4 e^{-40000 L}$ for each sign. Thus the probability cost is below $K^{-200}$.
+
+We record the numerical margins for the tests in M, Section 7.1.
+\begin{itemize}
+\item All entrances in the displayed optimizations are within $K^2/2$, for every lag on this event. In fact for a trip with at most one jump of length one and maximum tested radius $X$, split at the jump and at its farthest tested position if needed. The kinetic sum is at least $(X-\max_r |o_r|-1)_+^2/(2K)$. The absolute errors are at most $10^{12}L A(K)(1+X/K^4)$. Test horizontal steps before and after the jump at the start of the group with lower initial price, taking the eligible group there at the jump. This proves the restriction, by \eqref{growth}. In this argument and in the moment bound below it suffices to retain the jump endpoints, any prescribed cut and the free end.
+\item On a remaining flat trip from any point of radius at most $K^2$ the optimal first step has displacement at most $10^{22}\sqrt L$. This is the proof of the motion bound in Q, Section 4, with the same coefficient for a shorter remainder. Indeed the estimate through the largest displacement first confines the positions within $2K^2$ by the horizontal trial, and the same velocity sum with the shorter final interval gives the bound. A change of first layer and movement of the start by at most one therefore changes the remaining price by at most $L^2$. Test the old optimal first step with the same endpoint in both directions. Its kinetic change is at most $1+10^{22}\sqrt L$ and both correction errors are bounded by $2\cdot10^{10}L$ each. The assertion includes the unchanged first layer and the free last face.
+\item In particular the prices $\widehat Z_i^\sigma,Z_{i+1}^\sigma$ differ from $U$ by at most $L^2$. For the first comparison use the original continuation from the entrance at $i$, and for the second use the original continuation from $i+1$ before its jump. The resulting original trips have common excess at most $2 L^2$. Their unit steps have displacement below $L^{3/2}$ by the Q motion bound
+\[
+           10^{21}\sqrt{t(A(t)L+E)}+10^{13}tK^{-1/10}
+\]
+at $t=1$ and excess $E\le 4L^2$ in their respective groups. This margin also covers the shifted step in the changed layer, by the first-step bound just proved.
+\end{itemize}
+
+For almost every lag, if $J_i\ne0$ on this event there is a contact in M (A) at $i>0$ with this lag, tolerance $L^{10}$ and radius $L^3+1$. Here is the verification. For each comparison take the optimizing entrance at $i$ for $\widehat Z_i^\sigma$, or the preceding position at $i$ on a minimizing prefix for $Z_{i+1}^\sigma$. That preceding position must have the same group eligible. If a column center within $5L^2$ has the opposite type, move the position of the original near route there. The change in kinetic terms on the two adjacent steps is at most $100 L^4$ and the four corrections cost at most $10^{12}L$. Minimize through the center, using its own group. This gives a contact at a nearest lattice site to the original position. Eligibility at a tie is sufficient since we can approximate by strict points off the countable set of extremal lags and ties at the tested centers, as in M, Section 7.1. Use Fubini with the original field for this exclusion.
+
+Otherwise the step copies by the corresponding translation, in both directions. Indeed the step and its dyadic interpolations stay strictly within the region of common type, by the displacement and deviation bounds and $10^{15}L\ll L^2$. The comparison at $i=0$ uses instead the separated initial disks. From the optimizer of $Z_{i+1}^\sigma$ translate the step to obtain a trial for $\widehat Z_i^\sigma$. For the other direction copy the changed step back. If its group is eligible at its returned endpoint, this gives the reverse inequality. Otherwise take a strictly cheaper prefix there and use the original continuation without a jump. Its excess is at most $4L^2$ by the one-step comparison, and its preceding position at $i$ is strictly of the other type. The two positions at $i$ are within $3L^{3/2}$ by the same step bounds, giving a contact. For $i=0$ they would be the two distinct starts, which are further apart. This proves the implication.
+
+Now integrate over $|\lambda|\le K^4$. On the good event $|J_i|\le4L^2$. A contact forces $|\lambda+F_K(o_2)-F_K(o_1)|\le L^{10}$ and uses a site counted in M (A) with some lag. These counts use only the old field. Their total has second moment at most $K^{10^{-14}}$ by Q, Section 4, since both tolerances fit $K^{10^{-25}}$ and \eqref{ass} holds. Consequently the integral of the good contributions summed over cuts is at most $8 L^{12}K^{10^{-14}}$, using even the coarser first moment bound from the second moment.
+
+For the bad contributions it suffices that $\|J_i\|_2\le K^{10}$ on this lag range. Indeed the global bound may be used with a random multiplier $v\ge1$ on $10^{10}L$, with tail at most $K^{-100v}$ by the shell sum in Q, Section 4, for each of the relevant fields. Maximizing over the three fields in one comparison, the same kinetic comparison through radius $X$ bounds all the prices after removing the lower initial price by $K^5(1+v^2)$ in absolute value. This proves the asserted moment bound. Thus the total bad error is below $K^{-50}$.
+
+The telescope is the integral of the expected difference of the two minima at $i=0$, since the changes preserve expectations. For real $x,y$ with $|x-y|\le H$ the integral of $\min(x,y+\lambda)$ over $[-H,H]$ is $2Hx-(H+x-y)^2/2$. Apply this identity with $H=K^4$ and the two pairs of shifted flat costs. The error is below $K^{-40}$ by the point and flat tail bounds in $K$ units at the start of this proof, with \eqref{growth}. By stationarity and rotation invariance the result is
+\[
+             \tfrac12\big(f(b+2)-f(b-2)\big)
+\]
+up to that error. This gives \eqref{inc} because $L\ge10^{128}$.
+
+
+Start the sum of differences at $b_0=12L^4$. On the good original field $|F_K(0)-F_K(b_0 e)|\le L^{10}$ by moving the start of the first step, using the same optimal endpoint, in both directions. The bad contribution to $f(b_0)$ is below one by the fourth moment estimate. Take steps of four in the argument of $f$ until first reaching $10^{40}w(K)$. By \eqref{far} and \eqref{inc} we have
+\[
+           10^{-731} A(K)^2\le
+                2L^{20}+10^{40}w(K)K^{10^{-13}}.
+\]
+Use $w(K)^2=K A(K)$ and $L\ge10^{128}$ to obtain the lemma.
+\end{proof}
+
+\section{An upper estimate between increases of a minimum}
+
+Use the original units of Section 1 and take unbounded dyadic $K=2^n$ at running minima of $K^{.333333}A_*(1/K)$. They exist since $\chi>.333333$ and $A_*(1/K)\le K^{-\chi}$. As in \emph{Second}, change to time unit $1/K$, cost unit $A_*(1/K)$ and matching space unit. In these new units
+\[
+ A(2^j)\ge2^{.333333j}\quad(0\le j\le n),
+                         \qquad q(K)=A(K).
+\]
+Put
+\[
+    f_j=\log_2 A(2^j)-.325j,\quad
+    p_j=\min_{j\le l\le n} f_l,\quad
+    d_j=p_{j+1}-p_j\quad(0\le j<n).
+\]
+A positive $d_j$ forces $p_j=f_j$ and thus $j$ is strong as defined in \emph{Second}. Call $b$ an end index if $b=n$ or $d_{b-1}>0$. Use $\theta=.333334$.
+
+\begin{lemma}\label{end}
+If $p_i=f_i$, $b$ is an end index and $b-i\ge m$, then
+\[
+      \log_2 A(2^b)-\log_2 A(2^i)\le\theta(b-i)+25 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $b=n$ take $s=K$. Otherwise $A(2^b)/A(2^{b-1})>2^{.325}$ by positivity. By the envelope definition choose a rational $s\in(2^{b-1},2^b]$ such that
+\[
+             q(s)(2^b/s)^{.30}\ge .99 A(2^b).
+\]
+This choice is possible since $2^{-.025}<.99$. It is good, meaning $q(s)\ge.99A(s)$. By Q, Lemma Q2, for some rational $s'\in[s/2,s]$,
+\[
+           \PP(D_{0,s'}(0,0)\le-10^{-15} A(s))\ge10^{-700}.
+\]
+Take $K'=\lfloor s'/2^i\rfloor$ and change to time unit $u=s'/K'$, with $2^i\le u\le 2^{i+1}$. Then $\log K'\ge10^{128}$ since $b-i\ge m$. In the new units the second part of \eqref{ass} holds at $K'$ by $A(s')\le A(s)$. For the first part, $p_i=f_i$ gives growth with power $.325$ on the dyadic grid from $2^i$. Round $ut$ down to this grid and use $A(u)\le 2^{12} A(2^i)$. Thus $A(ut)/A(u)\ge2^{-13}t^{.325}$ throughout $1\le t\le K'$, sufficient for \eqref{ass}.
+
+Consequently $A(s')/A(u)\le (K')^\theta$. By the selection of $s$ and doubling we have
+\[
+     A(2^b)\le .99^{-1}2^{.30} A(s)
+                \le .99^{-1}2^{.30+12} A(s').
+\]
+Use $A(u)\le2^{12} A(2^i)$ and $K'\le2^{b-i}$. This gives the stated constant.
+\end{proof}
+
+
+\section{Reducing the minimum parent ratio}
+
+Use the encounter geometry of \emph{Second}, Section 3, with
+\[
+        c_0=2\cdot10^{-5},\quad \gamma=10^{-40},\quad
+        \xi=10^{-43},\quad \mathcal P=10^{60}
+\]
+and the new $B=2^{3\cdot10^{128}}$. Use all the same strong indices in $[c_0 n,(1-c_0)n]$ as candidates. In particular with $t=2^j$ we choose the first weak dyadic parent $P_0\ge Bt$, and write $\pi(j)=\log_2 P_0$, $s=P_0/32$, $M_0=P_0/t$.
+
+We justify using the assertions of \emph{Second}, Section 3, up through its three numbered inputs at this smaller $B$. We make one additional change in the second input, replacing the correction bound by
+\begin{equation}\label{corr}
+             |S(x,y)|\le B^{.001} l^{1/4}(1+|x|+|y|)^\xi
+\end{equation}
+on the same subintervals of lengths $l$ in $s$ units.
+
+\paragraph{The time power.}
+In the proof of Q, Section 5.1, for M, Lemma 10.1 require the direct error at generation $i$ to be at most
+\[
+     \mathcal P\,v(i+1)2^{-.30 i}(1+|x|+|y|)^\xi .
+\]
+This has the identical probability bound there by Q, Lemma Q1, with exponent $.30$ in its cell estimate. In particular the cells in interval units have side $2^{-.65i}$ for the indicated duration, and the factor $2^{5i}$ in the count covers both endpoints and time choices. In summing the pieces of total length $l$ to the power $1/4$, use $2\sum_{i\ge0}(i+1)2^{-.05i}<2000$ after taking out $l^{1/4}$. This fits the $\mathcal P^2 v$ coefficient of Q on the chord and on the minimizing list, giving again $\mathcal P^6 v^2$ after kinetic comparison. All resulting coefficients also give the old exponent on lengths at most one.
+
+Form $B_j,\Gamma_j$ of M, Section 10, with these stronger tests on their defining shells. They still have the same moment bounds and the same independence of the $B_j$ at a fixed site, hence the same estimate on the number of irregular indices. The old deterministic conclusions of M, Lemma 10.2, hold by domination. For the new one use its gluing sum with power $1/4$. The decay rate is at least $.30-.25-.001-.85\xi>.04$, so at most four larger levels and the sum $\sum_{i\ge0}2^{-.04 i}<50$ fit $\mathcal P^3\Gamma_j$ before the kinetic comparison, using \eqref{growth}. The same comparison gives $\mathcal P^{10}\Gamma_j^2$ on the enlarged interval. This proves \eqref{corr} as in \emph{Second}, including the allowed center change.
+
+\paragraph{The intervals used in counting failures.}
+Keep the parameters in Q, Section 5, except the displayed change to $B$ and the consequent value of its $B^{100}$. All estimates at parent ratios $M\ge B$ are available since $\log M\ge 3(\log 2)\cdot10^{128}>2\cdot10^{128}$. The smaller horizon in the first parent has logarithm at least $(\log B)/2>10^{128}$. This covers the thresholds for the diameter and encounter estimates, as well as $\mathcal P^{1000}\le M^{10^{-43}}$. In particular the conditional expected number of children retained for a failure in M, Section 11.4, is at most $M^{-\lambda_0}$ with $\lambda_0=2.5\cdot10^{-6}$. The only use requiring care is the count between failure intervals. We no longer assume that $B^\Delta$ meets the threshold of Q, where $\Delta=10^{-9}$.
+
+In M, Section 11.5 suppose that at some tag there are at least $c_0 n$ regular failures. Each gives an integer interval $[j,j+d]$ with $d\ge m$. Choose a longest remaining interval, and discard all remaining intervals whose \emph{enlargements} intersect its enlargement, using
+\[
+                         [j,j+2d]
+\]
+for the enlargement. Allow it to run beyond $n$. Repeat until none remain. At each step the discarded left endpoints and the chosen one all lie in $[j-2d,j+2d]$. There is just one failure interval per initial index in the selection. Thus the original chosen intervals are disjoint, their total length $D$ is at least $c_0n/5$, and between successive chosen intervals there are at least as many steps as the length of the lower one.
+
+For the label enumeration of M apply its estimate with just the contact test to each intervening stretch. Its log ratio is at least $\log B$, and if $d'$ is the length of the next lower failure interval and $b$ the length of this stretch then $b\ge d'\ge\Delta d'$. These are exactly the two conditions needed in the application of Q, Section 5.2, so the conditional cost is at most $2^{2\epsilon b}$ with $\epsilon=10^{-14}$. For the one stretch at the top use the same test if $b\ge m$ and $b\ge\Delta d'$. Otherwise use the deterministic label count $\mathcal P^5 2^{4b}$ of Q, costing at most $\mathcal P^5 2^{4m+4\Delta D}$. In particular the possible extra factor $2^{4m}$ occurs only once, independently of $n$.
+
+Summing the label estimates now gives exponent in base two at most
+\[
+       -\lambda_0 D+2\epsilon n+4\Delta D+4m
+                    \le -9\cdot10^{-12} n+4m
+\]
+before the grid constants, the polynomial root count and the choice of intervals. The ordered endpoints and the grid constants together cost at most $2^{10^{-18}n}$ as in Q, since there are at most $n/m$ intervals and
+\[
+              \frac{5\log_2\mathcal P+2\log_2(e m)}{m}<10^{-19}.
+\]
+The remaining terms are absorbed for sufficiently large $n$. This proves the claimed probability bound on failures, including the global and regularity exceptions of Q. In particular off probability at most $K^{-10^{-21}}$, at every tag all but $2c_0n$ candidates pass. The three geometric conclusions on those candidates hold with \eqref{corr} as stated.
+
+
+\section{Finding a nearby second index}
+
+\begin{lemma}\label{two}
+On this same event, at each tag at least $10^{-5} n$ candidates $j$ pass and have a second passing candidate $j'$ with
+\[
+            \pi(j)+.01m\le j'\le j+1.2m,\qquad d_{j'}>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Give $j$ weight $d_j$. The total is at least $.008333n$ since $p_0=0$ and $p_n\ge .008333 n$. Dropping the ends and the failures costs at most $12(4c_0 n+2)$ by \eqref{growth}. We use only positive weights at passing candidates.
+
+Call such a candidate isolated if it has no second index as in the statement. Start with the first isolated $j$ and group all the isolated indices through $j+1.2m$. As in \emph{Second}, all these indices lie in
+\[
+                 [j,j+m),\qquad [\pi(j),\pi(j)+.01m).
+\]
+There are no weak indices from $j+m$ up to but excluding $\pi(j)$, and strong indices are weak. Start a new group at the next isolated index and continue. There are at most $1+n/(1.2m)$ groups.
+
+In each nonempty part of each group take the interval $[a,b)$ from the first isolated index there through the last, inclusive of that last index. We have $f_a=p_a$ and $b$ is an end index. For $r=.008334$ put $h_i=p_i-ri$. The weight of isolated indices in this interval is bounded by
+\[
+                  r(b-a)+h_b-h_a .
+\]
+The total of the first terms is at most $r\cdot 1.01m(1+n/(1.2m))$. To sum the differences, separate the intervals by the two parts of the group and the parity of the group number. In any one of the four classes, successive starts $a,a'$ have $a'-a\ge1.2m$. Indeed the first indices of groups of the same parity are more than $2.4m$ apart, and each group lies within $1.2m$ of its first index. Thus $b'-a\ge m$ and Lemma~\ref{end} gives $h_{b'}-h_a\le25$. Consequently, writing first and last for the extreme intervals in one class,
+\[
+  \sum(h_b-h_a)\le h_{b_{\rm first}}-h_{a_{\rm last}}
+                                      +25(1+n/(1.2m)).
+\]
+By Lemma~\ref{end} with $i=0$ we have $h_{b_{\rm first}}\le25$ if $b_{\rm first}\ge m$, and otherwise the increment bound gives $h_{b_{\rm first}}\le12m$. The running minimum satisfies $p_i\ge.008333i$, so $h_{a_{\rm last}}\ge-10^{-6} n$. The isolated weight is therefore at most
+\[
+       (.008334\cdot1.01/1.2 +4\cdot10^{-6})n
+          +O(m)+100n/(1.2m)\le .00703n
+\]
+for sufficiently large $n$. The remaining weight exceeds $.00034n$. Since each weight is at most 12, this proves the lemma.
+\end{proof}
+
+
+\section{Comparison and conclusion}
+
+Keep the spacing $R_0=10^4m$ in \emph{Second}, Section 4, using now
+\[
+        g=B^{-.405},\qquad \alpha=B^{-1.5},
+             \qquad R_*=B^{.42},\qquad a=B^{-1.68}.
+\]
+These choices make $a$ rational. We verify the changes to that section. Fix a pair $j,j'$ from Lemma~\ref{two}, and use the notation there for $t,t'=2^{j'},s$ and the fields $X,Y,Y_\eta$.
+
+\paragraph{Exchange tolerance.}
+Apply Lemma~\ref{end} from $j$ through $j'+1$. Since $s\le t'$ we obtain
+\[
+     A(s)/A(t)\le 2^{25+\theta(1.2m+1)}\le B^{.401}.
+\]
+The exchange assertion in \emph{Second}, Section 3, holds for the new $g$, since $g A(s)<A(t)$.
+
+\paragraph{Radius after a preliminary comparison.}
+Retain the partition positions of \emph{Second}, Section 4. In comparing fixed positions the old correction estimate suffices on lengths up to one. On larger lengths use \eqref{corr}, increasing the factor 100 in its rough estimate to 500. Thus, using the escape estimate there with $R_1=B^{10^{10}}$, all retained positions again have radius at most $R_1$ and the returned route in $X$ has excess at most $B^{.002}$, in $s$ units. The same geometry applies to smaller rotations with relative scales at most $\delta,\delta^2,\ldots$ where $\delta=B^{-9000}$. Since $t'/s\ge32 B^{.01}$, the returned excess is at most $A(t')$ in the horizon units.
+
+The anchor estimate at $j'$ in \emph{Second} now bounds the distance from $k$ at $l_{t'}$ by $(B^{.2}+\mathcal P^{100}) w(t')$. Use
+\[
+                   T=B^{.32}t'\le32 B^{.52}s
+\]
+since $\pi(j)\ge j+m$. We have $T\le K$ for large $n$. By \eqref{growth}, $w(T)\ge B^{.208}w(t')$. The motion bound and regularity at $j'$ therefore give for every retained radius in $s$ units
+\[
+        1+\mathcal P^{90} B^{.64\gamma} w(T)/w(s)
+             \le 1+10^4\mathcal P^{90} B^{.64\gamma}
+                        (32B^{.52})^{.775}\le R_*.
+\]
+This covers both the optimum in $X$ and a route of excess at most one in the rotated problem.
+
+\paragraph{Moving one end of a connector.}
+Make the accurate comparison in \emph{Second}, with matched positions between the exchanges, or through the free end. The error due to smaller rotations is at most $500 B^{.001}(1+R_*)^\xi\delta^{1/40}<g/100$. For a connector of length in $[2,4]$ with endpoints in the disk of radius $R_*$, use an optimal list on the following cuts measured from its moved end. Starting with the full length, halve down to a length in $[a,2a)$ and include $a$ if absent. Every cut position has radius at most $2R_*$ by the kinetic comparison at that cut against the full chord, using \eqref{corr}. On a subinterval starting at the moved end of length $l$ in this list, the displacement vector divided by duration differs from that on the next shorter subinterval by at most
+\[
+           20B^{.001}l^{-3/8}.
+\]
+In fact the kinetic excess at the shorter cut is at most $10 B^{.001}l^{1/4}(1+4R_*)^\xi$, and at least $l/4$ times the squared velocity difference. This calculation uses the optimal connection before moving the endpoint. Summing from the full chord of speed at most $R_*$ shows that the velocity on length $a$ is at most
+\[
+               R_*+200 B^{.001} a^{-3/8}\le B^{.64}.
+\]
+Thus on moving the endpoint by at most $\alpha R_*$ the kinetic change in this trial is at most
+\[
+              \alpha R_* B^{.64}+(\alpha R_*)^2/(2a)
+                        \le B^{-.44}+ B^{-.48}<g/100.
+\]
+The two corrections on that step together are at most $2B^{.001}a^{1/4}(1+4R_*)^\xi<g/100$. Repeat from the opposite optimizer to obtain the bound in reverse. This proves the total error is less than $g/4$ for the accurate comparison.
+
+\paragraph{Averaging.}
+The exchange and the equality for the clipped prices in \emph{Second} now apply unchanged, taking the horizon large enough to have $(\log K)^{20}/A(s)<g/4$. Thus M, Proposition 8.1 holds with $c=10^{-21}$, spacing $R_0$ and the new angle. As in \emph{Second}, Section 5, the averaging exponent is
+\[
+           \frac{c(1-\cos\alpha)}{3(2R_0+1)\log 2}\ge B^{-3.1}.
+\]
+Use $\sigma_0=B^{-3.2}$ in M (8.2). The integration in \emph{Second} gives the same contradiction to a strictly positive difference of second moments of flat cost increments, since
+\[
+               (1-3\chi)/2-\sigma_0=3 B^{-10/3}-B^{-3.2}<0 .
+\]
+This completes the proof of Theorem~\ref{main}.
+\end{document}

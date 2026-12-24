@@ -1,0 +1,1101 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor,enumitem,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=Fit,
+ pdftitle={A pathwise comparison for changes along a geodesic}}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small A pathwise comparison for changes along a geodesic}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\charge}{\mathcal L}
+\newcommand{\cost}{\mathcal N}
+\newcommand{\res}{\mathcal E}
+\newcommand{\thresh}{25/447}
+\newcommand{\ellstar}{1041/100}
+\DeclareMathOperator{\Var}{Var}
+\allowdisplaybreaks[1]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE A pathwise comparison for changes\\[3pt] along a geodesic\par}
+  \vspace{5pt}
+  {\small Research note \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+We estimate the measure of the inputs to many local changes along a geodesic in terms of the measure of their outputs. The argument compares the record densities of the two measures along each trajectory. A change to the right of a record preserves it. We estimate each part of the output cost on the longest final interval for which the price depends only on earlier records. We share the cost of tests at different levels of the same density. We also choose later multipliers in response to the densities already observed. We use the density on one interval to choose the inputs to the tests for the next. At each level we choose how many changes to make in the first interval, using a common matched measure for all levels. Under the directed limit and cut estimates of the companion manuscripts, we obtain a lower growth power strictly greater than~$\thresh$ for the standard deviation of passage times in a smooth isotropic Gaussian metric in dimension three. The numerical part of the proof is a finite list of inequalities checked by integer arithmetic.
+\end{abstract}
+
+\section{Fluctuations}
+
+Consider the random metric~$\tau$ on~$\R^3$ obtained by integrating the density~$\sigma(k*\mathcal W)$ against arclength. Here~$\mathcal W$ is white noise, and~$k$ is a smooth nonnegative radial function supported in the unit ball with positive integral. The response~$\sigma$ is bounded, positive and bounded away from zero, with bounded continuous first and second derivatives. Its first derivative has one strict sign. For a unit vector~$e$ write
+\begin{equation*}
+ a(n)=\sqrt{\Var \tau(0,ne)}\,.
+\end{equation*}
+The lower growth index~$\kappa_-$ is the supremum of powers~$\beta$ for which~$a(N)/a(n)\ge c(N/n)^\beta$ holds with some~$c>0$ whenever~$N\ge n$ and~$n$ is sufficiently large.
+
+\begin{main}\label{main}
+Assume the limit, cut and moment estimates specified in Section~\ref{application}. For the metric above there exist~$c,\eps>0$ such that
+\begin{equation*}
+  \frac{a(N)}{a(n)}\ge c\left(\frac{N}{n}\right)^{\thresh+\eps}
+      \qquad(N\ge n\gg1)\,.
+\end{equation*}
+The starting scale may depend on the law.
+\end{main}
+
+The comparison in~\cite[Theorem A]{R} gives a power strictly greater than~$1/22$. The accompanying project notes~\cite{G} give the explicit threshold~$50/1099$. Theorem~\ref{main} increases the explicit threshold. We combine estimates on three nested intervals. In Section~\ref{adapt} a convex recursion gives the available prices on each interval after observing the preceding densities. We also take account of how often the same trajectory enters the tests of different levels. The equality of the upper and lower growth indices remains open. Our proof concerns the count of changes. For its application to passage times we take the results in Section~\ref{application} as inputs.
+
+\paragraph{The comparison.}
+In a directed limit, consider a trip whose typical excess cost has size~$h$. A change at one of many positions lowers the cost by a fixed amount. Making a large multiple of~$h$ changes sends typical inputs into a rare event. To rule out small~$h$ we need to control how many of the inputs can have the same output.
+
+The record at a position consists of the past through a cut and a label locating the path. Earlier changes transport whole classes of records and later changes preserve the record. The argument in~\cite[\S3]{R} compares changes on either side of an interval of records and uses the last interval twice. We keep the densities at the individual records. This gives a pathwise use of Cauchy--Schwarz, in which the price of an output can vary with the accumulated density. We call the coefficient of the output mass its price.
+
+The comparison involves a third estimate, made on the middle interval itself. Its input has been reduced, sometimes by a large factor. We show that this estimate can come from another comparison. Only one of its terms uses the reduced input. This permits iteration. In Section~\ref{paired} we choose the reduced inputs using records from two successive intervals together. We keep the terms on the last interval with their signs until all the comparisons have been made. We then separate these terms according to which records are needed to specify the price.
+
+\section{The count}\label{count}
+
+We use the setting of~\cite[\S2]{R}. Let~$(\Omega,\mu)$ be a standard Borel space with a finite measure. There are~$N$ ordered positions. A prescription of size~$h$ specifies one of finitely many possible changes at each of~$h$ distinct positions. Where available, it is a measure-preserving bijection onto its image. All sets and maps in use are measurable and conditions hold up to null sets. For a block~$I$ of consecutive positions, let~$V_I^h(U)$ be the set of outputs of all available prescriptions in~$I$ from~$U$.
+
+\paragraph{Readiness.}
+An input in the set~$G_I$ is ready on~$I$ and on its subblocks. A prescription on a subblock leaves its output ready on every disjoint subblock. A further available prescription there combines with the first into an available joint one with the same result. For some~$c_0>0$, all nonempty blocks~$I$ and all~$U\subset G_I$ we assume
+\begin{equation}\label{unit}
+ \mu(V_I^1(U))\ge c_0\mu(U)\,.
+\end{equation}
+
+\paragraph{Records.}
+The record~$\pi_j$ at position~$j$ determines all earlier records. A measure~$\nu_j$ on its standard Borel record space has mass at most~$H$ and dominates~$(\pi_j)_*\mu$ as a measure. Write
+\begin{equation*}
+ w_j(f)=\frac{\dd(\pi_j)_*(f\mu)}{\dd\nu_j}\,,\qquad
+ B_j(f)=\int w_j(f)^2\dd\nu_j\,.
+\end{equation*}
+On~$\Omega$, the symbol~$w_j(f)$ denotes composition with~$\pi_j$. The density of an input between zero and one is at most one.
+
+Let~$0\le f\le1$ vanish off~$G_I$. Suppose~$g=\one_V$ and~$V$ contains the outputs from~$\{f>0\}$ of a given collection of prescriptions in~$I$. For any such change from~$x$ with~$f(x)>0$ to~$y$, and any~$j\in I$, we require
+\begin{equation}\label{transport}
+\begin{aligned}
+ \pi_j(y)&=\pi_j(x) &&\text{if all changes are strictly after~$j$,}\\
+ w_j(g)(y)&\ge w_j(f)(x) &&\text{if all changes are strictly before~$j$.}
+\end{aligned}
+\end{equation}
+The second assertion follows, for example, if eligibility of each earlier prescription is known from~$\pi_j$ and it acts by a measure-preserving injection on eligible records. Indeed the restriction of the input measure to those records is carried into the output measure. We specify the condition for subcollections because some of our intervals have fractional endpoints.
+
+\begin{main}\label{finite}
+Take~$b=3/4$. For some~$\ell<\ellstar$ and every system satisfying these hypotheses, there exists~$C<\infty$ depending only on~$c_0$ and the fixed numerical data such that, for~$I=[0,N]$, every~$U\subset G_I$ and every integer~$h\ge1$,
+\begin{equation}\label{goal}
+ \mu(U)\le C\mu(V_I^h(U))+
+       C\left(\frac{H h^\ell}{N^{1+b}}\sum_{j=1}^N B_j(\one_U)\right)^{1/2}\,.
+\end{equation}
+\end{main}
+
+\subsection{Restriction to an earlier event}
+
+Represent position~$j$ by~$[j-1,j]$. For any interval~$I\subset[0,N]$ of positive length~$m$, require readiness at all positions meeting it in positive length and allow changes only at positions wholly inside it. Use the same notation as for blocks. Write~$t_j(I)=|I\cap[j-1,j]|$. We sum only over positions with~$t_j(I)>0$.
+
+Call an event~$C$ prior on~$I$ if it is determined by the record at every such position and is preserved by all changes allowed on~$I$. It remains prior on subintervals. Specify a representation~$C=\pi_j^{-1} C_j$ at each position. For~$f$ supported on~$C$, set
+\begin{equation*}
+ H_j=\nu_j(C_j)\,,\qquad
+ \charge_I(f;C)=\sum_j t_j(I)\sqrt{H_jB_j(f)}\,,\qquad
+ \cost_I(f;C)=m^{-1-b/2}\charge_I(f;C)\,.
+\end{equation*}
+The charge~$\charge$ is additive on intervals, homogeneous of degree one and nondecreasing in~$f\ge0$. Cauchy--Schwarz on each record, and then on the sum, gives
+\begin{equation}\label{cs}
+ m\int f\dd\mu\le\charge_I(f;C)
+       \le\left(mH\sum_j t_j(I) B_j(f)\right)^{1/2}\,.
+\end{equation}
+For a finite partition of~$C$ into prior events~$C^i$, using corresponding partitions of each~$C_j$, we also have
+\begin{equation}\label{partition}
+ \sum_i\charge_I(f\one_{C^i};C^i)\le\charge_I(f;C)\,.
+\end{equation}
+In fact the restricted densities are the restrictions of~$w_j(f)$, so both~$H_j$ and~$B_j$ add over the classes. Apply Cauchy--Schwarz at each position.
+
+\paragraph{Prices.}
+Write~$u=\int f\dd\mu$ and~$v=\int g\dd\mu$, where~$0\le f\le1$ vanishes off~$C\cap G_I$ and~$g=\one_V$ with~$V\supset V_I^h(\{f>0\})$. We may take~$V\subset C$ by preservation. An estimate at price~$\lambda>0$ on~$I$ means that for all such inputs, outputs and prior events,
+\begin{equation}\label{price}
+ u-\lambda v\le K(h,\lambda)\cost_I(f;C)\,.
+\end{equation}
+The proof of Theorem~\ref{finite} constructs these estimates by induction. We keep~$g$ on a subinterval when~$V$ contains the required outputs.
+
+In particular, suppose the pair~$(p,d)$ is a measurable mixture of a nonempty finite list of positive pairs~$(p_i,d_i)$, possibly including~$(0,0)$, with mixing weights determined and preserved as for a prior event. Then
+\begin{equation}\label{mix}
+ \int(fp-gd)\dd\mu\le \max_{i:p_i>0} p_i K(h,d_i/p_i)\cost_I(f;C)\,.
+\end{equation}
+Use an independent uniform variable on~$[0,1]$ to select a pair. With the variable fixed, restrict to each prior class and apply~\eqref{price} there at its price. Sum by~\eqref{partition} and average. Records outside the support of the record law may be assigned to any class to complete the partitions.
+
+\section{One comparison}\label{compare}
+
+Consider three successive intervals~$A,J,R$ of positive lengths. They need not be adjacent. Take the original~$f,g,C$ on a containing interval~$I$ as in~\eqref{price}. In particular~$V$ contains the outputs of all available size-$h$ prescriptions from the support of~$f$. We suppress~$C$ in~$\cost$ and~$\charge$.
+
+We wish to estimate the mass~$u_0$ of an input~$0\le f_0\le f$. The estimate on~$A$ will be applied to portions of this mass. The estimate on~$R$ will be applied to the full input~$f$. To compare these two tests we use the records on~$J$.
+
+\subsection{The choice of prices}
+
+Write~$h=k+h_0$ with~$k\ge1$ and~$h_0\ge0$. Fix a price~$\theta>0$ for the~$h_0$ changes on~$R$, setting~$\theta=1$ when~$h_0=0$. Choose~$D>0$ and write~$c=1/(2D)$. Let~$G$ be a continuous piecewise linear nondecreasing function on~$[0,\infty)$, starting at zero, increasing up to a finite point and constant thereafter. Choose a nonnegative nondecreasing~$M$ such that
+\begin{equation}\label{major}
+ H_0(y)=\min_{0\le x\le1}\{1-x+x^2y/2\}\le G(y)+M(y)\qquad(y\ge0)\,.
+\end{equation}
+The two terms have different uses. We transfer the part~$G$ to the outputs by testing all its levels. We control~$M$ directly with the original input.
+
+Divide the increasing part of~$G$ into finitely many intervals of constant slope. In order from zero, let~$\omega_i$ be their masses under~$\dd G$. On each interval fix positive constants~$q_i,\alpha_i,\beta_i$ with~$q_i\beta_i>\theta\alpha_i$. Write~$q,\alpha,\beta$ for the corresponding functions and put
+\begin{equation}\label{profiles}
+\begin{aligned}
+ Q(z)&=\int_0^z q\dd G\,, &
+ S(z)&=\int_0^z q\beta\dd G\,,\\
+ L(z)&=\int_0^z(q\beta-\theta\alpha)\dd G\,, &
+ P(z)&=\int_0^z\sqrt{L'(y)/\theta}\dd y\,.
+\end{aligned}
+\end{equation}
+All four are constant past the increasing part of~$G$. Write~$Q_*=Q(\infty)$ and~$S_*=S(\infty)$. Require the pointwise inequality
+\begin{equation}\label{scalar}
+ M(w)+Q(z)-P(z)^2/w\le cw\qquad(w>0,\ z\ge0)\,.
+\end{equation}
+Section~\ref{parameters} gives explicit choices for~\eqref{major} and~\eqref{scalar}. The suffix pairs for this comparison are
+\begin{equation}\label{suffix}
+ \mathcal S=\left\{\left(\sum_{i\ge l}\omega_iq_i,\ \sum_{i\ge l}\omega_iq_i\beta_i\right):l=1,\ldots,n+1\right\}\,,
+\end{equation}
+where~$n$ is the number of intervals. The empty suffix gives~$(0,0)$.
+
+\subsection{Keeping the last term with its sign}
+
+For constants~$\gamma,K_J>0$ suppose we have
+\begin{equation}\label{inner}
+ \int f'\dd\mu\le\gamma v+K_J\cost_J(f')+E
+       \qquad(0\le f'\le f)\,.
+\end{equation}
+We allow~$E$ to be real and to depend on~$f,g$ and the intervals. It must be the same for every~$f'$. An ordinary estimate~\eqref{price} on~$J$ gives~$E=0$ and~$K_J=K(h,\gamma)$.
+
+\begin{proposition}\label{one}
+Suppose~$u>0$,~\eqref{inner} holds and the estimates on~$A$ at size~$k$ hold at all prices~$\alpha_i$. Under~\eqref{major} and~\eqref{scalar},
+\begin{equation}\label{compareineq}
+\begin{aligned}
+ u_0+Q_*u-(\gamma+S_*)v
+ &\le \left(\sum_i\omega_i K(k,\alpha_i)\right)\cost_A(f_0)
+       +D^{-1/2}K_J\cost_J(f)+E+\res_R\,,\\
+ \res_R&=\Delta+\int(fp_R-gd_R)\dd\mu\,.
+\end{aligned}
+\end{equation}
+The pair~$(p_R,d_R)$ is a mixture of~$\mathcal S$ determined by the last record meeting~$J$. When~$h_0=0$ we have~$\Delta=0$, and~$\res_R$ is independent of~$f_0$. When~$h_0>0$, for~$O=\one_{V_R^{h_0}(\{f>0\})}$ and some event~$C'$ determined by that same record,
+\begin{equation*}
+ 0\le\Delta\le\int_{C'}(f-\theta O)\dd\mu\,.
+\end{equation*}
+\end{proposition}
+
+The coefficient of~$\cost_J(f)$ depends on~$D$. The term~$E$ passes through the comparison once, with its sign unchanged. This distinction will allow us to add the terms on~$R$ before we estimate them.
+
+\begin{proof}
+\emph{Step 1. Matching the last record.}
+Let~$j_*$ be the last position meeting~$J$ in positive length. For~$h_0>0$ put~$w_*=w_{j_*}(f_0)$ and~$z_*=w_{j_*}(O)$. Take
+\begin{equation*}
+ F=\theta O\min\left(1,\frac{w_*}{\theta z_*}\right)\,,\qquad
+ C'=\{w_*>\theta z_*\}\,,
+\end{equation*}
+with multiplier one where~$z_*=0$. Thus~$w_{j_*}(F)=\min(w_*,\theta z_*)$. The loss is
+\begin{equation*}
+ \Delta=u_0-\int F\dd\mu=\int(w_*-\theta z_*)_+\dd\nu_{j_*}
+         =\int_{C'}(f_0-\theta O)\dd\mu\le\int_{C'}(f-\theta O)\dd\mu\,.
+\end{equation*}
+All records on~$A$ and~$J$ are determined by~$\pi_{j_*}$. Pushing forward the domination at~$j_*$ gives~$w_j(F)\le w_j(f_0)$ on each of them. All~$h_0$ changes are at whole positions strictly after~$j_*$. Thus~$F/\theta$ is ready on the block spanning~$A$ through~$J$, and the outputs of~$k$ changes on~$A$ are in~$V$ by composition. If~$h_0=0$, take~$F=f_0$,~$\Delta=0$ and~$C'=\varnothing$.
+
+We also need a function dominated pointwise by~$f_0$. Put
+\begin{equation*}
+ F^*=f_0\,\frac{w_{j_*}(F)}{w_{j_*}(f_0)}\,,
+\end{equation*}
+with zero ratio at a vanishing denominator. Then~$0\le F^*\le f_0$ and the measures~$F^*\mu$ and~$F\mu$ agree on every function of the last record. In particular~$w_j(F^*)=w_j(F)$ on~$J$.
+
+\emph{Step 2. Units on the middle interval.}
+Use~$t_j=t_j(J)$ and~$B_J(f)=\sum_j t_j B_j(f)$. For the calculations on~$J$ alone, multiply each reference measure by~$\sqrt{B_j(f)/H_j}$ and divide its densities by the same number. Both entries are positive since~$u>0$. This preserves every charge and the comparison of densities in~\eqref{transport}. In the new units, with the same symbols for the measures and densities,
+\begin{equation}\label{units}
+ \sum_j t_j\nu_j(C_j)=B_J(f)=\charge_J(f)\,,\qquad
+ \charge_J(f')\le\sqrt{\charge_J(f) B_J(f')}\,.
+\end{equation}
+The last inequality follows by Cauchy--Schwarz. Introduce the cumulative densities
+\begin{equation*}
+ W=\sum_j t_j w_j(F)\,,\qquad W_0=\sum_j t_j w_j(f)\,,\qquad
+ Z=\theta\sum_j t_j w_j(g)\,.
+\end{equation*}
+We have~$W\le W_0$. All three are determined by~$\pi_{j_*}$.
+
+\emph{Step 3. Two estimates on the input.}
+The earlier changes on~$A$ take each input with~$W\ge s$ in the support of~$F$ to an output with~$Z\ge s$, by~\eqref{transport} for~$F/\theta$. Therefore~\eqref{price} on~$A$ gives, for any of the prices~$\alpha_i$,
+\begin{equation}\label{left}
+ \int_{\{W\ge s\}} F\dd\mu \le
+ \theta\alpha_i \int_{\{Z\ge s\}}g\dd\mu
+        + K(k,\alpha_i)\cost_A(f_0)\,.
+\end{equation}
+Here we used homogeneity and the domination~$w_j(F)\le w_j(f_0)$ on~$A$.
+
+For the other estimate choose~$t>0$, let~$\phi(y)=\min(1,1/y)$ with~$\phi(0)=1$, and take~$f'=F^*\phi(W/t)$ in~\eqref{inner}. By Cauchy--Schwarz conditional on~$\pi_j$,
+\begin{equation*}
+ w_j(f')^2\le w_j(F^*)w_j\big(F^*\phi(W/t)^2\big)\,.
+\end{equation*}
+After summing, the two measures in Step~1 agree on the integrand, so
+\begin{equation*}
+ B_J(f')\le\int F^* W\phi(W/t)^2\dd\mu=\int F W\phi(W/t)^2\dd\mu\,.
+\end{equation*}
+Write~$b_J=K_J |J|^{-1-b/2}\sqrt{\charge_J(f)}$. By~\eqref{units},
+\begin{equation*}
+ K_J\cost_J(f')\le b_J\sqrt{B_J(f')}\le tb_J^2/2+B_J(f')/(2t)\,.
+\end{equation*}
+Use~$\int f'\dd\mu=\int F\phi(W/t)\dd\mu$ and~$1-\phi(y)+y\phi(y)^2/2=H_0(y)$. The result is
+\begin{equation}\label{middle}
+ \int F\dd\mu\le\gamma v+E+tb_J^2/2+\int F H_0(W/t)\dd\mu\,.
+\end{equation}
+
+\emph{Step 4. Comparing the levels.}
+Set~$w=W_0/t$ and~$z=Z/t$. Integrate~\eqref{left} at level~$s=ty$ against~$\dd G(y)$ using the price of the interval containing~$y$. The definition of~$L$ gives
+\begin{equation*}
+ \int F G(W/t)\dd\mu
+ \le \left(\sum_i\omega_i K(k,\alpha_i)\right)\cost_A(f_0)
+            +\int g\{S(z)-L(z)\}\dd\mu\,.
+\end{equation*}
+Also~$\int F M(W/t)\dd\mu\le\int f M(w)\dd\mu$ by monotonicity and domination on the last record. Define
+\begin{equation*}
+ p_R=Q_*-Q(z)\,,\qquad d_R=S_*-S(z)\,.
+\end{equation*}
+This pair moves linearly from one suffix pair to the next. With~$\res_R$ as in~\eqref{compareineq}, we obtain from~\eqref{major}
+\begin{align}
+ \Delta+\int F H_0(W/t)\dd\mu
+ &\le\left(\sum_i\omega_i K(k,\alpha_i)\right)\cost_A(f_0)
+             +\res_R+S_*v-Q_*u \notag\\
+ &\quad+\int f\{M(w)+Q(z)\}\dd\mu-\int gL(z)\dd\mu\,.\label{terms}
+\end{align}
+
+\emph{Step 5. The pathwise inequality.}
+We claim that
+\begin{equation}\label{path}
+ \int gL(z)\dd\mu\ge\int f\,\frac{P(z)^2}{w}\dd\mu\,.
+\end{equation}
+At~$r\in J\cap[j-1,j]$ put~$a(r)=w_j(f)$,~$d(r)=w_j(g)$ and let
+\begin{equation*}
+ z(r)=\frac{\theta}{t}\int_{J\cap(-\infty,r]}d(s)\dd s\,.
+\end{equation*}
+The terminal value is~$z$. The current record determines all three functions at~$r$. Integrating the derivative of~$L(z(r))$ along~$J$, then passing to that record, gives
+\begin{align*}
+ \int gL(z)\dd\mu
+   &=\frac{\theta}{t}\sum_j\int_{J\cap[j-1,j]}
+            \int L'(z(r))d(r)^2\dd\nu_j\dd r\\
+   &\ge\frac{\theta}{t}\int f\left(\int_J
+          L'(z(r))\frac{d(r)^2}{a(r)}\dd r\right)\dd\mu\,.
+\end{align*}
+The inequality discards the nonnegative contribution where~$a(r)=0$. For~$f\mu$-almost every trajectory all the finitely many values of~$a(r)$ are positive. On such a trajectory~$w=\int_J a(r)\dd r/t$ and Cauchy--Schwarz yields
+\begin{equation*}
+ P(z)^2=\frac{\theta}{t^2}\left(\int_J\sqrt{L'(z(r))}\,d(r)\dd r\right)^2
+ \le w\frac{\theta}{t}\int_J L'(z(r))\frac{d(r)^2}{a(r)}\dd r\,.
+\end{equation*}
+The values of the derivatives at the finitely many corners do not matter. This proves~\eqref{path}.
+
+By~\eqref{scalar} the last two integrals of~\eqref{terms} total at most~$c\int fw\dd\mu=cB_J(f)/t$. Combining~\eqref{terms} with~\eqref{middle}, take
+\begin{equation*}
+ t=\frac{\sqrt{2cB_J(f)}}{b_J}\,,\qquad
+ tb_J^2/2+cB_J(f)/t=D^{-1/2}K_J\cost_J(f)\,.
+\end{equation*}
+This proves~\eqref{compareineq}. The chosen~$t$ depends on~$f$ and~$K_J$ and the pair on~$R$ uses only~$t$ and~$Z$. When~$h_0=0$, the loss~$\Delta$ vanishes, proving the asserted independence of~$f_0$.
+\end{proof}
+
+\subsection{Using the same input at different levels}\label{weighted}
+
+An input with large~$W$ contributes to the left side of~\eqref{left} at many levels. We can redistribute its contribution among them. To estimate the cost we use one measure on trajectories for all the tests.
+
+Number the increasing pieces of~$G$ in order of increasing level, and write~$\omega_i>0$ for the mass of piece~$i$ under~$\dd G$, for~$1\le i\le n$. Keep the original multipliers~$q_i$ and prices~$\alpha_i$ in~\eqref{scalar}. Choose~$c_i,r_i,L_0>0$.
+
+\begin{lemma}\label{level}
+Suppose for each~$1\le s\le n$ there are~$v_i(s)\in[0,1]$, zero for~$i>s$, such that
+\begin{equation}\label{leveltest}
+ \sum_{i\le s}\omega_i c_i v_i(s)\ge\sum_{i\le s}\omega_i\,,
+ \qquad \sum_{i\le s} r_i v_i(s)^2\le L_0\,.
+\end{equation}
+In Proposition~\ref{one} use the estimates on~$A$ at size~$k$ and prices~$\alpha_i/c_i$. The first coefficient can be replaced by
+\begin{equation}\label{levelcost}
+             A'=\left(L_0\sum_{i=1}^n
+     \frac{(\omega_i c_i K(k,\alpha_i/c_i))^2}{r_i}\right)^{1/2}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write~$Y=W/t$ as in the comparison. We apply a weight~$b_y(Y)$ on the eligible inputs at level~$y$. Set~$v_i(0)=0$. For~$Y$ on piece~$s$, let~$u$ be the fraction of that piece up to~$Y$ in~$\dd G$ mass. For~$y$ on piece~$i$ put
+\[
+ b_y(Y)=\begin{cases}
+ (1-u)v_i(s-1)+u v_i(s)& i<s\,,\\
+ v_s(s)\one_{\{y\le Y\}}& i=s\,,\\
+ 0& i>s\,.
+ \end{cases}
+\]
+For~$Y$ beyond the last piece use~$v_i(n)$. Then~$0\le b_y(Y)\le\one_{\{y\le Y\}}$. Interpolating~\eqref{leveltest}, with convexity of the square for the second bound, gives
+\begin{equation}\label{levelinter}
+   \int c_i b_y(Y)\dd G(y)\ge G(Y)\,,
+   \qquad
+   \int (r_i/\omega_i)b_y(Y)^2\dd G(y)\le L_0\,,
+\end{equation}
+where the index under each integral is the piece containing~$y$.
+
+Use the estimate on~$A$ for input~$(F/\theta)b_y(Y)$ and output set~$V\cap\{Z\ge ty\}$. This set is admissible by the transport argument in Step~3 with the full~$F/\theta$, since every trajectory with positive new weight satisfies~$W\ge ty$. Multiply by~$\theta c_i$ and integrate in~$\dd G$. By~\eqref{levelinter} the input term dominates~$\int F G(Y)\dd\mu$. The output multiplier is still~$\theta\alpha_i$. It remains to estimate
+\begin{equation}\label{common}
+                \int c_i K(k,\alpha_i/c_i)\cost_A(F b_y(Y))\dd G(y)\,.
+\end{equation}
+
+We may assume~$\int f_0\dd\mu>0$, since otherwise~$F=0$ almost everywhere. Define a measure~$\nu$ on trajectories by
+\begin{equation*}
+ \dd\nu=\frac{F}{\charge_A(f_0)}
+      \sum_j t_j(A)\sqrt{\frac{H_j}{B_j(f_0)}}\,w_j(F)\dd\mu\,.
+\end{equation*}
+By Step~1,~$B_j(F)\le B_j(f_0)$, so~$\nu(\Omega)\le1$. For any bounded~$r\ge0$, conditional Cauchy--Schwarz gives
+\begin{equation*}
+ B_j(Fr)\le\int Fr^2 w_j(F)\dd\mu\,.
+\end{equation*}
+By Cauchy--Schwarz in the sum over positions,
+\begin{align*}
+ \charge_A(Fr)^2
+ &\le\charge_A(f_0)\sum_j t_j(A)\sqrt{H_j/B_j(f_0)}\, B_j(Fr)\\
+ &\le\charge_A(f_0)^2\int r^2\dd\nu\,.
+\end{align*}
+The same estimate holds for~$\cost_A$. Apply it to~\eqref{common} and use Cauchy--Schwarz in~$y$. The square of~\eqref{common} is at most
+\[
+ \cost_A(f_0)^2
+ \left(\int(\omega_i/r_i)c_i^2 K(k,\alpha_i/c_i)^2\dd G(y)\right)
+ \left(\int\!\!\int(r_i/\omega_i)b_y(Y)^2\dd G(y)\dd\nu\right).
+\]
+The last factor is at most~$L_0$ by~\eqref{levelinter}. The first integral gives the sum in~\eqref{levelcost}. The rest of the comparison is unchanged.
+\end{proof}
+
+\section{Several comparisons}\label{several}
+
+Divide~$I$ into consecutive intervals~$I_0,I_1,\ldots,I_s,R$ of positive lengths. Comparison~$j$ uses~$I_{j-1},I_j,R$ in the roles of~$A,J,R$. Only comparison~$1$ may start with~$h_0>0$ changes on~$R$. Thus~$k_1=h-h_0$ and~$k_j=h$ for~$j>1$. Give each comparison its own data from Section~\ref{compare}. Use subscripts~$j$ for them and write
+\begin{equation*}
+ A_j=\sum_i\omega_{ji} K(k_j,\alpha_{ji})\,,\qquad
+ Q_j=\sum_i\omega_{ji}q_{ji}\,,\qquad
+ S_j=\sum_i\omega_{ji}q_{ji}\beta_{ji}\,.
+\end{equation*}
+Here~$Q_j,S_j$ are the terminal values. For each~$j$ we also allow~$A_j=A'$ from Lemma~\ref{level}, using its own list of weights at the prices of that comparison. Indeed the lemma applies with any reduced input~$f_0\le f$, including the inputs passed from one comparison to the next. All the quantities used on the other intervals stay the same. Fix~$\gamma>0$ for the ordinary estimate on~$I_s$. We may add the same pair~$(p_0,p_0\beta_0)$ to every test on~$R$, with~$p_0,\beta_0$ both positive or both zero. Define
+\begin{equation*}
+ U_*=1+p_0+\sum_{j=1}^s Q_j\,,\qquad
+ V_*=\gamma+p_0\beta_0+\sum_{j=1}^s S_j\,.
+\end{equation*}
+
+The relevant pairs on~$R$ are
+\begin{equation}\label{joint}
+ \mathcal T=\left\{(p_0,p_0\beta_0)+\sum_{j=1}^s (p_j,d_j):
+                         (p_j,d_j)\in\mathcal S_j\right\}\,,
+\end{equation}
+where~$\mathcal S_j$ is the list~\eqref{suffix} of comparison~$j$. Take a maximum~$K_R$ over the following terms. For each nonzero pair~$(p,d)$ include~$pK(h,d/p)$. If~$h_0>0$, write~$\theta=\theta_1$, choose~$a_p,b_p>0$ with~$a_p+b_p=1+p$ for each such pair and include also
+\begin{equation}\label{jointactive}
+ a_p K(h_0,\theta/a_p)+b_p K(h,d/b_p)\,.
+\end{equation}
+If~$h_0>0$ and~$(0,0)\in\mathcal T$, include~$K(h_0,\theta)$.
+
+\begin{proposition}\label{chain}
+Assume the subinterval estimates~\eqref{price} used in~$A_j$,~$K(h,\gamma)$ on~$I_s$ and~$K_R$ on~$R$. With the choices above,
+\begin{equation}\label{chainineq}
+\begin{aligned}
+ U_*u-V_*v
+ &\le A_1\cost_{I_0}(f)
+      +\sum_{j=1}^{s-1}D_j^{-1/2}A_{j+1}\cost_{I_j}(f)\\
+ &\quad +D_s^{-1/2}K(h,\gamma)\cost_{I_s}(f)+K_R\cost_R(f)\,.
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Suppose~$u>0$, since the assertion otherwise follows by nonnegativity. Start on~$I_s$ with the ordinary estimate on all~$f'\le f$. In the order~$j=s,\ldots,2$, apply Proposition~\ref{one} with~$f_0=f'$ to obtain an estimate of the form~\eqref{inner} on~$I_{j-1}$. Its coefficient on~$\cost_{I_{j-1}}(f')$ is~$A_j$. Indeed, if the estimate on~$I_j$ has coefficient~$K_J$ and signed term~$E$, the new signed term is
+\begin{equation*}
+ E+D_j^{-1/2}K_J\cost_{I_j}(f)+S_jv-Q_ju+\res_{R,j}\,.
+\end{equation*}
+This is independent of~$f'$ since~$h_0=0$ in these comparisons. In particular it remains valid at the specific reduced input chosen in the preceding comparison.
+
+Apply comparison~$1$ with~$f_0=f$ and add~$p_0(u-\beta_0v)$ to both sides. After collecting terms,~\eqref{chainineq} holds with its last term replaced by
+\begin{equation*}
+ \Delta+\int(fp-gd)\dd\mu\,,
+\end{equation*}
+where~$(p,d)$ is the sum of the fixed pair and the~$s$ pairs from Proposition~\ref{one}. This sum is a mixture of~$\mathcal T$, by taking products of the mixing weights. Every observation that determines those weights is made before the first whole position in~$R$. It is determined by all records meeting~$R$, including a possible fractional position, and is preserved by changes there.
+
+If~$h_0=0$, apply~\eqref{mix}. Otherwise split the prior classes also according to~$C'$ from Proposition~\ref{one}. Off~$C'$ the same estimate applies. Inside~$C'$, for each fixed nonzero pair~$(p,d)$ the integrand including the upper bound for~$\Delta$ is
+\begin{equation*}
+ (1+p)f-\theta O-dg
+   =a_p\left(f-\frac{\theta}{a_p}O\right)
+           +b_p\left(f-\frac{d}{b_p}g\right)\,.
+\end{equation*}
+The two terms allow the estimates at sizes~$h_0$ and~$h$ on the same restricted input, giving the sum~\eqref{jointactive}. The pair~$(0,0)$ needs just the estimate at size~$h_0$. Summing the charges by~\eqref{partition} and averaging proves the assertion.
+\end{proof}
+
+\subsection{Two final intervals}\label{two}
+
+Take~$s=2$ and~$h_0=0$. Let~$W_1=I_2\cup R$ and~$W_2=R$. Define
+\begin{equation*}
+ \mathcal T_1=(p_0,p_0\beta_0)+\mathcal S_1\,,\qquad
+ \mathcal T_2=\mathcal S_2\,,\qquad
+ K_j'=\max_{(p,d)\in\mathcal T_j,\ p>0} pK(h,d/p)\,.
+\end{equation*}
+With the corresponding estimates available on~$W_j$, the following form of Proposition~\ref{chain} is valid.
+\begin{equation}\label{both}
+\begin{aligned}
+ U_*u-V_*v
+ &\le A_1\cost_{I_0}(f)+D_1^{-1/2}A_2\cost_{I_1}(f)\\
+ &\quad+D_2^{-1/2}K(h,\gamma)\cost_{I_2}(f)
+            +K_1'\cost_{W_1}(f)+K_2'\cost_R(f)\,.
+\end{aligned}
+\end{equation}
+Indeed, use the same proof until the step of estimating the two signed remainders. There is no matching loss since~$h_0=0$. Add the fixed pair to the first remainder only. This gives a mixture of~$\mathcal T_1$ using information through the last record meeting~$I_1$. These weights are prior on~$W_1$, even if the last position of~$I_1$ is fractional, since changes use only whole positions. Those for the second remainder are prior on~$R$. Apply~\eqref{mix} on the two intervals separately. The fact that~$I_2$ is used in the estimate of the first remainder imposes no further restriction. The signed term of the second comparison, when used in~\eqref{inner}, is still independent of the reduced input.
+
+\subsection{Using earlier observations}\label{nested}
+
+Suppose~$s=3$ and $h_0>0$. Write
+\begin{equation*}
+ W_1=I_2\cup I_3\cup R\,,\qquad W_2=I_3\cup R\,,\qquad W_3=R\,.
+\end{equation*}
+Number the pieces of the three comparisons by a single index~$i$. For a piece in comparison~$j(i)$ put~$m_i=\omega_i q_i>0$. We choose the prices~$\beta_i$ and the fixed pair as follows. Fix positive~$\eta_1,\eta_2,\eta_3$ summing to one. For each piece~$i$ choose fractions~$f_{it}$ and positive slopes~$b_{it}$, with
+\begin{equation}\label{splitting}
+     f_{it}\ge0\,,\qquad \sum_t f_{it}=1\,,\qquad
+                  f_{it}=0\text{ if }j(i)>t\,.
+\end{equation}
+Set
+\begin{equation}\label{assign}
+ m_{it}=m_i f_{it}\,,\qquad d_{it}=m_{it}b_{it}\,,\qquad
+ \beta_i=\sum_t f_{it}b_{it}\,.
+\end{equation}
+Take a common terminal pair~$(p_*,d_*)$. For~$t=1,2,3$ set
+\begin{equation*}
+ (p_{0t},d_{0t})=(p_*,d_*)-\eta_t^{-1}\sum_i (m_{it},d_{it})\,.
+\end{equation*}
+Require both entries of each initial pair to be strictly positive. Starting at this pair, add the successive increments~$(m_{it},d_{it})/\eta_t$ in order of increasing~$b_{it}$, skipping zero masses. This gives the graph of an increasing convex piecewise linear function~$L_t$ ending at~$(p_*,d_*)$. Write~$[l_{it},r_{it}]$ for the interval on which we use the slope~$b_{it}$ of a nonzero piece. Choose the fixed pair by
+\begin{equation*}
+      (p_0,d_0')=\sum_t\eta_t(p_{0t},d_{0t})\,,\qquad
+               \beta_0=d_0'/p_0\,.
+\end{equation*}
+Thus~$p_0+\sum_i m_i=p_*$ and~$d_0'+\sum_i m_i\beta_i=d_*$. In particular~$U_*=1+p_*$ and~$V_*=\gamma+d_*$. Let~$K_*$ be the maximum of~$pK(h,d/p)$ and~\eqref{jointactive} over the vertices~$(p,d)$ of all three graphs, including the initial and terminal pairs.
+
+\begin{proposition}\label{overlap}
+Assume the price estimates used in the three~$A_j$ on their respective intervals, the estimate at~$\gamma$ on~$I_3$, and those used in~$K_*$ on each~$W_t$. With the choices above one has
+\begin{equation}\label{extended}
+\begin{aligned}
+ U_*u-V_*v
+ &\le A_1\cost_{I_0}(f)+D_1^{-1/2}A_2\cost_{I_1}(f)
+             +D_2^{-1/2}A_3\cost_{I_2}(f)\\
+ &\quad +D_3^{-1/2}K(h,\gamma)\cost_{I_3}(f)
+                  +K_*\sum_{t=1}^3\eta_t\cost_{W_t}(f)\,.
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Carry out the comparisons from the proof of Proposition~\ref{chain}, using~$W_1$ for the matching in comparison~$1$. In particular use
+\begin{equation*}
+                  O=\one_{V_{W_1}^{h_0}(\{f>0\})}\,.
+\end{equation*}
+This is permissible even though~$W_1$ contains the middle intervals of the next two comparisons. In Step~3 of Proposition~\ref{one} the estimate~\eqref{inner} is applied to an input dominated by~$f$ through the projection~$F^*$ of Step~1. We never apply a change in~$I_2$ or~$I_3$ to a trajectory already changed on~$W_1$.
+
+After adding the fixed pair, the last expression to estimate is
+\begin{equation*}
+ \Delta+\int(fp-gd)\dd\mu\,,\qquad
+ (p,d)=(p_0,d_0')+\sum_i x_i(m_i,m_i\beta_i)\,.
+\end{equation*}
+Here~$0\le x_i\le1$ is the fraction of a piece in the suffix selected by comparison~$j(i)$. Its value is determined by the last record meeting~$I_{j(i)}$. Define
+\begin{equation*}
+ (P_t,D_t')=(p_{0t},d_{0t})+\eta_t^{-1}\sum_i x_i(m_{it},d_{it})\,.
+\end{equation*}
+By~\eqref{splitting} and~\eqref{assign}, these pairs have weighted average~$(p,d)$ with weights~$\eta_t$. Each pair uses only records through the last position meeting~$I_t$. These records are prior on~$W_t$, even when the dividing point is in the interior of a position, since only whole positions can be changed.
+
+We have~$D_t'\ge L_t(P_t)$. In fact~$D_t'-d_{0t}$ integrates the nondecreasing slope of~$L_t$ with density~$x_i$ on interval~$[l_{it},r_{it}]$. This density is in~$[0,1]$ and integrates to~$P_t-p_{0t}$. Subtracting a supporting slope at~$P_t$ shows that the integral is minimized by taking density one up to~$P_t$ and zero beyond it.
+
+Now replace~$D_t'$ by~$L_t(P_t)$, which can only increase the integrand~$fP_t-gD_t'$. The resulting pair is a mixture of two neighboring vertices determined by the same prior data. The event~$C'$ in the bound for~$\Delta$ is prior on every~$W_t$. On each of them~$O$ contains all outputs at size~$h_0$ and~$g$ contains all at size~$h$ from the original support. Thus the last part of the proof of Proposition~\ref{chain} applies on~$W_t$ to give
+\begin{equation*}
+             \Delta+\int(fP_t-gD_t')\dd\mu\le K_*\cost_{W_t}(f)\,.
+\end{equation*}
+Average with the weights~$\eta_t$. This includes the matching loss once and proves~\eqref{extended}.
+\end{proof}
+
+\subsection{Using the densities on two consecutive intervals}\label{paired}
+
+There is a further choice of weights in the first two comparisons when~$s\ge2$. The inputs tested in the second comparison can depend on the density used in the first. The cost of the new weights is estimated on~$I_1$. This lets us compensate for a smaller contribution at one level in the first comparison by a larger contribution in the second.
+
+For~$j=1,2$ give each piece~$i$ of comparison~$j$ positive numbers~$c_{ji},r_{ji}$, with the estimates at prices~$\alpha_{ji}/c_{ji}$ available on~$I_{j-1}$. Write
+\[
+  l_{ji}=\omega_{ji}c_{ji},\qquad
+  A_j=\left(\sum_i\frac{l_{ji}^2}{r_{ji}}
+                 K(k_j,\alpha_{ji}/c_{ji})^2\right)^{1/2}.
+\]
+In the first comparison choose weights as in Lemma~\ref{level} with~$L_0=1$, but allow the mass required on the first~$m$ pieces to be a given number~$U_m\ge0$. Use~$U_0=0$ and interpolate in~$\dd G_1$ mass to get~$U(x)$, constant after the last piece. In the second comparison let~$a_i(y)$ be the fraction of piece~$i$ below level~$y$ in~$\dd G_2$ mass, and put
+\[
+ \Phi(x,y)=\sum_i a_i(y)\max_{0\le z\le1}
+                         \{l_{2i}z-x r_{2i}z^2/2\}.
+\]
+We require~\eqref{major} for comparison two and
+\begin{equation}\label{pairedtest}
+      U(x)+M_1(x)+\Phi(x,y)\ge G_2(y)\qquad(x,y\ge0).
+\end{equation}
+All price, slope, suffix and pathwise conditions are retained. The conclusions~\eqref{chainineq}, \eqref{both} and~\eqref{extended} hold with the new~$A_1,A_2$ and no further conditions~\eqref{leveltest} in these two comparisons.
+
+\begin{proof}
+Use Step~1 of Proposition~\ref{one} for comparison one with~$f_0=f$. Thus~$F^*\le f$ has mass~$u-\Delta$. Use the units of Step~2 separately on~$I_1,I_2$, always with the full~$f$. Write~$W_j(h')$ for the cumulative density of an input~$h'$ on~$I_j$ in those units. With the two Young parameters~$t_j>0$, set
+\[
+ x=\frac{W_1(F^*)}{t_1},\qquad y=\frac{W_2(f)}{t_2},\qquad
+ z_j=\frac{\theta_j W_j(g)}{t_j}.
+\]
+Here~$\theta_2=1$. We write~$S_j(z),L_j(z)$ for the profiles in~\eqref{profiles} of comparison~$j$. The argument of Lemma~\ref{level} estimates~$\int F^* U(x)\dd\mu$ by
+\begin{equation}\label{firstbound}
+     A_1\cost_{I_0}(f)+\int g\{S_1(z_1)-L_1(z_1)\}\dd\mu.
+\end{equation}
+Indeed~$x=W_1(F)/t_1$ is a function of the last record used in the matching. Thus we can use~$F$ in this integral. The interpolation in~\eqref{levelinter} gives the required mass~$U(x)$.
+
+On~$I_1$, for a level~$v'$ in piece~$i$ of comparison two, use the estimate at price~$\alpha_{2i}/c_{2i}$ for
+\[
+       F^*\one_{\{y\ge v'\}}b_i(x),\qquad
+       b_i(x)=\min(1,l_{2i}/(x r_{2i}))
+\]
+with value one for~$b_i(0)$. The output set~$V\cap\{z_2\ge v'\}$ is admissible by the transfer in Step~3 applied to the full input~$f$, since the new input is supported on the indicated level set. For every bounded nonnegative multiplier~$a$ the conditional Cauchy--Schwarz estimate of Step~3 gives
+\[
+ \charge_{I_1}(F^*a)^2
+ \le\charge_{I_1}(f)\int F^* a^2 W_1(F^*)\dd\mu
+ = t_1\charge_{I_1}(f)\int F^* a^2 x\dd\mu.
+\]
+Multiply the estimate on~$I_1$ by~$c_{2i}$ and integrate in~$\dd G_2(v')$. By Cauchy--Schwarz with weights~$r_{2i}/\omega_{2i}$ the integrated costs are at most
+\[
+   A_2 |I_1|^{-1-b/2}\sqrt{t_1\charge_{I_1}(f)}
+               \left(\int F^* x\sum_i a_i(y)r_{2i} b_i(x)^2\dd\mu\right)^{1/2}.
+\]
+Apply Young's inequality and subtract half of the integral under the last square root from the input term. Since~$b_i(x)$ attains the maximum in~$\Phi$, the result is
+\begin{equation}\label{secondbound}
+ \int F^*\Phi(x,y)\dd\mu
+ \le \frac{t_1 A_2^2\charge_{I_1}(f)}{2|I_1|^{2+b}}
+             +\int g\{S_2(z_2)-L_2(z_2)\}\dd\mu.
+\end{equation}
+
+On~$I_2$ take the estimate of the form~\eqref{inner} with coefficient~$K_2=K(h,\gamma)$ for~$s=2$, or the one obtained from the remaining comparisons as in Proposition~\ref{chain}, with~$K_2=A_3$. Its signed term~$E$ is independent of the reduced input. Use it at~$F^*\phi(y)$. The charge estimate just used holds here with~$W_2(F^*)\le W_2(f)=t_2y$, so Step~3 gives
+\[
+ u-\Delta\le \gamma v+E+
+     \frac{t_2 K_2^2\charge_{I_2}(f)}{2|I_2|^{2+b}}
+          +\int F^*H_0(y)\dd\mu.
+\]
+By~\eqref{major} and~\eqref{pairedtest},
+\[
+        H_0(y)\le U(x)+M_1(x)+\Phi(x,y)+M_2(y).
+\]
+Use~\eqref{firstbound} and~\eqref{secondbound}. For the two~$M_j$ terms use monotonicity and nonnegativity to integrate against~$f$ with argument~$W_j(f)/t_j$. We now have exactly the terms of Steps~4 and~5 for the two comparisons. Optimize~$t_1,t_2$ there with coefficients~$A_2,K_2$, respectively. The signed remainders only use~$z_j$, so their earlier measurability and all the final interval estimates are unchanged. The matching loss~$\Delta$ occurs once.
+\end{proof}
+
+\subsection{Choosing the last input in a single comparison}\label{lastsingle}
+
+Take~$s=1$,~$h_0=0$ and use~$A_1,U$ from Section~\ref{paired}. Choose~$m,r'>0$ with the estimate at price~$\gamma/m$ available on~$I_1$. Instead of~\eqref{major} and~\eqref{leveltest}, require
+\begin{equation}\label{singletest}
+ U(x)+M_1(x)+\max_{0\le d\le1}\{md-xr'd^2/2\}\ge1
+                         \qquad(x\ge0).
+\end{equation}
+Keep~\eqref{scalar} and the conditions on prices and suffix pairs. Then~\eqref{chainineq} holds with~$K(h,\gamma)$ on~$I_1$ replaced by
+\[
+             A_2=m K(h,\gamma/m)/\sqrt{r'}.
+\]
+
+\begin{proof}
+Here~$\theta=1$,~$\Delta=0$,~$F^*=f$. Take~$x=W_1(f)/t$ in the units of Step~2. We have~\eqref{firstbound} for~$\int f U(x)\dd\mu$. Use the price estimate on~$I_1$ with input~$f d(x)$, where~$d(0)=1$ and~$d(x)=\min(1,m/(xr'))$ for~$x>0$. Multiply by~$m$. As in Section~\ref{paired}, the conditional Cauchy--Schwarz inequality gives
+\[
+ \int f m d(x)\dd\mu
+ \le\gamma v+
+    \frac{A_2\sqrt{t\charge_{I_1}(f)}}{|I_1|^{1+b/2}}
+           \left(\int f xr'd(x)^2\dd\mu\right)^{1/2}.
+\]
+Young's inequality gives
+\[
+  \int f\{md(x)-xr'd(x)^2/2\}\dd\mu\le
+           \gamma v+\frac{t A_2^2\charge_{I_1}(f)}{2|I_1|^{2+b}}.
+\] Adding~\eqref{firstbound} and the integral of~$M_1$ gives the terms of Step~4. Step~5 and the optimization in~$t$ give the coefficient~$D_1^{-1/2}A_2$. The terms on~$R$ are unchanged.
+\end{proof}
+
+\section{The scalar inequalities}\label{parameters}
+
+It remains to arrange~\eqref{major} and~\eqref{scalar}. We approximate~$H_0$ by finitely many of the lines in its definition. A portion of their slope is kept for~$M$ so that the level tests of~$G$ need not extend too far.
+
+Take~$0<\xi,\zeta<1$, put~$D=(1-\zeta^2)/\xi^2$ and let~$\xi=d_0>d_1>\cdots>d_l=0$. Define
+\begin{equation*}
+ e_j=\sqrt{1-Dd_j^2}\,,\qquad
+ T_j=\frac{d_je_{j+1}-d_{j+1}e_j}{e_{j+1}-e_j}-\xi
+                    \quad(0\le j<l)\,,
+\end{equation*}
+using~$e_l=1$. Require~$0<T_0<\cdots<T_{l-1}$. We also admit~$\xi=0$. In that case take any~$D>0$, put~$l=0$,~$d_0=0$,~$e_0=1$, and use no~$T_j$. For a grid~$\xi=x_0<\cdots<x_P=1$, set
+\begin{equation}\label{grid}
+ G(y)=\min_i\{1-x_i+(x_i^2-\xi^2)y/2\}\,,\qquad
+ M(y)=\min_j\{\xi-d_j+d_j^2y/2\}\,.
+\end{equation}
+The grid index~$P$ counts positive slopes. For every pair of grid points the test~$x_i-\xi+d_j$ belongs to~$[0,1]$ and
+\begin{equation*}
+ (x_i-\xi+d_j)^2\le x_i^2-\xi^2+d_j^2\,.
+\end{equation*}
+Minimizing gives~\eqref{major}. The function~$G$ starts at zero and rises to~$1-\xi$.
+
+Subdivide its increasing part as in Section~\ref{compare}. Choose the multipliers~$q_i$ so that every~$T_j$ occurs as the value of~$Q$ at a division point. On a piece where~$T_{j-1}\le Q<T_j$, use~$\epsilon_i=e_j$, with~$T_{-1}=0$ and~$T_l=\infty$. For the slope~$G'_i$ of that piece take prices with
+\begin{equation}\label{loss}
+ \alpha_i=\frac{q_i\beta_i}{\theta}
+           -\frac{Dq_i^2 G'_i}{2\epsilon_i^2}>0\,.
+\end{equation}
+It follows from~\eqref{profiles} that~$P'/Q'=1/(2\epsilon_i\sqrt c)$ on this piece. The lines in the next display have decreasing slopes in~$Q$, consecutive lines meet at the specified~$T_j$, and the first starts at zero. Thus
+\begin{equation*}
+ P(z)=\min_{0\le j\le l}\frac{Q(z)+\xi-d_j}{2e_j\sqrt c}\,.
+\end{equation*}
+For~$w>0$, complete the square in each line. Since~$(1-e_j^2)c=d_j^2/2$, this yields
+\begin{equation*}
+ Q(z)-P(z)^2/w\le\max_j\{e_j^2cw-\xi+d_j\}=cw-M(w)\,,
+\end{equation*}
+which proves~\eqref{scalar}.
+
+\subsection{Changing the lengths of the first level intervals}\label{free}
+
+In Sections~\ref{paired} and~\ref{lastsingle} the first comparison uses~\eqref{scalar} and either~\eqref{pairedtest} or~\eqref{singletest}. It does not need~\eqref{major}. This allows a new choice of~$G_1,M_1$.
+
+Write~$D=D_1$ and~$c=1/(2D)$. Fix the masses~$\omega_i$, multipliers~$q_i$ and output prices~$\beta_i$ in increasing level order. Choose any lengths~$h_i'>0$ on the level axis and define~$G_1$ from zero by successive slopes~$\omega_i/h_i'$ on intervals of these lengths, continuing constantly at the end. The suffix pairs are unchanged. The lengths here are independent of the subdivision of~$I$.
+
+Choose~$0<\epsilon_i\le1$, put~$Q_i=\sum_{l\le i}q_l\omega_l$ and define
+\[
+ a_1=0,\qquad
+ a_{i+1}=\frac{\epsilon_{i+1}}{\epsilon_i}(Q_i+a_i)-Q_i.
+\]
+Require~$a_i\ge0$. Use~\eqref{loss} with the new slopes and~$\epsilon_i$, and take
+\[
+            M_1(w)=\min_i\{a_i+(1-\epsilon_i^2)cw\}.
+\]
+This function is nonnegative and nondecreasing. By~\eqref{profiles} on piece~$i$,
+\[
+            P(z)=\frac{Q(z)+a_i}{2\epsilon_i\sqrt c}.
+\]
+Indeed the derivatives agree, the recursion ensures continuity at each division point and the first value is zero. Continue the last formula on the constant part. Completing the square gives
+\[
+   Q(z)-P(z)^2/w\le \epsilon_i^2cw-a_i\le cw-M_1(w),
+\]
+as required for~\eqref{scalar}. The interpolation defining~$U$ is still linear in~$\dd G_1$ mass, hence linear on each new interval.
+
+\subsection{The number of changes at each level}\label{sizes}
+
+In the three comparisons of Section~\ref{nested} we can choose how many changes to make on~$I_0$ separately for each piece of comparison one. The later changes then have different sizes. We show that all pieces together still require just one loss of mass.
+
+\paragraph{Input and output levels.}
+Write~$0=x_0<x_1<\cdots<x_n$ for the successive endpoints of the first comparison on the level axis. Choose~$u_i>0$ with~$z_0=0$ and~$z_i=x_i/u_i$ strictly increasing. Set
+\[
+  \zeta_1'=u_1,\qquad \zeta_i'=\min(u_{i-1},u_i)\quad(i>1).
+\]
+Use continuous piecewise linear functions~$G_{\rm in},G_{\rm out}$ with successive masses~$\omega_i$ on the intervals ending at~$x_i,z_i$, respectively, both starting at zero and eventually constant. At a fraction~$t\in[0,1]$ of piece~$i$, put
+\[
+  x(t)=(1-t)x_{i-1}+tx_i,\qquad z(t)=(1-t)z_{i-1}+tz_i .
+\]
+Then~$x(t)\ge\zeta_i' z(t)$. Use~$G_{\rm in}$ in the first input test, including the interpolation defining~$U$ when using Section~\ref{paired}. Use~$G_{\rm out}$ in~\eqref{profiles} and in~\eqref{scalar}. In particular, take
+\begin{equation}\label{twoloss}
+     \alpha_i=\frac{q_i\beta_i}{\theta}
+           -\frac{D_1q_i^2\omega_i}{2\epsilon_i^2(z_i-z_{i-1})}>0 .
+\end{equation}
+Keep~$M_1$ and~$\epsilon_i$ as before. The proof of~\eqref{scalar} in either construction applies with the output lengths since the successive~$Q_i$ are unchanged. In the case of Lemma~\ref{level} alone, require~\eqref{major} with~$G_{\rm in}$. In the paired case require~\eqref{pairedtest} with the input interpolation. The available suffix pairs are the same.
+
+\paragraph{The common matched measure.}
+Choose~$1\le h_i^0<h$ for each piece and put
+\[
+       k_i'=h-h_i^0,\qquad \theta_i'=\zeta_i'\theta,\qquad
+              O_i=\one_{V_{W_1}^{h_i^0}(\{f>0\})}.
+\]
+Let~$\pi_*$ be the last record meeting~$I_1$ and write~$w_*$ for its density operation. Define
+\begin{align*}
+ m_*&=\min\{w_*(f),\ \min_i\theta_i' w_*(O_i)\},\\
+ F^*&=f\,m_*/w_*(f),\qquad F_i=O_i m_*/w_*(O_i)
+\end{align*}
+with zero ratios at zero denominators. All these measures project to the same density~$m_*$ on the last record, and agree on every earlier record. We have~$F^*\le f$ and~$F_i\le\theta_i' O_i$. On~$\{m_*<w_*(f)\}$ let~$C_i$ be the class on which~$i$ is the first minimizing index. These disjoint classes are prior on every~$W_t$. The loss is
+\begin{equation}\label{oneloss}
+    \Delta=\int(f-F^*)\dd\mu
+                =\sum_i\int_{C_i}(f-\theta_i' O_i)\dd\mu .
+\end{equation}
+
+\paragraph{The first coefficient.}
+Use the cumulative density notation of Section~\ref{paired} on~$I_1$. Set~$X=W_1(F^*)/t_1$ and~$Z=\theta W_1(g)/t_1$. For the input on piece~$i$ use~$F_i/\theta_i'$ and the multiplier of Lemma~\ref{level} at level~$x(t)$, evaluated at~$X$. An available change of size~$k_i'$ on~$I_0$ from the positive part of this input has output in~$V$ by composition. Since~$W_1(F_i)=W_1(F^*)$, the transport in~\eqref{transport} gives~$Z\ge x(t)/\zeta_i'\ge z(t)$ there. Thus we can apply~\eqref{price} at price~$\alpha_i/(c_i\zeta_i')$ with output~$V\cap\{Z\ge z(t)\}$. Multiply by~$c_i\theta_i'$ and integrate with mass~$\omega_i\dd t$. The output multiplier is~$\theta\alpha_i$ and uses the levels of~$G_{\rm out}$.
+
+The input multiplier depends only on~$\pi_*$. Even after multiplication by it or its square, the measures with densities~$F_i$ and~$F^*$ agree on every record used on~$I_0$. We can therefore replace~$F_i$ by~$F^*$ in the input mass and in every charge. Lemma~\ref{level} now gives the first coefficient
+\begin{equation}\label{varyK}
+       A_1=\left(L_0\sum_i
+       \frac{\big(\omega_i c_i K(k_i',\alpha_i/(c_i\zeta_i'))\big)^2}
+                  {r_i}\right)^{1/2},
+\end{equation}
+using~$L_0=1$ for Section~\ref{paired}. The input mass dominates the integral of~$G_{\rm in}(X)$ against~$F^*\mu$ or, in the paired case, the integral of~$U(X)$. All subsequent changes start with the reduced input~$F^*$ or its further reductions as before.
+
+\paragraph{The final intervals.}
+At each vertex~$(p,d)$ in Section~\ref{nested} take the maximum of~$pK(h,d/p)$ and
+\begin{equation}\label{varyR}
+        a_p K(h_i^0,\theta_i'/a_p)+b_p K(h,d/b_p)
+                      \qquad(1\le i\le n).
+\end{equation}
+Indeed on the complement of the loss classes use the first term. On~$C_i$ use the split in Proposition~\ref{chain} with~$h_i^0,\theta_i',O_i$, since~$O_i$ contains the indicated outputs from every~$W_t$. The classes are disjoint and prior, so~\eqref{partition} allows a single maximum. Averaging the three bounds as in Proposition~\ref{overlap} includes~\eqref{oneloss} with coefficient one. This proves~\eqref{extended} with the stated replacements.
+
+\subsection{Choosing the later multipliers after observing earlier densities}\label{adapt}
+
+Consider again the three comparisons with~$W_1,W_2,W_3$ as in Section~\ref{nested}, using Section~\ref{sizes} on the first. Fix the price~$\lambda$ we want to prove. In this subsection write~$(p,d)$ for the integrand~$pf-\lambda dg$. Thus a test of this pair in Section~\ref{sizes} uses second coordinate~$\lambda d$. Fix positive fractions~$\eta_1,\eta_2,\eta_3$ of sum one. Choose a list of pairs~$(p_i',d_i')$ with positive coordinates and a common upper bound~$K_*$ for all the tests
+\begin{equation}\label{ends}
+    p_i'K(h,\lambda d_i'/p_i') \quad\text{and}\quad
+    \eqref{varyR}\ \text{at }(p_i',\lambda d_i') .
+\end{equation}
+Let~$F$ be the lower boundary of their convex hull, extended by~$+\infty$ outside its domain. Set
+\[
+                        E_t(p)=\eta_t F(p/\eta_t) .
+\]
+On~$W_t$ a pair determined by the records through the last position meeting~$I_t$, with~$d\ge E_t(p)$, gives
+\begin{equation}\label{allowed}
+   \eta_t\Delta+\int(pf-\lambda dg)\dd\mu
+                             \le \eta_t K_*\cost_{W_t}(f).
+\end{equation}
+Indeed decrease~$d$ to the graph and use the mixture of the neighboring vertices there after dividing both coordinates by~$\eta_t$. Use the loss classes of~\eqref{oneloss} and the prior estimates exactly as in Section~\ref{sizes}.
+
+Keep all the data of the first comparison. For comparisons~$j=2,3$ fix the grids, $M_j=0$, $D_j>0$, all the left prices~$\alpha_i$ and the weights for the input tests. Thus all three coefficients~$A_j$ and the ordinary price~$\gamma$ on~$I_3$ are fixed. On each later piece of level length~$l$, mass~$\omega$ and left price~$\alpha$ before division by the cap, allow any increment~$x\ge0$. Use the linear increments
+\begin{equation}\label{mov}
+      \Delta Q_j=x,\qquad
+      \frac{\Delta S_j}{\lambda}=a+\frac{D_j x^2}{2l\lambda},
+                  \qquad a=\frac{\omega\alpha}{\lambda}.
+\end{equation}
+For~$x>0$ these are the usual formulas with multiplier~$q=x/\omega$. They apply directly also for~$x=0$, where~$L_j$ is constant on the piece. Indeed~$S_j-L_j$ has fixed increment~$\omega\alpha$ and the path profile of~\eqref{profiles} is~$\sqrt{D_j/2}\,Q_j$, giving~\eqref{scalar}. All choices for comparison~$j$ can be made from records through the last position meeting~$I_{j-1}$. These records are known at every position meeting~$I_j$, even for a fractional division.
+
+To describe the final terms write~$p_*>0$, $U_*=1+p_*$, $\bar d=U_*-\gamma/\lambda$. Add~$p_*u-\lambda \bar dv$ to both sides of the comparison. The left side becomes~$U_*(u-\lambda v)$ after moving the ordinary output term~$\gamma v$ to the left. On the right keep~$\Delta$ and start with the pair~$(p_*,\bar d)$. For comparison~$j$ deduct
+\begin{equation}\label{deduct}
+                \big(Q_j(z_j),S_j(z_j)/\lambda\big)
+\end{equation}
+from the pair, where~$z_j$ is its final output density in Step~4 of Proposition~\ref{one}. To check this with variable choices, the transferred term is~$\int g\{S_j(z_j)-L_j(z_j)\}\dd\mu$. Add and subtract~$\int fQ_j(z_j)\dd\mu$. Keep~$\int (gS_j(z_j)-fQ_j(z_j))\dd\mu$ for~\eqref{deduct} and apply Step~5 and~\eqref{scalar} to the remaining terms. The derivative in Step~5 is determined by the current record since the whole list for comparison~$j$ is already known there. The transferred term itself only uses the fixed left prices. No random total is taken outside an integral. The signed term is independent of the reduced input in the later comparisons, as it uses the full~$f,g$ for the path estimate. These arguments also apply to~\eqref{firstbound} and~\eqref{secondbound} when using the joint choice of Section~\ref{paired}. The Young parameters can all be fixed before making these choices.
+
+\paragraph{A recursion for the remaining pairs.}
+For a lower semicontinuous convex function~$B$ finite on a compact interval and infinite outside, define~$\mathcal D_j B$ by starting at~$V=B$. Process the pieces of comparison~$j$ from the highest \emph{level} to the lowest. At each piece replace~$V$ by
+\begin{equation}\label{back}
+ V_{\rm new}(p)=\max\left\{B(p),
+      \inf_{x\ge0}\left(a+\frac{D_j x^2}{2l\lambda}+V(p-x)\right)\right\}.
+\end{equation}
+Use the final function for~$\mathcal D_j B$. Write~$(B\square V)(p)=\inf_{u+v=p}(B(u)+V(v))$ and set
+\begin{equation}\label{late}
+           B_2=E_2\square(\mathcal D_3 E_3),\qquad
+           B_1=E_1\square(\mathcal D_2 B_2).
+\end{equation}
+All the functions produced are lower semicontinuous convex functions with compact interval domains. This follows by compactness in the infima, observing that the maximum in~\eqref{back} preserves the domain of~$B$ by the choice~$x=0$. All finite infima are attained.
+
+\begin{proposition}\label{continuation}
+Suppose for every endpoint of a piece of comparison one, including zero, the pair after the first deduction~\eqref{deduct} satisfies
+\begin{equation}\label{possible}
+                                 d\ge B_1(p).
+\end{equation}
+Then~\eqref{extended} holds with~$V_*=U_*\lambda$ and~$K_*$ as in~\eqref{ends}, under the corresponding subinterval estimates.
+\end{proposition}
+
+\begin{proof}
+A pair above~$V_{\rm new}$ allows the choice of~$x$ in~\eqref{mov} so that after traversing the piece the pair is above~$V$. It is above~$B$ at both ends and therefore also at every intermediate fraction. Applying the recursion in reverse, one can choose \emph{all} the increments for a comparison before knowing its output density. For each successive choice use the pair obtained under full traversal of all preceding pieces.
+
+At the first deduction use~\eqref{late} to assign a pair above~$E_1$ to~$W_1$ and keep a pair above~$\mathcal D_2 B_2$. After the second deduction the retained pair is above~$B_2$. Similarly assign a pair to~$W_2$ and use the rest for comparison three. Its final pair goes to~$W_3$. Every assignment uses only records permitted in~\eqref{allowed}.
+
+For measurability it suffices to make the decisions at the finitely many endpoints. Start with a minimizing decomposition at each endpoint in~\eqref{possible}. For each of these choices fix an increment for every piece of comparison two by~\eqref{back}. At each of the resulting endpoints use a minimizing decomposition for~$B_2$ and fix the increments for comparison three. When a density ends partway through a piece, mix the two endpoint decisions in the proportions of the linear interpolation. Equivalently use independent uniform variables to select the branches with those probabilities, keeping the variables fixed for each application of the path estimate. Given the earlier choices and records, the mean of the selected endpoint pair equals the pair after the actual fractional deduction. Hence the expected sum of the three assigned integrands is exactly the required signed expression, by successive averaging. Use~\eqref{allowed} and sum over~$t$ to count the loss once. All four other coefficients were unchanged, proving the claim.
+\end{proof}
+
+\section{Closing the induction}\label{induction}
+
+Fix~$r=2/(2+b)$. For positive coefficients~$c_i$ give successive intervals~$J_i$ the lengths~$m_i=m c_i^r/S$, where~$S=\sum_i c_i^r$. Since~$1/r=1+b/2$, the coefficient of every charge in the sum below is~$S^{1/r}m^{-1/r}$. Additivity therefore gives
+\begin{equation}\label{length}
+ \sum_i c_i\cost_{J_i}(f;C)=S^{1/r}\cost_I(f;C)\,.
+\end{equation}
+
+Take a finite increasing list of prices~$\lambda_j>0$, starting with~$\lambda_0$, and assign each a positive weight~$\rho_j$. Extend~$\rho$ by linear interpolation in price and constantly past the largest price. The left side of~\eqref{price} is affine and nonincreasing in price, so these operations preserve the estimates.
+
+\paragraph{The finite test.}
+For each listed price~$\lambda$ choose a row of data as in Section~\ref{several}. Write~$\tau_0\in[0,1)$ for the desired fraction of changes in the matching, with~$\tau_0=0$ corresponding to~$h_0=0$. Obtain the coefficients on the right of~\eqref{chainineq} for a single comparison, \eqref{both} for two comparisons or~\eqref{extended} for three comparisons using
+\begin{equation}\label{sub}
+ K(k_1,\alpha)\mapsto(1-\tau_0)^{\ell/2}\rho(\alpha)\,,\quad
+ K(h_0,\alpha)\mapsto\tau_0^{\ell/2}\rho(\alpha)\,,\quad
+ K(h,\alpha)\mapsto\rho(\alpha)\,.
+\end{equation}
+The second replacement is used only if~$\tau_0>0$. In the variant of Section~\ref{sizes} choose~$\tau_i\in(0,1)$ for each piece and take
+\[
+  K(k_i',\alpha)\mapsto(1-\tau_i)^{\ell/2}\rho(\alpha),\qquad
+  K(h_i^0,\alpha)\mapsto\tau_i^{\ell/2}\rho(\alpha).
+\]
+Use these replacements in~\eqref{varyK} and~\eqref{varyR} without a further size factor. For a single comparison take~$c_i$ to be the three resulting coefficients in order, including the maximum on~$R$. For two comparisons denote the coefficients in~\eqref{both} after substitution by~$a_0,a_1,a_2,k_1,k_2$ in that order. Apply~\eqref{length} on~$I_2,R$ inside~$W_1$, then on~$I_0,I_1,W_1$ inside~$I$. This gives
+\begin{equation}\label{combine2}
+          (c_1,c_2,c_3)=(a_0,a_1,k_1+(a_2^r+k_2^r)^{1/r})\,.
+\end{equation}
+For three comparisons, including the choices in Section~\ref{adapt}, write~$a_0,\ldots,a_3$ for the four coefficients on~$I_0,\ldots,I_3$ after substitution and~$k_t$ for the coefficient on~$W_t$. Use
+\begin{equation}\label{combine}
+ \begin{aligned}
+   L_2&=k_2+(a_3^r+k_3^r)^{1/r}\,,\qquad
+   L_1=k_1+(a_2^r+L_2^r)^{1/r}\,,\\
+   (c_1,c_2,c_3)&=(a_0,a_1,L_1)\,.
+ \end{aligned}
+\end{equation}
+Indeed apply~\eqref{length} to~$I_3,R$ inside~$W_2$, then to~$I_2,W_2$ inside~$W_1$ and finally to~$I_0,I_1,W_1$ inside~$I$. This specifies all lengths by first dividing~$I$ and then its successive final intervals in these proportions. Require
+\begin{equation}\label{test}
+ V_*\le U_*\lambda\,,\qquad \sum_i c_i^r < \big(U_*\rho(\lambda)\big)^r\,.
+\end{equation}
+The first two coefficients may instead be obtained by Section~\ref{paired} when~$s\ge2$, or by Section~\ref{lastsingle} for a single comparison. In either case Section~\ref{free} applies to the first comparison. Every price at which a weight is used must be at least~$\lambda_0$. For Lemma~\ref{level} compute~\eqref{levelcost} with~$K(k,\cdot)=\rho(\cdot)$, taking the common size factor outside. The first row uses this rule as well and has~$s=1$,~$\tau_0=p_0=0$, all~$\beta_i=\gamma=\lambda_0$, and~$\min_i\alpha_i>\lambda_0$.
+
+\begin{proposition}\label{closing}
+If these finite tests hold for~$b,\ell>0$, the estimates~\eqref{price} hold at all listed prices with
+\begin{equation*}
+ K(h,\lambda)=C_1h^{\ell/2}\rho(\lambda)\,,
+\end{equation*}
+where~$C_1$ depends only on~$c_0$ and the finite data.
+\end{proposition}
+
+\begin{proof}
+For Section~\ref{sizes} take~$h_i^0=\lfloor\tau_i h\rfloor$, using~$h_i^0/h$ for each~$\tau_i$ in the tests. These sizes belong to~$[1,h-1]$ for all sufficiently large~$h$, and all strict inequalities persist by continuity. For large~$h$ take~$h_0=\lfloor\tau_0h\rfloor$ and~$k_1=h-h_0$. By finiteness and strictness choose~$h_*$ so that whenever~$h>h_*$, the tests still hold on replacing~$\tau_0$ in~\eqref{sub} by~$h_0/h$, and~$h_0\ge1$ whenever~$\tau_0>0$.
+
+\emph{Step 1. Fixed sizes.}
+For fixed~$N,h$, let~$V_{N,h}(\lambda)$ be the smallest nonnegative coefficient in~\eqref{price} for the given system over all intervals and prior events. It is nonincreasing and at most~$N^{b/2}$ by~\eqref{cs}. On intervals shorter than two,~$2^{b/2}$ suffices for all sizes. Every longer interval contains a full position. For~$a\ge\max(1,1/c_0)$ the one-change bound~\eqref{unit} gives~$V_{N,1}(a)\le2^{b/2}$.
+
+For~$h\ge2$ split off a right interval of length~$m/h$ and use the matching in Step~1 of Proposition~\ref{one} with~$f_0=f$,~$h_0=1$,~$\theta=a$ at the last record meeting the left interval. The loss is at most~$V_{N,1}(a)\cost_R(f)$ by restriction to~$C'$. The matched input~$F/a$ is ready on the left. With~$A$ denoting this left interval, we obtain
+\begin{equation*}
+ u-a^h v\le V_{N,h-1}(a^{h-1})\cost_A(f)
+                  + V_{N,1}(a)\cost_R(f)\,.
+\end{equation*}
+For each fixed~$h$ the length ratios are fixed, and each subinterval charge is at most the full charge. Induction therefore bounds~$V_{N,h}(a^h)$ independently of~$N$.
+
+In this fixed-size argument only, use the unweighted first coefficient. To decrease the price, fix~$\lambda\ge\lambda_0$ and scale~$\gamma,\beta_i$ of the first row by~$\lambda/\lambda_0$. Keep~$\theta=1$ and all other data except~$\alpha_i$ unchanged. Formula~\eqref{loss} increases each~$\alpha_i$ by at least the same factor. Write~$d=\min_i\alpha_i/\lambda_0>1$ at the original row. All nonzero right pairs now have price~$\lambda$. With~$V=V_{N,h}$, Proposition~\ref{chain} and~\eqref{length} give
+\begin{equation*}
+ V(\lambda)^r\le
+ \frac{(1-\xi)^r V(d\lambda)^r+(D^{-r/2}+Q_*^r)V(\lambda)^r}{(1+Q_*)^r}\,.
+\end{equation*}
+One may add positive constants to zero coefficients and pass to the limit. The strict test for the first row gives~$(1+Q_*)^r>D^{-r/2}+Q_*^r$. Hence~$V(\lambda)$ is at most a fixed multiple of~$V(d\lambda)$. Iterating up to~$a^h$ bounds~$V_{N,h}(\lambda_0)$ independently of~$N$ for each fixed~$h$.
+
+\emph{Step 2. All sizes.}
+Choose~$C_1$ large enough for~$h\le h_*$ and for intervals shorter than two. Induct on size and, within each size, on length. Use the rounded coefficients from~\eqref{sub} and its variant in the length rule~\eqref{length}, with~\eqref{combine2} for two comparisons or~\eqref{combine} for three. Every call at the current size uses a shorter interval. For each fixed size the finitely many length fractions have a maximum~$z<1$, so we may prove the estimate successively on lengths less than~$2z^{-j}$. With the subinterval estimates available, the applicable comparison bound,~\eqref{length} and~\eqref{test} give
+\begin{equation*}
+ u-\lambda v\le C_1h^{\ell/2}\frac{(\sum_i c_i^r)^{1/r}}{U_*}\cost_I(f)
+       \le C_1h^{\ell/2}\rho(\lambda)\cost_I(f)\,.
+\end{equation*}
+This completes both inductions.
+\end{proof}
+
+\section{The finite calculation}\label{table}
+
+The files \texttt{coefficients.txt} and \texttt{check.py} accompany this note. Run \texttt{python3 check.py} in their directory. The table has 361 rows, one per price. We describe exactly what the integer checks imply.
+
+\paragraph{Reading a row.}
+All entries are integers in units of~$10^{-14}$ except for the unscaled row type, the integers for the squared norms and a final flag in~$\{0,1,2\}$. The first three entries are~$\lambda,\rho(\lambda)$ and the type. The number~$s$ of comparisons equals the type for types one through three. Type four uses three comparisons as in Section~\ref{adapt}. The next ten are
+\begin{equation*}
+ \gamma,\theta,\tau_0,\xi,\zeta,\delta,D_2,D_3,p_0,\beta_0\,.
+\end{equation*}
+This notation for the last two entries applies when~$s=1$, in which case~$D_2=D_3=\delta=\tau_0=0$ and~$\theta=1$. If~$s=2$, replace the entries~$\gamma,D_3$ by~$\Gamma,\gamma$, respectively. Then~$D_2,\gamma,\Gamma>0$,~$\theta=1$, and~$\delta=\tau_0=0$. If~$s=3$, replace the last two entries by~$p_*,0$. Then~$D_2,D_3,p_*>0$ and~$0<\delta,\tau_0<1$. Use~$a_p=1+\delta p$ and~$b_p=(1-\delta)p$ in~\eqref{jointactive}.
+
+\paragraph{First comparison.}
+In Section~\ref{parameters} take~$l=4$,~$(t_0,t_1,t_2,t_3,t_4)=(1,5/6,2/3,1/2,0)$ and set
+\begin{equation*}
+ r_0=\frac{\xi}{1+\zeta}\,,\qquad \sigma_0=\frac{1-\zeta}{1+\zeta}\,,\qquad
+ d_j=\frac{2r_0t_j}{1+\sigma_0t_j^2}\,,\qquad
+ e_j=\frac{1-\sigma_0t_j^2}{1+\sigma_0t_j^2}\,.
+\end{equation*}
+These numbers are rational with~$e_j^2=1-D_1d_j^2$,~$D_1=(1-\zeta^2)/\xi^2$. For~$P=24$, set~$x_i=\xi+(1-\xi)(i/P)^2$ in~\eqref{grid}. The interval of slope~$(x_i^2-\xi^2)/2$,~$i\ge1$, has mass
+\begin{equation}\label{weights}
+ (x_i^2-\xi^2)\left(\frac1{x_{i-1}+x_i}-\frac1{x_i+x_{i+1}}\right)
+\end{equation}
+under~$\dd G$, with the second fraction omitted for~$i=P$. Indeed the adjacent lines meet at~$2/(x_{i-1}+x_i)$ in order from~$i=P$ down to~$i=1$.
+
+Subdivide the interval of largest slope into five pieces. For~$j=0,1,2,3$ give the first four, in turn, masses~$(T_j-T_{j-1})/q_{1,j+1}$ with~$T_{-1}=0$. The integer check verifies that they leave positive mass for the fifth. For flags zero and one the first four use~$\epsilon_{j+1}=e_j$ in~\eqref{loss} and all remaining pieces use~$\epsilon_i=1$. For flag two this recipe supplies only the masses.
+
+There are now 28 pieces. In the table and the check they are read in reverse order, starting at the smallest positive slope and ending at the first piece of the largest slope.
+
+\paragraph{Later comparisons.}
+For~$s\ge2$ take~$\xi=0$ in all later comparisons, use the same grid rule and~\eqref{weights} without subdivision, and take~$D_j$ from the table. Use~$\epsilon_i=\theta_j=1$ throughout these comparisons. Append their pieces to the first list, comparison~$2$ followed by comparison~$3$ when present, each in order from the smallest to the largest positive slope.
+
+\paragraph{The multipliers and prices for types one through three.}
+Let~$n=28+24(s-1)$ and use a single index for these~$n$ pieces. The next~$n$ entries in the row give the multipliers~$q_i$. Write~$m_i=\omega_i q_i$.
+
+For~$s=1$ set~$d_0'=p_0\beta_0$,~$p_0'=p_0$, and accumulate
+\begin{equation*}
+ p_i'=p_{i-1}'+m_i,\qquad d_i'=d_{i-1}'+m_i\beta_i\,.
+\end{equation*}
+The next~$n-1$ entries give~$d_i'/p_i'$ for~$1\le i<n$, determining the individual~$\beta_i$ by subtraction. Choose the last~$\beta_n$ from~$d_n'=U_*\lambda-\gamma$, giving~$V_*=U_*\lambda$ exactly. Use the pairs~$(p_i',d_i')$, including the initial pair. These are precisely the pairs in~\eqref{joint} by the reverse order.
+
+For~$s=2$ use Section~\ref{two}. Apply the preceding accumulation separately on the two lists of lengths~$28$ and~$24$, using the initial pair~$(p_0,p_0\beta_0)$ for the first and zero for the second. Read~$27$ and then~$23$ successive ratios~$d_i'/p_i'$ as above. Write~$P_1,P_2$ for the final first coordinates. Take the final second coordinates to be
+\begin{equation*}
+             (1+P_1)\lambda-\Gamma\,,\qquad P_2\lambda+\Gamma-\gamma\,.
+\end{equation*}
+These choices give~$V_*=U_*\lambda$. Use all the pairs of each list, including its initial pair, to compute the corresponding~$K_j'$.
+
+For~$s=3$ use Section~\ref{nested}, with
+\begin{equation*}
+ \eta_1=97/250,\qquad \eta_2=291/500,\qquad \eta_3=3/100,\qquad
+ d_*=(1+p_*)\lambda-\gamma\,.
+\end{equation*}
+The next~$28$ entries are~$f_{i1}$ for~$i\le28$ and the following~$52$ are~$f_{i2}$ for~$i\le52$. Set the remaining fractions in these two lists to zero, and set~$f_{i3}=1-f_{i1}-f_{i2}$. The next three lists give the slopes~$b_{it}$ in order of increasing~$i$, for~$t=1,2,3$, with lengths~$28,52,76$, respectively. Slopes for zero masses are immaterial. Use the three graphs for~$K_*$ and the averaged prices in~\eqref{assign} for~\eqref{loss}. Again~$V_*=U_*\lambda$ exactly.
+
+\paragraph{Weights for all comparisons.}
+For each comparison in order read a list of the~$c_i$ in the usual units, then a list of unscaled positive integers~$n_i$. On 172 rows the flag is zero. There use the following rule with~$r_i=n_i$ for all comparisons. The same applies to a third comparison on the other rows. Each list has~$28$ entries in the first comparison and~$24$ in each later comparison. The entries in each list are in decreasing level order. Thus the index sets in~\eqref{leveltest} correspond to final segments of these lists.
+
+Set~$R_0=10^{16}$. On each such segment take~$m_i=\lfloor R_0\omega_i c_i\rfloor>0$ and initial demand~$D=\sum_i\lceil R_0\omega_i\rceil$. It suffices to attain at least this demand with masses~$m_i v_i$. Process the indices in increasing order of~$r_i/m_i$. If demand has been met, set all remaining weights to zero. Otherwise let~$k$ be the next index and~$B=\sum_i\lfloor m_i^2/r_i\rfloor$ over all remaining indices including~$k$.
+\begin{itemize}
+\item If~$D m_k>r_k B$, take~$v_k=1$, subtract~$m_k$ from~$D$ and charge~$r_k$.
+\item Otherwise take~$B'=\sum_i m_i^2/r_i$ over the remaining indices. Set~$v_i=Dm_i/(r_i B')$ there. These weights are at most one by the ordering and~$B'\ge B>0$. They meet the demand exactly and the sum of~$r_i v_i^2$ is~$D^2/B'$. Charge~$\lceil D^2/B\rceil$.
+\end{itemize}
+The check verifies that every segment meets its demand. Taking~$L_0$ to be the maximum total charge gives~\eqref{leveltest}. To bound~\eqref{levelcost} for~$K(k,\cdot)=\rho(\cdot)$ take
+\[
+ p_i=\lceil R_0\omega_i c_i\rho(\alpha_i/c_i)\rceil,\qquad
+ J=\sum_i\lceil p_i^2/r_i\rceil .
+\]
+Use~$(1+\lfloor\sqrt{L_0 J}\rfloor)/R_0$ as an upper bound.
+
+\paragraph{Joint choice on two intervals.}
+There are 55 rows with flag one and 134 with flag two. Use Section~\ref{paired} on the first two comparisons when~$s\ge2$ or Section~\ref{lastsingle} for a single comparison. In these lists take~$T=10^{17}$ and~$r_i=n_i/T$. Thus the same coefficient formula using the raw integers~$n_i$ takes~$L_0=T$. For verifying~\eqref{pairedtest} or~\eqref{singletest} use the lower masses~$m_i=\lfloor T\omega_i c_i\rfloor>0$ in integer units, reserving the original masses for the upper bounds on coefficients. Read each list in order of increasing level.
+
+For flag two read additional integers after the level weights, before the final size lists if present and before the final flag. These are the 28 lengths~$h_i'$ of Section~\ref{free} and the first four~$\epsilon_i$, each list in increasing level order in units of~$10^{-14}$. The remaining~$\epsilon_i$ equal one, so only five lines occur in~$M_1$. Use~\eqref{loss} with~$G'_i=\omega_i/h_i'$ for the first comparison. For~$s=1$ the two further integers after these lists give~$m,r'$ in units of~$10^{-14},10^{-17}$, respectively. All rows with flag one have~$s\ge2$.
+
+For each prefix of the first list, construct weights of total squared cost at most~$T$ with the raw integers~$n_i$. At each step let~$B$ be the remaining allowance, initially~$T$. Take the next index~$k$ in increasing order of~$n_i/m_i$. Write~$V=\sum_i\lfloor m_i^2/n_i\rfloor$ over all remaining indices of the prefix. If~$Bm_k^2\le n_k^2 V$, take
+\[
+ V'=\sum_i m_i^2/n_i,\qquad v_i=\sqrt{B/V'}\,m_i/n_i
+\]
+on the remaining indices. By the ordering~$v_i\le1$. Their cost is~$B$ and they contribute at least~$\lfloor\sqrt{BV}\rfloor$ in mass, finishing this prefix. Otherwise set~$v_k=1$, subtract~$n_k$ from~$B$, check~$B\ge0$ and add~$m_k$ to the mass. Take the total lower mass divided by~$T$ for~$U_m$ on a prefix of length~$m$.
+
+For flag one, up to the last knot of this list, which is at most~$1/\xi$, we have~$M_1(x)=\xi^2 x/2$ by~\eqref{grid}. For flag two the check verifies nonnegative intercepts and that the first line of~$M_1$ is lowest at the last knot. Its intercept is zero, so it is lowest throughout the list. For the rest of the half-line keep~$U$ constant and test with each of the five lines defining~$M_1$. For the second list, it suffices to check~\eqref{pairedtest} at the ends of its pieces since both sides interpolate linearly in~$\dd G_2$ mass. At a prefix of this list replace~$T G_2$ by the upper bound~$\sum_i\lceil T\omega_i\rceil$ over that prefix. For each of its terms in~$2T\Phi$ use
+\[
+    \max_{0\le z\le1}\{2m_i z-x n_i z^2\}\ \ge\
+    \begin{cases}
+       2m_i-x n_i & 0\le x\le m_i/n_i,\\
+       \lfloor m_i^2/n_i\rfloor/x & x\ge m_i/n_i .
+    \end{cases}
+\]
+On each interval between successive ratios intersected with each piece for~$U+M_1$, the test after clearing denominators is~$a+b'x+c/x\ge0$ with~$c\ge0$. Use the sign of~$b'-c/x^2$ to check an endpoint if the function is monotone. At zero~$c=0$, and on a decreasing unbounded interval the condition is~$b'=0,\ a\ge0$. For an interior minimum with~$b'>0$ test~$a\ge0$ or~$a^2\le4b'c$. Both formulas at every finite positive breakpoint are valid lower bounds. This verifies~\eqref{pairedtest} on the whole quadrant.
+
+For~\eqref{singletest} take a second list of one piece of mass one, with~$m_1=Tm$ and~$n_1=Tr'$. Its only nonempty prefix tests exactly the required maximum against the target one. The middle term in the sum of powers in~\eqref{test} is then
+\[
+           \left(\frac{m^2\rho(\gamma/m)^2}{D_1r'}\right)^{r/2}.
+\]
+
+\paragraph{Final lists for three comparisons.}
+For every triple row, after the preceding data and immediately before the final flag, read 28 ratios~$u_i$ followed by 28 size fractions~$\tau_i$, both in increasing level order in units of~$10^{-14}$. Use Section~\ref{sizes} on the first comparison. For flags zero and one the lengths on the input side are those of the original grid after subdivision. For flag two they are the listed lengths~$h_i'$. Replace~\eqref{loss} for this comparison by~\eqref{twoloss}, using the same~$\epsilon_i$ as specified above. The level weights and interpolation use the input lengths. Use~\eqref{varyK} for the first coefficient.
+
+For the maximum on the right, at each vertex retain also the extra test~\eqref{jointactive} with~$\theta,\tau_0$ from the beginning of the row. For the other choices bound the first term of~\eqref{varyR} from above after the size substitution. Round~$a_p$ up and~$\theta_i'$ down, and round their price ratio~$\theta_i'/a_p$ computed with those values down, in units of~$10^{-14}$. Check that the price is at least~$\lambda_0$. Interpolate~$\rho$ at that price and round it up in the same units. This bounds the required factor by monotonicity of~$\rho$. Round the size power up in units of~$10^{-16}$ as below.
+
+\paragraph{Type four.}
+Use Section~\ref{adapt}. As there, the second coordinate is divided by~$\lambda$. Take~$p_*$ in column 12, let~$S=1+p_*-\gamma/\lambda$ and put~$S_c=S-10^{-6}$. The first multipliers~$q_i$ are in columns 14 through 41, in decreasing level order. Next read~$\eta_1,\eta_2,\eta_3$, then 76 positive values~$a_i$. The first 28 of these are in increasing level order for comparison one, then 24 each in decreasing level order for comparisons two and three. From column 121 on use exactly the same data layout as for type three starting with its level weights.
+
+For comparison one put~$\alpha_i=\lambda a_i/(\theta\omega_i)$. Form the 29 pairs in~\eqref{possible} starting with~$(p_*,S)$ and successively deducting
+\[
+  \left(\omega_i q_i,\
+    a_i+\frac{\theta D_1\omega_i^2q_i^2}
+                   {2\lambda\epsilon_i^2(z_i-z_{i-1})}\right)
+\]
+in increasing level order by~\eqref{twoloss}. For the later comparisons take~$\alpha_i=\lambda a_i/\omega_i$. The lengths~$l_i$ in~\eqref{back} are the grid lengths given by the masses divided by the slopes in~\eqref{grid}. All these~$\alpha_i$ precede division by the caps and, in the first comparison, by~$\zeta_i'$.
+
+For the points defining~$F$ in Section~\ref{adapt} put~$K_0=p_*\rho(\lambda S/p_*)$. For every listed price~$\lambda_j<\lambda S_c/p_*$ use
+\[
+           p_j'=K_0/\rho(\lambda_j),\qquad
+           d_j'=p_j'\lambda_j/\lambda.
+\]
+Append~$(p_*,S_c)$. Take the maximum in~\eqref{ends} at all these points with the same size substitutions and extra test as for type three. The value~$K_0$ specifies the points only. The coefficient on~$W_t$ is~$\eta_t$ times the computed maximum.
+
+\paragraph{Verifying the recursion.}
+Write~$B^*(\beta)=\sup_p(\beta p-B(p))$. Then~$F^*$ in this calculation is the maximum of the lines~$\beta p_j'-d_j'$, and~$E_t^*=\eta_t F^*$. The two infimal convolutions in~\eqref{late} become sums. The conjugate update in~\eqref{back} gives the largest lower semicontinuous convex minorant of
+\begin{equation}\label{dual}
+      \min\big\{B^*(\beta),\,V^*(\beta)+c(\beta_+)^2-a\big\},
+                 \qquad c=\frac{\lambda l}{2D_j}\,.
+\end{equation}
+Indeed conjugating this minimum gives the maximum in~\eqref{back}. Use the biconjugate identity. A lower bound on~$B_1^*$ thus suffices for~\eqref{possible}.
+
+Here are the details on the entire real line. Use~$R_0=10^{16}$. The routine \texttt{continuation} obtains the corners of~$F^*$ by the lower hull of the points defining~$F$, checking that the corners are in~$(0,6)$ and that the first and last slopes are~$p_{\min}=\min p_j'$ and~$p_*$. Use the grid on~$[0,6]$ of all multiples of~$1/32$, the point~$1/128$ and the corner positions rounded down in units of~$1/R_0$. Write the consecutive grid points as~$b_i/R_0$.
+
+First consider an exact calculation. Replace~$F^*$ on this grid by its linear interpolant, retaining the original affine extensions. This is above~$F^*$ by at most~$p_*/R_0$. Indeed on each grid interval every interior slope change is within~$1/R_0$ of its left end. Each change contributes at most its size divided by~$R_0$ in interpolation error, and their sum is at most~$p_*$. All updates are monotone, and adding a constant to the entering function adds the same constant to the result. Hence the three copies weighted by~$\eta_t$ in~\eqref{late} introduce total error at most~$p_*/R_0$.
+
+Lower~$(\beta_+)^2$ to the maximum of zero and its tangents at~$(k+1/2)/32$ for~$0\le k<192$. This is affine on every grid interval and on both exterior rays. At every update~\eqref{dual} use the lower convex hull of its grid ordinates. Clip the slopes of this hull from above at~$L=p_*\sum_{t=j}^3\eta_t$ by replacing its ordinates~$Y_i$ in order by
+\[
+   H_0=Y_0,\qquad
+   H_{i+1}=\min\{Y_{i+1},\,H_i+L(b_{i+1}-b_i)/R_0\}.
+\]
+Extend the resulting interpolant with slopes~$L_-=p_{\min}\sum_{t=j}^3\eta_t$ on the left and~$L$ on the right. This gives a convex minorant on the whole line. Indeed both alternatives have left exterior slope~$L_-$, so the line of that slope through the leftmost minimum bounds both from below by convexity. The hull starts with slope at least~$L_-$ and clipping above retains increasing slopes. The minimum in~\eqref{dual} with the tangent replacement dominates the chords of its grid ordinates since the alternatives are affine on each interval. To the right of six their slopes are at least~$L$. Thus the extension through the clipped value at six is admissible. This reasoning applies inductively with addition of the slopes in~\eqref{late}.
+
+Store support values in units of~$1/R_0$, starting with the floors of~$R_0 F^*(b_i/R_0)$. Round down each multiplication by~$\eta_t$ before addition. At~$b_i/R_0$ the tangent approximation in units of~$1/(4096R_0)$ is
+\[
+     \max(0,128 k b_i-k^2 R_0),\qquad k=2\lfloor32 b_i/R_0\rfloor+1.
+\]
+At six the two adjacent tangents agree. Multiply by~$c$, rounding down to support units, and subtract~$R_0a$, an integer. The lower hull of the new minimum ordinates is computed exactly before flooring its values on the grid. The clipping recursion also floors the allowed increment. All these operations are monotone in the entering ordinates. Thus the integers stay below the exact calculation on the grid even if the rounded interpolants lose convexity.
+
+For each of the 29 pairs~$(p,d)$ verify~$p_{\min}\le p\le p_*$ and, writing~$v_i$ for the final integer ordinates, check
+\[
+          R_0\lfloor R_0d-p_*\rfloor
+                      \ge b_i\lceil R_0 p\rceil-R_0v_i
+                                      \qquad\text{for all }i.
+\]
+This covers the interpolation error and suffices between the grid points by linearity in the exact calculation. The exterior rays follow by the bounds on~$p$. Conjugating proves~\eqref{possible}. The data for this test are independent of~$\ell$.
+
+\paragraph{Integer bounds.}
+The check verifies the stated signs, the order of the~$T_j$, the price constraints including those of the first row, and~\eqref{test} with~$b=3/4$,~$\ell=\ellstar$. It uses rational arithmetic except when taking powers. With~$R_0=10^{16}$, for a nonnegative rational~$z$ and positive integers~$a,b'$ it finds an integer~$x$ and checks by powers that
+\begin{equation*}
+ x^{b'}\le\lfloor R_0^{b'} z^a\rfloor<(x+1)^{b'}\,.
+\end{equation*}
+Thus~$x/R_0$ and~$(x+1)/R_0$ bound~$z^{a/b'}$ from below and above. For each middle term the check takes the~$r/2$ power of the squared coefficient. It rounds costs upward and the right side of the strict inequality in~\eqref{test} downward. In~\eqref{combine2} and~\eqref{combine} all intermediate sums and powers are nondecreasing in the nonnegative coefficients, so rounding each upward preserves the upper bound.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+There are 110 rows with one comparison, 37 with two and 214 with three. Of the latter, 102 use Section~\ref{adapt}. The check gives~$\sum_i c_i^r\le(1-2\cdot10^{-6})(U_*\rho(\lambda))^r$ on every row. By continuity and finiteness the strict inequalities persist at some smaller~$\ell$. Apply Proposition~\ref{closing} at the first price with~$C=\Omega$ and~$f=\one_U$. The upper bound in~\eqref{cs} gives~\eqref{goal}.
+\end{proof}
+
+\section{Passage times}\label{application}
+
+We state the inputs to this application separately. They are the ones used in~\cite[\S5.1]{R}, with the construction of~\cite[\S4]{B} based on~\cite{S,D}. Normalize the time constant to one and put
+\begin{equation*}
+ Q(n)=\ps{\tau(0,ne)-n}\,,\qquad
+ R(n)=\max_{1\le u\le n}(n/u)^\eta Q(u)\,,\qquad \eta=1/400\,,
+\end{equation*}
+where~$\ps X=\inf\{b>0:\mathbb E\exp(|X|/b)\le2\}$. In this section a record is a distance~$n$ with~$R(n)=Q(n)$. We use the following assertions.
+
+\begin{enumerate}
+\item From any sequence of records tending to infinity one can extract a subsequence giving a directed limit with axial excess cost~$Z_T$. For each fixed~$T\ge1$,
+\begin{equation*}
+ R(Tn)/R(n)\longrightarrow A(T)\,,\qquad
+ \ps{Z_T}\le A(T)\,,\qquad A(T)\ge T^\eta\,.
+\end{equation*}
+\item For every such limit and large~$T$, the cut construction gives the data of Section~\ref{count} with~$c_0$ bounded below uniformly. There are ready inputs~$U$ of mass bounded below uniformly, with~$|Z_T|\le C A(T)$, and
+\begin{equation}\label{data}
+ N\ge T/K_T\,,\qquad H\le K_T T A(T)\,,\qquad
+ \sum_{j=1}^N B_j(\one_U)\le K_T A(T)^2\,,
+\end{equation}
+where~$K_T=C(\log(2+T))^C$ is uniform over the limits. Each size-$h$ prescription lowers the optimum by at least~$ch$. The output measure is dominated by the augmented law.
+\item We have~$Q(n)/n^\eta\to\infty$, and at bounded multiples of a record tending to infinity~$a(n)\asymp R(n)$, with constants allowed to depend on that bound. These comparisons use~\cite[Theorem A]{S} and~\cite[Lemma 10.1]{P} as in~\cite[\S5.1]{R}.
+\end{enumerate}
+
+For clarity, the records in the count at a cut are the marker slot, its spatial label and the physical past through the slot, including the auxiliary variables. The marker determines the earlier markers. A later change preserves this information. An earlier prescription acts on the eligible prefixes by a measure-preserving injection, which gives~\eqref{transport} also for the subcollections used here. The last inequality of~\eqref{data} uses the conditional collision estimate of~\cite[\S3]{D}, summed over the deterministic slots as in~\cite[\S4]{B}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take~$h=\lceil C_2 A(T)\rceil$ in~\eqref{goal}. The saving on the optimum and the exponential tail of~$Z_T$ make the first term at most half the mass of~$U$ for a sufficiently large fixed~$C_2$. Squaring and using~\eqref{data} gives
+\begin{equation*}
+ T^b\le C(\log(2+T))^C A(T)^{\ell+3}\,,\qquad
+ \beta=\frac{b}{\ell+3}>\frac{3/4}{\ellstar+3}=\frac{25}{447}\,.
+\end{equation*}
+In particular~$A(T)\ge T^\beta/K'_T$ with~$K'_T$ a fixed power of the logarithm times a constant. For every fixed sufficiently large~$T$ we obtain
+\begin{equation}\label{record}
+ R(Tn)\ge T^\beta R(n)/(2K'_T)
+\end{equation}
+at all sufficiently large records. Otherwise a contradicting sequence would have a subsequence as in input~1.
+
+Fix~$T_0$ for which the gain in~\eqref{record} exceeds~$T_0^\eta$. For any sufficiently large~$n$, a maximizer~$u$ defining~$R(n)$ is a record tending to infinity by input~3. If~$n\ge T_0u$, the gain at~$u$ yields~$R(n)>(n/u)^\eta R(u)=R(n)$. Thus~$n/u<T_0$, and input~3 gives~$a(n)\asymp R(n)$.
+
+Choose~$\thresh<\beta'<\beta$ and fix~$T$ so large that~$T^\beta/(2K'_T)\ge T_0^\eta T^{\beta'}$. For all sufficiently large~$n$,
+\begin{equation*}
+ R(Tn)\ge R(Tu)\ge T_0^\eta T^{\beta'}R(u)\ge T^{\beta'}R(n)\,.
+\end{equation*}
+Iterate and use monotonicity of~$R$ between successive powers of~$T$. The comparison of~$a$ with~$R$ proves the assertion.
+\end{proof}
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{B} \emph{Collisions at a cut and lower bounds for fluctuations in first-passage percolation}. Companion manuscript, version~1.
+\bibitem{D} \emph{Where two trips cross a plane}. Companion manuscript, version~1.
+\bibitem{G} \emph{How a count of path changes gives the lower power} and the accompanying growth estimate. FPP-3d project notes, \texttt{lean/docs/Lower22.md} and \texttt{lean/docs/Growth.md}.
+\bibitem{P} \emph{Uniform growth of fluctuations in three-dimensional first-passage percolation}. Companion manuscript, version~1.
+\bibitem{R} \emph{Counting changes along a geodesic by reusing the last interval}. Companion manuscript, version~1.
+\bibitem{S} \emph{Local changes in directed limits of first-passage percolation}. Companion manuscript, version~1.
+\end{thebibliography}
+\noindent All references use FPP-3d revision \texttt{a3c2abccb6ee8fd1e7a901f3be78a3f241480838}.
+\endgroup
+\end{document}

@@ -1,0 +1,1112 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor,enumitem,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=Fit,
+ pdftitle={Fluctuations of an average over velocities}}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Fluctuations of an average over velocities}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\usepackage{booktabs}
+\allowdisplaybreaks[1]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Fluctuations of an average over velocities\par}
+  \vspace{5pt}
+  {\small Research note \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cRr}{\mathcal R}
+\newcommand{\Haus}{\dim_{\mathrm H}}
+\newcommand{\Pack}{\dim_{\mathrm P}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\begin{abstract}
+Predict the cost of a long trip by averaging over a set of
+velocities. We treat an interval of dimensions where the
+variance diverges but the pressure vanishes at small tilt.
+The prediction satisfies a central limit theorem. On the
+scale of its variance, the rate function for negative
+deviations is quadratic up to the pressure threshold and
+linear thereafter. The proof compares paths after clipping
+their positions to growing disks. Concavity of the radius
+gives a kinetic saving. On the last part of the trip,
+the variance of the conditional predictions can then be
+compared with that of a new trip from a point. The results
+are conditional on the estimates for directed limits.
+\end{abstract}
+
+\section{Predictions of diverging variance}
+
+Use the hypotheses and notation of \emph{Averaging predictions
+over directions}, called \emph{Directions}. Let $D$ be one of
+the directed laws for the smooth isotropic Gaussian length
+model in dimension three. Put
+\[
+  Z_t=D_{0,t}(0,0),\qquad q(t)^2=\Var Z_t,\qquad
+  W(t)=\sqrt{t q(t)},\qquad r(t)=W(t)/t .
+\]
+For an ordinary stationary height $H$ of zero slope, anchored
+at zero and independent of $D$, set
+\begin{equation}\label{prediction}
+ M_T(v)=\E_H \inf_y\left(D_{0,T}(0,y)+H(y)-v\cdot y\right)
+                                   +T |v|^2/2,
+ \quad M_T=\int M_T(v)\dd\mu(v),\quad V_T=\Var M_T .
+\end{equation}
+Only $H$ is averaged in $\E_H$. We take $\mu$ a probability
+with compact support in $\R^2$. The prediction is a
+continuous martingale from zero. Assume that for some $d>0$
+\begin{equation}\label{regular}
+   c b^d\le \mu(B(v,b))\le C b^d\qquad
+                      (v\in\supp\mu,\ 0<b\le1).
+\end{equation}
+For a Borel set $A$ of mass $m_A=\mu(A)>0$ let $v_A$
+be its mean velocity, and put
+\[
+ I_A=\frac12\int_A |v-v_A|^2\dd\mu(v),\qquad
+ p(\theta)=\lim_{T\to\infty}T^{-1}\log\E e^{-\theta Z_T}.
+\]
+Define the threshold
+\[
+ \theta_*=\sup\{\theta>0:p(\theta m_A)\le\theta I_A
+                                    \text{ for every } A\}.
+\]
+\emph{Directions} computes the pressure of $-M_T$ and gives
+a test for bounded variance. Here we consider an intermediate
+case between a single velocity and averaging over a disk.
+
+\begin{main}\label{gaussian}
+Suppose $q(T)=T^{k+o(1)}$ as $T\to\infty$ and
+\begin{equation}\label{range}
+          \frac{2k}{1-k}<d<\frac{4k}{1-k}.
+\end{equation}
+Then $0<\theta_*<\infty$ and
+\[
+     V_T=T^{\gamma+o(1)},\qquad
+     \gamma=2k-d(1-k)/2>0,\qquad
+     \frac{M_T}{\sqrt{V_T}}\ \Longrightarrow\ N(0,1).
+\]
+For $0<\theta<\theta_*$ and $x>0$,
+\begin{align}
+  \lim_{T\to\infty}V_T^{-1}\log\E e^{-\theta M_T}
+                            &=\theta^2/2, \label{mgf}\\
+  \lim_{T\to\infty}-V_T^{-1}\log\PP(M_T<-x V_T)
+      &=\begin{cases}
+           x^2/2, & x\le\theta_*,\\
+           \theta_* x-\theta_*^2/2, & x\ge\theta_* .
+         \end{cases}\label{ldp}
+\end{align}
+\end{main}
+
+For example uniform measure on a circle works if $k>1/5$.
+In that case $\gamma=(5k-1)/2$. The linear part of
+\eqref{ldp} is achieved by adding a rare initial trip shared
+by a suitable set of velocities. The trip has duration of
+order $V_T$, which is short compared to $T$.
+
+We also give a bound for laws without a known growth exponent.
+For the individual law write
+\[
+     k_+=\limsup_{T\to\infty}\frac{\log q(T)}{\log T}.
+\]
+
+\begin{main}\label{general}
+Suppose \eqref{regular} holds with $d>2k_+/(1-k_+)$.
+Then $0<\theta_*<\infty$. For each $0<\theta<\theta_*$ and
+all large $T$,
+\begin{equation}\label{poly}
+   c_\theta\frac{V_T}{\log T}\le \log\E e^{-\theta M_T}
+                            \le C_\theta V_T(\log T)^{C_\theta}.
+\end{equation}
+In particular
+\begin{equation}\label{exponent}
+ \limsup_{T\to\infty}\frac{\log\log\E e^{-\theta M_T}}{\log T}
+                    =\max(0,2k_+-d(1-k_+)/2).
+\end{equation}
+\end{main}
+
+The energy estimate in \emph{Directions} already gives the
+right side of \eqref{exponent} for growth of the variance.
+The new step is to bound the exponential moment at a fixed
+tilt even after the variance diverges.
+By the extremal law assertions in \emph{Pulses}, the
+upper growth index $\kappa_+$ of the original model is the
+greatest $k_+$ in this family. If
+$2\kappa_+/(1-\kappa_+)<d<4\kappa_+/(1-\kappa_+)$, a
+common value of \eqref{exponent} over the family would imply
+$\kappa_-=\kappa_+$ by testing both extremal laws. We do
+not show such constancy.
+
+\section{Inputs and a penalty at the initial cut}
+
+We give the proof under the hypotheses of
+Theorem~\ref{general} except when imposing \eqref{range}
+and the growth exponent for the sharper results.
+Constants can depend on $D,\mu$ and on a fixed upper
+bound $\theta<\theta_*$ for the tilts in the proof.
+We use positive association, independent time layers,
+independence of actions on regions at positive separation
+and the affine frame symmetry. For a trip from $(s,x)$ to
+$(t,y)$ the correction is its cost minus the kinetic cost
+$|x-y|^2/(2(t-s))$. On subtracting a common affine function
+of time from all spatial positions the field of corrections
+has unchanged law.
+
+By \emph{Directions}, Sections~1--2, and \emph{Hills},
+Section~2,
+\begin{align}
+ c(t/s)^\sigma\le q(t)/q(s)&\le C(t/s)^\rho
+      \qquad(0<s\le t),\qquad 0<\sigma\le\rho<1/3,
+                                                  \label{power}\\
+ p(1/q(t))&\asymp 1/t.                            \label{pressure}
+\end{align}
+The pressure $p$ is differentiable and strictly convex,
+$p(0)=p'(0+)=0$, with $p(u)/u\to\infty$ at infinity.
+In particular, for some $\alpha>0$,
+\begin{equation}\label{small}
+    q(t)\min(1,r(t)^d)\le C\min(t^\alpha,t^{-\alpha})
+                                     \qquad(t>0)
+\end{equation}
+using the hypothesis on $k_+$. For all sufficiently small
+$u>0$ we also have $p(u)\le C u^{1+2/d+\alpha}$ after
+decreasing $\alpha$. Indeed take $q(t)=1/u$ and use
+$q(t)\le t^{k_++\eps}$ for large $t$, with $\eps$ small.
+On any positive mass set $I_A\ge c m_A^{1+2/d}$ by
+\eqref{regular}, since a small ball about $v_A$ of radius
+$c m_A^{1/d}$ can hold at most $m_A/2$. This gives
+$0<\theta_*<\infty$, using also the whole set to bound
+$\theta_*$ above.
+
+Write $P_\mu(b)=(\mu\otimes\mu)\{|v-w|\le b\}$.
+For fixed $K\ge2$,
+\begin{equation}\label{variance}
+     V_T\asymp\sum_{j\ge0} q(T/K^j)^2 P_\mu(r(T/K^j)).
+\end{equation}
+This follows from the covariance bounds in
+\emph{Directions}, Sections~2 and~4. Indeed the assertion
+there for $K=2$ applies with any fixed constant in front
+of $r$, and changing to powers of $K$ costs a bounded
+factor by \eqref{power}. For later use, the covariance
+kernel $C_T(v,w)=\E M_T(v)M_T(w)$ satisfies
+\begin{equation}\label{covtail}
+ 0\le C_T(v,w)\le C\sum_{j\ge0} q(t_j)^2
+    \exp\left(-c (|v-w|/r(t_j))^\delta\right),\qquad t_j=T/2^j,
+\end{equation}
+with $\delta>0$. This is the sum over orthogonal
+martingale increments in the same argument. In particular
+\eqref{variance} gives the stated growth of $V_T$ in
+Theorem~\ref{gaussian} and the right side of
+\eqref{exponent} for upper growth of $V_T$.
+
+Fix $\theta<\theta_*$ positive. We will use a small
+$\epsilon\in(0,1/4)$ and a number $\theta'\in(\theta,\theta_*)$
+such that
+\begin{equation}\label{margin}
+          p(\theta' m_A)\le(1-2\epsilon)\theta' I_A
+                                  \qquad\text{for all } A.
+\end{equation}
+This holds uniformly at small $m_A$ by the bounds just
+proved. At masses bounded away from zero use a slightly
+larger tilt below $\theta_*$ and strict increase of $p(u)/u$.
+For $z>0$ define
+\[
+  \Phi_z(v)=\inf_x\left\{D_{0,z}(0,x)-v\cdot x+\tfrac12 z|v|^2
+                           -\epsilon\,\frac{|x-zv|^2}{z}\right\},
+                   \qquad \Phi_z=\int\Phi_z(v)\dd\mu(v).
+\]
+
+\begin{lemma}\label{initial}
+One has $\log\E e^{-\theta'\Phi_z}=o(z)$ as $z\to\infty$.
+Consequently if an event $B$ has probability at most
+$C e^{-b z}$ with $b>0$, then, uniformly for $0\le s\le\theta$,
+\begin{equation}\label{holder}
+              \E[e^{-s\Phi_z}\ind_B]\le C' e^{-b' z}
+\end{equation}
+for some $b'>0$. Also
+$\norm{\Phi_z}_{\psi_1}\le C q(z)$, where $\|\cdot\|_{\psi_1}$
+is the exponential norm.
+\end{lemma}
+
+\begin{proof}
+The same proof as for the finite-time partition formula in
+\emph{Directions}, Section~5, applies. We describe the changes.
+For an individual velocity in its affine frame, the
+minimization uses the correction plus $(1/2-\epsilon)|x|^2/z$.
+By the unbounded window estimate of \emph{Hills}, Section~2,
+in units of time $z/n$, length $W(z/n)$ and cost $q(z/n)$,
+\begin{equation}\label{one}
+    \PP\big(|\Phi_z(v)|>C n q(z/n)\big)\le C e^{-n}
+                                          \qquad(n\ge1).
+\end{equation}
+Indeed in these units the corrections are bounded by
+$C n\log(2+|x|/n)$ at the stated probability, absorbed by
+the remaining quadratic cost and a constant times $n$.
+This gives the exponential norm bound by \eqref{power}
+and averaging. Taking $n\ge z\ge1$ in \eqref{one}
+bounds the exponential moment at every fixed tilt by
+an exponential in $z$, since $q(z/n)\le C(z/n)^\sigma$.
+Thus exceptional events of arbitrarily large linear
+rate can be discarded. In units $z$ for time, space and
+cost, all pertinent endpoints and geodesics for velocities
+in the fixed compact set lie in a bounded window outside
+such an event, as in the cited proof.
+
+For a finite velocity list use the same tree of geodesics
+with disjoint edge interiors. On each root-to-leaf path,
+the extra endpoint gain $\epsilon|x-v|^2$ in these units
+is at most the sum of $\epsilon|y-\ell v|^2/\ell$ over
+its edges of duration $\ell$ and displacement $y$.
+This follows by Cauchy--Schwarz. Thus for an edge with
+labels $A$, of action $\mathcal A$, its contribution to
+the negative tilted variable is at most
+\[
+ \left[\theta'm_A\left(\frac{|y|^2}{2\ell}-\mathcal A\right)
+          -\ell p(\theta'm_A)\right]
+       +\ell\left[p(\theta'm_A)-(1-2\epsilon)\theta'I_A\right].
+\]
+The disjoint path bound, with short edges treated on the
+same exceptional event as in \emph{Directions}, gives at
+most zero upper rate from the first terms. The rates from
+the second are bounded by the supremum of the partition
+sums of their brackets. This estimate is uniform for fixed
+list size and fixed masses. The random representatives of
+small sets used there to pass to $\mu$ give an error tending
+to zero in the sums of $I_A$. Hence \eqref{margin} gives
+upper rate zero, while the exponential norm estimate and
+Jensen give the lower rate. H\"older proves \eqref{holder}.
+\end{proof}
+
+\section{Layers and local estimates}
+
+Choose an integer $K\ge 4$ so large that
+$4/(K-1)\le\epsilon$. Use times $t$ of the form $T K^{-i}$
+and layers $[t/K,t]$. Set
+\[
+  L=(1+\log T)^4,\qquad n_0=\lceil L^{1/2}\rceil,\qquad
+  R_t=L\,\bar W(t),\qquad
+  \bar W(t)=\int_0^\infty \min(t,y)W(y)\frac{\dd y}{y^2}.
+\]
+We take $T$ sufficiently large. We have
+$\bar W(t)\asymp W(t)$ by \eqref{power}. Moreover
+\begin{equation}\label{concave}
+ \frac{R_t-R_{t/K}}{t-t/K}-\frac{R_{Kt}-R_t}{Kt-t}
+                   \ge c R_t/t .
+\end{equation}
+This follows by retaining $t/2\le y\le 3t/4$ in the
+integral of the nonnegative difference for each $y$.
+Let $z_0$ be the first grid time at least $L^B$, with a
+fixed sufficiently large $B$ chosen below. We use only
+layers with $t>z_0$.
+
+\paragraph{Copies on tubes.}
+In the layer ending at $t$, divide velocities in the support
+into cells from a square grid of side $L r(t)$.
+For a cell $C$ use a tube of radius $C_0 L W(t)$ about
+$s\mapsto s v_C'$ on $[t/K,t]$, where $v_C'$ is the grid
+center. Take $C_0$ so large that this tube contains with
+a positive margin
+\begin{equation}\label{tube}
+      \{(s,x):s\in[t/K,t],\ |x-sv|\le 10 R_t\}
+                             \qquad(v\in C).
+\end{equation}
+In this cell complete the actual actions on its tube
+to a whole copy $D^C$ of the layer by the ordinary conditional
+law. Use independent extra randomness for every layer and
+cell. As in \emph{Directions}, Section~2, collections of
+copies in groups with positively separated tubes are
+independent from group to group. The augmented layers are
+independent in time. Cell grids can be colored with a fixed
+number of colors so cells of a common color have this
+separation. The relevant distance is at least $t/K$
+times the velocity distance.
+
+\paragraph{Spatial ranges for errors.}
+For $n=n_0,2n_0,4n_0,\ldots$ write
+\[
+       a_t(n)=n q(t/n),\qquad b_t(n)=n W(t/n)=\sqrt{t a_t(n)},
+       \qquad h_t(n)=Lr(t)+r(t/n).
+\]
+Thus $t h_t(n)=L W(t)+b_t(n)$. Both $a_t(n)$ and $b_t(n)$
+grow between positive powers up to constants by
+\eqref{power}. For each $n$ group the cells $C$ into
+larger cells $G$ according to the $h_t(n)$ grid box
+containing their centers. For $G$ take a tube of radius
+$C_1 t h_t(n)$ about the central velocity line. Here
+$C_1$ is a sufficiently large fixed constant. It contains
+the smaller tubes with margin. Denote the union of
+velocities in the group by $G$ as well.
+
+Fix a large constant $C_2$. Say a group fails at $n$ if
+either of the following occurs.
+\begin{itemize}
+\item Some path segment in its tube has action below the
+kinetic cost of its chord by more than $C_2 a_t(n)$.
+Subintervals of the layer are allowed.
+\item In a copy for a cell of the group, the correction
+in absolute value between some endpoints in its small
+tube over the full layer exceeds $C_2 a_t(n)$.
+\end{itemize}
+Write $F_{t,n,G}$ for this event. At each $n$ the groups
+can be colored by a fixed number of colors so that
+the events of a common color are independent. Indeed the
+first test uses only actions on the larger tube, and the
+second uses the actions there and the independent random
+choices for its copies.
+
+We have
+\begin{equation}\label{failure}
+                   \PP(F_{t,n,G})\le e^{-n}.
+\end{equation}
+One may fix $C_2$ before $C_1$, taking $T$ sufficiently
+large depending on both. To see the estimate, drop the tube
+constraint inside the first test for the probability bound
+and take the affine frame of a center. In units $t/n$,
+$W(t/n)$ and $q(t/n)$, the duration is at most $n$
+and the positions have size at most $n^{C}$ since
+$L\le n^2$. There are at most $n^C$ small cells per group
+by \eqref{power}. In every such polynomial window the
+absolute correction between any two endpoints at any
+subinterval is at most $C_2 n$ outside probability $e^{-3n}$.
+This follows from the interpolation proof in
+\emph{Hills}, Section~2. In more detail, the short duration
+and H\"older estimates there, used first in units of duration
+$n$, reduce the window to polynomially many deterministic
+tests at error at most $n$, outside probability $e^{-4n}$.
+The shortest intervals can be discarded since their modulus
+has a fixed positive exponent up to logarithms, with at
+most a polynomial coefficient at this probability.
+For each remaining test use the negative exponential
+estimate at tilt one and the slow trip estimate there
+with threshold a large constant times $n$. This gives
+the stated bound by a union. The polynomial in the count
+does not affect the required $C_2$.
+
+Let $\zeta>0$ be small and fixed later. Call the layer bad
+if there is any failure at any $n\ge\zeta t$. Its
+probability is at most $e^{-c_\zeta t}$, since the total
+number of cells is at most a fixed power of $t$. Put
+\begin{equation}\label{error}
+   E_t=C_3\sum_{n<\zeta t} a_t(n)
+                              \sum_G\mu(G)\ind_{F_{t,n,G}},
+\end{equation}
+with a sufficiently large fixed $C_3$.
+For any prescribed $A>0$ we can choose $\zeta$ small so that
+\begin{equation}\label{error-mgf}
+     \log\E\exp\left(A\sum_{t>z_0}E_t\right)=o(1).
+\end{equation}
+Indeed, for each $n<\zeta t$,
+\begin{equation}\label{smallfactor}
+ q(t/n)\max_G\mu(G)\le C\big((t/n)^{-\alpha}
+                                       +L^d t^{-\alpha}\big)
+                                \le C'(t/n)^{-\alpha/2}
+\end{equation}
+by \eqref{small}, \eqref{regular} and $q(t/n)\le C q(t)$.
+Here take $B$ sufficiently large. In one layer apply
+H\"older over the dyadic $n$ and colors, with exponents
+$C(1+\log(t/n))^2$ large enough that their reciprocals
+sum to at most one. After multiplying by these exponents,
+the coefficient of each indicator in $A E_t$ is at most
+$n/2$ by \eqref{smallfactor} and the choice of $\zeta$.
+Independence in a color and \eqref{failure} bound the
+logarithm by a sum of $e^{-n/2}$ over all groups.
+Now add over independent layers. This gives $o(1)$
+even with a polynomial in $T$ for the number of groups
+at each $n$, since $n\ge n_0$.
+
+\section{Comparison by clipping the positions}
+
+Fix a grid time $z_0\le z<T$ and a velocity $v$. Work in
+its frame, with displacements $x_s=X_s-sv$ along a path.
+The adjusted cost in \eqref{prediction} consists of the
+kinetic costs in these displacements plus the original
+corrections, and the terminal price, which can be taken
+to be $H(x_T)$ by stationarity of increments and centering.
+Consider the following reduced experiment.
+\begin{enumerate}
+\item Begin at time $Kz$ with price zero throughout the disk
+$|x_{Kz}|\le R_{Kz}$. Use the copies of the subsequent
+layers in the cells containing $v$, in its frame.
+\item Require $|x_t|\le R_t$ at all subsequent grid times
+through $T$, and use the same terminal average over $H$.
+\end{enumerate}
+Write $N_{T,z}(v)$ for its value, $N_{T,z}$ for the average
+over $\mu$. It uses only layers after $Kz$.
+
+\begin{lemma}\label{clip}
+On the event that no layer ending after $z$ is bad,
+\begin{equation}\label{pathbound}
+        M_T\ge\Phi_z+N_{T,z}
+            - C L q(Kz)-\sum_{t>z} E_t-o(1),
+\end{equation}
+where the last error is deterministic and uniform.
+\end{lemma}
+
+\begin{proof}
+Use a path realizing the original minimum for fixed terminal
+$H$, before averaging. It is enough to argue for almost
+every $v,H$ by Fubini, or use near minimizers and take
+limits. For each $t>z$ project $x_t$ onto the disk of radius
+$c R_t$, obtaining $y_t$ and error $e_t=x_t-y_t$.
+Leave $y_z=x_z$, $e_z=0$. Here $1/2\le c\le1$ and the same
+random $c$ is used at every node. Its law will be specified
+below. Write $\ell_t=t-t/K$.
+
+\paragraph{Saving in the kinetic cost.}
+We claim that
+\begin{align}
+ &\epsilon |x_z|^2/z+
+ \sum_{t>z}\frac{|x_t-x_{t/K}|^2-|y_t-y_{t/K}|^2}{2\ell_t}
+                                                      \notag\\
+ &\hspace{12mm}\ge \frac{\epsilon |x_z|^2}{2z}
+     +c_4\sum_{t>z}\frac{|e_t|^2+R_t|e_t|}{t}
+                                               \label{kinetic}
+\end{align}
+for some $c_4>0$. Expand the difference as the kinetic
+cost of $e$ and the cross term. In that term $e_t$ is
+paired with
+\[
+  \frac{y_t-y_{t/K}}{\ell_t}
+                   -\frac{y_{Kt}-y_t}{\ell_{Kt}},
+\]
+omitting the last fraction at $T$. When $e_t\ne0$, its
+direction equals $y_t/(c R_t)$. Thus \eqref{concave} gives
+a gain of at least $c' R_t|e_t|/t$ by the bounds on the
+neighboring positions, except for a possible loss
+$|e_{Kz}|\,|x_z|/\ell_{Kz}$ at the first node.
+Pay for this by $|e_{Kz}|^2/(4\ell_{Kz})+|x_z|^2/\ell_{Kz}$,
+using the choice of $K$. Finally
+\[
+ \sum_{t>z}\frac{|e_t|^2}{t}
+    \le C\sum_{t>z}\frac{|e_t-e_{t/K}|^2}{\ell_t}
+\]
+by summing differences up to $t$ with geometric weights
+$K^{-j/2}$ after division by $\sqrt t$. This proves
+\eqref{kinetic}.
+
+Give $2c-1$ distribution function $u^a$ on $[0,1]$,
+where $a=\lceil 100\log T\rceil$. Put
+$h_t=\PP_c(e_t\ne0)$ and $h_z=0$.
+If $|x_t|<3 R_t/4$ then $h_t\le2^{-a}$.
+Otherwise
+\[
+               \E_c |e_t|\ge \frac{h_t R_t}{4(a+1)} .
+\]
+Indeed for $3/4\le |x_t|/R_t\le1$, conditional on
+clipping, $2c-1$ has the indicated law scaled to the
+interval $[0,2|x_t|/R_t-1]$. For larger displacements
+use the endpoint case.
+Also $|e_t|\ge |x_t|/2$ at $|x_t|\ge 2R_t$.
+Consequently the right side of \eqref{kinetic} averaged
+over $c$ is bounded below by
+\begin{equation}\label{reserve}
+    c_5\left(\frac{|x_z|^2}z
+      +\sum_{t>z} h_t L^{3/2}q(t)
+      +\sum_{\substack{t>z\\ |x_t|\ge 2R_t}}
+                        \frac{|x_t|^2}t\right)-o(1),
+\end{equation}
+since $R_t^2/t\asymp L^2 q(t)$ and $a=O(L^{1/4})$.
+The error from the small probabilities is uniform by
+\eqref{power}. The first term on the left of
+\eqref{kinetic} is available because the initial path
+through $z$ costs at least $\Phi_z(v)+\epsilon|x_z|^2/z$
+in its frame.
+
+\paragraph{Comparing corrections.}
+Write $E_t(v)$ for the expression in \eqref{error} before
+averaging in $v$, taking the group containing $v$ at each $n$.
+On a layer which is not bad, for every $n$ the two correction
+bounds in the definition of failure hold with
+\begin{equation}\label{threshold-corrected}
+               C_2 a_t(n)+ E_t(v)/10
+\end{equation}
+in place of $C_2 a_t(n)$, for path segments contained in the
+smaller region $|x_s|\le C_6 b_t(n)+10 R_t$ in the first
+test. Indeed use the first nonfailing index at least $n$
+for this velocity. It exists since the layer is not bad.
+Its spatial range covers the smaller region up to a fixed
+factor by \eqref{power}. To be precise, in this assertion
+one may take any sufficiently large fixed multiplier $C_6$
+of $b_t(n)$ in the smaller region, and then choose $C_1$
+sufficiently large depending on $C_6$. The center error
+of the group tube is at most $C t h_t(n')$ at index $n'$.
+If this first nonfailing index is strictly larger than $n$,
+its threshold is bounded by $E_t(v)/10$, using the preceding
+failing index and $a_t(n')\le C a_t(n'/2)$. Take $C_3$
+large enough in \eqref{error}.
+
+Let $B_t=\max_{t/K\le s\le t}|x_s|$ in this paragraph only.
+If $B_t\le 10R_t$, apply \eqref{threshold-corrected} at
+$n=n_0$. An unchanged chord in a layer after $Kz$ costs
+at most the original action in the copy, since the path
+is in the matched tube. Thus on these layers, after taking
+out the kinetic difference, the mean loss in the comparison
+is at most
+\[
+       C n_0 q(t)(h_{t/K}+h_t)+ E_t(v).
+\]
+Here we used $a_t(n_0)\le C n_0 q(t)$, the bound on negative
+corrections along the actual path and on positive corrections
+between the projected endpoints in the copy. The first
+term is absorbed by \eqref{reserve} for large $T$. In the
+layer ending at $Kz$ we compare only to the nonnegative
+kinetic cost of the projected chord, then discard it.
+Thus we allow a loss $C n_0 q(Kz)+E_{Kz}(v)$ without
+the clipping probabilities.
+
+Suppose $B_t>10 R_t$. If an endpoint has displacement at
+least $B_t/2$, the last sum or the initial term in
+\eqref{reserve} supplies at least $c B_t^2/t$ for this
+layer. At most two layers use any one endpoint.
+Otherwise cut the original path at a position of maximum
+displacement. The sum of the two kinetic costs exceeds
+the chord kinetic cost by at least $c B_t^2/t$, by the
+one-cut identity. Thus we can pay a fixed small multiple
+of $B_t^2/t$ in either case. Choose the first $n$ with
+\[
+              a_t(n)\ge c_7 B_t^2/t .
+\]
+For fixed $c_7>0$ this is larger than $n_0$ when $T$ is
+large, and $a_t(n)\le C c_7 B_t^2/t$. The full path fits
+in $|x_s|\le c_7^{-1/2} b_t(n)$. Use
+\eqref{threshold-corrected} on at most two segments and
+on the copy, with $C_6\ge c_7^{-1/2}$ as above.
+The cost apart from $E_t(v)$ is absorbed by the available
+multiple of $B_t^2/t$ by fixing $c_7$ small, then $C_1$
+large. We have kept a fixed fraction of \eqref{reserve}
+for the terminal comparison.
+
+\paragraph{Terminal height.}
+At the last node a change costs at most
+\[
+  2 h_T\sup_{|u|\le |x_T|}|H(u)|
+\]
+after averaging over $c$. The part surviving the remaining
+terms of \eqref{reserve} has expectation $o(1)$ over $H$,
+uniformly even for random $x_T$. Indeed in units of
+$T,W(T),q(T)$ the stationary profile on a disk of radius
+$b\ge1$ has absolute supremum at most $C b$ except on
+probability $C e^{-b}$ by \emph{Hills}, Section~6.
+Start at radius $C' L$ containing the disk of radius
+$2 R_T/W(T)$ and double. With an integrable random
+remainder of mean $O(e^{-cL})$, this bounds the supremum
+through any radius $b$ by $C(L+b)$ in these units.
+The bound multiplied by $2h_T$ is absorbed by the terms
+$h_T L^{3/2}$ and $b^2\ind_{b\ge 2R_T/W(T)}$ with any
+fixed positive coefficients when $T$ is large.
+
+The projected positions are legal trials for the reduced
+experiment. Taking the two averages and integrating in $v$
+gives \eqref{pathbound}.
+\end{proof}
+
+\section{Upper bound on the logarithm}
+
+For grid times $Kz\le u\le T$, denote the reduced prediction
+through $u$ by $N_{u,z}(v)$ and its average by $N_{u,z}$.
+At each such time include the stationary terminal average.
+The initial deterministic value obeys
+\[
+          |N_{Kz,z}|\le C L q(Kz)
+\]
+by the preceding stationary bound. For fixed $v$ these
+values form a submartingale for the augmented layers.
+Indeed when a layer is added, removing the restriction at
+its new right end makes the conditional mean equal to the
+previous value, by stationary evolution in the frame and
+zero mean change of level.
+
+\begin{lemma}\label{coarse}
+For bounded $s\ge0$ and all $u\ge Kz$ in the grid,
+\begin{equation}\label{rough}
+   \log\E e^{-s N_{u,z}}
+       \le C s L q(Kz)+ C s^2 L^{C} V_u .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Given the layers through $t/K$, the conditional exponential
+norm of the centered increment at $t>Kz$ for each velocity
+is at most $C q(t)\log(2+L)$. Indeed compare with using
+the deterministic kinetic cost on that layer. The difference
+is bounded by the supremum of the absolute correction
+between the two disks. In the corresponding frame cover
+these disks by $O((1+L)^C)$ disks of radius $W(t)$.
+Between each pair the supremum has exponential norm
+$O(q(t))$ by the affine frame and the bounded window estimate,
+as in \emph{Directions}, Section~2. Taking the maximum costs
+a logarithm. Centering costs at most a factor two.
+
+After integration over a velocity cell $C$ this bound is
+multiplied by $m_C=\mu(C)$. By \eqref{small},
+\[
+       \max_C m_C q(t)\log(2+L)\le C L^d t^{-\alpha}\log(2+L)
+                                     =o(1)
+\]
+uniformly here for large fixed $B$. Color the cells as
+in Section~3. The integrals within one color are conditionally
+independent. For a centered variable of exponential norm $b$,
+the log moment at argument $a$ is at most $C a^2 b^2$
+when $|a|b$ is sufficiently small, by expansion of the
+exponential. Apply this bound conditionally within each color,
+using H\"older over the fixed colors. The submartingale
+property lets us discard the means. Thus the logarithmic
+cost on the layer is at most
+\[
+   C s^2 q(t)^2\log(2+L)^2\sum_C m_C^2
+               \le C s^2 q(t)^2 L^C P_\mu(r(t)).
+\]
+Here the last step uses \eqref{regular}. Iteration and
+\eqref{variance} prove \eqref{rough}.
+\end{proof}
+
+\paragraph{Separating the last bad layer.}
+Partition the experiment by the last bad layer, writing
+$z$ for its end and taking $z=z_0$ when there is none.
+Write $\mathcal B_z$ for the event that the layer ending at
+$z$ is bad, taking $\mathcal B_{z_0}$ to be the entire
+space. For $z_0<z<T$ we have \eqref{holder} with this event.
+At $z=T$ use the same estimate with $M_T$ itself in place
+of $\Phi_T$, by H\"older and the zero pressure at $\theta'$
+in \emph{Directions}, Section~5.
+
+For $z<T$ the contribution to $\E e^{-sM_T}$, $0<s\le\theta$,
+is at most
+\begin{equation}\label{last}
+  e^{C s L q(Kz)+o(1)}
+       \E[e^{-s\Phi_z}\ind_{\mathcal B_z}]
+       \big(\E e^{-(1+\eta)s N_{T,z}}\big)^{1/(1+\eta)}
+\end{equation}
+for any fixed $0<\eta<1$. Indeed apply Lemma~\ref{clip},
+drop the restriction on later layers and use their
+independence from the earlier ones. H\"older on the later
+layers and \eqref{error-mgf}, choosing $\zeta$ for a
+sufficiently large $A$ depending on $\eta,\theta$, give
+the display. Use Lemma~\ref{coarse} and \eqref{holder}.
+The term $C L q(Kz)$ is $o(z)$ uniformly for $z\ge z_0$
+by the choice of $B$. At $z_0$ the first exponential
+moment in \eqref{last} has logarithm $O(z_0)$ by
+\eqref{one}. Summing and taking logarithms proves the
+upper bound of \eqref{poly}, since $V_T$ is bounded below
+for large $T$.
+
+\section{The leading coefficient}
+
+Now assume the hypotheses of Theorem~\ref{gaussian} and
+put $\beta=d(1-k)/2$. Thus
+\begin{equation}\label{gap}
+              k<\beta<2k,\qquad
+              V_T=T^{\gamma+o(1)},\qquad \gamma=2k-\beta .
+\end{equation}
+We will use the two choices
+\[
+           s=\theta,\qquad s=s_0/\sqrt{V_T}\quad(s_0>0
+                        \text{ fixed}).
+\]
+Choose a sufficiently small fixed $\delta_0>0$ such that
+\begin{equation}\label{gap2}
+  1-\delta_0>\gamma,\qquad
+  k-(1-\delta_0)\beta<0,\qquad
+  3k-2(1-\delta_0)\beta<\gamma .
+\end{equation}
+Let $u$ be the first grid time at least $T^{1-\delta_0}$.
+Then $V_u L^C=o(V_T)$ for every fixed $C$. Set
+$h=C_8 L r(u)$ with a sufficiently large constant $C_8$.
+Copies used by two sets of velocities after $u$ are independent
+from set to set whenever the sets have separation at least
+$h$. This follows from \eqref{power}, since
+$r(t)\le C r(u)$ for $t\ge u$.
+
+\begin{lemma}\label{late}
+If $Kz\le u$, then for bounded $a>0$, conditionally on the
+augmented layers through $u$,
+\begin{equation}\label{upper}
+   \log\E_{\!>u}\exp\big(-a (N_{T,z}-N_{u,z})\big)
+                       \le (1+o(1))a^2 V_T/2 .
+\end{equation}
+The error is uniform in the history and in $a$.
+\end{lemma}
+
+\begin{proof}
+For each velocity remove every constraint after $u$,
+keeping the same completed layers. This gives a lower
+prediction and thus suffices for the upper bound. Let
+$A(v)$ be this new prediction less $N_{u,z}(v)$. It has
+conditional mean zero.
+Take a fresh copy of the layers through $u$, independent
+of everything, followed by the actual layers $[u,T]$.
+Denote by $B(v)$ the resulting ordinary prediction
+\eqref{prediction} through $T$. Conditionally on the
+given history these variables have exactly the joint law of
+$M_T(v)$ over all $v$. We claim that
+\begin{equation}\label{error2}
+    \norm{A(v)-B(v)}_{2\mid\cF_u}\le C L q(u)+o(1),
+           \qquad
+    \norm{A(v)}_{\psi_1\mid\cF_u}\le C q(T),
+\end{equation}
+where $\cF_u$ includes the auxiliary completions through $u$.
+
+First in the completed layers after $u$, use also a point
+start at $uv$, with price zero, in the moving frame. The
+restriction to each velocity selects whole independent layers
+having the ordinary law. If $f$ is the given input price
+on $|x|\le R_u$ in this frame, then adding it in place of
+the point changes the point prediction by
+\[
+       \E_H\inf_{|x|\le R_u}
+                         \big(f(x)+H'(x)-H'(0)\big)
+\]
+where $H'$ is the backward evolution of $H$ to time $u$
+in those layers. The subtracted prediction $N_{u,z}(v)$
+is the unconditional mean of this change given the history.
+The increments of $H'$ have the stationary law before
+conditioning on the later layers. After subtracting $\inf f$
+from the expression, its exponential norm is at most
+$C L q(u)$ by the stationary bound in Lemma~\ref{clip}.
+The point prediction has exponential norm $O(q(T))$
+by \emph{Directions}, Section~2. Since $L q(u)=o(q(T))$
+this proves the second bound of \eqref{error2}.
+
+The point predictions after $u$ in the completed and actual
+layers differ by $o(1)$ in $L^2$. Couple with the same $H$.
+With probability at least $1-C e^{-c L}$ both optimizers
+stay in the matched tubes. Indeed in either medium the
+optimizer before averaging is the initial piece of a
+stationary ray in the moving frame. On the layer ending at
+$t>u$, the ray motion bound of \emph{Hills}, Section~2,
+in units $t/L,W(t/L),q(t/L)$ bounds its displacements
+through that layer by $C L W(t/L)=o(L W(t))$ outside
+probability $C e^{-cL}$. Sum over the layers. On success
+the two values agree by comparison in both directions.
+For the error use Cauchy--Schwarz and the fourth moments
+of the point minima before averaging, of order $O(q(T)^4)$
+by stationary growth and the correction bound in units
+of duration $T-u$. All these estimates are conditional on
+the given history.
+
+Finally compare the point start at $uv$ in the actual layers
+with $B(v)$ using the fresh initial piece. The same
+stationary terminal argument bounds the $L^2$ difference by
+$C q(u)$, now using as $f$ the ordinary arrival profile in
+the moving frame at $u$ on the whole plane. Indeed the
+minimum with an independent stationary terminal profile
+has this bound in units of duration $u$. This proves
+\eqref{error2}.
+
+Divide velocities into squares of side $H_0=L h$,
+discarding the strip of width $h$ inside each boundary.
+Each velocity has retained probability
+$\pi=(1-2/L)^2$ under a uniform shift of the grid.
+Use Jensen's inequality over this shift with coefficient
+$a/\pi$ on the retained integrals. They are conditionally
+independent over the retained squares $C$. For any such
+set put $A_C=\int_C A(v)\dd\mu(v)$, and likewise $B_C$.
+Their masses satisfy
+\[
+  \max_C m_C\le C (L h)^d=T^{-(1-\delta_0)\beta+o(1)}
+\]
+where the displayed power is an upper bound. Thus
+$\max_C m_C q(T)=o(1)$. By \eqref{error2},
+\begin{align*}
+ \sum_C \norm{A_C-B_C}_{2\mid\cF_u}^2
+       &\le C L^2 q(u)^2\max_C m_C
+          =O\big(T^{(1-\delta_0)\gamma+o(1)}\big)=o(V_T),\\
+ \sum_C \norm{B_C}_{2\mid\cF_u}^2&\le V_T .
+\end{align*}
+The second estimate is nonnegativity of the ordinary
+covariance. Therefore $\sum_C\E_{\!>u} A_C^2\le
+(1+o(1))V_T$ by the triangle inequality. Expand each
+conditional log moment up to order two. The total absolute
+remainder is bounded by
+\[
+        C a^3 q(T)^3\sum_C m_C^3
+          \le C a^3 T^{3k-2(1-\delta_0)\beta+o(1)}
+              =o(a^2 V_T)
+\]
+by \eqref{gap2} and the exponential norm bound.
+Since $\pi\to1$, these estimates, uniform in the shift,
+prove \eqref{upper}.
+\end{proof}
+
+\paragraph{Summing over the last bad layer again.}
+Apply \eqref{last} with any fixed $0<\eta<1$. For $z\ge u$
+the total bound using Lemma~\ref{coarse} is $o(1)$,
+since $u$ dominates $L^C V_T$ by \eqref{gap2} and
+\eqref{holder} applies for $z>z_0$. For $Kz\le u$, apply
+Lemma~\ref{late} followed by Lemma~\ref{coarse} through
+$u$. Each summand is bounded by
+\[
+     \exp\big((1+\eta+o(1))s^2 V_T/2
+                + C s L q(Kz)+o(1)\big)
+                          \E[e^{-s\Phi_z}\ind_{\mathcal B_z}].
+\]
+The last factors with the term involving $q(Kz)$
+sum to $o(1)$ over $z>z_0$. At $z_0$ their logarithm
+is $o(s^2 V_T)$ for both choices of $s$. For fixed
+$s$ use $z_0=O(L^B)$ and \eqref{one}. At
+$s=s_0/\sqrt{V_T}$ use $sLq(Kz_0)=o(1)$ and the
+exponential norm in Lemma~\ref{initial}.
+Sending $\eta$ to zero gives
+\begin{equation}\label{gaussianupper}
+        \limsup_{T\to\infty}
+        \frac{\log\E e^{-s M_T}}{s^2 V_T}\le \frac12 .
+\end{equation}
+
+\section{Lower bounds and the Gaussian limit}
+
+For any grid of velocities, put
+$M_{T,C}=\int_C M_T(v)\dd\mu(v)$ for its cells. By positive
+association,
+\begin{equation}\label{fkg}
+             \log\E e^{-s M_T}
+                 \ge\sum_C\log\E e^{-s M_{T,C}} .
+\end{equation}
+This holds by monotonicity in the costs and approximation by
+finite tests. Also
+$\norm{M_{T,C}}_{\psi_1}\le C m_C q(T)$
+by \emph{Directions}, Section~2.
+When $\max_C m_C q(T)=o(1)$ each term has the expansion
+\begin{equation}\label{expansion}
+ \log\E e^{-s M_{T,C}}=
+          \tfrac12 s^2\Var M_{T,C}+O\big(s^3 m_C^3 q(T)^3\big)
+\end{equation}
+uniformly for bounded $s>0$.
+
+First under \eqref{gap} use squares of side $H_0=L h$ as
+in Lemma~\ref{late}, now keeping all positions. There is
+a grid shift with
+\begin{equation}\label{capture}
+                  \sum_C \Var M_{T,C}=(1+o(1)) V_T .
+\end{equation}
+Indeed average over uniform shifts. A pair of velocities
+lies in different cells with probability at most
+$C\min(1,|v-w|/H_0)$. The contribution to the missed
+covariance from dyadic times $t_j\le u$ in \eqref{covtail}
+is at most $C V_u=o(V_T)$ by \eqref{variance}.
+Here and below integration of the stretched exponential
+in \eqref{covtail}, even multiplied by $|v-w|/r(t_j)$,
+costs at most $C P_\mu(r(t_j))$, by summing annuli using
+\eqref{regular}. For $t_j>u$ the factor from missing a
+pair thus gives $C r(t_j)/H_0\le C/L^2$, costing
+$o(V_T)$ in total. This proves \eqref{capture}.
+The total remainder in \eqref{expansion} is $o(s^2 V_T)$
+as in Lemma~\ref{late}. Thus the lower limit in
+\eqref{gaussianupper} is at least $1/2$. This gives
+\eqref{mgf}, and for every fixed $s_0>0$,
+\[
+        \E e^{-s_0 M_T/\sqrt{V_T}}\longrightarrow e^{s_0^2/2}.
+\]
+It implies the central limit theorem. Indeed tightness
+follows by the variance, and the same bounds at $2s_0$
+give uniform integrability. Every limit has the indicated
+one-sided Laplace transform, which determines the law.
+
+For Theorem~\ref{general} use instead squares of side
+$c_0 r(T)$ with $c_0$ small. The covariance lower bound
+of \emph{Directions}, Section~2, on $[T/2,T]$ and
+nonnegativity of the other contributions give
+$\Var M_{T,C}\ge c m_C^2 q(T)^2$. By \eqref{small}
+the remainders in \eqref{expansion} are negligible compared
+with the respective main terms. Since at most
+$C r(T)^{-d}$ cells are needed to meet the support by
+\eqref{regular}, this gives
+\[
+             \log\E e^{-\theta M_T}\ge c_\theta q(T)^2 r(T)^d
+\]
+for all sufficiently large $T$. The log moment is
+nondecreasing by the martingale property. Apply this bound
+at each earlier dyadic time down to a fixed large time.
+Their maximum is at least a constant times $V_T/\log T$
+by \eqref{variance}, absorbing the bounded contribution
+of still earlier times. This finishes Theorem~\ref{general}.
+
+\section{Negative deviations at the variance scale}
+
+We finish Theorem~\ref{gaussian}. Exponential Markov
+applied to \eqref{mgf} with all $0<\theta<\theta_*$
+gives the lower bound on the rate in \eqref{ldp}.
+For $0<x<\theta_*$, use an exponential tilt
+$e^{-\theta M_T}$ with $x<\theta<\theta_*$. Under this
+tilt $-M_T/V_T$ converges in probability to $\theta$
+by \eqref{mgf} at nearby arguments and exponential
+Markov. Undo the tilt on a small interval about $\theta$,
+then take $\theta\downarrow x$. This proves
+\begin{equation}\label{gaussianlower}
+ \lim_{T\to\infty} V_T^{-1}\log\PP(M_T<-x V_T)
+                                        =-x^2/2 .
+\end{equation}
+
+We record two details about restricting \eqref{gaussianlower}
+and changing the final time.
+
+\begin{lemma}\label{restriction}
+Let $\cP$ be a fixed finite Borel partition with
+$\mu$-null boundaries, discarding zero mass sets.
+Put $V_{S,A}=\Var M_{S,A}$. For each $A\in\cP$
+and $0<x<\theta_*$, \eqref{gaussianlower} holds with
+$M_{T,A},V_{T,A}$ in place of $M_T,V_T$. For any fixed
+$c>0$, with $S=T-c V_T$,
+\begin{equation}\label{variance-sum}
+               \sum_{A\in\cP} V_{S,A}=(1+o(1))V_T .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the restriction the upper mass bound of
+\eqref{regular} still holds. The integrated pair mass
+remains comparable to $b^d$ for small $b$, since points
+of $A$ at distance more than $b$ from its complement
+have measure tending to $m_A$. These two estimates suffice
+for \eqref{mgf} and its lower-deviation consequence.
+Indeed every use of \eqref{regular} through \eqref{capture}
+requires only the upper bound on individual balls and
+comparability of pair mass. We may normalize the restriction
+by $m_A$ and test at argument $\theta m_A$, since every
+subset condition used in \eqref{margin} holds with this
+change. Scaling the log moment back gives \eqref{mgf}
+for the unnormalized restriction for all $0<\theta<\theta_*$.
+In particular $V_{S,A}\asymp V_S$ for large $S$.
+
+At any large time $S$, the cross terms between distinct
+sets of $\cP$ cost $o(V_S)$ by \eqref{covtail}. In detail,
+for large dyadic times $t$ in that estimate restrict first
+to $|v-w|\le N r(t)$. A point $v$ in a missed pair lies
+within $N r(t)$ of the partition boundaries. Its mass
+tends to zero, and conditional on $v$, the available mass
+for $w$ is at most $C N^d r(t)^d$. Take $N$ large to
+make the remaining tail uniformly negligible and use
+\eqref{variance}. Bounded times cost only $O(1)$.
+
+It remains to show $V_S\sim V_T$ for the given $S$.
+Write $z=T-S=c V_T$. We claim
+\begin{equation}\label{lastshort}
+          \norm{M_T-M_S}_2\le C q(z)\log(2+T)+o(1)
+                                  =o(\sqrt{V_T}).
+\end{equation}
+Work at a single velocity in its frame and average.
+In the last interval of duration $z$ restrict both
+endpoints to a ball of radius $C T$. The change before
+the terminal average is $o(1)$ in $L^2$ by the ray
+motion bound with failure probability $C e^{-T}$
+and the fourth moment of the minima, using the path
+through zero at the cut for the upper bound. Replacing
+the last layer on these disks by its kinetic cost
+costs at most $C q(z)\log(2+T)$ in $L^2$, by covering
+with a polynomial number of balls of radius $W(z)$ and
+using the correction estimate in Lemma~\ref{coarse}.
+After the terminal average the replacement is measurable
+through $S$. Since $M_S$ is the conditional expectation
+of $M_T$, this gives \eqref{lastshort}. The final comparison
+uses \eqref{gap} and $k<1/2$. This proves \eqref{variance-sum}.
+\end{proof}
+
+\paragraph{Adding a rare common trip.}
+Fix $x\ge\theta_*$ and $0<x'<\theta_*$. For $m_A>0$
+let $\theta_A$ solve
+\[
+             p(\theta_A m_A)=\theta_A I_A .
+\]
+This solution exists and is unique by strict convexity
+and $I_A>0$. We can choose $A$ with null boundary and
+$\theta_A$ arbitrarily close to $\theta_*$, since the
+threshold is the infimum of these numbers and one can
+approximate any measurable set in measure by finite unions
+of boxes with null boundaries. The root is continuous
+in $m_A,I_A$ at positive data. Set
+\[
+ u_A=p'(\theta_A m_A),\qquad a_A=m_A u_A-I_A>0 .
+\]
+By the point pressure and its derivative, or the fast
+trip estimate of \emph{Wedges}, the event
+\begin{equation}\label{fast}
+        D_{0,z}(0,zv_A)- z |v_A|^2/2<-z u_A
+\end{equation}
+has negative log probability asymptotic to
+$z\theta_A a_A$ as $z\to\infty$.
+
+Choose $\epsilon_1\in(0,a_A)$ and extend $A$ to a finite
+partition $\cP$ with null boundaries by cutting its complement
+into small boxes so that $\sum_{C\ne A} I_C<\epsilon_1/2$.
+Use
+\[
+                z=c V_T,\qquad
+                c>\frac{x-x'}{a_A-\epsilon_1}.
+\]
+In each set $C$ use the common intermediate site $zv_C$
+at time $z$. For $v\in C$, testing this site gives
+\[
+      M_T(v)\le D_{0,z}(0,zv_C)-z|v_C|^2/2
+                +z|v-v_C|^2/2+M^{(z,zv_C)}_{T-z}(v),
+\]
+where the last term is the ordinary prediction in the
+translated later layers. The identity after translation
+uses stationary increments and the zero spatial mean of
+the terminal price.
+
+For $C=A$ impose \eqref{fast}, and for every other $C$
+require the first two terms together to be smaller than
+$\epsilon_1 z/2$. Each extra event has probability tending
+to one, and association gives the product lower bound.
+The total contribution before the later predictions is
+at most $-z(a_A-\epsilon_1)$. In the independent later
+layers require each integrated prediction on $C$ to be
+smaller than $-x' V_{T-z,C}$. Association gives the
+product lower bound here too, since the translated
+predictions are increasing in the common costs.
+Lemma~\ref{restriction} now gives $M_T<-x V_T$ for large
+$T$ and
+\[
+    \limsup_{T\to\infty}-V_T^{-1}\log\PP(M_T<-x V_T)
+                        \le c\theta_A a_A+(x')^2/2 .
+\]
+First send $c$ to its lower bound and $\epsilon_1$ to zero.
+Then take $\theta_A\to\theta_*$ and $x'\uparrow\theta_*$.
+This yields $\theta_* x-\theta_*^2/2$ and completes the
+proof of \eqref{ldp}.
+
+\end{document}

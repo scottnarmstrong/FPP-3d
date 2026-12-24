@@ -1,0 +1,447 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor,enumitem,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=Fit,
+ pdftitle={Gaussian quantiles and convexity of the pressure}}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Gaussian quantiles and convexity of the pressure}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\TV}{\mathrm{TV}}
+\DeclareMathOperator{\Var}{Var}
+\allowdisplaybreaks[1]
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\del}{\partial}
+\DeclareMathOperator{\diam}{diam}
+
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Modes}{\mathfrak B}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\Per}{\mathcal P}
+\newcommand{\zetaA}{\mathcal Z}
+\newcommand{\HHs}{\ell^2}
+\newcommand{\hP}{\mathcal P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TG}{\mathcal T}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\DD}{\mathfrak D}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\UU}{\mathfrak U}
+\newcommand{\XX}{\mathfrak X}
+\newcommand{\WW}{\mathfrak W}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\QG}{\mathsf Q}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\gn}{\mathcal N}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Gaussian quantiles and convexity of the pressure\par}
+  \vspace{5pt}
+  {\small Research note \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+For a directed limit, the quantiles of a passage cost are concave on the standard Gaussian quantile scale. The statement includes joint variation with deterministic offer prices. It gives negative skewness and a sharp variance bound for slow tails. For the fast pressure~$p$, the ratio~$p(\theta)/\theta$ is convex. In particular~$p(\theta)/\theta^2$ is strictly increasing, and the threshold for averaging velocity predictions over a disk is determined by the whole disk at every tilt. We use the Gaussian representation of a pair of fields and its rule for inserting an additive charge on paths. Sending the coupling parameter to infinity transfers Gaussian convexity to ordinary laws.
+\end{abstract}
+
+\section{Results}
+
+We work with the compact family of directed limits of a single smooth isotropic Gaussian length model in dimension three. The results are conditional on the continuum estimates of
+\href{../../modes/bundle.md}{\emph{Bundle}} (\emph{A Gaussian representation of a pair of directed fields}), including its assertion on shifts in Section~8. We also use~\emph{Content}, \emph{Automatic} and~\emph{Rotations}. The pressure applications use the stated inputs in~\emph{Directions} (\emph{Averaging predictions over directions}), including~\emph{Wedges}. The conclusions about pressure are per law, with no exact scaling hypothesis.
+
+Write~$\Phi,\phi$ for the standard normal distribution function and density. For a finite real random variable~$Y$ put
+\[
+             \QG_Y(s)=\inf\{y:\PP(Y\le y)\ge\Phi(s)\},
+                                 \qquad s\in\R .
+\]
+Our sign convention uses \emph{negative} costs in convex functions.
+
+\begin{main}\label{quantiles}
+Let~$Z_i$ be a finite list of point costs in the same field on arbitrary positive time intervals. Independent additional fields are allowed. Let~$u\in\R^m$ be deterministic and put~$Y_u=H((-Z_i)_i,u)$ with~$H$ a finite convex function, nondecreasing in each of the cost arguments~$-Z_i$. Then
+\begin{equation}\label{q}
+                        (s,u)\longmapsto\QG_{Y_u}(s)
+                                   \quad\text{is convex}.
+\end{equation}
+This property is preserved by convergence in law at each fixed~$u$ to finite real variables, and by addition of a deterministic convex function of~$u$.
+\end{main}
+
+Examples include negative priced minima with an alternative and arbitrary finite lists. One may vary any of the offer values and the alternative jointly. Compact price sets and restrictions at finitely many joins are allowed by approximation. In particular every single passage cost has a concave Gaussian quantile function. Indeed a finite convex quantile function is continuous, and if~$N$ is standard normal then~$-\QG_Y(-N)$ has the law of~$-Y$. The continuous nondecreasing function~$s\mapsto-\QG_Y(-s)$ therefore gives its quantiles, even in the presence of atoms.
+
+\begin{main}\label{laplace}
+For any family satisfying~\eqref{q} the function
+\[
+         \LL(\theta,u)=
+            \begin{cases}
+              \theta^{-1}\log\E\exp(\theta Y_u),&\theta\ne0,\\
+              \E Y_u,&\theta=0
+            \end{cases}
+\]
+is jointly convex where the exponential moments are finite, assuming finiteness on a neighborhood of zero for each~$u$. In particular, writing~$Y=Y_u$,
+\begin{align}
+  \log\E e^{\theta(Y-\E Y)}
+       &\ge \theta^2\Var Y/2 &&(\theta>0),\label{lower}\\
+  \log\E e^{-\theta(Y-\E Y)}
+       &\le \theta^2\Var Y/2 &&(\theta>0).\label{upper}
+\end{align}
+For~$Y$ of finite third absolute moment with convex Gaussian quantile,
+\[
+                 \E(Y-\E Y)^3\ge0 .
+\]
+Equality holds only for a normal variable, including the constant case. Thus both~\eqref{lower} and~\eqref{upper} are strict for a nonnormal variable under the exponential moment hypothesis.
+\end{main}
+
+Here joint convexity is understood by the convexity inequality when both endpoints have defined finite values. For positive~$\theta$ it includes the assertion of finiteness at intermediate points. Negative exponential moments always exist for a finite convex quantile by an affine lower bound. We will first prove the inequality on bounded families of tilts with Lipschitz payoffs, then pass to general convex quantiles.
+
+\begin{main}\label{pressure}
+Write~$Z_t=D_{0,t}(0,0)$ and
+\[
+             p(a)=\lim_{t\to\infty}
+                         t^{-1}\log\E\exp(-a Z_t)\qquad(a>0).
+\]
+Then~$p(a)/a$ is convex and~$p(a)/a^2$ is strictly increasing on~$(0,\infty)$. In particular
+\begin{equation}\label{rate}
+     a p'(a)>2p(a),\qquad
+     a^2 p''(a)\ge 2\big(a p'(a)-p(a)\big)
+\end{equation}
+where the second assertion can also be taken distributionally.
+
+Let~$\mu$ be a probability of compact support on the velocity plane. For the centered prediction~$M_T(\mu)$ in~\emph{Directions}, one has, for every~$T>0$ and~$\theta>0$,
+\begin{equation}\label{prediction}
+     \log\E e^{-\theta M_T(\mu)}\ \ge\
+                 \tfrac12\theta^2\Var M_T(\mu)\
+                                 \ge\ \log\E e^{\theta M_T(\mu)} .
+\end{equation}
+If~$\mu$ is uniform on a disk of radius~$R>0$, the limiting prediction~$Y_D(\mu)$ has fast tail rate given by the unique positive solution~$\theta$ of
+\begin{equation}\label{disk}
+           \frac{p(\theta)}{\theta}=\frac{R^2}4 .
+\end{equation}
+\end{main}
+
+The comparison~\eqref{prediction} need not assume any upper bound on the mass of balls for~$\mu$. It improves the lower bound in Theorem~B of
+\href{../../upper/velocities.pdf}{\emph{Fluctuations of an average over velocities}} by removing the logarithmic loss. The pressure inequalities~\eqref{rate} constrain the rate at each tilt. They do not prove equality of the two uniform fluctuation indices.
+
+\section{A Gaussian inequality}
+
+We give the heat equation argument for the form of the Gaussian concavity inequality needed here. This also takes care of possible atoms and of deterministic parameters.
+
+\begin{lemma}\label{ehrhard}
+If~$N$ is a standard Gaussian vector in finite dimension and~$f(x,u)$ is finite and jointly convex, the family~$Y_u=f(N,u)$ satisfies~\eqref{q}.
+\end{lemma}
+
+\begin{proof}
+First suppose~$g(x,u)$ is smooth, concave and Lipschitz, with bounded derivatives of each positive order. Write~$z=(x,u)$ and
+\[
+       v(t,z)=\Phi^{-1}\E\Phi(g(x+\sqrt t\,N,u)).
+\]
+We prove concavity in~$z$ for~$0\le t\le1$. In fact~$v$ satisfies
+\[
+   \partial_t v=\tfrac12\Delta_x v-\tfrac12 v|\nabla_x v|^2,
+                          \qquad v(0,\cdot)=g .
+\]
+The full gradient of~$v$ has norm at most the Lipschitz constant of~$g$, since~$p\mapsto\phi(\Phi^{-1}(p))$ is concave, with derivative~$-\Phi^{-1}(p)$, and
+\[
+           \phi(v)\nabla_z v=\E[\phi(g)\nabla_z g]
+\]
+at the shifted argument of~$g$. In particular~$v$ has a uniform linear growth bound.
+
+Fix~$0<\alpha<1$ and put~$z_*=\alpha z_1+(1-\alpha) z_2$. For
+\[
+              C=v(t,z_*)-\alpha v(t,z_1)-(1-\alpha)v(t,z_2)
+\]
+use the operator~$\cL=\frac12\sum_j(\partial_{x_{1j}}+\partial_{x_{2j}})^2$. Substituting the equation gives
+\[
+   (\partial_t-\cL) C
+       =-\tfrac12|\nabla_x v(t,z_*)|^2 C + E,
+       \qquad
+     |E|\le K(1+|z_1|+|z_2|)|\nabla C|.
+\]
+Indeed the discrepancies in gradients at the two original points and at~$z_*$ appear in~$\nabla C$ with the respective weights. Add~$\delta e^{At}(1+|z_1|^2+|z_2|^2)$ to~$C$ with~$\delta>0$. At a first zero of the sum the spatial gradient vanishes and~$\partial_t-\cL$ on the sum is nonpositive. The displayed equation gives a strictly positive lower bound there for~$A$ sufficiently large, independent of~$\delta$. Such a first zero would be attained at finite points by the growth bound. Thus~$C\ge0$ on taking~$\delta$ to zero.
+
+Now use~$g(x,u,y)=j(y-f(x,u))+\sqrt j$, treating~$y$ also as a deterministic parameter. For Lipschitz~$f$ the preceding argument applies after smoothing~$f$ by convolution and passing to the limit. Every finite convex~$f$ is the increasing limit of maxima of finite sets of affine minorants, which permits dropping the Lipschitz condition by bounded convergence of~$\Phi(g)$. Take~$t=1,x=0$. As~$j\to\infty$ the averaged probabilities tend to~$\PP(Y_u\le y)$, including any mass at equality. Consequently if~$y_i=\QG_{Y_{u_i}}(s_i)$ then
+\[
+ \PP\big(Y_{\alpha u_1+(1-\alpha)u_2}
+                \le\alpha y_1+(1-\alpha)y_2\big)
+              \ \ge\ \Phi\big(\alpha s_1+(1-\alpha)s_2\big)
+\]
+by the concavity just proved. The endpoint probabilities are positive, so any infinite quantile of a probability in this argument can only improve the bound. This proves~\eqref{q}.
+\end{proof}
+
+\begin{lemma}\label{closed}
+Suppose for each~$u$ the laws of~$Y_u^j$ converge weakly to the law of~$Y_u$, and~\eqref{q} holds for each~$j$. Then~\eqref{q} holds in the limit.
+\end{lemma}
+
+\begin{proof}
+For each of three parameter values~$u_1,u_2,\alpha u_1+(1-\alpha)u_2$ the quantiles converge at continuity points of the limiting quantile function, by the definition using distribution functions. These functions are left continuous, with at most countably many discontinuities. Subtract the same small positive number from~$s_1,s_2$, chosen so that both shifted values and their indicated average are continuity points for the corresponding quantiles. Pass the convexity inequality to the limit at those points, then increase to the prescribed levels.
+\end{proof}
+
+\section{Passage from a pair to one field}
+
+Here are the two ingredients of the Gaussian representation used in the proof. Let~$F,G$ have the coupling with conditional operator~$P_b=\exp(-bM)$ of~\emph{Content} at a fixed~$b>0$. The operator~$M$ multiplies by the mass of the spectral set in the given time interval. We use its consistent couplings on the time line.
+\begin{enumerate}
+\item Given~$F$, the field~$G$ is a measurable function of a standard Gaussian process~$W$ over a separable real Hilbert space~$\HH_F$. By~\emph{Bundle}, Sections~1--4, this is the graph space of the geodesics of~$F$, with squared norm of a single graph indicator equal to the duration. Independent fields use independent copies and the direct sum of the spaces.
+\item For each prescribed finite set of directions~$h_i\in\HH_F$, which may be chosen measurably given~$F$, the point cost of~$G$ on an interval of length~$t$ has a version as a concave function of the coefficients in~$W+\sum c_i h_i$. The Lipschitz bound between two shifts is~$\sqrt{2bt}$ times the distance in~$\HH_F$. This is the conclusion of~\emph{Bundle}, Section~8, from the path action formula. It suffices to use rational coefficients and the almost sure Lipschitz and concavity inequalities there, at prescribed rational spatial and dyadic time endpoints.
+\end{enumerate}
+
+We also need the limit as~$b$ grows:
+\begin{equation}\label{mix}
+              P_b f\longrightarrow \E f\quad\text{in }L^2
+\end{equation}
+for every square integrable observation of the field. We include the argument since positivity of the spectral mass for a single point cost alone does not immediately imply this assertion for general observations.
+
+By the spectral formula the operators have a strong limit on bounded dyadic intervals, the projection onto zero mass. By consistency and density they have a strong limit on the time line. The limit is the conditional operator of a coupling. Indeed the pair laws are tight by their common marginals, and along a weak limit the identities on bounded continuous cylinder tests give that operator by density. The pair still has stationary independent joint time layers and the common affine frame and rotation invariances, by testing finite collections of costs in the weak limit. These symmetries at finite~$b$ follow also from the intrinsic time mass construction. Thus the paired locality result of~\emph{Rotations} applies to the limit. The limit operator is nonnegative and self-adjoint. By the classification of~\emph{Automatic}, a nonproduct limit would have operator~$P_a$ for a finite~$a\ge0$. This is impossible for the centered duration-one axial cost. Its spectral mass is strictly positive and finite almost surely under its spectral measure by~\emph{Content}, Section~1, so its covariance in the limiting pair is zero, whereas at finite~$a$ it is positive. Hence the limit is the product coupling, proving~\eqref{mix}. The conclusion holds on finite products as well by tensorization.
+
+\begin{proof}[Proof of Theorem~\ref{quantiles}]
+First use the prescribed countable point and time sets. Fix~$b$ and condition on~$F$. Choose a measurable orthonormal basis of~$\HH_F$ by orthogonalizing the countable graph list with rational subdivisions and skipping zeros. One may add unused independent standard Gaussian coordinates. For the finite list of negative costs take conditional expectations given the first~$n$ Gaussian coordinates, still with~$F$ fixed. These functions have finite convex versions on~$\R^n$.
+
+To check the last point, write~$z(x)$ for a conditional mean in the first~$n$ coordinates. For every fixed rational translation in these coordinates, the Lipschitz inequality for the original cost passes to~$z$ by integrating over the remaining coordinates. The same holds for the midpoint convexity inequality on rational translations. All these inequalities hold simultaneously for almost every~$x$ in Lebesgue measure, by equivalence with the finite Gaussian measure. The means are locally integrable. Convolution on~$\R^n$ gives ordinary Lipschitz convex functions, by continuity from rational translations, and the same uniform Lipschitz bound. Their local limit as the convolution scale tends to zero supplies the required version.
+
+Apply~$H$ to the resulting vector and the parameters~$u$. Monotonicity in the negative costs gives a jointly convex function. By Lemma~\ref{ehrhard} its conditional Gaussian quantiles are convex. As~$n\to\infty$ the conditional means converge to the negative costs by martingale convergence in the conditional experiment. The functions~$H$ are continuous. Therefore Lemma~\ref{closed} gives~\eqref{q} conditionally on~$F$. This reasoning holds for almost every~$F$ at each fixed~$b$.
+
+Now take~$b$ to infinity. By~\eqref{mix}, along a deterministic subsequence the conditional laws of the finite list of point costs converge weakly almost surely to their ordinary law. Use a countable convergence-determining set of bounded continuous tests on the list and diagonalization. Applying Lemma~\ref{closed} again proves~\eqref{q} for the ordinary law. Approximate arbitrary positive durations and point pairs by the countable data and use continuity. The remaining closure statements follow from Lemma~\ref{closed} and translation of quantiles.
+\end{proof}
+
+\section{Convexity of normalized logarithms}
+
+\begin{proof}[Proof of Theorem~\ref{laplace}]
+By~\eqref{q} it suffices to study~$Y_u=f(N,u)$ for a standard normal~$N$ and a finite jointly convex~$f$, namely the Gaussian quantile. First suppose~$f$ is smooth and Lipschitz with bounded derivatives of each positive order. For fixed~$\theta\ne0$ and~$u$ put
+\[
+        h(t,x)=\frac{1}{\theta}
+            \log\E e^{\theta f(x+\sqrt{1-t}\,N,u)}
+                                     \qquad(0\le t\le1).
+\]
+Then~$h_t+\tfrac12 h_{xx}=-\tfrac12\theta h_x^2$. The derivatives~$h_x,h_{xx}$ are bounded by differentiation, with constants allowed to depend on~$\theta$. For a standard Brownian motion~$B$ and a bounded adapted drift~$v$, put~$X_t=B_t+\int_0^t v_s\dd s$. It\^o's formula gives
+\[
+ \E\left[f(X_1,u)-\frac1{2\theta}\int_0^1 v_s^2\dd s\right]
+    =h(0,0)-\frac1{2\theta}
+           \E\int_0^1\big(v_s-\theta h_x(s,X_s)\big)^2\dd s.
+\]
+Equality to~$h(0,0)$ is attained by the bounded Lipschitz feedback on the right, using the ordinary integral equation for~$X$ for each Brownian path.
+
+For~$\theta>0$ the left side is maximized at equality. Substitute~$v=\theta w$ and obtain
+\[
+      \LL(\theta,u)=
+      \sup_w\E\left[
+        f\left(B_1+\theta\int_0^1 w_s\dd s,u\right)
+                    -\frac{\theta}{2}\int_0^1 w_s^2\dd s\right].
+\]
+This is jointly convex in~$\theta,u$ by taking the supremum of convex functions. For~$\theta<0$ the left side of the preceding identity with~$v$ is minimized at equality. It is jointly convex in~$v,\theta,u$ by convexity of~$v^2/(-\theta)$ for~$\theta<0$. Partial minimization over the common convex class of drifts proves convexity on this side too. The two sides join with the same first derivatives at zero by differentiation of the exponential moment, so the joint convexity holds across zero.
+
+For a Lipschitz convex~$f$ pass to the limit from smooth convolutions, using uniform approximation. For a finite convex~$f$ use increasing maxima of finite sets of affine minorants, retaining one fixed minorant. At~$\theta>0$ use monotone convergence with infinity allowed. At~$\theta<0$ use domination from the fixed minorant. At zero use convergence of expectations. This proves convexity in the stated sense. The supporting line at~$\theta=0$ has slope~$\Var Y/2$, which proves~\eqref{lower} and~\eqref{upper}.
+
+\paragraph{Strict skewness.}
+We give a separate argument requiring only third moments. Suppose~$Y$ is nonconstant, put~$m=\E Y$, $\sigma^2=\Var Y$ and couple~$Y=f(N)=\QG_Y(N)$ to~$Z=m+\sigma N$. The difference~$f(x)-m-\sigma x$ is convex. Unless it vanishes identically, both signs occur by equality of the means. There must be two sign changes. Indeed with only one change at~$x_0$, the product
+\[
+              (Y-Z)(Y+Z-2m-2\sigma x_0)
+\]
+has constant sign and is nonzero with positive probability since~$f$ is nondecreasing. This contradicts equality of the first two moments. Thus the negative set of the difference has finite endpoints~$x_1<x_2$, with equality there and nonnegative difference outside. Write~$z_i=m+\sigma x_i$. On the interval between~$Y$ and~$Z$ the product~$(s-z_1)(s-z_2)$ has the sign of~$Y-Z$, by monotonicity and equality at the endpoints. Hence
+\[
+            0<\E\int_Z^Y (s-z_1)(s-z_2)\dd s
+                =\frac13\E(Y-m)^3 .
+\]
+This proves the assertion. With exponential moments near zero the second derivative of~$\LL$ there is~$\E(Y-m)^3/3$. Strictness near zero, then convexity, give strictness throughout each half-line in the nonnormal case.
+\end{proof}
+
+A further consequence at a fixed positive tilt is worth recording. Put
+\[
+       D_\theta=\frac{e^{\theta Y}}{\E e^{\theta Y}},\qquad
+       \Ent_\theta=\E[D_\theta\log D_\theta]
+\]
+and write~$\Var_\theta$ for variance under this density. Where the exponential moment is finite in a neighborhood,
+\begin{equation}\label{entropy}
+                \theta^2\Var_\theta Y\ge 2\Ent_\theta
+                                        \qquad(\theta>0).
+\end{equation}
+For~$\theta<0$ the inequality reverses. Indeed the derivative of~$\LL$ is~$\Ent_\theta/\theta^2$ in either case.
+
+For an uncapped point cost the strict sign gives
+\begin{equation}\label{strict}
+         \E(Z_t-\E Z_t)^3\le -c q(t)^3
+\end{equation}
+with~$q(t)^2=\Var Z_t$ and~$c>0$ uniform over the laws and~$t>0$. In fact the negative crossing estimate of~\emph{Pairs} gives~$\PP(Z_s\le-q(s))\ge c_0$ for every~$s$. Using the trial through zero at each grid time~$j/n$ and independence,
+\[
+              \PP(Z_1\le-n q(1/n))\ge c_0^n .
+\]
+This excludes normality since in standard deviation units~$q(1/n)\ge c n^{-\rho}$ with~$\rho<1/3$. Thus the third moment has the strict sign by Theorem~\ref{laplace}. Compactness of the family in these units and uniform fourth moments give a uniform strict bound. Change units to duration~$t$ for~\eqref{strict}.
+
+\section{Pressure and prediction averages}
+
+\begin{proof}[Proof of Theorem~\ref{pressure}]
+By Theorems~\ref{quantiles} and~\ref{laplace},
+\[
+                  a\longmapsto\frac1{t a}
+                                  \log\E e^{-a Z_t}
+\]
+is convex on~$(0,\infty)$. The necessary moments follow from the pressure bound, which by independent concatenation gives~$\log\E e^{-a Z_t}\le t p(a)$ at all~$a>0$, and the ordinary correction bound giving exponential moments near zero. Letting~$t\to\infty$ proves convexity of~$g(a)=p(a)/a$. Also~$p(a)>0$ for~$a>0$, and~$p(a)\le C a^{1/\rho}$ at~$0<a\le1$ by the pressure comparison in~\emph{Hills}. Thus~$g(0)=g'(0+)=0$. Convexity yields~$a g'(a)>g(a)$ for~$a>0$, since equality would give linearity back to zero. This proves strict monotonicity of~$p(a)/a^2$ and the first assertion of~\eqref{rate}. The second follows by differentiating~$g$ twice.
+
+Recall the prediction in an independent stationary terminal height~$H$ of zero slope, anchored at zero:
+\[
+       M_T(\mu)=\int\left[
+             \E_H\min_y\left\{D_{0,T}(0,y)+H(y)-v\cdot y\right\}
+                                 +T|v|^2/2\right]\dd\mu(v).
+\]
+The negative of this variable has convex Gaussian quantiles. For example, take independent samples of~$(v,H)$ from the product of~$\mu$ with the stationary law. Average over finitely many samples, restrict each minimum to a growing compact grid, and keep the samples fixed when applying Theorem~\ref{quantiles}. Each negative minimum is a maximum of affine functions of the negative point costs. Pass first to the full spatial minimum by continuity and confinement. Then choose a deterministic sequence of samples giving the conditional expectation in the limit almost surely in~$D$, by the law of large numbers and Fubini. Integrability follows from the stationary height and correction estimates used in~\emph{Directions}, Section~2. Lemma~\ref{closed} gives the assertion.
+
+We have~$\E M_T(\mu)=0$ and all exponential moments at fixed~$T$. Indeed the estimate~$\|M_T(v)\|_l\le C l q(T/l)$ of~\emph{Directions} gives the same estimate for~$M_T(\mu)$, and~$q(T/l)\le C_T l^{-\sigma}$ for~$l\ge1$ with~$\sigma>0$. This proves~\eqref{prediction} by~\eqref{lower} and~\eqref{upper}. If~$\mu$ has finite energy in~\emph{Directions}, Lemma~\ref{closed} applies also to the negative of its~$L^2$ limit~$Y_D(\mu)$, and the moment bounds there give the same inequalities with finite exponential moments near zero.
+
+For a uniform disk the fast tail rate of~$Y_D(\mu)$ is the unique positive solution of
+\[
+           \theta\sup_{0<a\le\theta}p(a)/a^2=R^2/4
+\]
+by~\emph{Directions}, Section~1. Strict increase places the supremum at~$\theta$. This proves~\eqref{disk}, and also shows that every proper subset of mass in~$(0,1)$ has strict slack at this tilt in the mass and inertia criterion of that note.
+\end{proof}
+
+One can also pass the joint convexity to~$\theta^{-1}\log\E\exp(-\theta M_T(\mu))$ when adding a deterministic parameter before the infimum, provided the negative payoff has the convexity in Theorem~\ref{quantiles} and the stated moments hold. As one example, for velocities~$v_i$ varying independently with masses~$m_i>0$ the joint convex function is
+\[
+        \frac1\theta\log\E\exp\left(-\theta\sum_i m_i M_T(v_i)\right)
+                   +\frac T2\sum_i m_i |v_i|^2.
+\]
+At positive~$\theta$ its limit per unit time is the maximum over partitions of
+\[
+    \sum_{A}\left(
+             \frac{p(\theta m_A)}{\theta}
+               +\frac{1}{2m_A}\left|\sum_{i\in A}m_i v_i\right|^2
+             \right),
+               \qquad  m_A=\sum_{i\in A}m_i ,
+\]
+by~\emph{Directions}, Section~5, with a rescaling of~$\theta$ if the masses do not sum to one. Each individual term is convex by Theorem~\ref{pressure}.
+
+\section{Finite lists of slopes at any tilt}
+
+A consequence for the finite-list criterion of
+\href{../../upper/fans.pdf}{\emph{Fans}} is that one can read the smaller pressures~$p(\lambda/n)$ from a single fixed tilt~$\lambda$ by elementary planar configurations for every sufficiently large~$n$. The configurations do not depend on the law or the tilt. Write~$\Pi_\lambda$ for the incoming profile measure in that criterion and~$L_f(w)=\sup_x(w\cdot x-f(x))$. For points~$e_1,\ldots,e_n$ satisfying
+\[
+           \sum_i e_i=0,\qquad
+           \frac1n\sum_i |e_i|^2=1,
+\]
+let~$v_*$ be the supremum of nonnegative~$v$ such that
+\[
+              \int\exp\left(
+                     \frac{\lambda}{n}\sum_i L_f(v e_i)
+                    \right)\dd\Pi_\lambda(f)<\infty .
+\]
+
+\begin{proposition}\label{lists}
+Choose the~$n$ nearest lattice points of~$\mathbb Z^2$ to the origin, breaking ties arbitrarily. Center them at their mean and normalize their second moment as above. For all sufficiently large~$n$, uniformly in the tilt and law, these points give
+\begin{equation}\label{vn}
+       v_*^2=2\left(\frac{p(\lambda)}{\lambda}
+                   -\frac{p(\lambda/n)}{\lambda/n}\right).
+\end{equation}
+The same formula holds for every tilt with the regular polygons on the unit circle at~$2\le n\le8$, using antipodal points at~$n=2$. These assertions use the finite-list theorem of~\emph{Fans}.
+\end{proposition}
+
+\begin{proof}
+Put~$g(a)=p(a)/a$. For a block~$B$ of~$m$ points set
+\[
+      t=m/n,\qquad e_B=\frac1m\sum_{i\in B}e_i,\qquad
+       D_B=\frac1n\sum_{i\in B}|e_i-e_B|^2 .
+\]
+It suffices for every nonempty block to have
+\begin{equation}\label{block}
+         D_B\ \ge\
+           t\,\frac{g(\lambda t)-g(\lambda/n)}
+                    {g(\lambda)-g(\lambda/n)} .
+\end{equation}
+In fact the partition scores in~\emph{Fans}, divided by~$\lambda$, are
+\[
+          \sum_B t\,g(\lambda t)+
+                            \frac{v^2}{2}\left(1-\sum_B D_B\right).
+\]
+At the proposed value of~$v_*$ the scores are at most~$g(\lambda)$ by~\eqref{block}, with equality on singletons. Above that value the singleton partition exceeds~$g(\lambda)$. Below it every partition into at least two blocks has strict slack, since it is strict at zero by strict increase of~$g$. This proves sufficiency by the criterion, without requiring integrability at equality.
+
+For a regular polygon~$|e_B|$ is at most~$\sin(\pi m/n)/(m\sin(\pi/n))$ by projection onto the direction of their sum. For~$n\le8$,
+\begin{equation}\label{smallpolygon}
+         \left(\frac{\sin(\pi m/n)}{m\sin(\pi/n)}\right)^2
+                            \le\frac{n-m}{n-1}.
+\end{equation}
+Here is a short check. For~$m=1,n$ there is equality. For~$m=2<n$ one needs~$(n-1)\sin^2(\pi/n)\ge1$. The values for~$n=3,4,5,6$ are respectively~$3/2,3/2,(5-\sqrt5)/2,5/4$. For~$n=7$ use~$\sin x\ge x-x^3/6$ at~$x=\pi/7$, and for~$n=8$ use~$7(2-\sqrt2)/4>1$. For~$3\le m<n$ it is enough that
+\[
+               m^2(n-m)\sin^2(\pi/n)\ge n-1 .
+\]
+The minimum in~$m$ occurs at one of~$3,n-1$. At~$m=n-1$ this follows from the case~$m=2$. At~$m=3$ it follows by the same case since~$9(n-3)\ge(n-1)^2$ for~$4\le n\le7$. For~$n=8$ and~$4\le m\le7$ use~$m^2(8-m)\ge49$ and the case~$m=2$. At~$n=8$ and~$m=3$ use the full numerator in~\eqref{smallpolygon}, giving~$(1+\sqrt2)^2/9\le 5/7$. Therefore~$D_B\ge t(m-1)/(n-1)$, proving~\eqref{block} by convexity of~$g$ between~$\lambda/n$ and~$\lambda$.
+
+For the lattice assertion we first quantify the strict inequality in~\eqref{rate}. By the uniform pressure comparison of~\emph{Hills}, for~$0<t\le1$,
+\[
+              g(at)/g(a)\le C t^{1/\rho-1}.
+\]
+Choose a single~$0<t_0<1/2$ making the right side at~$t_0$ at most~$t_0/2$. Convexity yields
+\[
+        \frac{a g'(a)}{g(a)}
+             \ge \frac{1-t_0/2}{1-t_0}
+                       \ge 1+\delta,\qquad \delta=t_0/2 .
+\]
+Integrating, we obtain~$g(at)/g(a)\le t^{1+\delta}$ for all~$0<t\le1$. In particular the right side of~\eqref{block} is at most~$t^{2+\delta}$.
+
+Write~$x_i$ for the original lattice points,~$\bar x$ for their mean and~$V_n=n^{-1}\sum_i|x_i-\bar x|^2$. The union of the unit squares centered at these points lies between disks centered at zero of radii~$\sqrt{n/\pi}\pm C$. Indeed first sandwich it about the distance of the last point with a fixed radius error by rounding, then use its area. Thus~$\bar x=O(1)$ and
+\[
+              V_n=n/(2\pi)+O(\sqrt n),\qquad
+                   \max_i |e_i|^2\le2+O(n^{-1/2}).
+\]
+For a block of size~$m$ take the union of just its~$m$ squares. Its second moment about its mean is at least that of a disk of area~$m$, by filling at the smallest radii first. Subtract the inertia~$1/6$ in each square to obtain
+\[
+            D_B\ge \frac{m^2/(2\pi)-m/6}{n V_n}.
+\]
+For~$m\ge2$ this gives~$D_B\ge c t^2$ with absolute~$c>0$. It proves~\eqref{block} at small~$t$. On every closed interval in~$(0,1)$ the same bound gives~$D_B\ge t^2-o(1)$ uniformly, again sufficient. For~$t$ near one use centering to get
+\[
+ D_B
+ =1-\frac1n\sum_{i\notin B}|e_i|^2-t|e_B|^2
+ \ \ge\ 1-\big(2+O(n^{-1/2})\big)\frac{1-t}{t}.
+\]
+For~$n$ sufficiently large and~$t$ sufficiently close to one this dominates~$t^{2+\delta}$, by the strict slope gap at one. Both neighborhoods in~$t$ can be taken fixed independently of~$n$. The singletons have equality in~\eqref{block}. This proves the proposition.
+\end{proof}
+
+Formula~\eqref{vn} at arbitrary large~$n$ therefore does not require the tilt to maximize~$p(a)/a^3$ over smaller arguments. The pressure inequalities here give no monotonicity of that last ratio, and the common growth exponent remains open.
+
+\end{document}
