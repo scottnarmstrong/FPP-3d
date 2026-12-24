@@ -12,7 +12,7 @@ G = 10**14   # denominator of stored prices and coefficients
 P = 24       # number of comparison slopes
 R = 10**16   # denominator used in rounding costs
 B = F(3, 4)
-ELL = F(1041,100)
+ELL = F(207,20)
 R_POWER = 2 / (2 + B)
 KNOTS = [F(1), F(5,6), F(2,3), F(1,2), F(0)]
 
@@ -58,7 +58,7 @@ def lower_prefix(masses, norms):
                 total += isqrt(cap*available)
                 break
             cap -= n
-            check(cap >= 0,'negative remaining squared norm')
+            check(cap >= 0,'negative norm budget')
             total += m
             available -= m*m//n
         out.append(total)
@@ -173,7 +173,7 @@ def lower_convex(g,y):
     return y
 
 
-def continuation(anchors,shares,net,coeff,pd,tag):
+def continuation(anchors,shares,net,coeff,pd,tag,chi,scale):
     """Sufficient dual test for adaptive second and third comparisons.
 
     Prices d and supports v are divided by the row price lambda.
@@ -214,33 +214,53 @@ def continuation(anchors,shares,net,coeff,pd,tag):
         k=2*(32*b//R)+1
         psi.append(max(0,128*k*b-k*k*R))
     # psi=4096*R*tangent. The value at beta=6 agrees with the left piece.
-    v=[0]*len(g)
-    for t in (2,1,0):
-        v=[x+int(shares[t]*y//1) for x,y in zip(v,ref)]
-        if t==0:
-            break
-        base=v
-        slope=end*sum(shares[t:])
-        rise=[(slope*(r-l))//1 for l,r in zip(g,g[1:])]
-        for j in range((t-1)*24,t*24):
-            c=coeff[j]/4096
-            a,b=c.numerator,c.denominator
-            z=net[j]*R
-            check(z.denominator==1,'price unit')
-            h=z.numerator
-            check(a*psi[-1]>=b*h,('last tangent',tag,j))
-            v=lower_convex(g,[min(y,x+(a*w)//b-h)
-                              for x,y,w in zip(v,base,psi)])
-            # In exact arithmetic clip all slopes exceeding the right ray.
-            # Flooring each increment and the hull ordinates gives a lower bound.
-            for k,delta in enumerate(rise):
-                if v[k+1]>v[k]+delta:
-                    v[k+1]=v[k]+delta
+    def bounds(shares,net,coeff):
+        v=[0]*len(g)
+        for t in (2,1,0):
+            v=[x+int(shares[t]*y//1) for x,y in zip(v,ref)]
+            if t==0:
+                break
+            base=v
+            slope=end*sum(shares[t:])
+            rise=[(slope*(r-l))//1 for l,r in zip(g,g[1:])]
+            for j in range((t-1)*24,t*24):
+                c=coeff[j]/4096
+                a,b=c.numerator,c.denominator
+                z=net[j]*R
+                h=-((-z)//1)
+                v=lower_convex(g,[min(y,x+(a*w)//b-h)
+                                  for x,y,w in zip(v,base,psi)])
+                # In exact arithmetic clip all slopes exceeding the right ray.
+                # Flooring each increment and the hull ordinates gives a lower bound.
+                for k,delta in enumerate(rise):
+                    if v[k+1]>v[k]+delta:
+                        v[k+1]=v[k]+delta
+        return v
+
+    v=bounds(shares,net,coeff)
+    if chi>1:
+        alt=[F(0),chi*shares[1],chi*shares[2]]
+        prices=net[:24]+[scale*a for a in net[24:]]
+        penalties=[chi*c for c in coeff[:24]]+[chi*chi*c for c in coeff[24:]]
+        w=bounds(alt,prices,penalties)
+    else:
+        w=v
     for j,(p,d) in enumerate(pd):
         m=-((-R*p)//1)
         n=(R*d-end)//1
-        check(all(n*R >= b*m-R*v0 for b,v0 in zip(g,v)),
-              ('continuation',tag,j,max(b*m-R*v0-n*R for b,v0 in zip(g,v))))
+        left=right=None
+        for b,y,z in zip(g,v,w):
+            k=n*R-b*m
+            a=k+R*y
+            c=k+R*z
+            check(max(a,c)>=0,('grid',tag,j,b,a,c))
+            if left is not None and (left<0 or a<0) and (right<0 or c<0):
+                # If neither line works at both ends, their positive parts
+                # must cover the interval together.
+                check((left*c>=a*right) if left>=0 else (a*right>=left*c),
+                      ('crossing',tag,j,b))
+            left,right=a,c
+        check(left>=0,('right ray',tag,j))
 
 
 def main():
@@ -258,12 +278,12 @@ def main():
         if k+1==len(data):
             return cost_units[k]
         return cost_units[k]-(cost_units[k]-cost_units[k+1])*(z-price_units[k])//(price_units[k+1]-price_units[k])
-    check(len(data) == 361, 'table length')
+    check(len(data) == 360, 'table length')
     check(prices[0] > 1 and min(costs) > 0, 'sign')
     check(all(a < b for a,b in zip(prices, prices[1:])), 'price order')
     check(all(a>=b for a,b in zip(costs,costs[1:])), 'cost order')
-    check(B / (ELL + 3) == F(25,447), 'exponent')
-    counts = {1: 0, 2: 0, 3: 0, 4: 0}
+    check(B / (ELL + 3) == F(5,89), 'exponent')
+    counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
     worst = F(0)
 
     def upper(z, r=ELL/2):
@@ -279,9 +299,13 @@ def main():
         joint = row.pop()
         check(joint in (0,1,2) and (i>0 or joint==0),"joint flag")
         lam, rho, m = prices[i], costs[i], row[2]
-        check(m in (1,2,3,4) and (i != 0 or m == 1), ('type', i))
+        check(m in (1,2,3,4,5) and (i != 0 or m == 1), ('type', i))
         counts[m] += 1
-        dynamic=m==4
+        swing=m==5
+        dynamic=m>=4
+        chi=F(1)
+        scale=F(1)
+        ratio=F(1)
         if dynamic:
             m=3
         shares=SHARES
@@ -299,7 +323,7 @@ def main():
         n = n1 + (m-1)*P
         stop = 13+2*n-m if m <= 2 else 13+n+80+156
         if dynamic:
-            stop=13+28+3+76
+            stop=13+28+3+76+2*swing
         profile = last = None
         if m==3:
             ratios=[F(k,G) for k in row[-56:-28]]
@@ -327,7 +351,11 @@ def main():
             mult=mult[:28]+[F(1)]*48
             shares=[F(k,G) for k in row[41:44]]
             check(min(shares)>0 and sum(shares)==1, 'continuation shares')
-            signal=[F(k,G) for k in row[44:]]
+            signal=[F(k,G) for k in row[44:120]]
+            if swing:
+                chi,scale=[F(k,G) for k in row[120:122]]
+                ratio=chi*(1-shares[0])
+                check(chi>1 and scale>0 and shift<ratio<=1,('plans',i))
             check(len(signal)==76 and min(signal)>0, 'signal signs')
         check(min(mult)>0, ('multipliers',i))
         check(0 < xi < 1 and 0 < u < 1, ('parameters',i))
@@ -421,7 +449,12 @@ def main():
                 ah=-((-G*a)//1)
                 bound=max(tp*price_hi(th*G//ah) for th,tp in tests)
                 alternative=F(ah*bound,G*G*R)
-                cost=max(cost,max(a*tau_upper*value(theta/a),alternative)+b*value(d/b))
+                match=max(a*tau_upper*value(theta/a),alternative)
+                cost=max(cost, match+b*value(d/b))
+                if swing:
+                    altb=(ratio-shift)*p
+                    check(altb>0 and a+altb==1+ratio*p,'alternative split')
+                    cost=max(cost, (match+altb*value(ratio*d/altb))/ratio)
             return ceiling(cost)
 
         if m >= 2:
@@ -506,7 +539,7 @@ def main():
                 raw[j]=signal[j]*lam/w
                 c=D2 if j<52 else D3
                 coeff.append(lam*w/(c*y))
-            continuation(anchors,shares,signal[28:],coeff,seq,i)
+            continuation(anchors,shares,signal[28:],coeff,seq,i,chi,scale)
         else:
             # For these rows the stored p0 is the common terminal mass.
             U = 1+p0
@@ -593,6 +626,7 @@ def main():
                 check(need <= 0, ('level mass',i,start))
                 worst_norm = max(worst_norm,expense)
             upper2 = 0
+            alt2 = 0
             for k in range(count):
                 z = raw[start_index+k]/caps[k]
                 if i == 0:
@@ -603,7 +637,12 @@ def main():
                     amount=value(z)
                 p = -((-R*weight[k]*caps[k]*amount)//1)
                 upper2 += (p*p+norm[k]-1)//norm[k]
+                if stage==2 and swing:
+                    q=-((-R*weight[k]*caps[k]*value(scale*z))//1)
+                    alt2 += (q*q+norm[k]-1)//norm[k]
             coefficients[stage] = F(isqrt(worst_norm*upper2)+1,R)
+            if stage==2 and swing:
+                alternative=F(isqrt(worst_norm*alt2)+1,R)
             start_index += count
         check(start_index == n, ('number of levels', i))
         s = F(1)
@@ -627,7 +666,10 @@ def main():
             end = floor_power(value(gam)**2/D3, R_POWER/2) + 1
             tail = k2 + upper(F(end+ceil_pow(k3),R),1/R_POWER)
             mid = floor_power(A3**2/D2, R_POWER/2) + 1
-            block = k1 + upper(F(mid+ceil_pow(tail),R),1/R_POWER)
+            if swing:
+                mid=max(mid,floor_power(alternative**2/(chi*D2),R_POWER/2)+1)
+            inner=upper(F(mid+ceil_pow(tail),R),1/R_POWER)
+            block=max(k1+inner,chi*inner)
             total += floor_power(A2**2/D, R_POWER/2) + 1
             total += ceil_pow(block)
         bound = floor_power(U*rho, R_POWER)
