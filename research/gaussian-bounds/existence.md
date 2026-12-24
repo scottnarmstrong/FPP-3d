@@ -2,6 +2,24 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Distinguishing two destinations
+
+[Distinguishing two destinations](destination.pdf) ([source](destination.tex)) uses one fair coin. Given the coin, tilt the field by the exponential of minus the cost of the trip to the chosen destination. Observe a noisy copy of the field at level $b$ and guess the coin.
+
+For separation $d\le C\sqrt T$, put $s=\log(1+d^2)/L_b$ with $L_b=4\pi/Q_D(2b)$. The optimal success probability at tilt one equals
+
+$$
+ \Psi(s)+o(1),\qquad \Psi(s)=
+ \begin{cases}
+ \Phi(\sqrt{-\log(1-s)/2}) & 0\le s<1,\\
+ 1 & s\ge1 ,
+ \end{cases}
+$$
+
+where $\Phi$ is the standard normal distribution function. The error tends to zero as $b,T\to\infty$ with no upper restriction on $T$. When the trip is sufficiently long, even access to the true earlier field adds asymptotically no advantage over seeing just the noisy end in Section 5.
+
+Under either stationary extremal law take $T=\lceil \exp(b^3)\rceil$ and $d=\exp(b^u/2)$. The probability tends to $1/2$ below $u=3\kappa_\pm/(1-2\kappa_\pm)$ and to one above it, for $0<u<3$. The curve has a common shape across laws. Showing that the two transition locations agree would prove existence.
+
 ## A conditional Brownian limit
 
 [A fast path given one noisy observation](given.pdf) ([source](given.tex)) gives a functional central limit theorem below the contact threshold, where $\limsup a^3 Q_D(2b)\log T/(4\pi)<1$. Observe the entire noisy field, and draw a field given this observation with density proportional to $\exp(-aZ_T)$ for a point trip. The conditional law of the position divided by $\sqrt T$ tends to a planar Brownian bridge of variance rate $1/a$. Jointly, the centered accumulated cost divided by $\sqrt T$ tends to independent Brownian motion of variance rate $p''_D(a)$. The likelihood of the observation can still have a nonconstant lognormal limit.
