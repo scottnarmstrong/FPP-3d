@@ -12,7 +12,7 @@ G = 10**14   # denominator of stored prices and coefficients
 P = 24       # number of comparison slopes
 R = 10**16   # denominator used in rounding costs
 B = F(3, 4)
-ELL = F(165,16)
+ELL = F(72,7)
 R_POWER = 2 / (2 + B)
 KNOTS = [F(1), F(5,6), F(2,3), F(1,2), F(0)]
 
@@ -83,13 +83,11 @@ def nonnegative(a,b,c,lo,hi):
     return a >= 0 or a*a <= 4*b*c
 
 
-def joint_test(entries,allocation,xi,u,i,profile=None,last=None):
+def joint_test(entries,allocation,xi,u,i,profile=None,last=None,via=None):
     """Verify all interval and second-prefix conditions in Section 7 of the accompanying note."""
     T = 10**17
     def first(x):
         return x.numerator,x.denominator
-    def later(x,y):
-        return y is not None and (x is None or x[0]*y[1]>y[0]*x[1])
     def terms(pos,count):
         weights = [w for w,_ in entries[pos:pos+count][::-1]]
         m = [(T*w*c)//G for w,c in zip(weights,allocation[2*pos:2*pos+count][::-1])]
@@ -97,7 +95,7 @@ def joint_test(entries,allocation,xi,u,i,profile=None,last=None):
         check(min(m)>0 and min(n)>0,'joint masses')
         return weights,m,n
     w1,m1,r1 = terms(0,28)
-    if last:
+    if last and via is None:
         w2,m2,r2 = [F(1)],[T*last[0]//G],[last[1]]
         check(min(m2)>0 and min(r2)>0,'terminal masses')
     else:
@@ -130,9 +128,36 @@ def joint_test(entries,allocation,xi,u,i,profile=None,last=None):
         for s in KNOTS:
             d=2*xi*s/(1+u+(1-u)*s*s)
             include(z,None,U[-1]+T*(xi-d),T*d*d/2)
-    need = 0
+    if via is None:
+        cover(pieces,w2,m2,r2,T,i,1)
+        return
+    # The intermediate envelope ordinates have denominator T.
+    check(len(via)==23 and 0<via[0] and via[-1]<T and
+          all(a<b for a,b in zip(via,via[1:])), 'intermediate ordinates')
+    V=[0]+via+[T]
+    cover(pieces,[F(b-a,T) for a,b in zip(V,V[1:])],m2,r2,T,i,1)
+    # Construct the affine pieces of the intermediate envelope.
+    pieces=[]
+    z=F(0)
+    for k,(wt,y) in enumerate(entries[28:52][::-1]):
+        h=2*wt/y
+        slope=(V[k+1]-V[k])/h
+        include(z,z+h,V[k]-slope*z,slope)
+        z+=h
+    include(z,None,F(T),F(0))
+    if last:
+        w3,m3,r3=[F(1)],[T*last[0]//G],[last[1]]
+        check(min(m3)>0 and min(r3)>0,'terminal masses')
+    else:
+        w3,m3,r3=terms(52,24)
+    cover(pieces,w3,m3,r3,T,i,2)
+
+
+def cover(pieces,w2,m2,r2,T,i,label):
+    def later(x,y):
+        return y is not None and (x is None or x[0]*y[1]>y[0]*x[1])
     for end in range(1,len(w2)+1):
-        need += -((-T*w2[end-1])//1)
+        need = -((-T*sum(w2[:end]))//1)
         order = sorted(range(end),key=lambda j:F(m2[j],r2[j]))
         # On a segment, twice the covered mass is 2*H-Rs*x+J/x
         # up to rounding J down.
@@ -148,7 +173,7 @@ def joint_test(entries,allocation,xi,u,i,profile=None,last=None):
                 if later(left,right):
                     continue
                 check(nonnegative(a+2*c*(H-need),b-c*Rs,c*J,left,right),
-                      ('joint level',i,end,j,x,y))
+                      ('joint level',i,label,end,j,x,y))
             if j is not None:
                 H -= m2[j]
                 Rs -= r2[j]
@@ -280,11 +305,11 @@ def main():
         if k+1==len(data):
             return cost_units[k]
         return cost_units[k]-(cost_units[k]-cost_units[k+1])*(z-price_units[k])//(price_units[k+1]-price_units[k])
-    check(len(data) == 351, 'table length')
+    check(len(data) == 348, 'table length')
     check(prices[0] > 1 and min(costs) > 0, 'sign')
     check(all(a < b for a,b in zip(prices, prices[1:])), 'price order')
     check(all(a>=b for a,b in zip(costs,costs[1:])), 'cost order')
-    check(B / (ELL + 3) == F(4,71), 'exponent')
+    check(B / (ELL + 3) == F(7,124), 'exponent')
     counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
     worst = F(0)
 
@@ -299,7 +324,7 @@ def main():
 
     for i,row in enumerate(data):
         joint = row.pop()
-        check(joint in (0,1,2) and (i>0 or joint==0),"joint flag")
+        check(joint in (0,1,2,3) and (i>0 or joint==0),"joint flag")
         lam, rho, m = prices[i], costs[i], row[2]
         check(m in (1,2,3,4,5,6) and (i != 0 or m == 1), ('type', i))
         counts[m] += 1
@@ -334,7 +359,15 @@ def main():
             tau_list=[F(k,G) for k in row[-28:]]
             check(min(ratios)>0 and 0<min(tau_list)<=max(tau_list)<1,'channels')
             row=row[:-56]
-        if joint == 2:
+        via=None
+        if joint==3:
+            check(swing or bounce,('triple transfer',i))
+            via=row[-23:]
+            row=row[:-23]
+            if bounce:
+                last=row[-2:]
+                row=row[:-2]
+        if joint >= 2:
             if m == 1:
                 last=row[-2:]
                 row=row[:-2]
@@ -405,7 +438,7 @@ def main():
         # Read the intervals backwards, accumulating each possible suffix.
         entries = pairs + entries[::-1]
         check(len(entries)==n1, ('length',i))
-        if joint==2:
+        if joint>=2:
             # P(z) = sqrt(D/2) (Q(z)+a)/e on the piece.
             qsum=F(0)
             a=F(0)
@@ -597,7 +630,7 @@ def main():
 
         if joint:
             check(m>=2 or last,"joint length")
-            joint_test(entries,allocation,xi,u,i,profile,last)
+            joint_test(entries,allocation,xi,u,i,profile,last,via)
         start_index = 0
         for stage in range(m):
             count = n1 if stage == 0 else P
@@ -615,9 +648,9 @@ def main():
             check(min(capmass)>0, ('cap resolution',i))
             reserve = [(a*a)//d for a,d in zip(capmass,norm)]
             target = worst_norm = 0
-            if joint and stage<2:
+            if joint and (stage<2 or via is not None):
                 worst_norm = 10**17
-            for start in ([] if joint and stage<2 else range(count-1,-1,-1)):
+            for start in ([] if joint and (stage<2 or via is not None) else range(count-1,-1,-1)):
                 target += demand[start]
                 need = target
                 free = sum(reserve[start:])
@@ -668,8 +701,9 @@ def main():
             total += ceil_pow(right)
         elif bounce:
             k1,k2=[u*right for u in shares]
-            mid=max(floor_power(value(gam)**2/D2,R_POWER/2)+1,
-                    floor_power(value(late)**2/(chi*D2),R_POWER/2)+1)
+            c,nr=(F(last[0],G),F(last[1],10**17)) if last else (F(1),F(1))
+            mid=max(floor_power((c*value(gam/c))**2/(D2*nr),R_POWER/2)+1,
+                    floor_power((c*value(late/c))**2/(chi*D2*nr),R_POWER/2)+1)
             inner=upper(F(mid+ceil_pow(k2),R),1/R_POWER)
             block=max(k1+inner,chi*inner)
             total += floor_power(coefficients[1]**2/D, R_POWER/2) + 1
