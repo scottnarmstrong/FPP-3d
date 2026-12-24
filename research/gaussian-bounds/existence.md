@@ -2,6 +2,20 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## A test using three expected costs
+
+[Two choices for a short part of a trip](twolayers.pdf) ([source](twolayers.tex)) gives a formula for the relative difference between the indices. Use law $E$ outside a middle interval of length $h$ on a trip from zero to zero in time two. Allow both crossing locations to vary. Compare the expected cost when the middle interval costs $|x-y|^2/(2h)$, when it uses one independent layer of law $D$, and when we can pick the better of two such layers with the same exterior. Let $A_h$ be the first expected cost minus the second, and $B_h$ the second minus the third.
+
+For $L=\log(1/h)$ and $\theta=1+L^{-1/2}$ the result is
+
+$$
+\lim_{h\downarrow 0}\sup_{D,E}
+\frac{(\log 2)(\theta A_h-A_{\theta h})}{(\theta-1)L B_h}
+=1-\frac{\kappa_-}{\kappa_+}.
+$$
+
+In particular **equality is equivalent to** $\sup_{D,E}(A_h)_+/B_h=o(L)$. The ratio stays bounded when the standard deviation inside is at most a fixed multiple of the one outside at duration $h$. In the opposite regime the [conditional Gumbel limit](notes/push/modes/soft.md) evaluates the gain from the second copy. Proving the sublogarithmic bound uniformly in that regime is still open.
+
 ## The limiting forecast for a smoother price
 
 [A Gaussian limit for forecasts with smoother prices](white.pdf) ([source](white.tex)) describes one of the two orders in the unequal-index case. Hold the upper-law price $f$ fixed and reveal the last $h$ units of the lower law $D$. Write $\zeta_f$ for the conditional density of the winning location. The change $U_h(f)$ in the predicted minimum satisfies

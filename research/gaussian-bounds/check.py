@@ -12,7 +12,7 @@ G = 10**14   # denominator of stored prices and coefficients
 P = 24       # number of comparison slopes
 R = 10**16   # denominator used in rounding costs
 B = F(3, 4)
-ELL = F(207,20)
+ELL = F(165,16)
 R_POWER = 2 / (2 + B)
 KNOTS = [F(1), F(5,6), F(2,3), F(1,2), F(0)]
 
@@ -173,17 +173,17 @@ def lower_convex(g,y):
     return y
 
 
-def continuation(anchors,shares,net,coeff,pd,tag,chi,scale):
+def continuation(anchors,shares,net,coeff,pd,tag,chi,scale,bonus):
     """Sufficient dual test for adaptive second and third comparisons.
 
     Prices d and supports v are divided by the row price lambda.
     The beta grid and stored support values use a common denominator R.
     """
-    check(len(net)==len(coeff)==48 and min(net)>0 and min(coeff)>0,'late list')
+    check(len(net)==len(coeff)==24*(len(shares)-1) and min(net)>0 and min(coeff)>0,'late list')
     check(len(pd)==29, 'first list')
     start = anchors[0][0]
     end = anchors[-1][0]
-    check(0<start<end and all(start<=p<=end for p,d in pd),'pair domain')
+    check(0<=start<end and all(start<=p<=end for p,d in pd),'pair domain')
     hull=[]
     for p,d in anchors:
         if hull:
@@ -216,7 +216,7 @@ def continuation(anchors,shares,net,coeff,pd,tag,chi,scale):
     # psi=4096*R*tangent. The value at beta=6 agrees with the left piece.
     def bounds(shares,net,coeff):
         v=[0]*len(g)
-        for t in (2,1,0):
+        for t in range(len(shares)-1,-1,-1):
             v=[x+int(shares[t]*y//1) for x,y in zip(v,ref)]
             if t==0:
                 break
@@ -239,10 +239,12 @@ def continuation(anchors,shares,net,coeff,pd,tag,chi,scale):
 
     v=bounds(shares,net,coeff)
     if chi>1:
-        alt=[F(0),chi*shares[1],chi*shares[2]]
+        alt=[F(0)]+[chi*x for x in shares[1:]]
         prices=net[:24]+[scale*a for a in net[24:]]
         penalties=[chi*c for c in coeff[:24]]+[chi*chi*c for c in coeff[24:]]
         w=bounds(alt,prices,penalties)
+        shift=(R*bonus)//1
+        w=[x+shift for x in w]
     else:
         w=v
     for j,(p,d) in enumerate(pd):
@@ -278,12 +280,12 @@ def main():
         if k+1==len(data):
             return cost_units[k]
         return cost_units[k]-(cost_units[k]-cost_units[k+1])*(z-price_units[k])//(price_units[k+1]-price_units[k])
-    check(len(data) == 360, 'table length')
+    check(len(data) == 351, 'table length')
     check(prices[0] > 1 and min(costs) > 0, 'sign')
     check(all(a < b for a,b in zip(prices, prices[1:])), 'price order')
     check(all(a>=b for a,b in zip(costs,costs[1:])), 'cost order')
-    check(B / (ELL + 3) == F(5,89), 'exponent')
-    counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+    check(B / (ELL + 3) == F(4,71), 'exponent')
+    counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
     worst = F(0)
 
     def upper(z, r=ELL/2):
@@ -299,15 +301,17 @@ def main():
         joint = row.pop()
         check(joint in (0,1,2) and (i>0 or joint==0),"joint flag")
         lam, rho, m = prices[i], costs[i], row[2]
-        check(m in (1,2,3,4,5) and (i != 0 or m == 1), ('type', i))
+        check(m in (1,2,3,4,5,6) and (i != 0 or m == 1), ('type', i))
         counts[m] += 1
         swing=m==5
+        bounce=m==6
+        bonus=F(0)
         dynamic=m>=4
         chi=F(1)
         scale=F(1)
         ratio=F(1)
         if dynamic:
-            m=3
+            m=2 if bounce else 3
         shares=SHARES
 
         def value(z):
@@ -323,7 +327,7 @@ def main():
         n = n1 + (m-1)*P
         stop = 13+2*n-m if m <= 2 else 13+n+80+156
         if dynamic:
-            stop=13+28+3+76+2*swing
+            stop=13+28+m+n+2*(swing or bounce)
         profile = last = None
         if m==3:
             ratios=[F(k,G) for k in row[-56:-28]]
@@ -344,19 +348,24 @@ def main():
         row = row[:stop]
         gam, theta, tau, xi, u, shift = [F(k,G) for k in row[3:9]]
         D2, D3, p0, b0 = [F(k,G) for k in row[9:13]]
-        check((p0 == b0 == 0) or (i>0 and p0 > 0 and (b0 > 0 if m <= 2 else b0 == 0)), ('offset',i))
+        check((p0 == b0 == 0) or (i>0 and p0 > 0 and (b0 > 0 if m <= 2 and not bounce else b0 == 0)), ('offset',i))
         mult = [F(k,G) for k in row[13:13+n]]
         listed = [F(k,G) for k in row[13+n:]]
         if dynamic:
-            mult=mult[:28]+[F(1)]*48
-            shares=[F(k,G) for k in row[41:44]]
+            mult=mult[:28]+[F(1)]*(n-28)
+            shares=[F(k,G) for k in row[41:41+m]]
             check(min(shares)>0 and sum(shares)==1, 'continuation shares')
-            signal=[F(k,G) for k in row[44:120]]
+            signal=[F(k,G) for k in row[41+m:41+m+n]]
             if swing:
                 chi,scale=[F(k,G) for k in row[120:122]]
                 ratio=chi*(1-shares[0])
                 check(chi>1 and scale>0 and shift<ratio<=1,('plans',i))
-            check(len(signal)==76 and min(signal)>0, 'signal signs')
+            if bounce:
+                chi,late=[F(k,G) for k in row[95:97]]
+                ratio=chi*shares[1]
+                bonus=(gam-late)/lam
+                check(chi>1 and 0<ratio<=1 and late>=prices[0],('double plan',i))
+            check(len(signal)==n and min(signal)>0, 'signal signs')
         check(min(mult)>0, ('multipliers',i))
         check(0 < xi < 1 and 0 < u < 1, ('parameters',i))
         check((m == 3 and theta >= prices[0] and 0 < tau < 1)
@@ -460,6 +469,8 @@ def main():
         if m >= 2:
             if m == 3:
                 check(D2 > 0 and D3 > 0 and 0 < shift < 1 and p0 > 0, ('later entries', i))
+            elif bounce:
+                check(D2>0 and D3==0 and shift==0 and p0>0 and gam>=prices[0],('double entries',i))
             else:
                 check(D2 > 0 and D3 >= prices[0] and shift == 0 and gam > 0, ('second comparison', i))
             grid2 = [F(j,P)**2 for j in range(P+1)]
@@ -478,7 +489,7 @@ def main():
         check(len(entries)==n, ('piece count',i))
 
         masses = [w*q for (w,_),q in zip(entries,mult)]
-        if m <= 2:
+        if m <= 2 and not bounce:
             U = 1+p0+sum(masses[:n1])
             p, d = p0, p0*b0
             actual = []
@@ -512,7 +523,7 @@ def main():
             S=U*lam-gam
             low=S-F(1,10**6)*lam
             K=p0*value(S/p0)
-            anchors=[]
+            anchors=[(F(0),F(0))] if bounce else []
             right=F(0)
             for x,y in zip(prices,costs):
                 if p0*x>=low:
@@ -534,12 +545,12 @@ def main():
                 d-=signal[j]+theta*w*D*mult[h]**2*y/(4*lam)
                 seq.append((p,d))
             coeff=[]
-            for j in range(28,76):
+            for j in range(28,n):
                 w,y=entries[j]
                 raw[j]=signal[j]*lam/w
                 c=D2 if j<52 else D3
                 coeff.append(lam*w/(c*y))
-            continuation(anchors,shares,signal[28:],coeff,seq,i,chi,scale)
+            continuation(anchors,shares,signal[28:],coeff,seq,i,chi,scale,bonus)
         else:
             # For these rows the stored p0 is the common terminal mass.
             U = 1+p0
@@ -655,6 +666,14 @@ def main():
             else:
                 total += floor_power(value(gam)**2/D, R_POWER/2) + 1
             total += ceil_pow(right)
+        elif bounce:
+            k1,k2=[u*right for u in shares]
+            mid=max(floor_power(value(gam)**2/D2,R_POWER/2)+1,
+                    floor_power(value(late)**2/(chi*D2),R_POWER/2)+1)
+            inner=upper(F(mid+ceil_pow(k2),R),1/R_POWER)
+            block=max(k1+inner,chi*inner)
+            total += floor_power(coefficients[1]**2/D, R_POWER/2) + 1
+            total += ceil_pow(block)
         elif m == 2:
             end = floor_power(value(D3)**2/D2, R_POWER/2) + 1
             block = right + upper(F(end+ceil_pow(right2),R),1/R_POWER)

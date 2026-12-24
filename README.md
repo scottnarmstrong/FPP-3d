@@ -10,10 +10,10 @@ Private research archive. The [Lean project](lean/README.md) proves a comparison
 
 | Result | Current interval | Verification |
 | --- | --- | --- |
-| [Latest manuscripts](#manuscript-bounds) | $\frac{5}{89}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-10^{16}}$ | Conditional on the cited estimates, under review |
+| [Latest manuscripts](#manuscript-bounds) | $\frac{4}{71}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-10^{16}}$ | Conditional on the cited estimates, under review |
 | [Lean theorem](lean/Frozen/FluctuationGrowth.lean) | $\frac{50}{1099}<\kappa_-\le\kappa_+<\frac{1}{3}$ | Formal proof with unspecified strict improvements |
 
-Updated 2026-12-24 08:54 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
+Updated 2026-12-24 09:11 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
 
 Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The lower and upper indices $\kappa_-,\kappa_+$ are the supremum of the powers $b$ and the infimum of the powers $d$ for which
 
@@ -26,7 +26,7 @@ Equality would imply convergence of $\log a(n)/\log n$ to their common value.
 
 ### Manuscript bounds
 
-* [Lower bound, Theorem A](research/gaussian-bounds/repeated.pdf#page=1) ([source](research/gaussian-bounds/repeated.tex)). The proof uses the observed densities to choose between two estimates on the remaining intervals. Sections 5.3 and 5.4 justify the choice and Section 7 checks it at every level. The threshold $5/89$ is about $0.05617978$. The [integer verifier](research/gaussian-bounds/check.py) checks all 360 rows of the [coefficient table](research/gaussian-bounds/coefficients.txt). Run `python3 research/gaussian-bounds/check.py` at the repository root.
+* [Lower bound, Theorem A](research/gaussian-bounds/repeated.pdf#page=1) ([source](research/gaussian-bounds/repeated.tex)). The proof uses the observed densities to choose between two estimates on the remaining intervals. Sections 5.3 through 5.5 allow the terminal price to vary and Section 7 checks the choices at every level. The threshold $4/71$ is about $0.05633803$. The [integer verifier](research/gaussian-bounds/check.py) checks all 351 rows of the [coefficient table](research/gaussian-bounds/coefficients.txt). Run `python3 research/gaussian-bounds/check.py` at the repository root.
 * [Upper bound, Theorem 1](research/gaussian-bounds/coupled.pdf#page=1) ([source](research/gaussian-bounds/coupled.tex)). The proof estimates the cost of the two connections and the direct crossing together. It uses [Gaussian quantiles](research/gaussian-bounds/notes/push/lower/equality/quantiles.pdf), [the earlier tail estimate](research/gaussian-bounds/tiling.pdf) and the [weighted count](research/gaussian-bounds/weight.pdf). The [numerical check](research/gaussian-bounds/parameters.py) evaluates the margins at the shortest horizon. Without the Gaussian quantile input, [the counting proof](research/gaussian-bounds/refill.pdf) gives a saving of $2^{-10^{96}}$ in [the rotation argument](research/gaussian-bounds/second.pdf). The estimate applies to ratios between arbitrary large distances. It uses the two manuscripts on the upper bound in [the survey](AGENT-PAPERS.md). The [earlier argument](research/gaussian-bounds/upper.pdf#page=1) ([source](research/gaussian-bounds/upper.tex)) gives a smaller saving of $2^{-2^{2^{500}}}$ using the local companion manuscripts.
 
 These proofs are under review. The integer check covers the numerical inequalities in the lower bound. Both arguments rely on results in the cited manuscripts.
@@ -61,7 +61,9 @@ The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\ma
 * Keep $f$ fixed and draw $g$ twice. Show that the two minima of $f+g$ almost surely [occur at different points](research/gaussian-bounds/oneface.pdf).
 * Allow each trip an excess cost of $\epsilon$. Show that the [area of translations](research/gaussian-bounds/alignments.pdf) aligning their destinations at some common time in $[1,2]$ has exponent one. Its almost sure exponent is $\alpha_-/\alpha_+$ with $\alpha_\pm=2\kappa_\pm/(1+\kappa_\pm)$.
 
-All three conclusions hold for two independent copies of one law. See the [guide to existence](research/gaussian-bounds/existence.md) for the proofs and further tests.
+All three conclusions hold for two independent copies of one law.
+
+[A fourth test](research/gaussian-bounds/twolayers.pdf) uses expected costs. Replace a deterministic middle crossing of duration $h$ by one random layer, then allow the better of two independent layers with the same exterior. Let $A_h$ and $B_h$ be the two successive decreases in expected cost. Equality is equivalent to showing that $\max(A_h,0)/B_h$ grows more slowly than $\log(1/h)$ uniformly over the exterior and middle laws. See the [guide to existence](research/gaussian-bounds/existence.md) for the proofs and further tests.
 
 [Stars](papers/stars-v1/stars.pdf) gives a signed volume identity for competing growths. Its application to directed limits uses [Midpoints](papers/midpoints-v1/midpoints.pdf) and [Rays](papers/rays-v1/rays.pdf). There are three geodesics disjoint until arrival at a common point at **every time**, and four such geodesics in **every open set of space and time**. The [small box estimates](papers/stars-v1/stars.pdf#page=15) give new tests for the upper growth index. The stronger estimates required for $1/4$ remain open.
 
