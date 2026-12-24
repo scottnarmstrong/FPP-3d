@@ -2,6 +2,14 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Whole trip at one fixed noise level
+
+[Agreement after observing the whole trip](through.pdf) ([source](through.tex)) treats a prescribed destination and one ordinary field. At noise level $b$, draw two paths independently given the observation of the full field, biasing toward fast trips. Write $B$ for their conditional mean duration of exact agreement and $\tau=Q_D(2b)\log T/(4\pi)$ at tilt one.
+
+Theorem 1 gives $\mathbb P(bB\le u\tau)\le C u+C/(\log T)^2$ for all large $b,T$ and $0<u\le1$. The proof bounds the conditional variance of path increments by a change of moving frame. It then uses the tests in [Predicting arrivals](reveal.pdf) at each dyadic distance from the starting point. When $\tau\to1$ this determines the leading logarithm of $B/T$. Far above the threshold, the sharp size conditional on the observed field remains open.
+
+Section 5 gives an experiment using only matches at uniformly sampled times. Fix $b=e^n$. For increasing grid values of $s$ take $T=\lceil \exp(b^s)\rceil$ and count matches in $\lceil b T\rceil$ independent trials given the field. The first $s$ at which the count reaches $e^{\sqrt n}$ converges almost surely to $3\kappa_\pm/(1-2\kappa_\pm)$ under the corresponding extremal law. This supplies one test of equality, with very large sample sizes.
+
 ## Predicting arrivals at a fixed noise level
 
 [Predicting arrivals](reveal.pdf) ([source](reveal.tex)) uses one fixed noise level $b$. At time $j$ predict the exponential weight of the fastest arrival in each unit square, observing the noisy field only through that time. Draw two squares independently with probabilities proportional to these predictions. Let $U$ be the chance they match, averaged over integer cuts $0\le j<T$.
