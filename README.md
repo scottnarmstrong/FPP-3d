@@ -13,7 +13,7 @@ Private research archive. The [Lean project](lean/README.md) proves a comparison
 | [Latest manuscripts](#manuscript-bounds) | $\frac{17}{300}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-10^{15}}$ | Conditional on the cited estimates, under review |
 | [Lean theorem](lean/Frozen/FluctuationGrowth.lean) | $\frac{50}{1099}<\kappa_-\le\kappa_+<\frac{1}{3}$ | Formal proof with unspecified strict improvements |
 
-Updated 2026-12-24 09:53 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
+Updated 2026-12-24 10:11 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
 
 Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The lower and upper indices $\kappa_-,\kappa_+$ are the supremum of the powers $b$ and the infimum of the powers $d$ for which
 
@@ -64,6 +64,8 @@ The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\ma
 All three conclusions hold for two independent copies of one law.
 
 [A fourth test](research/gaussian-bounds/twolayers.pdf) uses expected costs. Replace a deterministic middle crossing of duration $h$ by one random layer, then allow the better of two independent layers with the same exterior. Let $A_h$ and $B_h$ be the two successive decreases in expected cost. Equality is equivalent to showing that $\max(A_h,0)/B_h$ grows more slowly than $\log(1/h)$ uniformly over the exterior and middle laws. See the [guide to existence](research/gaussian-bounds/existence.md) for the proofs and further tests.
+
+[Covariance rates](research/gaussian-bounds/rates.pdf) gives a strict increase for every nonzero signed combination of directions as the shared interval of two trips grows. This gives another way to measure the two indices. Comparing the resulting averages across laws is still open.
 
 [Stars](papers/stars-v1/stars.pdf) gives a signed volume identity for competing growths. Its application to directed limits uses [Midpoints](papers/midpoints-v1/midpoints.pdf) and [Rays](papers/rays-v1/rays.pdf). There are three geodesics disjoint until arrival at a common point at **every time**, and four such geodesics in **every open set of space and time**. The [small box estimates](papers/stars-v1/stars.pdf#page=15) give new tests for the upper growth index. The stronger estimates required for $1/4$ remain open.
 

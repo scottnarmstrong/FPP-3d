@@ -2,6 +2,18 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## A strict increase for every choice of directions
+
+[Covariance rates for a trip seen from its midpoint](rates.pdf) ([source](rates.tex)) compares long trips in two directions. Give the trips the same random field over an interval of length $t$ and independent fields elsewhere. Integrate their cost covariance over relative position and average over the location of that interval. In the limit of long trips, the derivative $H_D(t,v)$ in $t$ depends on the velocity difference $v$. The same quantity measures how often two trips arrive close together at the end of the common interval.
+
+For any $b>a\ge 0$ and any nonzero compactly supported signed measure $\mu$ on velocities,
+
+$$
+ \iint \big(H_D(b,v-w)-H_D(a,v-w)\big)\,\mu(dv)\mu(dw)>0 .
+$$
+
+This includes the difference of two distinct directions. The proof tests the costs by lowering them on two small, separated time intervals. A large first discount draws paths into a disk where many can use the second discount. For a single direction $H_D(t,0)=q_t^3 H_{D_t}(1,0)$. Thus the extreme stationary averages of $\log_2(H_D(2,0)/H_D(1,0))$ are $3\kappa_-$ and $3\kappa_+$. Strict increase gives positivity of both averages. The unresolved step is to show they agree.
+
 ## A variance derivative from starting positions
 
 [The variance of a growing layer forecast](varianceclock.pdf) ([source](varianceclock.tex)) follows the entire prediction process as the observed final layer grows. For a terminal price smoother than the random arrival cost, the limit in units of $q_h W_h$ is Brownian after a deterministic change of time and multiplication by the $L^2$ norm of the density of the winning location. The time change $V_D(t)$ at the limiting layer law $D$ satisfies
