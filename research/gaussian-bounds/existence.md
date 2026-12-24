@@ -2,6 +2,25 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## A test at one site
+
+[The winning region between two distant observations](disks.pdf) ([source](disks.tex)) considers the same competition of incoming profiles as the [curvature test](#a-curvature-test-for-comparing-two-laws) below. Condition on the same profile winning at the origin at times zero and $N$. At an intermediate fraction of that time, in units of $\sqrt N$, its winning region converges in finite observations to a possibly empty disk. Independent Brownian bridges determine the center and the signed radius.
+
+Two probabilities at the origin suffice. With $\lambda$ the tilt, define $\theta$ by the limiting probability $2^{-\theta}$ that the final winner beats an independent copy of the competition. Put $x=\log(\lambda\theta)$, so $\gamma_D(x)=\theta$. Write $m_D(x)$ for the limiting conditional probability that this profile also wins halfway through.
+
+* For a typical law $D$ from either extremal distribution, the average of $2/(1-2m_D(x))^2-1$ over $[0,T]$ tends to $1/\kappa_\pm$ for the corresponding sign.
+* Using just $\gamma_D$, put a point at zero and independent Poisson points of intensity one on $(0,T)$. A point $x$ covers $[x,x-\log\gamma_D(x)]$. The probability $C_D(0,T)$ of complete coverage has exponential rate $1/\kappa_\pm$.
+
+For $D,E$ typical of the upper and lower extremal distributions, respectively, Theorem 2 gives the comparison
+
+$$
+\frac1{\kappa_-}-\frac1{\kappa_+}
+=\lim_{T\to\infty}\frac1T\log\frac{C_D(0,T)}{C_E(0,T)}
+\le K\liminf_{T\to\infty}\frac1T\int_0^T(\gamma_E(x)-\gamma_D(x))_+\,dx .
+$$
+
+At exact scaling with exponent $1/r$, the ratio is $r^{-1/(r-1)}$. Equality of the rates for the two extremal laws is open.
+
 ## A curvature test for comparing two laws
 
 [A change of curvature in the probability of a common winner](storms.pdf) ([source](storms.tex)) uses a collection of independently evolving [incoming profiles](sides.pdf) at tilt $\lambda$, with initial price levels from a Poisson process of intensity $\lambda e^{\lambda l}\,dl$. The [tilted profile construction](entropy.pdf) makes their minimum stationary after adding a common linear drift.

@@ -10,10 +10,10 @@ Private research archive. The [Lean project](lean/README.md) proves a comparison
 
 | Result | Current interval | Verification |
 | --- | --- | --- |
-| [Latest manuscripts](#manuscript-bounds) | $\frac{29}{500}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-10^{12}}$ | Conditional on the cited estimates, under review |
+| [Latest manuscripts](#manuscript-bounds) | $\frac{5}{86}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-10^{12}}$ | Conditional on the cited estimates, under review |
 | [Lean theorem](lean/Frozen/FluctuationGrowth.lean) | $\frac{50}{1099}<\kappa_-\le\kappa_+<\frac{1}{3}$ | Formal proof with unspecified strict improvements |
 
-Updated 2026-12-24 11:38 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
+Updated 2026-12-24 12:02 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
 
 Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The lower and upper indices $\kappa_-,\kappa_+$ are the supremum of the powers $b$ and the infimum of the powers $d$ for which
 
@@ -26,7 +26,7 @@ Equality would imply convergence of $\log a(n)/\log n$ to their common value.
 
 ### Manuscript bounds
 
-* [Lower bound, Theorem A](research/gaussian-bounds/repeated.pdf#page=1) ([source](research/gaussian-bounds/repeated.tex)). Section 5.8 uses the densities on the next two intervals together to decide which inputs to test. Section 7 checks the possible prices after each interval. The simultaneous test now applies at 93 prices. The threshold is $29/500=0.058$. The [integer verifier](research/gaussian-bounds/check.py) checks all 356 rows of the [coefficient table](research/gaussian-bounds/coefficients.txt). Run `python3 research/gaussian-bounds/check.py` at the repository root.
+* [Lower bound, Theorem A](research/gaussian-bounds/repeated.pdf#page=1) ([source](research/gaussian-bounds/repeated.tex)). The proof uses the densities on two successive intervals to choose the inputs tested together in Section 5.8. The revised table shortens the first intervals in the three-comparison estimates. The threshold is $5/86\approx 0.05813953$. The [integer verifier](research/gaussian-bounds/check.py) checks all 351 rows of the [coefficient table](research/gaussian-bounds/coefficients.txt). Run `python3 research/gaussian-bounds/check.py` at the repository root.
 * [Upper bound, Theorem 1](research/gaussian-bounds/ladder.pdf#page=1) ([source](research/gaussian-bounds/ladder.tex)). A finite estimate from every strong scale keeps successive parent scales closer together. A direct probability estimate for the separation of competing routes improves the [rotation argument](research/gaussian-bounds/tighter.pdf). The proof uses [Gaussian quantiles](research/gaussian-bounds/notes/push/lower/equality/quantiles.pdf) and the [earlier crossing tests](research/gaussian-bounds/lag.pdf). The [numerical check](research/gaussian-bounds/parameters.py) verifies the new recursions using fractions and evaluates the margins, including those of the [earlier tests](research/gaussian-bounds/lag-parameters.py). Without the Gaussian quantile input, [the counting proof](research/gaussian-bounds/refill.pdf) gives a saving of $2^{-10^{96}}$ in [the rotation argument](research/gaussian-bounds/second.pdf). The estimate applies to ratios between arbitrary large distances. It uses the two manuscripts on the upper bound in [the survey](AGENT-PAPERS.md). The [earlier argument](research/gaussian-bounds/upper.pdf#page=1) ([source](research/gaussian-bounds/upper.tex)) gives a smaller saving of $2^{-2^{2^{500}}}$ using the local companion manuscripts.
 
 These proofs are under review. The integer check covers the numerical inequalities in the lower bound. Both arguments rely on results in the cited manuscripts.
@@ -65,7 +65,7 @@ All three conclusions hold for two independent copies of one law.
 
 [A fourth test](research/gaussian-bounds/twolayers.pdf) uses expected costs. Replace a deterministic middle crossing of duration $h$ by one random layer, then allow the better of two independent layers with the same exterior. Let $A_h$ and $B_h$ be the two successive decreases in expected cost. Equality is equivalent to showing that $\max(A_h,0)/B_h$ grows more slowly than $\log(1/h)$ uniformly over the exterior and middle laws. See the [guide to existence](research/gaussian-bounds/existence.md) for the proofs and further tests.
 
-[A probability of a common winner](research/gaussian-bounds/storms.pdf) gives a one-sided comparison. The decay rate of this probability has a unique change of curvature as the separation speed varies. The slope there, measured over different tilts, determines pressure ratios. Section 6 states the remaining comparison in terms of survival probabilities for a random walk.
+[Three observations at one site](research/gaussian-bounds/disks.pdf) give a comparison using only which profile wins a price competition. If the same profile wins at two distant times, its chance of winning halfway through gives a formula for the reciprocal index. With just the two endpoint observations, equality reduces to comparing how often random intervals cover the same segment. [The earlier test](research/gaussian-bounds/storms.pdf) uses observations at different sites.
 
 [One fast trip](research/gaussian-bounds/turns.pdf) gives another way to measure the exponent. Under an exponential tilt, nearby rays follow the trip for almost the same time. The frequency of close departures determines a derivative of the pressure. Its averages over tilts recover both indices.
 
