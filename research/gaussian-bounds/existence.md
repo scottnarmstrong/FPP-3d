@@ -2,6 +2,21 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Measuring the pressure on one fast trip
+
+[Nearby directions along one fast trip](turns.pdf) ([source](turns.tex)) gives a test at a single tilt $\lambda>0$. Weight a long trip by the exponential of $-\lambda$ times its cost. At the critical speed, record the fraction of the trip that each ray from the start follows. The speed can be estimated from the trip itself.
+
+For example, use $N$ units of time and look at directions $1/\sqrt{\log N}$ radians apart. The fraction of pairs on a regular angular grid whose two departure fractions differ by at most $\exp(-\sqrt{\log N})$ tends in probability to
+
+$$
+ S_D(\lambda)=\exp(-a_D(\lambda)/\pi),\qquad
+ a_D(\lambda)^2=\frac{2p'_D(\lambda)}{2p'_D(\lambda)+\lambda p''_D(\lambda)}.
+$$
+
+Here $p_D$ is the limiting log moment per unit time for the negative cost. The number of starting angles can grow at any rate. Theorem 2 gives the joint law for a fixed number of consecutive comparisons. The negative logarithms of the differences, divided by $\sqrt{\log N}$, converge to independent exponentials of rate $a_D(\lambda)/\pi$.
+
+At exact scaling of index $k$, the squared coefficient is $2k/(1+k)$. In general the extreme averages of $2/a_D(e^s)^2-1$ over $0\le s\le L$ converge as $L\to\infty$ to $1/\kappa_+$ and $1/\kappa_-$. Proving a common frequency at $\lambda=1$ for every normalized limit law would suffice for equality.
+
 ## A test at one quarter
 
 [The covariance increase averaged over velocities](shells.pdf) ([source](shells.tex)) proves that for a sufficiently large fixed $\lambda$, the covariance rate $H_D$ below has

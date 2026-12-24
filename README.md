@@ -13,7 +13,7 @@ Private research archive. The [Lean project](lean/README.md) proves a comparison
 | [Latest manuscripts](#manuscript-bounds) | $\frac{5}{88}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-10^{15}}$ | Conditional on the cited estimates, under review |
 | [Lean theorem](lean/Frozen/FluctuationGrowth.lean) | $\frac{50}{1099}<\kappa_-\le\kappa_+<\frac{1}{3}$ | Formal proof with unspecified strict improvements |
 
-Updated 2026-12-24 10:30 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
+Updated 2026-12-24 10:44 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
 
 Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The lower and upper indices $\kappa_-,\kappa_+$ are the supremum of the powers $b$ and the infimum of the powers $d$ for which
 
@@ -64,6 +64,8 @@ The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\ma
 All three conclusions hold for two independent copies of one law.
 
 [A fourth test](research/gaussian-bounds/twolayers.pdf) uses expected costs. Replace a deterministic middle crossing of duration $h$ by one random layer, then allow the better of two independent layers with the same exterior. Let $A_h$ and $B_h$ be the two successive decreases in expected cost. Equality is equivalent to showing that $\max(A_h,0)/B_h$ grows more slowly than $\log(1/h)$ uniformly over the exterior and middle laws. See the [guide to existence](research/gaussian-bounds/existence.md) for the proofs and further tests.
+
+[One fast trip](research/gaussian-bounds/turns.pdf) gives another way to measure the exponent. Under an exponential tilt, nearby rays follow the trip for almost the same time. The frequency of close departures determines a derivative of the pressure. Its averages over tilts recover both indices.
 
 [Covariance rates](research/gaussian-bounds/rates.pdf) gives a strict increase for every nonzero signed combination of directions as the shared interval of two trips grows. [Averaging this increase over velocity differences](research/gaussian-bounds/shells.pdf) gives a quantity of order $q_t^4/t$, where $q_t$ is the standard deviation at duration $t$ in a directed limit. Its growth distinguishes exponents above and below $1/4$. Comparing the resulting averages across laws is still open.
 
