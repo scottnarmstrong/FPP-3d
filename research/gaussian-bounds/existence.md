@@ -2,6 +2,16 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## A variance derivative from starting positions
+
+[The variance of a growing layer forecast](varianceclock.pdf) ([source](varianceclock.tex)) follows the entire prediction process as the observed final layer grows. For a terminal price smoother than the random arrival cost, the limit in units of $q_h W_h$ is Brownian after a deterministic change of time and multiplication by the $L^2$ norm of the density of the winning location. The time change $V_D(t)$ at the limiting layer law $D$ satisfies
+
+$$
+ V_D(t)=tq_t^3 d(D_t)^2,\qquad V_D'(t)=q_t^3 a(D_t).
+$$
+
+Both $a$ and $d$ are continuous and bounded above and away from zero. The derivative can be measured by counting close pairs of **starting points** of trips with free destinations and independently translated stationary initial prices. After dividing the count at duration two by that at duration one and shrinking the observation radius, the ratio tends to $V_D'(2)/V_D'(1)$. The extreme stationary averages of the base-two logarithm of this ratio are $3\kappa_-$ and $3\kappa_+$. Equality of those averages remains open.
+
 ## A test using three expected costs
 
 [Two choices for a short part of a trip](twolayers.pdf) ([source](twolayers.tex)) gives a formula for the relative difference between the indices. Use law $E$ outside a middle interval of length $h$ on a trip from zero to zero in time two. Allow both crossing locations to vary. Compare the expected cost when the middle interval costs $|x-y|^2/(2h)$, when it uses one independent layer of law $D$, and when we can pick the better of two such layers with the same exterior. Let $A_h$ be the first expected cost minus the second, and $B_h$ the second minus the third.

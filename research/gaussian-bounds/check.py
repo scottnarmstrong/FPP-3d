@@ -12,7 +12,7 @@ G = 10**14   # denominator of stored prices and coefficients
 P = 24       # number of comparison slopes
 R = 10**16   # denominator used in rounding costs
 B = F(3, 4)
-ELL = F(72,7)
+ELL = F(41,4)
 R_POWER = 2 / (2 + B)
 KNOTS = [F(1), F(5,6), F(2,3), F(1,2), F(0)]
 
@@ -110,12 +110,15 @@ def joint_test(entries,allocation,xi,u,i,profile=None,last=None,via=None):
     z=F(0)
     if profile is not None:
         lengths,lines=profile
+        end=sum(lengths)
+        first_holds=all(a+b*end>=lines[0][1]*end for a,b in lines)
         for k,h in enumerate(lengths):
             slope = (U[k+1]-U[k])/h
-            include(z,z+h,U[k]-slope*z,slope+T*lines[0][1])
+            for a,b in (lines[:1] if first_holds else lines):
+                include(z,z+h,U[k]-slope*z+T*a,slope+T*b)
             z+=h
         for a,b in lines:
-            check(a>=0 and b>=0 and a+b*z>=lines[0][1]*z, 'initial profile')
+            check(a>=0 and b>=0, 'initial profile')
             include(z,None,U[-1]+T*a,T*b)
     else:
         grid = [1]*4+[xi+(1-xi)*F(j,P)**2 for j in range(P,0,-1)]
@@ -305,11 +308,11 @@ def main():
         if k+1==len(data):
             return cost_units[k]
         return cost_units[k]-(cost_units[k]-cost_units[k+1])*(z-price_units[k])//(price_units[k+1]-price_units[k])
-    check(len(data) == 348, 'table length')
+    check(len(data) == 354, 'table length')
     check(prices[0] > 1 and min(costs) > 0, 'sign')
     check(all(a < b for a,b in zip(prices, prices[1:])), 'price order')
     check(all(a>=b for a,b in zip(costs,costs[1:])), 'cost order')
-    check(B / (ELL + 3) == F(7,124), 'exponent')
+    check(B / (ELL + 3) == F(3,53), 'exponent')
     counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
     worst = F(0)
 

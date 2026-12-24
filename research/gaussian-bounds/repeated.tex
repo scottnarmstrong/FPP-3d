@@ -37,8 +37,8 @@
 \newcommand{\charge}{\mathcal L}
 \newcommand{\cost}{\mathcal N}
 \newcommand{\res}{\mathcal E}
-\newcommand{\thresh}{7/124}
-\newcommand{\ellstar}{72/7}
+\newcommand{\thresh}{3/53}
+\newcommand{\ellstar}{41/4}
 \DeclareMathOperator{\Var}{Var}
 \allowdisplaybreaks[1]
 \begin{document}
@@ -1066,7 +1066,7 @@ This completes both inductions.
 
 \section{The finite calculation}\label{table}
 
-The files \texttt{coefficients.txt} and \texttt{check.py} accompany this note. Run \texttt{python3 check.py} in their directory. The table has 348 rows, one per price. We describe exactly what the integer checks imply.
+The files \texttt{coefficients.txt} and \texttt{check.py} accompany this note. Run \texttt{python3 check.py} in their directory. The table has 354 rows, one per price. We describe exactly what the integer checks imply.
 
 \paragraph{Reading a row.}
 All entries are integers in units of~$10^{-14}$ except for the unscaled row type, the integers for the squared norms and the intermediate values for flag three and a final flag in~$\{0,1,2,3\}$. The first three entries are~$\lambda,\rho(\lambda)$ and the type. The number~$s$ of comparisons equals the type for types one through three. Types four and five use three comparisons as in Sections~\ref{adapt} and~\ref{plans}, respectively. Type six uses two as in Section~\ref{twoprices}. The next ten are
@@ -1133,7 +1133,7 @@ The check verifies that every segment meets its demand. Taking~$L_0$ to be the m
 Use~$(1+\lfloor\sqrt{L_0 J}\rfloor)/R_0$ as an upper bound.
 
 \paragraph{Joint choice on two intervals.}
-There are 51 rows with flag one, 44 with flag two and 82 with flag three. Use Section~\ref{paired} on the first two comparisons when~$s\ge2$ or Section~\ref{lastsingle} for a single comparison. In these lists take~$T=10^{17}$ and~$r_i=n_i/T$. Thus the same coefficient formula using the raw integers~$n_i$ takes~$L_0=T$. For verifying~\eqref{pairedtest} or~\eqref{singletest} use the lower masses~$m_i=\lfloor T\omega_i c_i\rfloor>0$ in integer units, reserving the original masses for the upper bounds on coefficients. Read each list in order of increasing level.
+There are 51 rows with flag one, 27 with flag two and 105 with flag three. Use Section~\ref{paired} on the first two comparisons when~$s\ge2$ or Section~\ref{lastsingle} for a single comparison. In these lists take~$T=10^{17}$ and~$r_i=n_i/T$. Thus the same coefficient formula using the raw integers~$n_i$ takes~$L_0=T$. For verifying~\eqref{pairedtest} or~\eqref{singletest} use the lower masses~$m_i=\lfloor T\omega_i c_i\rfloor>0$ in integer units, reserving the original masses for the upper bounds on coefficients. Read each list in order of increasing level.
 
 For flags two and three read additional integers after the level weights, before the final size lists if present and before the final flag. These are the 28 lengths~$h_i'$ of Section~\ref{free} and the first four~$\epsilon_i$, each list in increasing level order in units of~$10^{-14}$. The remaining~$\epsilon_i$ equal one, so only five lines occur in~$M_1$. Use~\eqref{loss} with~$G'_i=\omega_i/h_i'$ for the first comparison. For~$s=1$ the two further integers after these lists give~$m,r'$ in units of~$10^{-14},10^{-17}$, respectively. All rows with flag one have~$s\ge2$.
 
@@ -1143,7 +1143,7 @@ For each prefix of the first list, construct weights of total squared cost at mo
 \]
 on the remaining indices. By the ordering~$v_i\le1$. Their cost is~$B$ and they contribute at least~$\lfloor\sqrt{BV}\rfloor$ in mass, finishing this prefix. Otherwise set~$v_k=1$, subtract~$n_k$ from~$B$, check~$B\ge0$ and add~$m_k$ to the mass. Take the total lower mass divided by~$T$ for~$U_m$ on a prefix of length~$m$.
 
-For flag one, up to the last knot of this list, which is at most~$1/\xi$, we have~$M_1(x)=\xi^2 x/2$ by~\eqref{grid}. For flags two and three the check verifies nonnegative intercepts and that the first line of~$M_1$ is lowest at the last knot. Its intercept is zero, so it is lowest throughout the list. For the rest of the half-line keep~$U$ constant and test with each of the five lines defining~$M_1$. For the second list, it suffices to check~\eqref{pairedtest} at the ends of its pieces since both sides interpolate linearly in~$\dd G_2$ mass. At a prefix of this list replace~$T G_2$ by the upper bound~$\lceil T\sum_i\omega_i\rceil$ over that prefix. For each of its terms in~$2T\Phi$ use
+For flag one, up to the last knot of this list, which is at most~$1/\xi$, we have~$M_1(x)=\xi^2 x/2$ by~\eqref{grid}. For flags two and three the check verifies nonnegative intercepts and slopes of the five lines of~$M_1$. If its first line is lowest at the last knot, it is lowest throughout the list since its intercept is zero. In that case use just the first line on the list. Otherwise test all five lines on every interval of the list. This is equivalent to using their minimum since each line enters additively. For the rest of the half-line keep~$U$ constant and test with each of the five lines defining~$M_1$. For the second list, it suffices to check~\eqref{pairedtest} at the ends of its pieces since both sides interpolate linearly in~$\dd G_2$ mass. At a prefix of this list replace~$T G_2$ by the upper bound~$\lceil T\sum_i\omega_i\rceil$ over that prefix. For each of its terms in~$2T\Phi$ use
 \[
     \max_{0\le z\le1}\{2m_i z-x n_i z^2\}\ \ge\
     \begin{cases}
@@ -1159,7 +1159,7 @@ For~\eqref{singletest} take a second list of one piece of mass one, with~$m_1=Tm
 \]
 
 \paragraph{A common intermediate function.}
-Flag three occurs on 51 rows of type five and 31 of type six. Use Section~\ref{thirdsignal}. After the lengths and the four values of~$\epsilon_i$, read~$m,r'$ for type six only in units of~$10^{-14},10^{-17}$, respectively. Then for both types read 23 increasing integers between zero and~$T$ exclusively. These are the intermediate values of~$T J$ at the knots of comparison two in increasing order of level. Append the endpoints zero and~$T$ at the beginning and end. Use~$r_i=n_i/T$ for \emph{all} lists on these rows. There is no separate test of~\eqref{leveltest} for comparison three.
+Flag three occurs on 61 rows of type five and all 44 of type six. Use Section~\ref{thirdsignal}. After the lengths and the four values of~$\epsilon_i$, read~$m,r'$ for type six only in units of~$10^{-14},10^{-17}$, respectively. Then for both types read 23 increasing integers between zero and~$T$ exclusively. These are the intermediate values of~$T J$ at the knots of comparison two in increasing order of level. Append the endpoints zero and~$T$ at the beginning and end. Use~$r_i=n_i/T$ for \emph{all} lists on these rows. There is no separate test of~\eqref{leveltest} for comparison three.
 
 Run the preceding prefix test with the values of~$J$ as targets in place of~$G_2$ to obtain~\eqref{through}. Run it again with~$J$ in place of~$U+M_1$. Its lengths are~$2\omega_{2i}/x_i^2$ for the later grid in~\eqref{grid}, followed by the constant interval. For type five use the prefixes of comparison three with target~$G_3$ to obtain~\eqref{throughthree}. For type six use the single piece with~$m_1=Tm$, $n_1=Tr'$ and target one to obtain~\eqref{throughtwo}. In each test the empty prefix follows from nonnegativity. Interpolation gives the inequalities on the whole quadrant.
 
@@ -1242,7 +1242,7 @@ The check verifies the stated signs, the order of the~$T_j$, the price constrain
 Thus~$x/R_0$ and~$(x+1)/R_0$ bound~$z^{a/b'}$ from below and above. For each middle term the check takes the~$r/2$ power of the squared coefficient. It rounds costs upward and the right side of the strict inequality in~\eqref{test} downward. In~\eqref{combine2} and~\eqref{combine}, including the modifications~\eqref{planscale} and~\eqref{terminalchoice}, all intermediate sums and powers are nondecreasing in the nonnegative coefficients, so rounding each upward preserves the upper bound.
 
 \begin{proof}[Proof of Theorem~\ref{finite}]
-There are 103 rows with one comparison, 32 with two and 213 with three. Of the latter, 105 use the two choices of Section~\ref{plans}. The check gives~$\sum_i c_i^r\le(1-2\cdot10^{-6})(U_*\rho(\lambda))^r$ on every row. By continuity and finiteness the strict inequalities persist at some smaller~$\ell$. Apply Proposition~\ref{closing} at the first price with~$C=\Omega$ and~$f=\one_U$. The upper bound in~\eqref{cs} gives~\eqref{goal}.
+There are 87 rows with one comparison, 44 with two and 223 with three. Of the latter, 115 use the two choices of Section~\ref{plans}. The check gives~$\sum_i c_i^r\le(1-2\cdot10^{-6})(U_*\rho(\lambda))^r$ on every row. By continuity and finiteness the strict inequalities persist at some smaller~$\ell$. Apply Proposition~\ref{closing} at the first price with~$C=\Omega$ and~$f=\one_U$. The upper bound in~\eqref{cs} gives~\eqref{goal}.
 \end{proof}
 
 \section{Passage times}\label{application}
@@ -1275,7 +1275,7 @@ For clarity, the records in the count at a cut are the marker slot, its spatial 
 Take~$h=\lceil C_2 A(T)\rceil$ in~\eqref{goal}. The saving on the optimum and the exponential tail of~$Z_T$ make the first term at most half the mass of~$U$ for a sufficiently large fixed~$C_2$. Squaring and using~\eqref{data} gives
 \begin{equation*}
  T^b\le C(\log(2+T))^C A(T)^{\ell+3}\,,\qquad
- \beta=\frac{b}{\ell+3}>\frac{3/4}{\ellstar+3}=\frac{7}{124}\,.
+ \beta=\frac{b}{\ell+3}>\frac{3/4}{\ellstar+3}=\frac{3}{53}\,.
 \end{equation*}
 In particular~$A(T)\ge T^\beta/K'_T$ with~$K'_T$ a fixed power of the logarithm times a constant. For every fixed sufficiently large~$T$ we obtain
 \begin{equation}\label{record}
