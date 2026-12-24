@@ -12,7 +12,7 @@ G = 10**14   # denominator of stored prices and coefficients
 P = 24       # number of comparison slopes
 R = 10**16   # denominator used in rounding costs
 B = F(3, 4)
-ELL = F(51,5)
+ELL = F(193,19)
 R_POWER = 2 / (2 + B)
 KNOTS = [F(1), F(5,6), F(2,3), F(1,2), F(0)]
 
@@ -228,7 +228,7 @@ def lower_convex(g,y):
     return y
 
 
-def continuation(anchors,shares,net,coeff,pd,tag,chi,scale,bonus):
+def continuation(anchors,shares,net,coeff,pd,tag,chi,scale,bonus,shifts):
     """Sufficient dual test for adaptive second and third comparisons.
 
     Prices d and supports v are divided by the row price lambda.
@@ -269,7 +269,7 @@ def continuation(anchors,shares,net,coeff,pd,tag,chi,scale,bonus):
         k=2*(32*b//R)+1
         psi.append(max(0,128*k*b-k*k*R))
     # psi=4096*R*tangent. The value at beta=6 agrees with the left piece.
-    def bounds(shares,net,coeff):
+    def bounds(shares,net,coeff,saved,start):
         v=[0]*len(g)
         for t in range(len(shares)-1,-1,-1):
             v=[x+int(shares[t]*y//1) for x,y in zip(v,ref)]
@@ -278,7 +278,12 @@ def continuation(anchors,shares,net,coeff,pd,tag,chi,scale,bonus):
             base=v
             slope=end*sum(shares[t:])
             rise=[(slope*(r-l))//1 for l,r in zip(g,g[1:])]
-            for j in range((t-1)*24,t*24):
+            # For a two-comparison row only a suffix of the recurrence has
+            # changed. Reuse the calculation just before that suffix.
+            if start:
+                v=saved[start]
+            for j in range((t-1)*24+start,t*24):
+                saved[j]=v
                 c=coeff[j]/4096
                 a,b=c.numerator,c.denominator
                 z=net[j]*R
@@ -292,17 +297,25 @@ def continuation(anchors,shares,net,coeff,pd,tag,chi,scale,bonus):
                         v[k+1]=v[k]+delta
         return v
 
-    v=bounds(shares,net,coeff)
     if chi>1:
         alt=[F(0)]+[chi*x for x in shares[1:]]
-        prices=net[:24]+[scale*a for a in net[24:]]
         penalties=[chi*c for c in coeff[:24]]+[chi*chi*c for c in coeff[24:]]
-        w=bounds(alt,prices,penalties)
         shift=(R*bonus)//1
-        w=[x+shift for x in w]
-    else:
-        w=v
+    saved,saved_alt={},{}
     for j,(p,d) in enumerate(pd):
+        if j==0 or shifts is not None:
+            start=0
+            if j:
+                check(len(shares)==2 and len(shifts)==28,'deferred list')
+                start,price=shifts[j-1]
+                net[start]+=price
+            v=bounds(shares,net,coeff,saved,start)
+            if chi>1:
+                prices=net[:24]+[scale*a for a in net[24:]]
+                w=bounds(alt,prices,penalties,saved_alt,start)
+                w=[x+shift for x in w]
+            else:
+                w=v
         m=-((-R*p)//1)
         n=(R*d-end)//1
         left=right=None
@@ -335,11 +348,11 @@ def main():
         if k+1==len(data):
             return cost_units[k]
         return cost_units[k]-(cost_units[k]-cost_units[k+1])*(z-price_units[k])//(price_units[k+1]-price_units[k])
-    check(len(data) == 361, 'table length')
+    check(len(data) == 352, 'table length')
     check(prices[0] > 1 and min(costs) > 0, 'sign')
     check(all(a < b for a,b in zip(prices, prices[1:])), 'price order')
     check(all(a>=b for a,b in zip(costs,costs[1:])), 'cost order')
-    check(B / (ELL + 3) == F(5,88), 'exponent')
+    check(B / (ELL + 3) == F(57,1000), 'exponent')
     counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
     worst = F(0)
 
@@ -354,7 +367,7 @@ def main():
 
     for i,row in enumerate(data):
         joint = row.pop()
-        check(joint in (0,1,2,3,4) and (i>0 or joint==0),"joint flag")
+        check(joint in (0,1,2,3,4,5) and (i>0 or joint==0),"joint flag")
         lam, rho, m = prices[i], costs[i], row[2]
         check(m in (1,2,3,4,5,6) and (i != 0 or m == 1), ('type', i))
         counts[m] += 1
@@ -385,6 +398,10 @@ def main():
             stop=13+28+m+n+2*(swing or bounce)
         profile = last = None
 
+        deferred = joint == 5
+        if deferred:
+            check(bounce, ('deferred comparison',i))
+            joint=4
         classes=None
         if joint==4:
             check(m==1 or swing or bounce,('prior',i))
@@ -615,7 +632,7 @@ def main():
                 w,y=entries[h]
                 raw[h]=signal[j]*lam/(theta*w)
                 p-=masses[h]
-                d-=signal[j]+theta*w*D*mult[h]**2*y/(4*lam)
+                d-=(0 if deferred else signal[j])+theta*w*D*mult[h]**2*y/(4*lam)
                 seq.append((p,d))
             coeff=[]
             for j in range(28,n):
@@ -623,7 +640,21 @@ def main():
                 raw[j]=signal[j]*lam/w
                 c=D2 if j<52 else D3
                 coeff.append(lam*w/(c*y))
-            continuation(anchors,shares,signal[28:],coeff,seq,i,chi,scale,bonus)
+            shifts=None
+            if deferred:
+                T=10**17
+                masses=[(T*w*c)//G for (w,_),c in zip(entries[:28],allocation[:28])]
+                norms=allocation[28:56]
+                check(min(masses)>0 and min(norms)>0,'deferred weights')
+                Umin=lower_prefix(masses[::-1],norms[::-1])
+                check(Umin==sorted(Umin) and len(via)==23,'deferred order')
+                # Activate piece j at the first positive knot where it is
+                # needed, and use the last knot if not yet required.
+                shifts=[]
+                for j,u0 in enumerate(Umin[:-1]):
+                    knot=bisect_right(via,u0-T//10**9)
+                    shifts.append((23-knot,signal[j]))
+            continuation(anchors,shares,signal[28:],coeff,seq,i,chi,scale,bonus,shifts)
         else:
             # For these rows the stored p0 is the common terminal mass.
             U = 1+p0
