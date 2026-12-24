@@ -2,6 +2,22 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Waiting for two paths to agree
+
+[An agreement test across the contact threshold](crossing.pdf) ([source](crossing.tex)) starts with an ordinary field. At a noise level chosen uniformly between $b$ and $2b$, sample two paths conditionally with a bias toward fast trips. Record one bit telling whether they agree at a uniform time. The first step in Section 1 specifies how much noise the observations share.
+
+At tilt one, let $Q_D$ be the [strength of the interior noise](interior.pdf) in law $D$. When $\log T$ exceeds $4\pi/Q_D(2b)$ by a fixed proportion, the conditional probability of a positive answer is $\exp(-(1+o(1))4\pi/Q_D(2b))$ with high probability. Theorem 1 also treats the transition and the range below it.
+
+Set $b=e^n$ and $T=\lceil\exp(b^3)\rceil$. Keep the initial field fixed and repeat until the first agreement. For a typical law in either extremal distribution the trial count $N_n$ satisfies
+
+$$
+\lim_{n\to\infty}\frac{\log\log N_n}{n}
+=\frac{3\kappa_\pm}{1-2\kappa_\pm}
+\qquad\text{almost surely}.
+$$
+
+Unequal exponents would therefore give mutually singular distributions for this sequence of counts. The trip durations and trial counts in the test are very large. It gives a theoretical criterion for existence.
+
 ## A finite list of trips of one duration
 
 [Comparing two laws at one duration](sensitivity.pdf) ([source](sensitivity.tex)) uses trips lasting one unit of time. A test offers finitely many starting and ending sites with charges and a fixed alternative to making the trip. Write $V(P)$ for the expected minimum in law $A$ minus that in law $B$. Fix the cost unit in each law by setting its pressure at tilt one equal to one. Theorem 1 gives a fixed scale factor $T>1$ and a **finite** list of rational tests $\mathcal P$. Put

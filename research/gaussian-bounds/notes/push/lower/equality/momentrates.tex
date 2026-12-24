@@ -1,0 +1,385 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor,enumitem,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=Fit,
+ pdftitle={Powers of a conditional fast weight}}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Powers of a conditional fast weight}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\TV}{\mathrm{TV}}
+\DeclareMathOperator{\Var}{Var}
+\allowdisplaybreaks[1]
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\del}{\partial}
+\DeclareMathOperator{\diam}{diam}
+
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Modes}{\mathfrak B}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\Per}{\mathcal P}
+\newcommand{\zetaA}{\mathcal Z}
+\newcommand{\HHs}{\ell^2}
+\newcommand{\hP}{\mathcal P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TG}{\mathcal T}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\DD}{\mathfrak D}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\UU}{\mathfrak U}
+\newcommand{\XX}{\mathfrak X}
+\newcommand{\WW}{\mathfrak W}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\QG}{\mathsf Q}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\gn}{\mathcal N}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\wh}{\widehat}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\vc}{\varphi}
+\newcommand{\yy}{\mathsf y}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Powers of a conditional fast weight\par}
+  \vspace{5pt}
+  {\small Research note \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+We take an arbitrary real power of the conditional fast weight in a directed field. The pressure divided by that power is convex and constant on the negative half-line. At power one its derivative is the specific entropy of the conditional weight. We prove exponential concentration of the log likelihood at this entropy under the weighted law. The powers give a family of overlap integrals ordered in the sense of tail integrals. For powers at least one the limiting overlap densities decrease with the mass semigroup parameter.
+\end{abstract}
+
+\section{Results}
+
+We use the setting and continuum inputs of
+\href{occupancy.pdf}{\emph{Two overlap integrals}}, here called \emph{Occupancy}, together with \href{mixing.pdf}{\emph{Exponential mixing along a tilted trip}}, \emph{Rotations} and \href{quantiles.pdf}{\emph{Quantiles}}. In particular $D$ is a directed law of the compact family in standard deviation units, $P_b$ is the mass semigroup, and $Z_T$ is the point cost from zero to zero in duration~$T$. With tilt $a>0$, set
+\[
+     X_T=e^{-aZ_T},\quad M_T=\E X_T,\quad
+     K_{b,T}=P_b X_T,\quad W_{b,T}=K_{b,T}/M_T,\quad
+     p(a)=\lim_{T\to\infty}T^{-1}\log M_T.
+\]
+For a real power $q$ write
+\begin{equation}\label{F}
+   \Phi_{b,T}(q)=
+     \begin{cases}
+       (qT)^{-1}\log \E K_{b,T}^{\,q},& q\ne0,\\
+       T^{-1}\E\log K_{b,T},& q=0 .
+     \end{cases}
+\end{equation}
+The notation $q$ in this note is reserved for the power of the weight. We write $L_b,H_b$ for the limits of $\Phi_{b,T}(0)$ and $T^{-1}\E W_{b,T}\log W_{b,T}$ in \emph{Occupancy}.
+
+\begin{main}\label{power}
+As $T\to\infty$ the limit $\Phi_b(q)$ of~\eqref{F} exists for every $q\in\R$ and $b\ge0$. It is a nondecreasing convex function of~$q$ with
+\begin{align}
+  \Phi_b(q)&= L_b &&(q\le0),\label{flat}\\
+  \Phi_b(1)&=p(a),\qquad \Phi_b'(1)=H_b,\label{derivative}\\
+  \Phi_0(q)&=p(qa)/q &&(q>0),\qquad
+              \lim_{b\to\infty}\Phi_b(q)=p(a)\quad(q\in\R).\label{ends}
+\end{align}
+For every $\eps>0$ there is an exponential estimate
+\begin{equation}\label{information}
+  \E\left[W_{b,T}\one_{\{|T^{-1}\log W_{b,T}-H_b|>\eps\}}\right]
+                                   \le C_\eps e^{-c_\eps T},
+\end{equation}
+uniform in $D$, $b\ge0$ and $a$ on compact positive intervals.
+\end{main}
+
+To define the overlaps, condition on a base field $F$. Independently twice, draw $G$ from $P_b$ at $F$ with extra density $X_T(G)/K_{b,T}(F)$. Let $r_{b,T}(F)$ be the conditional mean fraction of time the two point optimizers coincide exactly. Set
+\[
+        R_{b,T}^{(q)}=\frac{\E K_{b,T}^{\,q} r_{b,T}}{\E K_{b,T}^{\,q}}.
+\]
+The two averages of \emph{Occupancy} are $q=0,1$ here.
+
+\begin{main}\label{curves}
+For every $q\in\R$ the measures $R_{b,T}^{(q)}\dd b$ converge weakly on $[0,\infty)$ as finite measures to $R_b^{(q)}\dd b$ with $0\le R_b^{(q)}\le1$. Their tail integrals satisfy
+\begin{equation}\label{tail}
+ \int_b^\infty R_s^{(q)}\,\dd s=
+   \begin{cases}
+     \displaystyle\frac{\Phi_b(q)-p(a)}{a^2(q-1)}, &q\ne1,\\[6pt]
+     \displaystyle\frac{H_b}{a^2},&q=1 .
+   \end{cases}
+\end{equation}
+For fixed $b$ these are continuous nondecreasing functions of $q$. In particular,
+\[
+     R_b^{(q)}=\frac{R_b^{(0)}}{1-q}
+                 \quad\text{for a.e. }b,\qquad q<0 .
+\]
+For $q\ge1$ each density has a nonincreasing version and convergence is pointwise at its continuity points $b>0$.
+\end{main}
+
+For example, the positive powers other than one have total area $(p(qa)/q-p(a))/(a^2(q-1))$. The limit as $q\to1$ gives the entropy area in \emph{Occupancy}. For exactly scaling laws the ratios to the area at zero are $(q^{1/k-1}-1)/(q-1)$, where $k$ is the fluctuation exponent.
+
+\section{Existence and the form calculation}
+
+All real moments of $K_{b,T}$ are finite and bounded uniformly in $b$ at fixed $T$. Indeed either apply Jensen to $P_b$ using the exponential moments of $Z_T$ or use concavity of the positive powers below one. Since
+\[
+         K_{b,T+S}\ge K_{b,T}\,K_{b,S}^{\rm next}
+\]
+by concatenation, with independent factors, $T\Phi_{b,T}(q)$ is superadditive for every $q$, including negative $q$ by the two reversals. These quantities are bounded below on bounded time intervals by the same moment bounds and Jensen's inequality. For an upper bound per unit time take $q'\ge\max(1,q)$, use monotonicity of the normalized log moment and $K_{b,T}^{q'}\le P_b X_T^{q'}$, then $\log M_T(q'a)\le T p(q'a)$. Thus
+\begin{equation}\label{sup}
+                  \Phi_b(q)=\sup_{T>0}\Phi_{b,T}(q)
+\end{equation}
+exists and is finite.
+
+The form calculation of \emph{Occupancy}, Section~2, gives for every $q$ and $0\le b<c$
+\begin{equation}\label{form}
+    \Phi_{c,T}(q)-\Phi_{b,T}(q)
+         =a^2(1-q)\int_b^c R_{s,T}^{(q)}\,\dd s .
+\end{equation}
+Indeed, for $q\ne0$, differentiate the $q$th moment. The generator and chain rule give $-q(q-1)\E K^{q-2}\|\nabla K\|^2$ with $K=K_{s,T}$, and $\|\nabla K\|^2=a^2T K^2 r_{s,T}$. This calculation extends to every real power by truncating the second derivative on growing compact subintervals of $(0,\infty)$ and matching the value and first derivative at one. Both the endpoint tests and the derivative integrands are bounded by finite sums of fixed powers of $K$ at fixed $T$, using the gradient bound. Integrate before removing the truncations. The case $q=0$ is in \emph{Occupancy}.
+
+As $b\to\infty$ at fixed $T$, $K_{b,T}\to M_T$ in $L^2$ by mixing, with all the moment bounds just used. Thus $\Phi_{\infty,T}(q)=T^{-1}\log M_T$ for every $q$. At infinite duration the same conclusion for $q\le1$ follows by~\eqref{sup}, taking $b\to\infty$ first on one fixed interval for a lower bound, and by monotonicity in $q$ for an upper bound.
+
+For $q>1$ take $T=n\ell$ for a fixed dyadic length $\ell\ge1$. At every interior cut assign the optimizer to a unit cell centered at $j_i\in\mathbb Z^2$ and let $j_0=j_n=0$. For fixed labels use the affine frame between $j_{i-1}$ and $j_i$ on each interval. Put
+\[
+  S_\ell=\sup_{|x|,|y|\le1}
+       \exp\left(a\frac{|x-y|^2}{2\ell}-aD_{0,\ell}(x,y)\right).
+\]
+The kinetic cost on a piece is at least $|j_i-j_{i-1}|^2/(4\ell)-C/\ell$. Bound $X_T$ by the sum of the corresponding products of $S_\ell$ times these kinetic weights. Apply $P_b$ using independence and affine invariance, then the $L^q$ triangle inequality. Summing Gaussian bounds over labels gives
+\[
+      \|K_{b,T}\|_q
+            \le (C\ell\,\|P_b S_\ell\|_q)^n .
+\]
+All positive moments of $S_\ell$ are finite by the unit cell estimates of \emph{Wedges}. Mixing gives $\|P_b S_\ell\|_q\to\E S_\ell\le C e^{\ell p(a)}/\ell$. Taking $n\to\infty$, then $b\to\infty$ and finally $\ell\to\infty$ gives the upper bound in~\eqref{ends}. The lower bound follows from $q\ge1$.
+
+\section{Negative powers}
+
+We prove~\eqref{flat} by using many spatially separated paths on repeated time intervals. This avoids any tail assumption for a path constrained to a tube. Fix an interval length $\ell>0$. For a straight vertical tube of radius $R$ about zero let $X_\ell^R$ use the minimum over finite-action paths in the tube with axial endpoints. Use value zero for the weight if there is no such path. The observation can be read from action data in the open tube of radius $R+1$. By regional intertwining in \emph{Rotations}, $P_b X_\ell^R$ is measurable in the same region of the base field. The assertion follows first for bounded truncations, then in $L^2$. Translates of these variables using tubes at positive distance are independent.
+
+Write
+\[
+  Y=\log K_{b,\ell},\qquad
+  Y^*=\max(\log P_b X_\ell^R,-A),\qquad
+  E_A=(-A-Y)_+
+\]
+with $\log0=-\infty$. Then $Y\ge Y^*-E_A$. Take $m$ vertical lines with centers separated by more than $2R+3$. For $T=n\ell+2$ one can reach any one line in the first unit, make $n$ successive trips at its center and return during the final unit. Concatenation and averaging the resulting log lower bounds over the $m$ choices give
+\[
+   \log K_{b,T}\ge U+
+       \frac1m\sum_{i=1}^n\sum_{j=1}^m (Y_{ij}^*-E_{A,ij}).
+\]
+Here $U$ is the average of the two end contributions over the lines. It has all exponential moments at fixed centers, independently of $n$, and is independent of the interior. Each pair of indices uses the translated observations for that line and interval.
+
+Let $q<0$. Exponentiate with power $q$, apply Cauchy--Schwarz to separate the two interior sums on each interval, and use independence across lines for $Y^*$ and Jensen for the errors. This gives
+\[
+  \E K_{b,T}^q
+      \le \E e^{qU}\left[
+            (\E e^{(2q/m)Y^*})^{m/2}
+            (\E e^{-2q E_A})^{1/2}
+                    \right]^n.
+\]
+Divide the log by $qT<0$ and send $n\to\infty$ and then $m\to\infty$. We obtain
+\[
+     \Phi_b(q)\ge
+       \frac{\E Y^*}{\ell}
+                +\frac{\log \E e^{-2q E_A}}{2q\ell}.
+\]
+As $R\to\infty$ the restricted weights increase to $X_\ell$ by boundedness of the unconstrained optimizer, hence $Y^*\uparrow\max(Y,-A)$. Send $A\to\infty$ using the negative moments of $K_{b,\ell}$ for the error. This gives $\Phi_b(q)\ge\Phi_{b,\ell}(0)$ for every $\ell$. Equation~\eqref{sup} and monotonicity prove~\eqref{flat}.
+
+\section{Convexity in the power and in the coupling parameter}
+
+\begin{lemma}\label{quant}
+The variable $\log K_{b,T}$ has convex Gaussian quantiles.
+\end{lemma}
+
+\begin{proof}
+Fix $c>b$ and a base field $F_0$. Conditionally take independent Gaussian processes $\xi,\zeta$ on its graph space with variances $2(c-b),2b$ times the identity. By orthogonal transport in \emph{Bundle}, Sections~5--6,
+\[
+ F=B_{c-b}(F_0,\xi),\qquad G=B_c(F_0,\xi+\zeta),
+       \qquad K_{b,T}(F)=\E[e^{-aZ_T(G)}\mid F_0,\xi].
+\]
+The resulting $F$ has the original law. Given $F_0$, the log weight $Y=-aZ_T(B_c(F_0,\cdot))$ has convex finite Gaussian projections, Lipschitz with constant $a\sqrt T$ in the unscaled coordinates, by \emph{Bundle} and \emph{Quantiles}. Project onto increasing lists of coordinates of the input of variance $2c$. For the resulting finite-dimensional convex $Y_N$, the function
+\[
+           x\longmapsto\log\E_\zeta e^{Y_N(x+\zeta)}
+\]
+is convex by Hölder's inequality. At $x=\xi$ the functions converge in probability to $\log K_{b,T}(F)$ conditionally on almost every $F_0$, by conditional martingale convergence and the exponential moments. Thus the conditional law given $F_0$ has convex Gaussian quantiles.
+
+Let $c\to\infty$. For each bounded continuous test of the log weight, its expectation under this conditional law converges in $L^2(F_0)$ to the ordinary expectation by mixing of $P_{c-b}$. Use a subsequence for a countable convergence-determining set of tests. Closure under convergence in law in \emph{Quantiles} proves the assertion.
+\end{proof}
+
+By \emph{Quantiles}, Theorem~B, $\Phi_{b,T}(q)$ is convex on $\R$. So is its pointwise limit. For $q>1$ we also have the following property.
+
+\begin{lemma}\label{convex}
+At fixed $T$ and $q>1$ the function $\Phi_{b,T}(q)$ is convex in $b$. The overlaps $R_{b,T}^{(q)}$ are nonincreasing.
+\end{lemma}
+
+\begin{proof}
+Fix $c>0$ and use the same representation as in Lemma~\ref{quant} for $0<b<c$. The projection $Y_N$ for total variance $2c$ is independent of $b$. For fixed $F_0$ in this finite-dimensional calculation let $Q_b$ denote ordinary heat convolution at variance $2b$. Put
+\[
+   u=\log Q_b e^{Y_N},\qquad g=|\nabla u|^2,\qquad A=\nabla^2 u,
+   \qquad Z(b)=\int e^{q u}\,\dd\gamma_{2(c-b)},
+\]
+where $\gamma_v$ denotes the centered Gaussian law with covariance $v$ times the identity. Derivatives in $\nabla$ are Euclidean here. We have $A\succeq0$ and $\partial_b u=\Delta u+g$. Denote averages under the integrand normalized by $Z(b)$ by brackets. Then
+\begin{align*}
+   (\log Z)'&=q(1-q)\langle g\rangle,\\
+   \partial_b\langle g\rangle
+         &=-2\langle\|A\|_{\rm HS}^2\rangle
+            +4(1-q)\langle A[\nabla u,\nabla u]\rangle
+            +q(1-q)\big(\langle g^2\rangle-\langle g\rangle^2\big).
+\end{align*}
+Indeed differentiation of the integral uses $\partial_b-\Delta$ on the integrand and
+$(\partial_b-\Delta)g=2\nabla u\cdot\nabla g-2\|A\|_{\rm HS}^2$. Differentiation is legitimate on compact subintervals by heat smoothing of the exponential of a Lipschitz function. For example all fixed derivatives of the convolution divided by the convolution are bounded there by integrating Gaussian polynomials times the exponential of the Lipschitz bound on increments.
+
+The second line is nonpositive when $q>1$, giving convexity of $\log Z(b)$. Averaging $Z(b)$ over $F_0$ preserves log convexity by Hölder. The resulting moments converge to $\E K_{b,T}^q$ for each $b$ by the representation and uniform higher moments, proving the convexity assertion. By~\eqref{form} this implies the claimed monotonicity first almost everywhere. The finite-time overlaps are continuous in $b$ since $P_b X_T$ and its graph gradient are continuous in $L^2$, the scalar weight is positive, and $0\le r_{b,T}\le1$ with uniform bounds on all fixed moments of $K_{b,T}$. This proves the assertion everywhere.
+\end{proof}
+
+A consequence with two tilt parameters is useful. Make the dependence on $a$ explicit in $\Phi_b$.
+
+\begin{proposition}\label{both}
+The function
+\[
+          (a,d)\longmapsto \frac1a\,\Phi_b(d/a\,;a)
+                 \qquad(a>0,\ d\in\R)
+\]
+is jointly convex.
+\end{proposition}
+
+\begin{proof}
+For negative $d$ the function is independent of $d$ by~\eqref{flat}. For $d\ge0$ use the two-step Gaussian argument in Lemma~\ref{quant}. In each finite projection write $Y_N=aY_N^*$ and
+\[
+                 U_a(x)=a^{-1}\log\E_\zeta e^{a Y_N^*(x+\zeta)} .
+\]
+This is jointly convex in $(x,a)$ by the joint quantile and log moment theorems of \emph{Quantiles}, applied in the $\zeta$ variable with parameter $x$. Applying the same theorems in the $\xi$ variable with parameter $a$ gives convexity of $d^{-1}\log\E_\xi e^{d U_a(\xi)}$ in $(a,d)$, using its continuous value at $d=0$. This proof works conditionally on $F_0$. Pass first to the limit of the projections, using the exponential moment bounds and conditional Jensen. Next send $c\to\infty$ in the conditional expectation using mixing, taking an almost surely converging subsequence at the three arguments of any given convexity test. This gives the desired convexity at finite $T$ for $d\ge0$ after division by $T$. Pass to the limit and use~\eqref{flat} and monotonicity in $d$ to extend by composition with $\max(d,0)$.
+\end{proof}
+
+\section{Concentration under the weighted law}
+
+We prove~\eqref{information}. This also supplies a separate proof of convergence in the definition of $H_b$. Use the moving frames of \emph{Occupancy}, Section~4. We give the likelihood comparison explicitly. Sample the ordinary $P_b$ pair $(F,G)$, then weight by $X_T(G)/M_T$. Thus $F$ has likelihood $W_{b,T}$ and the marginal of $G$ is the tilted law of \emph{Mixing}. For a fixed dyadic $\ell\ge1$ partition into $n=\lfloor T/\ell\rfloor$ pieces of lengths $\ell$ except the last, whose length lies in $[\ell,2\ell)$. We may take $n\ge3$. At interior cuts record the optimizer of $G$ plus independent jitters uniform on the unit disk, calling the resulting positions $Y_i$, with $Y_0=Y_n=0$. Write $\eta$ for this weighted law including the jitters.
+
+Let $F_i,G_i$ be the layers of length $s_i$ in the affine frame between $Y_{i-1}$ and $Y_i$, keeping the correction to the kinetic cost. Put $U_s=S_s/\E S_s$ as in Section~2. Let $\mu_i$ be the ordinary law of one layer and $\nu_i$ the ordinary pair law on that layer. The Gaussian bridge $\Gamma$ has density proportional to
+\[
+             \exp\left(-\frac a4
+                       \sum_i\frac{|Y_i-Y_{i-1}|^2}{s_i}\right)\dd Y,
+\]
+with integral $(4\pi/a)^{n-1}\prod_i s_i/T$. We use the domination from \emph{Occupancy}
+\begin{equation}\label{dom}
+         \Law_\eta(Y,(F_i,G_i)_i)
+            \le C^n\Gamma\otimes\bigotimes_i U_{s_i}(G_i)\nu_i .
+\end{equation}
+All constants denoted by $C$ in this comparison are independent of $\ell$. The estimate follows by multiplying the kinetic bounds at the jittered cuts and applying the unit cell estimates, as there.
+
+Set $A_s=\log P_b U_s$. Define the two log likelihoods
+\[
+ \begin{split}
+ D_1&=\log\frac{\dd\Law_\eta(Y,(F_i)_i)}
+                       {\dd(\Gamma\otimes\bigotimes_i e^{A_{s_i}}\mu_i)},\\
+ D_2&=\log\frac{\dd\Law_\eta(Y\mid F)}{\dd\Gamma}.
+ \end{split}
+\]
+In $D_2$ use the unshifted $F$. Since for fixed $Y$ the ordinary law on $F$ becomes the product of ordinary layer laws in these frames, we have
+\begin{equation}\label{logs}
+ \log W_{b,T}(F)=\sum_i A_{s_i}(F_i)+D_1-D_2 .
+\end{equation}
+Projection of~\eqref{dom} gives $D_1\le Cn$, and both lower tails at $-z$ are at most $e^{-z}$ under $\eta$. The conditional jitter density given $F$ is bounded above by $C^n$, so
+\[
+        D_2\le Cn\log(2+\ell)+\frac a4
+                      \sum_i\frac{|Y_i-Y_{i-1}|^2}{s_i}.
+\]
+The expectation of the exponential of half the second term is at most $C^n$ by~\eqref{dom} and the bridge normalizer. Consequently, except with probability at most $C e^{-cn}$,
+\begin{equation}\label{error}
+                |D_1|+|D_2|\le Cn\log(2+\ell).
+\end{equation}
+
+Fix a tolerance $\delta>0$ and choose $\ell$ so large that~\eqref{error} is at most $\delta T$. All subsequent constants may depend on $\ell,\delta$. We can clip $A_{s_i}$ to $[-R,R]$ in the sum of~\eqref{logs} at cost at most $\delta T$ except on an event of probability $C e^{-cn}$, choosing $R$ sufficiently large. To verify this denote the clipped version by $A_s^R$. Under the product in~\eqref{dom}, each $A_s(F_i)$ has all fixed absolute exponential moments bounded uniformly for $s\in[\ell,2\ell]$. Indeed the marginal likelihood is $P_b U_s$ and all fixed positive and negative moments are bounded, by the cell estimates for $S_s$ and the point bound $S_s\ge e^{-aZ_s}$. Thus for any prescribed $\alpha>0$,
+\[
+   \sup_i\int\exp\left(\alpha|A_{s_i}-A_{s_i}^R|\right)
+                     (P_b U_{s_i})\,\dd\mu_i\longrightarrow1
+                       \quad(R\to\infty).
+\]
+Choose $\alpha$ large enough to beat the factor $C^n$ of~\eqref{dom} in exponential Markov's inequality, then choose $R$.
+
+Given $G,Y$, the $F_i$ in their frames are independent with the respective $P_b$ laws at $G_i$. As in \emph{Occupancy}, this follows by using the Lebesgue density for the jitters and fixed affine changes. Thus by the bounded independent sum inequality, the clipped sum differs from
+\[
+                     \sum_i(P_b A_{s_i}^R)(G_i)
+\]
+by at most $\delta T$ except with probability $C e^{-cn}$. Discard the first and last terms at cost $2R$. Given the unshifted $G$, the remaining summands depend on consecutive pairs of jitters. Apply the same inequality separately on odd and even indices to replace the sum by its conditional mean at the same tolerance and type of error probability.
+
+Each of these conditional means is a bounded measurable function of the \emph{record} of $G$ on an interval of length $\ell$ in the sense of \emph{Mixing}. In fact from its correction in the frame through the true endpoints of the optimizer one applies the two jitters as an additional affine displacement, reads $P_b A_\ell^R$ and integrates over the jitters. This gives a common test $f$, bounded by $R$, on the interior pieces. Therefore by Theorem~B of \emph{Mixing} the sum divided by $T$ is within $\delta$ of the deterministic value
+\[
+                        h_{\ell,R}=\frac1\ell\int f\,\dd\pi_\ell
+\]
+except with probability $C e^{-cT}$ for large $T$. Dropping boundedly many end terms has no effect on the estimate.
+
+Combining the comparisons, for any $\delta>0$ one has
+\begin{equation}\label{around}
+    \eta\{|T^{-1}\log W_{b,T}-h_{\ell,R}|>6\delta\}
+                                         \le C_\delta e^{-c_\delta T}.
+\end{equation}
+The choices of $\ell,R$ and the error constants are uniform in $D,b$ and compact positive tilt intervals. The centering may depend on all three. We have
+\begin{equation}\label{oneexp}
+   \E_\eta e^{|\log W_{b,T}|}\le1+\E W_{b,T}^2\le C e^{C T}
+                       \qquad(T\ge1)
+\end{equation}
+by Jensen's inequality and the pressure bounds. This gives uniform integrability of $T^{-1}\log W_{b,T}$ for $T\ge1$. Since its expectation tends to $H_b$, \eqref{around} implies $|H_b-h_{\ell,R}|\le6\delta$, and proves~\eqref{information}. It also gives uniform convergence of the expectations to $H_b$.
+
+\section{Entropy and the tail integrals}
+
+For $|t|<1/2$ write
+\[
+  \Phi_{b,T}(1+t)=\frac{\log M_T}T+
+        \frac1{(1+t)T}\log \E_\eta e^{t\log W_{b,T}} .
+\]
+Fix $\eps>0$ in~\eqref{information}. On the good event the exponent lies between $(tH_b-|t|\eps)T$ and $(tH_b+|t|\eps)T$. On its complement the expectation is at most $C_\eps e^{-c_\eps T/2}$ for sufficiently small $|t|$, by Hölder's inequality and~\eqref{oneexp}. Since $H_b$ is uniformly bounded by $a p'(a)-p(a)$, the good part dominates for small $|t|$. Taking limits proves
+\[
+    \left|\Phi_b(1+t)-p(a)-\frac{tH_b}{1+t}\right|
+                         \le\frac{|t|\eps}{1+t}
+\]
+for all sufficiently small $|t|$, proving~\eqref{derivative}. This completes Theorem~\ref{power}.
+
+For $q\ne1$, the finite-time formula~\eqref{form} gives convergence of the integrals over every bounded interval and of their total masses by~\eqref{ends} and its finite-time counterpart. The bound by one gives absolute continuity of the limit with density in $[0,1]$. At $q=1$ the result is in \emph{Occupancy}. This proves~\eqref{tail}, whose right side is a secant slope of a convex function with the derivative used at the common endpoint. It is therefore nondecreasing and continuous in $q$, including at one. Use~\eqref{flat} for the negative powers. Finally the last assertion of Theorem~\ref{curves} follows from Lemma~\ref{convex} and \emph{Occupancy} by taking interval averages on each side.
+
+\end{document}

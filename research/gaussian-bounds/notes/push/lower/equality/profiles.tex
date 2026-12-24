@@ -1,0 +1,424 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor,enumitem,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=Fit,
+ pdftitle={Endpoint profiles at weak coupling}}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Endpoint profiles at weak coupling}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\TV}{\mathrm{TV}}
+\DeclareMathOperator{\Var}{Var}
+\allowdisplaybreaks[1]
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\del}{\partial}
+\DeclareMathOperator{\diam}{diam}
+
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Modes}{\mathfrak B}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\Per}{\mathcal P}
+\newcommand{\zetaA}{\mathcal Z}
+\newcommand{\HHs}{\ell^2}
+\newcommand{\hP}{\mathcal P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TG}{\mathcal T}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\DD}{\mathfrak D}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\UU}{\mathfrak U}
+\newcommand{\XX}{\mathfrak X}
+\newcommand{\WW}{\mathfrak W}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\QG}{\mathsf Q}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\gn}{\mathcal N}
+\newcommand{\wh}{\widehat}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\KL}{\operatorname{KL}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Endpoint profiles at weak coupling\par}
+  \vspace{5pt}
+  {\small Research note \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+At a cut far from its initial point, the terminal profile of an exponentially weighted trip has a limiting shape in a mean weighted by its value. This shape is independent of the starting prices over a range larger than the diffusive scale. For two trips at weak coupling the shapes are asymptotically independent in a sense allowing an unknown joint growth factor. We identify the resulting integral of a product of traffic densities at a cut with independent continuations.
+\end{abstract}
+
+\section{Setup}
+
+Use the directed fields, assumptions and notation of
+\href{localkernel.pdf}{\emph{The contact term of one layer}}, called \emph{Local}, and
+\href{renewal.pdf}{\emph{Strict excess for the paired fast pressure}}.
+In particular use the cell and profile estimates of \emph{Wedges}, in standard deviation units.
+For positive tilts $a,d$ in a compact interval let
+\[
+ K_j^a(x,y)=\exp(-aD_{0,j}(x,y)-jp(a)),\qquad
+ A_j(x)= K_j^a(0,x),\qquad m_j^a=\E A_j(0).
+\]
+Here $p$ is the ordinary pressure. We use $K_j^a U(y)=\sup_x U(x)K_j^a(x,y)$. Write $A'_j$ for the second trip using tilt $d$ in a field paired with the first by the mass semigroup $P_b$. We have
+\begin{equation}\label{ordinary}
+ m_j^a=\frac{\mu_a}j(1+O(e^{-c j})),\qquad
+                       0<c\le\mu_a\le C
+\end{equation}
+for $j\ge1$ by \emph{Wedges}. For integers $j\ge1$ put
+\[
+        N_j=\E_b A_j(0) A'_j(0),\qquad
+        B_b(a,d)=\lim_{j\to\infty}\frac1j\log N_j.
+\]
+We write $\E_b$ also in experiments with further independent layers, specifying their law separately. In this note we use only the upper bound $B_b(a,d)\le \exp(-q(h)^{-2})$ for large $b$ from
+\href{decay.pdf}{\emph{Decay}} and Cauchy--Schwarz, where $bh=q(h)^2$.
+Put
+\begin{equation}\label{major}
+  \zeta=q(h)^5,\qquad
+  M_j=\sum_{s=0}^{\infty} \exp(-s^{1/4}-\zeta s) N_{j+s}.
+\end{equation}
+Thus $M_j$ is finite, and $M_j\ge N_j$. All constants and convergence results below are uniform over the laws and tilts.
+
+Consider real Lipschitz tests $\Phi,\Psi$ on nonnegative continuous functions on a fixed closed disk centered at zero with the supremum norm. The tests are homogeneous of degree one and have Lipschitz constants at most one. A profile occurring in such a test is restricted to that disk. Write $\pi_j^a(\Phi)=\E\Phi(A_j)/m_j^a$. These ratios are bounded by the cell estimate.
+
+\begin{main}\label{paired}
+As $b,j\to\infty$,
+\begin{equation}\label{pair}
+   \E_b\Phi(A_j)\Psi(A'_j)
+       =\pi_j^a(\Phi)\,\pi_j^d(\Psi)N_j+o(M_j)
+\end{equation}
+uniformly in the stated tests.
+\end{main}
+An application of this statement to ordinary traffic densities in a fixed layer is given in Section~\ref{traffic}. The proof of~\eqref{pair} first treats deterministic incoming prices on a long layer. It then uses a fixed final part of each trip, for which coupling vanishes as $b\to\infty$. The use of $M_j$ avoids a regularity assumption on the unknown sequence $N_j$.
+
+\section{One long layer}
+
+Write $K_L=K_L^a$. For a compactly supported nonnegative upper semicontinuous $U$ use $U_i=\sup_{C_i}U$ on $C_i=i+[-1/2,1/2]^2$, $i\in\mathbb Z^2$. The following assertion is uniform for $j\ge L$, including nonintegral $L$.
+
+\begin{lemma}\label{shape}
+If $\supp U\subset B(0,L^{2/3})$, then
+\begin{equation}\label{one}
+  \left|\E\Phi(K_L U)-\pi_j^a(\Phi)\E(K_L U)(0)\right|
+                  \le o_L(1)\E(K_L U)(0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the two profile sums
+\[
+       H(U)=\sum_i U_i,\qquad B(U)=\left(\sum_i\sqrt{U_i}\right)^2,
+\]
+and the norm $H$ of signed differences by taking absolute values. We use the notation of
+\href{mixing.pdf}{\emph{Mixing}}, Sections~2--3. For an input $U\ne0$ define
+\[
+ F_L(U)=\E\int (K_L U)(x)\,\dd x,\qquad
+ G_L(U)=\E\int \Phi((K_L U)(x+\cdot))\,\dd x.
+\]
+For $L\ge1$ we have $F_L\asymp H$, $\E H(K_L U)\le C H(U)$ and
+$\E B(K_L U)\le C H(U)+C e^{-cL} B(U)$ by \emph{Wedges}. In particular $|G_L|\le C H$ and $F_L,G_L$ are Lipschitz in $H$. For example, bound the integrated differences by $C\E H(K_L|U-V|)$.
+These estimates apply to the point input $\delta_0$ and to compact upper semicontinuous inputs as well. For the latter use decreasing continuous approximations on a fixed compact enlargement. Cell suprema and the propagated profiles converge by compactness, with the bounds on the enlarged support giving domination or Fatou's inequality as needed.
+
+\paragraph{Integrated comparison.}
+On $H(U)=1$ use $G_1(U)/F_1(U)$ as the test for the contraction of $Q_{1,m}$ in \emph{Mixing}, Section~3. It is bounded, invariant under integer translations and Lipschitz in $H$. For $m$ an integral multiple of the fixed contraction length, the resulting estimate for continuous inputs is
+\[
+ \left|G_{1+m}(U)-c_m F_{1+m}(U)\right|
+     \le C e^{-cm}\left(H(U)+\sqrt{H(U)B(U)}\right),\qquad
+       c_m=\frac{G_{1+m}(\delta_0)}{F_{1+m}(\delta_0)} .
+\]
+This follows by composition and degree-one homogeneity. Choose such an $m$ between $L/3$ and $2L/3$. Apply the estimate to $K_{L-1-m}U$, a continuous input, and average over the preceding layer. Cauchy--Schwarz and the two profile bounds show
+\begin{equation}\label{integral}
+       G_L(U)=\big(c_m+O(e^{-c'L})\big)F_L(U)
+\end{equation}
+for $B(U)/H(U)$ bounded by any fixed polynomial in $L$, including the support here. The same formula holds for $G_j(\delta_0)$ with this same $c_m$, uniformly for every $j\ge L$, by taking the first layer of length $j-1-m$.
+
+\paragraph{Anchoring a small input.}
+First let the support lie within $C L^{1/4}$ of zero. For each fixed $x$, the profile $(K_L U)(x+z)$ in variable $z$ is equal in law to
+\begin{equation}\label{shear}
+ e^{-a |x|^2/(2L)-a x\cdot z/L}
+       \big(K_L (U(y)e^{a x\cdot y/L})\big)(z)
+\end{equation}
+by shear. For $|x|\le L^{5/8}$ the two variable factors differ from one by $O(L^{-1/8})$ on the supports under consideration. The expected supremum of $K_L U$ on the test disk is at most $C H(U)/L$ by cells. For $|x|>L^{5/8}$ the ball-supremum bound about $x$ integrates to $O(H(U)e^{-c L^{1/4}})$ by the Gaussian in the cell estimate. Consequently
+\[
+ \begin{split}
+  G_L(U)&=\frac{2\pi L}a\E\Phi(K_L U)+o(H(U)),\\
+  F_L(U)&=\frac{2\pi L}a\E (K_L U)(0)+o(H(U)).
+ \end{split}
+\]
+Apply these also to the point input at time $j$. Together with~\eqref{integral} and $F_L\asymp H$ these prove~\eqref{one} for small inputs. They give also
+$\E\sup_{z\ \mathrm{in\ disk}}(K_L U)(z)\le C\E (K_L U)(0)$.
+If a small input is centered instead at $y_0$ with $|y_0|\le 2L^{2/3}$, remove its displacement by an affine frame starting at $y_0$ and ending at zero. The common constant factor cancels and the remaining exponential factors on the small input and terminal disk are $1+O(L^{-1/12})$. Thus both conclusions continue to hold.
+
+\paragraph{Splitting large inputs.}
+Set $d_i=U_i e^{-a|i|^2/(2L)}$ and
+$V_i(z)=K_L(U\one_{C_i})(z)$. On the terminal disk the tree estimate gives
+\begin{equation}\label{tree}
+     \E\sqrt{\|V_i\|_\infty\|V_k\|_\infty}
+                \le C L^{-1}\sqrt{d_i d_k}\,e^{-c|i-k|}.
+\end{equation}
+To see the kinetic factors exactly, shear from $(i+k)/2$ to zero and use the reversed tree bound of \emph{Wedges}, Section~2. It applies also to fixed enlargements of the terminal cell by taking a larger initial cell in its proof using an extra unit layer. The constant and cross terms of the two kinetic costs together give the factor $e^{-a|(i+k)/2|^2/(2L)}$ up to bounded ratios, since the opposite input displacements cancel. The further exponent $a|i-k|^2/(8L)$ needed to express this in terms of $d_i,d_k$ is absorbed in half the exponential decay for all large $L$, as $|i-k|\le 3 L^{2/3}$.
+
+We have
+\begin{equation}\label{lower}
+                       \E(K_L U)(0)\ge cL^{-1}\sum_i d_i .
+\end{equation}
+Indeed, use the values $Y_i=V_i(0)$. A point attaining $U_i$ gives $\E Y_i\ge c d_i/L$ by~\eqref{ordinary} and shear. On the other hand
+$\sum_i Y_i\le \sqrt{\max_i Y_i}\,\sum_i\sqrt{Y_i}$.
+Use Cauchy--Schwarz and sum~\eqref{tree} with $2\sqrt{d_i d_k}\le d_i+d_k$ to get~\eqref{lower}.
+
+Partition cell labels into square boxes of side $\lfloor L^{1/4}\rfloor$ with uniform integer offset modulo this side. For each box use the subprofile on the union of its closed cells, zero elsewhere. The output on the disk is the maximum of the outputs of the boxes. Replacing $\Phi$ of this maximum by the sum of $\Phi$ on the boxes has absolute error at most
+\[
+            2\sum_{i,k\ \mathrm{in\ different\ boxes}}
+                         \sqrt{\|V_i\|_\infty\|V_k\|_\infty}.
+\]
+Indeed retain a box with largest output norm and pair every other box with it. The same bound holds for point evaluation at zero. Averaging over the offset and field costs at most $C L^{-1/4}\sum_i d_i/L$, since the separation probability is at most $C |i-k|L^{-1/4}$. This is a relative $o(1)$ in the units of~\eqref{lower}. Apply the small-input conclusion to all boxes and sum, then average the offsets. This proves~\eqref{one}.
+\end{proof}
+
+\section{Control of both incoming profiles}
+
+For $s\ge0$ an integer,
+\begin{equation}\label{shift}
+ M_{j+s}\le e^{s^{1/4}+\zeta s} M_j,\qquad
+ M_{j-s}\le C(s+1)^2 M_j\quad (j>s).
+\end{equation}
+The first bound follows from subadditivity of the fourth root. In the second use composition,
+$N_{m+s}\ge N_m N_s$, and $N_s\ge m_s^a m_s^d$ by the association estimate in Section~2 of \emph{Strict excess for the paired fast pressure}. We use this estimate for arbitrary point pairs.
+
+For $A_{j,i}^*=\sup_{C_i}A_j$ and similarly for the second trip, any integer $r\ge1$ gives
+\begin{equation}\label{extend}
+\E_b A_{j,i}^* (A'_{j,k})^*
+ \le C r^2 \exp\left(
+     C(1+|k-i|)^2/r-\frac{(a+d)|i|^2}{2(j+r)}\right) N_{j+r}.
+\end{equation}
+Indeed, send the maximizing endpoints in both cells to $i$ in further paired layers of duration $r$. Their expected product given the maximizers is at least $c r^{-2} e^{-C(1+|k-i|)^2/r}$ by association, shear and~\eqref{ordinary}. The resulting product for the full trip is bounded in expectation by the common-frame shift of $N_{j+r}$. In particular, for any fixed $\delta>0$ and all $b$ sufficiently large,
+\begin{equation}\label{tail}
+ \E_b A_{j,i}^* (A'_{j,k})^*
+       \le C_\delta M_j
+          e^{\delta|i-k|-c_\delta\min(|i|,|i|^2/j)} .
+\end{equation}
+Use $r=\lceil A(1+|i-k|)\rceil$ with $A$ sufficiently large in terms of $\delta$, then $\zeta$ small in~\eqref{shift}. Retain half the available positive exponent $\delta |i-k|$ to pay for $r$ when $r>j+|i|$, and decrease $c_\delta$.
+
+\begin{proof}[Proof of Theorem~\ref{paired}]
+Choose an integer $L\ge1$, fixed at first, and take $j>L$. Condition on the incoming profiles $U=A_{j-L}$ and $U'=A'_{j-L}$. We claim that making the last $L$ units independent between fields changes the left side of~\eqref{pair} by $o_{b\to\infty}(M_j)$ uniformly for $j>L$. The same claim holds for $N_j$ by choosing point evaluations.
+
+To prove this claim, truncate both inputs to cells of radius $M$ about zero. The change costs at most
+\[
+  C_L\!\sum_{\max(|i|,|k|)>M}
+       e^{-c_L(|i|^2+|k|^2)}\E_b U_i U'_k ,
+\]
+using Cauchy--Schwarz on the last $L$ units, their cell moments of order two and the Lipschitz bound. Here $U_i,U'_k$ denote cell suprema. Both choices of coupling have this estimate. By~\eqref{tail} and~\eqref{shift} the bound is $o_{M\to\infty}(M_j)$ at fixed $L$.
+
+On bounded inputs with these compact supports, normalized separately to supremum one, the covariance of the two tests tends to zero uniformly as $b\to\infty$. Indeed the fixed-length cost arrays of the last $L$ units converge jointly to independent arrays of their respective limiting laws along any sequence with convergent ordinary laws. This is the mixing and positive operator argument of \emph{Ends}, Section~2, with bounded continuous cylinders. The functionals obtained by evolving any such normalized input and applying a test are uniformly Lipschitz on bounded sets of the cost arrays in the uniform norm on the fixed windows. Their bounds have uniformly bounded higher moments by the fixed-duration cell estimates. Restrict to a common compact set of arrays by tightness, and approximate by a finite list in the supremum norm on that compact set, or use subsequential locally uniform convergence there. This proves the covariance assertion. The two normalization factors have product expectation at most $C_{L,M} M_j$ by~\eqref{tail} and~\eqref{shift}. Sending first $b$ and then $M$ to infinity proves the claim at fixed $L$.
+
+With the independent continuations we can truncate the incoming profiles to the disk of radius $L^{2/3}$ at a cost $o_{L\to\infty}(M_j)$ for $b$ sufficiently large in terms of $L$. Indeed using independence and the ordinary cell estimate costs at most
+\[
+        C L^{-2}
+        \sum_{\max(|i|,|k|)>L^{2/3}-2}
+                  e^{-c(|i|^2+|k|^2)/L}\E_b U_i U'_k.
+\]
+Apply~\eqref{extend} with $r=\lceil C_1 L\rceil$, where $C_1$ is large enough to absorb its positive exponent in half the Gaussian. Use $N_{j-L+r}\le M_{j-L+r}$ and~\eqref{shift}. The bound is at most
+\[
+        C L^C
+          \exp(-c' L^{1/3}+C' L^{1/4}+C'\zeta L) M_j .
+\]
+This proves the stated error.
+
+Finally apply Lemma~\ref{shape} conditionally to each of the independent terminal layers with the truncated inputs. The error in the product is $o_L(1)$ times the product of the two conditional expected values at zero for these layers. After averaging, this product is bounded by the value for untruncated inputs with independent continuations, namely $N_j+o_{b\to\infty}(M_j)$ for fixed $L$. The same comparisons apply to the leading term by taking both tests to be point evaluations. Take $b,j\to\infty$ at fixed $L$ and then send $L\to\infty$ to conclude.
+\end{proof}
+
+\section{Weights near a prescribed site}\label{weights}
+
+For the incoming pair $A_J,A'_J$ of length $J\ge1$ write $U,U'$ for their profiles at the cut. For two independent outgoing profiles take $V(x)=K_L^a(x,0)$ and $V'(x)=K_L^d(x,0)$ on new independent layers of length $L\ge1$. Both $J,L$ are integers. The two outgoing profiles are independent of the incoming pair. By time reversal they have the respective ordinary laws of $A_L,A'_L$.
+
+For a small fixed $\eta>0$ and site $i$ put
+\[
+  u_i=\sup_x U(i+x)e^{-\eta|x|},\quad
+  v_i=\sup_x V(i+x)e^{-6\eta|x|},\quad
+  w_i=\sup_x V(i+x)e^{2\eta|x|}
+\]
+and similarly for primes. The following estimates apply also at real sites. Write $\Delta_s(i)=\min(|i|,|i|^2/s)$. For every sufficiently small fixed $\eta>0$ there is $c>0$ such that
+\begin{align}
+  \E_b u_i u'_i&\le C M_J e^{-c\Delta_J(i)},\label{u}\\
+  \E v_i\le \E\sqrt{v_i w_i}&\le C L^{-1}e^{-c\Delta_L(i)} .
+                                                          \label{v}
+\end{align}
+The first follows by summing~\eqref{tail} with $\delta<\eta/8$ on the two cell offsets from $i$. Use $\Delta_J(i)\le\Delta_J(i+k)+2|k|$ and decrease $c$. In the second use the tree estimate of \emph{Wedges}, giving a sum bounded by
+\[
+  \frac{C}{L}\sum_{k,m\in\mathbb Z^2}
+       \exp\left(-3\eta |m|+\eta |k|
+                      -c|k-m|-c|2i+k+m|^2/L\right).
+\]
+Here fixed enlargements cover noninteger centers. For $\eta$ sufficiently small the first three exponents retain negative multiples of both $|k|$ and $|m|$. Use these or the Gaussian to pay for $\Delta_L(i)$. Both estimates hold with unprimed and primed interchanged. The ordinary incoming estimate is $\E u_i\le C J^{-1}e^{-c\Delta_J(i)}$ by the same argument with the cell estimate.
+
+If we impose that the maximum defining either $u_i$ or $u'_i$ is attained only outside radius $K$ relative to $i$, the first right side gains a factor $C e^{-cK}$. This follows by the same summation. The same holds for $v_i$ in its ordinary expectation, and for ordinary $u_i$. Also
+\begin{equation}\label{bad}
+      \E v_i\one_{\{w_i>A v_i\}}
+              \le C A^{-1/2}L^{-1}e^{-c\Delta_L(i)}.
+\end{equation}
+In particular the above suprema are attained and finite almost surely by the Gaussian cell bound for finite durations. For later use, summing the product bound for $u_i u'_i v_i v'_i$ gives
+\begin{equation}\label{sum}
+ \sum_{i\in\mathbb Z^2}\E_b u_i u'_i v_i v'_i
+                  \le C M_J L^{-2}\min(J,L).
+\end{equation}
+Restricting to $|i|>R\sqrt{\min(J,L)}$ for $R\ge1$ gains $C e^{-cR}$ on the right, by the change of scale in the shorter exponential.
+
+\section{Ordinary traffic at a cut}\label{traffic}
+
+Insert a new ordinary layer of duration three between the incoming and outgoing profiles. For deterministic incoming $f$ and outgoing $g$, let $\rho_a(t,x;f,g)$ denote the traffic density of \emph{Local} with tilt $a$. Thus
+\[
+ \rho_a(t,x;f,g)\,\dd x=\E[X\one_{\{\gamma(1+t)\in\dd x\}}],
+ \quad X=\sup_{y,z}f(y)K_3^a(y,z)g(z),\qquad 0\le t\le1
+\]
+using just this layer, with $\gamma$ its priced optimizer. Write $\rho_a(t,x)=\rho_a(t,x;U,V)$ and $\rho'_d(t,x)=\rho_d(t,x;U',V')$. The densities are conditional on the surrounding profiles and use the ordinary law on the inserted layer. Set $n=J+3+L$.
+
+\begin{main}\label{cross}
+Uniformly as $b,J,L\to\infty$ and in $0\le t\le1$,
+\begin{equation}\label{trafficestimate}
+ \int_{\R^2}\E_b[\rho_a(t,x)\rho'_d(t,x)]\,\dd x
+    =\frac{ad}{2\pi(a+d)}\frac{J N_J}{L(J+L)}
+                    +o\left(\frac{J M_J}{L(J+L)}\right).
+\end{equation}
+\end{main}
+
+The result uses two independent continuations. The prefix of each ordinary traffic measurement can retain all the dependence given by $P_b$.
+
+\subsection{Approximation on bounded sets}
+
+For $i\in\R^2$ use translated profiles, for example $U(i+\cdot)$, and measure traffic on $B(0,4)$ in these coordinates. Denote the two resulting densities by $\rho_{a,i}$ and $\rho'_{d,i}$. They are the translations of $\rho_a$ and $\rho'_d$ by stationarity. By the density estimate of \emph{Local},
+\begin{equation}\label{infty}
+      \|\rho_{a,i}\|_\infty\le C u_i v_i,\qquad
+      \|\rho'_{d,i}\|_\infty\le C u'_i v'_i .
+\end{equation}
+Let $\psi$ be a fixed nonnegative smooth partition function supported on $B(0,3)$, with integer translates summing to one. In particular $\int\psi=1$. Put
+\[
+       T_i=\int \psi(x)\rho_{a,i}(t,x)\rho'_{d,i}(t,x)\,\dd x .
+\]
+
+First truncate every translated profile to the closed disk of radius $M$ by making it zero outside. The change in $\E_b T_i$ is $o_{M\to\infty}(M_J L^{-2})$, uniformly in $i,J,L$ and sufficiently large $b$. With both incoming profiles independent the bound has $J^{-2}$ in place of $M_J$. For a single ordinary density the error in expectation in $L^1(B(0,4))$ is $o_{M\to\infty}(J^{-1} L^{-1})$. To verify these statements restrict first to $w_i\le A v_i$ and its primed version. The other cases cost at most $C A^{-1/2}$ in the respective units, by~\eqref{bad} and~\eqref{infty} for either choice of truncation. On this restriction, after dividing the first and last inputs by $u_i,v_i$ respectively their bounds are $e^{\eta|x|}$ and $A e^{-2\eta|x|}$. In the first trip, removing distant offers changes the traffic measure only on the ordinary event that the previous winner uses such an offer. The total variation cost is at most twice the expected weight on that event, which in the normalized units is bounded by
+\[
+ C A\!\!\sum_{\max(|k|,|m|)>M-2}
+            e^{\eta|k|-2\eta |m|-c|k-m|^2}\le C A e^{-c'M}
+\]
+by the cell bounds. Use the same estimate in the second trip and~\eqref{infty} to multiply the densities. Apply~\eqref{u}--\eqref{v} and first send $M$ to infinity for fixed $A$, then $A$ to infinity.
+
+Here are two useful facts for the resulting compactly supported profiles.
+On the closed disk of radius $M$ normalize each nonzero input by
+\[
+       H_\theta(f)=\sup_{|x|\le M} f(x)e^{-\theta |x|},
+           \qquad \theta=\eta\ \text{or}\ 6\eta
+\]
+using the corresponding incoming or outgoing convention. A zero input gives zero density. The normalized upper semicontinuous profiles form a compact space for Hausdorff convergence of their hypographs above height zero. Indeed these hypographs are closed subsets of a fixed compact cylinder, and the full zero base, downward closure and normalization are preserved in limits.
+
+First, the density of such a normalized pair is continuous into $L^1(B(0,4))$ in these two profiles, the underlying law, tilt and $t$. To see weak continuity of the traffic measure one can realize local uniform convergence of the fields. By compactness, uniform convergence of the relevant arrays and uniqueness of the priced optimizer, the winning value and path converge almost surely, using ordinary path compactness from the motion bounds. More explicitly, every limiting offer is bounded above by the limiting hypograph, and every offer on the latter can be approximated in site and available weight. Every subsequential path limit is therefore an optimizer. The weights have uniform second moments here. Thus the traffic measures converge weakly. For uniform continuity under translations in total variation use Section~3 of \emph{Local}. After multiplying the normalized profiles by fixed positive constants depending on $M$, they obey the rescaled upper and lower bounds there with any sufficiently small auxiliary $h$ and $\gamma_0=1$. The argument of its translation estimate is an ordinary one, independent of any coupling. Hence convolution with a sufficiently narrow smooth probability density approximates the densities in $L^1$ uniformly. For fixed convolution width, weak convergence implies uniform convergence on compact sets by bounded masses and equicontinuity. This gives the asserted continuity. In particular the functional $T_0$ of four normalized inputs with this support is continuous by~\eqref{infty}.
+
+Second, this last functional can be uniformly approximated on these compact sets by finite sums of products of one test on each input. Extended homogeneously, each such test is Lipschitz for the supremum norm, with a bound depending only on the approximation and $M$. Indeed the continuous functions
+\[
+                 f\longmapsto\sup_{|x|\le M} f(x)\chi(x)
+\]
+for continuous nonnegative $\chi$ separate hypographs. Use polynomials in these functions, also allowing continuous coefficients in the external compact parameters, by Stone--Weierstrass. To extend a polynomial $P$ on one normalized space use $H_\theta(f)P(f/H_\theta(f))$ with zero value at zero. This is Lipschitz since $H_\theta$ controls the supremum up to a fixed factor and is Lipschitz itself. For instance compare the normalizations after taking out the smaller of the two norms. The total approximation error before normalization is bounded by the chosen error times the four $H_\theta$ factors, hence by the same error times $u_i u'_i v_i v'_i$ at translated inputs.
+
+\subsection{Independent replacement and small slopes}
+
+At $i=0$ we obtain
+\begin{equation}\label{replace}
+       \E_b T_i=
+          \frac{N_J}{m_J^a m_J^d}\E_\infty T_i+o(M_J L^{-2})
+\end{equation}
+where $\infty$ denotes independent incoming profiles as well. Indeed first truncate as above. Apply the finite product approximation. On the two incoming factors use Theorem~\ref{paired}. The outgoing factors have ordinary expectations bounded by $C_M/L$ times their test bounds and are independent. This proves~\eqref{replace} for each finite approximation. Make the approximation error arbitrarily small at fixed $M$, by~\eqref{u}--\eqref{v} and the corresponding ordinary estimates, then let $M\to\infty$. In this step use $N_J/(m_J^a m_J^d)\le C J^2 M_J$.
+
+Write $m=\min(J,L)$. Uniformly for $|i|\le R\sqrt m$ at any fixed $R$, we have
+\begin{align}
+  \E_b T_i&=
+       e^{-(a+d)|i|^2(1/J+1/L)/2}\E_b T_0+o(M_J L^{-2}),\label{sheared}\\
+ \left\|\E\rho_{a,i}-
+       e^{-a |i|^2(1/J+1/L)/2}\E\rho_{a,0}\right\|_{L^1(B(0,4))}
+                        &=o(J^{-1}L^{-1}).\label{shifted}
+\end{align}
+The first also holds with $\infty$ and $J^{-2}$ in place of $b$ and $M_J$ respectively. Indeed, after truncation the translated incoming profiles have the law of the unshifted ones times
+\[
+            e^{-a|i|^2/(2J)-a i\cdot x/J},
+                \qquad e^{-d|i|^2/(2J)-d i\cdot x/J}
+\]
+respectively. This uses a common shear in the two paired fields. The same applies with $L$ in the outgoing profiles by time reversal. The constant factors give the asserted Gaussians. The variable factors tend uniformly to one on the fixed support. After normalizing, use the continuity on compact sets proved above. The $H_\theta$ factors change by uniformly vanishing relative errors. Taking expectations as above proves both statements as $J,L\to\infty$ and $b$ sufficiently large. Thus~\eqref{replace} also holds throughout the stated range of $i$ as $b,J,L\to\infty$.
+
+\subsection{Ordinary local limit and evaluation}
+
+Set $\Theta_a(t,x)=\E \rho_a(t,x)$. Its total integral is $m_n^a$ by composition. The following holds uniformly in $t$, and locally in $L^1$ in $x$ on $B(0,4)$ for $|i|\le R\sqrt m$,
+\begin{equation}\label{limit}
+          J L\,\Theta_a(t,i+x)
+          =\frac{\mu_a a}{2\pi} e^{-a|i|^2(1/J+1/L)/2}+o(1).
+\end{equation}
+Indeed, by~\eqref{shifted}, with bounded real $i$, the $L^1$ difference of $J L\Theta_a(t,\cdot)$ on the disk from any translate by $|i|\le8$ tends to zero uniformly. Integrating over displacements between pairs of points in this disk shows it differs by $o(1)$ in $L^1$ from its average there, denoted by $c_{J,L}$. By~\eqref{infty} it is bounded pointwise almost everywhere by a constant on this disk, and by $C e^{-c(\Delta_J(i)+\Delta_L(i))}$ on its translation by $i$. Use~\eqref{shifted} for larger displacements to get~\eqref{limit} with $c_{J,L}$ in place of the displayed prefactor.
+
+Integrate against the partition functions $\psi(\cdot-i)$ and sum over integer $i$. The contribution from outside radius $R\sqrt m$ costs $C e^{-cR}m$ in units of $J L\Theta_a$. The Gaussian sum is
+\[
+       \sum_i e^{-a|i|^2(1/J+1/L)/2}
+               =(1+o(1))\frac{2\pi J L}{a(J+L)}
+\]
+by ordinary Riemann sums. Thus $J L m_n^a=c_{J,L}\,2\pi J L/(a(J+L))+o(m)$. Apply~\eqref{ordinary} to get $c_{J,L}=\mu_a a/(2\pi)+o(1)$.
+
+For independent incoming profiles, $\E_\infty T_i$ integrates the product of the two ordinary expectations against $\psi$. Use~\eqref{limit} on each factor and the pointwise bounds just proved. By~\eqref{replace}, for $|i|\le R\sqrt m$,
+\[
+  \E_b T_i=
+        \frac{ad N_J}{(2\pi)^2 L^2}
+                   e^{-(a+d)|i|^2(1/J+1/L)/2}
+               +o(M_J L^{-2}).
+\]
+Sum these relations, use the tail estimate after~\eqref{sum} and send $R\to\infty$. The Gaussian sum with $a+d$ gives exactly~\eqref{trafficestimate}, which proves Theorem~\ref{cross}.
+\hfill$\square$
+
+\end{document}

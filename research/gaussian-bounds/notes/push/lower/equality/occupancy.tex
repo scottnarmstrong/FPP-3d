@@ -1,0 +1,410 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor,enumitem,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=Fit,
+ pdftitle={Two overlap integrals for the fast pressure}}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Two overlap integrals for the fast pressure}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\TV}{\mathrm{TV}}
+\DeclareMathOperator{\Var}{Var}
+\allowdisplaybreaks[1]
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\del}{\partial}
+\DeclareMathOperator{\diam}{diam}
+
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Modes}{\mathfrak B}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\Per}{\mathcal P}
+\newcommand{\zetaA}{\mathcal Z}
+\newcommand{\HHs}{\ell^2}
+\newcommand{\hP}{\mathcal P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TG}{\mathcal T}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\DD}{\mathfrak D}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\UU}{\mathfrak U}
+\newcommand{\XX}{\mathfrak X}
+\newcommand{\WW}{\mathfrak W}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\QG}{\mathsf Q}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\gn}{\mathcal N}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\wh}{\widehat}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\xx}{\mathsf x}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Two overlap integrals for the fast pressure\par}
+  \vspace{5pt}
+  {\small Research note \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+Tilt two long trips independently in the same conditional law. The fraction of time they agree exactly has two averages, depending on how one weights the conditioning field. In the limit the two areas under these curves give the pressure and its entropy. Their ratio determines the exponent for any exactly scaling law. Both curves live at the same scale of the coupling parameter, uniformly across all laws and tilts. To prove convergence for the entropy, we use the law of a fixed interior interval in a moving frame, with a small random perturbation at the ends. This makes the information cost of recording the frame small per unit time.
+\end{abstract}
+
+\section{Statements}
+
+Use a law~$D$ of the compact family of continuum limits of a smooth isotropic Gaussian length model in dimension three. Our assumptions are the continuum estimates of \emph{Wedges}, \emph{Content}, \emph{Automatic} and \emph{Tilted} (the existence of the interior limit in its first theorem), together with
+\href{../../modes/bundle.md}{\emph{Bundle}} and
+\href{../../modes/calculus.md}{\emph{Calculus}}, through Section~3 of the latter. We use \href{quantiles.pdf}{\emph{Quantiles}} for a conditional Gaussian inequality and for mixing. We make no assumption on equality of exponents.
+
+In standard deviation units put
+\[
+  Z_T=D_{0,T}(0,0),\qquad q(T)^2=\Var Z_T,\qquad q(1)=1,
+        \qquad K_T(x,y)=\frac{|y-x|^2}{2T}.
+\]
+Write~$P_b$ for the mass semigroup, $b\ge0$. Sample~$F$ of law~$D$ and then~$G$ by~$P_b$ from~$F$. For a tilt~$a>0$ define
+\[
+  X_T(G)=e^{-a Z_T(G)},\qquad
+  M_T=\E X_T,\qquad p(a)=\lim_{T\to\infty}\frac{\log M_T}T,
+  \qquad W_{b,T}=\frac{P_bX_T}{M_T}.
+\]
+Given~$F$, sample~$G',G''$ independently from the law of~$G$ reweighted by~$X_T(G)/(P_bX_T)(F)$. For the two optimal paths of the axial trip set
+\begin{align}
+  r_{b,T}(F)&=\frac1T\E\left[
+        \int_0^T \one_{\{\gamma_{G'}(t)=\gamma_{G''}(t)\}}\,\dd t
+                                                      \,\middle|\, F\right],\label{r}\\
+  R_{b,T}&=\E r_{b,T},\qquad
+  \wh R_{b,T}=\E[W_{b,T}\,r_{b,T}].\label{averages}
+\end{align}
+Thus the second average weights the base field by the marginal likelihood of \emph{one} tilted trip. The two samples in~\eqref{r} are independent conditionally in both averages.
+
+\begin{main}\label{occupancy}
+As $T\to\infty$ the measures $R_{b,T}\dd b$ and $\wh R_{b,T}\dd b$ converge weakly as finite measures on $[0,\infty)$ to measures $R_b\dd b$ and $\wh R_b\dd b$. Their densities take values in $[0,1]$ and
+\begin{equation}\label{areas}
+      \int_0^\infty R_b\,\dd b=\frac{p(a)}{a^2},\qquad
+      \int_0^\infty\wh R_b\,\dd b=\frac{a p'(a)-p(a)}{a^2}.
+\end{equation}
+The second density has a nonincreasing version and $\wh R_{b,T}$ converges to it at every continuity point $b>0$. For fixed $b$, $\int_0^b R_s\,\dd s$ is nondecreasing in~$a$.
+\end{main}
+
+The area ratio is $a p'(a)/p(a)-1$. If $D$ scales exactly with exponent $k$, the ratio is $1/k-1$ for every $a$. More generally logarithmic averaging of this ratio plus one from $a_0$ to $a_1$ gives the quotient of the increment of $\log p$ by the increment of $\log a$.
+
+\begin{main}\label{scale}
+Set $\beta=p(a)/a^2$. Uniformly over $D$ and $a>0$,
+\begin{align}
+  \lim_{\delta\downarrow0}\frac1{\delta\beta}
+         \int_0^{\delta\beta} R_s\,\dd s&=1,\label{nearzero}\\
+  \lim_{A\to\infty}\frac1\beta
+         \int_{A\beta}^\infty(R_s+\wh R_s)\,\dd s&=0.\label{far}
+\end{align}
+\end{main}
+
+We will obtain these assertions by proving that both limits
+\begin{equation}\label{limits}
+ L_b=\lim_{T\to\infty}\frac1T\E\log(P_bX_T),\qquad
+ H_b=\lim_{T\to\infty}\frac1T\E W_{b,T}\log W_{b,T}
+\end{equation}
+exist. Then $a^2R_b=\partial_b L_b$ and $a^2\wh R_b=-\partial_b H_b$ almost everywhere. In particular $0\le L_b\le\min(a^2 b,p(a))$, with the ratio to this upper bound tending uniformly to one as $b/\beta$ tends to either zero or infinity.
+
+\section{The form identities}
+
+Write~$L_{b,T},H_{b,T}$ for the expressions inside the limits in~\eqref{limits}. Put $P_b=e^{-bM}$ with $M$ the nonnegative operator of spectral time mass. Use the gradient~$\nabla$ in \emph{Calculus}, with values in sections of the graph Hilbert space. For graph indicators $u_\gamma$ the inner product is the duration of exact coincidence. The facts used here are
+\begin{align*}
+ \E\langle\nabla f,\nabla g\rangle
+   &=\langle M^{1/2}f,M^{1/2}g\rangle_{L^2},\\
+ \nabla P_bf(F)&=\E[\nabla f(G)\mid F],\qquad
+ \nabla Z_T(G)=u_{\gamma_G}.
+\end{align*}
+The expectation on the second line uses the common graph in the two fields. The form has the usual chain rule by conditional Gaussian differentiation (\emph{Calculus}, Proposition~3). The trip formula extends from dyadic times to fixed arbitrary times by continuity and closedness. Indeed approximate the times by dyadic ones. In either field the optimal paths converge uniformly on compact interior strips by compactness and uniqueness. On smaller strips they eventually agree exactly by the finite restrictions property of \emph{Midpoints}, as in Section~2 of \emph{Bundle}. The graph indicators therefore converge in mean square.
+
+All exponential moments of $|Z_T|$ are finite, uniformly in the family and $T$ on bounded time intervals. For the negative part use $\E e^{-aZ_T}\le e^{Tp(a)}$ by concatenation and independence. For the positive part subdivide the trip into sufficiently short axial trips, using independence and the uniform exponential tail at scale $q(t)\to0$. Consequently the chain rule, first on truncations, gives
+\[
+ \nabla P_b X_T=-a(P_b X_T)\pi_{b,T},\qquad
+ \pi_{b,T}=\frac{\E[X_T(G)u_{\gamma_G}\mid F]}{P_b X_T}.
+\]
+Conditional independence gives $r_{b,T}=\|\pi_{b,T}\|^2/T$. Here and below expectations involving norms of graph vectors use the norm in the realized graph.
+
+\begin{proposition}\label{form}
+For $0\le b<c<\infty$,
+\begin{align}
+ L_{c,T}-L_{b,T}&=a^2\int_b^c R_{s,T}\,\dd s,\label{integral}\\
+ H_{b,T}-H_{c,T}&=a^2\int_b^c\wh R_{s,T}\,\dd s.\label{wintegral}
+\end{align}
+Also $\wh R_{s,T}$ is nonincreasing in~$s$.
+\end{proposition}
+
+\begin{proof}
+For a smooth function $h$ with bounded first and second derivatives and $U_s=P_s U_0$,
+\[
+   \frac{\dd}{\dd s}\E h(U_s)
+     =-\E h'(U_s) M U_s=-\E h''(U_s)\|\nabla U_s\|^2
+             \qquad(s>0).
+\]
+Use $h(x)=\log(x+\eps)$ at $U_s=P_s X_T$, and $h(x)=(x+\eps)\log(x+\eps)$ at $U_s=W_{s,T}$. Only positive arguments are used. In the second case first truncate the second derivative smoothly above, keeping it nonnegative. Integrate and then take limits. At fixed $\eps>0$ the endpoint functions grow at most quadratically and $U_s$ is continuous in $L^2$ down to zero. As $\eps\downarrow0$ the log is controlled below by Jensen's inequality, $\log P_s X_T\ge -aP_s Z_T$. Both derivative integrands, after division by $T$, are bounded in expectation by $a^2$ since $\|\pi_{s,T}\|^2\le T$. This proves both formulas.
+
+For monotonicity use the commutation on graph sections, followed by conditional Cauchy--Schwarz,
+\[
+  \frac{\|\nabla W_{s+h,T}\|^2}{W_{s+h,T}}
+      \le P_h\left(\frac{\|\nabla W_{s,T}\|^2}{W_{s,T}}\right).
+\]
+Take expectations and divide by $a^2 T$.
+\end{proof}
+
+\section{Units, mixing and the ordinary average}
+
+For $s>0$ write $D^{[s]}$ for the law in units $s,q(s),\sqrt{s q(s)}$ of time, cost and space. Recall the uniform bounds
+\begin{equation}\label{units}
+  \E Z_s\asymp q(s),\qquad
+  c(t/s)^\sigma\le\frac{q(t)}{q(s)}\le C(t/s)^\rho
+       \quad(t\ge s>0),\qquad 0<\sigma\le\rho<1/3.
+\end{equation}
+We will use dyadic powers $s$. In the new units the coupling, tilt and pressure become
+\begin{equation}\label{change}
+        b'=\frac{bs}{q(s)^2},\qquad
+        a'=a q(s),\qquad
+        p_{D^{[s]}}(a')=s p_D(a).
+\end{equation}
+The coupling rule follows by rescaling the cell counts of \emph{Content}, since the finer cells are identical and their mass units change by $q(s)^2/s$. Equivalently one can use the short-interval identification in \emph{Automatic}. Both $L_{b,T}$ and $H_{b,T}$ are multiplied by~$s$ in the new units at duration $T/s$. Choosing $s$ dyadic so that $a q(s)$ belongs to a fixed compact subinterval of $(0,\infty)$ is possible by~\eqref{units}. Then $s p_D(a)\asymp1$ by the pressure estimates of \emph{Wedges}. The quotient $b/\beta$ does not change.
+
+Here are two consequences of the spectral results that we will need. For $b\downarrow0$, uniformly in $D$,
+\begin{equation}\label{variance}
+     \E Z_1^2-\|P_b Z_1\|_2^2=2b+O(b^{1+\eps})
+\end{equation}
+for some $\eps>0$, by the first moment and the uniform $1+\eps$ moment of $M$ in the unit cost spectral measure of \emph{Content}. For $b\to\infty$ on a fixed dyadic interval,
+\begin{equation}\label{mix}
+             \|P_b f-\E f\|_2\longrightarrow0
+\end{equation}
+uniformly for a fixed bounded continuous function of the cost field, and for compact continuous families of such functions with a uniform bound. Indeed for any bounded smooth cylinder on aligned dyadic cells the squared norm equals $\langle f-\E f,P_{2b}(f-\E f)\rangle$, continuous in $D$ by the convergence of spectral measures in \emph{Content}. It decreases to zero by \emph{Quantiles}, Section~3. For an extension to a continuous test, take any sequence of laws tending to a limit. Approximate the test at that limit in $L^2$ by one such cylinder, using totality. The error stays small along the sequence by weak convergence. This gives the uniform claim by compactness, including a convergent sequence of test parameters. We may include continuous unbounded tests with a uniform moment of order greater than two by truncation. Here the field topology is local uniform convergence at positive gaps.
+
+For the first limit in~\eqref{limits}, concatenation through zero gives $X_{T+S}\ge X_T X_S^{\rm next}$, where the second factor uses the next interval. The semigroup acts independently on both intervals. Thus $T L_{b,T}$ is superadditive. Its local lower bound follows from Jensen's inequality, and its upper bound from $\log M_T\le T p(a)$. Consequently
+\begin{equation}\label{super}
+      L_b=\sup_{T>0}L_{b,T},\qquad
+      L_0=0,\qquad 0\le L_b\le\min(a^2 b,p(a))
+\end{equation}
+by~\eqref{integral} and~\eqref{units}.
+
+Conditional on~$F$, the variable $-Z_T(G)$ has convex Gaussian quantiles. Indeed the conditional Gaussian representation of \emph{Bundle} gives convexity on finite coordinate slices and the Lipschitz bound $\sqrt{2bT}$. Project onto an increasing list of coordinates and use the convexity and passage to limits in \emph{Quantiles}, Sections~2--3. Thus
+\begin{equation}\label{cond}
+ \log P_b X_T\ \ge\
+ -a P_b Z_T+\frac{a^2}2\left(P_b Z_T^2-(P_b Z_T)^2\right),
+ \qquad
+           a\longmapsto a^{-1}\log P_b X_T\ \text{is convex}
+\end{equation}
+by \emph{Quantiles}, Theorem~B. This also follows for arbitrary fixed times by approximation. Take expectations, divide by $T$ and let $T\to\infty$. The convex function $L_b(a)/a$ extends by zero at zero by~\eqref{super}, so $L_b(a)/a^2$ is nondecreasing.
+
+By~\eqref{change} suppose $a$ stays in a compact subinterval of $(0,\infty)$. For $b\downarrow0$ choose a dyadic $\ell\ge1$ with $b\ell/q(\ell)^{3/2}\asymp1$. The first crossing of one works by~\eqref{units}. Then $\ell,q(\ell)\to\infty$ uniformly. Combining~\eqref{cond} and the rescaling of~\eqref{variance} gives
+\[
+  L_b\ge L_{b,\ell}\ge
+     -\frac{a\E Z_\ell}{\ell}
+    +a^2 b\left(1-O\left((b\ell/q(\ell)^2)^\eps\right)\right).
+\]
+Since $q(\ell)/(b\ell)\to0$ and $b\ell/q(\ell)^2\to0$, this proves $L_b/(a^2 b)\to1$. As $b\to\infty$ at fixed $\ell$, \eqref{mix} and the bound below on $\log P_b X_\ell$ give
+\[
+      L_{b,\ell}=\ell^{-1}\log M_\ell+o(1)
+\]
+uniformly. In fact the log converges in probability after subtracting $\log M_\ell$ and its two parts are uniformly integrable by $P_b X_\ell+aP_b|Z_\ell|$. Sending $\ell\to\infty$ through dyadic powers now gives $L_b\to p(a)$ uniformly by \emph{Wedges} and~\eqref{super}.
+
+\section{An information bound for moving frames}\label{frames}
+
+Continue to take $a$ in a fixed compact subset of $(0,\infty)$. The constants of this section are uniform in $D,a,b$ and in the block lengths. Write $\KL(\mu\|\nu)$ for the relative entropy of a probability $\mu$ with respect to $\nu$. For a layer of duration $s\ge1$ set
+\begin{equation}\label{U}
+ B_s=\sup_{|x|,|y|\le1}\{K_s(x,y)-D_{0,s}(x,y)\},
+ \qquad U_s=e^{aB_s}/\E e^{aB_s}.
+\end{equation}
+The pressure and unit cell bounds of \emph{Wedges} give
+\begin{equation}\label{cell}
+     c e^{s p(a)}/s\le M_s\le\E e^{aB_s}\le C e^{s p(a)}/s .
+\end{equation}
+
+Partition $[0,T]$ by $0=t_0<\cdots<t_n=T$, with lengths $s_i\in[\ell,2\ell]$, $\ell\ge1$. Weight the pair $(F,G)$ by $X_T(G)/M_T$. Independently add jitters $J_i$ uniform on the unit disk at all interior cuts. Record
+\[
+        Y_i=\gamma_G(t_i)+J_i,\qquad Y_0=Y_n=0 .
+\]
+On each interval let $L_i$ interpolate linearly from $Y_{i-1}$ to $Y_i$. Form $(F_i,G_i)$ in this frame, using the left end as time origin. For example, at $0\le u<v\le s_i$ the correction $G_i-K$ is read from $G-K$ at times $t_{i-1}+u,t_{i-1}+v$ and positions $x+L_i(u),y+L_i(v)$. Let $\eta$ denote the resulting law, keeping whichever of the original and transformed variables are used below.
+
+Use as reference for $Y$ the Gaussian bridge probability $\Gamma$ with density
+\[
+   \frac1{N}\exp\left(-\frac a4
+           \sum_i\frac{|Y_i-Y_{i-1}|^2}{s_i}\right)\dd Y,
+      \qquad
+   N=(4\pi/a)^{n-1}\frac{\prod_i s_i}{T}.
+\]
+Write $\nu_i$ for the original pair law of duration $s_i$, $\mu_i$ for its common marginal, and use products to denote independence.
+
+\begin{lemma}\label{dom}
+The joint law of $Y,(F_i,G_i)_{1\le i\le n}$ under $\eta$ is dominated as a measure by
+\begin{equation}\label{domination}
+           C^n\Gamma\otimes\bigotimes_i U_{s_i}(G_i)\,\nu_i .
+\end{equation}
+Moreover, with $V_{s,b}=P_b\log(P_b U_s)$ on that layer,
+\begin{equation}\label{decomp}
+   -C n\log(2+\ell)
+   \ \le\ T H_{b,T}-\sum_i \E_\eta V_{s_i,b}(G_i)
+   \ \le\ C n .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Before weighting, regard $Y$ temporarily as Lebesgue variables. At each fixed $Y$, the common affine changes on the successive intervals take the original law to $\bigotimes_i\nu_i$. To recover the weighted law multiply by the jitter density, bounded by $C^n$, and by $X_T(G)/M_T$. On the support of the jitter density both true endpoints in the new frame belong to the unit disk. Therefore additivity along the optimizer gives
+\[
+  Z_T(G)\ge\sum_i\left(
+            \frac{|Y_i-Y_{i-1}|^2}{4s_i}-\frac C{s_i}
+                                               -B_{s_i}(G_i)\right).
+\]
+After normalizing, the additional factor in~\eqref{domination} is bounded by
+\[
+  C^n N\frac{\prod_i \E e^{aB_{s_i}}}{M_T}\le C_1^n
+\]
+by~\eqref{cell}. This proves the domination.
+
+Let $D_*$ be the entropy of $(Y,(F_i)_i)$ under $\eta$ relative to $\Gamma\otimes\bigotimes_i\mu_i$. Projecting~\eqref{domination} and changing reference gives
+\[
+ 0\le D_*-\sum_i\E_\eta\log(P_b U_{s_i})(F_i)\le Cn .
+\]
+Indeed the difference is the entropy with respect to the reference reweighted by $\prod_i (P_b U_{s_i})(F_i)$, whose likelihood ratio is bounded by $C^n$. In the sum one can integrate $F_i$ given $G,Y$, since the original weight and jitters use only $G$. Reversibility and affine invariance give exactly $\E_\eta V_{s_i,b}(G_i)$. This disintegration uses fixed $Y$ and the Lebesgue density above, so null sets for deterministic affine changes suffice. The logarithms are integrable by the exponential bounds below.
+
+Undo the affine changes in the definition of $D_*$. The reference is then $\Gamma$ times the ordinary law of $F$ on the whole interval. The marginal of $F$ under $\eta$ has density $W_{b,T}$, so
+\[
+     D_*=T H_{b,T}+\E_\eta\KL(\Law_\eta(Y\mid F)\|\Gamma).
+\]
+For the last term the conditional Lebesgue density is at most $C^n$, since it is a mixture of jitter densities. Also $\log N\le Cn\log(2+\ell)$ and
+\[
+             \E_\eta\sum_i\frac{|Y_i-Y_{i-1}|^2}{s_i}\le Cn .
+\]
+For this bound apply~\eqref{domination} to the exponential moment at $a/8$ of the displayed sum, then take logs. The corresponding bridge moment is $2^{n-1}$ by its normalizer. This proves~\eqref{decomp}.
+\end{proof}
+
+\section{Convergence for the weighted average}
+
+For each fixed dyadic $\ell\ge1$ and $\alpha\ge1$ we have
+\begin{equation}\label{tails}
+  \sup_{\ell\le s\le 2\ell,\ b\ge0}
+       \E[U_s e^{\alpha|V_{s,b}|}]<\infty .
+\end{equation}
+This holds uniformly over $D$ and compact tilt ranges. Indeed Jensen gives
+\[
+ e^{\alpha|V_{s,b}|}
+     \le P_{2b}(U_s^\alpha+U_s^{-\alpha}),
+\]
+and all fixed moments of $U_s$ and $U_s^{-1}$ are bounded by~\eqref{cell} at larger tilts, $B_s\ge-Z_s$, and the exponential moments of $Z_s$. Apply Cauchy--Schwarz. Also
+\begin{equation}\label{Vlimit}
+       \lim_{b\to\infty}\E[U_\ell e^{\alpha|V_{\ell,b}|}]=1
+\end{equation}
+uniformly. Indeed $P_b U_\ell\to1$ in $L^2$ by~\eqref{mix} applied to the continuous endpoint supremum and its exponential. Its log tends to zero in probability, hence in $L^2$ by the same moment bounds. Thus $V_{\ell,b}\to0$ in $L^2$. Use~\eqref{tails} and Cauchy--Schwarz.
+
+For $T\ge4\ell$ take $n=\lfloor T/\ell\rfloor$ intervals, setting
+\[
+             s_1=s_n=\ell+(T-n\ell)/2,\qquad
+             s_i=\ell\quad(1<i<n).
+\]
+The end intervals in~\eqref{decomp} make a vanishing contribution after division by $T$ at fixed $\ell$. To see this apply~\eqref{domination} and Jensen for any fixed $\alpha\ge1$ to get, at either end,
+\[
+   \frac1T\E_\eta |V_{s_i,b}(G_i)|
+     \le \frac{n\log C+\log\E[U_{s_i} e^{\alpha |V_{s_i,b}|}]}{\alpha T}.
+\]
+Take $T\to\infty$ and then $\alpha\to\infty$, using~\eqref{tails}.
+
+\begin{lemma}\label{interior}
+For fixed $D,a,b,\ell$ the average
+\[
+      \frac1{n-2}\sum_{1<i<n}\E_\eta V_{\ell,b}(G_i)
+\]
+has a limit as $T\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $\xi_T$ be the averaged law of the $G_i$ in this sum. Then
+\begin{equation}\label{entropy}
+     \KL(\xi_T\|U_\ell\,\mu_\ell)\le C_0,
+\end{equation}
+where $\mu_\ell$ is the ordinary field law on that interval. Indeed the joint entropy under the product reference in~\eqref{domination} is at most $n\log C$. This bounds the sum of the marginal entropies, by the entropy chain rule and convexity. Average and use convexity once more. In particular $\xi_T$ is tight on continuous fields at positive time gaps. For example, an event of reference probability $p<1$ has $\xi_T$ probability at most $(C_0+\log 2)/\log(1/p)$.
+
+Now undo the two jitters at the ends of the interval when taking the frame. The resulting averaged law of the \emph{correction} in the frame through the actual winning positions is tight as well. In fact applying any affine displacement whose two ends lie in the closed unit disk to a compact set of correction fields gives a relatively compact set, by joint continuity. These averaged laws are invariant under rotations and time reversal with endpoint exchange. The latter uses the symmetric partition, since time reversal interchanges intervals $i$ and $n+1-i$.
+
+By the first theorem of \emph{Tilted}, the expectations of the symmetrized products of rational tents of the correction array in this actual frame have limits. To apply that theorem change to the mean and length units of the block. The tilt becomes $a\,\E Z_\ell$ in its units. Both exterior lengths tend separately to infinity except for a vanishing fraction of the blocks, which suffices by boundedness. Together with tightness and symmetry this determines a unique weak limit. Indeed the unsymmetrized tests give the same integrals under a symmetric law, and their products determine the joint laws at rational coordinates, which generate the field. Restoring the two independent jitters is a continuous averaging operation on bounded continuous tests. Thus $\xi_T$ converges weakly.
+
+The function $V_{\ell,b}$ need only be measurable. For a bounded continuous approximation $A_0$, the entropy inequality gives
+\[
+ \int |V_{\ell,b}-A_0|\,\dd\xi_T
+    \le \frac{C_0+\log\E[U_\ell e^{\alpha |V_{\ell,b}-A_0|}]}{\alpha}.
+\]
+First choose $\alpha$ large. Then the logarithm can be made arbitrarily small. Truncate $V_{\ell,b}$ using~\eqref{tails}, and approximate the bounded truncation in probability under the reference by continuous functions with the same bound. This proves convergence of the asserted integrals.
+\end{proof}
+
+It follows from~\eqref{decomp} and Lemma~\ref{interior} that the difference between the upper and lower limits of $H_{b,T}$ is at most $C\log(2+\ell)/\ell$ for every such $\ell$. Thus $H_b$ exists. Moreover the upper bound in~\eqref{decomp}, the end estimate and~\eqref{entropy} give
+\begin{equation}\label{upperH}
+     0\le H_b\le
+         \frac{C_1+\log\E[U_\ell e^{|V_{\ell,b}|}]}{\ell}.
+\end{equation}
+Since $C_1$ is independent of $\ell$, first taking $b\to\infty$ at fixed $\ell$ and then $\ell\to\infty$ proves uniform convergence of $H_b$ to zero on compact positive tilt intervals.
+
+\section{Passage to the two measures}
+
+At $b=0$ we have $L_0=0$ and
+\[
+        H_0=\lim_{T\to\infty}T^{-1}
+                    (a\partial_a-1)\log M_T=a p'(a)-p(a),
+\]
+using \emph{Wedges}, or convergence of derivatives of convex functions to the derivative at a differentiability point. At $b=\infty$ we have $L_\infty=p(a)$ and $H_\infty=0$ from Sections~3 and~5. For each fixed $T$, mixing gives $L_{\infty,T}=T^{-1}\log M_T$ and $H_{\infty,T}=0$, using the same moment and Jensen bounds as in Section~3.
+
+By Proposition~\ref{form} both limiting functions are $a^2$-Lipschitz in $b$, and $H_b$ is convex. Their derivatives divided by $a^2$, with a minus sign for $H_b$, give the asserted limiting densities. Indeed~\eqref{integral}--\eqref{wintegral} give convergence on every bounded interval and convergence of the total masses. This proves weak convergence and~\eqref{areas}. Monotonicity of the second density and convergence at continuity points follow by sandwiching the finite-time values between nearby interval averages. The last assertion of Theorem~\ref{occupancy} follows from convexity in~\eqref{cond} as shown in Section~3.
+
+Finally, \eqref{nearzero} is the limit $L_b/(a^2 b)\to1$ proved there. For~\eqref{far} the quantity on the left before taking the limit equals
+\[
+          \frac{p(a)-L_{A\beta}+H_{A\beta}}{p(a)} .
+\]
+It is unchanged by~\eqref{change}. Use the uniform large-$b$ limits on compact positive tilt intervals and $p(a)\asymp1$ there. This proves Theorem~\ref{scale}.
+
+The conclusions give two limiting overlap distributions and identify the area ratio that would need to be controlled across scales. We have no proof yet that its logarithmic averages agree on all scaling trajectories of one model.
+\end{document}

@@ -1,0 +1,293 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor,enumitem,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=Fit,
+ pdftitle={Stability of tilted geodesics on long intervals}}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Stability of tilted geodesics on long intervals}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\TV}{\mathrm{TV}}
+\DeclareMathOperator{\Var}{Var}
+\allowdisplaybreaks[1]
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\del}{\partial}
+\DeclareMathOperator{\diam}{diam}
+
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Modes}{\mathfrak B}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\Per}{\mathcal P}
+\newcommand{\zetaA}{\mathcal Z}
+\newcommand{\HHs}{\ell^2}
+\newcommand{\hP}{\mathcal P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TG}{\mathcal T}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\DD}{\mathfrak D}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\UU}{\mathfrak U}
+\newcommand{\XX}{\mathfrak X}
+\newcommand{\WW}{\mathfrak W}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\QG}{\mathsf Q}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\gn}{\mathcal N}
+\newcommand{\wh}{\widehat}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\xx}{\mathsf x}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Stability of tilted geodesics on long intervals\par}
+  \vspace{5pt}
+  {\small Research note \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+At a positive fast tilt, the geodesic remains stable under small changes of the field even when the time interval is arbitrarily long. With exponentially high probability the fraction of time it changes is small. This gives right derivatives at zero of the pressure of two tilted fields, the entropy of one conditional tilt and the moment pressures of every positive power. The proof combines a large deviation bound for two disjoint fast trips with a local transfer of exact coincidence.
+\end{abstract}
+
+\section{Statements}
+
+We use the setting and continuum inputs of
+\href{occupancy.pdf}{\emph{Two overlap integrals}}, here called \emph{Occupancy}, and the estimates in \emph{Midpoints} and \emph{Wedges}. The conclusions for moment pressures also use
+\href{momentrates.pdf}{\emph{Powers of a conditional fast weight}}.
+Sample $F,G$ with joint law given by the mass semigroup $P_b$ of a directed law $D$ in the compact family in standard deviation units. Use point costs from zero to zero in duration $T$:
+\[
+ X_a(F)=e^{-a Z_T(F)},\quad M_T(a)=\E X_a(F),\quad
+ p(a)=\lim_{T\to\infty}T^{-1}\log M_T(a),\quad K_a=P_b X_a .
+\]
+For the ordinary optimizers put
+\[
+         d_T(F,G)=\frac1T\int_0^T
+                 \one_{\{\gamma_F(t)\ne\gamma_G(t)\}}\,\dd t .
+\]
+
+\begin{main}\label{main}
+Fix $\eps>0$ and a compact subinterval of $(0,\infty)$ for the tilt $\lambda$. Weight the pair by $X_\lambda(G)/M_T(\lambda)$ and denote the resulting law by $\eta_\lambda$. There exist $b_0>0$, $c,C>0$ depending only on the indicated ranges and the family such that
+\begin{equation}\label{exponential}
+      \eta_\lambda\{d_T(F,G)>\eps\}\le C e^{-cT}
+                         \qquad(0\le b\le b_0).
+\end{equation}
+The same assertion holds with either of these unnormalized weights in place of $X_\lambda(G)$, after dividing by its expectation:
+\begin{itemize}
+  \item $X_a(F)X_h(G)$, with $a,h\ge0$ and $a+h=\lambda$,
+  \item $K_a(F)^{q-1} X_a(G)$, with $qa=\lambda$ and $q$ in a fixed compact subinterval of $(0,\infty)$.
+\end{itemize}
+In the latter case the constants may depend on the range of $q$.
+\end{main}
+
+To state the consequences let
+\[
+ J_b(a,h)=\lim_{T\to\infty}
+       \frac1T\log\E X_a(F)X_h(G),\qquad
+ \Phi_b(q;a)=\lim_{T\to\infty}
+       \frac1{qT}\log\E K_a^q .
+\]
+Write $H_b(a)=\partial_q\Phi_b(1;a)$ for the specific relative entropy of the likelihood $K_a/M_T(a)$. The second limit and the derivative are given in \emph{Powers of a conditional fast weight}.
+
+\begin{main}\label{conseq}
+For $a,h>0$ the joint pressure $J_b(a,h)$ exists and is nonincreasing from $p(a+h)$ to $p(a)+p(h)$ as $b$ goes from zero to infinity. As $b\downarrow0$,
+\begin{align}
+  J_b(a,h)&=p(a+h)-a h b(1+o(1)),\label{joint}\\
+  \Phi_b(q;a)&=p(qa)/q+(1-q)a^2 b(1+o(1))\qquad(q>0),\label{power}\\
+  H_b(a)&=a p'(a)-p(a)-a^2 b(1+o(1)).\label{entropy}
+\end{align}
+The errors are uniform in $D$ and compact positive ranges of the parameters.
+\end{main}
+
+The second formula includes $q=1$ by the exact value there. At $q=0$ the pressure by continuous extension is $a^2 b(1+o(1))$ as proved in \emph{Occupancy}. The moment pressures at all negative powers equal that at zero.
+
+\section{An excessive number of disjoint pieces}
+
+Partition $[0,T]$ into $n=\lfloor T/\ell\rfloor$ intervals, of lengths $\ell$ except the last of length in $[\ell,2\ell)$. We will take $\ell$ a large fixed dyadic power and $T$ large. Set
+\[
+              v=p'(\lambda),\qquad I=\lambda v-p(\lambda).
+\]
+Under $\eta_\lambda$,
+\begin{equation}\label{speed}
+ \eta_\lambda\{|Z_T(G)/T+v|>\xi\}\le C_\xi e^{-c_\xi T}
+\end{equation}
+for every fixed $\xi>0$. This follows by exponential Markov's inequality at slightly larger and smaller tilts, since \emph{Wedges} gives $M_T(\lambda)\asymp e^{Tp(\lambda)}/T$ and uniform local bounds on $p''$.
+
+\begin{lemma}\label{disjoint}
+For each fixed $0<\delta<1$ there are $\xi>0$ and $c_1>0$ such that for every sufficiently large $\ell$ the following event in the ordinary field $F$ has probability at most $\exp(-(I+c_1)T)$ for large $T$. Two paths from zero to zero are optimal on each of the $n$ pieces, have actions at most $(-v+\xi)T$ each, and their graphs are disjoint on at least $\delta n$ whole pieces.
+\end{lemma}
+
+\begin{proof}
+Use weights $\exp(-\lambda D_{0,s}(x,y)-sp(\lambda))$ on each piece of length $s$. Assign endpoint positions of the two paths at the cuts to integer unit cells. For any fixed list and any specified subset of disjoint pieces bound the expected supremum of the product of the square roots of the two weights on the full interval. This is a product bound over pieces, by taking a separate supremum on each piece and using independence. On a disjoint piece, with starting cell labels $i,i'$ and final labels $j,j'$ for the two paths, \emph{Wedges} gives the bound
+\[
+             C s^{-2} e^{-c_0 s-c(|i-j|^2+|i'-j'|^2)/s}.
+\]
+It applies to the supremum by approximate selection. Here $c_0>0$ is uniform by the gap $p(\lambda)-2p(\lambda/2)>0$. On a remaining piece the ordinary cell estimate and Cauchy--Schwarz give the same bound without $e^{-c_0 s}$, with $s^{-1}$ in place of $s^{-2}$.
+
+Sum over all lists using $\sum_j e^{-c|i-j|^2/s}\le C s$, and over at most $2^n$ subsets. The resulting bound is at most
+\[
+                   (C\ell)^n \exp(-c_0\delta n\ell).
+\]
+On the event the product of square roots is at least $\exp((I-\lambda\xi)T)$. Take $\xi$ small enough and then $\ell$ large enough, using $n\ell/T\to1$ at fixed $\ell$, to prove the assertion.
+\end{proof}
+
+Let $E_F$ denote this event. Although $F$ and $G$ are dependent,~\eqref{speed} and the marginal bound give
+\begin{equation}\label{cost}
+  \eta_\lambda(E_F)\le C e^{-cT}.
+\end{equation}
+Indeed on $Z_T(G)\ge-(v+\xi')T$ the likelihood is at most $CT\exp((I+\lambda\xi')T)$. Take $\xi'>0$ smaller than $c_1/(2\lambda)$ and apply~\eqref{speed} to its complement.
+
+\section{Exact agreement on a fixed interval}
+
+We record a local fact in the \emph{ordinary}, unweighted pair. It is important here that it holds for all the indicated path choices.
+
+\begin{lemma}\label{local}
+Consider $[0,5\ell]$ for fixed dyadic $\ell\ge1$. Let $g$ be any $G$-optimizer with both ends in the unit disk. On each of $[\ell,2\ell]$ and $[3\ell,4\ell]$ take any $F$-optimizer between the two positions of $g$ at the ends. Take any $F$-optimizer $f$ between a point on the first of these two paths and a point on the second, retaining their times. Given $\tau>0$, except on an event of probability tending uniformly to zero as $b\downarrow0$, every such choice satisfies
+\[
+               |\{t\in[2\ell,3\ell]:f(t)\ne g(t)\}|\le\tau\ell .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose this fails along $D_j\to D$ and $b_j\downarrow0$, using compactness of the family. The two fields converge jointly to the identical pair of law $D$, locally uniformly at positive gaps in distribution, by tightness and convergence of the cylinder pairings in \emph{Content}. For any prescribed rational pair of positions at the ends of the central interval the two optimizers have disagreement duration tending to zero in mean. Indeed the formula of \emph{Overlap} for the expected agreement is $\int M e^{-b_j M}\,\dd\nu_Z$, with $\nu_Z$ the cost spectral measure of this trip. Its first moment is $\ell$ and its $1+\epsilon$ moment is bounded uniformly by \emph{Content} in the units of $\ell$. Affine invariance gives the same expression for every position pair.
+
+Use a joint subsequence realization with almost sure convergence, including the disagreement durations for this countable list of position pairs. We detail two compactness controls in the realization. Include the random constants in the global correction estimates of \emph{Midpoints}, tight for both fields at fixed $\ell$. Also, for each closed rational subinterval of positive length and each integer bound on position and upper action, include the infimum of uniform distances of disjoint optimizing paths under those bounds, truncated at one, with value one on an empty set. The twins estimate of \emph{Midpoints} uniformly excludes a limit of zero for each such variable. Thus all the limiting separation bounds are positive almost surely. These countably many extra real variables can be included by tightness and a diagonal subsequence. Use completed measurable versions, as for the path events in \emph{Midpoints}.
+
+On this realization suppose bad choices recur along a subsequence. By bounded correction constants and endpoint bounds the paths $g_j$ are uniformly bounded and equicontinuous, and we can take a further subsequence converging uniformly to an optimizer $g$ in the limiting field. Indeed cut at a point of maximal displacement to obtain boundedness by the quadratic kinetic cost. Cutting at any two further points gives a uniform square-root modulus. Optimality passes by the minimizing equations at interior cuts. The same compactness applies to the two auxiliary paths, then to $f_j$ with their two possibly varying endpoints and times, whose gap is at least $\ell$. The auxiliary paths limit to the corresponding restrictions of $g$, since the ends are interior to $g$ and interior bubbles are excluded in the limiting field. The same argument for $f_j$ between its limiting endpoints shows that $f_j$ converges uniformly to $g$ on the central interval.
+
+To recover exact coincidence, take two nontrivial rational slots strictly inside the central interval, close to its two ends, leaving at most $\tau\ell/2$ of the central interval outside the portion between the slots. The position and upper action bounds on each slot are uniform for these paths and all central optimizers with endpoints in fixed compact sets. Choose one rational pair sufficiently close to the two positions of the limit $g$ at the ends of the central interval. For all sufficiently large $j$, the optimizer for this pair in each field is uniformly closer on both slots to the corresponding path $f_j$ or $g_j$ than the positive separation bound there. To see the required choice, use compactness as the rational positions approach those of $g$. Any violating sequence would give another minimizer with the two prescribed interior positions of $g$ in the limiting field. Hence there are meetings on both slots in each field. By absence of bubbles, the paths in each field agree with its rational optimizer between the meetings. The disagreement of the two rational optimizers tends to zero by construction, contradicting the bad choices. This proves the lemma.
+\end{proof}
+
+\section{Proof for a single tilt}
+
+\begin{proof}[Proof of~\eqref{exponential}]
+Suppose $0<\eps<1$. Choose $0<\delta<\eps/10$, and then $\xi>0$ and $\ell$ as in Lemma~\ref{disjoint}. In the field $F$, construct a trial path $\gamma^*$ by forcing the positions of $\gamma_G$ at the cuts and using a minimizing connection of $F$ separately on each piece. We claim its $F$-action is at most $(-v+\xi)T$ with failure probability $C e^{-cT}$ for all sufficiently small $b$, under $\eta_\lambda$.
+
+We recall the bound of \emph{Occupancy}, Section~4. For a partition with lengths $s_i\in[\ell,2\ell]$, add independent jitters uniform on the unit disk to the positions of $\gamma_G$ at the interior cuts. Read each pair $(F_i,G_i)$ in the affine frame between the resulting endpoints, keeping the correction to the kinetic cost. If $\nu_s$ denotes the ordinary pair law on duration $s$, the joint law of these pairs under $\eta_\lambda$ is dominated by
+\begin{equation}\label{dominance}
+ C^n\bigotimes_i U_{s_i}(G_i)\nu_{s_i},\qquad
+ U_s(G)=\frac{e^{\lambda B_s(G)}}{\E e^{\lambda B_s(G)}},\qquad
+ B_s(G)=\sup_{|x|,|y|\le1}
+                \left(\frac{|y-x|^2}{2s}-G_{0,s}(x,y)\right).
+\end{equation}
+Only the cost of the $G$-trip enters this bound. In the new frame the true endpoints are in the unit disks.
+
+Set $C_s(F,G)=\sup_{|x|,|y|\le1}|F_{0,s}(x,y)-G_{0,s}(x,y)|$. Then for fixed $\alpha>0$,
+\begin{equation}\label{mgf}
+   \lim_{b\downarrow0}\sup_{\ell\le s\le2\ell}
+            \E_{\nu_s} U_s(G)e^{\alpha C_s(F,G)}=1
+\end{equation}
+uniformly in $D,\lambda$. Indeed on the fixed time interval $[0,2\ell]$ the fields converge to the identical pair along any converging sequence of laws as in Lemma~\ref{local}. For uniform integrability at arbitrary fixed exponential order the negative part of the costs uses the unit cell bound of \emph{Wedges}. For the positive supremum join each endpoint to zero by a layer of small fixed length $r<\ell/3$, using a single middle trip. The middle cost has all exponential moments uniformly on the fixed duration range by \emph{Occupancy}. On either end the correction on a pair of unit cells in the units of $r$ has bounded exponential norm in those units. Choosing $r$ sufficiently small makes the cost scale arbitrarily small. Finitely many such cells cover the endpoint disks, and the kinetic terms are bounded for this $r$. This proves the required moment bounds.
+
+The excess of the trial action over $Z_T(G)$ is at most $\sum_i C_{s_i}(F_i,G_i)$. Apply~\eqref{dominance} and exponential Markov's inequality at threshold $\xi T/2$. Choose $\alpha$ large enough to beat the factor $C^n$, then $b$ small in~\eqref{mgf}. Combining with~\eqref{speed} proves the action claim. Since $\gamma_F$ is no more expensive than the trial,~\eqref{cost} implies that, with the same type of error, $\gamma_F$ meets $\gamma^*$ on all but $\delta n$ of the pieces.
+
+Consider every five consecutive pieces of length $\ell$ and apply Lemma~\ref{local} with $\tau=\delta$ in the affine frame through the jittered ends of this longer interval. We explain why the number of failures is at most $\delta n$ with probability at least $1-C e^{-cT}$. Group the five-piece intervals by their initial indices modulo five and treat the five classes separately, with separate jitters. In a class the intervals are disjoint in time interiors. Drop boundedly many at the ends to make the two leftover lengths belong to $[5\ell,10\ell]$, including those lengths in the partition. Apply~\eqref{dominance} with $5\ell$ in place of $\ell$. On each interval the probability of failure under the corresponding product factor tends to zero uniformly as $b\downarrow0$, by Lemma~\ref{local}, Cauchy--Schwarz and the bounded second moment of $U_{5\ell}$. If this bound is $p_*$, the chance of at least $\delta n/6$ failures in any one class is at most $C^n 2^n p_*^{\delta n/6}$. Take $b$ small enough. The bounded number omitted is absorbed for large $n$.
+
+On the central piece of a successful five-piece interval take $g$ to be $\gamma_G$ in the new frame and take the two auxiliary paths to be the neighboring pieces of $\gamma^*$. If $\gamma_F$ meets both of these, the part of $\gamma_F$ between the meetings is an admissible $f$ in the lemma. Thus the disagreement on the central piece is at most $\delta\ell$. The number of central pieces lost through missing either meeting is at most $2\delta n$. Including failed intervals, end pieces and the length of the last piece, the total disagreement is at most $4\delta T+O(\ell)$, which proves~\eqref{exponential}.
+\end{proof}
+
+\section{Changes of likelihood and pressure derivatives}
+
+For the first change of measure put $J_{b,T}=T^{-1}\log\E X_a(F)X_h(G)$ and denote the probability with this weight by $\eta_{a,h}$. The gradient and commutation of \emph{Calculus} as used in \emph{Occupancy} give
+\begin{equation}\label{gradient}
+       \partial_b J_{b,T}=-a h\,\E_{\eta_{a,h}}(1-d_T).
+\end{equation}
+Indeed differentiate $\langle X_a,P_b X_h\rangle_{L^2}$. Its derivative is the negative pairing of $\nabla X_a$ and $\nabla P_b X_h$, giving the product of the weights times $-a h$ and the inner product of the two graph indicators. This is the duration of agreement. The formula holds also for the right derivative at zero by the form domain identity. Consequently
+\begin{equation}\label{lower}
+           \E X_a(F)X_h(G)\ge M_T(a+h)e^{-a h bT}.
+\end{equation}
+
+\begin{proof}[Proof of the changes of measure in Theorem~\ref{main}]
+Interchange the two fields if needed to assume $a\le h$. With $\lambda=a+h$, the new likelihood relative to $\eta_\lambda$ before renormalization is $R=X_a(F)/X_a(G)$. Its second moment under $\eta_\lambda$ is at most one by Hölder's inequality applied to $X_{2a}(F)X_{h-a}(G)$, and its mean is at least $e^{-a h bT}$ by~\eqref{lower}. Cauchy--Schwarz and~\eqref{exponential} give the result by reducing $b_0$.
+
+For the second assertion take $\lambda=qa$ and $Y=-a Z_T(G)$. Given $F$ under the original pair law, $Y$ is a Gaussian functional with Lipschitz bound $a\sqrt{2bT}$ by \emph{Bundle}. Thus
+\[
+  W(t)=\E[e^{tY}\mid F],\qquad
+  0\le\log W(t)-t\E[Y\mid F]\le a^2 t^2 b T
+                                   \qquad(t\in\R).
+\]
+Here ordinary Gaussian concentration applies to the finite coordinate projections, followed by passage to the limit. Relative to $\eta_\lambda$ the unnormalized likelihood is
+\[
+          R=\exp((1-q)(Y-\log W(1))).
+\]
+For $s=1,2$ its conditional moments under $\eta_\lambda$ are
+\[
+    \E_{\eta_\lambda}[R^s\mid F]
+       =\frac{W(q+s(1-q))}{W(q)W(1)^{s(1-q)}} .
+\]
+The conditional means of $Y$ cancel in the logs. Hence both moments are between $\exp(-C bT)$ and $\exp(C bT)$ on the parameter ranges in the theorem. Again Cauchy--Schwarz proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{conseq}]
+The limit $J_b(a,h)$ exists by superadditivity before division by $T$, using composition in the two fields through zero and independent joint layers. The ordinary moment bounds control short intervals and Hölder gives the upper bound $p(a+h)$. Monotonicity follows from~\eqref{gradient}. At fixed $T$, mixing as $b\to\infty$ gives the product of the two separate moments, so $J_b(a,h)\ge p(a)+p(h)$. For the reverse bound at infinity write the joint moment as
+\[
+       \E (P_{b/2} X_a)(P_{b/2} X_h)
+                 \le \|P_{b/2} X_a\|_2\,\|P_{b/2} X_h\|_2 .
+\]
+Take log rates in $T$, then apply the limit at infinity of $\Phi_{b/2}(2;\cdot)$ in \emph{Powers of a conditional fast weight}. This gives the asserted endpoint. Now integrate~\eqref{gradient} from zero and apply Theorem~\ref{main}. For any $\eps>0$, uniformly for all sufficiently small $b$, the expected disagreement in this integral is at most $\eps+C e^{-cT}$. Sending $T$ to infinity proves~\eqref{joint}.
+
+Under the second change of measure in Theorem~\ref{main}, the marginal of $F$ is weighted by $K_a^q$ and the conditional law of $G$ given $F$ has extra density $X_a(G)/K_a(F)$. Draw two such $G$ fields independently given $F$. The mean fraction of time their geodesics disagree is at most twice the mean disagreement between one of them and $\gamma_F$. In the notation of \emph{Powers of a conditional fast weight} this gives
+\[
+         1-R_{b,T}^{(q)}\le 2\eps+C e^{-cT}
+\]
+for all sufficiently small $b$. Integrate the derivative formula $\partial_b\Phi_{b,T}(q;a)=a^2(1-q)R_{b,T}^{(q)}$ and let $T\to\infty$ for~\eqref{power}. At $q=1$ integrate instead the entropy formula of \emph{Occupancy}, with derivative $-a^2 R_{b,T}^{(1)}$, for~\eqref{entropy}.
+\end{proof}
+
+One further consequence of~\eqref{gradient} is weak convergence of the measures $\E_{\eta_{a,h}}(1-d_T)\dd b$ on $[0,\infty)$ as finite measures for $a,h>0$. The limit has density between zero and one and tail integral
+\[
+                   \frac{J_b(a,h)-p(a)-p(h)}{a h}.
+\]
+Indeed the formulas just proved give convergence on every bounded interval and of the total mass. Theorem~\ref{main} gives right limit one for the density at zero in the essential sense.
+
+\end{document}

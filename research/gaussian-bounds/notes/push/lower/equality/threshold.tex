@@ -1,0 +1,306 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor,enumitem,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=Fit,
+ pdftitle={Detection at the harmonic threshold}}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Detection at the harmonic threshold}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\TV}{\mathrm{TV}}
+\DeclareMathOperator{\Var}{Var}
+\allowdisplaybreaks[1]
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\del}{\partial}
+\DeclareMathOperator{\diam}{diam}
+
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Modes}{\mathfrak B}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\Per}{\mathcal P}
+\newcommand{\zetaA}{\mathcal Z}
+\newcommand{\HHs}{\ell^2}
+\newcommand{\hP}{\mathcal P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TG}{\mathcal T}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\DD}{\mathfrak D}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\UU}{\mathfrak U}
+\newcommand{\XX}{\mathfrak X}
+\newcommand{\WW}{\mathfrak W}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\QG}{\mathsf Q}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\gn}{\mathcal N}
+\newcommand{\wh}{\widehat}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\KL}{\operatorname{KL}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Detection at the harmonic threshold\par}
+  \vspace{5pt}
+  {\small Research note \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+A signal of size $\alpha$ follows an exponentially tilted trip and is observed in independent Gaussian noise. We give an entropy lower bound on the time scale $\exp((1+\delta)4\pi/(a\alpha^2))$, where $a$ is the tilt. The signal can be spread over nearby cells, with occasional losses of mass. To retain the coefficient in the harmonic sum we average short groups of jumps before applying Jensen's inequality, leaving one long jump per group. The resulting chain test can have any fixed multiple of the logarithm of the logarithm of the time scale as its degree.
+\end{abstract}
+
+\section{Setup}
+
+Use the directed fields and ordinary positive tilts $a$ of
+\href{constant.pdf}{\emph{The inverse cube in two information bounds}},
+abbreviated to \emph{Cube}. In particular use \emph{Wedges}. Work uniformly over the laws and compact positive ranges for $a$. Let $\gamma$ be the axial optimizer of duration $T$ in the field $G$, under its tilted law of density
+\[
+             \frac{e^{-a Z_T(G)}}{\E e^{-a Z_T(G)}}
+\]
+where $Z_T(G)$ is the axial cost. Other data may be sampled jointly with this trip. For a small number $\alpha>0$ take
+\begin{equation}\label{time}
+  D=\frac a{4\pi},\quad
+  L=\left\lceil \exp\left(\frac{1+\delta}{D\alpha^2}\right)\right\rceil,\quad
+      \lambda=\log L,\quad T=n L
+\end{equation}
+with fixed $\delta>0$ and integer $n$. In the interior blocks $[jL,(j+1)L]$, $1\le j\le n-2$, use a signal
+\[
+       v_{i,x}=\alpha m_{i,x},\qquad i=jL,\ldots,(j+1)L-1,\qquad
+                  x\in\mathbb Z^2
+\]
+with random masses $m_{i,x}$. In each such unit layer suppose
+\begin{equation}\label{signal}
+ m_{i,x}\ge0,\quad\sum_x m_{i,x}\le K,\qquad
+     \E\left(1-\sum_{|x-\gamma(i)|\le M}m_{i,x}\right)_+\le \epsilon.
+\end{equation}
+The constants $M,K$ can be arbitrarily large, fixed after choosing $\epsilon$.
+
+\begin{main}\label{detector}
+For every $\delta>0$ one may choose $\epsilon>0$ so that for all large $n$ and sufficiently small $\alpha$ the following holds. If $Z$ is independent standard Gaussian noise and~\eqref{signal} holds, there is a deterministic finite set of coordinates such that on this set
+\begin{equation}\label{KL}
+          \KL(\Law(Z+v)\,\|\,\Law(Z))\ge n/2-\log 2 .
+\end{equation}
+The set of coordinates may be taken to depend only on $n,L,M$ and the fixed uniform bounds.
+\end{main}
+We give all estimates also for signals depending on the entire trip. The comparison uses no independence hypothesis on the masses.
+
+\section{Gaussian increments of a tilted trip}
+
+For a fixed finite list of integer intervals $I_j=[s_j,t_j]\subset[0,T]$, let $l_j=t_j-s_j$ and write $\Delta_j\gamma=\gamma(t_j)-\gamma(s_j)$. Suppose $\min_j l_j\to\infty$ and $\max_j l_j/T\to0$. Then the joint law of $(\Delta_j\gamma/\sqrt{l_j})_j$ approaches a centered Gaussian with block covariance
+\begin{equation}\label{cov}
+          \frac{|I_i\cap I_j|}{a\sqrt{l_i l_j}}\,\mathrm{Id}_2 .
+\end{equation}
+Here and below an approximation in law is meant in bounded Lipschitz distance. In particular the assertion allows all locations of the intervals and their relative lengths.
+
+To prove this fix vectors $w_j$ and define the functional
+\[
+          V(\pi)=\sum_j w_j\cdot\Delta_j\pi/\sqrt{l_j}
+                       =\int f\cdot\dd\pi ,
+\]
+where the integral is the indicated sum of increments with the step function $f=\sum_j w_j\one_{I_j}/\sqrt{l_j}$. Let $X=e^{-aZ_T}$ and $X_V$ be the maximum of $\exp(-a\bA(\pi)+V(\pi))$ on axial paths, where $\bA$ is action. Write $\gamma_V$ for its maximizing path. Shear by the polygonal path with velocity $(f-\bar f)/a$ where $\bar f$ is the average on $[0,T]$. By completing squares on the time pieces we have
+\begin{equation}\label{shear}
+            \E X_V/\E X=\exp\left(\int|f-\bar f|^2/(2a)\right)
+\end{equation}
+in the ordinary field. Under the tilt by $X_V$, subtraction of the polygonal path from $\gamma_V$ gives the ordinary tilted trip. Here $\int |f|^2$ is bounded independently of the intervals and $T|\bar f|^2=o(1)$. By the tilted increment estimates of \emph{Cube}, $V(\gamma_V)$ is tight under this new tilt. Moreover for every integer subinterval of length $l\ge1$ and fixed $p\ge4$ we have under the ordinary tilt
+\begin{equation}\label{motion}
+         \E \max_{0\le i\le l}|\gamma(s+i)-\gamma(s)|^p
+                        \le C_p l^{p/2}
+\end{equation}
+with integer $s,i$, using constant extension beyond either endpoint if needed. The proof there for the fourth moment gives every such moment by absorbing the power in the Gaussian cell bound and using the same dyadic subdivision.
+
+At any interior integer cut $s$, the unnormalized expected supremum of the square root of the product of the weights of two paths with positions separated by more than $R$ at $s$ is at most $C e^{-cR}\E X$. Indeed assign the sites to cells $i,j$ and use the forward and reversed tree estimates on the independent two arms. After division by $\exp(Tp(a))$ this gives
+\[
+   \frac{C}{s(T-s)}
+     \exp\left(-c|i-j|-c|i+j|^2(1/s+1/(T-s))\right).
+\]
+Summing over the pairs with $|i-j|>R-2$ proves the assertion. This argument bounds arbitrary paths by their optimal arms at the cut.
+
+If $|V(\gamma_V)|\le C_0$, the ordinary weights of both $\gamma_V$ and $\gamma$ are at least $e^{-C_0}X_V$. By the last bound and~\eqref{shear}, under the new tilt their positions at all the finitely many cuts differ by tight distances. Thus $V(\gamma_V)-V(\gamma)\to0$ in probability there. We have
+\[
+    1\ge X e^{V(\gamma)}/X_V\ge e^{V(\gamma)-V(\gamma_V)}.
+\]
+It follows from bounded convergence in probability that $\E[X e^{V(\gamma)}]/\E X_V\to1$ in the ordinary field. Equation~\eqref{shear} now proves~\eqref{cov} by convergence of the moment generating functions along any subsequence with convergent covariances.
+
+\section{The chain statistic}
+
+Fix a small $\xi>0$, independent of $L$, and put $H=L^{1-\xi/2}$. For integer $l>0$ and spatial displacement $x$ use
+\[
+       p_l(x)=\frac a{2\pi l}\exp\left(-\frac{a|x|^2}{2l}\right)
+                            \min(1,(H/l)^2).
+\]
+On a block, at a proposed center $z\in\sqrt L\,\mathbb Z^2$, put
+\[
+ P(Y)=\sum_{i_1<\cdots<i_k}\ %
+         \sum_{x_1,\ldots,x_k}
+     \left(\prod_{\nu=1}^{k-1}
+         p_{i_{\nu+1}-i_\nu}(x_{\nu+1}-x_\nu)\right)
+                \prod_{\nu=1}^k Y_{i_\nu,x_\nu}.
+\]
+All times are in the block and the positions are integer sites in $|x-z|\le R\sqrt L$ with $R$ fixed. The following holds for deterministic masses with the upper bound in~\eqref{signal}, and $k\ge2$,
+\begin{align}
+  \E_Z P(Z)^2 &\le C_R L^2 (D\lambda+C)^{k-1},\label{pure}\\
+  \E_Z |P(Z+v)-P(v)-P(Z)|^2
+    &\le C_K^k L H
+            \sum_{r=1}^{k-1}\alpha^{2(k-r)}\lambda^{2k-r-3}.
+                                                       \label{mixed}
+\end{align}
+The first follows by orthogonality and
+\[
+           \sum_{l\le L}\sum_{x\in\mathbb Z^2} p_l(x)^2
+                  \le D\lambda+C.
+\]
+For the latter bound, use the integral of the squared Gaussian kernel, which is $D/l$, and a summable $O(l^{-3/2})$ for the lattice error by integrating the gradient bound on unit cells.
+
+For~\eqref{mixed} we give the change to the proof of Section~2 of \emph{Cube}. Fix a placement of $r$ noise vertices and root the chain at a signal vertex. For fixed times and fixed signal positions, take the square-sum norm over noise positions, eliminating noise vertices in decreasing distance from the root. On the edge leading toward the root use $C l^{-1/2}\min(1,(H/l)^2)$ by the square sum. Bound unselected edges by $C l^{-1}\min(1,(H/l)^2)$. The triangle inequality sums each signal position at cost at most $K$ beyond its factor $\alpha$.
+
+At fixed noise times, convolve in the signal times inside each gap. A gap of length $d$ between consecutive noise vertices with $j$ signal vertices and no root has one selected edge, so costs at most $C^{j+1}d^{-1/2}\lambda^j$ by successively convolving with $1/l$ and splitting each sum at half its argument. Each end portion containing $j$ signals without the root costs $C^j\lambda^j$. A gap containing the root has two selected edges. Their convolution is bounded since $\sum_{l<d}(l(d-l))^{-1/2}\le C$. Thus this gap costs $C^{j+1}\lambda^{j-1}$. In addition the longest edge in it gives a factor at most $\min(1,((j+1)H/d)^2)$. If an end portion contains the root, there is one selected edge there and summing it over its duration costs only $C\sqrt H$, giving the bound $C^j\sqrt H\lambda^{j-1}$.
+
+Square and sum over ordered noise times. There are $L$ initial choices, each ordinary gap costs at most $C\lambda$ and a gap containing the root costs only $C(j+1)H$ beyond its signal factors by the extra cutoff. This gives~\eqref{mixed}, using $2^k$ as a bound on the number of placements and absorbing polynomial factors in the exponential.
+
+\section{Short groups of jumps}
+
+Fix a tolerance $\nu>0$ as small as desired. In each interior block use the center $z$ nearest to $\gamma(jL)$ on the specified grid. We prove that, for suitable fixed choices of $\xi>0$, an integer $m\ge2$, $R$ and $\epsilon$, with probability at least $1-1/64$ we have
+\begin{equation}\label{high}
+          P(v)\ge L\alpha^k(D\lambda)^{k-1}e^{-\nu k}
+\end{equation}
+when $k=1+mp$ with $p$ a positive integer tending to infinity and $p=O(\log\lambda)$. All probability bounds below are for one fixed block and uniform over the interior blocks. Constants denoted by $C$ in the choice of $m$ will be independent of $m$.
+
+Fix a small $\theta>0$ and call a time good if the mass in~\eqref{signal} within $M$ of the actual position is at least $1-\theta$. The expected fraction of bad times is at most $\epsilon/\theta$. Let $E$ be the event that the number $N$ of good times is at least $L/2$ and that all positions at the integer times in the block are within $R\sqrt L-M$ of $z$. By~\eqref{motion}, first choosing $R$ large and then $\epsilon$ small gives $\PP(E)\ge1-1/256$ for large $L$. List the good times as $s_1<\cdots<s_N$. On $E$, a chain using good times alone gives a lower bound with mass $(1-\theta)\alpha$ at every vertex if its edge weights are replaced by
+\[
+    b(t,t')=\frac{a}{2\pi l}
+          \exp\left(-\frac{a(|\gamma(t')-\gamma(t)|+2M)^2}{2l}\right)
+               \min(1,(H/l)^2),\qquad l=|t-t'|.
+\]
+This holds by summing first over the available spatial positions in the corresponding balls.
+
+For $1\le r<N$, write $l_{i,r}=s_{i+r}-s_i$ and put
+\[
+   U_{i,r}= \log(l_{i,r}/r)
+       +l_{i,r}^{-1}\max_{s_i\le t\le s_{i+r}}
+                              |\gamma(t)-\gamma(s_i)|^2
+\]
+where the maximum is on integer times. We will use the uniform bound
+\begin{equation}\label{ranks}
+             \E\left[\one_E\frac1N\sum_{i=1}^{N-r} U_{i,r}^2\right]\le C
+\end{equation}
+also for any fixed $r\le L/4$. For each bin $2^jr\le l_{i,r}<2^{j+1}r$ there are at most $2^{-j}L$ such ranks, since $\sum_i l_{i,r}\le rL$. This proves the logarithmic part. Bound the other term on this bin by the corresponding maximum started at $s_i$ through $2^{j+1}r$ divided after squaring by $2^jr$. At each deterministic starting time this last bound has bounded fourth moment by~\eqref{motion}. Sum the squares on the random subset of distinct starting times using Cauchy--Schwarz with the cardinality bound and the sum of fourth powers over all times. This costs $C2^{-j/2}$ after division by $N$ and expectation. Summing proves~\eqref{ranks}. One may define the sum to be zero outside $E$.
+
+Take $0<\xi<1/10$ and form the integer gap ranges
+\[
+     \mathcal S=[L^\xi,L^{1-3\xi}]\cap\mathbb Z,\qquad
+     \mathcal B=[L^{1-2\xi},L^{1-\xi}]\cap\mathbb Z .
+\]
+Their harmonic sums are $J=(1-4\xi)\lambda+o(1)$ and $J_*=\xi\lambda+o(1)$. Fix $m\ge2$ and write $d=m-1$ and $U=\lfloor d L^{1-3\xi}\rfloor$. For a rank $i$ with $i+U\le N$ write $F_i^+$ for the sum of the products of $b$ over all $d$-edge increasing chains of good times from $s_i$ ending at or before $s_{i+U}$. Use $F_i^-$ for the backward version at $i-U\ge1$. We show that
+\begin{equation}\label{loss}
+   \E\left[\one_E\frac1N\sum_i
+         \left(\log\frac{(D J)^d}{F_i^\pm}\right)_+\right]
+\end{equation}
+can be made arbitrarily small at fixed $\xi,\theta,m$, by choosing $\epsilon$ small and taking $L$ large for each fixed $M$. The sum always uses just the ranks at which the expression is defined.
+
+\paragraph{The typical value.}
+First use $d$ successive gaps in actual times in $\mathcal S$, with no goodness restriction, from a deterministic integer starting time for which all these chains fit in the block. The resulting sum of products of $b$, divided by $J^d$, tends in mean square to $D^d$, uniformly over such starting times. Indeed choose the gaps independently with probabilities $1/(J l)$. This expresses the normalized sum as the average of a product of the bounded factors $l b(t,t')$. Along any chain, the normalized displacements on successive gaps approach independent centered Gaussians of coordinate variance $1/a$ by~\eqref{cov}. The $2M$ term disappears on this scale and $l\le H$. The mean of each limiting factor is $a/(4\pi)=D$. To evaluate the second moment use two independent lists of gaps. With probability tending to one every ratio of two gaps in different lists is either greater than $\lambda$ or less than $1/\lambda$, since the logarithmic range of a gap has length of order $\lambda$. Thus all cross covariances in~\eqref{cov} vanish in the limit, giving the square of the stated value. This proof works in either time direction.
+
+Restoring the goodness restriction loses only a small fraction on average over starting times. For any fixed list of gaps each bad time can remove at most $d$ starting times through the $d$ subsequent vertices, and the factors are uniformly bounded. Thus the loss in the normalized sum averaged over all starting times, with the expectation taken, is at most $C_d\epsilon/\theta$. Each retained chain from a good time is included in $F_i^\pm$, since its rank displacement is bounded by the actual elapsed time, at most $U$. At most $U$ times near the corresponding end of the block were excluded. Since $N\ge L/2$ on $E$, we conclude that the expected fraction on $E$ of ranks with $F_i^\pm<(1-\theta')(DJ)^d$ is as small as desired for any fixed $\theta'>0$.
+
+\paragraph{Small values.}
+The average on $E$ of the square of the positive part in~\eqref{loss} is bounded by a constant depending on $m$, uniformly for large $L$. In fact from rank $i$ use $d$ independent \emph{rank} gaps of law $1/(Jr)$ on $\mathcal S$. For any one of these gaps beginning at rank $j$ in forward order,
+\[
+       r b(s_j,s_{j+r})\ge D\exp\big(-C(1+U_{j,r})\big).
+\]
+Here $M^2/r\le1$ for large $L$ and the cutoff costs at most $2\log(l_{j,r}/r)$ in the exponent. The same applies to the backward chain using the smaller endpoint index of each gap. Jensen's inequality now bounds the positive log loss by the mean of the sum of these costs. For fixed gaps any one of the indices $j$ is a translate of $i$, so the square bound follows from~\eqref{ranks}. By Cauchy--Schwarz and the preceding control of the fraction of small values, this proves the claim about~\eqref{loss}.
+
+\section{Joining the groups}
+
+On $E$ choose a starting rank uniformly from $[1,\lfloor N/4\rfloor]$, then $p$ independent rank gaps of law $1/(J_* r)$ on $\mathcal B$. All ranks used are valid for large $L$ since $p L^{1-\xi}=o(L)$. Each of the $p$ intervals of ranks from $i$ to $i+r$ will be traversed in $m$ edges. If $s_{i+U}-s_i\le l_{i,r}/2$, use $d$ edges counted in $F_i^+$ and one final edge. Otherwise use the edges counted in $F_{i+r}^-$ in increasing order and one initial edge. In the latter case $s_{i+r}-s_{i+r-U}\le l_{i,r}/2$ since $2U<r$. Thus the remaining edge has length between $l_{i,r}/2$ and $l_{i,r}$. Its weight is at least
+\[
+           \frac{D}{r}\exp\big(-C(1+U_{i,r})\big)
+\]
+by the definition of $b$, with $C$ independent of $m,\xi$ for large $L$. Here either endpoint displacement is bounded by the maximum in $U_{i,r}$ and the cutoff costs at most $2\log(l_{i,r}/r)$. Every resulting time chain is counted once in this construction, since the rank endpoints can be read from its vertices numbered $1,1+m,\ldots,1+pm$, and the direction in each interval was chosen using just these endpoints and the rank list.
+
+Write $\E_*$ for averaging over starting rank and rank gaps between groups. Let $B$ be the sum over groups of $C(1+U_{i,r})$ plus the positive log loss from~\eqref{loss} at the selected end. Given the gaps each rank endpoint has conditional probability at most $C'/N$ at any one rank. Therefore~\eqref{ranks} and~\eqref{loss} give
+\[
+                     \E[\one_E\E_* B]\le C_0 p
+\]
+with $C_0$ independent of $m,\xi,\theta$, by choosing $\epsilon$ small enough at these fixed parameters to make each expectation in~\eqref{loss} at most one. Bound the loss at the selected end by the sum of the two end losses. Except with probability $1/256$ on $E$ we have $\E_* B\le 256 C_0 p$. On this event summing the chains and using Jensen gives
+\[
+     P(v)\ge ((1-\theta)\alpha)^k\lfloor N/4\rfloor
+          \left[D J_* (D J)^{m-1}\right]^p e^{-256 C_0 p}.
+\]
+Given $\nu$, choose $\theta,\xi$ sufficiently small, then $m$ sufficiently large. Indeed $|\log(1-\theta)|$ and $|\log(1-4\xi)|$ can be made arbitrarily small, and the further cost per edge is at most $(256 C_0+|\log\xi|)/m+o(1)$. Choose the tolerance $\epsilon$ last. This proves~\eqref{high}.
+
+\section{The entropy test}
+
+\begin{proof}[Proof of Theorem~\ref{detector}]
+Choose $\nu>0$ with $2\nu<\log(1+\delta)$, and take $k=1+mp\sim C_1\log\lambda$ with $C_1$ sufficiently large. Use half the bound in~\eqref{high} as detection threshold at a proposed center. The pure noise variance divided by the square of this threshold is at most
+\[
+ C_R \lambda e^{2\nu k}(D\alpha^2\lambda)^{-k}(1+C'/\lambda)^k,
+\]
+which tends to zero by the choice of $C_1$. The mixed bound~\eqref{mixed} divided by the same square is at most
+\[
+                C_K'{}^k (H/L)\lambda^{-1}
+                         \sum_{r=1}^{k-1}(\alpha^2\lambda)^{-r}.
+\]
+This tends to zero for every fixed $C_1,K$ since $H/L=L^{-\xi/2}$ and $\alpha^2\lambda$ stays in a compact positive range. Thus at a given center pure noise has vanishing detection probability. In the experiment with signal each interior block at its actual center gives a detection except with probability at most $1/32$, by conditioning on the path and signal, applying these two estimates and using~\eqref{high}.
+
+For completeness let $z_j$ be the actual centers at all block starts and $z_0=0$. By~\eqref{motion}, for a fixed sufficiently large $C_2$, with probability at least $3/4$,
+\[
+                  \sum_{j=1}^{n-1}|z_j-z_{j-1}|^2\le C_2 n L.
+\]
+There are at most $(e^{C_2}\sum_{x\in\mathbb Z^2}e^{-|x|^2})^n$ possible lists obeying this bound. Look for some such list with at least half the interior blocks giving a detection at the indicated centers. This test uses finitely many coordinates, extending $Z$ to all coordinates independently in the proof if desired. Its probability under noise plus signal is at least $1/2$ by Markov's inequality for the fraction missed. Under pure noise, independence of the different blocks on each fixed list and the vanishing detection probability imply that even after summing over the lists this probability is at most $e^{-n}$ for sufficiently small $\alpha$ and large $n$. Projection onto the event gives the entropy bound~\eqref{KL}.
+\end{proof}
+\end{document}

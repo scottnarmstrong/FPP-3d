@@ -1,0 +1,329 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor,enumitem,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=Fit,
+ pdftitle={Graph derivatives below the contact threshold}}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Graph derivatives below the contact threshold}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ps}[1]{\left\lVert #1\right\rVert_{\psi_1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\TV}{\mathrm{TV}}
+\DeclareMathOperator{\Var}{Var}
+\allowdisplaybreaks[1]
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\del}{\partial}
+\DeclareMathOperator{\diam}{diam}
+
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Modes}{\mathfrak B}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\Per}{\mathcal P}
+\newcommand{\zetaA}{\mathcal Z}
+\newcommand{\HHs}{\ell^2}
+\newcommand{\hP}{\mathcal P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TG}{\mathcal T}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\DD}{\mathfrak D}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\UU}{\mathfrak U}
+\newcommand{\XX}{\mathfrak X}
+\newcommand{\WW}{\mathfrak W}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\QG}{\mathsf Q}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\gn}{\mathcal N}
+\newcommand{\wh}{\widehat}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\KL}{\operatorname{KL}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Graph derivatives below the contact threshold\par}
+  \vspace{5pt}
+  {\small Research note \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+We identify the typical overlap of two predictions of a fast path on the common graph. The leading expression involves the logarithmic derivative of the interior noise strength and the distance from the contact threshold. At all orders the derivative tensors of the log likelihood have deterministic limiting inner products. Their operator norms tend to zero in every proper splitting. We also obtain an exponential bound for the actual overlap of two conditionally sampled paths and a test for equality of the fluctuation indices.
+\end{abstract}
+
+\section{Setting and results}
+
+Use the compact family of directed fields and the hypotheses of
+\href{polymer.pdf}{\emph{From a tilted geodesic to a Gaussian polymer}},
+called \emph{Polymer}, including
+\href{../../../../interior.pdf}{\emph{White noise in the interior}}
+and
+\href{weakcontact.pdf}{\emph{The pressure constant at weak contact}},
+called \emph{Interior} and \emph{Pressure}. Also use
+\href{../../modes/bundle.md}{\emph{Bundle}} and
+\href{../../modes/calculus.md}{\emph{Calculus}}
+for the common graph Hilbert space $\HH$ and its derivatives, here written $\nabla^n$. All tensor norms are Hilbert norms unless otherwise specified.
+
+Use integer duration $T\to\infty$ and a finite list
+\[
+  W_i=W_{b_i,T}(a_i)=P_{b_i} L_i,\qquad
+  L_i=\frac{\exp(-a_i Z_T)}{\E\exp(-a_i Z_T)},
+       \qquad \beta_{ij}=\frac{a_i^2 a_j^2}{2\pi(a_i+a_j)} .
+\]
+Here $Z_T$ is the axial cost of duration $T$, $a_i$ range over a compact subset of $(0,\infty)$ and $b_i$ are comparable to a common $b\to\infty$. Evaluate each $W_i$ at a field $F_i$ in a joint Euclidean configuration of \emph{Bundle}, with pair operators $P_{d_{ij}}$, $d_{ij}=O(b)$. In particular all $F_i$ can be the same field. Write
+\[
+   S_{ij}=b_i+b_j+d_{ij},\qquad
+     \tau_{ij}(x)=\beta_{ij} Q_D(S_{ij}+b x)\log T,\qquad
+           C_{ij}(x)=-2\log(1-\tau_{ij}(x)).
+\]
+The two functions depend on $T$ and the law $D$. Assume
+\begin{equation}\label{sub}
+                        \limsup\max_i \tau_{ii}(0)<1 .
+\end{equation}
+All $C_{ij}$ are analytic and uniformly bounded in a fixed complex neighborhood of zero. Indeed $Q_D$ is completely monotone by \emph{Interior}, with uniform ratio bounds at comparable arguments. Its Laplace representation gives $|Q_D(z)|\le Q_D(\Re z)$ and uniform bounds on $b^n Q_D^{(n)}(S_{ij})/Q_D(S_{ij})$ for each fixed $n$. Apply~\eqref{sub} and $\tau_{ij}(0)\le\sqrt{\tau_{ii}(0)\tau_{jj}(0)}$ by \emph{Polymer}.
+
+Define the graph tensors
+\begin{equation}\label{jets}
+        J_{i,n}= b^{n/2}\nabla^n\log W_i(F_i),
+                      \qquad n\ge1 .
+\end{equation}
+This means the pointwise iterated chain rule using the square integrable tensors $\nabla^j P_{b_i}L_i$, dividing by the positive $W_i$ where necessary. For example
+\[
+       J_{i,2}=\frac{b\nabla^2W_i}{W_i}-J_{i,1}\otimes J_{i,1}.
+\]
+No global Sobolev bound on $\log W_i$ is assumed.
+
+\begin{main}\label{tensor}
+For every fixed $n\ge1$,
+\begin{equation}\label{gram}
+            \langle J_{i,n},J_{j,n}\rangle
+                        =(-1)^n C_{ij}^{(n)}(0)+o_{\PP}(1).
+\end{equation}
+If $1\le r<n$, the same $J_{i,n}$ viewed as an operator from $\HH^{\otimes r}$ to $\HH^{\otimes(n-r)}$ has operator norm tending to zero in probability.
+\end{main}
+
+To see the path interpretation, given $F_i$ draw a field $G_i$ from $P_{b_i}$ starting at $F_i$, weighting this draw by $L_i(G_i)/W_i(F_i)$. Call this the conditional tilted law. Let $p_i$ be the indicator on the common graph of the optimizing trip of $G_i$, and let $\bar p_i$ be its conditional mean under this tilted law. Then $J_{i,1}=-a_i\sqrt b\,\bar p_i$. Indeed apply Proposition~2 of \emph{Calculus} to smooth truncations of the exponential and use the square integrability of the exponential and deterministic norm $\sqrt T$ of the path indicator.
+
+\begin{main}\label{traffic}
+Write $A_D=-Q_D'$. Under~\eqref{sub} the conditional mean duration of exact agreement of two independent conditional tilted draws satisfies
+\begin{equation}\label{overlap}
+     a_i a_j b\,\langle \bar p_i,\bar p_j\rangle
+            =\frac{2\beta_{ij} b A_D(S_{ij})\log T}{1-\tau_{ij}(0)}
+                           +o_{\PP}(1).
+\end{equation}
+For $i=j$ the error also tends to zero in first norm with weight $W_i$ or $W_i^2$. There is $c>0$ such that the actual duration $O_i$ of agreement of two draws at $F_i$ satisfies
+\begin{equation}\label{exp}
+  \limsup \E\left[W_i^2\,\E_{\rm tilt}
+            \big[e^{c a_i^2 b O_i}\mid F_i\big]\right]<\infty .
+\end{equation}
+The same holds with weight $W_i$ and half this $c$.
+\end{main}
+All assertions apply along arbitrary sequences of laws meeting the bounds. For example at an exactly scaling law of exponent $k$, with $b_i=b$ and $\tau_{ii}(0)\to\tau<1$, the right side of~\eqref{overlap} for $i=j$ tends to
+\[
+                        \frac{3k}{1-2k}\frac{\tau}{1-\tau}.
+\]
+
+\section{Conditionally Gaussian limits for fresh draws}\label{conditional}
+
+Pass to a subsequence on which $C_{ij}$ converge locally uniformly in a fixed disk about zero to $C^*_{ij}$. This is possible by the analytic bounds. Allow repeated indices in the following construction, writing $i$ for an occurrence of any original index. Fix a small $\delta>0$ and use a correlation matrix $R=(\rho_{ij})$ on the occurrences, with diagonal one. Given the base fields take standard Gaussian processes $X_i$ on their common graph with this correlation. Put
+\[
+      G_i^\delta=B_{\delta b}(F_i,\sqrt{2\delta b}\,X_i),\qquad
+           U_i(X_i)=\frac{(P_{b_i-\delta b}L_i)(G_i^\delta)}
+                                 {W_i(F_i)}.
+\]
+Use the Gaussian reconstruction $B$ of \emph{Bundle}. The joint law of the base fields and new fields is Euclidean, with new pair distances $d_{ij}+2\delta b(1-\rho_{ij})$ and distances $d_{ij}+\delta b$ from the new to the base fields. Indeed introduce the Gaussian processes in parameter directions orthogonal to the span generating the base fields, with inner products $\rho_{ij}$. The orthogonal transport in \emph{Bundle}, or formula (5) of \emph{Calculus}, gives the displayed construction on the common graph. For this conditional use one first samples the base fields with their inputs, then uses a fresh standard Gaussian process in each orthogonal basis direction. Its conditional law is standard also given the base fields alone.
+
+By Section~7 of \emph{Polymer}, $(\log U_i)_i$ converges in law to a Gaussian vector $Y$ with
+\begin{align}
+  \E Y_i&=-\tfrac12\big(C^*_{ii}(-2\delta)-C^*_{ii}(0)\big),\label{gauss}\\
+  \Cov(Y_i,Y_j)&= C^*_{ij}(-2\delta\rho_{ij})-C^*_{ij}(0).\nonumber
+\end{align}
+In particular the new parameters stay below threshold for all sufficiently small $\delta$. To check the cancellation, the covariance of the log numerator at $i$ with the log denominator at $j$ has argument zero, since the $\delta b$ increase in distance cancels the decrease in parameter. This holds for every $R$.
+
+Moreover for every bounded continuous test $f$, the conditional expectation of $f((\log U_i)_i)$ given the base fields tends in second norm to $\E f(Y)$. To see this take two copies of the fresh processes independently given the base fields. Their cross correlations are zero, so their two limiting vectors $Y$ are independent by~\eqref{gauss}. This proves convergence of second moments of the conditional expectations and yields the assertion.
+
+\section{Reading the derivatives from the Gaussian coefficients}
+
+Fix a bounded smooth function $\psi$ on $\R$ with bounded derivatives of every order, equal to $\log x$ in a neighborhood of $x=1$. For fixed base fields put
+\[
+        H_{i,n}=\E\big[\psi(U_i(X_i))\,{:X_i^{\otimes n}:}
+                                     \mid (F_j)_j\big],
+\]
+where the Wick tensor denotes the Hermite coefficient convention of \emph{Calculus}. Thus the corresponding degree $n$ term in the expansion has a factor $1/n!$. We first show
+\begin{equation}\label{limitH}
+   (2\delta)^{-n/2} H_{i,n}=J_{i,n}+o_{\PP}(1)
+                  \quad\text{as }\delta\downarrow0
+                     \text{ after }T\to\infty.
+\end{equation}
+Here and below such a probability statement means that the upper limit in $T$ of the probability of exceeding each positive error tends to zero as $\delta\downarrow0$.
+
+For a fixed small $\delta_*>0$ we have
+$\E (P_{b_i-\delta_*b}L_i)^2\le C$ by \emph{Pressure} and the uniform margin in~\eqref{sub}. The degree $j$ term in $U_i$ is
+\begin{equation}\label{chaos}
+      \frac{(2\delta)^{j/2}}{j!}
+       \left\langle
+        \frac{b^{j/2}\nabla^j W_i(F_i)}{W_i(F_i)},
+                                    {:X_i^{\otimes j}:}\right\rangle
+\end{equation}
+by Proposition~1 of \emph{Calculus} at parameter $\delta b$ applied to $P_{b_i-\delta b}L_i$. In particular the constant term is one. Comparing the squared norms in this exact expansion with those for $\delta_*$, the conditional second norm of the tail after degree $n$ is at most
+\[
+     (\delta/\delta_*)^{(n+1)/2}
+       \frac{\big(\E[\lvert(P_{b_i-\delta_*b}L_i)(G_i^{\delta_*})\rvert^2
+                                    \mid (F_j)_j]\big)^{1/2}}
+            {W_i(F_i)} .
+\]
+The random ratio is tight by the second moment bound and the positive lognormal limit of $W_i$. Each coefficient tensor in~\eqref{chaos} before the deterministic factor is tight in norm by the same comparison. This also proves tightness of $\|J_{i,n}\|$ for each fixed $n$.
+
+Apply $\psi$ to the sum truncated at degree $n$. The omitted tail costs $O_{\PP}(\delta^{(n+1)/2})$ in conditional second norm by the Lipschitz bound. Expand $\psi$ around $1$ to order $n$ on the truncated sum. For every fixed finite moment order, each fixed Gaussian degree has conditional norm bounded by a constant times its conditional second norm by Gaussian polynomial moment bounds. Thus the Taylor remainder and all products of total degree greater than $n$ in powers of $\sqrt\delta$ cost $O_{\PP}(\delta^{(n+1)/2})$ in conditional second norm. Of the retained terms, only products of total degree $n$ contribute to Hermite degree $n$ and only their highest Hermite parts are needed. These parts multiply by symmetric tensor product, by the leading coefficient of Hermite polynomials. Because the Taylor series used up to this order is that of $\log$, the resulting coefficient is $(2\delta)^{n/2}J_{i,n}$ by the chain rule. Projection onto that degree is bounded in conditional second norm. This proves~\eqref{limitH}.
+
+\section{Pairings between several copies}\label{graphs}
+
+We need individual coefficients in the correlations of the fresh Gaussian inputs. We give details to control this step despite the varying Hilbert spaces. Fix $m\ge2$ occurrences, using $m=2,4$ below. As a function of the off-diagonal entries of $R$, put
+\[
+        F_T(R)=\E\left[\prod_{i=1}^m\psi(U_i(X_i))\ \middle|\ (F_j)_j\right].
+\]
+For nonnegative integers $k_{ij}$ on unordered pairs $i<j$, let $n_i$ be the sum of those incident to $i$, and put $N=\sum_{i<j}k_{ij}$. The coefficient of $\prod_{i<j}\rho_{ij}^{k_{ij}}$ in $F_T$ at zero is
+\begin{equation}\label{graph}
+            \frac{1}{\prod_{i<j} k_{ij}!}\,
+                        \mathcal D_{\mathbf k}\big((H_{i,n_i})_i\big).
+\end{equation}
+Here $\mathcal D$ contracts the tensors along $k_{ij}$ shared indices between each $i,j$, consuming all indices. Its absolute value is bounded by the product of the tensor norms. Indeed merge two tensors by contracting all their shared indices and use Cauchy--Schwarz, iterating with the remaining tensors.
+
+To justify the formula, take finitely many standard Gaussian coordinates first. For finite Hermite expansions use Wick's formula, with $\prod_i n_i!/\prod_{i<j} k_{ij}!$ pairings of the indicated multiplicities. Also $\|H_{i,n}\|\le\sqrt{n!}\|\psi\|_\infty$, and
+\[
+       \frac{\prod_i\sqrt{n_i!}}{\prod_{i<j} k_{ij}!}
+                                      \le (m-1)^N
+\]
+by the multinomial bound at each vertex. Hence the series converges absolutely and uniformly for $|\rho_{ij}|\le r<1/(m-1)$. For real such parameters the Gaussian likelihood relative to the product law in finite dimension has finite second moment, since all eigenvalues of $R$ lie strictly between zero and two. The formula extends by second norm convergence of each expansion, using the product measure for their tensor product. Finally approximate general bounded functions by conditional expectations in finitely many coordinates. They are uniformly bounded, hence the expectations of their products converge using just the marginal laws. The coefficient tensors converge in norm and the same series bound applies. This proves~\eqref{graph} and a uniform analytic bound on a fixed polydisk, conditional on the base fields.
+
+We compare~\eqref{graph} to the same coefficient for
+\[
+                              F^*_\delta(R)=\E\prod_{i=1}^m Y_i
+\]
+with $Y$ as in~\eqref{gauss}. This last function is analytic with a uniform bound near zero by the Gaussian moment formula and the analytic bounds on $C^*$. At every fixed real $R$ near zero, $F_T(R)$ converges in probability for fixed $\delta$ to $\E\prod\psi(e^{Y_i})$ by Section~\ref{conditional}. The latter differs from $F^*_\delta(R)$ by at most $C_p\delta^p$ for every fixed $p>0$, uniformly in those $R$. Indeed all components of $Y$ have mean and variance $O(\delta)$, and the functions agree on the event that all $Y_i$ are small.
+
+Consequently the two coefficients of degree pattern $\mathbf k$ differ by $o_{\PP}(\delta^N)$ as $\delta\downarrow0$ after $T\to\infty$. For clarity, use mixed forward differences at zero of orders $k_{ij}$ with step $h=\delta^{N+1}$ and divide by $h^N\prod k_{ij}!$. The errors of extracting coefficients are $O(h)$ by the uniform analytic bounds. For fixed $\delta$ the difference calculation uses finitely many real $R$ near zero, where all are correlation matrices. After $T\to\infty$ the remaining error from the cutoffs is bounded by $C_p h^{-N}\delta^p$, arbitrarily small compared with $\delta^N$ by choice of $p$.
+
+\paragraph{Proof of Theorem~\ref{tensor}.}
+For two occurrences take $k_{12}=n$. The coefficient in $F^*_\delta$ is $(-2\delta)^n(C^*_{12})^{(n)}(0)/n!$ by~\eqref{gauss}. Substituting~\eqref{limitH} into~\eqref{graph} gives~\eqref{gram}. Indeed the total degree at the vertices is $2n$, and the tightness of the normalized factors permits all the substitutions. The tensors $J_{i,n}$ themselves do not depend on $\delta$.
+
+For $m=4$ take four copies of the same original index. Around the four-cycle $12,23,34,41$ take multiplicities $r,n-r,r,n-r$ respectively and zero on the two diagonals. In the Gaussian moment formula for $F^*_\delta$ at most two pair covariances occur in any term. Thus this coefficient is zero. Now $N=2n$. Dividing by $(2\delta)^{2n}$ and using~\eqref{limitH} shows that the corresponding contraction of four copies of $J_{i,n}$ tends to zero in probability. For the operator $B$ in the statement this contraction is $\operatorname{tr}((B^*B)^2)$, which bounds $\|B\|_{\op}^4$. This proves the assertion. The initial subsequence with analytic convergence was arbitrary, completing the proof.
+
+\section{An exponential bound for sampling two paths}
+
+For one index suppress the subscript $i$ and use $s=b_i$, $a=a_i$. Given the base field $F$, let
+\[
+           f(X)=\log L(B_s(F,\sqrt{2s}\,X)),\qquad W=P_s L(F)
+\]
+for a standard Gaussian process $X$ on the graph. Conditional on $F$, write $\mathbb E_\rho$ for expectation in a pair of standard inputs $X,Y$ of correlation $\rho$. For $0\le \rho<1$ we claim the pointwise inequality
+\begin{equation}\label{laplace}
+        W^2\,\E_{\rm tilt}\big[\exp(2s a^2\rho O_i)\mid F\big]
+                              \le \mathbb E_\rho e^{f(X)+f(Y)} .
+\end{equation}
+
+Fix a finite-dimensional coordinate space on the graph first. Condition also on the complementary coordinates in both inputs, with their prescribed correlation. In the retained coordinates the two log likelihoods $f_1,f_2$ are convex Lipschitz by the signed insertion formula of \emph{Bundle}, and their gradients are the projections of $-a\sqrt{2s}\,p_i$ in their respective fields. This is the coordinate-slice argument of Section~4 of
+\href{decay.pdf}{\emph{Decay of the overlap integrals at large coupling}}, called \emph{Decay}. For a fresh standard normal $Z$ on these coordinates put
+\[
+           \varphi(x)=\E_Z\exp f_2(\rho x+\sqrt{1-\rho^2}\,Z).
+\]
+Apply the Gaussian convexity comparison of \emph{Decay} under the first tilt $e^{f_1(X)}$, with this convex test. In the comparison $X$ under its tilt is replaced by $Z'+\nabla f_1(\widetilde X)$, for an independent standard normal $Z'$ and a fresh tilted $\widetilde X$. The inequality is a lower bound. One may use the test first with the exponential continued by its tangent line above a high level. This gives a convex Lipschitz test with bounded second derivatives by the Gaussian smoothing. Let the level grow by monotone convergence. Now $\rho Z'+\sqrt{1-\rho^2}\,Z$ is a standard normal $Y'$ independent of $\widetilde X$. Use convexity once more,
+\[
+      f_2(Y'+\rho\nabla f_1(\widetilde X))\ge
+          f_2(Y')+\rho\langle\nabla f_2(Y'),\nabla f_1(\widetilde X)\rangle .
+\]
+Thus the right side of~\eqref{laplace} bounds below the expectation with the two retained inputs independent, weighted by the two original exponentials and the exponential of $\rho$ times the projected gradient inner product. The outside coordinates still have their original correlation.
+
+Increase the retained coordinates to a full frame. In the last expectation both inputs have standard marginals throughout. The gradient inner product is bounded in absolute value by $2s a^2 T$ and projecting the gradients costs $o(1)$ in first norm for fixed $s,a,T,F$, by these marginals. The product of likelihoods has uniformly bounded second moment by Cauchy--Schwarz and the individual conditional fourth moments, finite almost surely by ordinary moments. Thus we can use full inner products. For the limit in law of this integral, approximate each likelihood and graph indicator separately by bounded functions of finitely many coordinates, by truncation and second norm approximation. For the indicators one can keep the norm bound $\sqrt T$ and use Cauchy--Schwarz with the likelihood product for the error. The joint law on each such finite list is eventually the product law. This proves~\eqref{laplace}, since two independent inputs give independent tilted draws after multiplication by the likelihoods and division by $W^2$.
+
+Taking the ordinary expectation in~\eqref{laplace}, \emph{Bundle} gives
+\begin{equation}\label{upper}
+   \E\left[W^2\,\E_{\rm tilt}
+             [\exp(2s a^2\rho O_i)\mid F]\right]
+                    \le \E \big(P_{s(1-\rho)}L\big)^2.
+\end{equation}
+By \emph{Pressure} the right side is bounded uniformly for all large $T$ at a fixed sufficiently small $\rho>0$, using~\eqref{sub} and the analytic bounds. This gives~\eqref{exp}. For weight $W$ and half the exponent use Cauchy--Schwarz. Theorem~\ref{tensor} for $n=1$ gives~\eqref{overlap}, including its sign. For a repeated index the exponential bounds apply by Jensen also to the conditional mean duration. Thus the scaled mean is uniformly integrable under either weight, in the sense of truncation in its own value. The errors converge in probability under the normalized weighted laws as well, since $W^2$ is uniformly integrable by \emph{Polymer}. This proves Theorem~\ref{traffic}.
+
+\section{A test using two conditional paths}\label{test}
+
+Fix $a>0$. For every sufficiently large $b$ take $T_b$ to be the \emph{first} integer $T\ge b$ for which
+\begin{equation}\label{time}
+                         \E\sqrt{W_{b,T}(a)}\le 2^{-1/4}.
+\end{equation}
+This rule needs no knowledge of the strength $Q_D$. Draw one field under density $W_{b,T_b}(a)$, and given it take two conditionally independent tilted paths as in Theorem~\ref{traffic}. Write $R_D(b)$ for $a^2 b$ times their expected duration of exact agreement, averaging the field as well. Then
+\begin{equation}\label{log}
+                R_D(b)=\frac{2b A_D(2b)}{Q_D(2b)}+o(1)
+\end{equation}
+uniformly in $D$ as $b\to\infty$.
+
+Indeed set $g=a^3 Q_D(2b)/(4\pi)$, which decreases to zero with a uniform power bound, by \emph{Interior}. For every sequence with $g\log T\to\tau\in[0,1)$, \emph{Polymer} gives $\E\sqrt{W_{b,T}(a)}\to(1-\tau)^{1/4}$. It follows that for each fixed $0<\epsilon<1/2$ and all large $b$ no integer $T\ge b$ with $g\log T\le 1/2-\epsilon$ passes~\eqref{time}. The integer just above $\exp((1/2+\epsilon)/g)$ does pass. This proves existence and $g\log T_b\to1/2$, without any monotonicity in the duration. Substitute this in the first-norm conclusion of Theorem~\ref{traffic}, using boundedness of $2b A_D(2b)/Q_D(2b)$, to obtain~\eqref{log}.
+
+For fixed sufficiently large $x_0$ put
+\[
+                    R_D^*(L)=\frac1L\int_{x_0}^{x_0+L} R_D(e^x)\,\dd x .
+\]
+All integrands are measurable by the integral formulas and the discrete duration rule. With the uniform indices $\kappa_-,\kappa_+$ of \emph{Interior} we have
+\begin{equation}\label{indices}
+  \lim_{L\to\infty}\inf_D R_D^*(L)=\frac{3\kappa_-}{1-2\kappa_-},
+         \qquad
+  \lim_{L\to\infty}\sup_D R_D^*(L)=\frac{3\kappa_+}{1-2\kappa_+}.
+\end{equation}
+In fact the integral of the leading term in~\eqref{log} gives
+\[
+       R_D^*(L)=\frac{\log Q_D(2e^{x_0})-\log Q_D(2e^{x_0+L})}{L}+o(1)
+\]
+uniformly. The growth-index calculation in Section~\emph{Two noise levels} of \emph{Interior} gives exactly~\eqref{indices}. Equivalently, a factor $e^L$ increase of noise corresponds up to bounded factors to changing the short scale from $1$ to $h$ with $q_h^2/h=e^L$, and $Q_D(e^L)\asymp q_h^3$. Thus equality of the indices is equivalent to convergence of these logarithmically averaged expected overlaps to one common constant uniformly on the compact family. We have no proof of that uniform convergence.
+
+\end{document}
