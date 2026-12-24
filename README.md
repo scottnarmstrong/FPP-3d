@@ -13,7 +13,7 @@ Private research archive. The [Lean project](lean/README.md) proves a comparison
 | [Latest manuscripts](#manuscript-bounds) | $\frac{13}{220}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-3\cdot10^9}$ | Conditional on the cited estimates, under review |
 | [Lean theorem](lean/Frozen/FluctuationGrowth.lean) | $\frac{50}{1099}<\kappa_-\le\kappa_+<\frac{1}{3}$ | Formal proof with unspecified strict improvements |
 
-Updated 2026-12-24 14:05 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
+Updated 2026-12-24 14:12 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
 
 Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The lower and upper indices $\kappa_-,\kappa_+$ are the supremum of the powers $b$ and the infimum of the powers $d$ for which
 
@@ -55,7 +55,9 @@ The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\ma
 
 ### Does the exponent exist?
 
-**The comparison of the two extremal laws remains open.** [An agreement test](research/gaussian-bounds/crossing.pdf) reads the exponent from the number of trials until two paths agree at a random time. It uses very long trips and the directed limit assumptions.
+**The comparison of the two extremal laws remains open.** [Predicting arrivals](research/gaussian-bounds/reveal.pdf) gives a test at a fixed noise level. At each cut, predict the weight reaching each unit square from past observations. The probability that two independent draws pick the same square detects the exponent. The test works for either a free or a prescribed destination.
+
+[An agreement test](research/gaussian-bounds/crossing.pdf) reads the exponent from the number of trials until two paths agree at a random time. It uses very long trips and the directed limit assumptions.
 
 [A finite list of trips](research/gaussian-bounds/sensitivity.pdf) of duration one would detect unequal indices under the directed limit assumptions. After normalizing the cost unit, some tests would have to favor each law at a positive fraction of scales. The proof gives existence of such a list by compactness. Finding it explicitly and controlling the frequency remain open.
 

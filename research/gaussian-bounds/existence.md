@@ -2,6 +2,20 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Predicting arrivals at a fixed noise level
+
+[Predicting arrivals](reveal.pdf) ([source](reveal.tex)) uses one fixed noise level $b$. At time $j$ predict the exponential weight of the fastest arrival in each unit square, observing the noisy field only through that time. Draw two squares independently with probabilities proportional to these predictions. Let $U$ be the chance they match, averaged over integer cuts $0\le j<T$.
+
+At tilt one, as $b\to\infty$ with $\log T\ge(1+\eta)4\pi/Q_D(2b)$ for fixed $\eta>0$, the result is
+
+$$
+\log(1/U)=(1+o(1))\frac{4\pi}{Q_D(2b)}
+$$
+
+with high probability. The same formula holds for agreement of two fast paths at a uniform time in the last observed unit. Theorems 1 and 5 treat free and prescribed destinations, respectively. For a prescribed destination the predictions include the remaining kinetic cost.
+
+At $b=e^n$ and $T=\lceil\exp(b^3)\rceil$, the almost sure limit of $\log\log(1/U)/n$ is $3\kappa_\pm/(1-2\kappa_\pm)$ at typical laws of the two extremal distributions. Proving those limits coincide remains open. This test leaves the future beyond the current observation unknown. The experiment below observes the field for the full duration at a randomized noise level.
+
 ## Waiting for two paths to agree
 
 [An agreement test across the contact threshold](crossing.pdf) ([source](crossing.tex)) starts with an ordinary field. At a noise level chosen uniformly between $b$ and $2b$, sample two paths conditionally with a bias toward fast trips. Record one bit telling whether they agree at a uniform time. The first step in Section 1 specifies how much noise the observations share.
