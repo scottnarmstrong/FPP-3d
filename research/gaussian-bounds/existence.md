@@ -2,6 +2,29 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## A curvature test for comparing two laws
+
+[A change of curvature in the probability of a common winner](storms.pdf) ([source](storms.tex)) uses a collection of independently evolving [incoming profiles](sides.pdf) at tilt $\lambda$, with initial price levels from a Poisson process of intensity $\lambda e^{\lambda l}\,dl$. The [tilted profile construction](entropy.pdf) makes their minimum stationary after adding a common linear drift.
+
+Look at the probability that the **same profile wins** at $(0,0)$ and $(t,tve)$ for a unit vector $e$. Its exponential decay rate $L_\lambda(v)$ has exactly one downward jump in its second derivative, at $v_\lambda$. Read
+
+$$
+ b_\lambda=L'_\lambda(v_\lambda)/v_\lambda,\qquad
+ \beta_D(\log b_\lambda)=b_\lambda/\lambda.
+$$
+
+Theorem 2 recovers the pressure of $D$ up to a constant from this function. The recovery uses a walk on the log scale. Knowledge on $[x-R,x+R]$ suffices for the log pressure ratio from $e^x$ to $e^{x+1}$ with error at most $C e^{-cR}$.
+
+Take $D$ from the upper extremal law and $E$ from the lower one. Then for a uniform $C$,
+
+$$
+ 0\le \frac{1}{\kappa_-}-\frac{1}{\kappa_+}
+ \le C\liminf_{T\to\infty}\frac1T\int_0^T
+               (\beta_E(x)-\beta_D(x))_+\,dx .
+$$
+
+At exact scaling with exponent $1/r$, the ratio is constant and solves $(r+1-\beta)\beta^r+(1-\beta)^{r+1}=1$. For instance $r=3$ gives $2/3$. Proving the one-sided comparison of the two ratio functions, or comparing the survival probabilities in Section 6, remains open.
+
 ## Measuring the pressure on one fast trip
 
 [Nearby directions along one fast trip](turns.pdf) ([source](turns.tex)) gives a test at a single tilt $\lambda>0$. Weight a long trip by the exponential of $-\lambda$ times its cost. At the critical speed, record the fraction of the trip that each ray from the start follows. The speed can be estimated from the trip itself.
