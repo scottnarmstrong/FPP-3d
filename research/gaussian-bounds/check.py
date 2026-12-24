@@ -9,10 +9,11 @@ from pathlib import Path
 from math import isqrt
 
 G = 10**14   # denominator of stored prices and coefficients
+Q = 10**5    # denominator of the retained fractions
 P = 24       # number of comparison slopes
 R = 10**16   # denominator used in rounding costs
 B = F(3, 4)
-ELL = F(99,10)
+ELL = F(49,5)
 R_POWER = 2 / (2 + B)
 KNOTS = [F(1), F(5,6), F(2,3), F(1,2), F(0)]
 
@@ -110,7 +111,7 @@ def nonnegative(a,b,c,lo,hi):
     return a >= 0 or a*a <= 4*b*c
 
 
-def joint_test(entries,allocation,xi,u,i,profile=None,last=None,via=None,cut=None):
+def joint_test(entries,allocation,xi,u,i,profile=None,last=None,via=None,cut=None,gates=None):
     """Verify all interval and second-prefix conditions in Section 7 of the accompanying note."""
     T = 10**17
     def first(x):
@@ -165,7 +166,34 @@ def joint_test(entries,allocation,xi,u,i,profile=None,last=None,via=None,cut=Non
     check(len(via)==23 and 0<via[0] and via[-1]<T and
           all(a<b for a,b in zip(via,via[1:])), 'intermediate ordinates')
     V=[0]+via+[T]
-    cover(pieces,[F(b-a,T) for a,b in zip(V,V[1:])],m2,r2,T,i,1)
+    checks=None
+    if gates is not None:
+        # Store segment endpoints and the five lines once for this class.
+        knots=[0]
+        for x in lengths:
+            knots.append(knots[-1]+(G*x)//1)
+        affine=[]
+        for a,b in lines:
+            x,y=first(2*T*a)
+            v,w=first(2*T*b)
+            affine.append((x*w,v*y,y*w))
+        checks={}
+        for j in range(1,25):
+            test=[]
+            base=Q*U[0]
+            for k,(x,y) in enumerate(zip(knots,knots[1:])):
+                delta=gates[k][j]*(U[k+1]-U[k])
+                h=y-x
+                # Twice the interpolated lower bound, with denominator Q*h.
+                d=2*(base*h-delta*x)
+                e=2*delta*G
+                for a,b,c in (affine[:1] if first_holds else affine):
+                    test.append(((x,G),(y,G),a*Q*h+c*d,b*Q*h+c*e,c*Q*h))
+                base+=delta
+            for a,b,c in affine:
+                test.append(((knots[-1],G),None,a*Q+c*2*base,b*Q,c*Q))
+            checks[j]=test
+    cover(pieces,[F(b-a,T) for a,b in zip(V,V[1:])],m2,r2,T,i,1,checks)
     # Construct the affine pieces of the intermediate envelope.
     pieces=[]
     z=F(0)
@@ -183,7 +211,7 @@ def joint_test(entries,allocation,xi,u,i,profile=None,last=None,via=None,cut=Non
     cover(pieces,w3,m3,r3,T,i,2)
 
 
-def cover(pieces,w2,m2,r2,T,i,label):
+def cover(pieces,w2,m2,r2,T,i,label,checks=None):
     def later(x,y):
         return y is not None and (x is None or x[0]*y[1]>y[0]*x[1])
     for end in range(1,len(w2)+1):
@@ -197,7 +225,7 @@ def cover(pieces,w2,m2,r2,T,i,label):
         L = (0,1)
         for j in order+[None]:
             Rgt = None if j is None else (m2[j],r2[j])
-            for x,y,a,b,c in pieces:
+            for x,y,a,b,c in (pieces if checks is None else checks[end]):
                 left = x if later(x,L) else L
                 right = Rgt if later(y,Rgt) else y
                 if later(left,right):
@@ -255,6 +283,7 @@ def continuation(anchors,shares,net,coeff,pd,tag,chi,scale,bonus,shifts):
     cuts=set((R*s)//1 for s in crossings)
     cuts.update(R*j//32 for j in range(225))
     cuts.add(R//128)
+    cuts.add(10*R)
     g=sorted(cuts)
     ref=[]
     j=0
@@ -266,9 +295,9 @@ def continuation(anchors,shares,net,coeff,pd,tag,chi,scale,bonus,shifts):
     # Lower tangent to beta**2 at (k+1/2)/32, or zero.
     psi=[]
     for b in g:
-        k=2*(32*b//R)+1
+        k=min(447,2*(32*b//R)+1)
         psi.append(max(0,128*k*b-k*k*R))
-    # psi=4096*R*tangent. The value at beta=7 agrees with the left piece.
+    # psi=4096*R*tangent. The final tangent continues from seven.
     def bounds(shares,net,coeff,saved,start):
         v=[0]*len(g)
         for t in range(len(shares)-1,-1,-1):
@@ -307,8 +336,9 @@ def continuation(anchors,shares,net,coeff,pd,tag,chi,scale,bonus,shifts):
             start=0
             if j:
                 check(len(shares)==2 and len(shifts)==28,'deferred list')
-                start,price=shifts[j-1]
-                net[start]+=price
+                start=min(k for k,price in shifts[j-1])
+                for k,price in shifts[j-1]:
+                    net[k]+=price
             v=bounds(shares,net,coeff,saved,start)
             if chi>1:
                 prices=net[:24]+[scale*a for a in net[24:]]
@@ -348,11 +378,11 @@ def main():
         if k+1==len(data):
             return cost_units[k]
         return cost_units[k]-(cost_units[k]-cost_units[k+1])*(z-price_units[k])//(price_units[k+1]-price_units[k])
-    check(len(data) == 351, 'table length')
+    check(len(data) == 349, 'table length')
     check(prices[0] > 1 and min(costs) > 0, 'sign')
     check(all(a < b for a,b in zip(prices, prices[1:])), 'price order')
     check(all(a>=b for a,b in zip(costs,costs[1:])), 'cost order')
-    check(B / (ELL + 3) == F(5,86), 'exponent')
+    check(B / (ELL + 3) == F(15,256), 'exponent')
     counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
     worst = F(0)
 
@@ -367,7 +397,7 @@ def main():
 
     for i,row in enumerate(data):
         joint = row.pop()
-        check(joint in (0,1,2,3,4,5) and (i>0 or joint==0),"joint flag")
+        check(joint in (0,1,2,3,4,6) and (i>0 or joint==0),"joint flag")
         lam, rho, m = prices[i], costs[i], row[2]
         check(m in (1,2,3,4,5,6) and (i != 0 or m == 1), ('type', i))
         counts[m] += 1
@@ -398,9 +428,17 @@ def main():
             stop=13+28+m+n+2*(swing or bounce)
         profile = last = None
 
-        deferred = joint == 5
+        gates=None
+        deferred = joint == 6
         if deferred:
-            check(bounce, ('deferred comparison',i))
+            check(bounce, ('fractional comparison',i))
+            entries0=row[-28*23:]
+            row=row[:-28*23]
+            check(len(entries0)==28*23, ('gate length',i))
+            gates=[([0]+entries0[23*j:23*j+23]+[Q]) for j in range(28)]
+            check(all(v==sorted(v) for v in gates), ('second order',i))
+            check(all(all(x>=y for x,y in zip(u,v)) for u,v in
+                      zip(gates,gates[1:])), ('first order',i))
             joint=4
         classes=None
         if joint==4:
@@ -641,19 +679,11 @@ def main():
                 c=D2 if j<52 else D3
                 coeff.append(lam*w/(c*y))
             shifts=None
-            if deferred:
-                T=10**17
-                masses=[(T*w*c)//G for (w,_),c in zip(entries[:28],allocation[:28])]
-                norms=allocation[28:56]
-                check(min(masses)>0 and min(norms)>0,'deferred weights')
-                Umin=lower_prefix(masses[::-1],norms[::-1])
-                check(Umin==sorted(Umin) and len(via)==23,'deferred order')
-                # Activate piece j at the first positive knot where it is
-                # needed, and use the last knot if not yet required.
+            if gates is not None:
                 shifts=[]
-                for j,u0 in enumerate(Umin[:-1]):
-                    knot=bisect_right(via,u0-T//10**9)
-                    shifts.append((23-knot,signal[j]))
+                for u0,vals in zip(signal[:28],gates):
+                    shifts.append([(23-k,u0*F(b-a,Q)) for k,(a,b) in
+                        enumerate(zip(vals,vals[1:])) if b>a])
             continuation(anchors,shares,signal[28:],coeff,seq,i,chi,scale,bonus,shifts)
         else:
             # For these rows the stored p0 is the common terminal mass.
@@ -704,11 +734,11 @@ def main():
 
             if classes:
                 cuts=[(0,2),(2,7),(7,17),(17,None)]
-                joint_test(entries,allocation,xi,u,i,profile,last,via,cuts[0])
+                joint_test(entries,allocation,xi,u,i,profile,last,via,cuts[0],gates)
                 for extra,cut in zip(classes,cuts[1:]):
                     a=allocation if m==1 else allocation[:56]+extra+allocation[104:]
                     end=extra if m==1 else last
-                    joint_test(entries,a,xi,u,i,profile,end,via,cut)
+                    joint_test(entries,a,xi,u,i,profile,end,via,cut,gates)
             else:
                 joint_test(entries,allocation,xi,u,i,profile,last,via)
         start_index = 0

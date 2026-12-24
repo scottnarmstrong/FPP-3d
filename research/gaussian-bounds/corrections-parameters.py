@@ -89,7 +89,7 @@ if __name__ == '__main__':
         gt("upper multiple",D('.15')*L,T)
         gt("median displacement",D('.052')*M,D('.051')*M+D('.01'))
         gt("lower error",D('.59')*D('.051')**2*J/lk,D(b+72))
-        gt("upper error",D('.58')*J*((D('.054')*M-D('1.11'))/(M+2))**2/lk,D(b+72))
+        gt("upper error",D('.58')*J*((D('.054')*M-D('1.11'))/(M+3))**2/lk,D(b+72))
         gt("normal extension",D('.59')*J,D('.58')*J+J.ln()+3)
         gt("overshoot",D('1.08')*J*D('1.039').ln()/lk**2,D(b+72))
         gt("two crossings",D('.04')*D('.59')*J/lk,D(b+140))

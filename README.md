@@ -10,10 +10,10 @@ Private research archive. The [Lean project](lean/README.md) proves a comparison
 
 | Result | Current interval | Verification |
 | --- | --- | --- |
-| [Latest manuscripts](#manuscript-bounds) | $\frac{5}{86}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-3\cdot10^{10}}$ | Conditional on the cited estimates, under review |
+| [Latest manuscripts](#manuscript-bounds) | $\frac{15}{256}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-3\cdot10^{10}}$ | Conditional on the cited estimates, under review |
 | [Lean theorem](lean/Frozen/FluctuationGrowth.lean) | $\frac{50}{1099}<\kappa_-\le\kappa_+<\frac{1}{3}$ | Formal proof with unspecified strict improvements |
 
-Updated 2026-12-24 12:20 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
+Updated 2026-12-24 12:31 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
 
 Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The lower and upper indices $\kappa_-,\kappa_+$ are the supremum of the powers $b$ and the infimum of the powers $d$ for which
 
@@ -26,7 +26,7 @@ Equality would imply convergence of $\log a(n)/\log n$ to their common value.
 
 ### Manuscript bounds
 
-* [Lower bound, Theorem A](research/gaussian-bounds/repeated.pdf#page=1) ([source](research/gaussian-bounds/repeated.tex)). The proof uses the densities on two successive intervals to choose the inputs tested together in Section 5.8. The revised table shortens the first intervals in the three-comparison estimates. The threshold is $5/86\approx 0.05813953$. The [integer verifier](research/gaussian-bounds/check.py) checks all 351 rows of the [coefficient table](research/gaussian-bounds/coefficients.txt). Run `python3 research/gaussian-bounds/check.py` at the repository root.
+* [Lower bound, Theorem A](research/gaussian-bounds/repeated.pdf#page=1) ([source](research/gaussian-bounds/repeated.tex)). In Section 5.8 the first comparison can pass fractions of its payments to several levels of the second comparison. The threshold is $15/256=0.05859375$. The [integer verifier](research/gaussian-bounds/check.py) checks all 349 rows of the [coefficient table](research/gaussian-bounds/coefficients.txt). Run `python3 research/gaussian-bounds/check.py` at the repository root.
 * [Upper bound, Theorem 1](research/gaussian-bounds/corrections.pdf#page=1) ([source](research/gaussian-bounds/corrections.tex)). Section 4 tests a saving relative to the quadratic cost of the same crossing. The proof uses the [Gaussian quantile bound](research/gaussian-bounds/notes/push/lower/equality/quantiles.pdf), the [earlier count](research/gaussian-bounds/lag.pdf) and the [choice of scales for rotation](research/gaussian-bounds/ladder.pdf). The [numerical check](research/gaussian-bounds/corrections-parameters.py) verifies the moment recursions using fractions and evaluates the margins. Without the Gaussian quantile input, [the counting proof](research/gaussian-bounds/refill.pdf) gives a saving of $2^{-10^{96}}$ in [the rotation argument](research/gaussian-bounds/second.pdf). The estimate applies to ratios between arbitrary large distances. It uses the two manuscripts on the upper bound in [the survey](AGENT-PAPERS.md). The [earlier argument](research/gaussian-bounds/upper.pdf#page=1) ([source](research/gaussian-bounds/upper.tex)) gives a smaller saving of $2^{-2^{2^{500}}}$ using the local companion manuscripts.
 
 These proofs are under review. The integer check covers the numerical inequalities in the lower bound. Both arguments rely on results in the cited manuscripts.
