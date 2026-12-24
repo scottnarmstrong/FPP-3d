@@ -13,7 +13,7 @@ Private research archive. The [Lean project](lean/README.md) proves a comparison
 | [Latest manuscripts](#manuscript-bounds) | $\frac{7}{118}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-10^9}$ | Conditional on the cited estimates, under review |
 | [Lean theorem](lean/Frozen/FluctuationGrowth.lean) | $\frac{50}{1099}<\kappa_-\le\kappa_+<\frac{1}{3}$ | Formal proof with unspecified strict improvements |
 
-Updated 2026-12-24 16:08 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
+Updated 2026-12-24 16:16 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
 
 Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The lower and upper indices $\kappa_-,\kappa_+$ are the supremum of the powers $b$ and the infimum of the powers $d$ for which
 
@@ -56,6 +56,8 @@ The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\ma
 ### Does the exponent exist?
 
 **The comparison of the two extremal laws remains open.** [Distinguishing two destinations](research/gaussian-bounds/destination.pdf) gives the optimal probability of identifying which trip was favored from one noisy observation. The success curve in [the guide](research/gaussian-bounds/existence.md#distinguishing-two-destinations) applies even to arbitrarily long trips. Its transition location detects each index.
+
+[Mean agreement at one noise level](research/gaussian-bounds/longmean.pdf) gives the leading logarithm of the probability of exact agreement for every sufficiently long trip above the threshold. This probability includes the average over the observation. Section 9 recovers each index from it.
 
 [The whole trip at fixed noise](research/gaussian-bounds/through.pdf) gives a test using pairs of paths from one observation. Count exact matches at random times as the trip duration grows. The threshold in Section 5 detects each index under the directed limit assumptions. Comparing the thresholds remains open.
 

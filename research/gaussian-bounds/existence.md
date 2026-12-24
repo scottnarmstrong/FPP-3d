@@ -2,6 +2,18 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Mean agreement for arbitrarily long trips
+
+[Localizing a path from outside an interval](longmean.pdf) ([source](longmean.tex)) fixes one noise level $b$ and uses an ordinary observation of the whole trip. Given that observation, sample two hidden fields independently with a fast trip favored in each by tilt one. Let $R$ be the probability of exact agreement at a uniform time, including the average over the observed field. For $L_b=4\pi/Q_D(2b)$ and each fixed $\eta>0$ the result is
+
+$$
+ -\log R=(1+o(1))L_b\qquad (b\to\infty,\ \log T\ge(1+\eta)L_b).
+$$
+
+There is no upper restriction on $T$. Sections 2–5 bound the effect of replacing a piece of the observation using the probability that the paths agree there. The critical estimate in Section 3 locates the optimizer at the two ends of a short time interval using the actual field outside it. A test with prescribed Gaussian densities then gives the lower bound on $R$.
+
+Taking $T=\lceil\exp(b^3)\rceil$ recovers $3\kappa_\pm/(1-2\kappa_\pm)$ as the power of $-\log R$ at each stationary extremal law. Equality of those two powers remains open.
+
 ## Distinguishing two destinations
 
 [Distinguishing two destinations](destination.pdf) ([source](destination.tex)) uses one fair coin. Given the coin, tilt the field by the exponential of minus the cost of the trip to the chosen destination. Observe a noisy copy of the field at level $b$ and guess the coin.
