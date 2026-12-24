@@ -2,6 +2,12 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## A conditional Brownian limit
+
+[A fast path given one noisy observation](given.pdf) ([source](given.tex)) gives a functional central limit theorem below the contact threshold, where $\limsup a^3 Q_D(2b)\log T/(4\pi)<1$. Observe the entire noisy field, and draw a field given this observation with density proportional to $\exp(-aZ_T)$ for a point trip. The conditional law of the position divided by $\sqrt T$ tends to a planar Brownian bridge of variance rate $1/a$. Jointly, the centered accumulated cost divided by $\sqrt T$ tends to independent Brownian motion of variance rate $p''_D(a)$. The likelihood of the observation can still have a nonconstant lognormal limit.
+
+Section 2 controls the effect of the observed middle even with arbitrary compact endpoint prices. Section 4 permits different small changes of tilt on successive parts of one trip. Section 7 uses the limit to locate the last point where an ordinary ray follows the fast path. Comparing the thresholds across the two extremal laws remains open.
+
 ## Whole trip at one fixed noise level
 
 [Agreement after observing the whole trip](through.pdf) ([source](through.tex)) treats a prescribed destination and one ordinary field. At noise level $b$, draw two paths independently given the observation of the full field, biasing toward fast trips. Write $B$ for their conditional mean duration of exact agreement and $\tau=Q_D(2b)\log T/(4\pi)$ at tilt one.

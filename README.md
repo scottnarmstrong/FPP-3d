@@ -13,7 +13,7 @@ Private research archive. The [Lean project](lean/README.md) proves a comparison
 | [Latest manuscripts](#manuscript-bounds) | $\frac{15}{253}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-10^9}$ | Conditional on the cited estimates, under review |
 | [Lean theorem](lean/Frozen/FluctuationGrowth.lean) | $\frac{50}{1099}<\kappa_-\le\kappa_+<\frac{1}{3}$ | Formal proof with unspecified strict improvements |
 
-Updated 2026-12-24 15:10 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
+Updated 2026-12-24 15:29 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
 
 Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The lower and upper indices $\kappa_-,\kappa_+$ are the supremum of the powers $b$ and the infimum of the powers $d$ for which
 
@@ -56,6 +56,8 @@ The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\ma
 ### Does the exponent exist?
 
 **The comparison of the two extremal laws remains open.** [The whole trip at fixed noise](research/gaussian-bounds/through.pdf) gives a new test using pairs of paths from one observation. Count exact matches at random times as the trip duration grows. The threshold in Section 5 detects each index under the directed limit assumptions. Comparing the thresholds remains open.
+
+[The conditional path limit](research/gaussian-bounds/given.pdf) shows that below the contact threshold a fast point trip still has a Brownian bridge limit after we observe the whole noisy field. The centered accumulated cost converges jointly to an independent Brownian motion.
 
 [Predicting arrivals](research/gaussian-bounds/reveal.pdf) gives a test at a fixed noise level. At each cut, predict the weight reaching each unit square from past observations. The probability that two independent draws pick the same square detects the exponent. The test works for either a free or a prescribed destination.
 

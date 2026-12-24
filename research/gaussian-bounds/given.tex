@@ -1,0 +1,630 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\shorttitle}{A fast path given one noisy observation}
+\input{style}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\TV}{\mathrm{TV}}
+\begin{document}
+\begin{center}
+  {\Large A fast path given one noisy observation\par}
+\end{center}
+
+\newcommand{\HH}{\mathsf H}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\mP}{\mathsf P}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\starpt}{\delta_0}
+\begin{abstract}
+We condition a fast point trip on one noisy observation of the
+whole medium. Below the contact threshold, the conditional law
+of its position and accumulated cost converges to a Brownian
+bridge and an independent Brownian motion. The likelihood of the
+observation can still have a nonconstant limit. The proof uses
+a comparison for finite maxima with arbitrary endpoint prices.
+It permits different perturbations of the tilt on the successive
+pieces of a trip. All assertions use the directed limit estimates
+specified here.
+\end{abstract}
+
+\section{The conditional law}
+
+Fix a directed limit $D$ in axial standard deviation units.
+We use the hypotheses and results of
+\href{branch.pdf}{\emph{Where rays leave a fast path}} (Rays and trips),
+\href{through.pdf}{\emph{Agreement after observing the whole trip}} (Whole trip)
+and
+\href{notes/push/lower/equality/polymer.pdf}{\emph{From a tilted
+geodesic to a Gaussian polymer}} (Polymer).
+In particular we use \emph{Wedges}, version~1, for cell and
+profile estimates, the independent time layers, affine frame
+invariance and the graph derivative of
+\href{notes/push/modes/calculus.md}{\emph{Calculus}}.
+The application to first-passage percolation in three
+dimensions is conditional on these inputs.
+
+Write $Z_T=G_{0,T}(0,0)$ for the cost in a field $G$ of
+law $D$, and
+\[
+           p(a)=\lim_{T\to\infty}T^{-1}\log\E e^{-a Z_T}.
+\]
+Fix $a>0$. Draw an ordinary observation $F$ of law $D$.
+Given $F$, draw $G$ by the mass semigroup $P_b$ from $F$
+with additional density
+\begin{equation}\label{posterior}
+            \frac{e^{-a Z_T(G)}}{P_b(e^{-a Z_T})(F)} .
+\end{equation}
+Use $\br{\cdot}$ for this conditional expectation.
+Let $X$ be the optimal trip in $G$ from zero to zero in
+time $T$, and $A(t)=G_{0,t}(0,X(t))$ for $t>0$, $A(0)=0$.
+Put
+\begin{equation}\label{pair}
+ Y_T(s)=\left(\frac{A(Ts)+p'(a)Ts}{\sqrt T},
+                      \frac{X(Ts)}{\sqrt T}\right),\qquad 0\le s\le1.
+\end{equation}
+With $Q_D$ the integrated midpoint agreement area of
+\href{interior.pdf}{\emph{White noise in the interior}}, assume
+\begin{equation}\label{range}
+ T\to\infty \text{ through integers},\qquad b\to\infty,
+       \qquad \limsup\frac{a^3 Q_D(2b)\log T}{4\pi}<1.
+\end{equation}
+
+\begin{theorem}\label{clt}
+Under~\eqref{range} the conditional laws of $Y_T$ given $F$
+converge in probability, for weak convergence in the uniform
+topology, to the law of
+\begin{equation}\label{limit}
+          Y(s)=\left(\sqrt{p''(a)}B_0(s),
+                        \frac{B(s)-sB(1)}{\sqrt a}\right) .
+\end{equation}
+Here $B_0$ and $B$ are independent standard Brownian motions
+in dimensions one and two. The convergence also holds in
+probability for the real moment generating function at any
+fixed list of times and arguments.
+\end{theorem}
+
+Write $W=P_b e^{-aZ_T}/\E e^{-aZ_T}$. The theorem also holds
+when the observation has density $W$. Indeed by Polymer,
+Theorem~A, $W$ is bounded in second norm and bounded away
+from zero in probability, using subsequences on which the
+ratio in~\eqref{range} converges. Thus the two observation
+laws give the same convergence in probability. With this
+change of law the marginal of $G$ is the usual fast tilt
+$e^{-aZ_T}/\E e^{-aZ_T}$. Under that marginal the convergence
+in law in~\eqref{pair} is Theorem~1 of Rays and trips.
+
+In particular any fixed number of independent draws
+given $F$ have independent limiting processes. These
+limits are jointly independent of any converging statistic
+of $F$, by testing with bounded continuous functions.
+For example if the ratio in~\eqref{range} tends to
+$\tau\in(0,1)$, the ordinary observation has
+\[
+              \log W\Longrightarrow
+                   N\big(\log(1-\tau),-2\log(1-\tau)\big)
+\]
+by Polymer. Thus the nontrivial fluctuations of the
+likelihood persist in this joint limit.
+
+\section{Removing observations in the middle}
+
+For a tilt $d$ in a compact subinterval of $(0,\infty)$ put
+\[
+             K_l^d(x,y)=\exp(-dG_{0,l}(x,y)-l p(d)).
+\]
+We also use this notation for a translated time interval.
+Composition of kernels takes a supremum of products at
+the junction. Let $u,v$ be nonnegative upper semicontinuous
+weights with compact support and write
+\[
+ K_l^d u(y)=\sup_x u(x)K_l^d(x,y),\qquad
+       J_l^d(u,v)=\sup_{x,y}u(x)K_l^d(x,y)v(y).
+\]
+The two uses of $K_l^d$ are distinguished by their arguments.
+For unit cells $C_i=i+[-1/2,1/2]^2$, $i\in\Z^2$, put
+\[
+ u_i=\sup_{C_i}|u|,\qquad
+       \HH(u)=\sum_i u_i,\qquad \BB(u)=\Big(\sum_i\sqrt{u_i}\Big)^2.
+\]
+We allow noncompact nonnegative weights of finite $\BB$
+by truncation. We use throughout the estimate of
+\emph{Wedges}, Section~2,
+\begin{equation}\label{cells}
+ \E\sup_{C_i\times C_j}K_l^d
+        \le \frac C l e^{-c|i-j|^2/l}, \qquad l\ge1 .
+\end{equation}
+In particular $\E J_l^d(u,v)\le C\HH(u)\HH(v)/l$.
+
+Let $l$ be an integer tending to infinity with $b$ as in
+\eqref{range} with $l$ in place of $T$, and let $d\to a$.
+Put $r=\lfloor l/\log l\rfloor$. Use $\cF_{\rm e}$ and
+$\cG_{\rm e}$ for the restrictions of the two fields to
+the first and last $r$ units of the interval of length $l$.
+Here and until Section~5 we use the ordinary joint law
+of $F,G$ before~\eqref{posterior}.
+
+\begin{lemma}\label{ends}
+For $u,v$ bounded by one on a fixed compact set and zero
+off it,
+\[
+ l\,\big\|P_b J_l^d(u,v)
+       -\E[P_b J_l^d(u,v)\mid\cF_{\rm e}]\big\|_1\longrightarrow0
+\]
+uniformly over the weights.
+\end{lemma}
+
+\begin{proof}
+First take two point weights at zero. In this case the
+claim holds in second norm. Indeed
+$l\,\E K_l^d(0,0)$ is bounded by \eqref{cells}.
+Use the approximation of Polymer, Theorem~B and Sections~2--4,
+along subsequences with converging ratio in~\eqref{range}.
+The normalized conditional weight can be approximated in
+second norm, to arbitrary fixed accuracy, by polynomials in
+the observed Gaussian arrays at times within $l^{1-\eta}$
+of the two ends for some fixed $\eta>0$. More precisely
+the times in the finite polynomials obey the bound
+$l^{1-\eta}+k l^{1-1/m}$ with $k,m$ fixed and $\eta<1/m$.
+This fits inside the two lengths $r$, including the unit
+layers used in constructing the arrays.
+
+The coupling in that proof is local in time. The arrays
+on the end layers and the observed field there are jointly
+independent of the observed restriction to the middle.
+Indeed the initial field, Gaussian steps, resampling and
+additional independent variables for the covariance
+adjustment there use only the indicated layers. The
+assertion first holds on finite lists, which suffice by
+second norm approximation. Consequently projection of
+each such polynomial onto $F$ is $\cF_{\rm e}$-measurable.
+Projection is contractive, proving the point case.
+The same reasoning applies to every prescribed pair of
+endpoints by shear and the kinetic factor, which is at most
+one.
+
+For a fixed finite list of point pairs let $L_i$ denote
+their weights $K_l^d$ multiplied by constants in $[0,1]$.
+Take $J=\max_i L_i$ and $S=\sum_i L_i$. Then
+\begin{equation}\label{order}
+ \E\Var(P_b J\mid\cF_{\rm e})
+           \le \E\Var(P_b S\mid\cF_{\rm e}).
+\end{equation}
+To see this use the semigroup on the middle alone, keeping
+the two ends fixed. In the graph coordinates with increasing
+cost orientation the derivatives of $J$ and $S-J$ are
+nonpositive pointwise. For the maximum one can use smooth
+approximations whose coordinate derivatives lie in $[0,1]$.
+The signs persist under $P_b$ by the derivative formula
+of Calculus, which averages the graph derivatives in common
+coordinates. The conditional covariance of $P_b J$ and
+$P_b(S-J)$ is therefore nonnegative after expectation.
+Indeed, writing $Q_s$ for the middle semigroup, it is
+\[
+  2\int_0^\infty \E
+       \big\langle \nabla_{\rm mid} Q_s P_b J,\,
+                    \nabla_{\rm mid} Q_s P_b(S-J)\big\rangle\dd s.
+\]
+This follows by differentiating the inner product in
+second norm and using mixing of the mass semigroup on
+finite intervals, the same input as in
+\href{notes/push/lower/equality/momentrates.pdf}{\emph{Powers
+of a conditional fast weight}}, Section~4. At each fixed
+$l$ the needed norms are finite by exponential moments and
+the graph norm $\sqrt l$ of the cost derivative. Smooth
+approximation passes in second norm in \eqref{order}.
+The right side tends to zero after multiplication by $l^2$
+by the point estimate and the triangle inequality.
+
+For compact sets we use
+\begin{equation}\label{mod}
+ \lim_{\delta\downarrow0}\sup_{l\ge3,\ d}
+       l\,\E\sup_{\substack{(x,y),(x',y')\text{ in the fixed box}\\
+                              |x-x'|+|y-y'|\le\delta}}
+       |K_l^d(x,y)-K_l^d(x',y')|=0 .
+\end{equation}
+Split off the two outer unit layers. For intermediate
+cells $C_i,C_j$ bound the middle factor by its supremum.
+After multiplying by $l$, its expectation is bounded by
+\eqref{cells}. On the two outer layers use the modulus on
+one factor times the supremum of the other, in both
+orders. Their expected bounds are summable over $i,j$
+by independence and~\eqref{cells}. On finite boxes each
+expected modulus tends uniformly to zero by continuity
+and the unit cell estimates at the extremes of the
+compact tilt range. This proves~\eqref{mod}.
+Partition the two endpoint sets into cells of mesh
+$\delta$, using the supremum of each input weight on
+each mesh cell and evaluating $K_l^d$ at fixed mesh
+representatives. The first norm error times $l$ tends
+uniformly to zero by \eqref{mod}. Apply the finite
+maximum estimate and then refine the mesh.
+\end{proof}
+
+\section{A comparison with two random ends}
+
+We show that for $d=a+O(l^{-1/2})$, and the compact
+weights of Lemma~\ref{ends},
+\begin{equation}\label{ordinary}
+        l\,\big\|\E[J_l^d(u,v)-J_l^a(u,v)\mid
+                    \cG_{\rm e}]\big\|_1\longrightarrow0
+\end{equation}
+uniformly. Here conditioning keeps the two actual end
+pieces of $G$. No observation is needed in this step.
+
+\paragraph{Integration over the translation.}
+Suppress $d$ when it stays the same on an interval and put
+\[
+  F_s(U)=\E\int K_s U(y)\dd y,\qquad
+  I(U,V)=\int\sup_z U(z)V(z-y)\dd y .
+\]
+Thus $I(U,V)\le 4\HH(U)\HH(V)$ by covering with cells, since
+the difference of two cells has area four. Similarly the
+change in the first entry costs at most
+$4\HH(U-U')\HH(V)$.
+For $s\ge1$ put
+\[
+        L_s(U,V)=\int\E J_s(U,V(\cdot-y))\dd y
+                        =\E I(K_s U,V).
+\]
+We claim for continuous profiles of finite $\BB$,
+\begin{align}
+ \left| L_s(U,V)
+           -\frac{F_{s+1}(U)F_s(V)}{F_{s+1}(\starpt)}\right|
+       \le C e^{-cs}\big(\BB(U)+\HH(U)\big)\HH(V).
+                                                        \label{averaged}
+\end{align}
+Here $\starpt$ is the unit weight on the point zero.
+Indeed the identity $L_s(\starpt,V)=F_s(V)$ follows
+from stationarity and reversal of time. For fixed $V$
+test the normalized output profile $w$ by
+$I(w,V)/F_1(w)$. This test is invariant under integer
+translations, bounded and Lipschitz in the cell norm
+with bounds $C\HH(V)$ by~\eqref{cells} and the uniform
+lower bound on $F_1$ for $\HH(w)=1$ in \emph{Wedges}.
+Its value at the exceptional point input may be set
+separately. The contraction of \emph{Wedges}, Section~4,
+in the form of the one-profile estimate of
+\href{tilted.pdf}{\emph{Local observations on fast trips}},
+gives
+\[
+ \left|\frac{L_s(U,V)}{F_{s+1}(U)}
+          -\frac{L_s(\starpt,V)}{F_{s+1}(\starpt)}\right|
+   \le C e^{-cs}\HH(V)\sqrt{1+\BB(U)/\HH(U)}
+\]
+for nonzero $U$. In that estimate the weight $F_1(K_s U)$
+cancels the denominator of the test after using homogeneity,
+leaving $I(K_s U,V)$ in the expectation. Multiplying by $F_{s+1}(U)\le C\HH(U)$
+proves~\eqref{averaged}, including zero by inspection.
+The estimates are uniform for the compact range of tilts.
+We also use, for $s\ge q\ge1$,
+\begin{equation}\label{short}
+ |F_s(U)-F_q(U)|\le C e^{-cq}(\HH(U)+\BB(U)),\qquad
+ F_s(\starpt)\longrightarrow c_d>0
+\end{equation}
+from the same contraction and the point asymptotic of
+\emph{Wedges}. The convergence at the point is uniform
+and $c_d$ is continuous. Equivalently use the ratio
+estimate in Section~2 of Rays and trips and the point
+asymptotic.
+
+\paragraph{Returning to zero translation.}
+If $U,V$ are supported in the disk of radius $R=o(\sqrt s)$,
+then
+\begin{equation}\label{invert}
+ \left|s\,\E J_s(U,V)-\frac d{2\pi}L_s(U,V)\right|
+                       \le o(1)\HH(U)\HH(V).
+\end{equation}
+Indeed moving the last profile by $y$ multiplies the
+individual kernels in a common frame by
+$\exp(-d|y|^2/(2s)-d\,y\cdot(z-x)/s)$ for initial point
+$x$ and unshifted final point $z$. Bound the additional
+linear term in the exponent by $\pm2dR|y|/s$ and
+integrate. The two factors after integration are
+$(2\pi s/d)(1+o(1))$. Use~\eqref{cells} for the error.
+
+\paragraph{The end layers.}
+Let $U_d=K_r^d u$ in the first piece and let $V_d$
+be the reversed output from $v$ in the last piece.
+They are independent. Uniformly for the compact inputs
+under consideration,
+\begin{equation}\label{mom}
+ \E[\BB(U_d)+\BB(V_d)]\le C,\qquad
+ \E\HH(U_d\ind_{\{|x|>R\}})+
+ \E\HH(V_d\ind_{\{|x|>R\}})=o(1)
+\end{equation}
+for $R=(rl)^{1/4}$. The first bound follows from the
+profile estimate of \emph{Wedges}, Section~3, or by
+majorizing the inputs by fixed continuous weights of
+compact support. The second follows from~\eqref{cells}.
+In \eqref{invert} with $s=l-2r$, remove these tails
+and restore them at first norm cost $o(1)$ on both sides,
+using~\eqref{cells}, the bound on $I$, independence
+and $\E\HH(K_s U)\le C\HH(U)$. By \eqref{averaged},
+in first norm we have
+\begin{equation}\label{middle}
+ l\,\E[J_l^d(u,v)\mid\cG_{\rm e}]
+       =\frac{d}{2\pi F_{s+1}^d(\starpt)}
+                F_{s+1}^d(U_d)F_s^d(V_d)+o(1).
+\end{equation}
+Here we restore the tilt superscript. We used $l/s\to1$.
+
+For either factor with a random input, replace the long
+duration by a fixed $q\ge1$ using~\eqref{short} at first
+norm cost $C e^{-cq}$. For fixed $q$ we have
+\[
+                \E|F_q^d(U_d)-F_q^a(U_a)|\longrightarrow0.
+\]
+To see this use a common last piece of duration $q$ and
+the definition of $F_q$. Composition gives total duration
+$h=r+q$. For every pair of endpoints and $|d-a|\sqrt h$
+sufficiently small,
+\[
+ |K_h^d-K_h^a|\le C |d-a|\sqrt h\,
+                          (K_h^{a-h^{-1/2}}+K_h^{a+h^{-1/2}}).
+\]
+Indeed use the mean value theorem in $d$, absorbing
+$|G_{0,h}(x,y)+hp'(a)|/\sqrt h$ by the two exponentials,
+and use boundedness of $p''$ near $a$. Taking suprema
+against $u$ and integrating uses just~\eqref{cells}.
+Now $h=o(l)$, proving the assertion. The same applies
+at the other end. Independence controls the products,
+so taking $q$ large in~\eqref{middle} proves~\eqref{ordinary}.
+
+\section{Tilting the successive pieces separately}
+
+\begin{lemma}\label{pieces}
+Fix a finite partition of $[0,T]$ into integer durations
+$l_i$ with $l_i/T$ converging to positive constants.
+Let $d_i=a+O(T^{-1/2})$. Put
+\[
+        U_T=\sup_{x_1,\ldots,x_{k-1}}
+                 \prod_{i=1}^k K_{l_i}^{d_i}(x_{i-1},x_i),
+             \qquad x_0=x_k=0 ,
+\]
+using successive pieces of $G$. Then under~\eqref{range}
+\begin{equation}\label{inhom}
+               T\,\big\|P_b(U_T-K_T^a(0,0))\big\|_1\to0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{ends} and \eqref{ordinary}, for the bounded
+compact weights there,
+\begin{equation}\label{local}
+     l\,\big\|P_b(J_l^d(u,v)-J_l^a(u,v))\big\|_1\to0.
+\end{equation}
+Indeed conditional expectation given $\cF_{\rm e}$
+averages the conditional expectation given $\cG_{\rm e}$
+by independence on disjoint intervals. We can place the
+two fixed boxes at arbitrary centers and still have uniform
+convergence in~\eqref{local}. For separation at most
+$M\sqrt l$ translate the first center to zero and use a
+common affine frame to put the second there as well.
+The constant factor $\exp(-d|\Delta|^2/(2l))$, with
+$\Delta$ the displacement of the centers, changes by
+$o(1)$ between the tilts. The linear factors on the two
+boxes are $1+o(1)$ for fixed $M$, at cost $o(1)$ by
+\eqref{cells} after the indicated multiplication.
+Affine invariance holds jointly for the observed and
+hidden fields. For larger separations use the bound
+$C\exp(-cM^2)$ from~\eqref{cells} and let $M$ grow.
+
+Change one tilt at a time in~\eqref{inhom}. Given the
+actual exterior fields, the two weights $u,v$ in the
+changed piece are incoming profiles obtained by
+composition of the other pieces, reversed on the right.
+An empty side uses $\starpt$. The profiles are independent
+and
+\begin{equation}\label{tail}
+ \E\BB(u)\le C,\qquad
+ \E\sum_{|i-j|>R}\sqrt{u_i u_j}\le C e^{-cR}
+\end{equation}
+with the same estimates for $v$. The first holds by
+iteration of the bound
+$\E\BB(K_l^d u)\le C\HH(u)+C e^{-cl}\BB(u)$
+of \emph{Wedges}. For the second let $u^0$ be the
+profile using $a$ on all pieces and $u^2$ the profile
+using $2d_i-a$ on each. Then
+\[
+                u_i\le C\sqrt{u_i^0 u_i^2}.
+\]
+This follows by applying the geometric mean to each
+trial and using $\sum_i l_i(d_i-a)^2=O(1)$ for the
+pressure factors. Cauchy--Schwarz in the sum and
+expectation now gives the second part of~\eqref{tail}
+by the first part for $u^2$ and the exponentially
+weighted two-site estimate for $u^0$ used in Section~2
+of Rays and trips.
+
+Center a box at a largest cell of each profile and keep
+the cells at distance at most $R$ from that center.
+The expected discarded $\HH$ norm tends to zero uniformly
+by~\eqref{tail}, since $u_i\le\sqrt{u_i u_j}$ for a
+largest cell $j$. For closed cells one may keep an extra
+layer of cells at the boundary. The first norm error in
+\eqref{inhom} tends to zero with $R$ by~\eqref{cells}
+and independence, since $T/l$ is bounded.
+On the truncated profiles, divide by the two original
+$\HH$ norms. Apply~\eqref{local} on the changed piece,
+using its uniformity over centers and bounded weights.
+The two removed factors have bounded expected product.
+Averaging the exterior under the remaining part of $P_b$
+is contractive in first norm. This proves~\eqref{inhom}.
+\end{proof}
+
+\section{Shifts of the observed field}
+
+Let $h$ be a continuous polygonal path with $h(0)=h(T)=0$
+and vertices at the partition times of Lemma~\ref{pieces}.
+Assume $|\dot h|\le C/\sqrt T$. Write $S_h$ for the
+change of frame subtracting $h$ from positions, acting
+on all fields. It acts by affine invariance on each
+piece with the corresponding kinetic correction.
+As in Whole trip, Section~2, it is measure preserving
+and commutes with the observation coupling. We claim
+\begin{equation}\label{shift}
+                        \|W(S_h F)-W(F)\|_1\to0 .
+\end{equation}
+
+Take $r=\lfloor T/\log T\rfloor$ and let $\tilde h$ agree
+with $h$ on the first and last $r$ units and interpolate
+linearly between. By Lemma~\ref{ends} with point inputs
+and $T\E K_T^a(0,0)$ bounded below, $W$ differs by $o(1)$
+in first norm from a function of the two ends of $F$.
+So the two shifted weights for $h,\tilde h$ differ by
+$o(1)$ in first norm. For $\tilde h$, testing the original
+optimum in the shifted field gives
+\begin{equation}\label{trial}
+  \frac{\exp(-a Z_T(S_{\tilde h}G))}{\exp(-a Z_T(G))}
+    \ge\exp\left(a\int\dot{\tilde h}\cdot\dd X
+                         -\frac a2\int|\dot{\tilde h}|^2\dd t\right).
+\end{equation}
+The first integral denotes the sum of velocities times
+increments on the three pieces. Its absolute value is
+at most $C(|X(r)|+|X(T-r)|)/\sqrt T$, tending to zero
+in probability under the usual fast tilt by the continuous
+bridge limit. The second integral is $O(r/T)$.
+The ratio on the left has mean one under that tilt, so
+the first norm of its difference from one is twice the
+mean of the negative part of that difference. This tends
+to zero by~\eqref{trial}. Averaging by $P_b$ proves
+\eqref{shift}.
+
+\section{Conditional moments and the path law}
+
+\begin{proof}[Proof of Theorem~\ref{clt}]
+Use a partition as in Lemma~\ref{pieces}, with
+$l_i/T\to\rho_i>0$. Write $\Delta_i$ for the increments
+on the pieces. Fix $\theta_i\in\R$ and $\lambda_i\in\R^2$
+and put
+\[
+ V_T=\frac1{\sqrt T}\sum_i
+      \big\{\theta_i(\Delta_i A+p'(a)l_i)
+                          +\lambda_i\cdot\Delta_i X\big\},
+ \qquad d_i=a-\frac{\theta_i}{\sqrt T}.
+\]
+Define
+\[
+ \bar\lambda_T=\frac{\sum_i l_i\lambda_i/d_i}{\sum_i l_i/d_i},
+ \qquad v_i=\frac{\lambda_i-\bar\lambda_T}{d_i\sqrt T},
+ \qquad \dot h=v_i\text{ on piece }i,\qquad h(0)=0.
+\]
+Then $h(T)=0$ and the shift satisfies Section~5.
+Using the old path as a trial in $U_T(S_h G)$, with the
+$d_i$ just chosen, gives
+\begin{align}
+ K_T^a(0,0)\exp V_T
+       &\le e^{C_T} U_T(S_h G),\label{major}\\
+ C_T&=\sum_i l_i\left(p(d_i)-p(a)+\theta_i p'(a)/\sqrt T
+                     +d_i|v_i|^2/2\right).\notag
+\end{align}
+Indeed the linear kinetic terms are
+$d_i v_i\cdot\Delta_i X$ and the common subtraction
+in the numerator of $v_i$ sums to zero.
+Analyticity gives
+\[
+ C_T\to C_*=
+      \tfrac12 p''(a)\sum_i \rho_i\theta_i^2
+   +\frac1{2a}\left(\sum_i\rho_i|\lambda_i|^2
+                               -\Big|\sum_i\rho_i\lambda_i\Big|^2\right).
+\]
+This is the log moment of the corresponding Gaussian
+increments in~\eqref{limit}.
+
+The expectation of the right side of~\eqref{major} divided
+by $\E K_T^a(0,0)$ stays bounded. In fact for the same
+estimate on arbitrary real durations with $l_i/T\to\rho_i$
+use only $\E U_T\le C/T$. This follows by conditioning
+outside one piece, using~\eqref{cells} on that piece and
+iterating $\E\HH(K_l^d u)\le C\HH(u)$ on both sides.
+Since the same holds at doubled arguments, $\exp V_T$
+is uniformly integrable under the usual fast tilt. Rays
+and trips thus gives convergence of its mean to $e^{C_*}$.
+
+Apply $P_b$ to~\eqref{major} and divide by $\E K_T^a(0,0)$.
+The left side becomes $W\br{e^{V_T}}$. By Lemma~\ref{pieces},
+the lower bound on $T\E K_T^a(0,0)$ and~\eqref{shift},
+the right side equals $e^{C_*}W+o(1)$ in first norm.
+The expectations of both sides tend to $e^{C_*}$, so
+the nonnegative difference tends to zero in first norm.
+Therefore
+\begin{equation}\label{weighted}
+                 \E\big[W\,|\br{e^{V_T}}-e^{C_*}|\big]\to0 .
+\end{equation}
+This holds also at fixed real fractions of the duration.
+Indeed move the cuts to the nearest integers. Under the
+ordinary fast tilt the exponents change by $o(1)$ in
+probability by tightness in the uniform topology. The
+uniform integrability just proved for real and rounded
+durations gives the required first norm comparison.
+
+Under the observation weighted by $W$, \eqref{weighted}
+implies convergence in probability of the conditional
+finite dimensional laws. For example, take subsequences
+with simultaneous convergence at rational arguments.
+The exponential bounds at the vertices of each rational
+box imply tightness and convergence of moments on smaller
+boxes, identifying every limit. For the path statement,
+approximate any bounded Lipschitz test by evaluating it
+on the polygonal interpolation on a fixed fine mesh.
+The mean conditional error under $W$ is the usual fast
+tilt error, arbitrarily small for large $T$ by the
+continuous limit. The limit has the same approximation
+property. This gives convergence in probability on a
+countable convergence-determining list, hence for weak
+convergence. Return to the ordinary observation by the
+observation law comparison in Section~1.
+\end{proof}
+
+\section{How far a ray follows the trip}
+
+The convergence also describes ordinary rays in the hidden
+field. Continue the experiment past $T$ with the ordinary
+joint law, independently of the earlier fields. For a
+velocity $v$ let $\ell_T(v)$ be the last time through $T$
+at which the ray from zero of velocity $v$ agrees with
+the tilted path $X$. Choose a unit vector $e$ and a
+sequence with
+\[
+ u=\sqrt{2p'(a)},\qquad v_T\to ue,\qquad
+          \sqrt T\big(|v_T|^2/2-p'(a)\big)\to c .
+\]
+Then, jointly with~\eqref{pair}, the conditional law of
+$\ell_T(v_T)/T$ tends in probability to that of
+\[
+ \operatorname*{arg\,min}_{0\le s\le1}
+      \left(\sqrt{p''(a)} B_0(s)
+                -\frac{u}{\sqrt a}\, e\cdot(B(s)-sB(1))+cs\right).
+\]
+The Brownian motions here are those of~\eqref{limit}, and
+one may take any finite list of these velocities, directions
+and offsets in the same experiment.
+
+In fact by the comparison in Section~4 of Rays and trips,
+under the usual fast tilt $\ell_T(v_T)$ minimizes
+\[
+              A(t)-v_T\cdot X(t)+t|v_T|^2/2
+\]
+up to $o_{\PP}(\sqrt T)$. Consequently the conditional
+probability of an error larger than any fixed positive
+multiple of $\sqrt T$ tends to zero in probability,
+first under $W$ and then under the ordinary observation.
+The normalized functions converge conditionally in the
+uniform topology by Theorem~\ref{clt}. Each limit has a
+unique minimizer almost surely, as in Rays and trips.
+Applying compactness of $[0,1]$ to approximate minimizers
+gives the assertion.
+
+The Brownian law is thus visible even after conditioning
+on a whole field, throughout~\eqref{range}. The dependence
+of the range itself on $Q_D$ still requires a comparison
+between the extremal directed laws.
+\end{document}
