@@ -2,6 +2,19 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Uniform recovery from one field
+
+[Uniform agreement over lists of long trips](strongtail.pdf) ([source](strongtail.tex)) sharpens the probability estimate below to $\exp(-\exp(cL_b))$. The argument uses a determinant bound on the conditional covariance of many path displacements. Only a few directions can have very large variance. Recording those directions once suffices to test a whole family of paths.
+
+Consequently, in one ordinary observation almost surely, at tilt one,
+
+$$
+ \frac{-\log R(F)}{L_b}\longrightarrow1
+ \quad\text{uniformly for }(1+\eta)L_b\le\log T\le b^p
+$$
+
+for any fixed $p,\eta>0$ along integer noise levels and integer durations. We may include integer start times and endpoints bounded in norm by $\exp(b^p)$. One can choose the trip from this list after seeing the field. This gives the limit for each extremal law below with $\log b$ in the denominator, even uniformly for $b^3\le\log T\le b^{10}$. To prove existence we still need to compare the two laws.
+
 ## Sharp agreement in a single observation
 
 [Agreement in one observation on an arbitrarily long trip](ordinary.pdf) ([source](ordinary.tex)) gives the leading logarithm of agreement conditional on one observed field $F$. For a point trip of duration $T$, draw two hidden fields independently given $F$ at noise level $b$, favoring a fast trip in each. Let $R(F)$ be the conditional probability of exact agreement at a uniform time. At tilt one put $L_b=4\pi/Q_D(2b)$. For any fixed $\eta,\epsilon>0$, some $\xi>0$ works uniformly for large $b$ and $\log T\ge(1+\eta)L_b$ in
