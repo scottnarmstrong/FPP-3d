@@ -12,7 +12,7 @@ G = 10**14   # denominator of stored prices and coefficients
 P = 24       # number of comparison slopes
 R = 10**16   # denominator used in rounding costs
 B = F(3, 4)
-ELL = F(141,14)
+ELL = F(10,1)
 R_POWER = 2 / (2 + B)
 KNOTS = [F(1), F(5,6), F(2,3), F(1,2), F(0)]
 
@@ -251,9 +251,9 @@ def continuation(anchors,shares,net,coeff,pd,tag,chi,scale,bonus,shifts):
             hull.pop()
         hull.append((p,d))
     crossings=[(d-y)/(p-x) for (x,y),(p,d) in zip(hull,hull[1:])]
-    check(0<min(crossings) and max(crossings)<6,('slope range',tag))
+    check(0<min(crossings) and max(crossings)<7,('slope range',tag))
     cuts=set((R*s)//1 for s in crossings)
-    cuts.update(R*j//32 for j in range(193))
+    cuts.update(R*j//32 for j in range(225))
     cuts.add(R//128)
     g=sorted(cuts)
     ref=[]
@@ -268,7 +268,7 @@ def continuation(anchors,shares,net,coeff,pd,tag,chi,scale,bonus,shifts):
     for b in g:
         k=2*(32*b//R)+1
         psi.append(max(0,128*k*b-k*k*R))
-    # psi=4096*R*tangent. The value at beta=6 agrees with the left piece.
+    # psi=4096*R*tangent. The value at beta=7 agrees with the left piece.
     def bounds(shares,net,coeff,saved,start):
         v=[0]*len(g)
         for t in range(len(shares)-1,-1,-1):
@@ -348,11 +348,11 @@ def main():
         if k+1==len(data):
             return cost_units[k]
         return cost_units[k]-(cost_units[k]-cost_units[k+1])*(z-price_units[k])//(price_units[k+1]-price_units[k])
-    check(len(data) == 357, 'table length')
+    check(len(data) == 351, 'table length')
     check(prices[0] > 1 and min(costs) > 0, 'sign')
     check(all(a < b for a,b in zip(prices, prices[1:])), 'price order')
     check(all(a>=b for a,b in zip(costs,costs[1:])), 'cost order')
-    check(B / (ELL + 3) == F(7,122), 'exponent')
+    check(B / (ELL + 3) == F(3,52), 'exponent')
     counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
     worst = F(0)
 
