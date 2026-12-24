@@ -1,134 +1,137 @@
-"""Evaluate the numerical margins in lag.tex at the shortest horizon.
-
-This is a numerical cross-check, using 50-digit Decimal arithmetic. The
-monotonicity arguments and probability estimates are in the manuscript.
+"""Numerical checks in ladder.tex. All contact recursions use exact fractions.
+Run with standard Python 3, no dependencies. The preceding local tests in
+lag.tex are checked separately by the accompanying lag-parameters.py.
 """
+from fractions import Fraction as F
 from decimal import Decimal as D, getcontext
-getcontext().prec=50
-Z=D('1e13')
-k=Z+1
-L=k.ln()
-nu=D('3e-9')
-d0=D('.26')/(D('1.1')**131)
-def gt(label,left,right):
-    if left<=right:
-        raise ArithmeticError((label,left,right))
-    print('%-34s %13.7g > %13.7g' % (label,left,right))
-for eta,b,c in [('1.3e-5',52,D('.29')),('2e-5',96,D('.75')),('3e-5',150,D('1.30')),('.0011',7000,60)]:
-    J=D(eta)*Z
-    M=D('.134')*J.sqrt()
-    print('Checking price',eta)
-    gt('price chord',D('.135')*J.sqrt()-D(3).ln()-2,M)
-    gt('likelihood ratio',D('.35')*Z.ln(),(30*J**D('.7')/M).ln())
-    gt('price lower',M,1520)
-    gt('center on short interval',D('.01'),2*D('1e-8')**D('.3')*D(2).ln()+D('5e-13')/D('1e-8'))
-    gt('center on larger interval',1,2*D('1e-3')**D('.3')*D(2).ln()+D('.05'))
-    T=30*J**D('.7')
-    j=J//100
-    gt('price tail at T',(T-1)*(j/D('1.001'))**D('.3'),220*j+2*J+D('1e24').ln()+4*j.ln())
-    gt('upper multiple',D('.15')*Z,T)
-    for e,n,N in [('.04350',12,25),('.04900',14,31),('.04500',13,26)]:
-        a=(D(e)*M-D('1.1')*n-D('2.52'))/(M+10)
-        gt('combined error '+e,D('.91')*a*a*J/N/L,b+119)
-    gt('two velocities',D('.13')*J*D('1.008').ln()/L**2,D('1.2')*b+50)
-    gt('failed tests',(b-20)*D('.00086')*Z.ln()/D(10).ln(),c)
-gt('tail of velocity sum',D('9e-11')*D('1.01')**2000,D('.03'))
-gt('interpolation constant',D('.000063'),D('1e-5')/(1-2**D('-.25')))
-gt('interpolation slope',D('.00042'),4*2**D('-15')/(1-2**D('-.5')))
-gt('displacement slope',D('1.452'),D('1.01')/D('.7')+2*D('.00042'))
-gt('copy',D('.067'),D('.0002')+(D('.001')+D('1.452')*D('.008').sqrt())/2)
-rad=lambda x:D('.070')+D('1.452')*(x+D('.008')).sqrt()
-for x,c in [('.120','0'),('.245','.1021')]:
-    x,c=map(D,(x,c))
-    gt('interchange bound',x,D('.0933')+c+(rad(x)**2+D('.070')**2)/D('13.79'))
-    gt('derivative',D('.18'),D('1.452')*rad(x)/(x+D('.008')).sqrt()/D('13.79'))
-gt('prefix retained',D('.102'),D('.046')+rad(D('.120'))**2*(1/D('11.79')+1/D('13.79')))
-gt('motion',k**D('1.75'),D('3e21')/4)
-gt('joining prefixes',D('1e-8'),18/Z**2+2*D('1.4e15')*Z**D('-1.9'))
-gt('growth short step',D('.00005')*d0*Z,D('.01')*D(2).ln())
-gt('unused increases',D('.00004')*d0*Z,2*D('1e8').ln()+D('.25')*(256*k**20).ln()+12*D(2).ln())
-gt('separation ratio',D('1.5'),(D(129)/128)**2*D(45)/32*Z/(Z-1))
-gt('first moment',D('1.57e-5'),D('2.64')*d0+D('1.3e-5'))
-gt('second moment',D('4e-5'),D('6.6')*d0+D('3.3e-5'))
-P=D('1e60')
-m=3*Z
-G=m*D(2).ln()
-gt('parent ratio',G,2*Z)
-gt('regularity factor',D('7e-9')*G,1000*P.ln())
-gt('parent length',D('2.2e-9')*G,D(2).ln()+321*P.ln()+2*G.ln())
-gt('rounding',D('.9')*nu,D('.24')*D('2.2e-9')+(D('1e9').ln()+D('.24')*D(8).ln()+D(2).ln())/G)
-gt('grid costs',D('4e-11'),(5*P.ln()+2*(1+m.ln()))/D(2).ln()/m)
-gt('final failure saving',D('.000172')*D('.095'), D('1.58e-5')+D('4e-9')*D('.095')+D('2e-7'))
-gt('earliest growth',(D('.00995')-D('.003'))*d0,D('1.835')*nu)
-eps=D('.00003')
-theta=D(100)/99
-gt('median',D('1.98'),(D('.63')*theta).exp()*(D('.5')+(D('.5')+D('.0399')*theta)*(D('.005')*theta**2).exp())+D('.001'))
-gt('extension',D('.078'),D('.000001')/(2*eps)+2*D(2).ln()*eps**D('.3'))
-gt('sum over squares',D('.4'),(2+(2*D('3.14160')/(D('.9')*55)).sqrt()*1000)**2*3*(55*D('-.527')+D('.005')*55**2).exp())
-gt('upper estimate',D('.02'),D('1e-6')*D('2e20').ln()**D('1.5'))
-gt('coefficient in motion',D('9e12'),D('1e12')*D(46)**D('.55'))
-gt('continued failure (first)',D('2.64'),D('.001')-D('.29')+D('1.1')*D('2.64'))
-gt('continued failure (second)',D('6.6'),D('.001')-D('.75')+D('1.1')*D('6.6'))
-gt('continued failure (last)',(60-D('.001'))*D('.26')/D('1.1')**2,9)
-gt('available increase',D('.00995')/11-D('.00004'),D('.00086'))
-gt('smaller aperture factor',D('1.5e-10')*G,20*P.ln()+D('2e-31')*G)
-gt('parent errors',D('7.5e-10')*G,D('3e-10')*G+50*P.ln())
-gt('first term in band',D('1e-6')*G,D('2e5').ln()+100000*P.ln()+D('3.3e-9')*G)
-gt('finite comparison',Z**2,1+D('1e15')*Z.sqrt()+D('4e10')*Z)
-gt('short duration',Z**D('2.5'),D('1e14')*(Z+4*Z**2).sqrt()+D('1e13'))
-gt('joint failure weight',D('.001611'),D('.008345')*D('.19')+D('.000024'))
-gt('isolated weight',D('.006247'),D('.008345')*D('1.01')/D('1.36')+D('.000048'))
-gt('paired indices',D('.008333')-D('.001611')-D('.00025')-D('.006247'),D('.00001')*12)
-gt('incidental terms',Z.sqrt(),100000*L)
-gt('copy motion',D('2'),(D(4096)/1520).sqrt())
-gt('detecting a crossing',D('.0002'),(D('1e-4')/3040).sqrt())
-gt('connector probability',D('.4')*Z**D('.9')/2000,2*k.sqrt()+D(2).ln())
-gt('covering small squares',Z**D('1.25'),D('7e7')**2)
-gt('cost of preliminary motion',Z**4,2*D('1e15')*Z**2+D('.067'))
-gt('loss at end of step',D('.006')*D('.26')/D('1.1')**2,D('.0011'))
-gt('growth check at first step',D('.00005')*d0*Z,490)
-gt('absorption in label count',D('.05')*d0*Z,D('1e26').ln()+31*L)
-gt('time and radius tolerances',nu*Z,10*L)
-gt('constant in comparison',D('1e-9')*Z,800*D(10).ln()+20*L)
-gt('comparison exponent',D('.333345'),(1+2*D('1.58e-5')+2*D('1e-9'))/3)
-gt('minimum ratio',D('.000284'),D('.00065')*D('.24')/D('.55')+D('1e10').ln()/G)
-gt('upper time of band',D('.019')*D('.015'),D('.000284'))
-gt('horizon for cells',D('.0191'),D('.019')+D('2.2e-9')+D(8).ln()/G)
-gt('amplitude of band',D('.00618'),D('.019')*D('.31')+D('.000284')+D('.55')*(D('2.2e-9')+D(8).ln()/G)+D('1e8').ln()/G)
-gt('width of band',D('.01265'),(D('.0191')+D('.00618'))/2)
-gt('copying on band',D('.0132'),D('.0005')+D('.01265')+D('1e15').ln()/G)
-gt('cell length motion',D('.013'),D('.01265')+(D('1e25')*G).ln()/G)
-gt('diameter of parents',D('.0135'),D('.0132')+D(1000).ln()/G)
-gt('tolerance of children',nu/3,D('9.5e-10'))
-gt('probability of two tests',D('.000314'),D('.000298')+D('1.58e-5')+D(10).ln()/G)
-gt('loss for failed contacts',D('.000297')*2/3,D('.000172')+D('.000025')+(D(48).ln()+D('.000025')*D(5).ln())/G)
-gt('loss for contacts alone',D('1.58e-5'),D('1.57e-5')+(D(48).ln()+D('1.57e-5')*D(5).ln())/G)
-gt('third moment',D('7.5e-5'),D('11.94')*d0+D('6.3e-5'))
-gt('continued failure (third)',D('11.94'),D('.001')-D('1.3')+D('1.1')*D('11.94'))
-gt('success cost (first)',D('1.61'),D('1.6')+D('.006'))
-gt('success cost (second)',D('4.55'),D('1.61')+D('1.1')*D('2.64')+D('.006'))
-gt('success cost (third)',D('8.91'),D('1.61')+D('1.1')*D('6.60')+D('.006'))
-gt('short ratio',2**10,4+4*(2*D('.65')**2+2*D(2).ln()*D('.25')**D('.3')).exp()*(1+D('3.1416').sqrt()/D('.65'))**2)
-gt('log horizon',G/2,D('1e13'))
-gt('velocity factor',D('3e21'),D('1e14')*(45*(D('9e12')+1)).sqrt())
-gt('point correction',D('1.1'),D(3).ln())
-gt('step lengths',D('6.899'),7*D('.98')+2/Z**3)
-gt('short positive',6*D('.99'),D('5.9')*D('1.001'))
-gt('long positive',7*D('.99'),D('6.9')*D('1.001'))
-gt('negative steps',13*D('.99'),D('12.8')*D('1.001'))
-gt('connector count',D('112.001'),85+12*D('2.25'))
-gt('exchange power',D('.455')*m,25+D('.333345')*(D('1.36')*m+1))
-gt('diameter in larger parent',D('.55'),D('.0135')*40)
-gt('retention of diameter',D('.65')/40,D('.0135')+D('.002'))
-gt('motion covering anchor',D('.43')*D('.65'),D('.0135')*20+D(2).ln()/G)
-for d in [D('.01'), D('.36')]:
-    r=D('.34')+D('.775')*d
-    z=D('.46')-D('.30')*d
-    v=max(r+D('.005'),D('1.5')*z+D('.02'))
-    gt('radius before rotation',r,(D('.43')+d)*D('.775')+D('1e-40')+(D('2e4').ln()+90*P.ln()+D('.775')*D(32).ln())/G)
-    gt('velocity after subdivisions',v,max(r,D('.001')+(4*z+D('.024')+1/m)*3/8)+D(201).ln()/G)
-    gt('kinetic error after rotation',D('1.60'),r+v+z)
-    gt('quadratic error after rotation',D('3.12'),2*r+5*z+D('.025'))
-    gt('correction',D('.006'),D('.001')+D(200).ln()/G+2*D('1e-43'))
-gt('averaging power',D('3.26'),2*D('1.62')+(D('9e21')*(D('2e4')*m+1)*D(2).ln()).ln()/G)
-gt('final contradiction',D(10)/3,D('3.30')+D(3).ln()/G)
+getcontext().prec = 50
+
+def require(name, ok):
+    if not ok:
+        raise ArithmeticError(name)
+
+def gt(name, a, b):
+    require(f"{name}: {a}, {b}", a > b)
+    print(f"{name:<39} {a:.8g} > {b:.8g}")
+
+def count(index, strong):
+    h = F(11,10)**index
+    n = 131 - index
+    choices = [(F(a), F(b)) for a,b in (
+        ('.000013','.29'),('.00002','.75'),('.00003','1.30'),('.0011','60'))]
+    if strong:
+        choices = [(a, F('2.5')*b) for a,b in choices[:3]]
+    orders = 1 if strong else 3
+    prev = [F(0)]*(n+2)
+    for q in range(1, orders+1):
+        m = [F(0)]*(n+2)
+        last = n+1-q
+        m[last+1] = fixed = F(3*q)
+        for i in range(last,-1,-1):
+            d = F('.26') * F(11,10)**(i-n)
+            eps = d/1000
+            new_f, new_m = [], []
+            for price, saving in choices:
+                first = F('1.60')*d+h*price+prev[i+1]
+                fc = max(first, fixed-saving*d) + eps
+                mc = max(first+(q+F('.01'))*d, m[i+1]+eps-saving*d,
+                         (q*d+eps)+fc) + eps
+                new_f.append(fc)
+                new_m.append(mc)
+            fixed, m[i] = min(new_f), min(new_m)
+        require(f"count({index}, {strong}, {q})",m[0] < h*F(['.0000157','.000040','.000075'][q-1]))
+        prev = m
+    return m[0]/h
+
+def recursions():
+    print("Maximum first moment cost divided by h across strong cases")
+    print(float(max(count(i,True) for i in range(108))))
+    for i in (41,49):
+        print(f"Third moment cost divided by h, index {i}")
+        print(float(count(i,False)))
+
+if __name__ == '__main__':
+    recursions()
+
+    from pathlib import Path
+    from runpy import run_path
+    run_path(str(Path(__file__).with_name("lag-parameters.py")),run_name="__main__")
+    print("Additional comparisons in ladder.tex")
+    m = D('3e11')
+    G = m*D(2).ln()
+    P = D('1e60')
+    h = lambda j: D('1.1')**j
+    Z = D('3.72e8')
+    L = D('1e13')
+    lk = (L+1).ln()
+    gt("minimum log horizon",L/h(107),Z)
+    gt("strong price",D('.81'),D('.00003')*h(107))
+    gt("weak price",D('.12'),D('.0011')*h(49))
+    gt("terminal tolerance",D('.007')*Z,3*lk+D('1e8').ln())
+    gt("position count",D('.05')*D('9.82e6'),100*(lk+D(10).ln()))
+    for delta,scale in [('.00995','1'),('.02495','2.5')]:
+        gt("usable length increase",D(delta)/11-D('.00004'),D(scale)*D('.00086'))
+    gt("column radii",D('.001')*Z,D('1e100').ln()+100*(h(107)*Z).ln())
+    gt("column cost",D('1e-9')*L,D('1e800').ln()+20*L.ln())
+    gt("finite exponent",D('.0000106'),D(2)/3*(D('.0000158')+D('1e-9')))
+    gt("intermediate loss",D('1.17e8'),D('.0000106')*D('1.1e13'))
+    gt("short comparison",D('1e8'),(D('.55')-D('.333345'))*D('4e8'))
+    gt("restored units",D('1.2e8'),D('1.17e8')+24*D(2).ln()-D('.99').ln())
+    gt("least parent",G,D('2.079e11'))
+    gt("log width",D('.00058')*G,D('1.2e8'))
+    for a,b in [('1','1.60'),('.28','.48'),('2','3.16')]:
+        gt("parent selection",D('.015')*D(b),D('.000581')+D('.023345')*D(a))
+    gt("next diameter",D('.55'),D('3.16')*D('.17'))
+    gt("intermediate diameter",D('.65')*D('.28')-D('.17'),D('.01'))
+    gt("intermediate tolerance",D('.30')*D('.28')-D('2e-5'),D('.01'))
+    gt("triple repetition",D('2.2e-7')*G,D(2).ln()+321*P.ln()+2*G.ln())
+    gt("regularity",D('7e-7')*G,1000*P.ln())
+    gt("choice of D",D('.042'),D('.124')*D('.333345')+D('.00058'))
+    gt("minimization",D('.00357'),D('.042')-D('.31')*D('.124')+12*D(2).ln()/G)
+    gt("length of W",D('.24'),D('.238')+D('2.2e-7')+D(8).ln()/G)
+    gt("cost at W",D('.081'),D('.00058')+D('.24')*D('.333345'))
+    gt("shape prefactor",D('1e8'),D(64)*16*4*2**12)
+    gt("band error",D('.042')-D('2e-5')-D('.0418'),(D('2e8').ln()+200000*P.ln())/G+2*D('2.2e-7'))
+    gt("copying",D('.165'),D('.004')+D('.1605')+D('1e15').ln()/G)
+    gt("copy aperture",D('.17'),D('.165')+D(1000).ln()/G)
+    gt("affine mesh",D('.00027')*G,400000*P.ln())
+    gt("cell motion",D('.161'),D('.1605')+(D('1e25')*G).ln()/G)
+    gt("compact motion",D('.1'),D('.24')*D('.35'))
+    gt("compact endpoints",D('.76')/30,D(1)/50)
+    gt("weak tolerances",D('.76')*D('3e-9')*h(49),
+       D('.24')*D('2.2e-7')+(D('2e9').ln()+D('.24')*D(8).ln()+4*G.ln())/G)
+    gt("retest margins",G**3,D('1e33'))
+    gt("coarse moment",D('.001676'),h(49)*D('.0000157'))
+    gt("M power in cells",D('.00168'),D('.001676')+D(15).ln()/G)
+    gt("joint exception",D('.0418')-D('.00168')-D(4).ln()/G,D('.0401'))
+    gt("fixed cut",D('.0418')-D(4).ln()/G,D('.04179'))
+    gt("short U",h(49)*D('.52')*G,L)
+    gt("U moment",D('.00427'),h(49)*D('.00004'))
+    gt("U failure",D('.52')*(1-D('.00427')),D('.1')+D('1e8').ln()/G)
+    gt("parent exception",D('.0401')-D(1612).ln()/G,D('.040'))
+    gt("child horizon",h(41)*G,L)
+    gt("child tolerance",D('2e-9')*h(41),D('9.5e-8'))
+    gt("regularity bound",D('1.5e-8'),20*P.ln()/G+D('2e-31'))
+    gt("regularity motion",D('7.5e-8'),D('3e-8')+50*P.ln()/G)
+    gt("third moment",D('.003734'),h(41)*D('.000075'))
+    gt("first moment",D('.000782'),h(41)*D('.0000157'))
+    gt("retained with failure",D('.040')*2/3,D('.025')+D('.003734')/3+D(240).ln()/G)
+    gt("retained with contact",D('.000783'),D('.000782')+D(240).ln()/G)
+    gt("sum of failures",D('.025')*D('.04'),D('.000783')+D('.00021')+D('4e-9')*D('.04'))
+    gt("interval cost",D('4e-9')*G,5*P.ln()+2+2*m.ln())
+    gt("failure weight",D('.00070'),D('.008345')*(D('.08')+D('.04')/m)+D('.00058')*D('.04'))
+    gt("unpaired weight",D('.00706'),(D('.008345')*D('1.01')+2*D('.00058'))/D('1.36'))
+    gt("partner count",D('.008333')-D('.00070')-D('.000250')-D('.00706'),D('1e-5')*12)
+    gt("exchange tolerance",D('.46')-D('.005'),D('.00058')+D('.333345')*D('1.36'))
+    gt("anchor",D('.2795'),D('1.60')*D('.17')+D('1e-6'))
+    for d in [D('.01'),D('.36')]:
+        r=D('.34')+D('.775')*d
+        z=D('.46')-D('.30')*d
+        v=max(r+D('.005'),D('1.5')*z+D('.02'))
+        gt("radius before rotation",r,(D('.43')+d)*D('.775')+D('1e-40')+(D('2e4').ln()+90*P.ln()+D('.775')*D(32).ln())/G)
+        gt("speed",v,max(r,D('.001')+(4*z+D('.024')+1/m)*3/8)+D(201).ln()/G)
+        gt("kinetic cost",D('1.60'),r+v+z)
+        gt("quadratic cost",D('3.12'),2*r+5*z+D('.025'))
+        gt("corrections",D('.006'),D('.001')+D(200).ln()/G+2*D('1e-43'))
+    gt("averaging",D('3.26'),2*D('1.62')+(D('9e21')*(D('2e4')*m+1)*D(2).ln()).ln()/G)
+    gt("final contradiction",D(10)/3,D('3.30')+D(3).ln()/G)
