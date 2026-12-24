@@ -12,7 +12,7 @@ G = 10**14   # denominator of stored prices and coefficients
 P = 24       # number of comparison slopes
 R = 10**16   # denominator used in rounding costs
 B = F(3, 4)
-ELL = F(174,17)
+ELL = F(327,32)
 R_POWER = 2 / (2 + B)
 KNOTS = [F(1), F(5,6), F(2,3), F(1,2), F(0)]
 
@@ -65,6 +65,33 @@ def lower_prefix(masses, norms):
     return out
 
 
+
+def class_prefix(masses,norms,cut):
+    """The interval endpoints are supplied in hundredths."""
+    T = 10**17
+    lower = lower_prefix(masses,norms)
+    if cut is None:
+        return lower
+    for point,left in [(cut[0],True),(cut[1],False)]:
+        if not point:
+            continue
+        saturated=mass=free=miss=0
+        for end in range(len(lower)):
+            if end:
+                m,n=masses[end-1],norms[end-1]
+                if 100*m>=point*n:
+                    saturated+=n
+                    mass+=m
+                else:
+                    free+=m*m//n
+                    miss+=1
+            lhs=(T-saturated)*point**2
+            if (left and lhs>=100**2*(free+miss)) or (not left and lhs<=100**2*free):
+                value=mass+(lhs+100**2*free)//(200*point)
+                lower[end]=max(lower[end],value)
+    return lower
+
+
 def nonnegative(a,b,c,lo,hi):
     """a+b*x+c/x on [lo,hi], using pairs of integers for endpoints.
     hi=None stands for infinity. Assumes c>=0.
@@ -83,7 +110,7 @@ def nonnegative(a,b,c,lo,hi):
     return a >= 0 or a*a <= 4*b*c
 
 
-def joint_test(entries,allocation,xi,u,i,profile=None,last=None,via=None):
+def joint_test(entries,allocation,xi,u,i,profile=None,last=None,via=None,cut=None):
     """Verify all interval and second-prefix conditions in Section 7 of the accompanying note."""
     T = 10**17
     def first(x):
@@ -100,7 +127,7 @@ def joint_test(entries,allocation,xi,u,i,profile=None,last=None,via=None):
         check(min(m2)>0 and min(r2)>0,'terminal masses')
     else:
         w2,m2,r2 = terms(28,24)
-    U = lower_prefix(m1,r1)
+    U = class_prefix(m1,r1,cut)
     # Twice the intercept and twice the slope, scaled by T.
     pieces=[]
     def include(left,right,a,b):
@@ -312,7 +339,7 @@ def main():
     check(prices[0] > 1 and min(costs) > 0, 'sign')
     check(all(a < b for a,b in zip(prices, prices[1:])), 'price order')
     check(all(a>=b for a,b in zip(costs,costs[1:])), 'cost order')
-    check(B / (ELL + 3) == F(17,300), 'exponent')
+    check(B / (ELL + 3) == F(8,141), 'exponent')
     counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
     worst = F(0)
 
@@ -327,7 +354,7 @@ def main():
 
     for i,row in enumerate(data):
         joint = row.pop()
-        check(joint in (0,1,2,3) and (i>0 or joint==0),"joint flag")
+        check(joint in (0,1,2,3,4) and (i>0 or joint==0),"joint flag")
         lam, rho, m = prices[i], costs[i], row[2]
         check(m in (1,2,3,4,5,6) and (i != 0 or m == 1), ('type', i))
         counts[m] += 1
@@ -357,6 +384,16 @@ def main():
         if dynamic:
             stop=13+28+m+n+2*(swing or bounce)
         profile = last = None
+
+        classes=None
+        if joint==4:
+            check(m==1 or swing or bounce,('prior',i))
+            width=2 if m==1 else 48
+            extension=row[-3*width:]
+            row=row[:-3*width]
+            check(len(extension)==3*width and min(extension)>0,('classes',i))
+            classes=[extension[k*width:(k+1)*width] for k in range(3)]
+            joint=2 if m==1 else 3
         if m==3:
             ratios=[F(k,G) for k in row[-56:-28]]
             tau_list=[F(k,G) for k in row[-28:]]
@@ -633,7 +670,16 @@ def main():
 
         if joint:
             check(m>=2 or last,"joint length")
-            joint_test(entries,allocation,xi,u,i,profile,last,via)
+
+            if classes:
+                cuts=[(0,2),(2,7),(7,17),(17,None)]
+                joint_test(entries,allocation,xi,u,i,profile,last,via,cuts[0])
+                for extra,cut in zip(classes,cuts[1:]):
+                    a=allocation if m==1 else allocation[:56]+extra+allocation[104:]
+                    end=extra if m==1 else last
+                    joint_test(entries,a,xi,u,i,profile,end,via,cut)
+            else:
+                joint_test(entries,allocation,xi,u,i,profile,last,via)
         start_index = 0
         for stage in range(m):
             count = n1 if stage == 0 else P
@@ -688,6 +734,17 @@ def main():
                     q=-((-R*weight[k]*caps[k]*value(scale*z))//1)
                     alt2 += (q*q+norm[k]-1)//norm[k]
             coefficients[stage] = F(isqrt(worst_norm*upper2)+1,R)
+
+            if classes and stage==1:
+                for extra in classes:
+                    caps=[F(x,G) for x in extra[:24]]
+                    norm=extra[24:]
+                    upper2=0
+                    for k,(w,c,nr) in enumerate(zip(weight,caps,norm)):
+                        amount=value(raw[start_index+k]/c)
+                        p=-((-R*w*c*amount)//1)
+                        upper2+=(p*p+nr-1)//nr
+                    coefficients[stage]=max(coefficients[stage],F(isqrt(worst_norm*upper2)+1,R))
             if stage==2 and swing:
                 alternative=F(isqrt(worst_norm*alt2)+1,R)
             start_index += count
@@ -696,9 +753,13 @@ def main():
         total = ceil_pow(s*coefficients[0])
         if m == 1:
             if last:
-                c = F(last[0],G)
-                nr = F(last[1],10**17)
-                total += floor_power((c*value(gam/c))**2/(D*nr), R_POWER/2)+1
+                modes=[last]+(classes if classes else [])
+                val=0
+                for m0,n0 in modes:
+                    c=F(m0,G)
+                    nr=F(n0,10**17)
+                    val=max(val,floor_power((c*value(gam/c))**2/(D*nr), R_POWER/2)+1)
+                total+=val
             else:
                 total += floor_power(value(gam)**2/D, R_POWER/2) + 1
             total += ceil_pow(right)

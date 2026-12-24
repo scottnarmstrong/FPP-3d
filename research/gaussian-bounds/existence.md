@@ -2,6 +2,19 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## A test at one quarter
+
+[The covariance increase averaged over velocities](shells.pdf) ([source](shells.tex)) proves that for a sufficiently large fixed $\lambda$, the covariance rate $H_D$ below has
+
+$$
+ m_D(t)=\int_{\mathbb R^2}\big(H_D(\lambda t,v)-H_D(t,v)\big)\,dv
+ \asymp q_t^4/t.
+$$
+
+The integral converges absolutely even when the two terms diverge separately. Two separated times in the time spectrum constrain both the relative position and velocity. This controls the total variation. The lower bound comes from marking one time and using the probability that two trips meet there.
+
+At exact scaling of index $k$, the velocity integral for a doubling is a positive constant times $t^{4k-1}$. In general the extreme stationary averages of $\log_2(m_D(2)/m_D(1))$ are $4\kappa_--1$ and $4\kappa_+-1$. A uniform negative upper bound on the averages would improve the upper threshold to $1/4$. Their sign and equality remain open.
+
 ## A strict increase for every choice of directions
 
 [Covariance rates for a trip seen from its midpoint](rates.pdf) ([source](rates.tex)) compares long trips in two directions. Give the trips the same random field over an interval of length $t$ and independent fields elsewhere. Integrate their cost covariance over relative position and average over the location of that interval. In the limit of long trips, the derivative $H_D(t,v)$ in $t$ depends on the velocity difference $v$. The same quantity measures how often two trips arrive close together at the end of the common interval.
