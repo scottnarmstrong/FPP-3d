@@ -13,7 +13,7 @@ Q = 10**5    # denominator of the prefix lengths
 P = 24       # number of comparison slopes
 R = 10**16   # denominator used in rounding costs
 B = F(3, 4)
-ELL = F(39,4)
+ELL = F(573,59)
 R_POWER = 2 / (2 + B)
 KNOTS = [F(1), F(5,6), F(2,3), F(1,2), F(0)]
 
@@ -380,11 +380,11 @@ def main():
         if k+1==len(data):
             return cost_units[k]
         return cost_units[k]-(cost_units[k]-cost_units[k+1])*(z-price_units[k])//(price_units[k+1]-price_units[k])
-    check(len(data) == 346, 'table length')
+    check(len(data) == 344, 'table length')
     check(prices[0] > 1 and min(costs) > 0, 'sign')
     check(all(a < b for a,b in zip(prices, prices[1:])), 'price order')
     check(all(a>=b for a,b in zip(costs,costs[1:])), 'cost order')
-    check(B / (ELL + 3) == F(1,17), 'exponent')
+    check(B / (ELL + 3) == F(59,1000), 'exponent')
     counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
     worst = F(0)
 
@@ -447,10 +447,11 @@ def main():
         if joint==4:
             check(m==1 or swing or bounce,('prior',i))
             width=2 if m==1 else 48
-            extension=row[-3*width:]
-            row=row[:-3*width]
-            check(len(extension)==3*width and min(extension)>0,('classes',i))
-            classes=[extension[k*width:(k+1)*width] for k in range(3)]
+            extra_count=5 if swing or bounce else 3
+            extension=row[-extra_count*width:]
+            row=row[:-extra_count*width]
+            check(len(extension)==extra_count*width and min(extension)>0,('classes',i))
+            classes=[extension[k*width:(k+1)*width] for k in range(extra_count)]
             joint=2 if m==1 else 3
         if m==3:
             ratios=[F(k,G) for k in row[-56:-28]]
@@ -748,8 +749,10 @@ def main():
             check(m>=2 or last,"joint length")
 
             if classes:
-                cuts=[(0,2),(2,7),(7,17),(17,None)]
+                cuts=[(0,2),(2,7),(7,17)]
+                cuts+=([(17,31),(31,52),(52,None)] if swing or bounce else [(17,None)])
                 joint_test(entries,allocation,xi,u,i,profile,last,via,cuts[0],gates)
+                check(len(classes)+1==len(cuts), ('class count',i))
                 for extra,cut in zip(classes,cuts[1:]):
                     a=allocation if m==1 else allocation[:56]+extra+allocation[104:]
                     end=extra if m==1 else last
