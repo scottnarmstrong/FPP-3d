@@ -13,7 +13,7 @@ Q = 10**5    # denominator of the prefix lengths
 P = 24       # number of comparison slopes
 R = 10**16   # denominator used in rounding costs
 B = F(3, 4)
-ELL = F(165,17)
+ELL = F(126,13)
 R_POWER = 2 / (2 + B)
 KNOTS = [F(1), F(5,6), F(2,3), F(1,2), F(0)]
 
@@ -168,7 +168,7 @@ def joint_test(entries,allocation,xi,u,i,profile=None,last=None,via=None,cut=Non
     V=[0]+via+[T]
     checks=None
     if gates is not None:
-        # Store segment endpoints and the five lines once for this class.
+        # Store segment endpoints and the six lines once for this class.
         knots=[0]
         for x in lengths:
             knots.append(knots[-1]+(G*x)//1)
@@ -380,11 +380,11 @@ def main():
         if k+1==len(data):
             return cost_units[k]
         return cost_units[k]-(cost_units[k]-cost_units[k+1])*(z-price_units[k])//(price_units[k+1]-price_units[k])
-    check(len(data) == 345, 'table length')
+    check(len(data) == 343, 'table length')
     check(prices[0] > 1 and min(costs) > 0, 'sign')
     check(all(a < b for a,b in zip(prices, prices[1:])), 'price order')
     check(all(a>=b for a,b in zip(costs,costs[1:])), 'cost order')
-    check(B / (ELL + 3) == F(17,288), 'exponent')
+    check(B / (ELL + 3) == F(13,220), 'exponent')
     counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}
     worst = F(0)
 
@@ -399,6 +399,7 @@ def main():
 
     for i,row in enumerate(data):
         joint = row.pop()
+        eps5 = F(row.pop(),G) if joint >= 2 else F(1)
         check(joint in (0,1,2,3,4,7) and (i>0 or joint==0),"joint flag")
         lam, rho, m = prices[i], costs[i], row[2]
         check(m in (1,2,3,4,5,6) and (i != 0 or m == 1), ('type', i))
@@ -471,9 +472,9 @@ def main():
                 last=row[-2:]
                 row=row[:-2]
             lengths=[F(x,G) for x in row[-32:-4]]
-            slopes=[F(x,G) for x in row[-4:]]+[F(1)]
+            slopes=[F(x,G) for x in row[-4:]]+[eps5,F(1)]
             check(len(lengths)==28 and min(lengths)>0, ('signal lengths',i))
-            check(len(slopes)==5 and min(slopes)>0 and max(slopes)<=1, ('signal slopes',i))
+            check(len(slopes)==6 and min(slopes)>0 and max(slopes)<=1, ('signal slopes',i))
             row=row[:-32]
         check(len(row) == stop+2*n, ('length', i))
         allocation = row[stop:]
@@ -545,12 +546,12 @@ def main():
             for j in range(28):
                 bnd=27-j
                 wt,_=entries[bnd]
-                e=slopes[min(j,4)]
+                e=slopes[min(j,5)]
                 entries[bnd]=(wt,2*wt/(lengths[j]*e*e))
-                if j<=4:
+                if j<=5:
                     lines.append((a,(1-e*e)/(2*D)))
                 qsum+=mult[bnd]*wt
-                if j<4:
+                if j<5:
                     a=slopes[j+1]*(qsum+a)/e-qsum
             check(lines[0][0]==0 and lines[-1][1]==0,'profile endpoints')
             profile=lengths,lines
