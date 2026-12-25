@@ -2,6 +2,12 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Local observations with sublinear variance
+
+[Local observations with sublinear variance](localvariance.pdf) ([source](localvariance.tex)) takes a continuous function of increments of the position and cost in a sliding unit interval, of at most polynomial growth. Its integral over a time interval of length $T$ has variance at least $cT$ for large $T$ unless, on **all continuous paths**, the integral is a constant rate times $T$, plus a linear combination of the position and cost increments and the difference of two evaluations of a single end function. The lower bound even holds in expectation for the conditional variance given the field and the record outside separated intervals of length six. For sums on a unit grid the only exceptions are affine functions of the endpoint increment.
+
+At exact scaling, in the stationary law, the variances of the linear position and cost terms grow as $T^{1+k}$ and $T^{2k}$. Thus only the latter can have unbounded sublinear variance. At time dimension $1-k$, a pair of bounded continuous position observations representing the cost response and a proposed Jordan vector has positive definite Gaussian covariance per unit time. This rules out explaining the proposed logarithmic term by a second such local integral with sublinear variance. It leaves the existence of the Jordan vector open. The scalar replacement, changes of measure and spectral estimates used here are manuscript inputs, some outside the public collection.
+
 ## The Brownian bridge at a growing number of knots
 
 [The Brownian bridge at a growing number of knots](knotlaw.pdf) ([source](knotlaw.tex)) weights a trip of duration $T$ by $e^{-\lambda Z}$, where $Z$ is the minimum cost from zero to zero. At $m-1$ interior knots of an equal grid, subtract the piecewise linear interpolation of the winning positions from the whole field and the path. Conditional on these centered data, compare the positions with a planar Brownian bridge of variance rate $1/\lambda$. For fixed law and fixed positive tilt, Theorem 1 gives the mean total variation distance as
