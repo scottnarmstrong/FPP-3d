@@ -2,6 +2,22 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Alternating two fields on a fixed grid
+
+[Alternating two directed fields on a fixed grid](alternategrid.pdf) ([source](alternategrid.tex)) uses each field for half the steps. Sample the stationary lower and upper extremal laws $A,B$ independently in units with $q_A(1)=q_B(1)=1$. Given the laws, use any coupling of their fields $F,G$. Divide $[0,1]$ into $2n$ equal steps, use $F$ at odd steps and $G$ at even steps, and write $Z_n(F,G)$ for the minimum cost from zero to zero. A change of units $G^L(x,y)=L G(x/\sqrt L,y/\sqrt L)$ preserves the kinetic cost. Section 6 gives, almost surely,
+
+$$
+\lim_{L\to\infty}\liminf_{j\to\infty}
+\frac{Z_{2^j}(F,G^L)}{1+|Z_{2^j}(F,G)|}
+=
+\begin{cases}
+ -1&\text{if }\kappa_-<\kappa_+,\\
+ -\infty&\text{if }\kappa_-=\kappa_+.
+\end{cases}
+$$
+
+For unequal indices the leading term for each fixed $L$ is $-n q_A(h)v(A^{[h]})$, with $h=1/(2n)$ and $v$ continuous and bounded away from zero. The speed $v$ comes from inserting a deterministic kinetic step between successive kernels of the first law. Local finiteness of the [possible destinations](terminalsites.pdf) makes this insertion strictly profitable. Equality would give infinitely many returns to comparable scales by recurrence of the log ratio, so that a sufficiently large $L$ reverses which field dominates on those grids. A positive probability of an inner limit inferior below $-1$ for any fixed $L>1$ would settle existence. The test is conditional on the directed limit estimates and its outcome remains open.
+
 ## Changing the law during the trip
 
 [The price of changing the law on a long trip](switchcost.pdf) ([source](switchcost.tex)) compares two directed laws directly. Choose units so each has pressure one at tilt one. A traveler starts at zero and ends anywhere after $n$ unit steps. Before each step choose which law to use, seeing all earlier steps. Pay the minimum travel cost $Z_n$ after the fields have been sampled. Require the initial and final law to be the first law. For $m_n\to\infty$ with $m_n/n\to0$, allowing at most $m_n$ changes gives
