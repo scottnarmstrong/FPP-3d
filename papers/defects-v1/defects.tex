@@ -1,0 +1,1723 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,hypertexnames=false,
+  linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfstartview=Fit,
+  pdftitle={Weak line defects do not bind in three-dimensional first-passage percolation},
+  pdfsubject={MSC 2020: Primary 60K35; Secondary 60K37, 82B44},
+  pdfkeywords={first-passage percolation, line defect, pinning, slow bond problem, directed polymer, KPZ universality, multiscale analysis}}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=2em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=0.25em,topsep=0.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Weak line defects in three-dimensional first-passage percolation}
+\fancyhead[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\usepackage[titles]{tocloft}
+\setlength{\cftbeforesecskip}{0.4em}
+\date{}
+
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\fB}{\mathfrak B}
+\newcommand{\fg}{\mathsf g}
+\newcommand{\fc}{\mathsf c}
+\newcommand{\nrm}[1]{\lVert#1\rVert_{\psi_1}}
+\newcommand{\bnrm}[1]{\bigl\lVert#1\bigr\rVert_{\psi_1}}
+\newcommand{\Bnrm}[1]{\Bigl\lVert#1\Bigr\rVert_{\psi_1}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sd}{sd}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\title{Weak line defects do not bind\\ in three-dimensional first-passage percolation}
+\author{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We consider first-passage percolation on $\R^3$ with a stationary and isotropic random density of class~$C^2$. We prove that a small change of the density in the unit tube around a line, however it is chosen, changes the passage time along the line over distance~$n$ by at most $n^{\varepsilon}$ in expectation, for every $\varepsilon>0$ and all large~$n$. The fluctuations of the passage time are much larger: they are at least of order~$n^{50/1099}$. In particular the time constant does not change. If the density in the tube is multiplied by $1-\lambda$, the time constant is unchanged up to a critical value $\lambda_c\in(0,1)$ and is strictly smaller beyond it. An unbinding transition of this kind was predicted by Balents and Kardar for directed lines in three dimensions. It contrasts with exactly solvable planar models, where an arbitrarily weak reinforcement of a line changes the time constant, and with planar defects in three dimensions, which we show are always binding. For radially decreasing defects we identify the threshold up to constants with the cost of confining a path to a tube, and we show that the critical power of decay lies strictly between $1$ and $2098/1149$. The main step is that in every directed scaling limit the geodesics almost surely avoid a given line. For this we prove that two independent copies of the limit field have no common path of finite action. Our inputs, estimates for the fluctuations of the passage time and for its scaling limits, come from a development that has been formally verified in Lean; the results of this paper have not been formalised.
+
+\medskip\noindent\emph{MSC 2020:} Primary 60K35; Secondary 60K37, 82B44.
+
+\noindent\emph{Keywords:} first-passage percolation, line defect, pinning, slow bond problem, directed polymer, KPZ universality, multiscale analysis.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The model and the question}\label{subsec:question}
+
+Let $\cW$ be Gaussian white noise on~$\R^3$, let $f\ge0$ be a smooth radial function supported in the unit ball, and let $h$ be a $C^2$ function with values in a compact subset of~$(0,\infty)$. We assume that the first two derivatives of~$h$ are bounded and that the first one never vanishes. The random density
+\begin{equation}\label{eq:density}
+\rho(x)=h\bigl((f*\cW)(x)\bigr)\,,\qquad x\in\R^3\,,
+\end{equation}
+is of class~$C^2$, stationary and isotropic in law, and it has a finite range of dependence. The precise assumptions are in Section~\ref{subsec:model}. First-passage percolation (FPP) is the study of the random metric
+\begin{equation}\label{eq:passage}
+T(x,y)=\inf_\gamma\int_\gamma\rho\,ds\,,
+\end{equation}
+where the infimum is over all curves of finite length from~$x$ to~$y$. We write $e_1$ for the first unit vector and multiply $h$ by a constant, so that the time constant is one: $\lim_{n\to\infty}\frac1n\E\,T(0,ne_1)=1$. The fluctuations of the passage time are measured by its standard deviation $a(n)=\sd T(0,ne_1)$. It is known~\cite{Lean} that there are $\varepsilon>0$ and $0<c\le C<\infty$ such that, for all large~$n$,
+\begin{equation}\label{eq:growth-intro}
+c\,n^{50/1099}\le a(n)\le C\,n^{1/3-\varepsilon}\,.
+\end{equation}
+
+Write $x=(x_1,x_\perp)\in\R\times\R^2$, and let $\T=\{|x_\perp|\le1\}$ be the unit tube around the first axis. We change the density in~$\T$ and ask when this changes the time constant in the direction~$e_1$. A defect that makes this time constant smaller is said to \emph{bind}. Binding is the outcome of a competition. A curve that stays near the axis collects a reward proportional to its length, but it gives up the freedom to choose a favourable route through the random environment. The question is which of the two effects wins when the defect is weak.
+
+\subsection{Results}\label{subsec:results}
+
+The first theorem says that a weak defect in the tube does not bind, whatever its form, and that the multiplicative defect has a transition at a positive strength.
+
+\begin{mainthm}[line defects]\label{thm:A}
+Let $\T=\{x\in\R^3:|x_\perp|\le1\}$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{A1} There is $\varepsilon_0>0$ such that for every $\varepsilon>0$ and $n\ge1$
+\begin{equation}\label{eq:A1}
+\E\Bigl[\,\sup_{\rho'}\bigl|T^{\rho'}(0,ne_1)-T(0,ne_1)\bigr|\,\Bigr]\le C_\varepsilon\,n^\varepsilon\,.
+\end{equation}
+The supremum is over all Borel functions $\rho':\R^3\to(0,\infty)$ with $|\rho'-\rho|\le\varepsilon_0\one_{\T}$, and $T^{\rho'}$ is the passage time of~$\rho'$. The number $\varepsilon_0$ depends only on the model, and the constant $C_\varepsilon<\infty$ only on $\varepsilon$ and the model.
+\item\label{A2} For $\lambda\in[0,1)$ let $\mu(\lambda)$ be the time constant, in the direction~$e_1$, of the density $(1-\lambda\one_{\T})\rho$. There is $\lambda_c\in(0,1)$ such that $\mu(\lambda)=1$ for $\lambda\le\lambda_c$, and $\mu$ is strictly decreasing on $[\lambda_c,1)$.
+\end{enumerate}
+\end{mainthm}
+
+In part~\ref{A1} the density $\rho'$ may depend on the whole environment, so a weak perturbation does not bind even if it is chosen with full knowledge of~$\rho$. By~\eqref{eq:growth-intro} the fluctuations of $T(0,ne_1)$ are at least of order~$n^{50/1099}$, and a weak defect is invisible on this scale. It also follows that $\sup_{\rho'}|T^{\rho'}(0,ne_1)/n-1|$ tends to~$0$ almost surely and in~$L^p$ for every $p<\infty$ (Section~\ref{subsec:proofA}). Strong defects are harmless as well if they are rare. More precisely, the new density has to stay between two positive constants, and the defect may be strong only on a random set of blocks of the tube that has a small density, is stationary jointly with~$\rho$ and has, together with~$\rho$, a finite range of dependence (Proposition~\ref{prop:rare}). In part~\ref{A2}, geodesics from~$0$ to~$ne_1$ spend a vanishing fraction of their length in the tube if $\lambda<\lambda_c$, and at least a fixed positive fraction if $\lambda>\lambda_c$. Both statements hold as $n\to\infty$, almost surely and in expectation (Corollary~\ref{cor:where}). We do not study the behaviour at or near~$\lambda_c$.
+
+To see which defects bind, we allow defects of larger range. A \emph{trap} is a nonincreasing left-continuous function $W:[0,\infty)\to[0,\sigma_-/2]$, where $\sigma_-=\inf h>0$. It changes the density to $\rho(x)-W(|x_\perp|)$, and we write $T^W$ for the passage time of the new density. The \emph{gain} of the trap is
+\begin{equation}\label{eq:gain-intro}
+\fg(W)=1-\lim_{n\to\infty}\frac{\E\,T^W(0,ne_1)}n\ \ge0\,,
+\end{equation}
+and the trap binds if $\fg(W)>0$. For $R\ge0$ let $T_R(0,ne_1)$ be the infimum of $\int_\gamma\rho\,ds$ over the curves~$\gamma$ of finite length from $0$ to~$ne_1$ that stay in the tube $\{|x_\perp|\le R\}$, and let
+\begin{equation}\label{eq:cost-intro}
+\fc(R)=\lim_{n\to\infty}\frac{\E\,T_R(0,ne_1)}n-1\ \ge0
+\end{equation}
+be the \emph{confinement cost} per unit length. It is nonincreasing in~$R$. Both limits exist by subadditivity.
+
+\begin{mainthm}[confinement cost and binding]\label{thm:B}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{B1} There are $0<c\le C<\infty$ and $N<\infty$ such that for all $n\ge N$
+\begin{equation}\label{eq:B1}
+c\,\frac{a(n)}n\le\fc\bigl(\sqrt{n\,a(n)}\bigr)\le C\,\frac{a(n)}n\,.
+\end{equation}
+In particular there are $\varepsilon>0$ and $0<c\le C<\infty$ such that for all $R\ge1$
+\begin{equation}\label{eq:B1-powers}
+c\,R^{-2098/1149}\le\fc(R)\le C\,R^{-1-\varepsilon}\,.
+\end{equation}
+\item\label{B2} For every trap~$W$ one has $\fg(W)\ge\sup_{R\ge0}\bigl(W(R)-\fc(R)\bigr)$. There is $\varepsilon_1>0$, depending only on the model, such that $\fg(W)=0$ whenever $W(R)\le\varepsilon_1\fc(R)$ for all $R\ge0$.
+\end{enumerate}
+\end{mainthm}
+
+So whether a trap binds is decided, up to a constant factor, by comparing its profile with the confinement cost. It binds if $W(R)>\fc(R)$ for some~$R$, and it does not bind if $W\le\varepsilon_1\fc$. For a tube of radius~$R$ the critical strength is therefore of the order of~$\fc(R)$ (Corollary~\ref{cor:tubes}).
+
+\begin{mainthm}[power laws and planes]\label{thm:C}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{C1} Let $\theta>0$ and $V_\theta(r)=(1+r^2)^{-\theta/2}$. One has $\fg(uV_\theta)=0$ for some $u\in(0,\sigma_-/2]$ if and only if there is $c>0$ with $a(n)\ge c\,n^{\kappa_\theta}$ for all large~$n$, where
+\begin{equation}\label{eq:kappa-theta}
+\kappa_\theta=\frac{2-\theta}{2+\theta}\,.
+\end{equation}
+\item\label{C2} Consequently there is a critical power $\theta_c\in\bigl(1,\frac{2098}{1149}\bigr)$. For $\theta>\theta_c$ the traps $uV_\theta$ do not bind for small~$u$. For $\theta<\theta_c$ they bind for every $u\in(0,\sigma_-/2]$. Moreover
+\begin{equation}\label{eq:theta-c}
+\theta_c=\frac{2(1-\kappa_*)}{1+\kappa_*}\,,\qquad\kappa_*=\liminf_{n\to\infty}\frac{\log a(n)}{\log n}\,.
+\end{equation}
+\item\label{C3} Planar defects always bind: for every unit vector $e\perp e_1$ and every $u\in(0,\sigma_-/2]$, lowering~$\rho$ by~$u$ on $\{|x\cdot e|\le1\}$ makes the time constant in the direction~$e_1$ strictly smaller than~$1$.
+\end{enumerate}
+\end{mainthm}
+
+The number $\frac{2098}{1149}\approx1.826$ is the value of~$\theta$ with $\kappa_\theta=\frac{50}{1099}$, the exponent of the lower bound in~\eqref{eq:growth-intro}. By part~\ref{C1}, the failure of a weak power-law trap to bind is equivalent to a lower bound for the fluctuations of the undisturbed model.
+
+The last theorem explains why lines do not bind. It concerns the directed scaling limits of the passage time. Let $w(n)=\sqrt{n\,a(n)}$, and for $s<t$ and $x,y\in\R^2$ put
+\begin{equation}\label{eq:Dn}
+D^n_{s,t}(x,y)=\frac{T\bigl((ns,w(n)x),(nt,w(n)y)\bigr)-n(t-s)}{a(n)}\,.
+\end{equation}
+These random fields are tight for locally uniform convergence (Section~\ref{subsec:fields}). Let $\cR$ be the set of all subsequential limits in law as $n\to\infty$. For $D\in\cR$ the \emph{action} of a continuous path $X:[s,t]\to\R^2$ is
+\begin{equation}\label{eq:action}
+A_D(X;[s,t])=\sup\sum_iD_{t_{i-1},t_i}\bigl(X_{t_{i-1}},X_{t_i}\bigr)\,,
+\end{equation}
+where the supremum is over all partitions $s=t_0<t_1<\dots<t_r=t$. The path~$X$ is a \emph{geodesic} of~$D$ if $A_D(X;[s,t])=D_{s,t}(X_s,X_t)$.
+
+\begin{mainthm}[geodesics avoid lines]\label{thm:D}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{D1} For every $k\ge1$ and $\xi>0$ there are $\delta\in(0,1]$ and $N<\infty$ such that for every $n\ge N$, with probability at least $1-\xi$, the following holds. If $p,q,z\in[0,n]\times\{|x_\perp|\le\delta w(n)\}$ and
+\begin{equation}\label{eq:near-geodesic}
+T(p,z)+T(z,q)\le T(p,q)+\delta\,a(n)\,,
+\end{equation}
+then $|z_1-p_1|\le\frac nk$ or $|z_1-q_1|\le\frac nk$. In particular this holds for every point~$z$ of the thin tube on a geodesic of~$\rho$ from~$p$ to~$q$.
+\item\label{D2} Let $D\in\cR$ and let $b:\R\to\R^2$ be affine. Almost surely no geodesic of~$D$, between any two points, passes through $b(r)$ at a time~$r$ strictly between its end times.
+\item\label{D3} Let $D\in\cR$ and let $D'$ be an independent copy of~$D$. Almost surely no continuous path on a time interval of positive length has finite action both in~$D$ and in~$D'$.
+\end{enumerate}
+\end{mainthm}
+
+\subsection{Background and comparison}\label{subsec:background}
+
+\paragraph{Directed lines in a random medium.} Balents and Kardar~\cite{BK1,BK2} studied a directed line in a random medium that also contains an extended defect. They predicted that in three dimensions the line is always bound to a planar defect, while there is an unbinding transition from a columnar one. Theorem~\ref{thm:A} and Theorem~\ref{thm:C}\ref{C3} prove the corresponding statements for isotropic FPP: a weak line defect does not bind, a strong one does, and a planar defect binds at every strength. The transition has also been studied by renormalisation methods~\cite{TL,HN,KL}. In~\cite{TL} no unbinding transition was found for a planar defect in three dimensions. According to~\cite{HN}, an arbitrarily weak columnar defect localises the polymer marginally in $1+1$ dimensions.
+
+\paragraph{Planar models.} The planar analogue of our question is the slow bond problem of Janowsky and Lebowitz; see~\cite{JL,SSZ}. Basu, Sidoravicius and Sly~\cite{BSS} solved it for two exactly solvable models, Poissonian last-passage percolation in the plane and the totally asymmetric simple exclusion process. They proved that an arbitrarily small defect changes the macroscopic behaviour. Sarkar, Sly and Zhang~\cite{SSZ} showed that the effect is smaller than any power of the strength of the defect. The multiscale control of the reinforcement through the number of near-geodesics and their local time on the diagonal is due to~\cite{SSZ}, and our recursion in Section~\ref{sec:recursion} has the same general form. What is different is the outcome of one step. In three dimensions geodesics return to the line only near their endpoints, so the collected reward does not accumulate.
+
+\paragraph{Percolation with a line of defects.} Friedli, Ioffe and Velenik~\cite{FIV} studied subcritical Bernoulli percolation on~$\Z^d$ with a different parameter~$p'$ on a line. The critical value of~$p'$ is equal to the parameter~$p$ of the bulk in dimensions $2$ and~$3$, and it is larger than~$p$ in dimensions $d\ge4$. So a weak line defect does pin a long cluster in dimension~$3$, in contrast to Theorem~\ref{thm:A}. The heuristic reason is that a long subcritical cluster wanders diffusively, on the scale~$n^{1/2}$, for which two transverse dimensions are critical. Geodesics wander on the larger scale $w(n)\ge n^{1/2+c}$, for which two transverse dimensions are above critical.
+
+\paragraph{Confinement.} Theorem~\ref{thm:B}\ref{B1} is a rigorous form of the finite-size correction to the growth velocity found by Krug and Meakin~\cite{KM}. If $a(n)=n^\kappa$, then $\fc(R)$ is of order $R^{-2(1-\kappa)/(1+\kappa)}$. This is their exponent $2(1-\chi)$ with $\chi=\frac{2\kappa}{1+\kappa}$.
+
+\paragraph{Other rigorous work.} Ahlberg, Damron and Sidoravicius~\cite{ADS} studied planar FPP with different weight distributions in two half-planes. Alexander and Yıldırım~\cite{AY} studied directed polymers with a defect line in $1+1$ dimensions at positive temperature. We are not aware of earlier rigorous results on line defects in FPP or in zero-temperature polymer models with two transverse dimensions.
+
+\subsection{Why lines do not bind}\label{subsec:why}
+
+\paragraph{A single geodesic misses the line.} A geodesic over distance~$n$ wanders over the transverse distance $w(n)=\sqrt{n\,a(n)}$, which by~\eqref{eq:growth-intro} is at least $n^{1/2+c}$. In the scaling limit it becomes a path in~$\R^2$ that is Hölder continuous of an order larger than~$\frac12$. The trace of such a path has dimension less than~$2$. So it has zero area, and a fixed point of~$\R^2$ should be missed. This is Theorem~\ref{thm:D}\ref{D2}. In one transverse dimension the trace contains intervals, and the statement is false.
+
+\paragraph{Finitely many geodesics.} The dimension bound alone is not enough, because there are uncountably many geodesics. We show that only finitely many distinct geodesics between bounded sets of endpoints cross the middle of a time interval. For this, two nearby paths of bounded action have to meet. An inequality of van den Berg--Kesten type, property~\ref{Pe} in Section~\ref{subsec:fields}, says that two nearby paths that never meet are no more likely in one field than two nearby paths in two independent fields. So it is enough to know that two independent fields have no common path of finite action, which is Theorem~\ref{thm:D}\ref{D3}.
+
+\paragraph{No common path.} Suppose that two independent copies of a limit field had a common path of finite action. Exchange the two fields on randomly chosen short time intervals. The joint law of the pair does not change, and the sum of the two actions of the common path does not change either. But on a positive fraction of the blocks into which we divide time, the exchange opens a shortcut in one of the two fields. So a common path would force arbitrarily negative values of a quantity whose law is fixed.
+
+\paragraph{The recursion.} By compactness, geodesics of the original model that start and end near the axis return to it only near their ends, and this remains true for curves whose cost exceeds the passage time by a small multiple of~$a(n)$. This is Theorem~\ref{thm:D}\ref{D1}. So a geodesic over the distance~$k\ell$ that starts and ends near the axis collects its reward in a bounded number of intervals of length~$\ell$ and not in all $k$ of them. In passing from distance~$\ell$ to distance~$k\ell$ the largest reward grows by at most a factor of order~$\log k$, which is the price of a maximum over $k$ intervals, while the fluctuations grow by a factor of order at least~$k^{\beta_0}$ with $\beta_0>\frac{50}{1099}$. A reward that starts small compared with the fluctuations stays small.
+
+\subsection{Formal verification of the inputs}\label{subsec:formal}
+
+This paper rests on the inputs \ref{I1}--\ref{I4} of Section~\ref{sec:setting}. They follow from theorems of the formal development~\cite{Lean}, which have been verified in Lean~4. For \ref{I1}--\ref{I3} the deductions are elementary. Two points in~\ref{I4} are not stated there in the form we need. These are the compactness of the set~$\cR$, and the properties~\ref{Pd} and~\ref{Pe} at real instead of rational times. Appendix~\ref{app:lean} lists the declarations, explains how \ref{I1}--\ref{I4} follow from them, and proves the two missing points in Lemmas~\ref{lem:B1}--\ref{lem:B5}.
+
+The development belongs to a companion research archive, which at present is private and under review. The archive will need to be made available for external verification of the formal inputs. All inputs are stated in full in Section~\ref{sec:setting} and Appendix~\ref{app:lean}, so the paper can also be read as a derivation of Theorems~\ref{thm:A}--\ref{thm:D} from \ref{I1}--\ref{I4} that does not refer to the development. The results of the present paper, in particular Theorems~\ref{thm:A}--\ref{thm:D} and Lemmas~\ref{lem:B1}--\ref{lem:B5}, are proved here in the usual way, on paper. They have not been formalised.
+
+\subsection{Organisation}\label{subsec:organisation}
+
+Section~\ref{sec:setting} fixes the setting and the inputs. Section~\ref{sec:recursion} contains the binding estimate, the recursion and the proof of Theorem~\ref{thm:A}. It uses the avoidance estimate, Theorem~\ref{thm:D}\ref{D1}, which is proved together with Theorem~\ref{thm:D}\ref{D2} in Section~\ref{sec:avoid}. Section~\ref{sec:confinement} proves Theorems~\ref{thm:B} and~\ref{thm:C}. Section~\ref{sec:numerics} reports some simulations. Appendix~\ref{app:common} proves Theorem~\ref{thm:D}\ref{D3}. Appendix~\ref{app:lean} connects the inputs with the Lean development. There is no circularity: Section~\ref{sec:avoid} does not use Section~\ref{sec:recursion}, and Appendix~\ref{app:common} uses only Sections~\ref{sec:setting} and~\ref{subsec:uniform} and Appendix~\ref{app:lean}.
+
+\section{Setting and inputs}\label{sec:setting}
+
+This section fixes the model and states the four facts \ref{I1}--\ref{I4} on which the paper rests. The first three concern the passage time between two points. The fourth describes the directed scaling limits. The section ends with a lemma on geodesics of semicontinuous densities, which takes care of all questions of existence and measurability.
+
+\subsection{The model}\label{subsec:model}
+
+Let $\cW$ be Gaussian white noise on~$\R^3$. Let $f\in C_c^\infty(\R^3)$ be nonnegative and radial, with $\int f>0$ and with $\supp f$ contained in the closed unit ball. Let $h\in C^2(\R)$ satisfy $0<\inf h\le\sup h<\infty$, let $h'$ and $h''$ be bounded, and suppose that $h'>0$ everywhere or $h'<0$ everywhere. The density is $\rho(x)=h((f*\cW)(x))$, as in~\eqref{eq:density}. It is of class~$C^2$, in particular continuous, and it is stationary and isotropic in law. Its values on two sets at distance more than~$2$ are independent, because $\rho(x)$ depends only on the noise in the unit ball around~$x$. By \emph{the model} we mean the pair $(f,h)$. The letters $c$ and~$C$ denote positive finite constants that depend only on the model and may change from line to line. We write $\N=\{1,2,\dots\}$.
+
+For a Borel function $\varrho:\R^3\to(0,\infty)$ that is bounded above and bounded away from~$0$, and for $p,q\in\R^3$, let
+\begin{equation}\label{eq:T-general}
+T^\varrho(p,q)=\inf_\gamma\int_\gamma\varrho\,ds
+\end{equation}
+over all curves of finite length from~$p$ to~$q$, and let $T=T^\rho$. A \emph{geodesic} of~$\varrho$ is a curve that attains the infimum. We write $|\gamma|$ for the length of a curve and, for a Borel set $A\subset\R^3$, we write $\int_{\gamma\cap A}\Phi\,ds=\int_\gamma\one_A\Phi\,ds$ and $|\gamma\cap A|=\int_\gamma\one_A\,ds$. Two facts are used often. If $\varrho\le\varrho'$, then $T^\varrho\le T^{\varrho'}$. If $\varrho\le\sigma''$, then $T^\varrho$ is $\sigma''$-Lipschitz in each of its two arguments.
+
+We multiply $h$ by a constant so that the time constant of~$\rho$ is~$1$, that is, $\lim_{n\to\infty}\frac1n\E\,T(0,ne_1)=1$, and we put
+\begin{equation}\label{eq:sigma}
+\sigma_-=\inf h\,,\qquad\sigma_+=\sup h\,,\qquad\Lambda=\frac{2\sigma_+}{\sigma_-}\ge2\,.
+\end{equation}
+For real $n\ge0$ let
+\begin{equation}\label{eq:amw}
+a(n)=\sd T(0,ne_1)\,,\qquad m(n)=\E\,T(0,ne_1)-n\,,\qquad w(n)=\sqrt{n\,a(n)}\,,
+\end{equation}
+where $\sd X=\sqrt{\Var X}$ is the standard deviation. By stationarity and isotropy, $T(x,y)$ has the law of $T(0,|x-y|e_1)$. For $R\ge0$ let $\T^R=\{|x_\perp|\le R\}$ be the closed tube of radius~$R$ around the first axis, so that $\T=\T^1$.
+
+\subsection{Estimates for the passage time}\label{subsec:inputs}
+
+For a random variable~$X$ let $\nrm X=\inf\{r>0:\E\,e^{|X|/r}\le2\}$. The following three facts follow from theorems of the development~\cite{Lean}; Appendix~\ref{app:lean} gives the declarations and the deductions. There are constants $N_0\ge1$, $0<c\le C<\infty$, $c_1>0$ and exponents
+\begin{equation}\label{eq:betas}
+\tfrac{50}{1099}<\beta_0\le\beta_1<\tfrac13
+\end{equation}
+such that the following hold.
+\begin{enumerate}[label=\textup{(I\arabic*)},leftmargin=2.75em]
+\item\label{I1} \textup{(Growth.)} For $N\ge n\ge N_0$ one has $a(n)>0$ and
+\begin{equation}\label{eq:I1}
+c\,\Bigl(\frac Nn\Bigr)^{\beta_0}\le\frac{a(N)}{a(n)}\le C\,\Bigl(\frac Nn\Bigr)^{\beta_1}\,.
+\end{equation}
+\item\label{I2} \textup{(Mean and tails.)} One has $m(n)\ge0$ for $n\ge0$. For $n\ge N_0$,
+\begin{equation}\label{eq:I2}
+c_1\,a(n)\le m(n)\le C\,a(n)\qquad\text{and}\qquad\nrm{T(0,ne_1)-n}\le C\,a(n)\,.
+\end{equation}
+\item\label{I3} \textup{(Near-geodesics.)} Let $|x-y|=n\ge N_0$ and $H\ge0$. There is an event of probability at least $1-2e^{-H^2/C}$ on which every $z\in\R^3$ with
+\begin{equation}\label{eq:I3}
+T(x,z)+T(z,y)\le T(x,y)+a(n)
+\end{equation}
+lies within distance $H\,w(n)$ of the line through $x$ and~$y$. In particular every geodesic of~$\rho$ from~$x$ to~$y$ stays within this distance of the line.
+\end{enumerate}
+
+We record some simple consequences. Since $|T(0,ne_1)-T(0,n'e_1)|\le\sigma_+|n-n'|$, one has
+\begin{equation}\label{eq:a-lip}
+|a(n)-a(n')|\le\sigma_+|n-n'|\qquad\text{for }n,n'\ge0\,,
+\end{equation}
+so $a$ and~$w$ are continuous. By~\ref{I1},
+\begin{equation}\label{eq:a-powers}
+c\,n^{\beta_0}\le a(n)\le C\,n^{\beta_1}\qquad\text{for }n\ge N_0\,.
+\end{equation}
+So $w(n)\to\infty$ and $w(n)/n\to0$ as $n\to\infty$, and $w(N)\ge c\,w(n)$ for $N\ge n\ge N_0$. We enlarge $N_0$ so that $w(n)>1$ for $n\ge N_0$. The segment from $0$ to~$ne_1$ gives $n+c_1a(n)\le\E\,T(0,ne_1)\le n\,\E\rho(0)$ for $n=N_0$, and therefore
+\begin{equation}\label{eq:rho-mean}
+\E\rho(0)>1\,.
+\end{equation}
+
+The norm $\nrm\cdot$ has the following elementary properties. If $X\ge0$ and $\nrm X\le r$ with $0<r<\infty$, then
+\begin{equation}\label{eq:psi-moments}
+\E X\le r\,,\qquad\E X^2\le4r^2\,,\qquad\PP(X>s)\le2e^{-s/r}\quad(s\ge0)\,.
+\end{equation}
+If $|X|\le B$, then $\nrm X\le B/\log2$. For $N$ random variables,
+\begin{equation}\label{eq:psi-max}
+\bnrm{\max_{i\le N}|X_i|}\le(1+\log_2N)\max_{i\le N}\nrm{X_i}\,.
+\end{equation}
+Indeed $\E X/r\le\E(e^{X/r}-1)\le1$ and $x^2\le2e^x$ for $x\ge0$, and the tail bound is Markov's inequality. For the maximum put $v=1+\log_2N$ and $r=\max_i\nrm{X_i}$. By Jensen's inequality $\E\max_ie^{|X_i|/(vr)}\le\bigl(\sum_i\E\,e^{|X_i|/r}\bigr)^{1/v}\le(2N)^{1/v}=2$.
+
+\subsection{Limit fields}\label{subsec:fields}
+
+From here on all probability spaces are completed, so a set that agrees with an event outside a null set is itself an event. A \emph{field} is a continuous function on $\{((s,x),(t,y)):s<t,\ x,y\in\R^2\}$. We equip the space of fields with locally uniform convergence. For $n\ge N_0$ the random field~$D^n$ of~\eqref{eq:Dn} is a random element of this space. Let $\cR$ be the set of all limits in law of $D^{n_j}$ along sequences $n_j\to\infty$. We write $D\in\cR$ for a random field with such a law, and put
+\begin{equation}\label{eq:aD}
+a_D(t)=\sd D_{0,t}(0,0)\,,\qquad m_D(t)=\E\,D_{0,t}(0,0)\,,\qquad w_D(t)=\sqrt{t\,a_D(t)}\qquad(t>0)
+\end{equation}
+and
+\begin{equation}\label{eq:S}
+S_{s,t}(x,y)=D_{s,t}(x,y)-\frac{|x-y|^2}{2(t-s)}\,.
+\end{equation}
+The action~$A_D$ of a path and the geodesics of~$D$ were defined in~\eqref{eq:action} and below it. The fourth input is again a consequence of theorems of~\cite{Lean}, and Appendix~\ref{app:lean} gives the derivation.
+\begin{enumerate}[label=\textup{(I\arabic*)},leftmargin=2.75em,start=4]
+\item\label{I4} \textup{(Limit fields.)} Every sequence $n_j\to\infty$ has a subsequence along which $D^{n_j}$ converges in law. The set~$\cR$ is compact for convergence in law, and every $D\in\cR$ has the properties \ref{Pa}--\ref{Pf} below, with constants that are the same for all $D\in\cR$.
+\end{enumerate}
+The properties are these.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{Pa} \textup{(Composition.)} Almost surely, for all real $s<t<u$ and all $x,y\in\R^2$,
+\begin{equation}\label{eq:composition}
+D_{s,u}(x,y)=\min_{z\in\R^2}\bigl\{D_{s,t}(x,z)+D_{t,u}(z,y)\bigr\}\,,
+\end{equation}
+and any two points $(s,x)$, $(t,y)$ with $s<t$ are joined by a geodesic. On every compact time interval $|S_{s,t}(x,y)|\le U'(1+|x|+|y|)$ with a random $U'<\infty$ that depends on the interval.
+\item\label{Pb} \textup{(Symmetry.)} The law of~$D$ is invariant under translations of time and space. Restrictions of~$D$ to finitely many time slabs with disjoint interiors are independent. For every affine $b:\R\to\R^2$ the field $S_{s,t}(x+b(s),y+b(t))$ has the same law as~$S$. This is \emph{shear invariance}.
+\item\label{Pc} \textup{(Size.)} One has $a_D(1)=1$. For $0<s\le t$,
+\begin{equation}\label{eq:aD-growth}
+c\,\Bigl(\frac ts\Bigr)^{\beta_0}\le\frac{a_D(t)}{a_D(s)}\le C\,\Bigl(\frac ts\Bigr)^{\beta_1}\,.
+\end{equation}
+For $t>0$, $\nrm{D_{0,t}(0,0)}\le C\,a_D(t)$ and $c\,a_D(t)\le m_D(t)\le C\,a_D(t)$.
+\item\label{Pd} \textup{(Spatial independence.)} The information on the actions of paths in two closed subsets of~$\R^2$ at positive distance is independent. The precise statement is Lemma~\ref{lem:B4}.
+\item\label{Pe} \textup{(Comparison of pairs.)} Two nearby paths that never meet are at most as likely in one field as two nearby paths in two independent copies. The precise statement is Lemma~\ref{lem:B5}. It is an inequality of van den Berg--Kesten type~\cite{BeK}.
+\item\label{Pf} \textup{(Rescaling.)} For $\ell>0$ the field
+\begin{equation}\label{eq:zoom}
+D^{[\ell]}_{s,t}(x,y)=\frac1{a_D(\ell)}\,D_{\ell s,\ell t}\bigl(w_D(\ell)x,w_D(\ell)y\bigr)
+\end{equation}
+is again in~$\cR$.
+\end{enumerate}
+
+The following facts about the action follow from~\ref{Pa}, and we use them without comment.
+\begin{itemize}
+\item By the triangle inequality in~\ref{Pa}, refining a partition does not decrease the sum in~\eqref{eq:action}. In particular $A_D(X;[s,t])\ge D_{s,t}(X_s,X_t)>-\infty$.
+\item The action is additive over adjacent intervals $[s,r]$ and~$[r,t]$. Indeed, we may insert~$r$ into every partition of~$[s,t]$ without decreasing the sum. A partition that contains~$r$ consists of a partition of~$[s,r]$ and a partition of~$[r,t]$, and these can be chosen independently of each other. So the supremum over such partitions is the sum of the two suprema. It follows that a geodesic minimises the action among all paths with the same endpoints, and that its restriction to a subinterval is again a geodesic.
+\item The action is a lower semicontinuous function of $(D,X)$, for locally uniform convergence of~$D$ and uniform convergence of~$X$, because it is a supremum of continuous functions.
+\item Let $b:\R\to\R^2$ be affine with slope~$b'$, and let $D^b$ be the field with
+\begin{equation*}
+S^b_{s,t}(x,y)=S_{s,t}\bigl(x+b(s),y+b(t)\bigr)\,.
+\end{equation*}
+The actions in the two fields are related by
+\begin{equation}\label{eq:shear-action}
+A_{D^b}(X-b;[s,t])=A_D(X;[s,t])-(X_t-X_s)\cdot b'+\frac{t-s}2\,|b'|^2\,.
+\end{equation}
+Indeed, on an interval of length~$\tau$ over which $X$ has the increment~$\Delta$, one has
+\begin{equation*}
+\frac{|\Delta-\tau b'|^2}{2\tau}=\frac{|\Delta|^2}{2\tau}-\Delta\cdot b'+\frac\tau2\,|b'|^2\,.
+\end{equation*}
+The last two terms in~\eqref{eq:shear-action} depend only on $b$, $s$, $t$ and on the endpoints of~$X$. So $X$ is a geodesic of~$D$ if and only if $X-b$ is a geodesic of~$D^b$.
+\end{itemize}
+
+\paragraph{Gluing.} We shall change a field on some time slabs and keep it on others. Let $t_0<t_1<\dots<t_r$ be rational. For $1\le i\le r$ let $F^i_{s,t}(x,y)$ be a random continuous function of its arguments $t_{i-1}\le s<t\le t_i$ and $x,y\in\R^2$. Suppose that $(F^1,\dots,F^r)$ has the joint law of the restrictions of some $D\in\cR$ to the time slabs $[t_{i-1},t_i]$. We extend these functions \emph{by composition} to a function~$F$ on $[t_0,t_r]$. If $t_k<\dots<t_m$ are the points~$t_i$ in the open interval $(s,t)$, then
+\begin{equation}\label{eq:gluing}
+F_{s,t}(x,y)=\inf_{z_k,\dots,z_m\in\R^2}\bigl\{F_{s,t_k}(x,z_k)+F_{t_k,t_{k+1}}(z_k,z_{k+1})+\dots+F_{t_m,t}(z_m,y)\bigr\}\,,
+\end{equation}
+where each term on the right is given by one of the functions~$F^i$. We claim that $F$ is almost surely a field on $[t_0,t_r]$ with property~\ref{Pa}, and that it has the law of the restriction of~$D$ to $[t_0,t_r]$.
+
+By continuity, the infimum in~\eqref{eq:gluing} may be taken over rational points. So the values of~$F$ at rational arguments are fixed Borel functions of $(F^1,\dots,F^r)$. By~\ref{Pa}, these functions return the values of~$D$ when they are applied to the restrictions of~$D$. Hence the values of~$F$ at rational arguments have the joint law of those of~$D$. The space of fields on $[t_0,t_r]$ is Polish, and the map that sends a field to its values at rational arguments is continuous and injective. By the Lusin--Souslin theorem its image is a Borel set, and its inverse is Borel on the image. So almost surely the values of~$F$ at rational arguments are those of a field~$\widehat F$ that has the law of~$D$, and in particular property~\ref{Pa}. By continuity $\widehat F=F$ within each slab, and by composition $\widehat F=F$ at all other arguments. This proves the claim. The same argument applies to pairs of fields, and finitely many ways of gluing can be treated outside one common null set. By additivity, the action of a path in~$F$ over $[t_0,t_r]$ is the sum of its actions in the functions~$F^i$ over the slabs.
+
+\subsection{Geodesics of a semicontinuous density}\label{subsec:semicontinuous}
+
+The defects in this paper are discontinuous at the boundary of a tube. The next lemma provides geodesics for the modified densities, and it shows that the quantities we attach to them are random variables.
+
+\begin{lemma}\label{lem:geodesics}
+Let $0<\sigma'\le\sigma''<\infty$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{G1} Let $\varrho_j,\varrho:\R^3\to[\sigma',\sigma'']$ be Borel functions with $\varrho_j\to\varrho$ locally uniformly, and let $p_j\to p$ and $q_j\to q$. Then $T^{\varrho_j}(p_j,q_j)\to T^\varrho(p,q)$.
+\item\label{G2} Let $\varrho:\R^3\to[\sigma',\sigma'']$ be lower semicontinuous and let $p,q\in\R^3$. There is a geodesic of~$\varrho$ from~$p$ to~$q$, and every such geodesic has length at most $\frac{\sigma''}{\sigma'}|p-q|$.
+\item\label{G3} In the situation of~\ref{G1} let $\varrho_j$ and~$\varrho$ be lower semicontinuous, and let $\Phi_j,\Phi:\R^3\to[0,B]$ be upper semicontinuous with $\Phi_j\to\Phi$ locally uniformly. Let $\gamma_j$ be a geodesic of~$\varrho_j$ from~$p_j$ to~$q_j$. Then there is a geodesic~$\gamma$ of~$\varrho$ from~$p$ to~$q$ such that a subsequence of the constant-speed parametrisations of the curves~$\gamma_j$ converges uniformly to~$\gamma$, and such that
+\begin{equation}\label{eq:usc}
+\limsup_{j\to\infty}\int_{\gamma_j}\Phi_j\,ds\le\int_\gamma\Phi\,ds\,.
+\end{equation}
+Here the upper limit is over the whole sequence.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{G1} For a density with values in $[\sigma',\sigma'']$ and endpoints $p_j$, $q_j$, the infimum in~\eqref{eq:T-general} may be restricted to curves of cost at most $\sigma''|p_j-q_j|+1$, because the segment has cost at most $\sigma''|p_j-q_j|$. The length of such a curve is at most $(\sigma''|p_j-q_j|+1)/\sigma'$. So for all~$j$ these curves have length at most some~$L_0$ and lie in some compact set~$K_0$, for the density~$\varrho_j$ as well as for~$\varrho$. Using a curve for one density as a competitor for the other gives $|T^{\varrho_j}(p_j,q_j)-T^\varrho(p_j,q_j)|\le L_0\sup_{K_0}|\varrho_j-\varrho|\to0$. Since $T^\varrho$ is $\sigma''$-Lipschitz in each argument, the claim follows.
+
+\ref{G2} Let $\gamma_j$ be curves from~$p$ to~$q$ with cost at most $T^\varrho(p,q)+\frac1j$. Their lengths~$L_j$ are bounded, as in~\ref{G1}. Parametrise them on $[0,1]$ with constant speed~$L_j$. Along a subsequence $L_j\to L$ and $\gamma_j\to\gamma$ uniformly, and $\gamma$ is $L$-Lipschitz. By lower semicontinuity and Fatou's lemma
+\begin{equation*}
+\int_0^1\varrho(\gamma(t))\,L\,dt\le\liminf_{j\to\infty}\int_0^1\varrho(\gamma_j(t))\,L_j\,dt=T^\varrho(p,q)\,.
+\end{equation*}
+The cost of~$\gamma$ is $\int_0^1\varrho(\gamma)|\gamma'|\,dt$, which is at most the left side. So $\gamma$ is a geodesic. If $\gamma$ is any geodesic from~$p$ to~$q$, then $\sigma'|\gamma|\le T^\varrho(p,q)\le\sigma''|p-q|$.
+
+\ref{G3} By~\ref{G2} the lengths~$L_j$ of the curves~$\gamma_j$ are bounded, and so are the integrals $\int_{\gamma_j}\Phi_j\,ds\le BL_j$. First pass to a subsequence along which these integrals converge to the upper limit in~\eqref{eq:usc} of the original sequence. Then pass to a further subsequence along which $L_j\to L$ and the constant-speed parametrisations of the curves on $[0,1]$, which we also denote by~$\gamma_j$, converge uniformly to some~$\gamma$. For every~$t$ one has $\liminf_j\varrho_j(\gamma_j(t))\ge\varrho(\gamma(t))$. So by Fatou's lemma and~\ref{G1}
+\begin{equation*}
+\int_0^1\varrho(\gamma)\,L\,dt\le\lim_{j\to\infty}T^{\varrho_j}(p_j,q_j)=T^\varrho(p,q)\le\int_0^1\varrho(\gamma)|\gamma'|\,dt\le\int_0^1\varrho(\gamma)\,L\,dt\,.
+\end{equation*}
+Hence $|\gamma'|=L$ almost everywhere, and $\gamma$ is a geodesic of~$\varrho$. For every~$t$ one also has $\limsup_j\Phi_j(\gamma_j(t))\le\Phi(\gamma(t))$. So by Fatou's lemma for $B-\Phi_j$
+\begin{equation*}
+\limsup_{j\to\infty}\int_0^1\Phi_j(\gamma_j)\,L_j\,dt\le\int_0^1\Phi(\gamma)\,L\,dt=\int_\gamma\Phi\,ds\,.\qedhere
+\end{equation*}
+\end{proof}
+
+\paragraph{Measurability.} Let $U$ be a bounded Borel function on~$\R^3$ such that $\rho+U$ has values in some interval $[\sigma',\sigma'']\subset(0,\infty)$ for every realisation. By Lemma~\ref{lem:geodesics}\ref{G1}, $T^{\rho+U}(p,q)$ is a continuous function of $(\rho,p,q)$ for locally uniform convergence of~$\rho$. The same holds for the density $(1-\lambda\one_{\T^R})\rho$ with $\lambda\in[0,1)$. So the passage times of these densities are random variables, jointly continuous in the endpoints. If $-U$ is upper semicontinuous, then $\rho+U$ is lower semicontinuous, and $(1-\lambda\one_{\T^R})\rho$ is always lower semicontinuous. Let $\varrho$ be one of these densities, let $P\subset\R^3\times\R^3$ be compact, and let $\Phi$ be a bounded, nonnegative, upper semicontinuous function. By Lemma~\ref{lem:geodesics}\ref{G2} and~\ref{G3} the maximum of $\int_\gamma\Phi\,ds$ over all geodesics~$\gamma$ of~$\varrho$ with endpoints $(p,q)\in P$ is attained, and it is an upper semicontinuous function of~$\rho$. So it is a random variable. All maxima over geodesics below are of this form. We never have to select a geodesic in a measurable way.
+
+These statements have a local form. Let $K\subset\R^3$ be closed and convex, and consider only curves in~$K$ between points of~$K$. The set~$K$ contains the segments between its points and all uniform limits of curves in~$K$. So Lemma~\ref{lem:geodesics} and its proof remain valid for such curves, and only the values of the densities and of~$\Phi$ in~$K$ matter. It follows that the infimum of $\int_\gamma\varrho\,ds$ over the curves in~$K$ from~$p$ to~$q$ is a continuous function of $p$, $q$ and of the restriction of~$\rho$ to~$K$. The maximum of $\int_\gamma\Phi\,ds$ over the curves in~$K$ that attain this infimum, with $(p,q)$ in a compact set, is an upper semicontinuous function of the restriction of~$\rho$ to~$K$. In particular the passage time over curves in a closed tube~$\T^R$ is a random variable.
+
+\section{Traps, binding, and the multiscale recursion}\label{sec:recursion}
+
+This section proves Theorem~\ref{thm:A}. A trap lowers the passage time by a reward, the integral of the trap along a geodesic. A lower bound for the gain is obtained by letting a geodesic of the undisturbed density collect the reward (Proposition~\ref{prop:binding}). The upper bound is the main point. It is an induction over scales for the largest reward that a geodesic can collect near the axis (Proposition~\ref{prop:recursion}). One step of the induction uses that geodesics return to the axis only near their endpoints. This is Theorem~\ref{thm:D}\ref{D1}, which is proved in Section~\ref{sec:avoid}, independently of the present section.
+
+\subsection{Traps}\label{subsec:traps}
+
+\begin{definition}\label{def:trap}
+A \emph{trap} is a nonincreasing left-continuous function $W:[0,\infty)\to[0,\sigma_-/2]$. We write $\rho_W(x)=\rho(x)-W(|x_\perp|)$ and $T^W=T^{\rho_W}$. More generally, for an upper semicontinuous function $W:\R^2\to[0,\sigma_-/2]$ we write $\rho_W(x)=\rho(x)-W(x_\perp)$ and $T^W=T^{\rho_W}$.
+\end{definition}
+
+If $W$ is a trap, then $x\mapsto W(|x_\perp|)$ is upper semicontinuous. Indeed, if $r_j\to r$ from above, then $W(r_j)\le W(r)$, and if $r_j\to r$ from below, then $W(r_j)\to W(r)$ by left-continuity. So $\rho_W$ is lower semicontinuous with values in $[\sigma_-/2,\sigma_+]$, and Lemma~\ref{lem:geodesics} applies. In particular every geodesic of~$\rho_W$ from~$p$ to~$q$ has length at most $\Lambda|p-q|$, with $\Lambda=2\sigma_+/\sigma_-$ as in~\eqref{eq:sigma}.
+
+By stationarity along~$e_1$ and the triangle inequality, $n\mapsto\E\,T^W(0,ne_1)$ is subadditive. So the gain is
+\begin{equation}\label{eq:gain}
+\fg(W)=1-\lim_{n\to\infty}\frac{\E\,T^W(0,ne_1)}n=\sup_{n>0}\Bigl(1-\frac{\E\,T^W(0,ne_1)}n\Bigr)\ \ge0\,.
+\end{equation}
+It is nonnegative because $T^W\le T$, and it is monotone: if $W\le W'$, then $\fg(W)\le\fg(W')$. For fixed~$W$ the function $u\mapsto\fg(uW)$ is also convex, because $T^{uW}$ is an infimum of functions that are affine in~$u$.
+
+\subsection{Binding}\label{subsec:binding}
+
+Fix $H_0\ge1$ such that the exceptional probability in~\ref{I3} is at most~$\frac12$ for $H=H_0$. We write $\langle W\rangle_B$ for the average of~$W$ over a disc $B\subset\R^2$.
+
+\begin{proposition}[binding]\label{prop:binding}
+Let $n\ge N_0$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{bind1} If $W$ is a trap, then
+\begin{equation}\label{eq:bind1}
+\fg(W)\ge\frac12\,W\bigl(H_0w(n)\bigr)-\frac{m(n)}n\,.
+\end{equation}
+\item\label{bind2} If $W:\R^2\to[0,\sigma_-/2]$ is upper semicontinuous and $z\in\R^2$, then
+\begin{equation}\label{eq:bind2}
+\fg(W)\ge\frac18\,\langle W\rangle_{B(z,H_0w(n))}-\frac{m(n)}n\,.
+\end{equation}
+\item\label{bind3} Let $e\in\R^2$ be a unit vector. The planar defect $W=u\one_{\{|x_\perp\cdot e|\le1\}}$ has $\fg(W)>0$ for every $u\in(0,\sigma_-/2]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $y\in\R^2$ the function $n\mapsto\E\,T^W((0,y),(n,y))$ is subadditive, and it differs from $\E\,T^W(0,ne_1)$ by at most $2\sigma_+|y|$. So for every $n>0$ and every $y\in\R^2$
+\begin{equation}\label{eq:one-scale}
+1-\fg(W)\le\frac1n\,\E\,T^W\bigl((0,y),(n,y)\bigr)\,.
+\end{equation}
+Let $\cH$ be the event in~\ref{I3} for the points $0$ and~$ne_1$ and for $H=H_0$. So $\PP(\cH)\ge\frac12$, and on~$\cH$ every geodesic~$\gamma$ of~$\rho$ from~$0$ to~$ne_1$ satisfies $|x_\perp|\le H_0w(n)$ for all $x\in\gamma$. The length of~$\gamma$ is at least~$n$.
+
+\ref{bind1} On~$\cH$ we have $T^W(0,ne_1)\le\int_\gamma\rho_W\,ds\le T(0,ne_1)-n\,W(H_0w(n))$, since $W$ is nonincreasing. Off~$\cH$ we use $T^W\le T$. Take expectations and use~\eqref{eq:one-scale} with $y=0$.
+
+\ref{bind2} Let $\mathbf B=B(z,2H_0w(n))$. For $y\in\R^2$ write $W^y(x_\perp)=W(x_\perp+y)$. For each realisation, each geodesic~$\gamma$ of~$\rho$ from~$0$ to~$ne_1$ and each~$y$,
+\begin{equation*}
+T^{W^y}(0,ne_1)\le T(0,ne_1)-\int_\gamma W(x_\perp+y)\,ds\,.
+\end{equation*}
+Average over $y\in\mathbf B$. On~$\cH$ and for $x\in\gamma$ the disc $x_\perp+\mathbf B$ contains $B(z,H_0w(n))$, which has a quarter of its area. So the average of $W(x_\perp+y)$ over $y\in\mathbf B$ is at least $\frac14\langle W\rangle_{B(z,H_0w(n))}$. Hence
+\begin{equation*}
+\frac1{|\mathbf B|}\int_{\mathbf B}T^{W^y}(0,ne_1)\,dy\le T(0,ne_1)-\frac n4\,\langle W\rangle_{B(z,H_0w(n))}\,\one_{\cH}\,.
+\end{equation*}
+The passage time $T^{W^y}(0,ne_1)$ of the density $\rho_{W^y}$ is equal to the passage time $T^W((0,y),(n,y))$ computed with the translated density $\rho(\cdot-(0,y))$ in place of~$\rho$. By Lemma~\ref{lem:geodesics}\ref{G1} it is jointly continuous in $y$ and~$\rho$, so Fubini's theorem applies, and by stationarity $\E\,T^{W^y}(0,ne_1)=\E\,T^W((0,y),(n,y))$. Take expectations and use~\eqref{eq:one-scale}.
+
+\ref{bind3} For $r\ge2$ the strip $\{|y\cdot e|\le1\}$ covers at least the proportion~$\frac1r$ of the disc $B(0,r)$. Indeed it contains a rectangle of area $4\sqrt{r^2-1}\ge2\sqrt3\,r$ inside the disc, whose area is $\pi r^2$, and $2\sqrt3>\pi$. So~\ref{bind2} with $z=0$ and~\ref{I2} give $\fg(W)\ge\frac u{8H_0w(n)}-C\frac{a(n)}n$ for large~$n$. Since
+\begin{equation*}
+\frac{w(n)\,a(n)}n=\Bigl(\frac{a(n)^3}n\Bigr)^{1/2}\to0
+\end{equation*}
+by~\eqref{eq:a-powers} and $\beta_1<\frac13$, the right side is positive for large~$n$.
+\end{proof}
+
+\subsection{The recursion}\label{subsec:recursion}
+
+The next statement says that a weak trap does not change the passage time on the scale of the fluctuations. For $\delta\in(0,1]$ and a closed interval $I\subset\R$ of length~$\ell\ge N_0$ put
+\begin{equation}\label{eq:RI}
+\begin{aligned}
+\T_I&=I\times\{|x_\perp|\le\delta w(\ell)\}\,,\\
+R_I&=\max\Bigl\{\int_{\gamma\cap\T_I}W\,ds:\ \gamma\text{ is a geodesic of }\rho_W\text{ with both endpoints in }\T_I\Bigr\}\,.
+\end{aligned}
+\end{equation}
+Here and below $\int_\gamma W\,ds$ stands for $\int_\gamma W(|x_\perp|)\,ds$. So $R_I$ is the largest reward that a geodesic collects in the thin tube~$\T_I$.
+
+\begin{proposition}[recursion]\label{prop:recursion}
+For every $\eta\in(0,1)$ there are $\delta\in(0,1]$, $\varepsilon_0\in(0,\sigma_-/2]$ and $N_1\ge N_0$, depending only on~$\eta$ and the model, with the following property. Let $N\in[N_1,\infty]$, and let $W$ be a trap with
+\begin{equation}\label{eq:weak-trap}
+W(0)\le\varepsilon_0\qquad\text{and}\qquad W(w(n))\le\varepsilon_0\,\frac{a(n)}n\quad\text{for all finite }n\in[N_0,N]\,.
+\end{equation}
+Then for every finite $\ell\in[N_1,N]$ and every closed interval~$I$ of length~$\ell$
+\begin{equation}\label{eq:recursion}
+\nrm{R_I}\le\eta\,a(\ell)\qquad\text{and}\qquad W(\delta w(\ell))\le\eta\,\frac{a(\ell)}\ell\,.
+\end{equation}
+Moreover $T-T^W$ is nonnegative, and
+\begin{equation}\label{eq:recursion-T}
+\bnrm{T(0,\ell e_1)-T^W(0,\ell e_1)}\le5\Lambda\eta\,a(\ell)\,.
+\end{equation}
+If $N=\infty$ and $5\Lambda\eta<c_1$, then $\fg(W)=0$.
+\end{proposition}
+
+\begin{proof}
+\emph{Three facts.} Let $2\delta w(\ell)\le\ell$. Then two points of~$\T_I$ have distance at most~$\sqrt2\,\ell$.
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=2.75em]
+\item\label{F1} Every geodesic~$\gamma$ of~$\rho_W$, whatever its endpoints, satisfies $\int_{\gamma\cap\T_I}W\,ds\le R_I$. To see this, restrict~$\gamma$ to the part between its first and its last point in~$\T_I$.
+\item\label{F2} One has $0\le R_I\le2\Lambda W(0)\ell$, and the law of~$R_I$ depends only on~$\ell$, by stationarity along~$e_1$. A geodesic of~$\rho_W$ between two points of~$\T_I$ has length at most $\sqrt2\Lambda\ell$, so each of its points is within distance~$\Lambda\ell$ of one of its endpoints. Hence it stays in the closed $\Lambda\ell$-neighbourhood~$K_I$ of~$\T_I$. Like~$\T_I$, the set~$K_I$ is convex, so it also contains the segment between the two points. So these geodesics are exactly the cheapest curves in~$K_I$ between points of~$\T_I$. By the local form of the measurability statements in Section~\ref{subsec:semicontinuous}, $R_I$ is an upper semicontinuous function of the restriction of~$\rho$ to~$K_I$. So $R_I$ is measurable with respect to the noise within distance~$\Lambda\ell+1$ of~$\T_I$. Let $I_i$, $i\in\Z$, be consecutive intervals of length $\ell\ge1$ and put $M_0=\lceil2\Lambda\rceil+4$. If $|i-i'|\ge M_0$, the distance between $I_i$ and~$I_{i'}$ is at least $(2\Lambda+3)\ell>2(\Lambda\ell+1)$. So the variables~$R_{I_i}$ with~$i$ in one residue class modulo~$M_0$ are independent.
+\item\label{F3} Let $\gamma$ be a geodesic of~$\rho_W$ from~$p$ to~$q$. Then $\int_\gamma\rho\,ds=T^W(p,q)+\int_\gamma W\,ds$. Since $T^W(p,q)\le T(p,q)\le\int_\gamma\rho\,ds$, this gives
+\begin{equation}\label{eq:F3}
+\int_\gamma\rho\,ds\le T(p,q)+\int_\gamma W\,ds\qquad\text{and}\qquad T^W(p,q)\ge T(p,q)-\int_\gamma W\,ds\,.
+\end{equation}
+\end{enumerate}
+\emph{Step 1: from scale $\ell$ to scale $k\ell$.} Let $k\ge4$ be an integer and $\ell'=k\ell$, and assume that $2\delta w(\ell)\le\ell$ and $2\delta w(\ell')\le\ell'$. Let $I'=I_1\cup\dots\cup I_k$ be a union of consecutive intervals of length~$\ell$, and let $I_i$, $i\in\Z$, be the grid that extends them. Put
+\begin{equation*}
+E_\ell=2\Lambda\ell'\,W(\delta w(\ell))\,.
+\end{equation*}
+Let $\gamma$ be a geodesic of~$\rho_W$ with endpoints $p,q\in\T_{I'}$. Its length is at most~$2\Lambda\ell'$, and it stays within distance~$\Lambda\ell'$ of~$\T_{I'}$. So it lies over a fixed set $\{I_i:i\in\cJ\}$ of at most $k+2\lceil\Lambda k\rceil\le4\Lambda k$ grid intervals. Outside the thin tubes~$\T_{I_i}$ the trap is at most $W(\delta w(\ell))$. By~\ref{F1}
+\begin{equation}\label{eq:sum-bound}
+\int_\gamma W\,ds\le\sum_{i\in\cJ}R_{I_i}+E_\ell\qquad\text{and}\qquad R_{I'}\le\sum_{i=1}^kR_{I_i}+E_\ell\,.
+\end{equation}
+Let $\cG$ be the event that $\sum_{i\in\cJ}R_{I_i}+E_\ell\le\delta\,a(\ell')$ and that the conclusion of Theorem~\ref{thm:D}\ref{D1} holds with $n=\ell'$, with the given $k$ and~$\delta$, and with $I'$ in place of~$[0,n]$. On~$\cG$, by~\eqref{eq:F3}, every point $z\in\gamma$ satisfies
+\begin{equation*}
+T(p,z)+T(z,q)\le\int_\gamma\rho\,ds\le T(p,q)+\delta\,a(\ell')\,.
+\end{equation*}
+So if $z\in\gamma\cap\T_{I'}$, then $z_1$ is within distance $\ell'/k=\ell$ of~$p_1$ or of~$q_1$. A closed interval of length~$2\ell$ meets at most $4$ of the closed grid intervals. Hence
+\begin{equation}\label{eq:max-bound}
+R_{I'}\le8\max_{i\le k}R_{I_i}+E_\ell\qquad\text{on }\cG\,.
+\end{equation}
+
+\emph{Step 2: choice of the constants.} For an integer~$k$ let $\tau=\sup_{\ell\ge N_0}a(\ell)/a(k\ell)$. By~\ref{I1}, $\tau\le Ck^{-\beta_0}$. We choose in this order:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item an integer $k\ge4$ with $8\tau\le1$, $2M_0\tau\le1$ and $(2k)^{8\tau}\le\frac54$, which is possible because $k^{-\beta_0}\log k\to0$ as $k\to\infty$;
+\item\label{ch2} $\xi=\frac1{16}2^{-2\tau k}$, and then $\delta\in(0,1]$ and $\ell_0\ge N_0$ from Theorem~\ref{thm:D}\ref{D1} for this $k$ and~$\xi$. We enlarge~$\ell_0$ so that $2\delta w(\ell)\le\ell$ and $\delta w(\ell)\ge w(N_0)$ for $\ell\ge\ell_0$;
+\item\label{ch3} $\eta'\in(0,\eta]$ with $8\Lambda k\tau\,\eta'/\delta\le\xi$;
+\item $\varepsilon_0$ so small that
+\begin{equation}\label{eq:first-scale}
+\frac{2\Lambda k\ell_0\,\varepsilon_0}{\log2}\le\eta'\inf_{\ell\ge\ell_0}a(\ell)
+\end{equation}
+and that, for all finite $\ell\in[\ell_0,N]$,
+\begin{equation}\label{eq:E-small}
+E_\ell\le\min\Bigl(\frac\delta2,\frac{\eta'}{10}\Bigr)a(k\ell)\qquad\text{and}\qquad W(\delta w(\ell))\le\eta'\,\frac{a(\ell)}\ell\,.
+\end{equation}
+\end{enumerate}
+We put $N_1=\ell_0$. The infimum in~\eqref{eq:first-scale} is positive by~\ref{I1}. To obtain~\eqref{eq:E-small} we show that
+\begin{equation}\label{eq:W-delta}
+W(\delta w(\ell))\le C\delta^{-2}\varepsilon_0\,\frac{a(\ell)}\ell\qquad\text{for all finite }\ell\in[\ell_0,N]\,.
+\end{equation}
+Since $w$ is continuous and $w(N_0)\le\delta w(\ell)\le w(\ell)$, there is $n\in[N_0,\ell]$ with $w(n)=\delta w(\ell)$, that is, $n\,a(n)=\delta^2\ell\,a(\ell)$. By~\ref{I1}, $a(n)\le C\,a(\ell)$, so $n\ge c\,\delta^2\ell$. By~\eqref{eq:weak-trap}
+\begin{equation*}
+W(\delta w(\ell))\le\varepsilon_0\,\frac{a(n)}n=\varepsilon_0\,\frac{n\,a(n)}{n^2}=\varepsilon_0\,\frac{\delta^2\ell\,a(\ell)}{n^2}\le C\delta^{-2}\varepsilon_0\,\frac{a(\ell)}\ell\,,
+\end{equation*}
+which is~\eqref{eq:W-delta}. Moreover $E_\ell=2\Lambda k\ell\,W(\delta w(\ell))\le2\Lambda k\,C\delta^{-2}\varepsilon_0\tau\,a(k\ell)$. So~\eqref{eq:E-small} holds if $\varepsilon_0$ is small enough, depending only on $k$, $\delta$, $\eta'$ and the model.
+
+\emph{Step 3: induction.} We show that $\nrm{R_I}\le\eta'a(\ell)$ for every finite $\ell\in[\ell_0,N]$ and $|I|=\ell$. For $\ell\in[\ell_0,k\ell_0]$ this follows from~\ref{F2}, the bound $\nrm X\le B/\log2$ for $|X|\le B$, and~\eqref{eq:first-scale}. Suppose that it holds at~$\ell$ and that $\ell'=k\ell\le N$. With $I'$ and~$I_i$ as in Step~1 put
+\begin{equation*}
+\bar R_i=\frac{R_{I_i}}{\eta'a(\ell)}\,,\qquad\bar R'=\frac{R_{I'}}{\eta'a(\ell')}\,,\qquad\text{so that }\ \E\,e^{\bar R_i}\le2\,.
+\end{equation*}
+Since $a(\ell)\le\tau a(\ell')$ and $E_\ell\le\frac1{10}\eta'a(\ell')$, the bounds \eqref{eq:sum-bound} and~\eqref{eq:max-bound} give
+\begin{equation}\label{eq:normalised}
+\bar R'\le\tau\sum_{i\le k}\bar R_i+\tfrac1{10}\quad\text{always, and}\qquad\bar R'\le8\tau\max_{i\le k}\bar R_i+\tfrac1{10}\quad\text{on }\cG\,.
+\end{equation}
+
+On~$\cG$ we use the second bound. By Jensen's inequality and $8\tau\le1$,
+\begin{equation*}
+\E\bigl[e^{\bar R'};\cG\bigr]\le e^{1/10}\,\E\Bigl[\Bigl(\max_{i\le k}e^{\bar R_i}\Bigr)^{8\tau}\Bigr]\le e^{1/10}\Bigl(\sum_{i\le k}\E\,e^{\bar R_i}\Bigr)^{8\tau}\le e^{1/10}(2k)^{8\tau}\le\tfrac54\,e^{1/10}\,.
+\end{equation*}
+
+Off~$\cG$ we use the first bound. We have $\E R_{I_i}\le\eta'a(\ell)$ and $E_\ell\le\frac\delta2a(\ell')$. So Markov's inequality, the choice of~$\xi$ and~\ref{ch3} give
+\begin{equation*}
+\PP(\cG^c)\le\xi+\frac{2\cdot4\Lambda k\cdot\eta'a(\ell)}{\delta\,a(\ell')}\le\xi+\frac{8\Lambda k\tau\eta'}\delta\le2\xi=\tfrac18\,2^{-2\tau k}\,.
+\end{equation*}
+By Hölder's inequality over the $M_0$ residue classes, the independence in~\ref{F2}, and Jensen's inequality with $2M_0\tau\le1$,
+\begin{equation*}
+\E\exp\Bigl(2\tau\sum_{i\le k}\bar R_i\Bigr)\le\prod_{i\le k}\Bigl(\E\,e^{2M_0\tau\bar R_i}\Bigr)^{1/M_0}\le\prod_{i\le k}\bigl(2^{2M_0\tau}\bigr)^{1/M_0}=2^{2\tau k}\,.
+\end{equation*}
+By~\eqref{eq:normalised} and the Cauchy--Schwarz inequality
+\begin{equation*}
+\E\bigl[e^{\bar R'};\cG^c\bigr]\le e^{1/10}\,\PP(\cG^c)^{1/2}\,2^{\tau k}\le e^{1/10}\,8^{-1/2}\,.
+\end{equation*}
+The two parts add up to at most $e^{1/10}\bigl(\frac54+8^{-1/2}\bigr)<1.78<2$. So $\nrm{R_{I'}}\le\eta'a(\ell')$, which is the claim at~$\ell'$. Every finite $\ell\in[\ell_0,N]$ is reached from $[\ell_0,k\ell_0]$ in finitely many steps. Together with~\eqref{eq:E-small} this proves~\eqref{eq:recursion}.
+
+\emph{Step 4: the passage time.} Let $\widehat R_\ell$ be the maximum of $\int_\gamma W\,ds$ over the geodesics~$\gamma$ of~$\rho_W$ from~$0$ to~$\ell e_1$. Such a~$\gamma$ has length at most~$\Lambda\ell$, and each of its points is within distance~$\Lambda\ell/2$ of one of its endpoints. So it lies over at most $1+2\lceil\Lambda/2\rceil\le3\Lambda$ grid intervals of length~$\ell$. As in~\eqref{eq:sum-bound}, $\widehat R_\ell\le\sum_iR_{I_i}+\Lambda\ell\,W(\delta w(\ell))$ with the sum over these intervals, and~\eqref{eq:recursion} gives
+\begin{equation*}
+\nrm{\widehat R_\ell}\le3\Lambda\eta\,a(\ell)+\frac{\Lambda\eta}{\log2}\,a(\ell)\le5\Lambda\eta\,a(\ell)\,.
+\end{equation*}
+By~\eqref{eq:F3}, $0\le T(0,\ell e_1)-T^W(0,\ell e_1)\le\widehat R_\ell$. This proves~\eqref{eq:recursion-T}. If $N=\infty$ and $5\Lambda\eta<c_1$, then by~\ref{I2} and~\eqref{eq:psi-moments}
+\begin{equation*}
+\E\,T^W(0,\ell e_1)\ge\ell+m(\ell)-5\Lambda\eta\,a(\ell)\ge\ell+(c_1-5\Lambda\eta)\,a(\ell)>\ell\qquad\text{for all }\ell\ge N_1\,.
+\end{equation*}
+So the limit in~\eqref{eq:gain} is at least~$1$, and $\fg(W)=0$.
+\end{proof}
+
+From here on we fix
+\begin{equation}\label{eq:eta0}
+\eta_0=\min\Bigl\{\frac12,\frac{c_1}{10\Lambda}\Bigr\}\,,
+\end{equation}
+and $\varepsilon_0$, $\delta$ and~$N_1$ without further qualification denote the constants of Proposition~\ref{prop:recursion} for $\eta=\eta_0$. We may decrease~$\varepsilon_0$ later. So if a trap~$W$ satisfies~\eqref{eq:weak-trap} with $N=\infty$, then $\fg(W)=0$. If~\eqref{eq:weak-trap} is only known up to a finite scale, the recursion still bounds the gain.
+
+\begin{corollary}[size of the gain]\label{cor:gain}
+If a trap~$W$ satisfies~\eqref{eq:weak-trap} for some finite $N\ge N_1$, then
+\begin{equation}\label{eq:gain-upper}
+\fg(W)\le2\Lambda\,\frac{a(N)}N\,.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Let $J\in\N$ and let $\gamma$ be a geodesic of~$\rho_W$ from~$0$ to~$JNe_1$. Its length is at most~$\Lambda JN$, and it lies over at most $J+2\lceil\Lambda J/2\rceil\le3\Lambda J$ grid intervals of length~$N$. So by~\eqref{eq:recursion} with $\ell=N$ and $\eta_0\le\frac12$, the largest reward $\widehat R_{JN}$ of such a geodesic satisfies
+\begin{equation*}
+\E\widehat R_{JN}\le3\Lambda J\cdot\tfrac12\,a(N)+\Lambda JN\cdot\tfrac12\,\frac{a(N)}N=2\Lambda J\,a(N)\,.
+\end{equation*}
+By~\eqref{eq:F3} and $m(JN)\ge0$, $\E\,T^W(0,JNe_1)\ge JN-2\Lambda J\,a(N)$. Divide by~$JN$ and let $J\to\infty$.
+\end{proof}
+
+\subsection{Contacts with the tube}\label{subsec:contacts}
+
+We now specialise to the trap $W=u\one_{[0,1]}$ with $0\le u\le\sigma_-/2$, so that $\rho_W=\rho-u\one_{\T}$. The value $u=0$ is allowed. In this case the recursion can be iterated with an arbitrarily small loss per step, and it bounds the length that geodesics spend in the tube.
+
+\begin{proposition}[contacts]\label{prop:contacts}
+There is $u_*\in(0,\sigma_-/2]$ with the following property. For every $\varepsilon>0$ there is $C_\varepsilon<\infty$ such that
+\begin{equation}\label{eq:contacts}
+\Bnrm{\max_\gamma|\gamma\cap\T|}\le C_\varepsilon\,n^\varepsilon\qquad\text{for all }n\ge1\text{ and }u\in[0,u_*]\,.
+\end{equation}
+The maximum is over all geodesics~$\gamma$ of $\rho-u\one_{\T}$ from~$0$ to~$ne_1$.
+\end{proposition}
+
+\begin{proof}
+For an interval~$I$ of length~$\ell\ge2$ put $\T^1_I=I\times\{|x_\perp|\le1\}$, and let $L_I$ be the maximum of $|\gamma\cap\T^1_I|$ over the geodesics~$\gamma$ of $\rho-u\one_{\T}$ with both endpoints in~$\T^1_I$. As in~\ref{F1}, every geodesic of $\rho-u\one_{\T}$ has length at most~$L_I$ in~$\T^1_I$. As in~\ref{F2}, $L_I\le2\Lambda\ell$, the law of~$L_I$ depends only on $\ell$ and~$u$, and the variables~$L_{I_i}$ with~$i$ in one residue class modulo~$M_0$ are independent. Let
+\begin{equation*}
+c_\ell(u)=\nrm{L_I}\qquad(|I|=\ell)\,.
+\end{equation*}
+This is positive because $L_I>0$.
+
+\emph{Step 1: one step.} For an integer $k\ge4$ let
+\begin{equation*}
+B(k)=36\log(2k)\,,\qquad\xi_k=\tfrac18\,2^{-2k/B(k)}\,,
+\end{equation*}
+and let $\delta_k$, $\ell(k)$ be the constants $\delta$, $N$ of Theorem~\ref{thm:D}\ref{D1} for $k$ and~$\xi_k$. We enlarge~$\ell(k)$ so that $\ell(k)\ge\max(N_0,2)$ and $\delta_kw(k\ell)\ge1$ for $\ell\ge\ell(k)$. We claim the following. If $B(k)\ge2M_0$, $\ell\ge\ell(k)$ and
+\begin{equation}\label{eq:contact-hyp}
+4\Lambda k\,u\,c_\ell(u)\le\xi_k\,\delta_k\,a(k\ell)\,,
+\end{equation}
+then $c_{k\ell}(u)\le B(k)\,c_\ell(u)$.
+
+Let $I'$, $I_i$ and~$\cJ$ be as in Step~1 of the proof of Proposition~\ref{prop:recursion}. Let $\cG$ be the event that $u\sum_{i\in\cJ}L_{I_i}\le\delta_ka(k\ell)$ and that the conclusion of Theorem~\ref{thm:D}\ref{D1} holds with $n=k\ell$, with $k$ and~$\delta_k$, and with $I'$ in place of~$[0,n]$. Let $\gamma$ be a geodesic of $\rho-u\one_{\T}$ with endpoints in~$\T^1_{I'}$. On~$\cG$ we have $\int_\gamma W\,ds=u|\gamma\cap\T|\le\delta_ka(k\ell)$. Since $\delta_kw(k\ell)\ge1$, the argument before~\eqref{eq:max-bound} applies to the points of $\gamma\cap\T^1_{I'}$ and gives $L_{I'}\le8\max_{i\le k}L_{I_i}$ on~$\cG$. Always $L_{I'}\le\sum_{i\le k}L_{I_i}$. Write $B=B(k)$ and $\bar L_i=L_{I_i}/c_\ell(u)$, so that $\E\,e^{\bar L_i}\le2$. Since $(2k)^{8/B}=e^{2/9}<\frac54$, Jensen's inequality gives
+\begin{equation*}
+\E\Bigl[\exp\Bigl(\frac{L_{I'}}{B\,c_\ell(u)}\Bigr);\cG\Bigr]\le\E\Bigl[\Bigl(\max_{i\le k}e^{\bar L_i}\Bigr)^{8/B}\Bigr]\le(2k)^{8/B}\le\tfrac54\,.
+\end{equation*}
+By~\eqref{eq:contact-hyp} and Markov's inequality,
+\begin{equation*}
+\PP(\cG^c)\le\xi_k+\frac{4\Lambda k\,u\,c_\ell(u)}{\delta_k\,a(k\ell)}\le2\xi_k=\tfrac14\,2^{-2k/B}\,.
+\end{equation*}
+By Hölder's inequality over the residue classes, independence, and Jensen's inequality with $2M_0\le B$,
+\begin{equation*}
+\E\exp\Bigl(\frac2B\sum_{i\le k}\bar L_i\Bigr)\le\prod_{i\le k}\Bigl(\E\,e^{2M_0\bar L_i/B}\Bigr)^{1/M_0}\le2^{2k/B}\,.
+\end{equation*}
+So by the Cauchy--Schwarz inequality
+\begin{equation*}
+\E\Bigl[\exp\Bigl(\frac{L_{I'}}{B\,c_\ell(u)}\Bigr);\cG^c\Bigr]\le\PP(\cG^c)^{1/2}\,2^{k/B}\le\tfrac12\,.
+\end{equation*}
+The sum of the two parts is less than~$2$, which proves the claim.
+
+\emph{Step 2: a first power bound.} Fix~$k_*$ with $B(k_*)\ge2M_0$ and $B(k_*)\le k_*^{\beta_0/2}$. Choose $\eta\in(0,1)$ such that
+\begin{equation*}
+4\Lambda k_*\,\eta\,\sup_{\ell\ge N_0}\frac{a(\ell)}{a(k_*\ell)}\le\xi_{k_*}\delta_{k_*}\,,
+\end{equation*}
+let $\delta'$, $\varepsilon'$ and~$N'$ be the constants $\delta$, $\varepsilon_0$ and~$N_1$ of Proposition~\ref{prop:recursion} for this~$\eta$, and put $u_*=\varepsilon'$. Let $u\le u_*$. The trap $W=u\one_{[0,1]}$ satisfies the hypothesis of Proposition~\ref{prop:recursion} with $N=\infty$, because $w(n)>1$ and so $W(w(n))=0$ for $n\ge N_0$. If $\ell\ge N'$ and also $\delta'w(\ell)\ge1$, then $\T^1_I\subset\T_I$, so $u\,L_I\le R_I$ and $u\,c_\ell(u)\le\eta\,a(\ell)$. Hence~\eqref{eq:contact-hyp} holds with $k=k_*$ for all $\ell\ge\ell_*$, where $\ell_*\ge\ell(k_*)$ does not depend on $u\le u_*$. Since $c_\ell(u)\le2\Lambda k_*\ell_*/\log2$ for $\ell\in[\ell_*,k_*\ell_*]$, iteration of $c_{k_*\ell}(u)\le k_*^{\beta_0/2}c_\ell(u)$ gives
+\begin{equation}\label{eq:first-power}
+c_\ell(u)\le C\,\ell^{\beta_0/2}\qquad\text{for all }\ell\ge\ell_*\text{ and }u\in[0,u_*]\,.
+\end{equation}
+
+\emph{Step 3: every power.} Let $\varepsilon>0$, and fix $k=k(\varepsilon)$ with $B(k)\ge2M_0$ and $B(k)\le k^\varepsilon$. By~\eqref{eq:first-power} the left side of~\eqref{eq:contact-hyp} is at most $C\,k\,\ell^{\beta_0/2}$, while $a(k\ell)\ge c\,\ell^{\beta_0}$ by~\eqref{eq:a-powers}. So~\eqref{eq:contact-hyp} holds for all $\ell\ge\ell_\varepsilon$ and all $u\in[0,u_*]$, with some~$\ell_\varepsilon$ that depends only on~$\varepsilon$ and the model. Iteration of $c_{k\ell}(u)\le k^\varepsilon c_\ell(u)$ gives $c_\ell(u)\le C_\varepsilon\ell^\varepsilon$ for $\ell\ge\ell_\varepsilon$.
+
+\emph{Step 4: conclusion.} A geodesic of $\rho-u\one_{\T}$ from~$0$ to~$ne_1$ lies over at most $3\Lambda$ grid intervals of length~$n$, as in Step~4 of the proof of Proposition~\ref{prop:recursion}. So for $n\ge\ell_\varepsilon$ the norm in~\eqref{eq:contacts} is at most $3\Lambda\,c_n(u)\le C_\varepsilon n^\varepsilon$. For $1\le n\le\ell_\varepsilon$ use $|\gamma|\le\Lambda n$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:A}}\label{subsec:proofA}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}\ref{A1}]
+We decrease~$\varepsilon_0$ so that $\varepsilon_0\le u_*$. Let $T^\pm$ be the passage times of the densities $\rho^\pm=\rho\pm\varepsilon_0\one_{\T}$. If $|\rho'-\rho|\le\varepsilon_0\one_{\T}$, then $\rho^-\le\rho'\le\rho^+$, so $T^-\le T^{\rho'}\le T^+$. Also $T^-\le T\le T^+$. So the supremum in~\eqref{eq:A1} is equal to $\max\{T^+-T,\,T-T^-\}(0,ne_1)$. In particular it is a random variable.
+
+Let $\gamma$ be a geodesic of~$\rho$ from~$0$ to~$ne_1$. Then $T^+(0,ne_1)\le\int_\gamma\rho^+\,ds=T(0,ne_1)+\varepsilon_0|\gamma\cap\T|$. Let $\gamma^-$ be a geodesic of~$\rho^-$ from~$0$ to~$ne_1$. By~\eqref{eq:F3}, $T(0,ne_1)-T^-(0,ne_1)\le\varepsilon_0|\gamma^-\cap\T|$. We apply Proposition~\ref{prop:contacts} with $u=0$ and with $u=\varepsilon_0$. This gives the stronger statement
+\begin{equation}\label{eq:strong-A1}
+\Bnrm{\sup_{\rho'}\bigl|T^{\rho'}(0,ne_1)-T(0,ne_1)\bigr|}\le C_\varepsilon\,n^\varepsilon\qquad\text{for all }\varepsilon>0\text{ and }n\ge1\,,
+\end{equation}
+which implies~\eqref{eq:A1} by~\eqref{eq:psi-moments}.
+\end{proof}
+
+\paragraph{Almost sure convergence.} By~\ref{I2}, \eqref{eq:a-powers} and~\eqref{eq:strong-A1} with $\varepsilon<\frac12$, the probabilities of the events $\sup_{\rho'}|T^{\rho'}(0,ne_1)-n|>2n^{1/2}$ are summable over the integers~$n$. Passage times are Lipschitz in the endpoints, with one constant for all~$\rho'$. So $\sup_{\rho'}|T^{\rho'}(0,ne_1)/n-1|\to0$ almost surely as $n\to\infty$. These variables are bounded, so the convergence also holds in~$L^p$ for every $p<\infty$.
+
+\paragraph{Slowing down the tube.} Let $s\ge0$ be arbitrarily large. A geodesic~$\gamma$ of~$\rho$ from~$0$ to~$ne_1$ shows that $0\le(T^{\rho+s\one_{\T}}-T)(0,ne_1)\le s\,|\gamma\cap\T|$. So by Proposition~\ref{prop:contacts} with $u=0$
+\begin{equation}\label{eq:slow}
+\bnrm{\bigl(T^{\rho+s\one_{\T}}-T\bigr)(0,ne_1)}\le s\,C_\varepsilon\,n^\varepsilon\qquad\text{for all }\varepsilon>0\text{ and }n\ge1\,.
+\end{equation}
+So an increase of the density in the tube, however large, does not change the time constant. As in the previous paragraph, $T^{\rho+s\one_{\T}}(0,ne_1)/n$ tends to~$1$ almost surely and in~$L^p$ for every $p<\infty$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}\ref{A2}]
+Let $\rho_\lambda=(1-\lambda\one_{\T})\rho$ and $T_\lambda=T^{\rho_\lambda}$. The limit $\mu(\lambda)=\lim_n\frac1n\E\,T_\lambda(0,ne_1)$ exists by subadditivity. For a fixed curve~$\gamma$ the cost $\int_\gamma\rho\,ds-\lambda\int_{\gamma\cap\T}\rho\,ds$ is affine and nonincreasing in~$\lambda$. So $T_\lambda$ is concave and nonincreasing in~$\lambda$, and so is~$\mu$. Clearly $\mu(0)=1$.
+\begin{itemize}
+\item \emph{Small~$\lambda$.} If $\lambda\sigma_+\le\varepsilon_0$, then $\rho^-\le\rho_\lambda\le\rho$, and $\mu(\lambda)=1$ by part~\ref{A1}.
+\item \emph{Large~$\lambda$.} The segment from~$0$ to~$ne_1$ lies in~$\T$, so $\mu(\lambda)\le(1-\lambda)\,\E\rho(0)$. By~\eqref{eq:rho-mean} this is less than~$1$ when $\lambda>1-1/\E\rho(0)$, a number in $(0,1)$.
+\end{itemize}
+Let $\lambda_c=\sup\{\lambda\in[0,1):\mu(\lambda)=1\}$. Then
+\begin{equation}\label{eq:lambda-c}
+0<\frac{\varepsilon_0}{\sigma_+}\le\lambda_c\le1-\frac1{\E\rho(0)}<1\,.
+\end{equation}
+Concave functions are continuous in the interior of their domain, so $\mu=1$ on $[0,\lambda_c]$. For $\lambda_c<\lambda<\lambda'<1$, concavity gives
+\begin{equation*}
+\frac{\mu(\lambda')-\mu(\lambda)}{\lambda'-\lambda}\le\frac{\mu(\lambda)-\mu(\lambda_c)}{\lambda-\lambda_c}<0\,.
+\end{equation*}
+So $\mu$ is strictly decreasing on $[\lambda_c,1)$.
+\end{proof}
+
+Since every curve from~$0$ to~$ne_1$ has length at least~$n$, one also has $(1-\lambda)\sigma_-\le\mu(\lambda)\le(1-\lambda)\E\rho(0)$, and so $\mu(\lambda)\to0$ as $\lambda\to1$.
+
+\begin{corollary}[where the geodesics are]\label{cor:where}
+Let $\lambda\in[0,1)$, and let $L_n$ be the maximal length in~$\T$ of a geodesic of~$\rho_\lambda$ from~$0$ to~$ne_1$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{where1} If $\lambda<\lambda_c$, then $L_n/n\to0$ almost surely and in expectation as $n\to\infty$. If $\lambda<\varepsilon_0/\sigma_+$, then $\E L_n\le C_{\lambda,\varepsilon}\,n^\varepsilon$ for every $\varepsilon>0$ and $n\ge1$.
+\item\label{where2} If $\lambda>\lambda_c$, there are $c(\lambda)>0$ and random variables~$Z_n$ such that every geodesic of~$\rho_\lambda$ from~$0$ to~$ne_1$ has length at least~$Z_n$ in~$\T$, and such that $Z_n/n\to c(\lambda)$ almost surely and in expectation as $n\to\infty$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Fix $\lambda'\in[0,1)$. The density~$\rho_{\lambda'}$ is stationary under integer translations along~$e_1$, and it is ergodic because $\rho$ has a finite range of dependence. By Kingman's theorem~\cite{Ki}, $T_{\lambda'}(0,ne_1)/n\to\mu(\lambda')$ almost surely along the integers. By the Lipschitz bound for passage times this holds for real~$n$ too, and by bounded convergence it also holds in expectation.
+
+Let $\gamma$ be a geodesic of~$\rho_\lambda$ from~$0$ to~$ne_1$. For every $\lambda'\in[0,1)$
+\begin{equation}\label{eq:compare-lambda}
+T_{\lambda'}(0,ne_1)\le\int_\gamma\rho_{\lambda'}\,ds=T_\lambda(0,ne_1)-(\lambda'-\lambda)\int_{\gamma\cap\T}\rho\,ds\,.
+\end{equation}
+
+\ref{where1} Let $\lambda<\lambda'\le\lambda_c$. By~\eqref{eq:compare-lambda}, $(\lambda'-\lambda)\sigma_-L_n\le(T_\lambda-T_{\lambda'})(0,ne_1)$, and $\frac1n(T_\lambda-T_{\lambda'})(0,ne_1)$ tends to $\mu(\lambda)-\mu(\lambda')=0$ almost surely and in expectation. If $\lambda<\lambda'=\varepsilon_0/\sigma_+$, then $T_\lambda-T_{\lambda'}\le T-T^-$, and~\eqref{eq:strong-A1} applies.
+
+\ref{where2} Take $\lambda'=\lambda_c$ in~\eqref{eq:compare-lambda}. Then $|\gamma\cap\T|\ge Z_n$ with
+\begin{equation*}
+Z_n=\frac{(T_{\lambda_c}-T_\lambda)(0,ne_1)}{(\lambda-\lambda_c)\sigma_+}\,,\qquad\frac{Z_n}n\to c(\lambda)=\frac{1-\mu(\lambda)}{(\lambda-\lambda_c)\sigma_+}>0\,,
+\end{equation*}
+almost surely and in expectation.
+\end{proof}
+
+A geodesic of~$\rho_\lambda$ from~$0$ to~$ne_1$ has length at least~$n$ and at most $\frac{\sigma_+}{(1-\lambda)\sigma_-}\,n$. So Corollary~\ref{cor:where} also describes the fraction of its length that lies in the tube. Almost surely, for $\lambda<\lambda_c$ this fraction tends to zero, and for $\lambda>\lambda_c$ it stays above a positive constant for all large~$n$.
+
+\subsection{Rare strong defects}\label{subsec:rare}
+
+The recursion does not need the defect to be weak everywhere. It is enough that strong defects are rare. In the next statement the variable~$\chi_i$ marks the unit blocks of the tube in which the defect may be strong.
+
+\begin{proposition}[rare strong defects]\label{prop:rare}
+Let $r\ge2$ and $0<\sigma'\le\sigma_-/2$. There are $\varepsilon_2,\varepsilon_3>0$, depending only on the model, $r$ and~$\sigma'$, with the following property. Let $\chi=(\chi_i)_{i\in\Z}$ be random variables with values in $\{0,1\}$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{rare1} $(\rho,\chi)$ is stationary under integer translations along~$e_1$;
+\item\label{rare2} for closed sets $A,A'\subset\R$ at distance more than~$r$, the family of all $\rho(x)$ with $x_1\in A$ and all~$\chi_i$ with $[i,i+1]\subset A$ is independent of the corresponding family for~$A'$;
+\item $\PP(\chi_0=1)\le\varepsilon_3$.
+\end{enumerate}
+Let $\sigma''<\infty$. For every realisation let $\rho'$ be a Borel function on~$\R^3$ with $\rho'=\rho$ outside~$\T$, with $\sigma'\le\rho'\le\sigma''$ in~$\T$, and with $\rho'\ge\rho-\varepsilon_2$ on $\{x\in\T:i\le x_1\le i+1\}$ whenever $\chi_i=0$. Then there are random variables $T''_n$ and~$T^+_n$, which depend only on $\rho$, $\chi$ and the constants $\varepsilon_2,\sigma',\sigma''$ and not on the choice of~$\rho'$, such that
+\begin{equation}\label{eq:sandwich}
+T''_n\le T^{\rho'}(0,ne_1)\le T^+_n\qquad\text{for all }n>0\,,
+\end{equation}
+and such that $T''_n/n\to1$ and $T^+_n/n\to1$ almost surely and in~$L^p$ for every $p<\infty$. Consequently $T^{\rho'}(0,ne_1)/n\to1$ almost surely. If $T^{\rho'}(0,ne_1)$ is measurable for every~$n$, this convergence also holds in~$L^p$ for every $p<\infty$.
+\end{proposition}
+
+So the defect may be weak everywhere and arbitrarily strong on rare unit blocks. Apart from the condition on~$\chi$, the density~$\rho'$ may depend on the realisation in an arbitrary way. So its passage time need not be a random variable, and this is why the proposition encloses it between two passage times that are.
+
+\begin{proof}
+\emph{Step 1: a lower bound for~$\rho'$.} Let $\varepsilon_2\le\sigma_-/2$. Call a block $[i,i+1]$ \emph{bad} if $\chi_i=1$. Define $\rho''=\rho$ outside~$\T$. For $x\in\T$ let $\rho''(x)=\sigma'$ if $x_1$ lies in a bad block, and $\rho''(x)=\rho(x)-\varepsilon_2$ otherwise. Then $\rho''\le\min(\rho,\rho')$, and $\rho''$ takes values in $[\sigma',\sigma_+]$. The function $W'=\rho-\rho''$ is upper semicontinuous: it is~$0$ outside the closed set~$\T$, it is~$\varepsilon_2$ on~$\T$ away from the closed bad blocks, and on these it is $\rho-\sigma'\ge\sigma_-/2\ge\varepsilon_2$. Let $T''=T^{\rho''}$ and $\Lambda'=\sigma_+/\sigma'\ge2$.
+
+\emph{Step 2: the recursion for~$T''$.} Run the proof of Proposition~\ref{prop:recursion} with $\rho''$, $W'$ and~$\Lambda'$ in place of $\rho_W$, $W$ and~$\Lambda$, with $M_0=\lceil2\Lambda'\rceil+4$ and with some $\eta<\min(1,c_1/(5\Lambda'))$. The changes are these.
+\begin{itemize}
+\item We use only intervals with integer endpoints and lengths $\ell=\ell_0k^j$, $j\ge0$. Here $\ell_0$ is an integer that satisfies the conditions in~\ref{ch2} of Step~2 there, and in addition $\ell_0\ge r+1$ and $\delta w(\ell)\ge1$ for $\ell\ge\ell_0$. By~\ref{rare1} the law of~$R_I$ depends only on~$|I|$.
+\item The facts~\ref{F1} and~\ref{F3} hold with the same proof.
+\item For~\ref{F2}, let $K_I$ be the closed $\Lambda'\ell$-neighbourhood of~$\T_I$, and let $A_I$ be the union of the unit blocks that meet the closed $\Lambda'\ell$-neighbourhood of~$I$ in~$\R$. If $x\in K_I$, then every unit block that contains~$x_1$ is contained in~$A_I$. So $\rho''$ and~$W'$ are determined in~$K_I$ by~$\rho$ and by the finitely many~$\chi_i$ with $[i,i+1]\subset A_I$. As in~\ref{F2}, the geodesics of~$\rho''$ between points of~$\T_I$ are the cheapest curves in the closed convex set~$K_I$ between these points. For fixed values of these~$\chi_i$ both $\rho''$ and~$W'$ depend continuously on~$\rho$, for uniform convergence on~$K_I$. So we can use the local form of Lemma~\ref{lem:geodesics}\ref{G3} in Section~\ref{subsec:semicontinuous}, separately for each of the finitely many values. It shows that $R_I$ is an upper semicontinuous function of the restriction of~$\rho$ to~$K_I$. So $R_I$ is a random variable, and it is a Borel function of the $\rho(x)$ with $x_1\in A_I$ and of the~$\chi_i$ with $[i,i+1]\subset A_I$. For $|i-i'|\ge M_0$ the sets $A_{I_i}$ and~$A_{I_{i'}}$ are at distance at least $(2\Lambda'+3)\ell-2\Lambda'\ell-2=3\ell-2>r$. By~\ref{rare2}, applied to one of these sets and the union of the preceding ones, the variables~$R_{I_i}$ with~$i$ in one residue class modulo~$M_0$ are independent.
+\item We have $W'=0$ outside~$\T$, and $\T\cap(I\times\R^2)\subset\T_I$ because $\delta w(\ell)\ge1$. So~\eqref{eq:sum-bound} and~\eqref{eq:max-bound} hold with $E_\ell=0$, and~\eqref{eq:E-small} is not needed.
+\item \emph{First scale.} Let $|I|=\ell_0$ and let $F$ be the event that~$A_I$ contains a bad block. Then $\PP(F)\le C\ell_0\varepsilon_3$ with a constant that depends on~$\Lambda'$, and $R_I\le2\Lambda'\ell_0(\varepsilon_2+\sigma_+\one_F)$. So
+\begin{equation*}
+\E\exp\Bigl(\frac{R_I}{\eta'a(\ell_0)}\Bigr)\le\exp\Bigl(\frac{2\Lambda'\ell_0\varepsilon_2}{\eta'a(\ell_0)}\Bigr)+C\ell_0\,\varepsilon_3\exp\Bigl(\frac{2\Lambda'\ell_0(\varepsilon_2+\sigma_+)}{\eta'a(\ell_0)}\Bigr)\le2\,,
+\end{equation*}
+if first~$\varepsilon_2$ and then~$\varepsilon_3$ are small enough.
+\end{itemize}
+Step~3 of the proof of Proposition~\ref{prop:recursion} now gives $\nrm{R_I}\le\eta'a(\ell)$ for all these intervals, and Step~4 gives $\E\,T''(0,\ell e_1)>\ell$ for $\ell=\ell_0k^j$, $j\ge0$. As for~$R_I$, the passage time $T''(0,ne_1)$ depends only on~$\rho$ and on finitely many of the~$\chi_i$, and for fixed~$\chi$ it is continuous in~$\rho$ by Lemma~\ref{lem:geodesics}\ref{G1}. So it is a random variable. By subadditivity over the integers, $\frac1n\E\,T''(0,ne_1)$ converges, and the limit is at least~$1$. It is at most~$1$ because $T''\le T$. The pair $(\rho,\chi)$ is ergodic under integer translations, since it has a finite range of dependence. So $T''(0,ne_1)/n\to1$ almost surely, along the integers, by Kingman's theorem~\cite{Ki}. By the Lipschitz bound for passage times this holds for real~$n$ too.
+
+\emph{Step 3: conclusion.} Put $T''_n=T''(0,ne_1)$ and $T^+_n=T^{\rho+\sigma''\one_{\T}}(0,ne_1)$. For every realisation $\rho''\le\rho'\le\rho+\sigma''\one_{\T}$, and this gives~\eqref{eq:sandwich}. Both bounds are random variables that do not depend on the choice of~$\rho'$. By Step~2, $T''_n/n\to1$ almost surely, and by~\eqref{eq:slow} with $s=\sigma''$ and the remark after it, $T^+_n/n\to1$ almost surely. Both quotients have values in $[\sigma',\sigma_++\sigma'']$, so they also converge in~$L^p$ for every $p<\infty$. By~\eqref{eq:sandwich}
+\begin{equation*}
+\Bigl|\frac{T^{\rho'}(0,ne_1)}n-1\Bigr|\le\Bigl|\frac{T''_n}n-1\Bigr|+\Bigl|\frac{T^+_n}n-1\Bigr|\,.
+\end{equation*}
+The right side tends to~$0$ almost surely, so the left side does. If $T^{\rho'}(0,ne_1)$ is measurable for every~$n$, then the left side also tends to~$0$ in~$L^p$ for every $p<\infty$.
+\end{proof}
+
+\section{Geodesics avoid lines}\label{sec:avoid}
+
+This section proves Theorem~\ref{thm:D}\ref{D1} and~\ref{D2}. The argument takes place in the limit fields, and compactness carries it back to the original model at the end. Section~\ref{subsec:uniform} gives estimates that hold for all arguments of a limit field at once. Section~\ref{subsec:nearby} shows that nearby paths of bounded action meet; this is where Theorem~\ref{thm:D}\ref{D3} enters, which is proved in Appendix~\ref{app:common}. It follows that two geodesics that agree at two times agree in between (Section~\ref{subsec:bubbles}), and that only finitely many distinct geodesics cross the middle of a time interval (Section~\ref{subsec:polar}). Finitely many ranges of zero area miss a given point, which is Theorem~\ref{thm:D}\ref{D2}. Constants are uniform over $D\in\cR$ throughout.
+
+\subsection{Estimates in the limit fields}\label{subsec:uniform}
+
+For a path~$X$ on a compact interval~$J$ we write $|X|=\sup_{t\in J}|X_t|$.
+
+\begin{lemma}\label{lem:uniform}
+For every $D\in\cR$ there is a random variable $U\ge1$ with $\PP(U>r)\le Ce^{-r/C}$ for all $r>0$, such that for all $0\le s<t\le1$ and $x,y\in\R^2$
+\begin{equation}\label{eq:uniform}
+|S_{s,t}(x,y)|\le U\,a_D(t-s)\Bigl(1+\log\frac1{t-s}+\log(2+|x|+|y|)\Bigr)\,.
+\end{equation}
+Moreover:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{U1} Let $X$ be a continuous path on $[0,1]$ with $|X_0|,|X_1|\le R$ and $A_D(X;[0,1])\le A$. Then $|X|$, the Hölder-$\frac12$ seminorm of~$X$, and $|A_D(X;[s,t])|$ for all $[s,t]\subset[0,1]$ are bounded by a constant $C(R,A,U)$. This constant is nondecreasing in its arguments and does not depend on~$D$.
+\item\label{U2} Fix $\zeta\in\bigl(\frac12,\frac{1+\beta_0}2\bigr)$. Every geodesic of~$D$ on $[0,1]$ with endpoints in $\overline B(0,R)$ is Hölder continuous of order~$\zeta$ with constant at most~$C_\zeta(R,U)$, which depends only on $\zeta$, $R$, $U$ and the model. Its range has zero area.
+\end{enumerate}
+\end{lemma}
+
+By~\ref{Pb} and~\ref{Pf}, the same estimates hold on every compact time interval $[a',b']$ and around every centre $z\in\R^2$, with constants that depend also on~$b'-a'$.
+
+\begin{proof}
+By~\ref{Pb}, $S_{s,t}(x,y)$ has the law of $D_{0,t-s}(0,0)$. So $\nrm{S_{s,t}(x,y)}\le C\,a_D(t-s)$ for fixed arguments, by~\ref{Pc}.
+
+\emph{Step 1: time intervals of length at least~$\frac14$.} We show that there is a random variable~$U_0$ with $\nrm{U_0}\le C$ such that $|S_{s,t}(x,y)|\le U_0$ for all $-1\le s<t\le2$ with $t-s\ge\frac14$ and all $|x|,|y|\le2$.
+
+We begin with an upper bound for $D_{s,t}(x,y)$, for $-2\le s<t\le3$ with $t-s\ge\frac14$ and $|x|,|y|\le2$. For $i\ge0$ let $t_i$ be the largest multiple of $2^{-i-5}$ with $t-t_i\ge2^{-i-5}$, and let $y_i$ be a point of $2^{-i}\Z^2$ nearest to~$y$. Then $t-t_i\in[2^{-i-5},2^{-i-4})$. The difference $t_{i+1}-t_i$ is a positive multiple of $2^{-i-6}$ and is less than $2^{-i-4}$. Also $|y_{i+1}-y_i|\le2^{1-i}$. So
+\begin{equation*}
+\frac{|y_{i+1}-y_i|^2}{2(t_{i+1}-t_i)}\le2^{7-i}\,.
+\end{equation*}
+At level~$i$ there are at most $C2^{3i}$ possible steps $\bigl((t_i,y_i),(t_{i+1},y_{i+1})\bigr)$. By~\eqref{eq:psi-max} and~\ref{Pc} the maximum~$M_i$ of~$|S|$ over these steps satisfies $\nrm{M_i}\le C(1+i)\,2^{-\beta_0i}$. By the triangle inequality in~\ref{Pa}, $D_{s,t_{i+1}}(x,y_{i+1})\le D_{s,t_i}(x,y_i)+2^{7-i}+M_i$, and $D_{s,t_i}(x,y_i)\to D_{s,t}(x,y)$ as $i\to\infty$ because $D$ is continuous. Hence
+\begin{equation*}
+D_{s,t}(x,y)\le D_{s,t_0}(x,y_0)+\sum_{i\ge0}\bigl(2^{7-i}+M_i\bigr)\,.
+\end{equation*}
+The sum does not depend on $(t,y)$ and has bounded $\psi_1$-norm. In the same way we replace $(s,x)$ by a point $(s_0,x_0)$ with $s_0>s$ and $x_0\in\Z^2$. Then $t_0-s_0\ge\frac14-2\cdot2^{-4}=\frac18$. The points $(s_0,x_0)$ and $(t_0,y_0)$ take finitely many values, so the maximum of $D_{s_0,t_0}(x_0,y_0)$ over these values has bounded $\psi_1$-norm. Adding the three pieces bounds $D_{s,t}(x,y)$ from above, simultaneously for all arguments. For $-1\le s<t\le2$ the lower bound follows from
+\begin{equation*}
+D_{-2,3}(0,0)\le D_{-2,s}(0,x)+D_{s,t}(x,y)+D_{t,3}(y,0)\,,
+\end{equation*}
+because the first and the last term on the right are bounded from above by the first part. Finally $\frac{|x-y|^2}{2(t-s)}\le32$.
+
+\emph{Step 2: all pairs.} Let $j\ge0$ be an integer and $\ell=2^{-j}$. Let $\bar s\in\frac\ell2\Z\cap[0,1]$, and let $b:\R\to\R^2$ be affine with $b(0),b(1)\in\Z^2$. Put
+\begin{align*}
+S^{j,\bar s,b}_{s',t'}(x',y')&=\frac1{a_D(\ell)}\,S_{\bar s+\ell s',\,\bar s+\ell t'}\Bigl(w_D(\ell)\bigl(x'+b(s')\bigr),\,w_D(\ell)\bigl(y'+b(t')\bigr)\Bigr)\,,\\
+D^{j,\bar s,b}_{s',t'}(x',y')&=S^{j,\bar s,b}_{s',t'}(x',y')+\frac{|x'-y'|^2}{2(t'-s')}\,.
+\end{align*}
+The field~$D^{j,\bar s,b}$ belongs to~$\cR$. For $b=0$ this follows from~\ref{Pf} and the invariance under translations of time, because the change of units preserves the quadratic term of~\eqref{eq:S}: since $w_D(\ell)^2=\ell\,a_D(\ell)$,
+\begin{equation*}
+\frac1{a_D(\ell)}\cdot\frac{|w_D(\ell)(x'-y')|^2}{2\ell(t'-s')}=\frac{|x'-y'|^2}{2(t'-s')}\,.
+\end{equation*}
+For general~$b$ it then follows from shear invariance. Let $U_{j,\bar s,b}$ be the variable of Step~1 for the field~$D^{j,\bar s,b}$, and put
+\begin{equation*}
+U=1+\sup_{j,\bar s,b}\frac{U_{j,\bar s,b}}{1+j+\log(2+|b(0)|+|b(1)|)}\,.
+\end{equation*}
+The number of triples whose denominator is at most~$r$ is at most $Ce^{Cr}$. A union bound gives $\PP(U>1+r)\le\sum_{i\ge1}Ce^{Ci}\cdot2e^{-ri/C}\le Ce^{-r/C}$ for $r\ge C$.
+
+Let $0\le s<t\le1$ and $x,y\in\R^2$. If $t-s\ge\frac14$, take $\ell=1$ and $\bar s=0$. Otherwise take $\ell=2^{-j}\in[2(t-s),4(t-s))$, and let $\bar s$ be the largest multiple of~$\frac\ell2$ with $\bar s\le s$. Then $[s,t]\subset[\bar s,\bar s+\ell]$. Put $s'=\frac{s-\bar s}\ell$ and $t'=\frac{t-\bar s}\ell$, so that $t'-s'\ge\frac14$. Let $\hat b$ be the affine function with $\hat b(s')=x/w_D(\ell)$ and $\hat b(t')=y/w_D(\ell)$. Let $b$ be the affine function whose values at $0$ and~$1$ are points of~$\Z^2$ nearest to $\hat b(0)$ and~$\hat b(1)$. Then $|\hat b-b|\le1$ on $[0,1]$. By Step~1 for~$D^{j,\bar s,b}$,
+\begin{equation*}
+|S_{s,t}(x,y)|\le a_D(\ell)\,U\,\bigl(1+j+\log(2+|b(0)|+|b(1)|)\bigr)\,.
+\end{equation*}
+Here $a_D(\ell)\le C\,a_D(t-s)$ and $j\le C(1+\log\frac1{t-s})$. Also $|b(0)|+|b(1)|\le C\bigl(1+(|x|+|y|)/w_D(\ell)\bigr)$, and $\log\frac1{w_D(\ell)}\le C(1+j)$ by~\ref{Pc}. This is~\eqref{eq:uniform} with~$CU$ in place of~$U$.
+
+\emph{Part~\ref{U1}.} By~\ref{Pc}, $a_D(\tau)\bigl(1+\log\frac1\tau\bigr)\le C$ for $\tau\in(0,1]$. Let $r\in(0,1)$. Since $\frac1{2r}+\frac1{2(1-r)}\ge2$, \eqref{eq:uniform} gives
+\begin{equation*}
+A\ge D_{0,r}(X_0,X_r)+D_{r,1}(X_r,X_1)\ge2\bigl(|X_r|-R\bigr)_+^2-CU\bigl(1+\log(2+R+|X_r|)\bigr)\,.
+\end{equation*}
+This bounds~$|X_r|$. The actions of~$X$ on $[0,s]$ and on $[t,1]$ are at least the corresponding values of~$D$, so they are bounded below. By additivity the action on $[s,t]$ is bounded above, and it is bounded below for the same reason. Then $D_{s,t}(X_s,X_t)\le A_D(X;[s,t])\le C(R,A,U)$ and~\eqref{eq:uniform} bound $\frac{|X_t-X_s|^2}{2(t-s)}$.
+
+\emph{Part~\ref{U2}.} Let $X$ be a geodesic with endpoints in $\overline B(0,R)$. Its action is $D_{0,1}(X_0,X_1)\le2R^2+CU(1+\log(2+2R))$, so part~\ref{U1} applies. Let $[s,s+\tau]\subset[0,1]$, let $r=s+\frac\tau2$ and $\bar X=\frac12(X_s+X_{s+\tau})$. Since $X$ is a geodesic,
+\begin{equation*}
+D_{s,s+\tau}(X_s,X_{s+\tau})=D_{s,r}(X_s,X_r)+D_{r,s+\tau}(X_r,X_{s+\tau})\,.
+\end{equation*}
+The quadratic part of the right side, that is, the part that comes from the last term in~\eqref{eq:S}, exceeds the quadratic part of the left side by exactly $\frac2\tau|X_r-\bar X|^2$. So by~\eqref{eq:uniform} and~\ref{Pc}
+\begin{equation*}
+|X_r-\bar X|^2\le C(R,U)\,\tau^{1+\beta_0}\Bigl(1+\log\frac1\tau\Bigr)\le C_\zeta(R,U)\,\tau^{2\zeta}\,.
+\end{equation*}
+Here and below $C_\zeta(R,U)$ may change from line to line. Let $\Delta_j$ be the largest increment of~$X$ over the dyadic intervals of length~$2^{-j}$ in $[0,1]$. Then $\Delta_{j+1}\le\frac12\Delta_j+C_\zeta(R,U)2^{-\zeta j}$. Since $\zeta<1$, this gives $\Delta_j\le C_\zeta(R,U)2^{-\zeta j}$ for all~$j$, and the Hölder bound follows. The range is covered by $J$ discs of radius $C_\zeta(R,U)J^{-\zeta}$, whose total area is at most $C_\zeta(R,U)J^{1-2\zeta}$. This tends to~$0$ as $J\to\infty$.
+\end{proof}
+
+\paragraph{A bound from one time slab.} The construction of~$U$ uses values of~$D$ at times outside $[0,1]$. In Appendix~\ref{app:common} we need a variable that depends on the time slab $[0,1]$ only. Put
+\begin{equation}\label{eq:U-star}
+U_*=1+\sup_{\substack{s,t\in\Q\cap[0,1],\,s<t\\x,y\in\Q^2}}\frac{|S_{s,t}(x,y)|}{(t-s)^{\beta_0}\bigl(1+\log\frac1{t-s}+\log(2+|x|+|y|)\bigr)}\,.
+\end{equation}
+This is a supremum of countably many continuous functions of the restriction of~$D$ to $[0,1]$, so it is a Borel function of this restriction. By~\ref{Pc} we have $a_D(\tau)\le C\tau^{\beta_0}$ for $\tau\in(0,1]$. So~\eqref{eq:uniform} gives $U_*\le1+CU$, and hence $\PP(U_*>r)\le Ce^{-r/C}$ for all $r>0$ and $D\in\cR$. By continuity
+\begin{equation}\label{eq:U-star-bound}
+|S_{s,t}(x,y)|\le U_*\,(t-s)^{\beta_0}\Bigl(1+\log\frac1{t-s}+\log(2+|x|+|y|)\Bigr)
+\end{equation}
+for all real $0\le s<t\le1$ and all $x,y\in\R^2$. Part~\ref{U1} of Lemma~\ref{lem:uniform} also holds with~$U_*$ in place of~$U$. Indeed, the only property of the factor $a_D(\tau)$ in~\eqref{eq:uniform} that its proof uses is that $a_D(\tau)\bigl(1+\log\frac1\tau\bigr)$ is bounded for $\tau\in(0,1]$, and $\tau^{\beta_0}\bigl(1+\log\frac1\tau\bigr)$ is bounded as well.
+
+\subsection{Nearby paths meet}\label{subsec:nearby}
+
+\begin{lemma}\label{lem:meet}
+Let $D\in\cR$, let $J=[a',b']$ with rational $a'<b'$, and let $M<\infty$. Almost surely there is $\delta>0$ such that any two continuous paths $X,Y$ on~$J$ with
+\begin{equation}\label{eq:meet}
+|X|,|Y|\le M\,,\qquad A_D(X;J),A_D(Y;J)\le M\,,\qquad\sup_J|X-Y|\le\delta
+\end{equation}
+satisfy $X_t=Y_t$ for some $t\in J$.
+\end{lemma}
+
+\begin{proof}
+Let $\cE_\delta$ and $\cE'_\delta$ be the events of Lemma~\ref{lem:B5}: in~$D$ there are two paths with~\eqref{eq:meet} that never meet, and there are two paths with~\eqref{eq:meet} where the action of the second one is measured in an independent copy~$D'$. The claim fails exactly on $\bigcap_{\delta>0}\cE_\delta$. By Lemma~\ref{lem:B5}, $\PP(\cE_\delta)\le\PP(\cE'_\delta)$. We show that $\bigcap_{\delta>0}\cE'_\delta$ is a null set. On this event take $\delta_i\to0$ and corresponding pairs $(X^i,Y^i)$. By Lemma~\ref{lem:uniform}\ref{U1}, applied to~$D$ and to~$D'$ on~$J$, these paths are equicontinuous. So along a subsequence $X^i\to X$ uniformly, and $Y^i\to X$ as well. By lower semicontinuity $A_D(X;J)\le M$ and $A_{D'}(X;J)\le M$. By Theorem~\ref{thm:D}\ref{D3} this has probability zero. The events~$\cE'_\delta$ decrease as $\delta\downarrow0$, so $\PP(\cE_\delta)\le\PP(\cE'_\delta)\to0$.
+\end{proof}
+
+\subsection{No interior bubbles}\label{subsec:bubbles}
+
+Lemma~\ref{lem:meet} makes two nearby geodesics meet at some time in each of two given intervals. We now show that they then agree between the two meeting times. The proof perturbs the field by a shear with a corner at an intermediate time. This does not change the law of the field, and it can produce a pair of geodesics with a bubble for only countably many values of the parameter.
+
+\begin{lemma}\label{lem:bubbles}
+Let $D\in\cR$. Almost surely the following holds. If two geodesics of~$D$ on $[0,1]$ agree at two times $r_1<r_2$ in $(0,1)$, then they agree on $[r_1,r_2]$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: reduction.} Suppose that $X$ and~$Y$ violate the claim. Let $\widetilde X$ be equal to~$Y$ on $[r_1,r_2]$ and to~$X$ elsewhere. On $[r_1,r_2]$ both $X$ and~$Y$ have action $D_{r_1,r_2}(X_{r_1},X_{r_2})$. So $\widetilde X$ is a geodesic, it agrees with~$X$ outside $(r_1,r_2)$, and it differs from~$X$ at some rational time in $(r_1,r_2)$. Hence it is enough to show that $\PP(\fB)=0$ for each of the following countably many events. Let $t\in(0,1)$ be rational, let $I_1\subset(0,t)$ and $I_2\subset(t,1)$ be compact intervals with rational endpoints and nonempty interiors, and let $i\in\{1,2\}$. Then $\fB=\fB(t,I_1,I_2,i)$ is the event that there are two geodesics of~$D$ on $[0,1]$ that agree on $I_1\cup I_2$ and whose $i$-th coordinates at time~$t$ differ.
+
+\emph{Step 2: tilting.} For $\vartheta\in\R$ let $b_\vartheta:[0,1]\to\R^2$ be linear on $[0,t]$ and on $[t,1]$, with $b_\vartheta(0)=b_\vartheta(1)=0$ and $b_\vartheta(t)=\vartheta e_i$, where $e_i$ is the $i$-th unit vector of~$\R^2$. Define a field~$D^\vartheta$ on $[0,1]$ as follows. For $s<u$ in the same one of the intervals $[0,t]$, $[t,1]$ let
+\begin{equation*}
+S^\vartheta_{s,u}(x,y)=S_{s,u}\bigl(x-b_\vartheta(s),y-b_\vartheta(u)\bigr)\,,
+\end{equation*}
+and extend~$D^\vartheta$ across~$t$ by composition, as in~\eqref{eq:gluing}. By shear invariance, the restriction of~$D^\vartheta$ to each of the two slabs has the law of the restriction of~$D$, and the two restrictions are independent. So the gluing argument in Section~\ref{subsec:fields} applies for each fixed~$\vartheta$. It shows that $D^\vartheta$ is almost surely a field on $[0,1]$ with property~\ref{Pa}, that it has the law of~$D$ on $[0,1]$, and that the action in~$D^\vartheta$ is the sum of the actions over the two slabs. Let $X$ be a continuous path on $[0,1]$. We apply~\eqref{eq:shear-action} on $[0,t]$ and on $[t,1]$, with $b=-b_\vartheta$, whose slopes are $-\frac{\vartheta e_i}t$ and $\frac{\vartheta e_i}{1-t}$. With $X^{(i)}$ for the $i$-th coordinate of~$X$, the cross terms add up to
+\begin{equation*}
+\vartheta\,\frac{X^{(i)}_t-X^{(i)}_0}t-\vartheta\,\frac{X^{(i)}_1-X^{(i)}_t}{1-t}\,.
+\end{equation*}
+Since $\frac1t+\frac1{1-t}=\frac1{t(1-t)}$, it follows that $A_{D^\vartheta}(X+b_\vartheta;[0,1])$ is equal to
+\begin{equation*}
+\Phi_\vartheta(X)=A_D(X;[0,1])+\frac{\vartheta\,X^{(i)}_t}{t(1-t)}
+\end{equation*}
+up to a term that depends only on $t$, $\vartheta$, $X_0$ and~$X_1$. So $X+b_\vartheta$ is a geodesic of~$D^\vartheta$ if and only if $X$ minimises~$\Phi_\vartheta$ among all continuous paths with the same endpoints as~$X$. Let $\Theta$ be the random set of all~$\vartheta$ for which there are two continuous paths that agree on $I_1\cup I_2$, have different $i$-th coordinates at time~$t$, and each minimise~$\Phi_\vartheta$ for their own endpoints. Then for each fixed~$\vartheta$, almost surely $D^\vartheta\in\fB$ if and only if $\vartheta\in\Theta$.
+
+\emph{Step 3: measurability.} For $M,q\in\N$ let $G_{M,q}$ be the set of all $(\vartheta,D)$ for which there are paths $X,Y$ on $[0,1]$ with $X=Y$ on $I_1\cup I_2$, with $|X|,|Y|\le M$, with Hölder-$\frac12$ seminorms at most~$M$, with $|X^{(i)}_t-Y^{(i)}_t|\ge\frac1q$, and such that $Z=X$ and $Z=Y$ both satisfy
+\begin{equation}\label{eq:closed-condition}
+\Phi_\vartheta(Z)-\inf_{z\in\R^2}\Bigl\{D_{0,t}(Z_0,z)+D_{t,1}(z,Z_1)+\frac{\vartheta z^{(i)}}{t(1-t)}\Bigr\}\le0\,.
+\end{equation}
+Here $D$ ranges over all fields. The partition $\{0,1\}$ gives
+\begin{equation*}
+\Phi_\vartheta(Z)\ge D_{0,1}(Z_0,Z_1)+\frac{\vartheta Z^{(i)}_t}{t(1-t)}>-\infty\,,
+\end{equation*}
+and the infimum in~\eqref{eq:closed-condition} is less than~$+\infty$. So the left side of~\eqref{eq:closed-condition} is a well-defined element of $(-\infty,+\infty]$, even if $\Phi_\vartheta(Z)=+\infty$ or if the infimum is~$-\infty$. The first term is lower semicontinuous in $(\vartheta,D,Z)$. The infimum is upper semicontinuous, because it is an infimum of continuous functions. So the condition~\eqref{eq:closed-condition} is closed in $(\vartheta,D,Z)$. The other conditions are closed too, and the pairs $(X,Y)$ that they allow form a compact set. The projection of a closed set along a compact factor is closed. So $G_{M,q}$ is closed, and $G=\bigcup_{M,q}G_{M,q}$ is a Borel set.
+
+We claim that almost surely, for all~$\vartheta$ at once, $\vartheta\in\Theta$ if and only if $(\vartheta,D)\in G$. By~\ref{Pa}, every path~$Z'$ with the endpoints of~$Z$ satisfies $A_D(Z';[0,1])\ge D_{0,t}(Z_0,Z'_t)+D_{t,1}(Z'_t,Z_1)$, with equality if $Z'$ consists of two geodesics. So~\eqref{eq:closed-condition} says exactly that $Z$ minimises~$\Phi_\vartheta$ for its endpoints. A minimiser has finite action, so by Lemma~\ref{lem:uniform}\ref{U1} its positions and its Hölder-$\frac12$ seminorm are finite. This proves the claim.
+
+\emph{Step 4: $\Theta$ is countable.} We work on the almost sure event where Lemma~\ref{lem:uniform} holds and where Lemma~\ref{lem:meet} holds for $J=I_1$ and $J=I_2$ and all integers~$M$. For each $\vartheta\in\Theta$ fix a pair $X^\vartheta,Y^\vartheta$ as in the definition of~$\Theta$, and an integer $M(\vartheta)$ that bounds $|X^\vartheta|$ and the actions $A_D(X^\vartheta;I_1)$ and $A_D(X^\vartheta;I_2)$. For each~$M$ let $\delta(M)$ be the smaller of the two constants of Lemma~\ref{lem:meet}. The space of continuous functions on $I_1\cup I_2$ is separable, so it is a countable union of sets of diameter at most~$\delta(M)$. This divides~$\Theta$ into countably many classes such that two elements $\vartheta,\vartheta'$ of the same class satisfy $M(\vartheta)=M(\vartheta')=M$ and $\sup_{I_1\cup I_2}|X^\vartheta-X^{\vartheta'}|\le\delta(M)$.
+
+Let $\vartheta<\vartheta'$ be in the same class. By Lemma~\ref{lem:meet} there are $r_1\in I_1$ and $r_2\in I_2$ at which $X^\vartheta$ and~$X^{\vartheta'}$ agree. Since $X^\vartheta=Y^\vartheta$ and $X^{\vartheta'}=Y^{\vartheta'}$ on $I_1\cup I_2$, all four paths $X^\vartheta,Y^\vartheta,X^{\vartheta'},Y^{\vartheta'}$ agree at~$r_1$ and at~$r_2$. Let $P\in\{X^\vartheta,Y^\vartheta\}$ and $P'\in\{X^{\vartheta'},Y^{\vartheta'}\}$. Since $r_1<t<r_2$, each of $P$, $P'$ can be replaced by the other one on $[r_1,r_2]$. By minimality
+\begin{align*}
+A_D(P;[r_1,r_2])+\frac{\vartheta\,P^{(i)}_t}{t(1-t)}&\le A_D(P';[r_1,r_2])+\frac{\vartheta\,P'^{(i)}_t}{t(1-t)}\,,\\
+A_D(P';[r_1,r_2])+\frac{\vartheta'\,P'^{(i)}_t}{t(1-t)}&\le A_D(P;[r_1,r_2])+\frac{\vartheta'\,P^{(i)}_t}{t(1-t)}\,.
+\end{align*}
+All terms are finite. Adding the two inequalities gives $(\vartheta'-\vartheta)\bigl(P'^{(i)}_t-P^{(i)}_t\bigr)\le0$, that is, $P'^{(i)}_t\le P^{(i)}_t$. So the open interval between the $i$-th coordinates of $X^{\vartheta'}_t$ and~$Y^{\vartheta'}_t$ lies to the left of the open interval between those of $X^\vartheta_t$ and~$Y^\vartheta_t$. In one class these nonempty open intervals are pairwise disjoint, so the class is countable. Hence $\Theta$ is countable.
+
+\emph{Step 5: conclusion.} For each fixed~$\vartheta$ the field~$D^\vartheta$ has the law of~$D$, and by Steps 2 and~3, almost surely $D^\vartheta\in\fB$ if and only if $(\vartheta,D)\in G$. Since $G$ is a Borel set, Fubini's theorem gives
+\begin{equation*}
+\PP(\fB)=\int_0^1\PP(D^\vartheta\in\fB)\,d\vartheta=\int_0^1\PP\bigl((\vartheta,D)\in G\bigr)\,d\vartheta=\E\,\bigl|\Theta\cap[0,1]\bigr|=0\,,
+\end{equation*}
+where $|\Theta\cap[0,1]|$ is the Lebesgue measure of a countable set.
+\end{proof}
+
+\subsection{Lines are polar}\label{subsec:polar}
+
+\begin{proposition}\label{prop:polar}
+Let $D\in\cR$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{pol1} Almost surely, for all $R<\infty$ and $0<t_1<t_2<1$, the geodesics of~$D$ on $[0,1]$ with both endpoints in $B(0,R)$ have only finitely many distinct restrictions to $[t_1,t_2]$.
+\item\label{pol2} Let $b:\R\to\R^2$ be affine. Almost surely no geodesic of~$D$ on any compact interval $[s,t]$ passes through~$b(r)$ at a time $r\in(s,t)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\ref{pol1} It is enough to consider rational $t_1,t_2$ and integers~$R$. Let $J_1\subset(0,t_1)$ and $J_2\subset(t_2,1)$ be compact intervals with rational endpoints and nonempty interiors. By Lemma~\ref{lem:uniform} there is a random integer~$M$ such that all these geodesics have positions, Hölder-$\frac12$ seminorms, and actions on~$J_1$ and on~$J_2$ bounded by~$M$. Let $\delta$ be the smaller of the two constants of Lemma~\ref{lem:meet} for this~$M$. By the Arzelà--Ascoli theorem, the restrictions of the geodesics to~$J_1$, and those to~$J_2$, are covered by finitely many sets of diameter at most~$\delta$. Two geodesics that lie in the same set over~$J_1$ and in the same set over~$J_2$ meet in~$J_1$ and in~$J_2$. By Lemma~\ref{lem:bubbles} they agree on $[t_1,t_2]$.
+
+\ref{pol2} By shear and translation invariance we may assume that $b=0$: the field~$D^b$ in~\eqref{eq:shear-action} has the law of~$D$, and $X$ is a geodesic of~$D$ if and only if $X-b$ is a geodesic of~$D^b$. A geodesic on $[s,t]$ that passes through~$0$ at $r\in(s,t)$ contains a geodesic on an interval $[s',t']$ with rational endpoints and $r\in(s',t')$. By~\ref{Pb} and~\ref{Pf} it is enough to consider $[s',t']=[0,1]$. So fix rational $0<t_1<t_2<1$ and an integer~$R$. For $z\in\R^2$ let $\cH_z$ be the event that some geodesic of~$D$ on $[0,1]$ with endpoints in $\overline B(z,R)$ passes through~$z$ at a time in $[t_1,t_2]$. We show that $\PP(\cH_0)=0$.
+
+By translation invariance $\PP(\cH_z)=\PP(\cH_0)$ for all~$z$. The set $\{(z,D):\cH_z\text{ occurs}\}$ is measurable, up to a null set of fields. It is the union over $M\in\N$ of the projections of the sets of all $(z,D,X,r)$ such that $X$ has positions and Hölder-$\frac12$ seminorm at most~$M$, $X_0,X_1\in\overline B(z,R)$, $r\in[t_1,t_2]$, $X_r=z$ and $A_D(X;[0,1])-D_{0,1}(X_0,X_1)\le0$. These sets are closed, and $(X,r)$ ranges over a compact set. So by Fubini's theorem
+\begin{equation*}
+\pi\,\PP(\cH_0)=\int_{|z|\le1}\PP(\cH_z)\,dz=\E\,\bigl|\{z:|z|\le1,\ \cH_z\text{ occurs}\}\bigr|\,.
+\end{equation*}
+If $|z|\le1$ and $\cH_z$ occurs, then $z$ is the position at a time in $[t_1,t_2]$ of a geodesic on $[0,1]$ with endpoints in $\overline B(0,R+1)$. By~\ref{pol1}, almost surely these geodesics have only finitely many distinct restrictions to $[t_1,t_2]$, and by Lemma~\ref{lem:uniform}\ref{U2} the range of each of them has zero area. So almost surely the set on the right side is contained in a finite union of sets of zero area, and its area is zero. Hence $\PP(\cH_0)=0$.
+\end{proof}
+
+Proposition~\ref{prop:polar}\ref{pol2} is Theorem~\ref{thm:D}\ref{D2}.
+
+\begin{remark}\label{rem:dimension}
+The dimension enters only in the last step. The range of a geodesic has dimension at most $1/\zeta<2$, so it has zero area. With one transverse dimension the range of a geodesic contains intervals, and the statement is false.
+\end{remark}
+
+\subsection{Proof of the avoidance estimate}\label{subsec:avoidance}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}\ref{D1}]
+The statement for some~$k$ implies the statement for all smaller~$k$, so we may assume that $k\ge4$. If $z$ is a point of a geodesic of~$\rho$ from~$p$ to~$q$, then $T(p,z)+T(z,q)=T(p,q)$, and~\eqref{eq:near-geodesic} holds. So it is enough to prove the statement about points $p,q,z$ with~\eqref{eq:near-geodesic}.
+
+Suppose that it fails for some $k\ge4$ and $\xi>0$. Then there are $n_j\to\infty$ and $\delta_j\to0$ such that, for $n=n_j$ and $\delta=\delta_j$, with probability more than~$\xi$ there are $p,q,z\in[0,n]\times\{|x_\perp|\le\delta w(n)\}$ with
+\begin{equation}\label{eq:failure}
+T(p,z)+T(z,q)\le T(p,q)+\delta\,a(n)\,,\qquad|z_1-p_1|>\frac nk\,,\qquad|z_1-q_1|>\frac nk\,.
+\end{equation}
+This failure is an event. It is the union over $i\in\N$ of the sets on which some $p,q,z$ satisfy~\eqref{eq:failure} with the two strict inequalities replaced by $|z_1-p_1|\ge\frac nk+\frac1i$ and $|z_1-q_1|\ge\frac nk+\frac1i$. By Lemma~\ref{lem:geodesics}\ref{G1} the passage times are continuous in $(\rho,p,q,z)$, so for fixed~$i$ these conditions are closed in $(\rho,p,q,z)$. The points $p,q,z$ range over a compact set, so the projection to~$\rho$ is closed, and the union is a Borel set. By symmetry we may assume that $p_1\le q_1$.
+
+\emph{Step 1: $z$ lies between $p$ and~$q$.} We claim that, with probability tending to~$1$ as $n\to\infty$,
+\begin{equation}\label{eq:straight}
+\bigl|T(x,y)-|x-y|\bigr|\le n^{1/2}\qquad\text{for all }x,y\in[0,n]\times\{|x_\perp|\le w(n)\}\,.
+\end{equation}
+Passage times and distances are Lipschitz in the endpoints, so it is enough to prove this with $\frac12n^{1/2}$ for the at most $Cn^6$ pairs of points of~$\Z^3$ within distance~$2$ of this set. If $|x-y|<N_0$, the left side is bounded by a constant. If $N_0\le|x-y|\le3n$, then $a(|x-y|)\le Cn^{\beta_1}$ by~\eqref{eq:a-powers}, and by~\ref{I2} the bound fails with probability at most $2\exp(-c\,n^{1/2-\beta_1})$. Since $\beta_1<\frac12$, a union bound proves~\eqref{eq:straight}.
+
+Suppose that~\eqref{eq:straight} holds and that $z_1<p_1-\frac nk$. Then $|p-z|+|z-q|\ge(p_1-z_1)+(q_1-z_1)$ and $|p-q|\le(q_1-p_1)+2\delta w(n)$, so
+\begin{equation*}
+T(p,z)+T(z,q)-T(p,q)\ge\frac{2n}k-2\delta w(n)-3n^{1/2}>\delta\,a(n)
+\end{equation*}
+for large~$n$, by~\eqref{eq:a-powers}. This contradicts~\eqref{eq:failure}. The case $z_1>q_1+\frac nk$ is the same. So $p_1+\frac nk<z_1<q_1-\frac nk$.
+
+\emph{Step 2: passage to the limit.} For $\eta\in(0,1]$ and a field~$F$ let
+\begin{equation}\label{eq:Psi}
+\Psi_\eta(F)=\min\bigl\{F_{s,r}(x,x')+F_{r,t}(x',y)-F_{s,t}(x,y)\bigr\}
+\end{equation}
+over all $0\le s<r<t\le1$ with $r-s\ge\frac1k$ and $t-r\ge\frac1k$, and all $|x|,|x'|,|y|\le\eta$. This is a minimum over a compact set, and $\Psi_\eta$ is continuous for locally uniform convergence. In the combination~\eqref{eq:Psi} the deterministic terms of the rescaled field~$D^n$ in~\eqref{eq:Dn} cancel. So~\eqref{eq:failure} and Step~1 give, for $j$ so large that $\delta_j\le\eta$,
+\begin{equation*}
+\PP\bigl(\Psi_\eta(D^{n_j})\le\delta_j\bigr)\ge\xi-o(1)\,.
+\end{equation*}
+Along a subsequence $D^{n_j}$ converges in law to some $D\in\cR$. Let $\varepsilon>0$. The set $\{F:\Psi_\eta(F)\le\varepsilon\}$ is closed, so $\PP(\Psi_\eta(D)\le\varepsilon)\ge\xi$ by the portmanteau theorem. Let $\varepsilon\downarrow0$ to get $\PP(\Psi_\eta(D)\le0)\ge\xi$. These events decrease as $\eta\downarrow0$, so with probability at least~$\xi$ they occur for all $\eta\in(0,1]$. In that case, by compactness and continuity, there are $0\le s<r<t\le1$ with $r-s\ge\frac1k$, $t-r\ge\frac1k$ and
+\begin{equation*}
+D_{s,r}(0,0)+D_{r,t}(0,0)\le D_{s,t}(0,0)\,.
+\end{equation*}
+By the triangle inequality in~\ref{Pa} this is an equality.
+
+\emph{Step 3: contradiction.} Join a geodesic of~$D$ from $(s,0)$ to $(r,0)$ and one from $(r,0)$ to $(t,0)$. The resulting path has action $D_{s,t}(0,0)$, so it is a geodesic on $[s,t]$ that passes through~$0$ at the interior time~$r$. By Theorem~\ref{thm:D}\ref{D2} with $b=0$ this has probability zero.
+\end{proof}
+
+\section{Confinement cost and power-law traps}\label{sec:confinement}
+
+This section proves Theorems~\ref{thm:B} and~\ref{thm:C}. The confinement cost is computed from the inputs \ref{I1}--\ref{I3} by a decomposition into dyadic scales: a path confined to a tube of radius $w(\ell)$ loses an amount of order~$a(\ell)$ on every stretch of length~$\ell$. Theorem~\ref{thm:B} then compares a trap with this cost, and the power laws of Theorem~\ref{thm:C} are a special case that can be stated in terms of~$a(n)$ alone. The last two subsections contain two refinements, on growth between arbitrary scales and on the size of the gain at weak coupling.
+
+\subsection{The cost of confinement}\label{subsec:cost}
+
+For $R\ge0$ and $p,q\in\T^R$ let $T_R(p,q)$ be the infimum of $\int_\gamma\rho\,ds$ over the curves of finite length from~$p$ to~$q$ in $\T^R=\{|x_\perp|\le R\}$. By stationarity and the triangle inequality $n\mapsto\E\,T_R(0,ne_1)$ is subadditive. So
+\begin{equation}\label{eq:cost}
+1+\fc(R)=\lim_{n\to\infty}\frac{\E\,T_R(0,ne_1)}n=\inf_{n>0}\frac{\E\,T_R(0,ne_1)}n\,.
+\end{equation}
+Clearly $\fc$ is nonincreasing and nonnegative, and $\fc(0)=\E\rho(0)-1$.
+
+\begin{proposition}[confinement cost]\label{prop:confinement}
+There are $0<c\le C<\infty$ and $N_0'\ge N_0$ such that for $\ell\ge N_0'$ and $R=w(\ell)$
+\begin{equation}\label{eq:confinement}
+c\,\frac{a(\ell)}\ell\le\fc(R)\le C\,\frac{a(\ell)}\ell=C\,\frac{R^2}{\ell^2}\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We choose $N_0'\ge2N_0$ such that $w(\ell)\le\ell$ and $8a(\ell)\le\ell$ for $\ell\ge N_0'$. Put $\ell_i=2^{-i}\ell$, and let $i_1$ be the largest~$i$ with $\ell_i\ge N_0$.
+
+\emph{Step 1: upper bound.} For $0\le i\le i_1$ apply~\ref{I3} to the $2^i$ pairs $j\ell_ie_1$, $(j+1)\ell_ie_1$ with $0\le j<2^i$ and with $H=R/w(\ell_i)$. Let $F_i$ be the intersection of the $2^i$ events. On~$F_i$ all geodesics of~$\rho$ between these pairs stay in~$\T^R$. Since $w(\ell)^2/w(\ell_i)^2=2^ia(\ell)/a(\ell_i)\ge c\,2^{i(1+\beta_0)}$,
+\begin{equation*}
+\PP(F_i^c)\le2^{i+1}\exp\bigl(-c\,2^{i(1+\beta_0)}\bigr)\,.
+\end{equation*}
+Put $\Sigma_i=\sum_{j<2^i}T(j\ell_ie_1,(j+1)\ell_ie_1)$. By~\ref{I2} and~\ref{I1}, $\nrm{\Sigma_i-\ell}\le C\,2^ia(\ell_i)\le C\,2^ia(\ell)$. On~$F_i$ we can concatenate geodesics inside~$\T^R$, so $T_R(0,\ell e_1)\le\Sigma_i$. The segment gives $T_R(0,\ell e_1)\le\sigma_+\ell$ always. Use~$\Sigma_i$ for the first $i\le i_1$ for which $F_i$ occurs, and the segment if there is none:
+\begin{equation*}
+T_R(0,\ell e_1)-\ell\le|\Sigma_0-\ell|+\sum_{i=1}^{i_1}\one_{F_{i-1}^c}|\Sigma_i-\ell|+\sigma_+\ell\,\one_{F_{i_1}^c}\,.
+\end{equation*}
+By the Cauchy--Schwarz inequality and~\eqref{eq:psi-moments}, the expectation of the sum over $i\ge1$ is at most $\sum_{i\ge1}\PP(F_{i-1}^c)^{1/2}\,C\,2^ia(\ell)\le C\,a(\ell)$. Since $\ell<2N_02^{i_1}$, the last term has expectation at most~$C$. So $\E\,T_R(0,\ell e_1)\le\ell+C\,a(\ell)$, and~\eqref{eq:cost} gives the upper bound in~\eqref{eq:confinement}.
+
+\emph{Step 2: lower bound.} Let $s_0\ge1$ be an integer, to be chosen, and let $L=s_0\ell$. Let $\Pi_i=\{iL\}\times\{|x_\perp|\le R\}$ and $M_i=\min\{T(p,q):p\in\Pi_{i-1},q\in\Pi_i\}$. Take a curve in~$\T^R$ from~$0$ to~$nLe_1$, and cut it at the first times at which it reaches the planes $\{x_1=iL\}$. The pieces run from~$\Pi_{i-1}$ to~$\Pi_i$. So $T_R(0,nLe_1)\ge\sum_{i\le n}M_i$, and by stationarity
+\begin{equation*}
+1+\fc(R)\ge\frac{\E M_1}L\,.
+\end{equation*}
+By the triangle inequality
+\begin{equation}\label{eq:M1}
+M_1\ge T\bigl(-\ell e_1,(L+\ell)e_1\bigr)-\max_{p\in\Pi_0}T(-\ell e_1,p)-\max_{q\in\Pi_1}T\bigl(q,(L+\ell)e_1\bigr)\,.
+\end{equation}
+We claim that
+\begin{equation}\label{eq:fan}
+\E\max_{|x|\le R}T\bigl(-\ell e_1,(0,x)\bigr)\le\ell+C_3\,a(\ell)\,.
+\end{equation}
+By symmetry the same bound holds for the last maximum in~\eqref{eq:M1}. Then, by~\ref{I2} and~\ref{I1},
+\begin{equation*}
+\E M_1\ge(s_0+2)\ell+c_1\,a\bigl((s_0+2)\ell\bigr)-2\ell-2C_3\,a(\ell)\ge L+\bigl(c\,s_0^{\beta_0}-2C_3\bigr)a(\ell)\,.
+\end{equation*}
+Choose~$s_0$ so large that the bracket is at least~$1$. This gives $\fc(R)\ge\frac{a(\ell)}{s_0\ell}$.
+
+\emph{Step 3: proof of~\eqref{eq:fan}.} For $|x|\le R$ let $x_0=0$, and for $i\ge1$ let $x_i$ be a point of $R2^{-i}\Z^2$ nearest to~$x$. Then $|x_{i+1}-x_i|\le2R2^{-i}$ for all $i\ge0$. Put $P_i=(-\ell_i,x_i)$, so that $P_0=-\ell e_1$. For $i<i_1$ the distance $d_i=|P_{i+1}-P_i|$ satisfies
+\begin{equation*}
+N_0\le\ell_{i+1}\le d_i\le\ell_{i+1}+\frac{(2R2^{-i})^2}{2\ell_{i+1}}=\ell_{i+1}+4\cdot2^{-i}a(\ell)\,,
+\end{equation*}
+because $R^2=\ell a(\ell)$. Since $8a(\ell)\le\ell$, one has $d_i\le2^{-i}\ell\le\ell$. At level~$i$ there are at most $C2^{2i}$ pairs $(P_i,P_{i+1})$. By~\ref{I1} and~\ref{I2}, $\nrm{T(P_i,P_{i+1})-d_i}\le C\,a(d_i)\le C\,2^{-\beta_0i}a(\ell)$. So by~\eqref{eq:psi-max}
+\begin{equation*}
+\E\max_{(P_i,P_{i+1})}T(P_i,P_{i+1})\le\ell_{i+1}+4\cdot2^{-i}a(\ell)+C(1+i)\,2^{-\beta_0i}a(\ell)\,.
+\end{equation*}
+Sum over $i<i_1$. The last point~$P_{i_1}$ is within distance~$C$ of $(0,x)$, because $\ell_{i_1}<2N_0$ and $R\le\ell$. This proves~\eqref{eq:fan}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:B}}\label{subsec:proofB}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}\ref{B1}]
+Proposition~\ref{prop:confinement} gives~\eqref{eq:B1} for $n\ge N_0'$. In particular $\fc(R)>0$ for every $R\ge0$, because $\fc$ is nonincreasing. So for $N_0\le n\le N_0'$ the bounds~\eqref{eq:B1} hold with other constants, and we may use them for all $n\ge N_0$.
+
+Every $R\ge w(N_0')$ is of the form $R=w(\ell)$ with $\ell\ge N_0'$. By~\eqref{eq:a-powers}, $R^2=\ell a(\ell)$ lies between $c\,\ell^{1+\beta_0}$ and $C\,\ell^{1+\beta_1}$. So
+\begin{equation*}
+c\,R^{-2(1-\beta_0)/(1+\beta_0)}\le\frac{R^2}{\ell^2}\le C\,R^{-2(1-\beta_1)/(1+\beta_1)}\,.
+\end{equation*}
+The function $\beta\mapsto\frac{2(1-\beta)}{1+\beta}$ is decreasing. It equals $\frac{2098}{1149}$ at $\beta=\frac{50}{1099}$ and $1$ at $\beta=\frac13$. Since $\beta_0>\frac{50}{1099}$ and $\beta_1<\frac13$, the bounds~\eqref{eq:B1-powers} follow for $R\ge w(N_0')$. For $1\le R\le w(N_0')$ use $0<\fc(w(N_0'))\le\fc(R)\le\fc(0)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}\ref{B2}]
+A curve in~$\T^R$ from~$0$ to~$ne_1$ has length at least~$n$, and $W(|x_\perp|)\ge W(R)$ along it. So $T^W(0,ne_1)\le T_R(0,ne_1)-n\,W(R)$, and $1-\fg(W)\le1+\fc(R)-W(R)$. This is the first claim.
+
+Let $W\le\varepsilon_1\fc$. Then $W(0)\le\varepsilon_1(\E\rho(0)-1)$. By part~\ref{B1}, $W(w(n))\le\varepsilon_1\fc(w(n))\le C\varepsilon_1\frac{a(n)}n$ for all $n\ge N_0$. So for small~$\varepsilon_1$ the hypothesis~\eqref{eq:weak-trap} of Proposition~\ref{prop:recursion} holds with $N=\infty$ and $\eta=\eta_0$, and $\fg(W)=0$.
+\end{proof}
+
+\begin{remark}\label{rem:equivalent}
+Solving $R^2=\ell a(\ell)$ for~$\ell$ shows the following for $0\le\kappa<1$. One has $a(n)\ge c\,n^\kappa$ for all large~$n$, with some $c>0$, if and only if $\fc(R)\ge c'R^{-2(1-\kappa)/(1+\kappa)}$ for all large~$R$, with some $c'>0$. So a lower bound for the fluctuations is the same as a lower bound for the cost of confinement.
+\end{remark}
+
+\begin{corollary}[tubes]\label{cor:tubes}
+Let $R>0$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{tub1} Let $u_c(R)$ be the supremum of all $u\in[0,\sigma_-/2]$ for which the trap $u\one_{[0,R]}$ does not bind. Then $\varepsilon_1\fc(R)\le u_c(R)\le\fc(R)$.
+\item\label{tub2} Let $\lambda_c(R)$ be the supremum of all $\lambda\in[0,1)$ for which the density $(1-\lambda\one_{\T^R})\rho$ has time constant~$1$ in the direction~$e_1$. Then
+\begin{equation}\label{eq:lambda-R}
+\frac{\varepsilon_1}{\sigma_+}\,\fc(R)\le\lambda_c(R)\le\frac{\fc(R)}{1+\fc(R)}\,.
+\end{equation}
+\end{enumerate}
+In particular a tube of any fixed strength binds when its radius is large.
+\end{corollary}
+
+\begin{proof}
+We may assume that $\varepsilon_1\fc(0)\le\varepsilon_0\le\sigma_-/2$. Let $W=u\one_{[0,R]}$. Since $\fc$ is nonincreasing, $u\le\varepsilon_1\fc(R)$ implies $W\le\varepsilon_1\fc$, and $\fg(W)=0$ by Theorem~\ref{thm:B}\ref{B2}. If $u>\fc(R)$, then $\fg(W)\ge W(R)-\fc(R)>0$. This proves~\ref{tub1}. For~\ref{tub2}, if $\lambda\sigma_+\le\varepsilon_1\fc(R)$, then $\rho\ge(1-\lambda\one_{\T^R})\rho\ge\rho-\varepsilon_1\fc(R)\one_{\T^R}$, and the last density has time constant~$1$. The curves in~$\T^R$ show that the time constant of $(1-\lambda\one_{\T^R})\rho$ is at most $(1-\lambda)(1+\fc(R))$. This is less than~$1$ if $\lambda>\frac{\fc(R)}{1+\fc(R)}$. Finally $\fc(R)\to0$ as $R\to\infty$.
+\end{proof}
+
+\subsection{Power-law traps}\label{subsec:powerlaw}
+
+For $\theta>0$ let $V_\theta(r)=(1+r^2)^{-\theta/2}$ and $\kappa_\theta=\frac{2-\theta}{2+\theta}$, as in Theorem~\ref{thm:C}. For $n\ge N_0$ put
+\begin{equation}\label{eq:u-theta}
+u_\theta(n)=w(n)^\theta\,\frac{a(n)}n=\bigl(a(n)\,n^{-\kappa_\theta}\bigr)^{1+\theta/2}\,,\qquad\underline u_\theta=\inf_{n\ge N_0}u_\theta(n)\,.
+\end{equation}
+The second formula for~$u_\theta(n)$ holds because $w(n)^\theta\frac{a(n)}n=a(n)^{1+\theta/2}\,n^{-(1-\theta/2)}$ and $\frac{1-\theta/2}{1+\theta/2}=\kappa_\theta$. The number~$u_\theta(n)$ is the strength at which the trap~$uV_\theta$ is comparable with the confinement cost at the transverse distance~$w(n)$.
+
+\begin{proposition}\label{prop:powerlaw}
+Let $\theta>0$. There is $C_\theta<\infty$, depending only on~$\theta$ and the model, such that
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{pl1} $\fg(uV_\theta)=0$ for $0\le u\le\varepsilon_0\min(1,\underline u_\theta)$;
+\item\label{pl2} $\fg(uV_\theta)>0$ for $C_\theta\,\underline u_\theta<u\le\sigma_-/2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\ref{pl1} We have $uV_\theta(0)=u\le\varepsilon_0$, and for $n\ge N_0$
+\begin{equation}\label{eq:trap-at-w}
+uV_\theta(w(n))\le u\,w(n)^{-\theta}=\frac u{u_\theta(n)}\,\frac{a(n)}n\le\varepsilon_0\,\frac{a(n)}n\,.
+\end{equation}
+Apply Proposition~\ref{prop:recursion} with $N=\infty$ and $\eta=\eta_0$.
+
+\ref{pl2} Since $H_0w(n)\ge1$, we have $V_\theta(H_0w(n))\ge2^{-\theta/2}(H_0w(n))^{-\theta}$. By Proposition~\ref{prop:binding}\ref{bind1} and~\ref{I2} there are $c_\theta>0$, which depends on~$\theta$ and the model, and a constant~$C_2$ such that for every $n\ge N_0$
+\begin{equation}\label{eq:gain-lower}
+\fg(uV_\theta)\ge c_\theta\,u\,w(n)^{-\theta}-C_2\,\frac{a(n)}n=\frac{a(n)}n\Bigl(\frac{c_\theta\,u}{u_\theta(n)}-C_2\Bigr)\,.
+\end{equation}
+Let $C_\theta=C_2/c_\theta$. If $u>C_\theta\,\underline u_\theta$, there is~$n$ with $u>C_\theta\,u_\theta(n)$, and the right side is positive.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+\ref{C1} The function~$a$ is continuous and positive on $[N_0,\infty)$. So by~\eqref{eq:u-theta}, $\underline u_\theta>0$ if and only if there is $c>0$ with $a(n)\ge c\,n^{\kappa_\theta}$ for all large~$n$. If $\underline u_\theta>0$, Proposition~\ref{prop:powerlaw}\ref{pl1} gives $u>0$ with $\fg(uV_\theta)=0$. If $\underline u_\theta=0$, Proposition~\ref{prop:powerlaw}\ref{pl2} gives $\fg(uV_\theta)>0$ for all $u\in(0,\sigma_-/2]$.
+
+\ref{C2} By~\eqref{eq:a-powers}, $\kappa_*\in[\beta_0,\beta_1]\subset\bigl(\frac{50}{1099},\frac13\bigr)$. The map $\theta\mapsto\kappa_\theta$ is decreasing, with inverse $\kappa\mapsto\frac{2(1-\kappa)}{1+\kappa}$. So $\theta_c=\frac{2(1-\kappa_*)}{1+\kappa_*}\in\bigl(1,\frac{2098}{1149}\bigr)$. If $\theta>\theta_c$, then $\kappa_\theta<\kappa_*$, so $a(n)\ge n^{\kappa_\theta}$ for large~$n$, and $\underline u_\theta>0$. If $\theta<\theta_c$, then $\kappa_\theta>\kappa_*$, so $a(n)\,n^{-\kappa_\theta}$ tends to zero along a sequence, and $\underline u_\theta=0$. Now use the proof of~\ref{C1} and, in the first case, the monotonicity of $u\mapsto\fg(uV_\theta)$.
+
+\ref{C3} This is Proposition~\ref{prop:binding}\ref{bind3}.
+\end{proof}
+
+\begin{remark}[the critical power]\label{rem:critical}
+At $\theta=\theta_c$ itself the question is whether $a(n)\ge c\,n^{\kappa_*}$ holds for some $c>0$ and all large~$n$. We do not know the answer.
+\end{remark}
+
+\begin{remark}[other static defects]\label{rem:static}
+Let $F\subset\R^2$ and $F_1=\{y:\dist(y,F)\le1\}$, and let $\theta>0$. Suppose that for every $r\ge1$ there is a disc~$B$ of radius~$r$ with $|F_1\cap B|\ge c\,r^{-\theta}|B|$. If the defect $u\one_{F_1}$ does not bind for some $u\in(0,\sigma_-/2]$, then $a(n)\ge c'n^{\kappa_\theta}$ for $n\ge N_0$. Indeed, Proposition~\ref{prop:binding}\ref{bind2} with a disc of radius $H_0w(n)$ gives $0\ge\frac{cu}8(H_0w(n))^{-\theta}-C\frac{a(n)}n$, so $u_\theta(n)$ is bounded below. So in this direction sets of codimension~$\theta$ have the same threshold as the power~$\theta$. The plane is the case $\theta=1$.
+\end{remark}
+
+\subsection{Uniform growth}\label{subsec:uniform-growth}
+
+Theorem~\ref{thm:C} concerns the lower exponent of~$a(n)$. The following version concerns growth between any two scales. For $\theta>0$, $n\ge N_0$ and $\varepsilon>0$ let
+\begin{equation}\label{eq:Wne}
+W_{n,\varepsilon}(r)=\varepsilon\,\frac{a(n)}n\Bigl(1+\frac{r^2}{w(n)^2}\Bigr)^{-\theta/2}\,.
+\end{equation}
+
+\begin{proposition}\label{prop:uniform-growth}
+Let $0<\theta<2$. The following are equivalent.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{ug1} There are $c>0$ and~$n_0$ with
+\begin{equation}\label{eq:ug}
+\frac{a(N)}{a(n)}\ge c\,\Bigl(\frac Nn\Bigr)^{\kappa_\theta}\qquad\text{for all }N\ge n\ge n_0\,.
+\end{equation}
+\item\label{ug2} There are $\varepsilon>0$ and~$n_0$ such that for all $n\ge n_0$ one has $W_{n,\varepsilon}\le\sigma_-/2$ and $\fg(W_{n,\varepsilon})=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:u-theta}, condition~\ref{ug1} says that there are $c'>0$ and~$n_0$ with $u_\theta(N)\ge c'u_\theta(n)$ for all $N\ge n\ge n_0$, and we may assume that $n_0\ge N_0$. We also use that
+\begin{equation*}
+\frac{u_\theta(N)}{u_\theta(n)}=\Bigl(\frac{w(N)}{w(n)}\Bigr)^\theta\,\frac{a(N)}N\,\frac n{a(n)}\,.
+\end{equation*}
+
+\ref{ug2}$\,\Rightarrow\,$\ref{ug1} Let $N\ge n\ge\max(n_0,N_0)$. We use Proposition~\ref{prop:binding}\ref{bind1} at scale~$N$, \ref{I2}, and $w(N)\ge c\,w(n)$. They give
+\begin{equation*}
+C\,\frac{a(N)}N\ge\frac12\,W_{n,\varepsilon}\bigl(H_0w(N)\bigr)\ge c\,\varepsilon\,\frac{a(n)}n\Bigl(\frac{w(N)}{w(n)}\Bigr)^{-\theta}\,.
+\end{equation*}
+So $u_\theta(N)\ge c\,\varepsilon\,u_\theta(n)$, which is~\ref{ug1}.
+
+\ref{ug1}$\,\Rightarrow\,$\ref{ug2} We check the hypothesis~\eqref{eq:weak-trap} for $W=W_{n,\varepsilon}$ with $N=\infty$ and $n\ge n_0$. First, $W(0)=\varepsilon\frac{a(n)}n\le C\varepsilon$. For $N_0\le n'\le n$, \ref{I1} and $\beta_1<1$ give $\frac{a(n)}n\le C\frac{a(n')}{n'}$, so $W(w(n'))\le W(0)\le C\varepsilon\,\frac{a(n')}{n'}$. For $n'\ge n$ we use~\ref{ug1} with $N=n'$:
+\begin{equation*}
+W(w(n'))\le\varepsilon\,\frac{a(n)}n\Bigl(\frac{w(n')}{w(n)}\Bigr)^{-\theta}=\varepsilon\,\frac{a(n')}{n'}\,\frac{u_\theta(n)}{u_\theta(n')}\le\frac\varepsilon{c'}\,\frac{a(n')}{n'}\,.
+\end{equation*}
+If $\varepsilon$ is small, then $W(0)\le\varepsilon_0$ and all these bounds are at most $\varepsilon_0\frac{a(n')}{n'}$, uniformly in $n\ge n_0$. Proposition~\ref{prop:recursion} gives $\fg(W_{n,\varepsilon})=0$.
+\end{proof}
+
+\subsection{The size of the gain at weak coupling}\label{subsec:gain-size}
+
+For $\theta\le1$ all power-law traps bind. The next statement gives the order of the gain as the strength~$u$ tends to zero.
+
+\begin{proposition}\label{prop:gain-size}
+Let $0<\theta\le1$. For small $u>0$ the equation $u_\theta(\ell)=u$ has a solution $\ell\ge N_0$. Let $\ell_u$ be any solution. Then $\ell_u\to\infty$ as $u\to0$, and for all small $u>0$
+\begin{equation}\label{eq:gain-size}
+c\,\frac{a(\ell_u)}{\ell_u}\le\fg(uV_\theta)\le C\,\frac{a(\ell_u)}{\ell_u}\,,
+\end{equation}
+with $0<c\le C<\infty$ that depend only on~$\theta$ and the model.
+\end{proposition}
+
+\begin{proof}
+In this proof $c$ and~$C$ may also depend on~$\theta$. Since $\theta\le1$, we have $\kappa_\theta\ge\frac13>\beta_1$. Put $\nu_\theta=(\kappa_\theta-\beta_1)(1+\frac\theta2)>0$. By~\ref{I1} and~\eqref{eq:u-theta}
+\begin{equation}\label{eq:u-decay}
+\frac{u_\theta(N)}{u_\theta(n)}\le C\Bigl(\frac Nn\Bigr)^{-\nu_\theta}\qquad\text{for }N\ge n\ge N_0\,.
+\end{equation}
+So $u_\theta$ is continuous and positive on $[N_0,\infty)$ and tends to~$0$. Hence a solution exists for small~$u$, and any choice of solutions~$\ell_u$ tends to~$\infty$ as $u\to0$. The rest of the proof applies to any solution~$\ell_u$.
+
+\emph{Upper bound.} Let $N=c'\ell_u$ with a small constant $c'\in(0,1)$. For $N_0\le n\le N$, \eqref{eq:u-decay} gives $u=u_\theta(\ell_u)\le C\,c'^{\,\nu_\theta}u_\theta(n)\le\varepsilon_0u_\theta(n)$ if $c'$ is small. So, as in~\eqref{eq:trap-at-w}, $uV_\theta(w(n))\le\varepsilon_0\frac{a(n)}n$ for these~$n$. For small~$u$ we also have $u\le\varepsilon_0$ and $N\ge N_1$. Corollary~\ref{cor:gain} gives $\fg(uV_\theta)\le2\Lambda\frac{a(N)}N\le C\frac{a(\ell_u)}{\ell_u}$.
+
+\emph{Lower bound.} Use~\eqref{eq:gain-lower} at $n=k\ell_u$ with a constant $k\ge1$. By~\eqref{eq:u-decay}, $\frac u{u_\theta(n)}=\frac{u_\theta(\ell_u)}{u_\theta(k\ell_u)}\ge c\,k^{\nu_\theta}$. If $k$ is large, the bracket in~\eqref{eq:gain-lower} is at least~$1$, and $\frac{a(k\ell_u)}{k\ell_u}\ge\frac ck\,\frac{a(\ell_u)}{\ell_u}$ by~\ref{I1}.
+\end{proof}
+
+For example, if $a(n)=n^{\kappa+o(1)}$ as $n\to\infty$, then $\fg(uV_1)=u^{p+o(1)}$ with $p=\frac{2(1-\kappa)}{1-3\kappa}$ as $u\to0$.
+
+\begin{remark}[gain bounds give growth]\label{rem:gain-growth}
+Let $0<\theta<2$ and suppose that there are $u_0\in(0,\sigma_-/2]$, $C'<\infty$ and $p>\frac2{2-\theta}$ with $\fg(uV_\theta)\le C'u^p$ for all $u\in(0,u_0]$. Then $a(n)\ge c\,n^{\kappa_{\theta'}}$ for large~$n$, with $\theta'=\frac{\theta p}{p-1}<2$ and some $c>0$. To see this, put $u=\frac{2C_2}{c_\theta}u_\theta(n)$. If $u>u_0$, then $u_\theta(n)$ is bounded below by a constant and $a(n)\ge c\,n^{\kappa_\theta}$, which is stronger. If $u\le u_0$, then~\eqref{eq:gain-lower} gives $\fg(uV_\theta)\ge C_2\frac{a(n)}n$. So $\frac{a(n)}n\le C\,u_\theta(n)^p$, which says that $w(n)^{\theta'}\frac{a(n)}n\ge c$. For $\theta=1$ the exponent is $\kappa_{\theta'}=\frac{p-2}{3p-2}$, which is larger than~$\frac{50}{1099}$ if and only if $p>\frac{2098}{949}\approx2.211$. So a gain bound with such a~$p$ would improve the explicit exponent~$\frac{50}{1099}$ as a lower bound for the size of~$a(n)$ itself. It would say nothing about the ratios $a(N)/a(n)$ in~\ref{I1}, for which~\eqref{eq:betas} already provides an unspecified exponent $\beta_0>\frac{50}{1099}$.
+\end{remark}
+
+\section{Numerical illustration}\label{sec:numerics}
+
+No proof in this paper uses this section. The simulations are for a directed lattice model, not for the isotropic model of the theorems, and they show finite sizes only.
+
+\paragraph{The model.} Let $\omega_t(x)$, $t\in\N$, $x\in\Z^2$, be independent, nearly Gaussian variables with mean~$0$ and variance~$1$ (normalised sums of four uniform variables). For a strength $u\ge0$ put
+\begin{equation}\label{eq:lattice}
+Y^u_{t+1}(x)=\min_{|y-x|\le1}Y^u_t(y)+\omega_{t+1}(x)-u\,\one_{\{x=0\}}\,,
+\end{equation}
+where the minimum is over the five sites $y\in\Z^2$ with $|y-x|\le1$. The recursion is started from the origin and evaluated at the origin, so the path starts and ends on the axis. The control is the same model on~$\Z$. All strengths~$u$ use the same noise. Errors are one standard error.
+
+\paragraph{The window.} The programs do not use the full cone of sites that can be reached from the origin. At time~$t$ they keep the sites with $|x_1|,|x_2|\le\min(t,\lceil\frac52t^{0.62}\rceil+8)$ in $2+1$ dimensions, and with $|x|\le\min(t,\lceil\frac52t^{2/3}\rceil+8)$ in $1+1$ dimensions. At each end of the first coordinate they add at most seven sites, to fill blocks of eight. At all other sites $Y^u_t=+\infty$. So the paths are restricted to an expanding window. Its half-width is $291$ at $t=2048$ in $2+1$ dimensions and $1024$ at $t=8192$ in $1+1$ dimensions. The errors do not include the effect of this restriction.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}l*{4}{r@{${}\pm{}$}l}r@{${}\pm{}$}l@{}}
+\toprule
+\multicolumn{11}{@{}l}{\emph{$2+1$ dimensions, $260$ samples}}\\
+\midrule
+$u$ & \multicolumn{2}{c}{$t=64$} & \multicolumn{2}{c}{$t=256$} & \multicolumn{2}{c}{$t=1024$} & \multicolumn{2}{c}{$t=2048$} & \multicolumn{2}{c@{}}{growth on $[256,2048]$}\\
+\midrule
+$0.25$ & $0.30$ & $0.02$ & $0.27$ & $0.02$ & $0.20$ & $0.01$ & $0.17$ & $0.01$ & $-0.207$ & $0.037$\\
+$0.5$ & $0.78$ & $0.04$ & $0.77$ & $0.04$ & $0.63$ & $0.04$ & $0.56$ & $0.04$ & $-0.137$ & $0.036$\\
+$0.6$ & $1.05$ & $0.06$ & $1.11$ & $0.06$ & $0.99$ & $0.06$ & $0.93$ & $0.06$ & $-0.074$ & $0.035$\\
+$0.7$ & $1.39$ & $0.08$ & $1.63$ & $0.09$ & $1.67$ & $0.09$ & $1.72$ & $0.11$ & $+0.036$ & $0.034$\\
+$0.8$ & $1.81$ & $0.10$ & $2.40$ & $0.13$ & $2.97$ & $0.15$ & $3.59$ & $0.21$ & $+0.204$ & $0.032$\\
+\midrule
+\multicolumn{11}{@{}l}{\emph{$1+1$ dimensions, $3500$ samples}}\\
+\midrule
+$u$ & \multicolumn{2}{c}{$t=64$} & \multicolumn{2}{c}{$t=512$} & \multicolumn{2}{c}{$t=2048$} & \multicolumn{2}{c}{$t=8192$} & \multicolumn{2}{c@{}}{growth on $[256,8192]$}\\
+\midrule
+$0.125$ & $0.264$ & $0.004$ & $0.328$ & $0.005$ & $0.371$ & $0.006$ & $0.413$ & $0.007$ & $+0.086$ & $0.007$\\
+$0.25$ & $0.597$ & $0.008$ & $0.85$ & $0.01$ & $1.10$ & $0.02$ & $1.47$ & $0.02$ & $+0.191$ & $0.006$\\
+$0.5$ & $1.57$ & $0.02$ & $3.15$ & $0.04$ & $5.83$ & $0.07$ & $12.18$ & $0.17$ & $+0.467$ & $0.005$\\
+$1$ & $5.16$ & $0.06$ & $16.33$ & $0.20$ & $39.02$ & $0.44$ & $95.42$ & $1.29$ & $+0.629$ & $0.005$\\
+\bottomrule
+\end{tabular}
+\caption{Short-range line. The gain $\E\,Y^0_t(0)-\E\,Y^u_t(0)$ divided by the standard deviation of $Y^0_t(0)$. The last column is the fitted growth exponent of this ratio. The fits use all sizes $t=2^i$ and $t=3\cdot2^{i-1}$ in the stated interval, also those that are not shown, such as $t=256$ in $1+1$ dimensions.}
+\label{tab:line}
+\end{table}
+
+\paragraph{Short-range line.} Table~\ref{tab:line} compares the gain with the fluctuations. The growth exponent is the least-squares slope of the logarithm of the ratio as a function of $\log t$. All errors in the table come from $200$ bootstrap draws of whole samples, which keep the common noise of the different strengths and sizes. In $2+1$ dimensions the fitted exponent is negative for $u\le0.6$ and positive for $u=0.8$. The value $+0.036\pm0.034$ at $u=0.7$ does not resolve the sign on its own, so these runs locate the change of sign only between $u=0.6$ and $u=0.8$. In $1+1$ dimensions the ratio increases at every strength that we tested.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ccr@{${}\pm{}$}lc@{}}
+\toprule
+transverse dimension & range of $R$ & \multicolumn{2}{c}{fitted $\theta$} & $\kappa=(2-\theta)/(2+\theta)$\\
+\midrule
+$2$ & $2$--$48$ & $1.250$ & $0.015$ & $0.231$\\
+$2$ & $4$--$48$ & $1.210$ & $0.042$ & $0.246$\\
+$2$ & $6$--$48$ & $1.300$ & $0.082$ & $0.212$\\
+\midrule
+$1$ & $2$--$256$ & $1.010$ & $0.012$ & $0.329$\\
+$1$ & $4$--$256$ & $0.990$ & $0.019$ & $0.338$\\
+$1$ & $8$--$256$ & $0.950$ & $0.044$ & $0.356$\\
+\bottomrule
+\end{tabular}
+\caption{Confinement. Fits of $v_\infty+b(R+r_0)^{-\theta}$ to finite-run estimates~$\hat v_R$ of the time constant~$v_R$ of paths whose transverse coordinates~$x_i$ satisfy $|x_i|\le R$. The errors are conditional on this form.}
+\label{tab:confinement}
+\end{table}
+
+\paragraph{Confinement.} For Table~\ref{tab:confinement} the recursion~\eqref{eq:lattice} with $u=0$ runs in the tube $\{|x_i|\le R\}$, with the value~$+\infty$ outside. There is one run for each~$R$, which starts from the value~$0$ at all sites of the tube. After a warm-up it is divided into $40$ consecutive blocks of time, with $1.6\cdot10^6$ steps in total for two transverse dimensions and $4\cdot10^6$ for one. The estimate~$\hat v_R$ is the average over the blocks of the increase per step of the minimum over the tube. It is the rate of a finite run, not the limit~$v_R$. Its error is the standard error of this average, with the blocks treated as independent. The fit is by weighted least squares, on a grid in $(\theta,r_0)$. The error of~$\theta$ is the standard deviation over $24$ refits, in which independent Gaussian variables with these standard errors are added to the~$\hat v_R$.
+
+Theorem~\ref{thm:B} suggests the exponent $\theta=2(1-\kappa)/(1+\kappa)$ in Table~\ref{tab:confinement} if $a(n)\approx n^\kappa$. In one transverse dimension the expected values are $\theta=1$ and $\kappa=\frac13$. In two transverse dimensions the fits are consistent with the value $\kappa\approx0.24$ of large simulations of growth models~\cite{KO,PP}. If this value holds for the model of this paper, then $\theta_c\approx1.23$.
+
+\paragraph{Power laws.} We also simulated weak power-law traps in $2+1$ dimensions, in the same window. For $\theta$ between $\frac43$ and $1.79$ and $t\le1024$ the gains still grow slightly relative to the fluctuations, for $\theta=1.79$ by only about one standard error. So at the available sizes these runs are inconclusive about the threshold in~$\theta$.
+
+\appendix
+
+\section{Independent fields have no common path of finite action}\label{app:common}
+
+This appendix proves Theorem~\ref{thm:D}\ref{D3}. It uses only Sections~\ref{sec:setting} and~\ref{subsec:uniform} and Lemma~\ref{lem:B4}. The idea is to exchange the two fields on random time intervals. This does not change their joint law, and it does not change the total action of a path that has finite action in both fields. But on many blocks some exchange opens a shortcut in the first field. So a common path would force a large negative passage value, which is unlikely.
+
+Throughout, $D\in\cR$, and $D'$ is an independent copy of~$D$. Constants are uniform over~$\cR$. We use the numbers $a_D(t)$ and~$w_D(t)$ of~\eqref{eq:aD}, which satisfy $w_D(t)^2=t\,a_D(t)$, and the bounds $c\,t^{\beta_1}\le a_D(t)\le C\,t^{\beta_0}$ for $0<t\le1$, which follow from~\ref{Pc}.
+
+\subsection{Fast trips}\label{subsec:fast}
+
+The first lemma says that a trip from the origin to the origin can be arbitrarily cheap, with a probability that is bounded below uniformly over~$\cR$.
+
+\begin{lemma}\label{lem:fast}
+For every $H<\infty$
+\begin{equation}\label{eq:phi}
+\varphi(H):=\inf_{D\in\cR}\PP\bigl(D_{0,1}(0,0)<-H\bigr)>0\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: $\PP(D_{0,1}(0,0)<0)>0$ for every $D\in\cR$.} Suppose that this fails for some~$D$. For fixed $i,x,y$ the variable $S_{i-1,i}(x,y)$ has the law of $D_{0,1}(0,0)$. So by continuity, almost surely $S_{i-1,i}(x,y)\ge0$ for all $x,y\in\R^2$ and all $i\in\N$. Since $D_{0,1}(0,0)$ has variance~$1$, it is positive with positive probability. By continuity and translation invariance there are $\eta,\delta\in(0,1)$ such that every event
+\begin{equation*}
+G_i(z)=\bigl\{S_{i-1,i}(x,y)>\eta\text{ for all }x,y\in\overline B(z,2\delta)\bigr\}\,,\qquad i\in\N\,,\ z\in\R^2\,,
+\end{equation*}
+has probability at least~$\eta$.
+
+Let $\varepsilon\in(0,1)$ and suppose that $D_{0,n}(0,0)\le\varepsilon n$, where $n\in\N$. Let $0=x_0,x_1,\dots,x_n=0$ be the positions of a geodesic at the integer times. Then
+\begin{equation}\label{eq:cheap}
+\sum_{i=1}^n\Bigl(\frac{|x_i-x_{i-1}|^2}2+S_{i-1,i}(x_{i-1},x_i)\Bigr)\le\varepsilon n\,,
+\end{equation}
+and all terms are nonnegative. By the Cauchy--Schwarz inequality $\sum_i|x_i-x_{i-1}|\le\sqrt{2\varepsilon}\,n$.
+
+We attach labels $z_i\in \delta\Z^2$ to the path. Put $z_0=0$. If $|x_i-z_{i-1}|\le2\delta$, put $z_i=z_{i-1}$. Otherwise let $z_i$ be a point of~$\delta\Z^2$ nearest to~$x_i$. After a change of label the distance from~$x_i$ to the label is at most~$\delta/\sqrt2$, and at the next change it is more than~$2\delta$. So before each change the path moves by more than~$\delta$ since the previous one. Hence there are at most~$\nu_1n$ changes, with $\nu_1=\sqrt{2\varepsilon}/\delta$. A jump of the label is at most the movement of the path since the previous change plus~$\sqrt2\,\delta$. So the sizes of the jumps add up to at most $4\sqrt{2\varepsilon}\,n=4\nu_1\delta\,n$.
+
+The number of such label sequences is at most $e^{\omega(\varepsilon)n}$ for $n\ge n(\varepsilon)$, where $\omega(\varepsilon)\to0$ as $\varepsilon\to0$ with~$\delta$ fixed. Indeed, choose the times of the $k\le\nu_1n$ changes, and then the jumps $v_1,\dots,v_k\in \delta\Z^2$ with $\sum_i|v_i|/\delta\le4\nu_1n$. The number of choices for the jumps is at most $e^{4\nu_1n}\bigl(\sum_{v\in\Z^2}e^{-|v|}\bigr)^k$, and $\nu_1\to0$ as $\varepsilon\to0$.
+
+If the label does not change at step~$i$ and $G_i(z_{i-1})$ occurs, then $x_{i-1},x_i\in\overline B(z_{i-1},2\delta)$, and step~$i$ contributes at least~$\eta$ to~\eqref{eq:cheap}. This happens at most~$\varepsilon n/\eta$ times. So at most~$\nu_2n$ of the events $G_i(z_{i-1})$ occur, where $\nu_2=\nu_1+\varepsilon/\eta$. For a fixed label sequence these events are independent. So for $\nu_2<\frac12$
+\begin{equation*}
+\PP\bigl(D_{0,n}(0,0)\le\varepsilon n\bigr)\le e^{\omega(\varepsilon)n}\,(n+1)\binom n{\lfloor\nu_2n\rfloor}(1-\eta)^{(1-\nu_2)n}\,.
+\end{equation*}
+If $\varepsilon$ is small, the right side tends to~$0$ as $n\to\infty$. On the other hand $D_{0,n}(0,0)\ge0$ almost surely, and its mean~$m_D(n)$ is at most~$Cn^{\beta_1}$ by~\ref{Pc}. So by Markov's inequality the left side tends to~$1$. This is a contradiction.
+
+\emph{Step 2: uniformity.} The probability of an open set is lower semicontinuous under convergence in law. By Step~1 and the compactness of~$\cR$ there is $c>0$ with $\PP(D_{0,1}(0,0)<-c)\ge c$ for all $D\in\cR$. By~\ref{Pf}, $\PP(D_{0,t}(0,0)<-c\,a_D(t))\ge c$ for all $t>0$ and $D\in\cR$.
+
+\emph{Step 3: large~$H$.} Join $n$ trips from~$0$ to~$0$ of duration~$\frac1n$ in consecutive time slabs. They are independent. So with probability at least~$c^n$ their total cost is less than $-c\,n\,a_D(\frac1n)\le-c'n^{1-\beta_1}$. Choose~$n$ with $c'n^{1-\beta_1}\ge H$.
+\end{proof}
+
+\subsection{Block sums}\label{subsec:blocks}
+
+For $n\in\N$ divide $[0,1]$ into the blocks $I_i=[\frac{i-1}n,\frac in]$, $1\le i\le n$. Put $\bar a=a_D(\frac1n)$ and $\bar w=w_D(\frac1n)$, so that $n\,\bar w^2=\bar a$. For a path~$X$ on $[0,1]$ let
+\begin{equation}\label{eq:block-units}
+\Delta_i=\frac{X_{i/n}-X_{(i-1)/n}}{\bar w}\,,\qquad A_i=\frac{A_D(X;I_i)}{\bar a}\,.
+\end{equation}
+These are the displacement and the action over the block~$I_i$ in the natural units of a block. The next lemma says that they are of order one on average.
+
+\begin{lemma}\label{lem:blocks}
+There are $C_1,C<\infty$ such that for all $D\in\cR$, $n\in\N$, $R\ge0$ and $A\ge0$ the following holds with probability at least $1-C(1+R/\bar w)^2e^{-n}$. Every path~$X$ on $[0,1]$ with $|X_0|\le R$ and $A_D(X;[0,1])\le A$ satisfies
+\begin{equation}\label{eq:blocks}
+\sum_{i=1}^n\bigl(|\Delta_i|^2+|A_i|\bigr)\le C_1\Bigl(n+\frac A{\bar a}\Bigr)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $z_i\in\Z^2$ be nearest to $X_{i/n}/\bar w$ and let $v_i=z_i-z_{i-1}$. Then $|v_i-\Delta_i|\le2$, so $|\Delta_i|^2\ge\frac12|v_i|^2-4$. For $z,z'\in\Z^2$ let $U_i(z,z')$ be the maximum of $\bar a^{-1}|S_{(i-1)/n,\,i/n}(x,y)|$ over $|x-\bar wz|\le\bar w$ and $|y-\bar wz'|\le\bar w$. By~\ref{Pb}, \ref{Pf} and Lemma~\ref{lem:uniform}, $\nrm{U_i(z,z')}\le C$. Since $n\,\bar w^2=\bar a$,
+\begin{equation}\label{eq:block-lower}
+A_i\ge\tfrac12|\Delta_i|^2-U_i(z_{i-1},z_i)\ge\tfrac14|v_i|^2-2-U_i(z_{i-1},z_i)\,.
+\end{equation}
+Fix $c_2>0$, depending only on the model, with $\E\,e^{c_2U_i(z,z')}\le2$ for all $i,z,z'$. Blocks are independent. So for every~$z_0$
+\begin{equation*}
+\E\sum_{z_1,\dots,z_n\in\Z^2}\exp\Bigl(\sum_{i=1}^n\Bigl(c_2\,U_i(z_{i-1},z_i)-\frac{c_2}8|v_i|^2\Bigr)\Bigr)\le\Bigl(2\sum_{v\in\Z^2}e^{-c_2|v|^2/8}\Bigr)^n\,.
+\end{equation*}
+By Markov's inequality, with probability at least $1-e^{-n}$ all sequences that start at~$z_0$ satisfy $\sum_iU_i(z_{i-1},z_i)\le\frac18\sum_i|v_i|^2+Cn$. There are at most $C(1+R/\bar w)^2$ possible values of~$z_0$. On the intersection of these events, \eqref{eq:block-lower} gives
+\begin{equation*}
+\frac A{\bar a}\ge\sum_{i=1}^nA_i\ge\frac18\sum_{i=1}^n|v_i|^2-Cn\,.
+\end{equation*}
+This bounds $\sum_i|v_i|^2$, hence also $\sum_i|\Delta_i|^2\le2\sum_i|v_i|^2+8n$ and $\sum_iU_i(z_{i-1},z_i)$. By~\eqref{eq:block-lower} the negative parts satisfy $A_i^-\le2+U_i(z_{i-1},z_i)$. So $\sum_i|A_i|=\sum_iA_i+2\sum_iA_i^-$ is bounded as well.
+\end{proof}
+
+\subsection{One exchange that helps}\label{subsec:exchange}
+
+Divide $[\frac13,\frac23]$ into $j$ intervals $J_1,\dots,J_j$ of equal length $s=\frac1{3j}$. For $\alpha\subset\{1,\dots,j\}$ let $D^\alpha$ be the field on $[0,1]$ that is equal to~$D'$ on the slabs~$J_i$ with $i\in\alpha$, is equal to~$D$ on the other slabs~$J_i$ and on $[0,\frac13]$ and $[\frac23,1]$, and is extended by composition as in~\eqref{eq:gluing}. Let $D'^\alpha$ be the field with the roles of $D$ and~$D'$ exchanged. Restrictions to time slabs with disjoint interiors are independent, and an exchange of two independent copies on a slab does not change their joint law there. So the gluing argument in Section~\ref{subsec:fields} shows the following, almost surely for all of the finitely many sets~$\alpha$ at once: $D^\alpha$ and~$D'^\alpha$ are fields on $[0,1]$ with property~\ref{Pa}, and their actions are the sums of the actions over the slabs. For every fixed~$\alpha$ the pair $(D^\alpha,D'^\alpha)$ has the law of $(D,D')$ on $[0,1]$. For a field~$F$ on $[0,1]$ and $R>0$ let
+\begin{equation}\label{eq:L0}
+\cL_0(F)=\inf\bigl\{A_F(X;[0,1]):\ X\text{ is a continuous path on }[0,1]\text{ in }\overline B(0,R)\bigr\}\,.
+\end{equation}
+In this and all similar definitions we use the convention $\inf\varnothing=+\infty$, and the infimum may have the value~$+\infty$. If it is finite, then it is attained: by Lemma~\ref{lem:uniform}\ref{U1} the paths in the ball whose action is at most a given constant are equicontinuous, and the action is lower semicontinuous.
+
+\begin{lemma}\label{lem:exchange}
+Let $R\ge1$ and $\xi\in(0,1)$. There is $j\in\N$, the same for all $D\in\cR$, such that with probability at least $1-\xi$ there is $\alpha\subset\{1,\dots,j\}$ with
+\begin{equation}\label{eq:exchange-max}
+\max_{|x|,|y|\le R}D^\alpha_{0,1}(x,y)\le\cL_0(D^\alpha)-1\,.
+\end{equation}
+In particular, for this~$\alpha$ every continuous path~$X$ on $[0,1]$ that stays in $\overline B(0,R)$ satisfies
+\begin{equation}\label{eq:exchange}
+D^\alpha_{0,1}(X_0,X_1)\le A_{D^\alpha}(X;[0,1])-1\,.
+\end{equation}
+\end{lemma}
+
+By translation invariance the lemma also holds with $\overline B(z,R)$ in place of $\overline B(0,R)$. The event that~\eqref{eq:exchange-max} holds for some~$\alpha$ is determined, up to a null set, by the restrictions of $D$ and~$D'$ to the time slab $[0,1]$. For the left side of~\eqref{eq:exchange-max} this follows from~\eqref{eq:gluing}, and for the right side from Lemma~\ref{lem:B4}\ref{B4b}.
+
+\begin{proof}
+The shortcut goes through a distant ball. We choose the exchange set from the information about actions in this ball only. By spatial independence this choice does not affect paths in $\overline B(0,R)$.
+
+\emph{Step 1: the distant ball.} By Lemma~\ref{lem:uniform} there are $R_0\ge1$ and $C_4\ge0$ with the following property for every $v\in\R^2$ and $D\in\cR$. With probability at least $1-\frac\xi5$, every geodesic of~$D$ from~$v$ to~$v$ over $[\frac13,\frac23]$ stays in $\overline B(v,R_0/2)$ and has action at most~$C_4$. Fix~$v$ with $|v|=R+R_0+1$ and put $E=\overline B(v,R_0)$. The distance between~$E$ and $\overline B(0,R)$ is~$1$. By~\eqref{eq:uniform} there is~$C_5$ such that with probability at least $1-\frac\xi5$
+\begin{equation}\label{eq:to-ball}
+\max_{|x|\le R}D_{0,1/3}(x,v)+\max_{|y|\le R}D_{2/3,1}(v,y)\le C_5\,.
+\end{equation}
+For a field~$F$ on $[0,1]$ let $\cL_v(F)\in(-\infty,+\infty]$ be the infimum of the actions over $[\frac13,\frac23]$ of all paths in~$E$ from~$v$ to~$v$.
+
+\emph{Step 2: choice of~$\alpha$.} Fix an order of the subsets of $\{1,\dots,j\}$. Let $\alpha_0$ be the first subset at which $\alpha\mapsto\cL_v(D^\alpha)$ is minimal. Since there are finitely many subsets, $\alpha_0$ is defined everywhere, also if several values or all of them are equal to~$+\infty$. By Lemma~\ref{lem:B4}\ref{B4b}, applied on $[\frac13,\frac23]$ with the partition into the slabs~$J_i$ and with both endpoints equal to~$v$, the variables~$\cL_v(D^\alpha)$ are measurable with respect to $\cA_E(D)\vee\cA_E(D')$, and so is~$\alpha_0$.
+
+\emph{Step 3: the gain.} We claim that there is $p_0>0$, which does not depend on~$j$ and~$D$, such that for large~$j$, with probability at least $1-\frac{2\xi}5$,
+\begin{equation}\label{eq:gain-ball}
+\cL_v(D^{\alpha_0})\le C_4-\frac{p_0j}4\,a_D(s)\le C_4-c\,p_0\,j^{1-\beta_1}\,.
+\end{equation}
+The second inequality follows from~\ref{Pc}. For the first, fix~$D$ and a geodesic~$\Gamma$ of~$D$ from~$v$ to~$v$ over $[\frac13,\frac23]$ that stays in $\overline B(v,R_0/2)$ and has action at most~$C_4$. We apply Lemma~\ref{lem:blocks} with $j$ blocks and with $R=0$, after a change of units that turns $[\frac13,\frac23]$ into $[0,1]$ and~$v$ into the origin. With $\hat a=a_D(\frac13)$ and $\hat w=w_D(\frac13)$ the field
+\begin{equation*}
+\widetilde D_{r,r'}(x,y)=\frac1{\hat a}\,D_{\frac{1+r}3,\,\frac{1+r'}3}\bigl(v+\hat wx,\,v+\hat wy\bigr)
+\end{equation*}
+belongs to~$\cR$ by~\ref{Pb} and~\ref{Pf}, and $\Gamma$ becomes the path $\widetilde\Gamma_r=(\Gamma_{(1+r)/3}-v)/\hat w$ from~$0$ to~$0$. The $j$ blocks for~$\widetilde D$ are the slabs~$J_i$. One has $a_{\widetilde D}(\frac1j)=a_D(s)/\hat a$ and $w_{\widetilde D}(\frac1j)=w_D(s)/\hat w$. So in~\eqref{eq:block-units}, $\Delta_i$ is the displacement of~$\Gamma$ over~$J_i$ divided by~$w_D(s)$, and $A_i=A_D(\Gamma;J_i)/a_D(s)$. Since $C_4/a_D(s)\le Cj^{\beta_1}\le j$ for large~$j$, the sum in~\eqref{eq:blocks} is at most~$2C_1j$. So at least~$\frac j2$ of the slabs are \emph{ordinary}: the displacement of~$\Gamma$ over~$J_i$ is at most $K_1w_D(s)$, and its action there is at least $-K_1a_D(s)$, where $K_1=\max(1,4C_1)$. The exceptional events for~$D$ in this paragraph have total probability at most $\frac\xi5+\frac\xi{10}$ for large~$j$.
+
+Let $J_i$ be ordinary, and let $x,y$ be the positions of~$\Gamma$ at its two ends. By shear invariance, the cost of~$D'$ from~$x$ to~$y$ over~$J_i$ has the law of
+\begin{equation*}
+\frac{|x-y|^2}{2s}+D'_{0,s}(0,0)\le\tfrac12K_1^2\,a_D(s)+D'_{0,s}(0,0)\,.
+\end{equation*}
+So by~\ref{Pf} and Lemma~\ref{lem:fast}, with probability at least $\varphi(K_1^2+K_1+1)$ it is at most $-(K_1+1)\,a_D(s)\le A_D(\Gamma;J_i)-a_D(s)$. By Lemma~\ref{lem:uniform} in rescaled units there is~$K_2$ such that, except with probability $\frac12\varphi(K_1^2+K_1+1)$, the geodesics of~$D'$ from~$x$ to~$y$ over~$J_i$ stay within distance $K_2w_D(s)$ of the segment $[x,y]$. For large~$j$ we have $K_2w_D(s)\le R_0/2$, so they stay in~$E$. Hence with probability at least $p_0=\frac12\varphi(K_1^2+K_1+1)$ the field~$D'$ has a path in~$E$ over~$J_i$ from~$x$ to~$y$ with action at most $A_D(\Gamma;J_i)-a_D(s)$.
+
+With $D$ and~$\Gamma$ fixed, these events are independent for different~$i$. So for large~$j$, with probability at least $1-\frac\xi{10}$ in~$D'$, they occur for at least $\frac{p_0j}4$ ordinary slabs. If $\alpha$ is the set of these~$i$, then $\cL_v(D^\alpha)\le C_4-\frac{p_0j}4a_D(s)$. So for every~$D$ outside the exceptional events, the conditional probability given~$D$ that $\min_\alpha\cL_v(D^\alpha)$ satisfies this bound is at least $1-\frac\xi{10}$. No measurable choice of~$\Gamma$ is needed. By Fubini's theorem the bound holds with probability at least $1-\frac\xi5-\frac\xi{10}-\frac\xi{10}$. This proves~\eqref{eq:gain-ball}.
+
+\emph{Step 4: paths near the origin.} By~\eqref{eq:uniform} there is~$C_6$ with $\PP(\cL_0(D)<-C_6)\le\frac\xi5$. For each fixed~$\alpha$ the variable $\cL_0(D^\alpha)$ has the law of $\cL_0(D)$. By Lemma~\ref{lem:B4}\ref{B4b} it is measurable with respect to $\cA_{\overline B(0,R)}(D)\vee\cA_{\overline B(0,R)}(D')$, and by Lemma~\ref{lem:B4}\ref{B4a} it is independent of~$\alpha_0$. So
+\begin{equation*}
+\PP\bigl(\cL_0(D^{\alpha_0})<-C_6\bigr)=\sum_\alpha\PP(\alpha_0=\alpha)\,\PP\bigl(\cL_0(D^\alpha)<-C_6\bigr)\le\frac\xi5\,.
+\end{equation*}
+
+\emph{Step 5: conclusion.} The field~$D^{\alpha_0}$ agrees with~$D$ on $[0,\frac13]$ and on $[\frac23,1]$. So by \eqref{eq:to-ball}, \eqref{eq:gain-ball} and Step~4, outside events of total probability at most $\frac{4\xi}5$, for all $x,y\in\overline B(0,R)$,
+\begin{equation*}
+D^{\alpha_0}_{0,1}(x,y)\le C_5+C_4-c\,p_0\,j^{1-\beta_1}\le-C_6-1\le\cL_0(D^{\alpha_0})-1\,,
+\end{equation*}
+if $j$ is large. This is~\eqref{eq:exchange-max} with $\alpha=\alpha_0$, and~\eqref{eq:exchange} follows by the definition~\eqref{eq:L0}. The constants were chosen in the order $R_0,C_4$; then $v,E,C_5,C_6$; then $K_1,K_2,p_0$; then~$j$. All of them are uniform over $D\in\cR$.
+\end{proof}
+
+\subsection{No common path}\label{subsec:nocommon}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}\ref{D3}]
+If a path has finite action on an interval, then it has finite action on every subinterval, by additivity and because actions are bounded below. So it is enough to consider intervals with rational endpoints. By~\ref{Pb} and~\ref{Pf} we may take the interval $[0,1]$. Continuous paths are bounded. So it is enough to show that $\PP(\cE_M)=0$ for every $M\in\N$, where $\cE_M$ is the event that there is a continuous path~$X$ on $[0,1]$ with
+\begin{equation}\label{eq:common}
+|X|\le M\,,\qquad A_D(X;[0,1])\le M\,,\qquad A_{D'}(X;[0,1])\le M\,.
+\end{equation}
+By Lemma~\ref{lem:uniform}\ref{U1}, $\cE_M$ is, up to a null set, the union over $H\in\N$ of the same event for paths with Hölder-$\frac12$ seminorm at most~$H$. Each of these is the projection of a closed set along a compact set of paths. So $\cE_M$ is measurable up to a null set.
+
+\emph{Step 1: good blocks.} Let $n\in\N$ and use the notation of Section~\ref{subsec:blocks}. For $1\le i\le n$ and $0\le s<t\le1$ put
+\begin{equation*}
+D^{(i)}_{s,t}(x,y)=\frac1{\bar a}\,D_{\frac{i-1+s}n,\,\frac{i-1+t}n}\bigl(\bar wx,\,\bar wy\bigr)\,,
+\end{equation*}
+and define~$D'^{(i)}$ in the same way from~$D'$. These are the two fields over the block~$I_i$, in units of~$\frac1n$ for time, $\bar w$ for space and $\bar a$ for cost. The pair $(D^{(i)},D'^{(i)})$ is a function of the restrictions of $D$ and~$D'$ to the time slab~$I_i$. So by~\ref{Pb} the pairs $(D^{(i)},D'^{(i)})$, $1\le i\le n$, are independent. By~\ref{Pb} and~\ref{Pf} each of them has the law of the restrictions to $[0,1]$ of two independent copies of one element of~$\cR$. By~\ref{Pc}, $M/\bar a\le CMn^{\beta_1}\le n$ for large~$n$, and $1/\bar w\le Cn$. So by Lemma~\ref{lem:blocks}, with probability tending to~$1$ as $n\to\infty$, every path with~\eqref{eq:common} satisfies
+\begin{equation*}
+\sum_{i=1}^n\bigl(|\Delta_i|^2+|A_i|\bigr)\le2C_1n\,.
+\end{equation*}
+Then at most $\frac n8$ blocks violate $|\Delta_i|^2+|A_i|\le16C_1$. Let $z_i\in\Z^2$ be nearest to $X_{i/n}/\bar w$. Then $\sum_i|z_i-z_{i-1}|^2\le(4C_1+8)n$ and $|z_0|\le1+M/\bar w$. So the number of possible sequences $(z_0,\dots,z_n)$ is at most $e^{C_7n}$ for large~$n$, with a constant~$C_7$ that depends only on the model.
+
+Let $\xi\in(0,1)$, to be chosen. For $z\in\Z^2$ let $\cS_i(z)$ be the event that both of the following hold.
+\begin{itemize}
+\item The variable~$U_*$ of~\eqref{eq:U-star} for the field $D^{(i)}_{s,t}(x+z,y+z)$ on $[0,1]$ is at most~$u_0$. By Lemma~\ref{lem:uniform}\ref{U1} with~$U_*$ in place of~$U$, there is then a radius $R=R(u_0)\ge1$ such that every path~$Y$ on $[0,1]$ with $|Y_0-z|\le1$, $|Y_1-Y_0|^2\le16C_1$ and action at most~$16C_1$ in~$D^{(i)}$ stays in $\overline B(z,R)$.
+\item The event of Lemma~\ref{lem:exchange} occurs for $(D^{(i)},D'^{(i)})$ and the ball $\overline B(z,R)$: for some $\alpha\subset\{1,\dots,j\}$, \eqref{eq:exchange-max} holds with $\overline B(z,R)$ in place of $\overline B(0,R)$.
+\end{itemize}
+Choose~$u_0$, and then~$j$ by Lemma~\ref{lem:exchange}, such that $\PP(\cS_i(z)^c)\le\xi$ for all $i$ and~$z$. They depend only on~$\xi$ and the model, not on~$n$. Both conditions concern only the pair $(D^{(i)},D'^{(i)})$ of fields on $[0,1]$, up to null sets. For the first one this is the reason for using~$U_*$ instead of~$U$, and for the second one we have seen it after Lemma~\ref{lem:exchange}. So for a fixed sequence $(z_0,\dots,z_n)$ the events $\cS_i(z_{i-1})$, $1\le i\le n$, are independent, because the pairs $(D^{(i)},D'^{(i)})$ are. Hence the probability that more than~$\frac n8$ of these events fail is at most $2^n\xi^{n/8}$. Choose~$\xi$ so small that $2e^{C_7}\xi^{1/8}\le e^{-1}$.
+
+Call a block \emph{good} for the path~$X$ if $|\Delta_i|^2+|A_i|\le16C_1$ and $\cS_i(z_{i-1})$ occurs. By a union bound over the sequences there is an event~$\cG_n$ with $\PP(\cG_n)\to1$ on which every path~$X$ with~\eqref{eq:common} has at least~$\frac{3n}4$ good blocks. On a good block the path~$X$, in block units, stays in $\overline B(z_{i-1},R)$. So by~\eqref{eq:exchange} there is $\alpha_i^*\subset\{1,\dots,j\}$ such that in the exchanged field $(D^{(i)})^{\alpha_i^*}$ the passage value between the endpoints of~$X$ is smaller than the action of~$X$ by at least~$1$. In the original units it is smaller by at least~$\bar a$.
+
+\emph{Step 2: random exchanges.} Let $\alpha_1,\dots,\alpha_n$ be independent and uniform among the subsets of $\{1,\dots,j\}$, and independent of $(D,D')$. For each~$i$ exchange $D$ and~$D'$ on those slabs of the block~$I_i$ whose index belongs to~$\alpha_i$, and extend by composition as in~\eqref{eq:gluing}. All cuts are rational. So by the gluing argument in Section~\ref{subsec:fields} the resulting pair $(\widehat D,\widehat D')$ has the law of $(D,D')$ on $[0,1]$ for every fixed choice of $\alpha_1,\dots,\alpha_n$, and hence also for the random one.
+
+Fix $(D,D')$ in $\cE_M\cap\cG_n$ and any path~$X$ with~\eqref{eq:common}. The number of good blocks with $\alpha_i=\alpha_i^*$ has a binomial law with at least $\frac{3n}4$ trials and success probability~$2^{-j}$. So it is at least $2^{-j-1}n$ with probability at least $1-e^{-c_jn}$, where $c_j>0$ depends only on~$j$. Suppose that this happens. The action is additive over time slabs, all slab actions of~$X$ in~$D$ and in~$D'$ are finite, and an exchange only moves them from one field to the other. So
+\begin{equation*}
+A_{\widehat D}(X;[0,1])+A_{\widehat D'}(X;[0,1])=A_D(X;[0,1])+A_{D'}(X;[0,1])\le2M\,.
+\end{equation*}
+By the triangle inequality, $\widehat D_{0,1}(X_0,X_1)$ is at most the sum over~$i$ of the passage values of~$\widehat D$ over~$I_i$ between the positions of~$X$. Each of these is at most $A_{\widehat D}(X;I_i)$, and on a good block with $\alpha_i=\alpha_i^*$ it is at most $A_{\widehat D}(X;I_i)-\bar a$. Moreover $\widehat D'_{0,1}(X_0,X_1)\le A_{\widehat D'}(X;[0,1])$. So
+\begin{equation*}
+\widehat D_{0,1}(X_0,X_1)+\widehat D'_{0,1}(X_0,X_1)\le2M-2^{-j-1}n\,\bar a\,.
+\end{equation*}
+
+\emph{Step 3: conclusion.} By Fubini's theorem, and since $(\widehat D,\widehat D')$ has the law of $(D,D')$,
+\begin{equation*}
+\PP\Bigl(\min_{|x|,|y|\le M}\bigl(D_{0,1}(x,y)+D'_{0,1}(x,y)\bigr)\le2M-2^{-j-1}\,n\,a_D(\tfrac1n)\Bigr)\ge\PP(\cE_M)-o(1)\qquad(n\to\infty)\,.
+\end{equation*}
+The minimum does not depend on~$n$, and it is finite. By~\ref{Pc}, $n\,a_D(\frac1n)\ge c\,n^{1-\beta_1}\to\infty$, while $j$ is fixed. So the left side tends to~$0$, and $\PP(\cE_M)=0$.
+\end{proof}
+
+\section{The inputs and the Lean development}\label{app:lean}
+
+The companion Lean~4 development~\cite{Lean} supplies the inputs \ref{I1}--\ref{I4} through the declarations listed in Table~\ref{tab:lean} and the deductions below. This appendix also contains the precise forms of the properties~\ref{Pd} and~\ref{Pe} of the limit fields. Two points need an argument that is not part of the development. The compactness of~$\cR$ is not among its declarations, and the properties~\ref{Pd} and~\ref{Pe} are proved there only at rational times. Lemmas~\ref{lem:B1}--\ref{lem:B5} supply these arguments. The deductions and lemmas of this appendix are proved here on paper. Like Theorems~\ref{thm:A}--\ref{thm:D}, they have not been formalised.
+
+\subsection{The declarations}\label{subsec:declarations}
+
+The development~\cite{Lean} is written in Lean~4 with Mathlib. We refer to its revision \texttt{94e248a}. It uses the toolchain \lean{leanprover/lean4:v4.35.0-rc2} and the package \texttt{FPPVariance} at revision \texttt{95ee324}. File names are relative to the directory \texttt{lean/}. All declarations in Table~\ref{tab:lean} belong to the namespace \texttt{FPP3}, and we omit this prefix. According to the audit log of the project, all its public declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. At present the archive that contains the development is private and under review. It will need to be made available for external verification of the formal inputs.
+
+The declarations in the table are of different kinds.
+\begin{itemize}
+\item The theorems \lean{fluctuation_growth}, \lean{common_axis_growth}, \lean{transverse_fluctuations} and \lean{common_axis_limits} have the hypotheses on the model of Section~\ref{subsec:model}, before normalisation.
+\item \lean{SpaceTimeLimits} is a predicate on the family of the laws of the fields~$D^n$. It is part of the conclusion of \lean{common_axis_limits}. The predicates \lean{DirectedLaw} and \lean{ProfileBounds} concern the law of one field, and \lean{RationalSpatialIndependence} and \lean{RationalPairComparison} concern the law of one field at rational times. The last three are parts of \lean{SpaceTimeLimits}, which asserts them for every limit law.
+\item The theorems \lean{SpaceTimeLimits.directed} and \lean{SpaceTimeLimits.zoom} do not start from the model alone. Their hypotheses include \lean{SpaceTimeLimits}, a limit law and some bounds, and \lean{common_axis_limits} supplies all of these for every element of~$\cR$. The conclusion of the first theorem is \lean{DirectedLaw}.
+\item \lean{realField_polish} says that the space of fields is Polish, and \lean{momentRadius_min} is a general lemma about bounded random variables.
+\end{itemize}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Input & Declaration & File and line\\
+\midrule
+\ref{I1} & \lean{fluctuation_growth} & \lean{Frozen/FluctuationGrowth.lean:16}\\
+\addlinespace
+\ref{I2} & \lean{common_axis_growth} & \lean{FPP3/Growth/CommonAxis.lean:33}\\
+& \lean{momentRadius_min} & \lean{FPP3/Slow/MomentRadius.lean:51}\\
+\addlinespace
+\ref{I3} & \lean{transverse_fluctuations}, with $\delta=1$ & \lean{FPP3/Directed/Transverse.lean:37}\\
+\addlinespace
+\ref{I4}, subsequences & \lean{common_axis_limits} & \lean{FPP3/Scaling/CommonLimits.lean:44}\\
+& \lean{SpaceTimeLimits} & \lean{FPP3/Scaling/SpaceTimeLimits.lean:51}\\
+\addlinespace
+\ref{I4}, compactness & Lemma~\ref{lem:B1}, using \lean{realField_polish} & \lean{FPP3/Directed/Restriction.lean:27}\\
+\addlinespace
+\ref{Pa}, \ref{Pb} & \lean{SpaceTimeLimits.directed} & \lean{FPP3/Directed/DirectedLaw.lean:45}\\
+& \lean{DirectedLaw} & \lean{FPP3/Directed/DirectedLaw.lean:35}\\
+\addlinespace
+\ref{Pc} & \lean{ProfileBounds} & \lean{FPP3/Scaling/SpaceTimeLimits.lean:37}\\
+\addlinespace
+\ref{Pd} & \lean{RationalSpatialIndependence}, & \lean{FPP3/Braids/SpatialIndependence.lean:57}\\
+& then Lemmas~\ref{lem:B2}, \ref{lem:B3} and~\ref{lem:B4} & \\
+\addlinespace
+\ref{Pe} & \lean{RationalPairComparison}, & \lean{FPP3/Braids/ContinuumPairs.lean:127}\\
+& then Lemmas~\ref{lem:B2}, \ref{lem:B3} and~\ref{lem:B5} & \\
+\addlinespace
+\ref{Pf} & \lean{SpaceTimeLimits.zoom} & \lean{FPP3/Orbit/ZoomLaw.lean:49}\\
+\bottomrule
+\end{tabular}
+\caption{Sources of the inputs in the Lean development. All declarations are in the namespace \texttt{FPP3}.}
+\label{tab:lean}
+\end{table}
+
+\subsection{Derivation of the inputs}\label{subsec:derivation}
+
+\paragraph{Probability space and normalisation.} Two of the theorems, \lean{common_axis_growth} and \lean{common_axis_limits}, are stated on the canonical space of noise configurations, on which $\cW$ is the identity map. The inputs \ref{I2} and~\ref{I4} concern only the law of~$\cW$. So they hold on every probability space that carries a white noise~$\cW$, because the map~$\cW$ pushes its probability measure forward to the measure on the canonical space. The two theorems start from an arbitrary function~$h$ as in Section~\ref{subsec:model} and provide a number $u>0$ such that the model $(f,h/u)$ has time constant~$1$. Their estimates are for this model. Since $T^{\varrho/u}=T^\varrho/u$ for every density~$\varrho$, the number~$u$ is the time constant of $(f,h)$. So $h/u$ is the normalised function that we use, and $u=1$ if $h$ is already normalised.
+
+\paragraph{Common exponents.} The theorems \lean{fluctuation_growth} and \lean{common_axis_limits} each provide a universal $\varepsilon>0$. Let $\varepsilon$ be the smaller of the two numbers, and put $\beta_0=\frac{50}{1099}+\varepsilon$ and $\beta_1=\frac13-\varepsilon$. The bounds~\eqref{eq:I1} and~\eqref{eq:aD-growth} compare two scales whose ratio is at least~$1$. So they only become weaker if $\varepsilon$ is decreased, and both hold with these common exponents.
+
+\paragraph{Input \ref{I1}.} The declaration \lean{fluctuation_growth} provides~\eqref{eq:I1} for all real $N\ge n\ge N_0$. Since the two bounds hold for all ratios~$N/n$, one has $\beta_0\le\beta_1$. Division of~$\rho$ by the time constant does not change the ratios $a(N)/a(n)$. The number $\frac{2098}{1149}$ in Theorems~\ref{thm:B} and~\ref{thm:C} is the value of $\frac{2(1-\beta)}{1+\beta}$ at $\beta=\frac{50}{1099}$.
+
+\paragraph{Input \ref{I2}.} For $n\ge N_0$ let $Q(n)$ be the minimum of all $s\ge1$ with $\E\,e^{|T(0,ne_1)-n|/s}\le2$; it is attained by \lean{momentRadius_min}. The declaration \lean{common_axis_growth} states that, with constants $c_0',c_1'>0$,
+\begin{equation*}
+c_0'\,Q(n)\le a(n)\le\sqrt2\,Q(n)\qquad\text{and}\qquad c_1'\,Q(n)\le m(n)\le2\,Q(n)\,.
+\end{equation*}
+Therefore
+\begin{equation*}
+\nrm{T(0,ne_1)-n}\le Q(n)\le\frac{a(n)}{c_0'}\qquad\text{and}\qquad\frac{c_1'}{\sqrt2}\,a(n)\le m(n)\le\frac2{c_0'}\,a(n)\,,
+\end{equation*}
+which is~\eqref{eq:I2}. The bound $\E\,T(0,ne_1)\ge n$ for all $n\ge0$ is part of the statement about the normalisation in the same declaration.
+
+\paragraph{Input \ref{I3}.} This is the first assertion of \lean{transverse_fluctuations}, applied to the normalised density, with the parameters $\delta=1$ and $\tau=\frac12$ there. It covers all $z\in\R^3$ on one event.
+
+\paragraph{Input \ref{I4}.} The declaration \lean{common_axis_limits} says that the laws of the fields~$D^n$ have the property \lean{SpaceTimeLimits}. Its first two clauses state that these laws are tight and that every sequence ${n_j\to\infty}$ has a subsequence along which they converge. By \lean{SpaceTimeLimits.directed}, every limit has the property \lean{DirectedLaw}. This contains the statement~\ref{Pa}, for all real times at once, the invariance under translations, the independence of time slabs, and the invariance of~$S$ under the shears $(x,y)\mapsto(x+sv,y+tv)$ with $v\in\R^2$. Together with translations in space, the latter gives~\ref{Pb} for every affine~$b$. The clause \lean{ProfileBounds} of \lean{SpaceTimeLimits} is~\ref{Pc}. The constants in it are chosen before the limit, so they are the same for all $D\in\cR$. The declaration \lean{SpaceTimeLimits.zoom} is~\ref{Pf}. There remain the compactness of~$\cR$ and the properties~\ref{Pd} and~\ref{Pe}.
+
+\begin{lemma}[compactness]\label{lem:B1}
+The set~$\cR$ is compact for convergence in law.
+\end{lemma}
+
+\begin{proof}
+The space of fields is Polish, so convergence in law is metrisable. Let $D_i\in\cR$ for $i\in\N$. For each~$i$ choose a real number $n_i\ge i$ such that the laws of $D^{n_i}$ and of~$D_i$ have distance at most~$\frac1i$ in such a metric. Along a subsequence $D^{n_i}$ converges in law, and the limit is in~$\cR$ by definition. The fields~$D_i$ converge in law to the same limit along this subsequence.
+\end{proof}
+
+\subsection{What is proved at rational times}\label{subsec:rational}
+
+For every $D\in\cR$ the development provides a constant $K>0$ and a random field~$Z$, indexed by pairs of points $(s,x)$, $(t,y)$ with rational times $s<t$, such that the restriction of~$D$ to rational times has the law of
+\begin{equation}\label{eq:units}
+\widetilde Z_{s,t}(x,y)=K\,Z_{s,t}\bigl(K^{-1/2}x,K^{-1/2}y\bigr)\,.
+\end{equation}
+In the development this change of units is \lean{varianceLaw} (\lean{FPP3/Scaling/RealUnits.lean:40}), which is written out by \lean{stretchField_eval} (\lean{FPP3/Braids/StretchField.lean:71}). The declarations about spatial independence and about pairs concern~$Z$. To state them we need some terms. A \emph{trajectory} is a function $g:\Q\to\R^2$. For rational $s<t$, the \emph{rational partition sums} of~$g$ over $[s,t]$ in a field~$F$ are the sums $\sum_iF_{t_{i-1},t_i}(g_{t_{i-1}},g_{t_i})$ over the partitions of $[s,t]$ with rational points. Sets of trajectories carry the topology of pointwise convergence. We need the following special cases of the two declarations, and \ref{PdQ} and~\ref{PeQ} refer to these special cases only.
+\begin{enumerate}[label=\textup{(\alph*$_{\Q}$)},start=4,leftmargin=2.75em]
+\item\label{PdQ} \textup{(Spatial independence.)} For $E\subset\R^2$ let $\mathcal I_E$ be the $\sigma$-algebra generated by the events that some $g\in\cK$ has all its rational partition sums over $[s,t]$ in~$Z$ at most~$c$. Here $s<t$ are rational, $c\in\R$, and $\cK$ is a compact set of trajectories that are bounded by a common constant and that, on $[s,t]\cap\Q$, have values in~$E$ and are Hölder-$\frac12$ with a common constant. If $\dist(E_1,E_2)>0$, then $\mathcal I_{E_1}$ and~$\mathcal I_{E_2}$ are independent.
+\item\label{PeQ} \textup{(Comparison of pairs.)} Let $J$ be a compact interval of positive length with rational endpoints, and let $c\in\R$. For $n\in\N$ let $G_n$ be a compact set of pairs $(g,g')$ of trajectories that are bounded and, on $J\cap\Q$, Hölder-$\frac12$, with constants that depend only on~$n$. Suppose that for every~$n$ there is $\delta_n>0$ such that
+\begin{equation}\label{eq:separated}
+\max\bigl(|r-r'|,|g_r-g'_{r'}|\bigr)\ge\delta_n\qquad\text{for all }(g,g')\in G_n\text{ and }r,r'\in J\cap\Q\,.
+\end{equation}
+In other words, the graphs of $g$ and~$g'$ over $J\cap\Q$ have distance at least~$\delta_n$ in the product maximum metric on $\Q\times\R^2$. Let $Z'$ be an independent copy of~$Z$. The probability that for some~$n$ and some $(g,g')\in G_n$ the rational partition sums over~$J$ of~$g$ and of~$g'$ in~$Z$ are all at most~$c$ is at most the probability that for some~$n$ and some $(g,g')\in G_n$ those of~$g$ in~$Z$ and those of~$g'$ in~$Z'$ are all at most~$c$.
+\end{enumerate}
+In the development the separation is expressed by strict inequalities with a factor three. The declaration \lean{RationalSpatialIndependence} assumes that there is $\delta>0$ with $3\delta<|x-y|$ for all $x\in E_1$ and $y\in E_2$. If $d=\dist(E_1,E_2)>0$, this holds for $\delta=\frac d4$. The declaration \lean{RationalPairComparison} assumes that for each~$n$ there is $\delta>0$ such that $3\delta<|r-r'|$ or $3\delta<|g_r-g'_{r'}|$, for all $(g,g')\in G_n$ and $r,r'\in J\cap\Q$. By~\eqref{eq:separated} this holds for $\delta=\frac14\delta_n$.
+
+Three things separate~\ref{PdQ} and~\ref{PeQ} from what is used in the paper: the units in~\eqref{eq:units}, the restriction to rational times, and in~\ref{PeQ} the condition that the graphs of the two trajectories are at a distance bounded from below. The next lemmas remove these differences.
+
+\subsection{From rational to real times}\label{subsec:realtimes}
+
+Let $D\in\cR$. All statements about~$D$ hold almost surely, on the event where~\ref{Pa} holds.
+
+\begin{lemma}[rational partitions suffice]\label{lem:B2}
+Let $s<t$ be rational.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{B2a} Let $X:[s,t]\to\R^2$ be continuous. The action $A_D(X;[s,t])$ is the supremum of the partition sums over the partitions of $[s,t]$ with rational points.
+\item\label{B2b} Let $g:[s,t]\cap\Q\to\R^2$ be a function all of whose rational partition sums over $[s,t]$ in~$D$ are at most~$c$. Then $g$ is bounded and Hölder-$\frac12$. It extends to a unique continuous path~$X$ on $[s,t]$, and $A_D(X;[s,t])\le c$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{B2a} For a fixed number of points, the partition sum in~\eqref{eq:action} is a continuous function of the interior points of the partition, because $D$ and~$X$ are continuous. Rational points are dense.
+
+\ref{B2b} Let $U'$ be the random constant in~\ref{Pa} for the interval $[s,t]$. Splitting $[s,t]$ at a rational time~$r$ gives
+\begin{equation*}
+c\ge\frac{|g_r-g_s|^2}{2(r-s)}+\frac{|g_t-g_r|^2}{2(t-r)}-2U'\bigl(1+|g_s|+|g_t|+|g_r|\bigr)\,,
+\end{equation*}
+which bounds~$|g_r|$. Then for rational $r<r'$ in $[s,t]$ the values $D_{s,r}(g_s,g_r)$ and $D_{r',t}(g_{r'},g_t)$ are bounded below, so $D_{r,r'}(g_r,g_{r'})$ is bounded above, uniformly in $r,r'$. By the bound on~$S$ in~\ref{Pa}, $|g_{r'}-g_r|^2\le C(r'-r)$ with a random constant~$C$. So $g$ is Hölder-$\frac12$ and extends. The rational partition sums do not change, and~\ref{B2a} gives the claim.
+\end{proof}
+
+\begin{lemma}[units]\label{lem:B3}
+The field~$\widetilde Z$ in~\eqref{eq:units} has the law of the restriction of~$D$ to rational times. For every trajectory~$g$, a rational partition sum of~$g$ in~$\widetilde Z$ is $K$ times the same partition sum of~$K^{-1/2}g$ in~$Z$.
+\end{lemma}
+
+\begin{proof}
+The first claim is the choice of $K$ and~$Z$. The second follows from~\eqref{eq:units}.
+\end{proof}
+
+For a closed set $E\subset\R^2$ let $\cA_E(D)$ be the $\sigma$-algebra generated by the null sets and by all events
+\begin{equation}\label{eq:AE}
+\bigl\{\text{some }X\in\cK\text{ has }A_D(X;[s,t])\le c\bigr\}\,,
+\end{equation}
+where $s<t$ are rational, $c\in\R$, and $\cK$ is a compact subset of $C([s,t];E)$ whose elements have uniformly bounded Hölder-$\frac12$ seminorms. Each of these events is closed in~$D$, because the action is lower semicontinuous in $(D,X)$ and $\cK$ is compact. The $\sigma$-algebra~$\cA_E(D)$ contains the information about the actions of paths that stay in~$E$.
+
+\begin{lemma}[spatial independence]\label{lem:B4}
+Let $D\in\cR$ and let $D'$ be an independent copy of~$D$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{B4a} Let $E_1,E_2\subset\R^2$ be closed with $\dist(E_1,E_2)>0$. The $\sigma$-algebras $\cA_{E_i}(D)\vee\cA_{E_i}(D')$, for $i=1$ and $i=2$, are independent.
+\item\label{B4b} Let $E\subset\R^2$ be compact, let $t_0<t_1<\dots<t_r$ be rational, let $F_1,\dots,F_r\in\{D,D'\}$, and let $E',E''\subset E$ be closed. Let $\mathsf M$ be the infimum of
+\begin{equation}\label{eq:mixed-action}
+\sum_{i=1}^rA_{F_i}(X;[t_{i-1},t_i])
+\end{equation}
+over all continuous $X:[t_0,t_r]\to E$ with $X_{t_0}\in E'$ and $X_{t_r}\in E''$, with the convention $\inf\varnothing=+\infty$. Almost surely $\mathsf M\in(-\infty,+\infty]$, and the infimum is attained if it is finite. The variable~$\mathsf M$ is measurable with respect to $\cA_E(D)\vee\cA_E(D')$. Up to a null set it is also a function of the restrictions of $D$ and~$D'$ to the time slab $[t_0,t_r]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{B4a} By Lemma~\ref{lem:B2}\ref{B2a} the event~\eqref{eq:AE} depends only on the restriction of~$D$ to rational times. By Lemma~\ref{lem:B3} we may assume that this restriction is~$\widetilde Z$. Then~\eqref{eq:AE} is the event that some $g\in\cK^*$ has all its rational partition sums over $[s,t]$ in~$Z$ at most~$c/K$, where
+\begin{equation*}
+\cK^*=\bigl\{\bigl(K^{-1/2}X_r\,\one_{\{r\in[s,t]\}}\bigr)_{r\in\Q}:\ X\in\cK\bigr\}\,.
+\end{equation*}
+The set~$\cK^*$ is a continuous image of a compact set, so it is compact. Its elements are bounded by a common constant, and on $[s,t]\cap\Q$ they have values in~$K^{-1/2}E$ and are Hölder-$\frac12$ with a common constant. So the event belongs to $\mathcal I_{K^{-1/2}E}$, up to a null set. It follows that every event in $\cA_E(D)$ agrees up to a null set with an event in $\mathcal I_{K^{-1/2}E}$, which is a $\sigma$-algebra without added null sets. The sets $K^{-1/2}E_1$ and~$K^{-1/2}E_2$ have distance $d=K^{-1/2}\dist(E_1,E_2)>0$. So the hypothesis $3\delta<|x-y|$ of \lean{RationalSpatialIndependence} holds for them with $\delta=\frac d4$, and by~\ref{PdQ} the $\sigma$-algebras $\mathcal I_{K^{-1/2}E_1}$ and~$\mathcal I_{K^{-1/2}E_2}$ are independent. Null sets do not matter for independence, so $\cA_{E_1}(D)$ and~$\cA_{E_2}(D)$ are independent. The same holds for~$D'$.
+
+Now let $G_i\in\cA_{E_i}(D)$ and $G'_i\in\cA_{E_i}(D')$ for $i=1,2$. Since $D$ and~$D'$ are independent,
+\begin{equation*}
+\PP(G_1\cap G'_1\cap G_2\cap G'_2)=\PP(G_1\cap G_2)\,\PP(G'_1\cap G'_2)=\PP(G_1)\,\PP(G_2)\,\PP(G'_1)\,\PP(G'_2)\,.
+\end{equation*}
+So the four $\sigma$-algebras are mutually independent, and in particular $\PP(G_1\cap G'_1\cap G_2\cap G'_2)=\PP(G_1\cap G'_1)\,\PP(G_2\cap G'_2)$. The sets $G_i\cap G'_i$ are stable under finite intersections and generate $\cA_{E_i}(D)\vee\cA_{E_i}(D')$. By the monotone class theorem these two $\sigma$-algebras are independent.
+
+\ref{B4b} Almost surely both fields satisfy the bound on~$S$ in~\ref{Pa} on $[t_0,t_r]$. So the actions of paths in~$E$ over subintervals of the intervals $[t_{i-1},t_i]$ are bounded below. As in the proof of Lemma~\ref{lem:B2}\ref{B2b}, the paths in~$E$ on $[t_{i-1},t_i]$ with action at most~$c$ in~$F_i$ have a common Hölder-$\frac12$ bound, and they form a compact set because the action is lower semicontinuous.
+
+For closed sets $B,B'\subset E$ let $\mathsf m_i(B,B')\in(-\infty,+\infty]$ be the infimum of the actions in~$F_i$ of all paths $[t_{i-1},t_i]\to E$ from~$B$ to~$B'$, with $\inf\varnothing=+\infty$. It is attained if it is finite. Up to a null set, $\{\mathsf m_i(B,B')\le c\}$ is the union over $H\in\N$ of the same event for paths with Hölder-$\frac12$ seminorm at most~$H$. So $\mathsf m_i(B,B')$ is $\cA_E(F_i)$-measurable. Only events~\eqref{eq:AE} with $[s,t]=[t_{i-1},t_i]$ were used here, and these depend only on the restriction of~$F_i$ to this slab.
+
+For $n\in\N$ cover~$E$ by the finitely many closed dyadic squares of side~$2^{-n}$ that meet it. Let $\mathsf M_n\in(-\infty,+\infty]$ be the minimum of $\sum_i\mathsf m_i(B_{i-1},B_i)$ over the finitely many chains $B_0,\dots,B_r$ of such squares intersected with~$E$, where $B_0$ is also intersected with~$E'$ and $B_r$ with~$E''$. If $E$ is empty, there are no chains and $\mathsf M_n=+\infty$. Then $\mathsf M_n$ is measurable, nondecreasing in~$n$, and at most~$\mathsf M$. Suppose that $\sup_n\mathsf M_n<\infty$, and take paths that realise~$\mathsf M_n$. On each interval their actions are bounded above, since the other terms are bounded below. So they converge uniformly along a subsequence. Consecutive pieces end and start in a common square of side~$2^{-n}$, so the limits fit together to a path in~$E$ from~$E'$ to~$E''$. By lower semicontinuity its total action is at most $\lim_n\mathsf M_n$. Hence $\mathsf M=\lim_n\mathsf M_n$, and this path attains~$\mathsf M$. If $\sup_n\mathsf M_n=\infty$, then also $\mathsf M=\infty$.
+\end{proof}
+
+\begin{lemma}[comparison of pairs]\label{lem:B5}
+Let $D\in\cR$ and let $D'$ be an independent copy of~$D$. Let $J$ be a compact interval of positive length with rational endpoints, and let $M<\infty$ and $\delta>0$. Let $\cE_\delta$ be the event that there are continuous paths $X,Y$ on~$J$ with $X_t\ne Y_t$ for all $t\in J$ and
+\begin{equation}\label{eq:E-delta}
+|X|,|Y|\le M\,,\qquad A_D(X;J),A_D(Y;J)\le M\,,\qquad\sup_J|X-Y|\le\delta\,.
+\end{equation}
+Let $\cE'_\delta$ be the event that there are continuous paths $X,X'$ on~$J$ with
+\begin{equation}\label{eq:E-delta-prime}
+|X|,|X'|\le M\,,\qquad A_D(X;J),A_{D'}(X';J)\le M\,,\qquad\sup_J|X-X'|\le\delta\,.
+\end{equation}
+Then $\PP(\cE_\delta)\le\PP(\cE'_\delta)$.
+\end{lemma}
+
+\begin{proof}
+Let $Z'$ be an independent copy of~$Z$, and let $\widetilde Z'$ be the field that~\eqref{eq:units} defines from~$Z'$. By Lemma~\ref{lem:B3} we may assume that the restrictions of $D$ and~$D'$ to rational times are $\widetilde Z$ and~$\widetilde Z'$. For $n\in\N$ let $G_n$ be the set of all pairs $(g,g')$ of trajectories such that
+\begin{itemize}
+\item $|g_r|,|g'_r|\le n$ for all $r\in\Q$, and $g,g'$ have Hölder-$\frac12$ seminorm at most~$n$ on $J\cap\Q$;
+\item $K^{1/2}|g_r|\le M$, $K^{1/2}|g'_r|\le M$ and $K^{1/2}|g_r-g'_r|\le\delta$ for $r\in J\cap\Q$;
+\item $\max(|r-r'|,|g_r-g'_{r'}|)\ge\frac1{n+1}$ for all $r,r'\in J\cap\Q$.
+\end{itemize}
+These conditions are closed for pointwise convergence, so $G_n$ is compact. The last one is~\eqref{eq:separated} with $\delta_n=\frac1{n+1}$, so the strict inequality with the factor three in \lean{RationalPairComparison} holds for $\delta=\frac1{4(n+1)}$. Hence~\ref{PeQ} applies to the sets~$G_n$ with $c=M/K$. It says that the probability of the event
+\begin{equation*}
+\text{for some }n\text{ and }(g,g')\in G_n\,,\ \text{both }g\text{ and }g'\text{ have all partition sums over }J\text{ at most }M/K\text{ in }Z
+\end{equation*}
+is at most the probability of the same event with $g$ measured in~$Z$ and $g'$ in~$Z'$.
+
+\emph{The first event contains~$\cE_\delta$, up to a null set.} Let $X,Y$ be two paths that never meet and satisfy~\eqref{eq:E-delta}. By Lemma~\ref{lem:B2}\ref{B2b} both are Hölder-$\frac12$. The continuous function $(r,r')\mapsto\max({|r-r'|},{K^{-1/2}|X_r-Y_{r'}|})$ has no zero on $J\times J$, because the paths never meet. So it is bounded below by a positive constant. Hence the pair $K^{-1/2}(X,Y)$, restricted to rational times and set to~$0$ outside~$J$, belongs to~$G_n$ for large~$n$. By Lemma~\ref{lem:B3} its partition sums in~$Z$ are at most~$M/K$.
+
+\emph{The second event is contained in~$\cE'_\delta$, up to a null set.} By Lemmas~\ref{lem:B3} and~\ref{lem:B2}\ref{B2b}, $K^{1/2}g$ and $K^{1/2}g'$ extend from $J\cap\Q$ to continuous paths with action at most~$M$ in~$D$ and in~$D'$, and the other constraints in~\eqref{eq:E-delta-prime} are closed.
+\end{proof}
+
+The events $\cE_\delta$ and~$\cE'_\delta$ are measurable up to null sets, because each is a countable union of events that are closed in the fields. Property~\ref{Pd} is used in this paper only through Lemma~\ref{lem:B4}, in the proof of Lemma~\ref{lem:exchange}. Property~\ref{Pe} is used only through Lemma~\ref{lem:B5}, in the proof of Lemma~\ref{lem:meet}.
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\begin{thebibliography}{Lean}
+\small
+
+\bibitem[ADS]{ADS}
+D.~Ahlberg, M.~Damron, and V.~Sidoravicius, \emph{Inhomogeneous first-passage percolation}, Electron. J. Probab. \textbf{21} (2016), paper no.~16, 1--19. \doi{10.1214/16-EJP4412}
+
+\bibitem[AY]{AY}
+K.~S. Alexander and G.~Yıldırım, \emph{Directed polymers in a random environment with a defect line}, Electron. J. Probab. \textbf{20} (2015), paper no.~6, 1--20. \doi{10.1214/EJP.v20-3379}
+
+\bibitem[BeK]{BeK}
+J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, J. Appl. Probab. \textbf{22} (1985), no.~3, 556--569. \doi{10.2307/3213860}
+
+\bibitem[BK1]{BK1}
+L.~Balents and M.~Kardar, \emph{Delocalization of flux lines from extended defects by bulk randomness}, Europhys. Lett. \textbf{23} (1993), no.~7, 503--509. \doi{10.1209/0295-5075/23/7/007}
+
+\bibitem[BK2]{BK2}
+L.~Balents and M.~Kardar, \emph{Disorder-induced unbinding of a flux line from an extended defect}, Phys. Rev. B \textbf{49} (1994), no.~18, 13030--13048. \doi{10.1103/PhysRevB.49.13030}
+
+\bibitem[BSS]{BSS}
+R.~Basu, V.~Sidoravicius, and A.~Sly, \emph{Last passage percolation with a defect line and the solution of the slow bond problem}, preprint, 2014. \arxiv{1408.3464}
+
+\bibitem[FIV]{FIV}
+S.~Friedli, D.~Ioffe, and Y.~Velenik, \emph{Subcritical percolation with a line of defects}, Ann. Probab. \textbf{41} (2013), no.~3B, 2013--2046. \doi{10.1214/11-AOP720}
+
+\bibitem[HN]{HN}
+T.~Hwa and T.~Nattermann, \emph{Disorder-induced depinning transition}, Phys. Rev. B \textbf{51} (1995), no.~1, 455--469. \doi{10.1103/PhysRevB.51.455}
+
+\bibitem[JL]{JL}
+S.~A. Janowsky and J.~L. Lebowitz, \emph{Exact results for the asymmetric simple exclusion process with a blockage}, J. Stat. Phys. \textbf{77} (1994), no.~1--2, 35--51. \doi{10.1007/BF02186831}
+
+\bibitem[Ki]{Ki}
+J.~F.~C. Kingman, \emph{The ergodic theory of subadditive stochastic processes}, J. Roy. Statist. Soc. Ser. B \textbf{30} (1968), no.~3, 499--510. \doi{10.1111/j.2517-6161.1968.tb00749.x}
+
+\bibitem[KL]{KL}
+H.~Kinzelbach and M.~Lässig, \emph{Depinning in a random medium}, J. Phys. A \textbf{28} (1995), no.~23, 6535--6541. \doi{10.1088/0305-4470/28/23/009}
+
+\bibitem[KM]{KM}
+J.~Krug and P.~Meakin, \emph{Universal finite-size effects in the rate of growth processes}, J. Phys. A \textbf{23} (1990), no.~18, L987--L994. \doi{10.1088/0305-4470/23/18/009}
+
+\bibitem[KO]{KO}
+J.~Kelling and G.~Ódor, \emph{Extremely large-scale simulation of a Kardar--Parisi--Zhang model using graphics cards}, Phys. Rev. E \textbf{84} (2011), no.~6, 061150. \doi{10.1103/PhysRevE.84.061150}
+
+\bibitem[Lean]{Lean}
+\emph{Continuum first-passage percolation in three dimensions}, Lean~4 development, revision \texttt{94e248a}, companion research archive, at present private and under review (see Section~\ref{subsec:formal}).
+
+\bibitem[PP]{PP}
+A.~Pagnani and G.~Parisi, \emph{Numerical estimate of the Kardar--Parisi--Zhang universality class in (2+1) dimensions}, Phys. Rev. E \textbf{92} (2015), no.~1, 010101. \doi{10.1103/PhysRevE.92.010101}
+
+\bibitem[SSZ]{SSZ}
+S.~Sarkar, A.~Sly, and L.~Zhang, \emph{Infinite order phase transition in the slow bond TASEP}, Comm. Pure Appl. Math. \textbf{77} (2024), no.~6, 3107--3140. \doi{10.1002/cpa.22185}
+
+\bibitem[TL]{TL}
+L.-H.~Tang and I.~F. Lyuksyutov, \emph{Directed polymer localization in a disordered medium}, Phys. Rev. Lett. \textbf{71} (1993), no.~17, 2745--2748. \doi{10.1103/PhysRevLett.71.2745}
+
+\end{thebibliography}
+
+\end{document}

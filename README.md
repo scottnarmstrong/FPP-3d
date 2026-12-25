@@ -166,6 +166,14 @@ The [growth comparison](lean/Frozen/FluctuationGrowth.lean), [lower power of $1/
 
 The development also proves [tightness and nondegeneracy of subsequential scaling limits](lean/docs/Scaling.md), [tests for the two growth indices](lean/docs/Indices.md), and [matching transverse fluctuation scales for near minimizers](lean/docs/Directed.md). The limit law need not be unique for these results. The existence of a single growth exponent and the prediction $7/29$ remain open.
 
+## Standalone papers
+
+Two self-contained companion papers are archived here alongside the main fluctuation program (both are AI-written manuscripts under review).
+
+* **[Defects v1](papers/defects-v1/defects.pdf)** ([TeX](papers/defects-v1/defects.tex)) — *Weak line defects do not bind in three-dimensional first-passage percolation.* Starting from the Lean-verified fluctuation bounds and directed scaling-limit inputs of this archive (while the paper's own proofs are not formalised), this manuscript proves that in three-dimensional smooth isotropic Gaussian FPP, any perturbation of the density of sufficiently small amplitude in the unit tube around a line changes the passage time along the line over distance $n$ by at most $C_\varepsilon n^\varepsilon$ in expectation for every $\varepsilon>0$ (far below the $n^{50/1099}$ fluctuations), leaving the time constant unchanged. For a multiplicative speed-up $(1-\lambda\mathbf 1_{\mathcal T})\rho$ in the unit tube, it establishes a sharp unbinding transition at a critical strength $\lambda_c\in(0,1)$ — a rigorous counterpart of the Balents–Kardar prediction — while showing that planar defects bind for every positive strength. It also proves finite-scale Krug–Meakin tube confinement cost bounds $\mathsf c(\sqrt{n\,a(n)})\asymp a(n)/n$, characterizes binding of radial traps up to constants against $\mathsf c(R)$, places the critical decay power for power-law traps $(1+r^2)^{-\theta/2}$ strictly in $(1,2098/1149)$ via $\theta_c=2(1-\kappa_*)/(1+\kappa_*)$, and establishes polarity of lines in every directed scaling limit by showing that two independent copies of a limit field almost surely have no common continuous path of finite action.
+
+* **[Diamond v1](papers/diamond-v1/diamond.pdf)** ([TeX](papers/diamond-v1/diamond.tex)) — *The fluctuation exponent of first-passage percolation on diamond hierarchical lattices: existence, universality, strict bounds, and a scaling fixed point.* For FPP on the $(b,k)$ diamond hierarchical lattice ($b\ge2$ bonds in series, $k\ge1$ branches in parallel), where the level-$n$ passage-time law is the $n$-th iterate of a min-plus map $\mathcal T$, this manuscript proves that for every edge-weight law with a log-concave density the fluctuation exponent $\kappa(b,k)=\lim_{n\to\infty} n^{-1}\log_b\sigma_n$ exists, is independent of the weight law, satisfies strict bounds $0<\kappa(b,k)<1/2$ for $k\ge2$, and governs growth over any $n$ consecutive levels up to polynomial factors uniformly in the law and starting level. It further constructs an affine scaling fixed point of $\mathcal T$ with log-concave density and full support, derives explicit tail-exponent bounds, extends the universality class beyond log-concave laws up to a percolation threshold for lower atoms and arbitrary Pareto right tails, and analyses the obstructions to lifting this order-unit method to $\mathbb Z^d$.
+
 ## Context and comparisons
 
 An exponent near $0.24$ is a numerical target suggested by related growth models, including [Kelling, Ódor and Gemming](https://arxiv.org/abs/1701.03638). Identifying exponents between models would require a universality result. The [KPZ literature notes](KPZ.md) explain the distinction between growth and roughness exponents and give a test using the mean saving at a midpoint.
@@ -259,6 +267,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 
 | Manuscript | Files | Submitted in UTC | Bitcoin block |
 |---|---|---|---|
+| [Defects v1](papers/defects-v1/defects.pdf) | [TeX](papers/defects-v1/defects.tex) · [OTS](papers/defects-v1/defects.pdf.ots) · [Report](papers/defects-v1/report.json) | 2026-12-25 12:11:41 | Pending |
 | [Diamond v1](papers/diamond-v1/diamond.pdf) | [TeX](papers/diamond-v1/diamond.tex) · [OTS](papers/diamond-v1/diamond.pdf.ots) · [Report](papers/diamond-v1/report.json) | 2026-12-20 19:59:40 | Pending |
 | [Stars v1](papers/stars-v1/stars.pdf) | [TeX](papers/stars-v1/stars.tex) · [OTS](papers/stars-v1/stars.pdf.ots) · [Report](papers/stars-v1/report.json) | 2026-12-17 01:21:19 | Pending |
 | [Arcs v1](papers/arcs-v1/arcs.pdf) | [TeX](papers/arcs-v1/arcs.tex) · [OTS](papers/arcs-v1/arcs.pdf.ots) · [Report](papers/arcs-v1/report.json) | 2026-12-17 00:59:19 | Pending |
@@ -349,6 +358,7 @@ The [detailed guide](THREE.md) explains the scope of each result and what the fi
 SHA-256 hashes are listed below. The [full index](index.json) gives matching source digests and reproducible build epochs.
 
 ```text
+099b8216ba86a4e56b7fd3a9817002b6a6aa54fa0f60e906e070b825247bb8a9  papers/defects-v1/defects.pdf
 879a1dc7eb16447b54d60399a1709b128bc4524d6a30eb83344bef7e8cf6d322  papers/diamond-v1/diamond.pdf
 e80d711d5899195fa9f751efec511e49e68c49028e4dbb36ff4cca6e03706eff  papers/stars-v1/stars.pdf
 408b9f4a20dc511539f1fb71e90038edbb4e6c9d409efd49bf16d86a80fc8d37  papers/arcs-v1/arcs.pdf
