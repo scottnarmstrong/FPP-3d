@@ -2,6 +2,16 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Sums with and without overlap
+
+[Sums of overlapping observations](windowsums.pdf) ([source](windowsums.tex)) extends the two path results below to arbitrary square-integrable Borel observations of the whole random field during the measured interval, rooted at the winning path. Suppose $S_T$ reads the interval $[0,T+l]$ with a fixed overlap $l\ge 0$, adds on shifting the origin to each cut and satisfies $\liminf_{T\to\infty}\mathrm{Var}(S_T)/T=0$. Theorem 1 gives, in the stationary law,
+
+$$
+S_T-\mathbb E S_T=b\,(Z(T)-Z(0))+B\circ\theta_T-B.
+$$
+
+Here $\theta_T$ translates time by $T$ and moves the origin with the path. For $l=0$ the two end terms vanish, with no small-time hypothesis. For $l>0$ the end variable $B$ can be read on any enlargement of $[0,l]$ and has finite second moment if some $S_s$ has a moment above two. For a centered bounded measurement $H$ integrated on sliding unit windows, the integral lies between $-\mathrm{ess\,sup}\,H$ and $-\mathrm{ess\,inf}\,H$ for all durations. Section 6 gives a uniform lower variance bound at exact scaling for symmetric observations with bounded $p$-norm, $p>2$, whose coefficient through a fixed time dimension below one stays away from zero. The proof is conditional on the estimates listed there. Representing the response of the law by such measurements remains open.
+
 ## Additive observations on a geodesic
 
 [Additive observations on a geodesic](additiverecords.pdf) ([source](additiverecords.tex)) treats a Borel function $A(I)$ of the position and cost increments over the interval $I$ in the stationary law along the geodesic. Suppose it is square integrable, adds at deterministic cuts and is small in probability at a power rate for short intervals. Theorem 1 proves, without exact scaling, that if $\liminf_{T\to\infty}\mathrm{Var}(A([0,T]))/T=0$, then for some constants $c,b$,
