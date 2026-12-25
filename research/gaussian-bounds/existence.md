@@ -39,7 +39,7 @@ $$
 \frac{Z_{2^j}(F,G^L)}{1+|Z_{2^j}(F,G)|}
 =
 \begin{cases}
- -1&\text{if }\kappa_-<\kappa_+,\\
+ -1&\text{if }\kappa_- \lt \kappa_+,\\
  -\infty&\text{if }\kappa_-=\kappa_+.
 \end{cases}
 $$
