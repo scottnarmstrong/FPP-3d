@@ -101,6 +101,11 @@ def inspect(out, names, rows):
                  "single_trip_laplace", "axial_weight_power", "tripWeight_product",
                  "regional_harris", "layer_product_le"):
         check("FPP3." + name in growth, "Missing two-scale proof dependency", name)
+    sharper = reachable(graph, "FPP3.sharper_growth")
+    for name in ("sharper_axis_growth", "canonical_axisFluctuation", "exists_tariff_table",
+                 "finite_future_obstruction", "finite_past_obstruction"):
+        check("FPP3." + name in sharper, "Missing strengthened growth dependency", name)
+    check("FPP3.sharper_axis_growth" in growth, "Original proof bypasses the stronger axis result")
     used = {m for n in growth for m in owners[n]}
     check({m for m in names if m.startswith("FPP3.Growth.")} <= used, "Unused growth module")
     closure = reachable(imports, "FPP3.Growth.CommonAxis")
@@ -193,6 +198,7 @@ def check_client(out, lean, binary, env, name, declarations):
 def example(out, lean, binary, env):
     check_client(out, lean, binary, env, "UseLower22", ("bounds", "example_model"))
     check_client(out, lean, binary, env, "UseGrowth", ("uniform_absolute_power", "absorb"))
+    check_client(out, lean, binary, env, "UseSharper", ("sharper_absolute_power", "absorb_sharper"))
     check_client(out, lean, binary, env, "UseDirected",
                  ("annulus", "keep_half_mass", "tube_height", "curve_crosses"))
     check_client(out, lean, binary, env, "UseOrbit",

@@ -35,7 +35,7 @@ theorem upper_of_origin_gap {β Z c r N : ℝ} {k : ℚ} (hμ : IsWhiteNoise id 
     (hm : ∀ u v, d*u ≤ d*v → σ u ≤ σ v)
     (hρ : 0 < ρ) (hr : ρ ≤ 1/100) (hC : 0 < C)
     (hbase : ∀ t : ℝ, 1 ≤ t → braidMoment μ (axialError f σ t) (C * √t) ≤ 2)
-    (hα : 50/1099 < α) (hβ : 3/10 ≤ β) (hβ' : β < 1/3)
+    (hα : 25/549 < α) (hβ : 3/10 ≤ β) (hβ' : β < 1/3)
     (ht : Tendsto (powerRatio (axisRadius μ f σ) ρ) atTop atTop)
     (hc : 0 < c) (hd : 1 ≤ r) (hpow : √2/c < r^(α-ρ))
     (hD : 1 < D)

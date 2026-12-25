@@ -27,20 +27,20 @@ theorem scale_geometric_gap {d B : ℝ} (hd : 1 < d) (hb : 0 ≤ B) :
   exact pow_le_pow_right₀ hd.le he
 
 /-- The factor 2 accounts for rounding the exponent down. -/
-theorem scale_floor_gap {A B : ℝ} (hA : 0 < A) (ha : A ^ 50 < 2 ^ 949) (hB : 0 ≤ B) :
+theorem scale_floor_gap {A B : ℝ} (hA : 0 < A) (ha : A ^ 25 < 2 ^ 474) (hB : 0 ≤ B) :
     ∃ L : ℕ, 1000 ≤ L ∧ ∀ n r : ℕ, L * r ≤ n → 16 ≤ r →
-      B ^ r * A ^ n < (2 : ℝ) ^ (949 * n / 50) := by
-  have hd : 1 < (2 : ℝ) ^ 949 / A ^ 50 := (one_lt_div (by positivity)).mpr ha
-  obtain ⟨L,hL,h⟩ := scale_geometric_gap hd (by positivity : 0 ≤ (2 * B) ^ 50)
+      B ^ r * A ^ n < (2 : ℝ) ^ (474 * n / 25) := by
+  have hd : 1 < (2 : ℝ) ^ 474 / A ^ 25 := (one_lt_div (by positivity)).mpr ha
+  obtain ⟨L,hL,h⟩ := scale_geometric_gap hd (by positivity : 0 ≤ (2 * B) ^ 25)
   refine ⟨L,hL,?_⟩
   intro n r hn hr
   have hh := h n r hn hr
   rw [div_pow, lt_div_iff₀ (by positivity), pow_right_comm (2*B), pow_right_comm A,
       ← mul_pow, ← pow_mul] at hh
-  have hu : (2 * B) ^ r * A ^ n < (2 : ℝ) ^ (949 * n / 50 + 1) := by
+  have hu : (2 * B) ^ r * A ^ n < (2 : ℝ) ^ (474 * n / 25 + 1) := by
     refine lt_of_not_ge ?_
     intro hge
-    have hu := pow_le_pow_left₀ (by positivity) hge 50
+    have hu := pow_le_pow_left₀ (by positivity) hge 25
     rw [← pow_mul (2 : ℝ)] at hu
     exact hh.not_ge ((pow_le_pow_right₀ (by norm_num) (by omega)).trans hu)
   apply (mul_lt_mul_iff_right₀ (by norm_num : (0 : ℝ) < 2)).mp
@@ -51,11 +51,11 @@ theorem scale_floor_gap {A B : ℝ} (hA : 0 < A) (ha : A ^ 50 < 2 ^ 949) (hB : 0
     (mul_le_mul_of_nonneg_right (le_self_pow₀ (by norm_num) (by omega)) (by positivity))
       (by positivity)
 
-theorem scale_gap {A P C : ℝ} (hA : 1 < A) (ha : A ^ 50 < 2 ^ 949)
+theorem scale_gap {A P C : ℝ} (hA : 1 < A) (ha : A ^ 25 < 2 ^ 474)
     (hp : 0 < P) (hc : 0 < C) :
     ∃ L : ℕ, 1000 ≤ L ∧ ∀ n r : ℕ, L * r ≤ n → 16 ≤ r →
-      2 * P * ((2 : ℝ) ^ r) ^ 20 < 2 ^ (1099 * n / 50) ∧
-      4 * C ^ 2 * ((2 : ℝ) ^ r) ^ 734 * A ^ (n + r + 2) < (2 : ℝ) ^ (949 * n / 50) := by
+      2 * P * ((2 : ℝ) ^ r) ^ 20 < 2 ^ (549 * n / 25) ∧
+      4 * C ^ 2 * ((2 : ℝ) ^ r) ^ 734 * A ^ (n + r + 2) < (2 : ℝ) ^ (474 * n / 25) := by
   let S := 1 + 2 * P + 4 * C ^ 2 * A ^ 2
   have hs : 1 ≤ S := by unfold S; linarith [show 0 ≤ 4 * C ^ 2 * A ^ 2 by positivity]
   have hA' := zero_lt_one.trans hA

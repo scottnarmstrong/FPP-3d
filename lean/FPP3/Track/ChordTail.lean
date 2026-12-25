@@ -28,7 +28,7 @@ variable {X Y : RationalField} {x y z : BraidSpace} {p q : ℕ → BraidSpace}
     {a b c d o s t u W T : ℚ} {n k m j l M N : ℕ}
     {α β γ η ε ζ δ ξ C K R D H A B Q L S V v θ r : ℝ}
 
-theorem TrackScale.chord (hs : TrackScale W M D r H) (hM : (M:ℝ)^50 ≤ D^1099)
+theorem TrackScale.chord (hs : TrackScale W M D r H) (hM : (M:ℝ)^25 ≤ D^549)
     (hi : i < j) (hj : j ≤ M)
     (he : TrackWindow X (trackTime W i) (trackTime W j - trackTime W i)
       0 ((W:ℝ)^2*(M:ℝ)) r) (x y : BraidSpace) :
@@ -44,7 +44,7 @@ theorem TrackScale.chord (hs : TrackScale W M D r H) (hM : (M:ℝ)^50 ≤ D^1099
 theorem SlowLaw.chord_tail (hρ : 0 < ρ) (hr : ρ ≤ 1/100) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (ν : ProbabilityMeasure RationalField),
       SlowBase ν ρ → ∀ (W : ℚ) (M : ℕ) (D r H : ℝ),
-      TrackScale W M D r H → (M:ℝ)^50 ≤ D^1099 → FutureMoment ν (2*(W:ℝ)*M) →
+      TrackScale W M D r H → (M:ℝ)^25 ≤ D^549 → FutureMoment ν (2*(W:ℝ)*M) →
       (ν : Measure RationalField).real {X | ¬TrackChords X W M D r} ≤
         ((M:ℝ)+1)^2 * (C*((W:ℝ)^2*(M:ℝ))^32 * exp (-(r/C))) := by
   obtain ⟨C,hC,hh⟩ := SlowLaw.track_tail hρ hr

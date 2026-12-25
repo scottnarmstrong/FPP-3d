@@ -33,7 +33,7 @@ the reciprocal of the number of blocks, its minimum stays in the central
 interval and every competitor within three heights has short steps. -/
 theorem SlowLaw.slot_grid (hρ : 0 < ρ) (hr : ρ ≤ 1/100) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (ν : ProbabilityMeasure RationalField),
-      SlowBase ν ρ → ∀ (n M : ℕ), 1 ≤ n → M = 2^(1099*n/50) →
+      SlowBase ν ρ → ∀ (n M : ℕ), 1 ≤ n → M = 2^(549*n/25) →
       ∀ (W : ℚ) (H S R : ℝ), 1 ≤ H → C*(H+(n:ℝ))^8 ≤ (W:ℝ) →
         C*(H+(n:ℝ))*(W:ℝ)*2^n ≤ S →
         C*(H+(n:ℝ))*(W:ℝ)^2*√((M:ℝ)*2^n) ≤ R →

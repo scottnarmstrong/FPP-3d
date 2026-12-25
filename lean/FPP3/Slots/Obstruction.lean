@@ -26,7 +26,7 @@ variable {ν : ProbabilityMeasure RationalField} {o W : ℚ} {z : BraidSpace}
 theorem SlowLaw.grid_obstruction :
     ∃ L : ℕ, 1000 ≤ L ∧ ∀ (ν : ProbabilityMeasure RationalField) (ρ : ℝ),
       SlowBase ν ρ → ∀ n r : ℕ, L*r ≤ n → 16 ≤ r → 100*(n+1) ≤ 2^r →
-      let M := (2:ℕ)^(1099*n/50)
+      let M := (2:ℕ)^(549*n/25)
       let Q := (2:ℕ)^r
       let S := (Q:ℝ)*2^n
       let R := (Q:ℝ)*Real.sqrt ((M:ℝ)*2^n)
@@ -44,7 +44,7 @@ theorem SlowLaw.grid_obstruction :
   have hn' : 1 ≤ n := by
     have := (Nat.mul_le_mul_right r hL).trans hn
     omega
-  have hM : 4 ≤ M := Nat.pow_le_pow_right (n := 2) (by decide) (by omega : 2 ≤ 1099*n/50)
+  have hM : 4 ≤ M := Nat.pow_le_pow_right (n := 2) (by decide) (by omega : 2 ≤ 549*n/25)
   have hQ : 100 ≤ Q := by omega
   have hw : (128:ℝ) ≤ W := by exact_mod_cast hW
   have hwq : (W:ℝ) ≤ Q := by exact_mod_cast hWQ

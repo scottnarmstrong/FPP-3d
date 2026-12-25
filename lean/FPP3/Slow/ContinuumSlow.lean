@@ -47,7 +47,7 @@ theorem canonical_axisFluctuation (hW : IsWhiteNoise W P)
   rw [(passage_identDistrib hW hμ hf hσ 0 (n • e)).variance_eq,
     sqrt_variance_eq_axisFluctuation (by decide : 1 ≤ 2) hμ hrad hf hσ ⟨a,b,ha,hb⟩ hn he]
 
-theorem continuum_slow_law_of_power {χ : ℝ} (hχ : χ ≤ 50/1099) (hW : IsWhiteNoise W P)
+theorem continuum_slow_law_of_power {χ : ℝ} (hχ : χ ≤ 25/549) (hW : IsWhiteNoise W P)
     (hpos : ∀ x, 0 ≤ f x) (hrad : ∀ x y, ‖x‖ = ‖y‖ → f x = f y)
     (hf : tsupport ⇑f ⊆ Metric.closedBall 0 1) (hI : 0 < (∫ x, f x))
     (hσ : ContDiff ℝ 2 σ)

@@ -33,8 +33,8 @@ theorem power_gain_in_window (hμ : IsWhiteNoise id μ)
     (hno : ∀ ν : ProbabilityMeasure RationalField, SlowBase ν ρ → ¬ FutureMoment ν D) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ u, PowerRecord (axisRadius μ f σ) ρ u →
       B ≤ powerRatio (axisRadius μ f σ) ρ u →
-      ¬ ∀ t ∈ Icc u (D*u), powerRatio (axisRadius μ f σ) ((50:ℝ)/1099) t ≤
-        2 * powerRatio (axisRadius μ f σ) ((50:ℝ)/1099) u := by
+      ¬ ∀ t ∈ Icc u (D*u), powerRatio (axisRadius μ f σ) ((25:ℝ)/549) t ≤
+        2 * powerRatio (axisRadius μ f σ) ((25:ℝ)/549) u := by
   let : IsProbabilityMeasure μ := isProbabilityMeasure hμ
   by_contra hb'
   push Not at hb'

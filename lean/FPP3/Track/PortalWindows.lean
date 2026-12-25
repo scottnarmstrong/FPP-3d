@@ -41,12 +41,12 @@ theorem track_integer_cover (hs : -W ≤ s) (hst : s < t) (ht : t ≤ W) :
   linarith [Nat.floor_le (show 0 ≤ t-s by linarith)]
 
 theorem track_quarter_power (hu : 1 ≤ u) (hst : s < t) (hl : u ≤ 2*(1+(t-s))) :
-    (u:ℝ)^((50:ℝ)/1099) ≤ 2 * (1 + ((t:ℝ)-s))^((1:ℝ)/4) := by
+    (u:ℝ)^((25:ℝ)/549) ≤ 2 * (1 + ((t:ℝ)-s))^((1:ℝ)/4) := by
   have hu' : 1 ≤ (u:ℝ) := by exact_mod_cast hu
   have hs : (s:ℝ) < t := by exact_mod_cast hst
   have hs' : 0 ≤ 1 + ((t:ℝ)-s) := by linarith
   have hl' : (u:ℝ) ≤ 2*(1+((t:ℝ)-s)) := by exact_mod_cast hl
-  refine (Real.rpow_le_rpow_of_exponent_le hu' (by norm_num : (50:ℝ)/1099 ≤ 1/4)).trans
+  refine (Real.rpow_le_rpow_of_exponent_le hu' (by norm_num : (25:ℝ)/549 ≤ 1/4)).trans
     ((Real.rpow_le_rpow (by linarith only [hu']) hl' (by norm_num)).trans ?_)
   rw [Real.mul_rpow (by norm_num) hs']
   refine mul_le_mul_of_nonneg_right ?_ (by positivity)

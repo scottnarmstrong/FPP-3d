@@ -32,10 +32,10 @@ variable {X Y : RationalField} {x y z : BraidSpace} {p q : ℕ → BraidSpace}
 
 theorem SlowLaw.chain_bounds (hρ : 0 < ρ) (hr : ρ ≤ 1/100) :
     ∃ C : ℝ, 2 ≤ C ∧ ∀ (ν : ProbabilityMeasure RationalField),
-      SlowBase ν ρ → ∀ (n M : ℕ), M = 2^(1099*n/50) →
+      SlowBase ν ρ → ∀ (n M : ℕ), M = 2^(549*n/25) →
       ∀ (W : ℚ) (H : ℝ), 1 ≤ H → C*(H+(n:ℝ))^8 ≤ (W:ℝ) →
       FutureMoment ν (2*(W:ℝ)*M) →
-      ∃ r : ℝ, TrackScale W M ((2:ℝ)^n) r H ∧ 80*((1099*n/50:ℕ):ℝ) ≤ r ∧
+      ∃ r : ℝ, TrackScale W M ((2:ℝ)^n) r H ∧ 80*((549*n/25:ℕ):ℝ) ≤ r ∧
         (ν : Measure RationalField).real {X | ¬TrackChords X W M ((2:ℝ)^n) r} ≤
           (2*(M:ℝ))⁻¹ := by
   obtain ⟨C,hC,hh⟩ := SlowLaw.chord_tail hρ hr

@@ -27,7 +27,7 @@ variable {X Y : RationalField} {x y z : BraidSpace} {p q : ℕ → BraidSpace}
     {α β γ η ε ζ δ ξ C K R D H A B Q L S V v θ r : ℝ}
 
 theorem track_tail_volume (hc : 1 ≤ C) (hv : 10000*C ≤ v)
-    (hw : (W:ℝ) = v^8) (hm : M = 2^(1099*n/50)) (hn : (n:ℝ) ≤ v) :
+    (hw : (W:ℝ) = v^8) (hm : M = 2^(549*n/25)) (hn : (n:ℝ) ≤ v) :
     ((M:ℝ)+1)^2 * (C*((W:ℝ)^2*(M:ℝ))^32 * exp (-(v^2/C))) ≤ (2*(M:ℝ))⁻¹ := by
   have hp : 0 < v := by linarith
   have hc' : 0 < C := by linarith

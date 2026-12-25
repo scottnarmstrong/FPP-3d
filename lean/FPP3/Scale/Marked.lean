@@ -35,7 +35,7 @@ private theorem scale_send_bound (n r : ℕ) :
 are incompatible with cheap changes and orthogonal score tests. -/
 theorem marked_incompatible :
     ∃ L : ℕ, 1000 ≤ L ∧ ∀ n r : ℕ, L * r ≤ n → 16 ≤ r → 100 * (n + 1) ≤ 2 ^ r →
-      let M := (2 : ℕ) ^ (1099 * n / 50)
+      let M := (2 : ℕ) ^ (549 * n / 25)
       let Q := (2 : ℕ) ^ r
       let S := (Q : ℝ) * 2 ^ n
       ∀ {W : ℕ} {R H : ℝ} {g : SlotGrid} {Z : Finset BraidSpace}
@@ -74,7 +74,7 @@ theorem marked_incompatible :
   have hM : 1 ≤ M := one_le_pow₀ (by decide)
   have hi := A.label_count hQ hw hM hR hZ
   have hQr : (2 : ℝ) ^ r = (Q : ℝ) := by unfold Q; push_cast; rfl
-  have hMr : (2 : ℝ) ^ (1099 * n / 50) = (M : ℝ) := by unfold M; push_cast; rfl
+  have hMr : (2 : ℝ) ^ (549 * n / 25) = (M : ℝ) := by unfold M; push_cast; rfl
   have h := hcontra n r hn hr (u.moves ν) (U := u.sourceSet S) (V := g.tail S)
   rw [hQr, hMr] at h
   exact h hN hi (hc u rfl hbox) (u.source_meas S) (g.tail_meas S)

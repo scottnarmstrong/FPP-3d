@@ -41,7 +41,7 @@ theorem common_power_maximum (hμ : IsWhiteNoise id μ)
     (ht : Tendsto (powerRatio (axisRadius μ f σ) ρ) atTop atTop)
     {T : ℝ} (hT : 1 ≤ T)
     (hno : ∀ ν : ProbabilityMeasure RationalField, SlowBase ν ρ → ¬ FutureMoment ν T)
-    (hα₀ : 50/1099 < α) (hαT : T^(α-50/1099) ≤ 4/3) (hD₀ : D = T^2)
+    (hα₀ : 25/549 < α) (hαT : T^(α-25/549) ≤ 4/3) (hD₀ : D = T^2)
     {p c : ℝ} (hp : 0 < p) (hc : 0 < c)
     (hc' : 2*(c*D^α)^2 ≤ p)
     (htail : ∀ ν : ProbabilityMeasure RationalField, SlowBase ν ρ →
@@ -52,7 +52,7 @@ theorem common_power_maximum (hμ : IsWhiteNoise id μ)
   let : IsProbabilityMeasure μ := isProbabilityMeasure hμ
   let Q := axisRadius μ f σ
   have hD : 1 ≤ D := hD₀.symm ▸ one_le_pow₀ hT
-  have hρα₀ : ρ ≤ 50/1099 := by linarith only [hr]
+  have hρα₀ : ρ ≤ 25/549 := by linarith only [hr]
   have hρα := hρα₀.trans hα₀.le
   have hα := hρ.le.trans hρα
   have hQ (t : ℝ) (h : 1 ≤ t) : 1 ≤ Q t := axisRadius_one hf hσ ha hb (zero_le_one.trans h)

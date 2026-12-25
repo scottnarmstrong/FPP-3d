@@ -53,7 +53,7 @@ theorem finite_future_obstruction (hρ : 0 < ρ) (hr : ρ ≤ 1/100) :
   obtain ⟨⟨n,r,w,hn,hr',hq,hw,hc',hb,hq',hu⟩,ht',hh⟩ := ht H hHt
   have hW := slot_wide hH hw
   obtain ⟨hwq,hs,hR⟩ := slot_choice_limits hc hH hW hq'
-  let M := (2:ℕ)^(1099*n/50)
+  let M := (2:ℕ)^(549*n/25)
   let Q := (2:ℕ)^r
   let S := (Q:ℝ)*2^n
   let R := (Q:ℝ)*Real.sqrt ((M:ℝ)*2^n)

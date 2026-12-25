@@ -30,7 +30,7 @@ namespace FPP3
 
 attribute [local instance] rational_second_countable rational_borel_space rational_polish
 
-theorem common_axis_growth :
+theorem sharper_axis_growth :
     ∃ ε c c₀ c₁ : ℝ, 0 < ε ∧ 0 < c ∧ 0 < c₀ ∧ 0 < c₁ ∧
     ∀ {μ : Measure (WhiteNoiseConfig (Pt 2))} {f : 𝓓((⊤ : Opens (Pt 2)), ℝ)} {σ : ℝ → ℝ},
     IsWhiteNoise id μ →
@@ -50,12 +50,12 @@ theorem common_axis_growth :
     ∀ m : ℝ, M ≤ m → ∀ n : ℝ, m ≤ n →
       let A := axisFluctuation μ id f σ m
       let B := axisFluctuation μ id f σ n
-      0 < A ∧ c * (n/m)^((50:ℝ)/1099+ε) ≤ B/A ∧ B/A ≤ c⁻¹ * (n/m)^((1:ℝ)/3-ε) := by
+      0 < A ∧ c * (n/m)^((25:ℝ)/549+ε) ≤ B/A ∧ B/A ≤ c⁻¹ * (n/m)^((1:ℝ)/3-ε) := by
   -- All four constants are independent of the metric.
   let ρ := (1:ℝ)/100
   have hρ : 0 < ρ := by norm_num [ρ]
   obtain ⟨T,hT,hno⟩ := finite_future_obstruction hρ le_rfl
-  obtain ⟨α,hα,hαT⟩ := slightly_larger_power hT ((50:ℝ)/1099)
+  obtain ⟨α,hα,hαT⟩ := slightly_larger_power hT ((25:ℝ)/549)
   let D := T^2
   have hD : 1 ≤ D := one_le_pow₀ hT
   obtain ⟨p,hp,htail⟩ := common_record_tail hρ le_rfl (fillingAllowance 0 D α+1+1)
@@ -72,10 +72,10 @@ theorem common_axis_growth :
   have hk : 0 < k := by exact_mod_cast (zero_lt_one.trans hL).trans_le hk'
   obtain ⟨Z,hZ,hgap⟩ :=
     common_origin_gap hρ (by norm_num [ρ]) (rationalStep 0 k hk)
-  have hρα : ρ < α := lt_trans (by norm_num [ρ] : ρ < 50/1099) hα
+  have hρα : ρ < α := lt_trans (by norm_num [ρ] : ρ < 25/549) hα
   obtain ⟨r,hr,hpow⟩ := ((eventually_ge_atTop (1:ℝ)).and
     ((tendsto_rpow_atTop (sub_pos.mpr hρα)).eventually (eventually_gt_atTop (√2/c)))).exists
-  let ε := min (α - 50/1099) (1/3 - β)
+  let ε := min (α - 25/549) (1/3 - β)
   have hε := lt_min (sub_pos.mpr hα) (sub_pos.mpr hβ')
   let K := √2 * max 1 (√2 * Z / c) * r / c
   have hr' := zero_lt_one.trans_le hr
@@ -141,7 +141,7 @@ theorem common_axis_growth :
   have hU := hup m hm' n hmn
   rw [axisFluctuation_div_response μ f σ hu] at hA hB hfm
   rw [axisFluctuation_div_response μ f σ hu,axisFluctuation_div_response μ f σ hu] at hU
-  have hmε : 50/1099 + ε ≤ α := by linarith only [show ε ≤ α - 50/1099 from min_le_left _ _]
+  have hmε : 25/549 + ε ≤ α := by linarith only [show ε ≤ α - 25/549 from min_le_left _ _]
   have hnε : β ≤ 1/3 - ε := by linarith only [show ε ≤ 1/3 - β from min_le_right _ _]
   refine two_powers_to_ratio (F := axisFluctuation μ id f σ) hu hm₁ hmn
     (by positivity : 0 < c/√2) hK hmε hnε hA ?_ hU rfl
@@ -151,5 +151,75 @@ theorem common_axis_growth :
   rw [Real.div_rpow hn₀.le hm₀.le,powerRatio]
   have h₂ : 0 < √(2:ℝ) := by positivity
   field_simp
+
+/-- The comparison at the exponent used in the original statements. -/
+theorem common_axis_growth :
+    ∃ ε c c₀ c₁ : ℝ, 0 < ε ∧ 0 < c ∧ 0 < c₀ ∧ 0 < c₁ ∧
+    ∀ {μ : Measure (WhiteNoiseConfig (Pt 2))} {f : 𝓓((⊤ : Opens (Pt 2)), ℝ)} {σ : ℝ → ℝ},
+    IsWhiteNoise id μ →
+    (∀ x, 0 ≤ f x) → (∀ x y, ‖x‖ = ‖y‖ → f x = f y) →
+    tsupport ⇑f ⊆ Metric.closedBall 0 1 → 0 < (∫ x, f x) →
+    ContDiff ℝ 2 σ →
+    (∃ m M : ℝ, 0 < m ∧ ∀ z, m ≤ σ z ∧ σ z ≤ M) →
+    (∃ B : ℝ, ∀ z, |deriv σ z| ≤ B ∧ |deriv (deriv σ) z| ≤ B) →
+    ((∀ z, 0 < deriv σ z) ∨ (∀ z, deriv σ z < 0)) →
+    ∃ M : ℝ, 1 ≤ M ∧
+    (∃ u : ℝ, 0 < u ∧ NormalizedDirection μ f (fun z => σ z / u) ∧
+      ∀ t : ℝ, M ≤ t →
+        let Q := axisRadius μ f (fun z => σ z / u) t
+        let F := axisFluctuation μ id f (fun z => σ z / u) t
+        let m := ∫ ω, axialError f (fun z => σ z / u) t ω ∂μ
+        c₀ * Q ≤ F ∧ F ≤ √2 * Q ∧ c₁ * Q ≤ m ∧ m ≤ 2 * Q) ∧
+    ∀ m : ℝ, M ≤ m → ∀ n : ℝ, m ≤ n →
+      let A := axisFluctuation μ id f σ m
+      let B := axisFluctuation μ id f σ n
+      0 < A ∧ c * (n/m)^((50:ℝ)/1099+ε) ≤ B/A ∧ B/A ≤ c⁻¹ * (n/m)^((1:ℝ)/3-ε) := by
+  obtain ⟨ε,c,c₀,c₁,hε,hc,hc₀,hc₁,h⟩ := sharper_axis_growth
+  refine ⟨ε,c,c₀,c₁,hε,hc,hc₀,hc₁,?_⟩
+  intro μ f σ hμ hpos hrad hf hI hσ hb hD hsign
+  obtain ⟨M,hM,hu,hg⟩ := h hμ hpos hrad hf hI hσ hb hD hsign
+  refine ⟨M,hM,hu,?_⟩
+  intro m hm n hn
+  obtain ⟨hpos',hlo,hup⟩ := hg m hm n hn
+  have hm' : 0 < m := zero_lt_one.trans_le (hM.trans hm)
+  have he : (50 : ℝ) / 1099 + ε ≤ 25 / 549 + ε := by
+    linarith only
+  exact ⟨hpos', le_trans (mul_le_mul_of_nonneg_left
+    (Real.rpow_le_rpow_of_exponent_le ((one_le_div hm').mpr hn) he) hc.le) hlo, hup⟩
+
+/-- The sharper comparison on the original probability space, in arbitrary directions. -/
+theorem sharper_growth : ∃ ε c : ℝ, 0 < ε ∧ 0 < c ∧
+    ∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {W : Ω → WhiteNoiseConfig (Pt 2)}, IsWhiteNoise W P →
+    ∀ f : 𝓓((⊤ : Opens (Pt 2)), ℝ), (∀ x, 0 ≤ f x) →
+    (∀ x y, ‖x‖ = ‖y‖ → f x = f y) →
+    tsupport ⇑f ⊆ Metric.closedBall 0 1 → 0 < (∫ x, f x) →
+    ∀ σ : ℝ → ℝ, ContDiff ℝ 2 σ →
+    (∃ m M : ℝ, 0 < m ∧ ∀ z, m ≤ σ z ∧ σ z ≤ M) →
+    (∃ B : ℝ, ∀ z, |deriv σ z| ≤ B ∧ |deriv (deriv σ) z| ≤ B) →
+    ((∀ z, 0 < deriv σ z) ∨ (∀ z, deriv σ z < 0)) →
+    ∃ M : ℝ, 1 ≤ M ∧
+      ∀ m : ℝ, M ≤ m → ∀ n : ℝ, m ≤ n →
+      ∀ e : Pt 2, ‖e‖ = 1 → ∀ g : Pt 2, ‖g‖ = 1 →
+        let A := Real.sqrt (variance (fun ω =>
+          passageTime (convolutionDensity f σ (W ω)) 0 (m • e)) P)
+        let B := Real.sqrt (variance (fun ω =>
+          passageTime (convolutionDensity f σ (W ω)) 0 (n • g)) P)
+        0 < A ∧ c * (n / m) ^ ((25 : ℝ) / 549 + ε) ≤ B / A ∧
+          B / A ≤ c⁻¹ * (n / m) ^ ((1 : ℝ) / 3 - ε) := by
+  obtain ⟨ε,c,_,_,hε,hc,_,_,h⟩ := sharper_axis_growth
+  refine ⟨ε,c,hε,hc,?_⟩
+  intro Ω _ P _ W hW f hpos hrad hf hI σ hσ hb hD hsign
+  have hμ : IsWhiteNoise id (P.map W) :=
+    IsotropicVariance.Paper.Proofs.Bridge.isWhiteNoise_id_map hW
+  obtain ⟨M,hM,_,hu⟩ := h hμ hpos hrad hf hI hσ hb hD hsign
+  obtain ⟨a,b,ha,hb⟩ := hb
+  refine ⟨M,hM,?_⟩
+  intro m hm n hn e he g hg
+  have hm' := (zero_le_one.trans hM).trans hm
+  dsimp only
+  rw [canonical_axisFluctuation hW hrad hf hσ.continuous ha hb hm' he,
+    canonical_axisFluctuation hW hrad hf hσ.continuous ha hb (hm'.trans hn) hg]
+  exact hu m hm n hn
 
 end FPP3

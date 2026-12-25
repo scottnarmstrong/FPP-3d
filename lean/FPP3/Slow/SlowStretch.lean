@@ -28,7 +28,7 @@ variable {X Y : RationalField} {j : RationalStep} {u : ℚ}
     {a b o l r : ℚ} {x y z : BraidSpace} {V : Set BraidSpace} {P : RationalTrajectory}
 
 noncomputable def slowBudget (ρ t : ℝ) : ℝ :=
-  if t < 1 then t^ρ else 2*t^((50:ℝ)/1099)
+  if t < 1 then t^ρ else 2*t^((25:ℝ)/549)
 
 theorem slowBudget_pos (ρ : ℝ) (ht : 0 < t) : 0 < slowBudget ρ t := by
   unfold slowBudget
@@ -38,13 +38,13 @@ theorem slowBudget_short (ρ : ℝ) (ht : t < 1) : slowBudget ρ t = t^ρ :=
   ite_eq_left ht
 
 theorem slowBudget_long (ρ : ℝ) (ht : 1 ≤ t) :
-    slowBudget ρ t = 2*t^((50:ℝ)/1099) :=
+    slowBudget ρ t = 2*t^((25:ℝ)/549) :=
   ite_eq_right ht.not_gt
 
 /-- Exponential moment bound on a bounded range of future durations. -/
 def FutureMoment (ν : ProbabilityMeasure RationalField) (t : ℝ) : Prop :=
   ∀ i : RationalStep, 1 ≤ stepSize i → stepSize i ≤ t →
-    IsOs (ν : Measure RationalField) 1 (2 * (stepSize i)^((50:ℝ)/1099))
+    IsOs (ν : Measure RationalField) 1 (2 * (stepSize i)^((25:ℝ)/549))
       (fun X => |rationalOrigin i X|)
 
 theorem FutureMoment.restrict (h : FutureMoment ν t) (hst : s ≤ t) :
@@ -52,8 +52,8 @@ theorem FutureMoment.restrict (h : FutureMoment ν t) (hst : s ≤ t) :
 
 theorem SlowBase.long_cover (hν : SlowBase ν ρ) (hr : ρ ≤ 1/100) (ht : 1 ≤ t)
     (hf : FutureMoment ν t) :
-    SlowCover ν ρ t (2*t^((50:ℝ)/1099-ρ)) := by
-  have ha : 0 ≤ (50:ℝ)/1099-ρ := by linarith
+    SlowCover ν ρ t (2*t^((25:ℝ)/549-ρ)) := by
+  have ha : 0 ≤ (25:ℝ)/549-ρ := by linarith
   intro i hi
   have hs := stepSize_pos i
   rcases le_total (stepSize i) 1 with h | h
@@ -61,8 +61,8 @@ theorem SlowBase.long_cover (hν : SlowBase ν ρ) (hr : ρ ≤ 1/100) (ht : 1 �
     exact (hν.past i h).mono_scale zero_le_one (by positivity)
       (le_mul_of_one_le_left (by positivity) (by linarith))
   refine (hf i h hi).mono_scale zero_le_one (by positivity) ?_
-  rw [mul_assoc,show (stepSize i)^((50:ℝ)/1099) =
-      (stepSize i)^((50:ℝ)/1099-ρ) * (stepSize i)^ρ by
+  rw [mul_assoc,show (stepSize i)^((25:ℝ)/549) =
+      (stepSize i)^((25:ℝ)/549-ρ) * (stepSize i)^ρ by
     rw [← Real.rpow_add hs,sub_add_cancel]]
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
     (Real.rpow_le_rpow hs.le hi ha) (by positivity)) (by norm_num)

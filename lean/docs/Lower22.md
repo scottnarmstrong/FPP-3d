@@ -1,6 +1,6 @@
 # How a count of path changes gives the lower power
 
-For the smooth isotropic Gaussian metric in dimension three, write $a(t)=\sqrt{\mathrm{Var}(T(0,te))}$ for a unit vector $e$. The [public theorem](../Frozen/LowerOneTwentySecond.lean) gives $a(t)\ge t^{1/22}$ for every sufficiently large real $t$. One threshold works in every direction. We give the argument with $b=50/1099>1/22$, using the improved weights. The [growth estimate](Growth.md) uses the same count a second time to compare arbitrary pairs of distances.
+For the smooth isotropic Gaussian metric in dimension three, write $a(t)=\sqrt{\mathrm{Var}(T(0,te))}$ for a unit vector $e$. The [public theorem](../Frozen/LowerOneTwentySecond.lean) gives $a(t)\ge t^{1/22}$ for every sufficiently large real $t$. One threshold works in every direction. We give the argument with $b=25/549>1/22$, using the improved weights. The [growth estimate](Growth.md) uses the same count a second time to compare arbitrary pairs of distances.
 
 The [proof](../Proofs/LowerOneTwentySecond.lean) is a contradiction. Failure at arbitrarily large distances gives a sequence with $a(t)\le t^{1/22}\le t^b$. The [reduction](../FPP3/Slow/ContinuumSlow.lean) only needs $a(t)\le t^b$ to obtain a limit in which passage times grow too slowly. In that limit many local changes can drive an ordinary passage time far into its lower tail. The difficulty is that many different inputs might give the same output. A count of these coincidences gives the contradiction.
 
@@ -33,7 +33,7 @@ $$
 
 ## The exponent calculation
 
-Use integers $j,r$ and write $M=2^{\lfloor1099j/50\rfloor}$, $A=2^j$ and $Q=2^r$. Since $M^b\le A$, the limiting law bounds the exponential moment scale over time $M$ by $2A$. The [choice of parameters](../FPP3/Scale/Parameters.lean) allows $j/r$ to be a sufficiently large fixed integer. The [regularity error](../FPP3/Slots/PortalProbability.lean) is small enough for all the local tests.
+Use integers $j,r$ and write $M=2^{\lfloor549j/25\rfloor}$, $A=2^j$ and $Q=2^r$. Since $M^b\le A$, the limiting law bounds the exponential moment scale over time $M$ by $2A$. The [choice of parameters](../FPP3/Scale/Parameters.lean) allows $j/r$ to be a sufficiently large fixed integer. The [regularity error](../FPP3/Slots/PortalProbability.lean) is small enough for all the local tests.
 
 The [marked steps](../FPP3/Scale/Marked.lean) provide an input event of probability $u\ge Q^{-20}$. After $2^{j+r+2}$ changes, the optimum must lie below $-QA$, an event of probability $v\le 1/M$. [Discarding the largest reference masses](../FPP3/Scale/Finish.lean) leaves $N$ positions, reference mass at most $H$ per position and a sum of squares $B$ satisfying
 
@@ -47,15 +47,15 @@ $$
 u\le Pv+C\,64^{30r}K^{j+r+2}\frac{\sqrt{HB}}{N}.
 $$
 
-The [integer tests](../FPP3/Tariff/Grid.lean) and [185 checked subdivisions](../FPP3/Tariff/Data.lean) allow the [factor](../FPP3/Tariff/Prices.lean) $K=10^9/1390800$ with $K^{100}<2^{949}$. The [reproduction script](../../checks/reweight.py) starts from the [original weights](../../checks/relays/one.txt), takes their three-halves powers on an integer grid and iterates the rounded cost update 44 times. The kernel checks the resulting inequalities directly.
+The [integer tests](../FPP3/Tariff/Grid.lean) and [488 checked subdivisions](../FPP3/Tariff/Data.lean) allow the [factor](../FPP3/Tariff/Prices.lean) $K=10^9/1400500$ with $K^{50}<2^{474}$. The [integer verifier](../../checks/tariff.py) reads all prices, costs and subdivisions directly from the Lean source. The [earlier calculation](../../checks/reweight.py) remains available for the original 185 weights. The kernel checks the resulting inequalities directly.
 
-The first term in the estimate of $u$ is less than $u/2$. Square the remaining inequality and use $M/A^3=2^{\lfloor949j/50\rfloor}$ to obtain
+The first term in the estimate of $u$ is less than $u/2$. Square the remaining inequality and use $M/A^3=2^{\lfloor474j/25\rfloor}$ to obtain
 
 $$
-2^{\lfloor949j/50\rfloor}\le 4C^2 Q^{734}K^{2(j+r+2)}.
+2^{\lfloor474j/25\rfloor}\le 4C^2 Q^{734}K^{2(j+r+2)}.
 $$
 
-Rounding down loses at most a factor of two. Raising both sides to the fiftieth power leaves a geometric gain of $2^{949}/K^{100}>1$ for each increment of $j$. For $j/r$ large the [geometric comparison](../FPP3/Scale/Gap.lean) reverses the displayed inequality. This is the [numerical contradiction](../FPP3/Scale/Contradiction.lean). The [grid obstruction](../FPP3/Slots/Obstruction.lean) and [exclusion of the limiting law](../FPP3/Slots/Exclusion.lean) put all the estimates at the same scale.
+Rounding down loses at most a factor of two. Raising both sides to the twenty-fifth power leaves a geometric gain of $2^{474}/K^{50}>1$ for each increment of $j$. For $j/r$ large the [geometric comparison](../FPP3/Scale/Gap.lean) reverses the displayed inequality. This is the [numerical contradiction](../FPP3/Scale/Contradiction.lean). The [grid obstruction](../FPP3/Slots/Obstruction.lean) and [exclusion of the limiting law](../FPP3/Slots/Exclusion.lean) put all the estimates at the same scale.
 
 ## Scope
 

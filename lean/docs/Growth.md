@@ -3,16 +3,16 @@
 Write $a(t)=\sqrt{\mathrm{Var}(T(0,te))}$ for a unit vector $e$ in the smooth isotropic Gaussian model. [Isotropy](../FPP3/Slow/ContinuumSlow.lean) makes $a$ independent of $e$. The result compares any two sufficiently large **real** distances. There are $c,\varepsilon>0$ such that in every model there is an $M\ge1$ for which $n\ge m\ge M$ implies $a(m)>0$ and
 
 $$
-c\left(\frac nm\right)^{50/1099+\varepsilon}
+c\left(\frac nm\right)^{25/549+\varepsilon}
 \le \frac{a(n)}{a(m)}
 \le c^{-1}\left(\frac nm\right)^{1/3-\varepsilon}.
 $$
 
-The [public result](../Frozen/FluctuationGrowth.lean) uses the [reduction to a fixed axis](../Proofs/FluctuationGrowth.lean) once at each distance. The two directions can differ. The [example](../../checks/lean/UseGrowth.lean) fixes one reference distance and absorbs both multiplicative constants to give absolute bounds with a common, smaller gain in the powers.
+The stronger theorem [`FPP3.sharper_growth`](../FPP3/Growth/CommonAxis.lean) applies the axis result twice. The [frozen result](../Frozen/FluctuationGrowth.lean) keeps its original $50/1099$ statement via the [weaker corollary](../Proofs/FluctuationGrowth.lean). The two directions can differ. The [example](../../checks/lean/UseSharper.lean) fixes one reference distance and absorbs both multiplicative constants to give absolute bounds with a common, smaller gain in the powers.
 
 The [axis proof](../FPP3/Growth/CommonAxis.lean) chooses both constants before introducing the noise law, kernel or response. The distance $M$ can depend on all three. This distinction matters. Multiplying the density by a positive constant changes the size of every fluctuation and leaves the quotient unchanged.
 
-[Relays](../../papers/relays-v1/relays.tex#L73-L91) gives the counting method for the lower bound. Its [numerical calculation](../../papers/relays-v1/relays.tex#L566-L580) gives $40000/879999$. The new calculation uses different weights and gives $50/1099$, which exceeds $1/22$ by $1/24178$. The strict improvement over $50/1099$ comes from comparison on a bounded range of distances. The proof gives no useful numerical value for the further gain $\varepsilon$.
+[Relays](../../papers/relays-v1/relays.tex#L73-L91) gives the counting method for the lower bound. Its [numerical calculation](../../papers/relays-v1/relays.tex#L566-L580) gives $40000/879999$. The [488-row calculation](Sharper.md) uses different weights and gives $25/549$, which exceeds $1/22$ by $1/12078$. The strict improvement over $25/549$ comes from comparison on a bounded range of distances. The proof gives no useful numerical value for the further gain $\varepsilon$.
 
 ## Records of the moment radius
 
@@ -29,7 +29,7 @@ Around a sequence of $\rho$-records with heights tending to infinity, measure ti
 
 ## Looking forward gives the lower power
 
-Put $b=50/1099$. The [count of path changes](Lower22.md#the-exponent-calculation) rules out a bound $\mathbb E\exp(|Z(s)|/(2s^b))\le 2$ at all durations $s\ge1$. The key point for growth is that the contradiction only uses a [fixed finite window](../FPP3/Slots/Exclusion.lean) $[1,T]$. The fast crossing height can be chosen in a common bounded interval. This bounds the number and width of all time blocks and the duration of every auxiliary test, uniformly over the limiting laws.
+Put $b=25/549$. The [count of path changes](Lower22.md#the-exponent-calculation) rules out a bound $\mathbb E\exp(|Z(s)|/(2s^b))\le 2$ at all durations $s\ge1$. The key point for growth is that the contradiction only uses a [fixed finite window](../FPP3/Slots/Exclusion.lean) $[1,T]$. The fast crossing height can be chosen in a common bounded interval. This bounds the number and width of all time blocks and the duration of every auxiliary test, uniformly over the limiting laws.
 
 Consequently, from each sufficiently high $\rho$-record $u$ there is some $v\in[u,Tu]$ with $R_b(v)>2R_b(u)$. Otherwise a sequence of failures would [pass to a limit](../FPP3/Growth/RecordGain.lean) with the forbidden bound on that window.
 

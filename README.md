@@ -1,6 +1,6 @@
 # Three-dimensional first-passage percolation
 
-Private research archive. The [Lean project](lean/README.md) proves a comparison between arbitrary large distances in the smooth isotropic Gaussian model. The papers are AI-written research under review. The lattice estimates below are manuscript results.
+Research archive. The [Lean project](lean/README.md) proves a comparison between arbitrary large distances in the smooth isotropic Gaussian model. The papers are AI-written research under review. The lattice estimates below are manuscript results.
 
 ## Current fluctuation bounds
 
@@ -11,9 +11,9 @@ Private research archive. The [Lean project](lean/README.md) proves a comparison
 | Result | Current interval | Verification |
 | --- | --- | --- |
 | [Latest manuscripts](#manuscript-bounds) | $\frac{19}{320}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-350000000}$ | Conditional on the cited estimates, under review |
-| [Lean theorem](lean/Frozen/FluctuationGrowth.lean) | $\frac{50}{1099}<\kappa_-\le\kappa_+<\frac{1}{3}$ | Formal proof with unspecified strict improvements |
+| [Lean theorem](lean/FPP3/Growth/CommonAxis.lean) | $\frac{25}{549}<\kappa_-\le\kappa_+<\frac{1}{3}$ | Formal proof with unspecified strict improvements |
 
-Updated 2026-12-24 17:27 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
+Updated 2026-12-25 16:30 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
 
 Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The lower and upper indices $\kappa_-,\kappa_+$ are the supremum of the powers $b$ and the infimum of the powers $d$ for which
 
@@ -33,21 +33,21 @@ These proofs are under review. The integer check covers the numerical inequaliti
 
 ### Lean theorem
 
-The [Lean theorem](lean/Frozen/FluctuationGrowth.lean) gives universal constants $c,\varepsilon>0$ such that in every model, for all sufficiently large real $N\ge n$,
+The [Lean theorem](lean/FPP3/Growth/CommonAxis.lean) gives universal constants $c,\varepsilon>0$ such that in every model, for all sufficiently large real $N\ge n$,
 
 $$
-c(N/n)^{50/1099+\varepsilon}
+c(N/n)^{25/549+\varepsilon}
 \le \frac{a(N)}{a(n)}
 \le c^{-1}(N/n)^{1/3-\varepsilon}.
 $$
 
-The threshold may depend on the model. The two directions can be chosen independently. Fixing a reference distance and absorbing the constants gives [the absolute bounds](checks/lean/UseGrowth.lean), for a possibly smaller universal $\delta>0$,
+The threshold may depend on the model. The two directions can be chosen independently. Fixing a reference distance and absorbing the constants gives [the absolute bounds](checks/lean/UseSharper.lean), for a possibly smaller universal $\delta>0$,
 
 $$
-n^{50/1099+\delta}\le a(n)\le n^{1/3-\delta}.
+n^{25/549+\delta}\le a(n)\le n^{1/3-\delta}.
 $$
 
-Here $50/1099$ is about $0.045496$ and exceeds $1/22$ by $1/24178$. The further gains $\varepsilon$ and $\delta$ have no explicit numerical value in this proof. The [calculation with revised weights](lean/docs/Lower22.md) improves the numerical threshold $40000/879999$ of [Relays](papers/relays-v1/relays.pdf#page=11). The [comparison proof](lean/docs/Growth.md) also bounds the mean correction by constant multiples of $a(n)$ and implements the choice of constants uniform over models in [Pulses](papers/pulses-v1/pulses.pdf).
+Here $25/549$ is about $0.045537$ and exceeds $1/22$ by $1/12078$. The [488-row estimate](lean/docs/Sharper.md) improves the [frozen lower endpoint](lean/Frozen/FluctuationGrowth.lean) of $50/1099$. The [replay and type checks](lean/docs/SharperCheck.md) passed. The proof gives no explicit values for $\varepsilon$ or $\delta$. The [comparison proof](lean/docs/Growth.md) also bounds the mean correction by constant multiples of $a(n)$ and implements the choice of constants uniform over models in [Pulses](papers/pulses-v1/pulses.pdf).
 
 The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\mathcal W$ is white noise, $f$ is a smooth nonnegative radial kernel supported in the unit ball with positive integral, and $\sigma$ is bounded, uniformly positive and $C^2$ with bounded first and second derivatives. Its first derivative has one strict sign. See [page 1 of Relays](papers/relays-v1/relays.pdf#page=1) for the precise hypotheses.
 
@@ -162,7 +162,7 @@ Under the useful-law hypotheses above, [Meridians, Theorem A](papers/meridians-v
 
 ## Lean verification
 
-The [growth comparison](lean/Frozen/FluctuationGrowth.lean), [lower power of $1/22$](lean/Frozen/LowerOneTwentySecond.lean) and [original interval](lean/Frozen/FluctuationInterval.lean) use the same model assumptions. The [example](checks/lean/UseLower22.lean) verifies those assumptions together for a concrete kernel and response. The [approval record](lean/docs/Approval.md) and [verification history](lean/docs/ReplayHistory.md) document the statements and checks. See [the Lean README](lean/README.md#checking) to reproduce them.
+The [growth comparison](lean/FPP3/Growth/CommonAxis.lean), [lower power of $1/22$](lean/Frozen/LowerOneTwentySecond.lean) and [original interval](lean/Frozen/FluctuationInterval.lean) use the same model assumptions. The [example](checks/lean/UseLower22.lean) verifies those assumptions together for a concrete kernel and response. The [approval record](lean/docs/Approval.md) and [verification history](lean/docs/ReplayHistory.md) document the frozen statements. The [stronger comparison checks](lean/docs/SharperCheck.md) cover the extension to $25/549$. See [the Lean README](lean/README.md#checking) to reproduce them.
 
 The development also proves [tightness and nondegeneracy of subsequential scaling limits](lean/docs/Scaling.md), [tests for the two growth indices](lean/docs/Indices.md), and [matching transverse fluctuation scales for near minimizers](lean/docs/Directed.md). The limit law need not be unique for these results. The existence of a single growth exponent and the prediction $7/29$ remain open.
 

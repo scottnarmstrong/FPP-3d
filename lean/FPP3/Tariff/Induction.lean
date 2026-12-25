@@ -139,7 +139,7 @@ private theorem tariff_iterate (H : TariffRules E p₀)
 /-- Count `2^d` changes at one fixed price, uniformly in the length. The dependence
 on the one-change price threshold is polynomial, since `64^n = (2^n)^6`. -/
 theorem tariff_dyadic :
-    ∃ K : ℝ, 1 < K ∧ (K^2)^50 < 2^949 ∧ ∃ P C : ℝ, 0 < P ∧ 0 < C ∧
+    ∃ K : ℝ, 1 < K ∧ (K^2)^25 < 2^474 ∧ ∃ P C : ℝ, 0 < P ∧ 0 < C ∧
       ∀ (n : ℕ) (p₀ : ℝ), p₀ ≤ 2^n → ∀ E, TariffRules E p₀ →
         ∀ (d : ℕ) (m : ℝ), 0 < m → E m (2^d) P (C * 64^n * K^d) := by
   obtain ⟨L, ρ, W, h, hw⟩ := exists_tariff_table

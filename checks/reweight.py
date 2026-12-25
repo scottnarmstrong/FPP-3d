@@ -1,8 +1,8 @@
-"""Reproduce the 185 integer weights in the stronger counting argument.
+"""Reproduce the original 185 weights for the 50/1099 comparison.
 
 Run with Python 3 and the standard library. The iteration is a search method.
-The final checks use the resulting inequalities directly. In Lean, the kernel
-checks the same integers without evaluating this script.
+The final checks use the resulting inequalities directly. The original Lean proof
+checked these integers in the kernel. See tariff.py for the current table.
 """
 from fractions import Fraction
 from math import isqrt
@@ -11,7 +11,7 @@ import re
 
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parent / "lean/FPP3/Tariff/Data.lean"
+DATA = HERE / "relays/tariff185.lean.txt"
 G = 10**9
 S = 1390800
 WEIGHTS = (15015, 12012, 11583, 11440, 11375, 11340, 11319, 96096)

@@ -74,19 +74,27 @@ def check_growth_type(out, lean, env):
           "0 < A ∧ c * (n / m) ^ ((50 : ℝ) / 1099 + ε) ≤ B / A ∧" in statement and
           statement.endswith("B / A ≤ c⁻¹ * (n / m) ^ ((1 : ℝ) / 3 - ε)"),
           "Unexpected power comparison")
+    # Keep both the sealed type and the stronger, non-frozen type under test.
+    # The latter differs only in the lower exponent.
+    old_power = "(50 : ℝ) / 1099"
+    check(statement.count(old_power) == 1, "Ambiguous lower exponent")
+    sharper = statement.replace(old_power, "(25 : ℝ) / 549")
     spec = out / "ApprovedGrowthType.lean"
     spec.write_text(header + "@[expose] def approvedGrowthType : Prop := " + statement +
+                    "\n\n@[expose] def sharperGrowthType : Prop := " + sharper +
                     "\n\nend FPP3\n")
     subprocess.run([*lean, "-R", out, "-o", out / "ApprovedGrowthType.olean", spec], env=env, check=True)
     probe = out / "GrowthTypeCheck.lean"
     imports = ("import ApprovedGrowthType\nimport Frozen.FluctuationGrowth\n"
-               "import Proofs.FluctuationGrowth\n")
+               "import Proofs.FluctuationGrowth\nimport FPP3.Growth.CommonAxis\n")
     probe.write_text(header.replace("module\n", "module\n" + imports, 1)
                      + "universe u\n"
                      + "example : approvedGrowthType.{u} := @Proofs." + GROW_EXPORT + ".{u}\n"
-                     + "example : approvedGrowthType.{u} := @" + GROW_EXPORT + ".{u}\n\nend FPP3\n")
+                     + "example : approvedGrowthType.{u} := @" + GROW_EXPORT + ".{u}\n"
+                     + "example : sharperGrowthType.{u} := @sharper_growth.{u}\n\nend FPP3\n")
     subprocess.run([*lean, probe], env=env, check=True)
     print("Both growth theorems match the separately elaborated approved type.")
+    print("The stronger comparison matches that type with 25/549 replacing 50/1099.")
 
 
 def check_types(out, lean, env):
@@ -152,6 +160,8 @@ def audit_axioms(out, lean, env, names, exports):
                             "'FPP3.Proofs." + LOWER_EXPORT + "' ",
                             "'FPP3." + LOWER_EXPORT + "' ",
                             "'FPP3.common_axis_growth' ",
+                            "'FPP3.sharper_axis_growth' ",
+                            "'FPP3.sharper_growth' ",
                             "'FPP3.common_axis_limits' ",
                             "'FPP3.all_scales_tight' ",
                             "'FPP3.real_limit_restriction' ",

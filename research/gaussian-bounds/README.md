@@ -1,6 +1,6 @@
 # Manuscripts on fluctuation growth in the Gaussian metric
 
-The [current intervals](../../README.md#current-fluctuation-bounds) distinguish the manuscripts from the [formal Lean theorem](../../lean/Frozen/FluctuationGrowth.lean). The [existence guide](existence.md) records the reductions for comparing the lower and upper indices. Their equality remains open.
+The [current intervals](../../README.md#current-fluctuation-bounds) distinguish the manuscripts from the [formal Lean theorem](../../lean/FPP3/Growth/CommonAxis.lean). The [existence guide](existence.md) records the reductions for comparing the lower and upper indices. Their equality remains open.
 
 These are AI-written research drafts under review. Each proof states the estimates it uses. This folder contains selected supporting notes. Some additional companion estimates are cited by name and are outside this collection. The upper-bound argument also uses [two manuscripts in the external survey](../../AGENT-PAPERS.md).
 

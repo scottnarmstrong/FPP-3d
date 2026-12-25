@@ -92,7 +92,7 @@ theorem slow_law_limit (hμ : IsWhiteNoise id μ)
     (hf₀ : ∀ x, 0 ≤ f x) (hm : ∀ u v, d*u ≤ d*v → σ u ≤ σ v)
     (hfuture : ∀ t : ℝ, 1 ≤ t → ∀ᶠ j in atTop,
       braidMoment μ (axialError f σ (t * L j))
-        (2 * t^((50:ℝ)/1099) * slowScale M j (L j)) ≤ 2) :
+        (2 * t^((25:ℝ)/549) * slowScale M j (L j)) ≤ 2) :
     ∃ (φ : ℕ → ℕ) (ν : ProbabilityMeasure RationalField), StrictMono φ ∧
       Tendsto (fun j => slowLawAt hμ hf hσ ha hb L M (φ j)) atTop (𝓝 ν) ∧
       SlowLaw ν (slowIndex M) := by

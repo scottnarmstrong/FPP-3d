@@ -11,7 +11,7 @@ $$
 \end{aligned}
 $$
 
-The [growth bounds](Growth.md) give $50/1099+\varepsilon\le\kappa_-\le\kappa_+\le1/3-\varepsilon$. Equality of the two indices implies convergence of $\log a(n)/\log n$. In general, control of this quotient alone gives less information about ratios on shorter intervals.
+The [growth bounds](Growth.md) give $25/549+\varepsilon\le\kappa_-\le\kappa_+\le1/3-\varepsilon$. Equality of the two indices implies convergence of $\log a(n)/\log n$. In general, control of this quotient alone gives less information about ratios on shorter intervals.
 
 ## Two extremal laws
 

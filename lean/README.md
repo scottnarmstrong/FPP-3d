@@ -1,22 +1,22 @@
 # Continuum first-passage percolation in three dimensions
 
-Let $a(n,e)=\sqrt{\mathrm{Var}(T(0,ne))}$. The [growth theorem](Frozen/FluctuationGrowth.lean) gives universal $c,\varepsilon>0$. In each smooth isotropic Gaussian model there is a threshold $M\ge1$ such that for every pair of real distances $n\ge m\ge M$ and every two unit vectors $g,e$, one has $a(m,e)>0$ and
+Let $a(n,e)=\sqrt{\mathrm{Var}(T(0,ne))}$. The [growth theorem `FPP3.sharper_growth`](FPP3/Growth/CommonAxis.lean) gives universal $c,\varepsilon>0$. In each smooth isotropic Gaussian model there is a threshold $M\ge1$ such that for every pair of real distances $n\ge m\ge M$ and every two unit vectors $g,e$, one has $a(m,e)>0$ and
 
 $$
-c(n/m)^{50/1099+\varepsilon}
+c(n/m)^{25/549+\varepsilon}
 \le \frac{a(n,g)}{a(m,e)}
 \le c^{-1}(n/m)^{1/3-\varepsilon}.
 $$
 
-The [absolute bounds](../checks/lean/UseGrowth.lean) follow by fixing $m$ and absorbing the two prefactors. A universal $\delta>0$ works in
+The [absolute bounds](../checks/lean/UseSharper.lean) follow by fixing $m$ and absorbing the two prefactors. A universal $\delta>0$ works in
 
 $$
-n^{50/1099+\delta}\le a(n,e)\le n^{1/3-\delta}
+n^{25/549+\delta}\le a(n,e)\le n^{1/3-\delta}
 $$
 
-for all sufficiently large $n$. The threshold can depend on the model. The number $50/1099$ exceeds $1/22$ by $1/24178$. The proof supplies no numerical value for either further improvement.
+for all sufficiently large $n$. The threshold can depend on the model. The number $25/549$ exceeds $1/22$ by $1/12078$. The proof supplies no numerical value for either further improvement.
 
-The estimates do not settle whether $\log a(n,e)/\log n$ converges. The value $7/29$ remains conjectural. All theorems here concern the continuum metric.
+The [sharper proof](docs/Sharper.md) strengthens the [frozen comparison](Frozen/FluctuationGrowth.lean) with lower endpoint $50/1099$. The estimates leave open whether $\log a(n,e)/\log n$ converges. The value $7/29$ remains conjectural. All theorems here concern the continuum metric.
 
 The [midpoint test](docs/Orbit.md) gives an equivalent question using only mean times. Let $b(n)=2\mathbb E T(0,ne)-\mathbb E T(0,2ne)$. The average of $\log_2(b(2^{j+1})/b(2^j))$ has a limit exactly when the ordinary exponent exists. The [conditional examples](../checks/lean/UseOrbit.lean) show what would establish $7/29$. Both hypotheses remain open.
 
@@ -43,6 +43,8 @@ See the [source map](docs/Dependencies.md), [approved statements](docs/Approval.
 
 ## Checking
 
+The [stronger comparison checks](docs/SharperCheck.md) cover 2,770 modules with 216,975 source lines and 10,960 named public declarations. All 201 modules affected by the new estimate were rebuilt and replayed. The remaining compiled modules came from the preceding verification.
+
 The [verification record](docs/ReplayHistory.md) explains the [clean baseline](docs/replay-b7a1e5d.txt), the [comparison build](docs/replay-fce5428.txt), the [existence criteria](docs/replay-0610c64.txt), the [area proof](docs/replay-94e248a.txt) and the [independent kernel checks](docs/external-94e248a.txt) of the exported proofs. At [94e248a](https://github.com/scottnarmstrong/FPP-3d/tree/94e248a0d58e4e985486acdd6ee32dcb6a825886/lean), 2,770 production modules contain 215,862 source lines, counting blanks and comments. The axiom audit checked 10,958 named public declarations. Their dependencies are contained in `propext`, `Classical.choice` and `Quot.sound`.
 
 The [toolchain](lean-toolchain) and [dependency](lakefile.toml) are pinned. The default `lake build FPP3` includes all three public theorems and their implementations. From the `lean` directory of the full checkout, run
@@ -50,13 +52,14 @@ The [toolchain](lean-toolchain) and [dependency](lakefile.toml) are pinned. The 
 ```sh
 python3 scripts/check.py
 python3 scripts/test_checks.py
+python3 ../checks/tariff.py
 python3 ../checks/reweight.py
 python3 scripts/cached_build.py --deps /path/to/cached-packages --replay --cross-check
 ```
 
 The cache holds the pinned checkouts named `FPPVariance`, `mathlib` and their transitive packages with their Lake builds. The scripts check the revisions and tracked files. They trust the installed Lean toolchain and external compiled dependencies.
 
-The last command rebuilds project modules one at a time, compares the public theorems and their implementations with the separately elaborated approved propositions, audits axioms and replays local modules in batches of at most 16. The [object reader](../checks/lean/ReadModules.lean) inspects private declarations and imports. The [dependency check](scripts/inspect_modules.py) traces the lower, comparison and sheet proofs. The four standalone examples also pass through the kernel checker.
+The last command rebuilds project modules one at a time, compares the public theorems and their implementations with the separately elaborated approved propositions, audits axioms and replays local modules in batches of at most 16. The [object reader](../checks/lean/ReadModules.lean) inspects private declarations and imports. The [dependency check](scripts/inspect_modules.py) traces the lower, comparison and sheet proofs. All six standalone examples also pass through the kernel checker, including the [stronger absolute bounds](../checks/lean/UseSharper.lean).
 
 The optional `--cross-check` step exports the public proofs, their statements and selected internal results. It requires `leanexport`, `con-ron` and `nanoda_bin` in the toolchain's binary directory. Both external checkers receive the same export, including all proof dependencies.
 
