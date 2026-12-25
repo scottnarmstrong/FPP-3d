@@ -13,7 +13,7 @@ Research archive. The [Lean project](lean/README.md) proves a comparison between
 | [Latest manuscripts](#manuscript-bounds) | $\frac{19}{320} \lt \kappa_-\le\kappa_+ \lt \frac{1}{3}-2^{-350000000}$ | Conditional on the cited estimates, under review |
 | [Lean theorem](lean/FPP3/Growth/CommonAxis.lean) | $\frac{25}{549} \lt \kappa_-\le\kappa_+ \lt \frac{1}{3}$ | Formal proof with unspecified strict improvements |
 
-Updated 2026-12-25 19:56 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
+Updated 2026-12-25 20:43 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
 
 Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The lower and upper indices $\kappa_-,\kappa_+$ are the supremum of the powers $b$ and the infimum of the powers $d$ for which
 
@@ -62,6 +62,8 @@ $$
 $$
 
 uniformly over integer durations $T$ with $b^3\le\log T\le b^{10}$. The trip can be chosen from this list after seeing the field. Showing that the rates agree would prove existence. See the [existence guide](research/gaussian-bounds/existence.md) for the assumptions, the [single-trip estimate](research/gaussian-bounds/ordinary.pdf), the [two-destination test](research/gaussian-bounds/destination.pdf) and the [conditional path limit](research/gaussian-bounds/given.pdf).
+
+[A rate at a typical decrease](research/gaussian-bounds/markrate.pdf) studies the difference between arrival costs from two starts along the winning path. Sample a time using the decrease of this difference. In a window of width $h$ around that time the field, prices and path approach their local law with a power error in total variation. Theorem 1 also gives a power error for averages on a single path under the continuum assumptions. This allows summation of the local errors over dyadic scales.
 
 [Sums of overlapping observations](research/gaussian-bounds/windowsums.pdf) allows a measurement on each unit interval to use the whole random field there, in coordinates based at the winning path. Under the continuum assumptions, a square-integrable measurement whose sums on consecutive units have sublinear variance must equal a constant plus a multiple of that unit’s cost. Sliding windows also allow two end terms. Section 6 gives a uniform lower variance bound for certain observations that can change with the duration.
 

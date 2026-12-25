@@ -2,6 +2,10 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Measuring a decrease on smaller scales
+
+[A rate at a typical decrease](markrate.pdf) ([source](markrate.tex)) gives a quantitative form of the local law in *The lengths of the constant intervals*. On a winning path $X$ from the first of two starts, let $\mu$ measure the decrease of the second arrival price minus the first. Theorem 1 bounds the total variation error of the observation on a fixed box in $h,W_h,q_h$ units, centered at a time sampled by $\mu$, by $C M^C h^\delta/\mathbb E\mu(J)$ for offers in a ball of radius $M$ and positive expected mass on the central half $J$. Integrating a centered bounded test against $\mu$ on the same path gives an error of order $C_p M^{C_p}h^{\delta_p}$ in every finite $L^p$. The proof uses a comparison of martingale predictions, spatial conditioning and two disjoint arrivals. Corollary 7 gives the rates for a nonlinear function of small increments and its derivative under a change of mass unit. The estimates are conditional on the continuum inputs in Section 1. Whether a change of the law can accumulate a logarithmic response across these scales remains open.
+
 ## Sums with and without overlap
 
 [Sums of overlapping observations](windowsums.pdf) ([source](windowsums.tex)) extends the two path results below to arbitrary square-integrable Borel observations of the whole random field during the measured interval, rooted at the winning path. Suppose $S_T$ reads the interval $[0,T+l]$ with a fixed overlap $l\ge 0$, adds on shifting the origin to each cut and satisfies $\liminf_{T\to\infty}\mathrm{Var}(S_T)/T=0$. Theorem 1 gives, in the stationary law,
