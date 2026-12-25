@@ -13,7 +13,7 @@ Research archive. The [Lean project](lean/README.md) proves a comparison between
 | [Latest manuscripts](#manuscript-bounds) | $\frac{19}{320} \lt \kappa_-\le\kappa_+ \lt \frac{1}{3}-2^{-350000000}$ | Conditional on the cited estimates, under review |
 | [Lean theorem](lean/FPP3/Growth/CommonAxis.lean) | $\frac{25}{549} \lt \kappa_-\le\kappa_+ \lt \frac{1}{3}$ | Formal proof with unspecified strict improvements |
 
-Updated 2026-12-25 17:08 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
+Updated 2026-12-25 18:20 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
 
 Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The lower and upper indices $\kappa_-,\kappa_+$ are the supremum of the powers $b$ and the infimum of the powers $d$ for which
 
@@ -62,6 +62,8 @@ $$
 $$
 
 uniformly over integer durations $T$ with $b^3\le\log T\le b^{10}$. The trip can be chosen from this list after seeing the field. Showing that the rates agree would prove existence. See the [existence guide](research/gaussian-bounds/existence.md) for the assumptions, the [single-trip estimate](research/gaussian-bounds/ordinary.pdf), the [two-destination test](research/gaussian-bounds/destination.pdf) and the [conditional path limit](research/gaussian-bounds/given.pdf).
+
+[The Brownian bridge at a growing number of knots](research/gaussian-bounds/knotlaw.pdf) gives a sharp threshold for a fast trip. Weight a trip of duration $T$ by the exponential of its saving. Observe the winning path at $m-1$ equally spaced interior times, given the field and the path in the frame that subtracts the chords between observations. The conditional positions are close in total variation to a Brownian bridge below $m\asymp T^{1/3}$ and distinguishable above. For duration one with tilt $\theta\to\infty$ the critical powers of $\theta$ for the two extremal laws are $1/(3\kappa_-)$ and $1/(3\kappa_+)$. The proof uses the continuum estimates listed in Section 1.
 
 [Counting paths of bounded excess cost](research/gaussian-bounds/sublevels.pdf) gives a different comparison. Fix the endpoints of a unit trip and allow one extra unit of cost. Let $H(r)$ be the logarithm of the largest number of paths at pairwise distance greater than $r$. In uniform distance, $H(r)=r^{-1+o(1)}$ for both extremal laws. In mean distance, the exponent is $(1+\kappa_-)/2$ for the lower law and $(1+\kappa_+)/2$ for the upper law. Comparing the counts in mean distance remains open.
 

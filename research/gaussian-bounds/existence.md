@@ -2,6 +2,18 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## The Brownian bridge at a growing number of knots
+
+[The Brownian bridge at a growing number of knots](knotlaw.pdf) ([source](knotlaw.tex)) weights a trip of duration $T$ by $e^{-\lambda Z}$, where $Z$ is the minimum cost from zero to zero. At $m-1$ interior knots of an equal grid, subtract the piecewise linear interpolation of the winning positions from the whole field and the path. Conditional on these centered data, compare the positions with a planar Brownian bridge of variance rate $1/\lambda$. For fixed law and fixed positive tilt, Theorem 1 gives the mean total variation distance as
+
+$$
+ 1-\exp(-\alpha r)+o(\min(1,r)),\qquad r=(m-1)\sqrt{m/T}
+$$
+
+with $0\lt \alpha\lt\infty$. The bounds by positive constants on the coefficient hold also when the normalized law varies. Given the centered data, the positions have the bridge distribution restricted to the set preserving the winning path. Replacing them by an independent bridge can cause a local change of winner at each knot. At bounded $r$ the number of such obstructions has a Poisson approximation. The proof uses a second grid shifted away from the observations to separate the competing paths near the knots from the random prices produced by the bridge.
+
+With duration one and a large tilt $\theta$, Corollary 2 gives the critical power $1/(3k)$ of $\theta$ if the standard deviation at small times is $q_h=h^{k+o(1)}$. Equality of the critical powers for the two extremal laws is open. The argument is conditional on the inputs in Section 1, including [mixing](notes/push/lower/equality/mixing.pdf) and [midpoint counts](accessible.pdf).
+
 ## Counting paths with bounded excess cost
 
 [How many paths have bounded excess cost?](sublevels.pdf) ([source](sublevels.tex)) concerns the whole set of paths between two fixed sites at times zero and one with action within a fixed positive allowance of optimal. For each of three distances take the logarithm of the largest number of these paths pairwise farther apart than $r$. Theorem 1 proves almost sure estimates for a single field, simultaneously for all the endpoints and allowances. With $q_h$ the axial standard deviation and $W_h=\sqrt{h q_h}$, the logarithmic count at each resolution below is $h^{o(1)}/W_h$.
