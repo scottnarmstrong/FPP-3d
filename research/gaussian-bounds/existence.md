@@ -2,6 +2,20 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## The sign of a change in the weaker field
+
+[The cost of the weaker steps](weaksteps.pdf) ([source](weaksteps.tex)) identifies the next term in the [alternating grid experiment](alternategrid.pdf). Here the fields must be **independent** given the laws. Keep the odd steps fixed and change the cost unit of the even field $B$ by a factor $L>1$, changing its space unit by $\sqrt L$. Write $C_n(L)$ for the minimum cost from zero to zero in $2n$ steps of length $h=1/(2n)$. Write $m_B(h)$ for the mean cost from zero to zero in one step of the original even field.
+
+If $q_B(h)/q_A(h)\to0$, then for each fixed $L>1$, almost surely,
+
+$$
+ C_n(L)-C_n(1)\sim (L-1)n\,m_B(h)>0.
+$$
+
+In fact at relative cost scale $\delta$, replacing the even field by the kinetic cost lowers the expected minimum by $n\delta(\mu_B+O(\delta^\chi))$ in odd cost units, with $\mu_B$ the even field's normalized point mean and $\chi>0$ uniform in the trip length. Proposition 3 bounds the number of near minimizers available to optimize this correction. The proof uses independent translations of the odd kernels and the [finite sets of possible destinations](terminalsites.pdf).
+
+For the stationary extremal pair with unequal indices, the positive difference has size $n^{1-\kappa_++o(1)}$ even though both costs have absolute size $n^{1-\kappa_-+o(1)}$. If the indices agree and $L$ is sufficiently large, the difference is negative on infinitely many dyadic grids. Thus a positive probability of a nonpositive difference infinitely often for **any one** fixed $L>1$ would prove existence. This sign question remains open.
+
 ## Alternating two fields on a fixed grid
 
 [Alternating two directed fields on a fixed grid](alternategrid.pdf) ([source](alternategrid.tex)) uses each field for half the steps. Sample the stationary lower and upper extremal laws $A,B$ independently in units with $q_A(1)=q_B(1)=1$. Given the laws, use any coupling of their fields $F,G$. Divide $[0,1]$ into $2n$ equal steps, use $F$ at odd steps and $G$ at even steps, and write $Z_n(F,G)$ for the minimum cost from zero to zero. A change of units $G^L(x,y)=L G(x/\sqrt L,y/\sqrt L)$ preserves the kinetic cost. Section 6 gives, almost surely,

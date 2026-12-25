@@ -13,7 +13,7 @@ Research archive. The [Lean project](lean/README.md) proves a comparison between
 | [Latest manuscripts](#manuscript-bounds) | $\frac{19}{320}<\kappa_-\le\kappa_+<\frac{1}{3}-2^{-350000000}$ | Conditional on the cited estimates, under review |
 | [Lean theorem](lean/FPP3/Growth/CommonAxis.lean) | $\frac{25}{549}<\kappa_-\le\kappa_+<\frac{1}{3}$ | Formal proof with unspecified strict improvements |
 
-Updated 2026-12-25 16:30 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
+Updated 2026-12-25 16:41 UTC. Only the second row is verified in Lean. The [existence guide](research/gaussian-bounds/existence.md) tracks progress on $\kappa_-=\kappa_+$.
 
 Let $a(n)=\sqrt{\mathrm{Var}(T(0,ne))}$ for a unit vector $e$. The lower and upper indices $\kappa_-,\kappa_+$ are the supremum of the powers $b$ and the infimum of the powers $d$ for which
 
@@ -62,6 +62,8 @@ $$
 $$
 
 uniformly over integer durations $T$ with $b^3\le\log T\le b^{10}$. The trip can be chosen from this list after seeing the field. Showing that the rates agree would prove existence. See the [existence guide](research/gaussian-bounds/existence.md) for the assumptions, the [single-trip estimate](research/gaussian-bounds/ordinary.pdf), the [two-destination test](research/gaussian-bounds/destination.pdf) and the [conditional path limit](research/gaussian-bounds/given.pdf).
+
+**The [sign test](research/gaussian-bounds/weaksteps.pdf) uses two independent fields.** In the alternating grid below, let $C_n(L)$ be the minimum cost on $2n$ steps after changing the second field's units. If $\kappa_-<\kappa_+$, for every fixed $L>1$ the difference $C_n(L)-C_n(1)$ is eventually positive of size $n^{1-\kappa_++o(1)}$ almost surely. If the indices agree, for sufficiently large fixed $L$ it is negative infinitely often. Determining the sign for the extremal pair remains open.
 
 [Alternating two fields on a fixed grid](research/gaussian-bounds/alternategrid.pdf) gives a test for existence under any coupling of samples from the two stationary extremal laws. Use the first field for odd steps and the second for even steps, with fixed endpoints. Multiply the second field's cost unit by $L$ and its space unit by $\sqrt L$. If the indices differ, the two minimum costs are asymptotic for each fixed $L>1$. If they agree, some fixed $L$ more than doubles the absolute cost on infinitely many dyadic grids.
 
