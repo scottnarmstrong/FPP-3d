@@ -138,7 +138,7 @@ class GuardTests(unittest.TestCase):
     def test_export_comparison(self):
         # Test the expression and universe checks on synthetic record fragments.
         path = self.root / "sample.ndjson"
-        roots = {"result": (None, None, "target")}
+        roots = {"result": ("Result", "Approved", "target")}
         rows = [{"meta": {"format": {"version": "3.1.0"},
                           "lean": {"githash": "11acb17ec6b07a8f9e9173e6845197929540936b"}}}]
         names = [(0, "FPP3"), (1, "target"), (1, "result"), (1, "Proofs"), (4, "result"),
@@ -157,12 +157,18 @@ class GuardTests(unittest.TestCase):
         rows += [{"thm": {"name": i, "levelParams": [7], "type": 45, "value": j}}
                  for i, j in [(13, 46), (14, 47)]]
 
-        def verify(records, internal=()):
+        def verify(records, internal=(), requests=roots):
             path.write_text("".join(json.dumps(r) + "\n" for r in records))
             with redirect_stdout(StringIO()):
-                cross_check.compare(path, roots, internal)
+                cross_check.compare(path, requests, internal)
 
         verify(rows)
+        direct = {"result": (None, "Approved", "target")}
+        verify(rows[:-1], requests=direct)
+        with self.assertRaisesRegex(ValueError, "Missing declarations"):
+            verify(rows[:-2], requests=direct)
+        with self.assertRaisesRegex(ValueError, "Expected a direct constant"):
+            verify(rows[:-2] + [{"thm": dict(rows[-2]["thm"], value=47)}], requests=direct)
         # A requested internal theorem must also be present as a proof.
         extra = ["FPP3.SpaceTimeLimits.fixed_ratio"]
         self.assertIn(extra[0], cross_check.INTERNAL)

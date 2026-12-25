@@ -43,7 +43,7 @@ See the [source map](docs/Dependencies.md), [approved statements](docs/Approval.
 
 ## Checking
 
-The [stronger comparison checks](docs/SharperCheck.md) cover 2,770 modules with 216,975 source lines and 10,960 named public declarations. All 201 modules affected by the new estimate were rebuilt and replayed. The remaining compiled modules came from the preceding verification.
+The [stronger comparison checks](docs/SharperCheck.md) cover 2,770 modules with 216,975 source lines and 10,960 named public declarations. All 201 modules affected by the new estimate were rebuilt and replayed. The remaining compiled modules came from the preceding verification. Both [external kernel checks](docs/external-fe8421f.txt) passed on the same export, including the stronger comparison at its separately elaborated type.
 
 The [verification record](docs/ReplayHistory.md) explains the [clean baseline](docs/replay-b7a1e5d.txt), the [comparison build](docs/replay-fce5428.txt), the [existence criteria](docs/replay-0610c64.txt), the [area proof](docs/replay-94e248a.txt) and the [independent kernel checks](docs/external-94e248a.txt) of the exported proofs. At [94e248a](https://github.com/scottnarmstrong/FPP-3d/tree/94e248a0d58e4e985486acdd6ee32dcb6a825886/lean), 2,770 production modules contain 215,862 source lines, counting blanks and comments. The axiom audit checked 10,958 named public declarations. Their dependencies are contained in `propext`, `Classical.choice` and `Quot.sound`.
 

@@ -16,6 +16,8 @@ ROOTS = {
     "fluctuation_interval": ("FluctuationInterval", "ApprovedType", "approvedType"),
     LOWER_EXPORT: ("LowerOneTwentySecond", "ApprovedLowerType", "approvedLowerType"),
     GROW_EXPORT: ("FluctuationGrowth", "ApprovedGrowthType", "approvedGrowthType"),
+    # This additional theorem has a direct proof and no frozen/provider pair.
+    "sharper_growth": (None, "ApprovedGrowthType", "sharperGrowthType"),
 }
 INTERNAL = {
     "FPP3.common_axis_limits": "FPP3.Scaling.CommonLimits",
@@ -75,15 +77,20 @@ def fingerprint(path):
 
 
 def agreements(roots):
-    for theorem, (_, _, prop) in roots.items():
+    for theorem, (frozen, _, prop) in roots.items():
         yield "FPP3.audit_" + theorem, "FPP3." + prop, "FPP3." + theorem
-        yield "FPP3.audit_provider_" + theorem, "FPP3." + prop, "FPP3.Proofs." + theorem
+        if frozen is not None:
+            yield "FPP3.audit_provider_" + theorem, "FPP3." + prop, "FPP3.Proofs." + theorem
 
 
 def add_agreements(out, binary, env):
     """The kernel must accept each bare theorem constant at the isolated proposition."""
-    modules = [mod for frozen, spec, _ in ROOTS.values()
-               for mod in (spec, "Frozen." + frozen, "Proofs." + frozen)]
+    modules = ["FPP3.Growth.CommonAxis"]
+    for frozen, spec, _ in ROOTS.values():
+        if spec not in modules:
+            modules.append(spec)
+        if frozen is not None:
+            modules.extend(["Frozen." + frozen, "Proofs." + frozen])
     src = out / "ApprovedAgreement.lean"
     source = "module\n" + "".join("public import " + m + "\n" for m in modules)
     source += "\npublic section\nuniverse u\n"
@@ -108,10 +115,8 @@ def compare(data, roots, internal=()):
     identifiers = {0: ""}
     found = {}
     axioms = set()
-    expected = {"FPP3." + s for theorem, (_, _, prop) in roots.items()
-                for s in (prop, theorem, "Proofs." + theorem)}
+    expected = {name for row in agreements(roots) for name in row}
     expected.update(internal)
-    expected.update(w for w, _, _ in agreements(roots))
     with data.open("rb") as f:
         meta = json.loads(next(f))["meta"]
         check(meta["lean"]["githash"] == "11acb17ec6b07a8f9e9173e6845197929540936b",
@@ -156,12 +161,12 @@ def compare(data, roots, internal=()):
         check(kind == "thm" and proof.get("type") is not None and proof.get("value") is not None,
               "Missing internal theorem proof", name)
         print("Additional theorem in export", name)
-    for theorem, (_, _, prop) in roots.items():
+    for theorem, (frozen, _, prop) in roots.items():
         kind, spec = found["FPP3." + prop]
         check(kind == "def" and spec["safety"] == "safe", "Expected a type definition", prop)
         check(spec.get("value") is not None and len(spec["levelParams"]) == 1,
               "Invalid isolated proposition", prop)
-        for prefix in ("FPP3.", "FPP3.Proofs."):
+        for prefix in (("FPP3.", "FPP3.Proofs.") if frozen is not None else ("FPP3.",)):
             name = prefix + theorem
             kind, proof = found[name]
             check(kind == "thm" and proof.get("value") is not None, "Missing proof", name)

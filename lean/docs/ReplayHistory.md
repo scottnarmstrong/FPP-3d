@@ -1,5 +1,9 @@
 # Lean verification runs
 
+## Stronger lower endpoint
+
+The [stronger comparison](SharperCheck.md) uses the proof sources at [fe8421f](https://github.com/scottnarmstrong/FPP-3d/tree/fe8421fc7ecf6090c57b3408e768a68367aa4731/lean/FPP3). The incremental check covered all 201 affected modules by compilation and kernel replay and reused the other 2,569 bundles. The [external run](external-fe8421f.txt) checked the stronger theorem at its separately elaborated type alongside all three registered theorems and their implementations. On the same export, con-ron accepted 84,351 declarations and NanoDa checked 86,674 with no errors.
+
 ## Signed area and three disjoint paths
 
 The [area results](Area.md) are internal theorems at [94e248a](https://github.com/scottnarmstrong/FPP-3d/tree/94e248a0d58e4e985486acdd6ee32dcb6a825886/lean), Git tree `8724921035ab194209d0f94fe68c8feaca704741`. The [verification log](replay-94e248a.txt) records compilation of the 17 new modules and kernel replay in two batches. All 2,753 earlier modules had unchanged sources, transitive sources and compiled fingerprints. The comparison covered 3,043 archived files.

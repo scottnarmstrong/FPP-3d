@@ -47,7 +47,7 @@ $$
 n^{25/549+\delta}\le a(n)\le n^{1/3-\delta}.
 $$
 
-Here $25/549$ is about $0.045537$ and exceeds $1/22$ by $1/12078$. The [488-row estimate](lean/docs/Sharper.md) improves the [frozen lower endpoint](lean/Frozen/FluctuationGrowth.lean) of $50/1099$. The [replay and type checks](lean/docs/SharperCheck.md) passed. The proof gives no explicit values for $\varepsilon$ or $\delta$. The [comparison proof](lean/docs/Growth.md) also bounds the mean correction by constant multiples of $a(n)$ and implements the choice of constants uniform over models in [Pulses](papers/pulses-v1/pulses.pdf).
+Here $25/549$ is about $0.045537$ and exceeds $1/22$ by $1/12078$. The [488-row estimate](lean/docs/Sharper.md) improves the [frozen lower endpoint](lean/Frozen/FluctuationGrowth.lean) of $50/1099$. The [replay and type checks](lean/docs/SharperCheck.md) and [two external kernel checks](lean/docs/external-fe8421f.txt) passed. The proof gives no explicit values for $\varepsilon$ or $\delta$. The [comparison proof](lean/docs/Growth.md) also bounds the mean correction by constant multiples of $a(n)$ and implements the choice of constants uniform over models in [Pulses](papers/pulses-v1/pulses.pdf).
 
 The random metric integrates $\sigma(f*\mathcal W)$ against arclength. Here $\mathcal W$ is white noise, $f$ is a smooth nonnegative radial kernel supported in the unit ball with positive integral, and $\sigma$ is bounded, uniformly positive and $C^2$ with bounded first and second derivatives. Its first derivative has one strict sign. See [page 1 of Relays](papers/relays-v1/relays.pdf#page=1) for the precise hypotheses.
 
