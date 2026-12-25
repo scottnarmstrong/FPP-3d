@@ -2,6 +2,20 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Counting paths with bounded excess cost
+
+[How many paths have bounded excess cost?](sublevels.pdf) ([source](sublevels.tex)) concerns the whole set of paths between two fixed sites at times zero and one with action within a fixed positive allowance of optimal. For each of three distances take the logarithm of the largest number of these paths pairwise farther apart than $r$. Theorem 1 proves almost sure estimates for a single field, simultaneously for all the endpoints and allowances. With $q_h$ the axial standard deviation and $W_h=\sqrt{h q_h}$, the logarithmic count at each resolution below is $h^{o(1)}/W_h$.
+
+| Distance | Resolution |
+| --- | --- |
+| Maximum separation | $W_h$ |
+| Mean separation | $h$ |
+| Total time of disagreement | $h/W_h$ |
+
+If $q_h=h^{k+o(1)}$, the entropy exponents in these three distances are $1$, $(1+k)/2$ and $(1+k)/(1-k)$ respectively. The agreement in uniform distance holds throughout the family. Either of the other two comparisons for the stationary extremal pair would prove existence.
+
+The upper bound uses changes of moving frame to control how many independent choices a path can make with a given allowance. For the lower bound, a linear price on a midpoint displacement makes the winner jump. Near a jump a different path is cheap, and this change can be confined to a short interval. The tests on two disjoint windows give a second moment bound.
+
 ## The sign of a change in the weaker field
 
 [The cost of the weaker steps](weaksteps.pdf) ([source](weaksteps.tex)) identifies the next term in the [alternating grid experiment](alternategrid.pdf). Here the fields must be **independent** given the laws. Keep the odd steps fixed and change the cost unit of the even field $B$ by a factor $L>1$, changing its space unit by $\sqrt L$. Write $C_n(L)$ for the minimum cost from zero to zero in $2n$ steps of length $h=1/(2n)$. Write $m_B(h)$ for the mean cost from zero to zero in one step of the original even field.
