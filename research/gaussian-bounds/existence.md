@@ -2,6 +2,18 @@
 
 The [bounds in the README](../../README.md#current-fluctuation-bounds) concern ratios between arbitrary large distances in the smooth Gaussian model. Equality of the two indices would imply convergence of the logarithmic exponent. It remains open. The tests below use the directed limit assumptions stated in the linked manuscripts.
 
+## Additive observations on a geodesic
+
+[Additive observations on a geodesic](additiverecords.pdf) ([source](additiverecords.tex)) treats a Borel function $A(I)$ of the position and cost increments over the interval $I$ in the stationary law along the geodesic. Suppose it is square integrable, adds at deterministic cuts and is small in probability at a power rate for short intervals. Theorem 1 proves, without exact scaling, that if $\liminf_{T\to\infty}\mathrm{Var}(A([0,T]))/T=0$, then for some constants $c,b$,
+
+$$
+A(I)=c|I|+b\,\Delta_I Z
+$$
+
+almost surely at each interval, where $Z$ is the running cost. For position alone or a reading unchanged by a change of velocity, $b=0$. The proof uses the continuum estimates listed in the note, some outside the public collection. A further consequence at exact scaling is that the only nonzero additive reading with a scaling exponent between zero and one half is a multiple of cost. This excludes a logarithmic scaling term in such a pair of readings. A response of the law of expected minima need not come with any additive reading. That implication remains open.
+
+With the spectral and correlation inputs in Section 6, there is also a dichotomy for the integral of a measurable observation over sliding unit windows. At exact scaling, for observations with all finite moments and invariant under velocity changes, orthogonal maps and reversal, the variance is at least linear in the duration or grows more slowly than every positive power. In the latter case all coefficients at time dimensions below one vanish.
+
 ## Local observations with sublinear variance
 
 [Local observations with sublinear variance](localvariance.pdf) ([source](localvariance.tex)) takes a continuous function of increments of the position and cost in a sliding unit interval, of at most polynomial growth. Its integral over a time interval of length $T$ has variance at least $cT$ for large $T$ unless, on **all continuous paths**, the integral is a constant rate times $T$, plus a linear combination of the position and cost increments and the difference of two evaluations of a single end function. The lower bound even holds in expectation for the conditional variance given the field and the record outside separated intervals of length six. For sums on a unit grid the only exceptions are affine functions of the endpoint increment.
